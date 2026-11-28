@@ -486,3 +486,5 @@
 #main .cc-grid-ph img { width: 100%; height: 100%; object-fit: cover; display: block }
 /* Nov 24 (reader findings 15, 28): the safe-sleep photo shows inside its row on Talk it through, no "See it" link. */
 #main .cc-peek .cc-must .cc-peek-photo.cc-sleep-inline { margin: 10px 0 4px !important }
+/* Plain rows rotate the app's soft colors, like the rest of Childcare. */
+#main .cc-peek > :nth-child(5n+1) span:first-child{background:#e6f5ec!important}#main .cc-peek > :nth-child(5n+2) span:first-child{background:#e7effc!important}#main .cc-peek > :nth-child(5n+3) span:first-child{background:#fff3dc!important}#main .cc-peek > :nth-child(5n+4) span:first-child{background:#fdeee6!important}#main .cc-peek > :nth-child(5n+5) span:first-child{background:#fdeef2!important}
