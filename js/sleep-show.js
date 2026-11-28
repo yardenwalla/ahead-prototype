@@ -320,7 +320,7 @@
     const body = `<div class="ssw-cols">${cols.map(([g, tone, xs]) => `<section class="is-${tone}"><em>${F(g)}</em>${xs.map(([to, t, sub]) => `<button onclick="${go(to)}"><span><b>${F(t)}</b><small>${F(sub)}</small></span></button>`).join('')}</section>`).join('')}</div>`
       + `<h2 class="hub-h2">${F('Other worries')}</h2><div class="hub-list">${others.map(x => row(...x)).join('')}</div>`
       + T().calls(Object.assign({ ped: 'sleep changes come with ' + fever() + ', poor feeding or pain, or {s} {snore|snores} loudly or {have|has} long pauses in breathing.' }, CALL911));
-    return H().detail('Sleep', 'Sleep challenges', 'What’s keeping {o} up?', 'Find what you’re seeing, then the right next step.', body, 'moon');
+    return H().detail('Sleep', 'Sleep challenges', 'What’s keeping {o} up?', 'Pick what you’re noticing. Most of it is common, and fixable.', body, 'moon');
   }
   function shortNapPage() {
     const mo = m(), early = mo < 6, three = mo >= 4 && mo < 9 && answers.twoNaps !== 'Yes', start = 1;
@@ -533,7 +533,7 @@
       if (tiles) tiles.outerHTML = `<h2 class="hub-h2">${F('The essentials')}</h2><div class="ssw-ess">`
         + ess('back', 'Back to sleep', 'Every sleep, even once {s} {roll|rolls}.', IMG + 'bassinetnap.jpg')
         + ess('crib', 'Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat.', IMG + 'playyard.jpg')
-        + ess('shield', 'A bare crib', 'Firm mattress and fitted sheet. No pillows, blankets, bumpers or toys.', IMG + 'bare-crib.jpg')
+        + ess('shield', 'A bare crib', 'Firm, flat mattress and fitted sheet. No pillows, blankets, bumpers or toys.', IMG + 'bare-crib.jpg')
         + ess('home', 'A cool room', 'Smoke-free, and not too warm.', IMG + 'room.jpg')
         + ess('sack', 'Swaddle or sleep sack', 'Stop swaddling at the first try to roll.', IMG + 'swaddle-after.jpg', true)
         + ess('pacifier', 'Optional: a pacifier at sleep', fm ? 'At naps and bedtime. It lowers SIDS risk.' : 'Once feeding is going well. It lowers SIDS risk.', 'assets/care/obj-paci.jpg', true, `<button class="ssw-ess-link" onclick="openPage('chg:Daily rhythm:d:p:pacifier')">${F('How to offer one')} ›</button>`)

@@ -292,7 +292,7 @@
   const ABROAD_KEY = 'ahead-abroad-2';
   const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
   // Nov 28 (Yarden): three steps; the consent rule sits in Passport and the measles reminder in Vaccines.
-  const abroadItems = m => [['notepad', 'Apply for {p} passport', 'As soon as you book. One parent going? Bring notarized consent or proof of sole custody.'],
+  const abroadItems = m => [['notepad', 'Apply for {p} passport', 'As soon as you book, since it can take weeks. One parent going? Bring notarized consent or proof of sole custody.'],
     ['steth', 'Ask about vaccines', m >= 12 ? '4–6 weeks before, and whether {s} {need|needs} a second measles shot.' : m >= 6 ? '4–6 weeks before, including an early measles shot.' : '4–6 weeks before. An early measles shot is possible from 6 months.'],
     ['home', 'Save emergency info', 'Before you leave: local numbers, a doctor and your insurance.']];
   window.oaAbroadTick = i => { let on = abroadOn(); on = on.includes(i) ? on.filter(x => x !== i) : on.concat(i); try { localStorage.setItem(ABROAD_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
