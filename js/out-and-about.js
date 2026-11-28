@@ -285,6 +285,12 @@
   const ifs = (items, caption, heading = 'When things don’t go to plan') => rows(items, heading);
   const plan = (title, items, caption) => timeline(title, items, caption);
 
+  // Going abroad: the before-you-go list (Nov 28). Ticks kept on this phone.
+  const ABROAD_KEY = 'ahead-abroad';
+  const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
+  const abroadItems = () => [['Passport', 'Apply as soon as you book. It can take weeks.', 'notepad'], ['Passport appointment', 'Only one parent going? Bring the other’s notarized consent.', 'chat'], ['Check vaccines', '4–6 weeks before, ask what’s recommended for where you’re going.', 'steth'], ['Save key info', 'The local emergency number, a doctor there, and your insurance details.', 'home']];
+  window.oaAbroadTick = i => { let on = abroadOn(); on = on.includes(i) ? on.filter(x => x !== i) : on.concat(i); try { localStorage.setItem(ABROAD_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  window.oaAbroadReset = () => { try { localStorage.removeItem(ABROAD_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   // Staying away: the setup is a checklist, ticked off in each new place. Ticks are kept on this phone; "Start over" clears them.
   const AWAY_KEY = 'ahead-away';
   const awayItems = m => [['Ask for a crib, or bring a play yard', 'Most hotels have one. Ask when you book', 'notepad'], ['Check the crib, then empty it', 'No loose or missing parts. Away from windows and cords', 'crib'], m >= 6 ? ['Medicines and cleaners up high', 'Cords and small things too, at {p} level. Block any stairs', 'lock'] : ['Bags with medicines up high', 'Yours and everyone else’s', 'bag'], m >= 6 ? ['Bathroom doors closed', 'And an adult right beside {o} near any water', 'bath'] : null, ['Same bedtime as at home', 'The same steps, in {p} own sleep sack', 'clock']].filter(Boolean);
@@ -582,13 +588,11 @@
 
     if (id === 'abroad') return page3('abroad', 'notepad', 'Going abroad', 'Most of the work happens before you leave.',
       phases('abroad', [
-        // Nov 28 (Yarden): one short line per step, with the timing first, and the passport note in the same list.
-        ['Before you go', `<h2 class="hub-h2">${F('Plan your trip')}</h2>` + plainRows([
-            ['notepad', 'Passport', 'As soon as you book. It can take weeks.'],
-            ['steth', m >= 6 && m < 12 ? 'Early measles shot' : 'Shots', m >= 12 ? '4–6 weeks before. Ask about a second measles shot.' : m >= 6 ? '4–6 weeks before. Recommended for travel abroad from 6 months.' : '4–6 weeks before. An early measles shot is possible from 6 months.'],   // CDC: an early MMR dose at 6–11 months before international travel; 2 doses from 12 months
-            ['home', 'Emergency info', 'Before you leave: the local emergency number, and a doctor.'],
-            ['chat', 'Only one parent at the passport appointment?', 'Bring the other parent’s notarized consent, or proof of sole custody.']])
-          + fold3('bag', 'What to pack', plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']]))],
+        // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
+        ['Before you go', `<div class="oa-away-head"><h2 class="hub-h2">${F('Before you go')}</h2>${abroadOn().length ? `<button class="hub-link" onclick="oaAbroadReset()">${F('Start over')}</button>` : ''}</div>`
+          + `<section class="oa-chk">${abroadItems().map(([t, sub], i) => { const on = abroadOn().includes(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="oaAbroadTick(${i})"><i aria-hidden="true"></i><span><b>${F(t)}</b><small>${F(sub)}</small></span></button>`; }).join('')}</section>`
+          + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>`
+          + `<section class="oa-tip"><span>${hubArt('idea', CAT)}</span><div><b>${F('Tip')}</b><p>${F(m >= 12 ? 'Ask whether {s} {need|needs} a second measles shot before you travel.' : 'Ask your pediatrician about an early measles shot if you’re traveling before {s’s} 12 months. It’s recommended from 6 months.')}</p></div></section>`],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],
         ['While you’re there', plainRows([['cup', 'Your drinks', 'No ice. It’s often made with tap water.'], eats() ? ['bowl', 'Food', 'Cooked, or fruit you peel'] : null, ['bottle', 'A tummy bug', 'Keep feeding. Babies dry out faster than adults do.']])
