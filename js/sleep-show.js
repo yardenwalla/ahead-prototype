@@ -300,18 +300,22 @@
       ['chg:Sleep:d:away', 'plane', 'Traveling, or the clocks change', 'Keeping sleep on track']].filter(x => x && !used.includes(x[0]));
     // Nov 28 (Yarden): the same two-column layout as Feeding challenges, with everything in view (no "Other sleep hiccups" drawer).
     const c = (to, t, sub) => [to, t, sub], D = 'chg:Sleep:d:';
+    // Nov 28 (Yarden): day and night, so the two headers never overlap. Bedtime sits with the night.
     const night = [c(W[0], W[2], st < 2 ? 'To feed, or more' : 'Every hour or two'),
       st >= 1 && st <= 2 && c(D + 'regress', 'Sleeping worse', 'Often near 4 months'),
       st === 3 && c(D + 'nightwake', 'Waking again', 'Often new skills'),
-      st <= 1 && c(D + 'daynight', 'Days and nights', 'Mixed up, for now'),
+      st === 0 && c(D + 'crying', 'Crying a lot', 'Evenings are hard'),
+      st >= 1 && c(D + 'hiccup:bedtime', 'Fighting bedtime', 'Usually the timing'),
       st >= 1 && c(D + 'hiccup:soon', 'Up after bedtime', 'Often overtired'),
       st >= 2 && c(D + 'hiccup:split', 'Up for an hour', 'Look at the day'),
       st >= 1 && c(D + 'hiccup:early', 'Up too early', 'Before 6 am')].filter(Boolean);
-    const naps = st === 0 ? [c(P[0], 'Held to sleep', 'Wakes in the crib'), c(D + 'crying', 'Crying a lot', 'Evenings are hard')]
-      : [c(P[0], st < 2 ? 'Held to sleep' : 'Needs bouncing', st < 2 ? 'Wakes in the crib' : 'Or rocking, or a feed'), c(D + 'shortnap', 'A short nap', 'The day shifts'),
-        st >= 2 && c(D + 'naphelp:fight', 'Fighting a nap', 'Crying, not sleeping'), c(D + 'naphelp:skip', 'A skipped nap', 'Move bedtime earlier'),
-        c(D + 'naphelp:late', 'A late nap', 'Wake, or let it run?'), c(D + 'hiccup:bedtime', 'Fighting bedtime', 'Usually the timing')].filter(Boolean);
-    const cols = [[st === 0 ? 'Day and night' : 'At night', 'lav', night], [st === 0 ? 'Falling asleep' : 'Naps and bedtime', 'sun', naps]];
+    const naps = [c(P[0], st < 2 ? 'Held to sleep' : 'Needs bouncing', st < 2 ? 'Wakes in the crib' : 'Or rocking, or a feed'),
+      st <= 1 && c(D + 'daynight', 'Days and nights', 'Mixed up, for now'),
+      st >= 1 && c(D + 'shortnap', 'A short nap', 'The day shifts'),
+      st >= 2 && c(D + 'naphelp:fight', 'Fighting a nap', 'Crying, not sleeping'),
+      st >= 1 && c(D + 'naphelp:skip', 'A skipped nap', 'Move bedtime earlier'),
+      st >= 1 && c(D + 'naphelp:late', 'A late nap', 'Wake, or let it run?')].filter(Boolean);
+    const cols = [['During the day', 'sun', naps], ['At night', 'lav', night]];
     const others = [st === 1 && ['chg:Sleep:d:crying', 'heart', 'Crying a lot', 'What helps, and when it eases'], ['chg:Sleep:d:yoursleep', 'heart', 'Getting more sleep yourself', 'Shifts, safe night feeds, and you'], ['chg:Sleep:d:away', 'plane', 'Traveling, or the clocks change', 'Keeping sleep on track']].filter(Boolean);
     const body = `<div class="ssw-cols">${cols.map(([g, tone, xs]) => `<section class="is-${tone}"><em>${F(g)}</em>${xs.map(([to, t, sub]) => `<button onclick="${go(to)}"><span><b>${F(t)}</b><small>${F(sub)}</small></span></button>`).join('')}</section>`).join('')}</div>`
       + `<h2 class="hub-h2">${F('Other worries')}</h2><div class="hub-list">${others.map(x => row(...x)).join('')}</div>`
@@ -523,7 +527,7 @@
       fig.outerHTML = pinPhoto('crib.jpg', 'A baby asleep on their back in a sleep sack, arms out, in a bare crib with a fitted sheet', [['On {p} back', 56, 31, 'r'], ['Sleep sack, no blanket', 24, 40, 'b'], ['Bare crib, firm mattress', 80, 76, 'l']], 'ssw-crib');
       const [sh, sb] = sec('Setting up the crib'); if (sh) { sb.remove(); sh.remove(); }
       const check = (t, sub) => `<li><i aria-hidden="true">✓</i><span><b>${F(t)}</b><small>${F(sub)}</small></span></li>`;
-      if (tiles) tiles.outerHTML = card('Check every sleep', `<ul class="ssw-checks">${check('Back to sleep, every time', 'Even once {s} can roll')}${check('Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat')}${check('Nothing else in the crib', 'A firm, flat mattress and a fitted sheet. No pillows, blankets, bumpers or toys')}${check('A cool, smoke-free room', 'Too warm is less safe')}${m() < 3 && answers.swaddleStopped !== 'Yes' ? check('A swaddle or a sleep sack', 'No swaddle once rolling starts') : ''}${check('A pacifier, if you like', 'Once feeding is going well')}</ul>`, 'ssw-check');
+      if (tiles) tiles.outerHTML = card('Check every sleep', `<ul class="ssw-checks">${check('Back to sleep, every time', 'Even once {s} can roll')}${check('Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat')}${check('Nothing else in the crib', 'A firm, flat mattress and a fitted sheet. No pillows, blankets, bumpers or toys')}${check('A cool, smoke-free room', 'Too warm is less safe')}${m() < 3 && answers.swaddleStopped !== 'Yes' ? check('A swaddle or a sleep sack', 'No swaddle once rolling starts') : ''}<li class="is-link" role="button" onclick="openPage('chg:Daily rhythm:d:p:pacifier')"><i aria-hidden="true">✓</i><span><b>${F('A pacifier at sleep, if you like')}</b><small>${F(typeof profile !== 'undefined' && profile.feed === 'Formula' ? 'At naps and bedtime. No clips or strings' : 'Once feeding is going well, often 3–4 weeks. No clips or strings')}</small><small class="ssw-more">${F('How to offer one')} ›</small></span></li></ul>`, 'ssw-check');
       const acc = $('.hub-accs'); if (acc) acc.outerHTML = card('As ' + nm() + ' grows', `<button class="hub-row" onclick="${go('chg:Sleep:d:safegrow')}"><span class="hub-row-copy"><b>${F('What changes, and when')}</b><small>${F('Swaddle, crib, mattress and more, by age')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`, 'ssw-rowcard');
     }
   };

@@ -1967,7 +1967,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       const nail = r => /^t:nails/.test(r) ? 'While {s} {sleep|sleeps}, with a file or clippers' : null;
       // What matters most at each stage, in order (Nov 13: everything important shows on the page; "All how-tos" only adds the rest).
       // Nov 22 (Yarden): only what changes at this stage shows here; everything else lives in All how-tos.
-      const ORDER = [['diapers', 'cord', 'nails', 'clothes', 'paci'],   // Nov 28 (Yarden): shown from birth, with the timing on the row
+      const ORDER = [['diapers', 'cord', 'nails', 'clothes'],   // Nov 28 (Yarden): the pacifier's one home is Safe sleep in Sleep
          ['skin', 'sun'], ['diapers', 'bath'], ['bath', 'sun', 'clothes']][v];   // Nov 28: bare feet and shoes show all stage, timed on the row
       const tiled = new Set(SEE.map(x => x[2])), byKey = k => HOWTO[v].find(x => x[0] === k);
       const rows = ORDER.map(byKey).filter(x => x && x[0] !== NEWKEY && !(N.also && x[0] === N.also.key) && !tiled.has(x[3])).slice(0, 5);   // Nov 25 (Yarden): everything new and relevant shows   // nothing twice: a tile that opens the same page wins
