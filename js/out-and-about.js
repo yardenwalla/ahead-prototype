@@ -582,11 +582,12 @@
 
     if (id === 'abroad') return page3('abroad', 'notepad', 'Going abroad', 'Most of the work happens before you leave.',
       phases('abroad', [
-        ['Before you go', plan('Plan your trip', [
-            ['As soon as you book', 'notepad', 'Apply for {p} passport. It can take weeks.'],
-            ['4–6 weeks before', 'steth', m >= 12 ? 'Ask your pediatrician about shots, including whether {s} {need|needs} a second measles shot before you go.' : m >= 6 ? 'Ask your pediatrician about shots, including an early measles shot. It’s recommended before travel abroad from 6 months.' : 'Ask your pediatrician about shots. From 6 months, babies can get an early measles shot before going abroad.'],   // CDC: an early MMR dose at 6–11 months before international travel; 2 doses from 12 months
-            ['Before you leave', 'home', 'Save the local emergency number, and how you’d find a doctor there.']], 'Apply for the passport as soon as you book. Four to six weeks before, ask the pediatrician about shots. Before you leave, save the local emergency number and how you would find a doctor there.')
-          + plainRows([['chat', 'Only one parent at the passport appointment?', 'Bring the other parent’s notarized consent form, or proof that you have sole custody.']])
+        // Nov 28 (Yarden): one short line per step, with the timing first, and the passport note in the same list.
+        ['Before you go', `<h2 class="hub-h2">${F('Plan your trip')}</h2>` + plainRows([
+            ['notepad', 'Passport', 'As soon as you book. It can take weeks.'],
+            ['steth', m >= 6 && m < 12 ? 'Early measles shot' : 'Shots', m >= 12 ? '4–6 weeks before. Ask about a second measles shot.' : m >= 6 ? '4–6 weeks before. Recommended for travel abroad from 6 months.' : '4–6 weeks before. An early measles shot is possible from 6 months.'],   // CDC: an early MMR dose at 6–11 months before international travel; 2 doses from 12 months
+            ['home', 'Emergency info', 'Before you leave: the local emergency number, and a doctor.'],
+            ['chat', 'Only one parent at the passport appointment?', 'Bring the other parent’s notarized consent, or proof of sole custody.']])
           + fold3('bag', 'What to pack', plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']]))],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],
