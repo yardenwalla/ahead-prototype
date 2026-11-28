@@ -653,3 +653,13 @@
 /* Nov 25 (Yarden): a little more room so the overlays don't crowd the photo; still close to the other guides. */
 #main .ssv-photo { aspect-ratio: 16 / 11.5 }
 #main .ssv-photo.is-loop, #main .ssv-photo.is-compare { aspect-ratio: 16 / 13.2 }
+
+/* Nov 28: Sleep challenges use the Feeding challenges two-column layout */
+#main .ssw-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+#main .ssw-cols section{border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;gap:8px;align-self:start}
+#main .ssw-cols .is-lav{background:#efedf8}#main .ssw-cols .is-sun{background:#fdf0dc}
+#main .ssw-cols em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:2px 0}
+#main .ssw-cols .is-lav em{color:#5e5694}#main .ssw-cols .is-sun em{color:#8a6a2a}
+#main .ssw-cols button{all:unset;box-sizing:border-box;cursor:pointer;background:#fffdfa;border-radius:12px;padding:12px;height:64px;display:flex;align-items:center}
+#main .ssw-cols b{display:block;font-size:15px;line-height:1.25;color:#2b2733}
+#main .ssw-cols small{display:block;font-size:12.5px;color:#5e5a66;margin-top:2px;line-height:1.3}

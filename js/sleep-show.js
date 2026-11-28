@@ -286,7 +286,7 @@
     const tile = (to, ic, t, sub, tone) => `<button class="ssw-ch-tile is-${tone}" onclick="${go(to)}"><span class="ssw-ch-ic">${H().art(ic, 'Sleep')}</span><b>${F(t)}</b><small>${F(sub)}</small></button>`;
     const W = ['chg:Sleep:d:wakes', 'moon', st < 2 ? 'Waking at night' : 'Waking often', st < 2 ? 'To feed, or something else' : 'Every hour or two', 'night'],
       N = ['chg:Sleep:d:shortnap', 'sun', 'A short nap', 'The rest of the day shifts', 'naps'], FN = ['chg:Sleep:d:naphelp:fight', 'crib', 'Fighting a nap', 'Crying instead of sleeping', 'bed'],
-      P = ['chg:Sleep:d:props', 'heart', st < 2 ? 'Only falls asleep on you' : 'Needs bouncing to sleep', st < 2 ? 'Wakes when set down' : 'Or rocking, or a feed', 'soothe'],
+      P = ['chg:Sleep:d:props', 'heart', st < 2 ? 'Only falls asleep on you' : 'Needs bouncing to sleep', st < 2 ? 'Wakes in the crib' : 'Or rocking, or a feed', 'soothe'],
       C = ['chg:Sleep:d:crying', 'heart', 'Crying a lot', 'Hard to settle in the evening', 'bed'],
       R = ['chg:Sleep:d:regress', 'moon', 'Was sleeping better', 'The 4-month sleep regression', 'safe'];
     const four = st === 0 ? [W, P, C, ['chg:Sleep:d:daynight', 'sunrise', 'Days and nights mixed', 'Awake when you’re not', 'naps']] : st === 1 ? [W, P, N, R] : [W, N, FN, P];
@@ -298,11 +298,25 @@
       st >= 1 && ['chg:Sleep:d:hiccup:bedtime', 'book', 'Fighting bedtime', 'Usually the timing'], st >= 1 && ['chg:Sleep:d:hiccup:early', 'sunrise', 'Up too early', 'Before 6 am'],
       st === 3 && ['chg:Sleep:d:nightwake', 'moon', 'Night waking comes back', 'New skills, missing you'],
       ['chg:Sleep:d:away', 'plane', 'Traveling, or the clocks change', 'Keeping sleep on track']].filter(x => x && !used.includes(x[0]));
-    const body = `<div class="ssw-ch-grid">${four.map(x => tile(...x)).join('')}</div>`
-      + `<div class="hub-list">${row('chg:Sleep:d:yoursleep', 'heart', 'Getting more sleep yourself', 'Shifts, safe night feeds, and you')}</div>`
-      + `<details class="ssw-ch-more"><summary><span><b>${F('Other sleep hiccups')}</b><small>${F(st === 0 ? 'Travel, and the clocks changing' : 'Skipped or late naps, early mornings and more')}</small></span><i aria-hidden="true">›</i></summary><div class="hub-list">${other.map(x => row(...x)).join('')}</div></details>`
+    // Nov 28 (Yarden): the same two-column layout as Feeding challenges, with everything in view (no "Other sleep hiccups" drawer).
+    const c = (to, t, sub) => [to, t, sub], D = 'chg:Sleep:d:';
+    const night = [c(W[0], W[2], st < 2 ? 'To feed, or more' : 'Every hour or two'),
+      st >= 1 && st <= 2 && c(D + 'regress', 'Sleeping worse', 'Often near 4 months'),
+      st === 3 && c(D + 'nightwake', 'Waking again', 'Often new skills'),
+      st <= 1 && c(D + 'daynight', 'Days and nights', 'Mixed up, for now'),
+      st >= 1 && c(D + 'hiccup:soon', 'Up after bedtime', 'Often overtired'),
+      st >= 2 && c(D + 'hiccup:split', 'Up for an hour', 'Look at the day'),
+      st >= 1 && c(D + 'hiccup:early', 'Up too early', 'Before 6 am')].filter(Boolean);
+    const naps = st === 0 ? [c(P[0], 'Held to sleep', 'Wakes in the crib'), c(D + 'crying', 'Crying a lot', 'Evenings are hard')]
+      : [c(P[0], st < 2 ? 'Held to sleep' : 'Needs bouncing', st < 2 ? 'Wakes in the crib' : 'Or rocking, or a feed'), c(D + 'shortnap', 'A short nap', 'The day shifts'),
+        st >= 2 && c(D + 'naphelp:fight', 'Fighting a nap', 'Crying, not sleeping'), c(D + 'naphelp:skip', 'A skipped nap', 'Move bedtime earlier'),
+        c(D + 'naphelp:late', 'A late nap', 'Wake, or let it run?'), c(D + 'hiccup:bedtime', 'Fighting bedtime', 'Usually the timing')].filter(Boolean);
+    const cols = [[st === 0 ? 'Day and night' : 'At night', 'lav', night], [st === 0 ? 'Falling asleep' : 'Naps and bedtime', 'sun', naps]];
+    const others = [st === 1 && ['chg:Sleep:d:crying', 'heart', 'Crying a lot', 'What helps, and when it eases'], ['chg:Sleep:d:yoursleep', 'heart', 'Getting more sleep yourself', 'Shifts, safe night feeds, and you'], ['chg:Sleep:d:away', 'plane', 'Traveling, or the clocks change', 'Keeping sleep on track']].filter(Boolean);
+    const body = `<div class="ssw-cols">${cols.map(([g, tone, xs]) => `<section class="is-${tone}"><em>${F(g)}</em>${xs.map(([to, t, sub]) => `<button onclick="${go(to)}"><span><b>${F(t)}</b><small>${F(sub)}</small></span></button>`).join('')}</section>`).join('')}</div>`
+      + `<h2 class="hub-h2">${F('Other worries')}</h2><div class="hub-list">${others.map(x => row(...x)).join('')}</div>`
       + T().calls(Object.assign({ ped: 'sleep changes come with ' + fever() + ', poor feeding or pain, or {s} {snore|snores} loudly or {have|has} long pauses in breathing.' }, CALL911));
-    return H().detail('Sleep', 'Sleep challenges', 'What’s keeping {o} up?', 'Pick what you’re noticing. Most of it is common, and fixable.', body, 'moon');
+    return H().detail('Sleep', 'Sleep challenges', 'What’s keeping {o} up?', 'Find what you’re seeing, then the right next step.', body, 'moon');
   }
   function shortNapPage() {
     const mo = m(), early = mo < 6, three = mo >= 4 && mo < 9 && answers.twoNaps !== 'Yes', start = 1;
