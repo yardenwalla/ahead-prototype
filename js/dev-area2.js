@@ -43,6 +43,8 @@
     if (head && hero) { head.classList.add('dv2-hero'); const h1 = head.querySelector('h1'), lead = head.querySelector('.hub-lead'), art0 = head.querySelector('.dev-area-head-art');
       if (art0) art0.remove(); if (h1) h1.innerHTML = hb(F(hero.t)); if (lead) lead.innerHTML = hb(F(hero.l));
       head.insertAdjacentHTML('beforeend', `<img class="dv2-hero-ph" src="assets/dev/ms/${hero.img}.jpg?v=1" alt="">`); }
+    // Try this together (Yarden's mockup): heading, title and line in one column, the photo on the right at full height.
+    page.querySelectorAll('.dev-try').forEach(tr => { const hd = tr.querySelector('.hub-card-head'), cp = tr.querySelector('.hub-row-copy'); if (hd && cp) cp.prepend(hd); });
     // All milestones in one card, with dividers.
     const ticks = page.querySelector('.hub-ticks'); if (ticks) ticks.classList.add('dv2-list');
     // The big question: the "not yet" answer as a callout; the bar is dropped (the steps already show the order).

@@ -100,3 +100,21 @@ html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b{font-si
 #main .dev-area-page.dv2 .dev-try .hub-card-head{max-width:none;margin-bottom:10px}
 #main .dev-area-page.dv2 .dev-try .dev-try-row{grid-template-columns:1fr 140px}
 #main .dev-area-page.dv2 .dev-try .dev-idea-art{width:140px;height:100px;margin-top:0}
+/* v3: closer to the mockup */
+#main .dev-area-page.dv2 .dev-try{padding:14px 14px 14px 18px}
+#main .dev-area-page.dv2 .dev-try .dev-try-row{grid-template-columns:1fr 44%;gap:12px;align-items:center}
+#main .dev-area-page.dv2 .dev-try .dev-idea-art{width:100%;height:124px;margin:0}
+#main .dev-area-page.dv2 .dev-try .hub-row-copy .hub-card-head{margin:0 0 10px;display:flex;align-items:center;gap:6px}
+#main .dev-area-page.dv2 .dev-try .hub-card-head::before{width:20px;height:16px;transform:rotate(-20deg) translateY(-2px)}
+html body #main .dev-area-page.dv2 .dev-try .hub-card-head b{font-size:17px!important;line-height:1.2;white-space:nowrap}
+html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b:not(.hub-card-head b){font-size:15px!important}
+#main .dev-area-page.dv2 .dev-try .hub-row-copy small{font-size:13px;margin-top:3px}
+#main .dev-area-page.dv2 .dev-bigq .hub-card-head b{font-size:19px}
+#main .dev-area-page.dv2 .dev-bigsteps-lead{font-size:13.5px;color:#4d4955;margin:2px 0 12px}
+#main .dev-area-page.dv2 .dev-bigsteps{gap:16px}
+#main .dev-area-page.dv2 .dev-bigsteps figure:not(:last-child)::after{right:-13px;font-size:14px}
+#main .dev-area-page.dv2 .dev-bigsteps img{aspect-ratio:4/3;border-radius:10px}
+#main .dev-area-page.dv2 .dev-bigsteps b{font-size:11px;padding:3px 8px;margin-top:7px}
+#main .dev-area-page.dv2 .dev-bigsteps small{font-size:11px;line-height:1.3;color:#5e5a66}
+#main .dev-area-page.dv2 .dev-bigq .dv2-note{font-size:13.5px;line-height:1.4;padding:10px 12px;background:#efedfb;margin-top:12px}
+#main .dev-area-page.dv2 .dev-bigq .dv2-note::before{width:18px;height:18px;font-size:11px;line-height:16px;border-color:#5b5bb0;color:#5b5bb0}
