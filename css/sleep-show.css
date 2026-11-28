@@ -665,3 +665,21 @@
 #main .ssw-cols small{display:block;font-size:12.5px;color:#5e5a66;margin-top:2px;line-height:1.3}
 #main .ssw-checks li.is-link{cursor:pointer}#main .ssw-checks li.is-link em{font-style:normal;margin-left:auto;align-self:center;color:#9a95a0;font-size:20px;padding-left:8px}
 #main .ssw-checks small.ssw-more{color:#4d6a9a;font-weight:600;margin-top:4px}
+
+/* Nov 28: Safe sleep essentials (Yarden's mockup) */
+#main .ssw-ess{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+#main .ssw-ess-c{background:#fffdfa;border:1px solid #ece7e2;border-radius:18px;padding:12px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic ph" "tx tx";gap:10px;align-items:start}
+#main .ssw-ess-ic{grid-area:ic;width:36px;height:36px}
+#main .ssw-ess-ic svg{width:100%;height:100%}
+#main .ssw-ess-ph{grid-area:ph;justify-self:end;width:76px;height:64px;object-fit:cover;border-radius:12px}
+#main .ssw-ess-tx{grid-area:tx}
+#main .ssw-ess-tx b{display:block;font-size:15px;line-height:1.25;color:#2b2733;margin-bottom:3px}
+#main .ssw-ess-tx small{display:block;font-size:13px;line-height:1.4;color:#5e5a66}
+#main .ssw-ess-c.is-wide{grid-column:1/-1;grid-template-columns:auto 1fr 104px;grid-template-areas:"ic tx ph";align-items:center}
+#main .ssw-ess-c.is-wide .ssw-ess-ph{width:104px;height:80px}
+#main .ssw-ess-link{all:unset;cursor:pointer;display:inline-block;margin-top:6px;font-size:13.5px;font-weight:600;color:#3f63a8}
+#main .ssw-ess-ic{border-radius:50%;padding:8px;box-sizing:border-box;width:40px;height:40px}
+#main .ssw-ess-c:nth-child(6n+1) .ssw-ess-ic{background:#e6f1ea}#main .ssw-ess-c:nth-child(6n+2) .ssw-ess-ic{background:#e7edf8}
+#main .ssw-ess-c:nth-child(6n+3) .ssw-ess-ic{background:#fbf1d9}#main .ssw-ess-c:nth-child(6n+4) .ssw-ess-ic{background:#fbe9e0}
+#main .ssw-ess-c:nth-child(6n+5) .ssw-ess-ic{background:#efedf8}#main .ssw-ess-c:nth-child(6n+6) .ssw-ess-ic{background:#fbe4ec}
+#main .ssw-ess .ssw-ess-c button.ssw-ess-link{color:#3f63a8}

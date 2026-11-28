@@ -308,11 +308,8 @@
     // Doulas and help with recovery belong to the first weeks. From 4 months, the same page is about care for the baby.
     // Nov 28 (Yarden): nothing in a stage waits for a later month. Every kind of help shows from the start, the doula marked for the first months.
     if (id === 'help') { return sub('help', 'Help now and then', 'Extra help at home', 'Help at home isn’t only for when you go back to work.',
-      picSteps('Kinds of help', [
-        ['heart', 'A postpartum doula', 'Help with recovery, feeding, and adjusting to life with a baby.'],
-        ['moon', 'A night nanny', 'Overnight care so you can get more rest.'],
-        ['home', 'Family and friends', 'Meals, errands, or an extra pair of hands.'],
-        ['clock', 'A babysitter', 'A few hours to rest, work, or get out.', go('sitter')]])
+      // Nov 28 (Yarden): photos back, short decision-oriented lines. The babysitter tile opens the 2-step sitter guide.
+      `<h2 class="hub-h2">${F('Kinds of help')}</h2>` + H().TPLB.photoGrid([['childcare/help-doula', 'A postpartum doula', 'Help with recovery and feeding'], ['childcare/help-night', 'A night nanny', 'Overnight care, so you can rest'], ['childcare/help-family', 'Family and friends', 'Meals, errands or an extra pair of hands'], ['childcare/help-sitter', 'A babysitter ›', 'A few hours to rest, work or get out']]).replace('ph-grid', 'ph-grid cc-ph4').replace(/<figure>(?![\s\S]*<figure>)/, `<figure role="button" style="cursor:pointer" onclick="${go('sitter')}">`)
       + peek('Where to look', [['smile', 'Other parents', 'Ask who helped them, and what it was like'], ['steth', 'Your hospital or pediatrician’s office', 'Many keep lists of local doulas, nannies and sitters'], ['eye', 'Directories and agencies', 'Search for doulas, nannies or sitters near you']])
       + good([['coin', 'Insurance may cover a doula', 'Some insurance and some state health plans cover doula care. Ask yours.'], ['notepad', 'Book a few weeks ahead', 'Doulas and night nannies often fill up.']]), 'star'); }
     return null;
