@@ -123,3 +123,9 @@ html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b:not(.hu
 #main .dev-area-page.dv2 .dev-try .hub-card-head::before{display:none}
 #main .dv2-marks{width:22px;height:18px;flex:none;fill:none;stroke:#6f9e57;stroke-width:2.4;stroke-linecap:round;transform:rotate(-10deg) translateY(-4px)}
 #main .dv2-marks{width:28px;height:23px;stroke-width:2.8}
+/* v5 (Yarden): soft corner waves, cropped by the card like the mockup, and burst marks that point away from the heading */
+#main .dev-area-page.dv2 .dev-bigq::before{display:block;content:"";position:absolute;top:0;right:0;width:150px;height:74px;border-radius:0;transform:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 74'%3E%3Cpath d='M0 0H150V74C128 74 118 52 96 40C72 27 44 30 26 18C14 10 6 4 0 0Z' fill='%23ece6fa'/%3E%3C/svg%3E") no-repeat top right/100% 100%}
+#main .dev-area-page.dv2 .dev-try::after{display:block;content:"";position:absolute;left:0;bottom:0;top:auto;width:120px;height:52px;border-radius:0;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 52'%3E%3Cpath d='M0 0C10 8 22 22 40 30C62 40 92 38 120 52H0Z' fill='%23d6e6cb'/%3E%3C/svg%3E") no-repeat bottom left/100% 100%}
+#main .dv2-marks{width:26px;height:24px;stroke-width:2.6;transform:translate(-2px,-9px)}
+#main .dev-area-page.dv2 .dev-try .hub-row-copy .hub-card-head{gap:4px;margin-top:4px}
+#main .dev-area-page.dv2 .dev-try::after{width:96px;height:40px}
