@@ -6,7 +6,11 @@
   const LABEL = { Social: 'Social', Talking: 'Talking', Thinking: 'Thinking', Movement: 'Movement' };
   const ICON = { Social: 'smile', Talking: 'chat', Thinking: 'idea', Movement: 'sit' };
   const art = (n) => (typeof hubArt === 'function' ? hubArt(n, 'Development') : '');
-  const thumb = (key, title, small) => { const t = window.devThumb && devThumb(key); if (!t) return '';
+  // Nov 28 (Yarden): Ahead's own photo as each milestone's picture, so every row looks the same. Tapping still opens the CDC photo or video.
+  const OWN_THUMB = {"Settles with your voice or touch": "m2-settles", "Looks at your face": "m2-face", "Seems glad to see you": "m2-glad", "Smiles back at you": "m2-smiles", "Makes sounds beyond crying": "m2-sounds", "Responds to loud sounds": "m2-startle", "Watches you move": "m2-watches", "Looks at a toy for a few seconds": "m2-toy", "Lifts head during tummy time": "m2-head", "Moves both arms and legs": "m2-armslegs", "Briefly opens hands": "m2-hands", "Smiles to get your attention": "m4-smiles-first", "Chuckles during play": "m4-chuckles", "Uses sounds or movement to keep your attention": "m4-attention", "Coos": "m4-coos", "Makes sounds back to you": "m4-sounds-back", "Turns toward your voice": "m4-turns", "Opens for breast or bottle when hungry": "m4-hungry", "Studies their hands": "m4-hands", "Keeps head steady while held": "m4-head-steady", "Holds a toy placed in their hand": "m4-holds-toy", "Swipes at toys": "m4-swipes", "Brings hands to mouth": "m4-hands-mouth"};
+  let OWN_BY_KEY = null;
+  const ownThumb = key => { if (!OWN_BY_KEY && typeof journeySkillKey === 'function') { OWN_BY_KEY = {}; Object.keys(OWN_THUMB).forEach(l => { OWN_BY_KEY[journeySkillKey(l)] = OWN_THUMB[l]; }); } return OWN_BY_KEY && OWN_BY_KEY[key]; };
+  const thumb = (key, title, small) => { const own = ownThumb(key), cdc = window.devThumb && devThumb(key), t = own ? { src: `assets/dev/ms/${own}.jpg?v=1`, video: !!(cdc && cdc.video) } : cdc; if (!t) return '';
     return `<button class="dv2-thumb${small ? ' is-small' : ''}" aria-label="${F('See what it looks like')}" data-title="${(title || '').replace(/"/g, '&quot;')}" onclick="dv2Open(this,'${key}')"><img src="${t.src}" alt="" loading="lazy"${t.pos != null ? ` style="object-position:50% ${t.pos}%"` : ''}>${t.video ? '<i class="dv2-play" aria-hidden="true"></i>' : ''}</button>`; };
   // Tapping the picture opens the photo or video under the row (the same media as before).
   window.dv2Open = function (btn, key) {
