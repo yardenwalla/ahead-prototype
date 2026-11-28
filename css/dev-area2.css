@@ -129,23 +129,18 @@ html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b:not(.hu
 #main .dv2-marks{width:26px;height:24px;stroke-width:2.6;transform:translate(-2px,-9px)}
 #main .dev-area-page.dv2 .dev-try .hub-row-copy .hub-card-head{gap:4px;margin-top:4px}
 #main .dev-area-page.dv2 .dev-try::after{width:96px;height:40px}
-/* Nov 28 (Yarden's inspiration): Going abroad — one tick-off card, a What to pack row, and a green tip */
-#main .oa-chk{background:#fffdfa;border:1px solid #ece7e2;border-radius:20px;padding:2px 16px;margin:0 0 12px}
-#main .oa-chk-r{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:14px;align-items:flex-start;padding:14px 0}
-#main .oa-chk-r + .oa-chk-r{border-top:1px solid #ece7e2}
-#main .oa-chk-r i{flex:none;width:22px;height:22px;border-radius:6px;border:1.8px solid #b9a89c;margin-top:1px;display:grid;place-items:center}
-#main .oa-chk-r.is-on i{background:#8a4b2c;border-color:#8a4b2c}
-#main .oa-chk-r.is-on i::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-#main .oa-chk-r b{display:block;font-size:15.5px;color:#2b2733}
+/* Nov 28 (Yarden): checklists match Safety's — icon, title and one short line, round tick on the right, one card */
+#main .oa-chk{background:#fffdfa;border:1px solid #ece7e2;border-radius:22px;overflow:hidden;margin:0 0 12px}
+#main .oa-chk-r{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:12px;align-items:center;padding:14px 16px}
+#main .oa-chk-r + .oa-chk-r{border-top:1px solid #f1eadf}
+#main .oa-chk-r .hub-dot{flex:none}
+#main .oa-chk-tx{flex:1;min-width:0}
+#main .oa-chk-r em{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a0583a;margin-bottom:2px}
+#main .oa-chk-r b{display:block;font-size:15.5px;font-weight:600;color:#2b2733;line-height:1.3}
 #main .oa-chk-r small{display:block;font-size:13.5px;line-height:1.4;color:#6b6672;margin-top:2px}
+#main .oa-chk-r > i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #e2b9a2;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:transparent;margin-left:8px}
+#main .oa-chk-r.is-on > i{background:#8a4b2c;border-color:#8a4b2c;color:#fff}
 #main .oa-chk-r.is-on b{color:#8a7f78}
-#main .oa-packlist summary > span:not(.hub-dot){display:flex;flex-direction:column;flex:1}
-#main .oa-packlist summary small{font-size:13px;color:#6b6672;font-weight:400;margin-top:1px}
-#main .oa-tip{display:flex;gap:12px;align-items:flex-start;background:#eef4ea;border-radius:18px;padding:16px;margin:12px 0}
-#main .oa-tip > span{flex:none;width:28px;height:28px}
-#main .oa-tip > span svg{width:100%;height:100%}
-#main .oa-tip b{display:block;font-size:15.5px;color:#2b2733;margin-bottom:2px}
-#main .oa-tip p{margin:0;font-size:14px;line-height:1.45;color:#4d4955}
 #main .oa-packlist summary{display:flex!important;align-items:center;gap:14px;grid-template-columns:none}
 #main .oa-packlist summary > i{margin-left:auto;position:static!important;flex:none}
 #main .oa-packlist summary b small{display:block;font-size:13px;font-weight:400;color:#6b6672;margin-top:2px}
@@ -158,3 +153,6 @@ html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b:not(.hu
 #main .poop-tex .is-call .poop-tag{background:#f8e9e6;color:#9b3326}
 #main .poop-tex small{font-size:13px;color:#4d4955;line-height:1.35}
 #main .oa-chk-r em{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a0583a;margin-bottom:2px}
+#main .oa-away-head{display:flex;align-items:baseline;gap:10px}
+#main .oa-away-head .hub-h2{flex:1}
+#main .oa-chk-count{font-size:13px;font-weight:600;color:#8a4b2c}

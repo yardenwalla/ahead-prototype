@@ -285,15 +285,16 @@
   const ifs = (items, caption, heading = 'When things don’t go to plan') => rows(items, heading);
   const plan = (title, items, caption) => timeline(title, items, caption);
 
-  // Nov 28 (Yarden): one checklist look across Outings — square ticks on the left, rows in one card, an optional time label.
-  const chkCard = (items, isOn, tap) => `<section class="oa-chk">${items.map(([t, sub, when], i) => { const on = isOn(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap(i)}"><i aria-hidden="true"></i><span>${when ? `<em>${F(when)}</em>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></span></button>`; }).join('')}</section>`;
+  // Nov 28 (Yarden): one checklist look across the app — Safety's: icon, title, one short line, round tick on the right, rows in one card.
+  const chkHead = (title, done, total, reset) => `<div class="oa-away-head"><h2 class="hub-h2">${F(title)}</h2><span class="oa-chk-count">${F(done + ' of ' + total + ' done')}</span>${done ? `<button class="hub-link" onclick="${reset}">${F('Start over')}</button>` : ''}</div>`;
+  const chkCard = (items, isOn, tap) => `<section class="oa-chk">${items.map(([icon, t, sub, when], i) => { const on = isOn(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap(i)}"><span class="hub-dot">${hubArt(icon, CAT)}</span><span class="oa-chk-tx">${when ? `<em>${F(when)}</em>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">✓</i></button>`; }).join('')}</section>`;
   // Going abroad: the before-you-go list (Nov 28). Ticks kept on this phone.
   const ABROAD_KEY = 'ahead-abroad-2';
   const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
   // Nov 28 (Yarden): three steps; the consent rule sits in Passport and the measles reminder in Vaccines.
-  const abroadItems = m => [['Passport', 'It can take weeks. Only one parent going? Bring the other’s notarized consent, or proof of sole custody.', 'As soon as you book'],
-    ['Vaccines', m >= 12 ? 'Ask what’s recommended, and whether {s} {need|needs} a second measles shot.' : m >= 6 ? 'Ask what’s recommended, including an early measles shot. It’s advised from 6 months.' : 'Ask what’s recommended. An early measles shot is possible from 6 months.', '4–6 weeks before'],
-    ['Emergency information', 'Save local numbers, medical contacts and your insurance details.', 'Before you leave']];
+  const abroadItems = m => [['notepad', 'Passport', 'Can take weeks. One parent going? Bring notarized consent or proof of sole custody.', 'As soon as you book'],
+    ['steth', 'Vaccines', m >= 12 ? 'Ask about a second measles shot.' : 'Ask about an early measles shot, from 6 months.', '4–6 weeks before'],
+    ['home', 'Emergency info', 'Local numbers, a doctor and your insurance.', 'Before you leave']];
   window.oaAbroadTick = i => { let on = abroadOn(); on = on.includes(i) ? on.filter(x => x !== i) : on.concat(i); try { localStorage.setItem(ABROAD_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaAbroadReset = () => { try { localStorage.removeItem(ABROAD_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   // Staying away: the setup is a checklist, ticked off in each new place. Ticks are kept on this phone; "Start over" clears them.
@@ -594,7 +595,7 @@
     if (id === 'abroad') return page3('abroad', 'notepad', 'Going abroad', 'Most of the work happens before you leave.',
       phases('abroad', [
         // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
-        ['Before you go', `<div class="oa-away-head"><h2 class="hub-h2">${F('Before you go')}</h2>${abroadOn().length ? `<button class="hub-link" onclick="oaAbroadReset()">${F('Start over')}</button>` : ''}</div>`
+        ['Before you go', chkHead('Before you go', abroadOn().length, abroadItems(m).length, 'oaAbroadReset()')
           + chkCard(abroadItems(m), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
           + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>`
 ],
@@ -667,10 +668,10 @@
   window.oaCheck3Reset = () => { try { localStorage.removeItem(CHECKS_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   const checks3 = m => {
     let on = []; try { on = JSON.parse(localStorage.getItem(CHECKS_KEY)) || []; } catch (e) {}
-    const items = [['crib', 'Sleep space is clear and ready', 'A play yard or crib with only its own mattress and sheet'], ['lock', 'Cords, medicines and bags out of reach', 'Up high: yours and everyone else’s'], ['home', 'Play yard in a good spot', 'Away from the window, the heater and the lamp'], m >= 6 ? ['hand', 'Floors and furniture checked', 'Small things off the floor, outlets covered, stairs blocked'] : null].filter(Boolean);
-    return `<div class="oa-away-head"><h2 class="hub-h2">${F('Check the room')}</h2>${on.length ? `<button class="hub-link" onclick="oaCheck3Reset()">${F('Start over')}</button>` : ''}</div>`
-      + chkCard(items.map(([icon, t, sub]) => [t, sub]), i => on.includes(i), i => `oaCheck3(${i})`)
-      + `<p class="oa-psteps-note">${F(`${on.length} of ${items.length} checked`)}</p>`;
+    const items = [['crib', 'Sleep space clear', 'Only its own mattress and sheet'], ['lock', 'Cords, medicines and bags up high', 'Yours and everyone else’s'], ['home', 'Play yard in a good spot', 'Away from windows, heaters and lamps'], m >= 6 ? ['hand', 'Floors checked', 'Small things up, outlets covered, stairs blocked'] : null].filter(Boolean);
+    return chkHead('Check the room', on.length, items.length, 'oaCheck3Reset()')
+      + chkCard(items, i => on.includes(i), i => `oaCheck3(${i})`)
+      ;
   };
   const REST_PINS = [];
   const h3note = t => `<p class="oa-psteps-note">${F(t)}</p>`;
