@@ -285,10 +285,12 @@
   const ifs = (items, caption, heading = 'When things don’t go to plan') => rows(items, heading);
   const plan = (title, items, caption) => timeline(title, items, caption);
 
+  // Nov 28 (Yarden): one checklist look across Outings — square ticks on the left, rows in one card, an optional time label.
+  const chkCard = (items, isOn, tap) => `<section class="oa-chk">${items.map(([t, sub, when], i) => { const on = isOn(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap(i)}"><i aria-hidden="true"></i><span>${when ? `<em>${F(when)}</em>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></span></button>`; }).join('')}</section>`;
   // Going abroad: the before-you-go list (Nov 28). Ticks kept on this phone.
   const ABROAD_KEY = 'ahead-abroad';
   const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
-  const abroadItems = () => [['Passport', 'Apply as soon as you book. It can take weeks.', 'notepad'], ['Passport appointment', 'Only one parent going? Bring the other’s notarized consent.', 'chat'], ['Check vaccines', '4–6 weeks before, ask what’s recommended for where you’re going.', 'steth'], ['Save key info', 'The local emergency number, a doctor there, and your insurance details.', 'home']];
+  const abroadItems = () => [['Passport', 'It can take weeks.', 'As soon as you book'], ['Passport appointment', 'Only one parent going? Bring the other’s notarized consent.', 'As soon as you book'], ['Check vaccines', 'Ask what’s recommended for where you’re going.', '4–6 weeks before'], ['Save key info', 'The local emergency number, a doctor there, and your insurance details.', 'Before you leave']];
   window.oaAbroadTick = i => { let on = abroadOn(); on = on.includes(i) ? on.filter(x => x !== i) : on.concat(i); try { localStorage.setItem(ABROAD_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaAbroadReset = () => { try { localStorage.removeItem(ABROAD_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   // Staying away: the setup is a checklist, ticked off in each new place. Ticks are kept on this phone; "Start over" clears them.
@@ -590,9 +592,9 @@
       phases('abroad', [
         // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
         ['Before you go', `<div class="oa-away-head"><h2 class="hub-h2">${F('Before you go')}</h2>${abroadOn().length ? `<button class="hub-link" onclick="oaAbroadReset()">${F('Start over')}</button>` : ''}</div>`
-          + `<section class="oa-chk">${abroadItems().map(([t, sub], i) => { const on = abroadOn().includes(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="oaAbroadTick(${i})"><i aria-hidden="true"></i><span><b>${F(t)}</b><small>${F(sub)}</small></span></button>`; }).join('')}</section>`
+          + chkCard(abroadItems(), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
           + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>`
-          + `<section class="oa-tip"><span>${hubArt('idea', CAT)}</span><div><b>${F('Tip')}</b><p>${F(m >= 12 ? 'Ask whether {s} {need|needs} a second measles shot before you travel.' : 'Ask your pediatrician about an early measles shot if you’re traveling before {s’s} 12 months. It’s recommended from 6 months.')}</p></div></section>`],
+          + one3(m >= 12 ? 'Ask whether {s} {need|needs} a second measles shot before you travel.' : 'Traveling before {s’s} 12 months? Ask about an early measles shot. It’s recommended from 6 months.')],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],
         ['While you’re there', plainRows([['cup', 'Your drinks', 'No ice. It’s often made with tap water.'], eats() ? ['bowl', 'Food', 'Cooked, or fruit you peel'] : null, ['bottle', 'A tummy bug', 'Keep feeding. Babies dry out faster than adults do.']])
@@ -664,7 +666,7 @@
     let on = []; try { on = JSON.parse(localStorage.getItem(CHECKS_KEY)) || []; } catch (e) {}
     const items = [['crib', 'Sleep space is clear and ready', 'A play yard or crib with only its own mattress and sheet'], ['lock', 'Cords, medicines and bags out of reach', 'Up high: yours and everyone else’s'], ['home', 'Play yard in a good spot', 'Away from the window, the heater and the lamp'], m >= 6 ? ['hand', 'Floors and furniture checked', 'Small things off the floor, outlets covered, stairs blocked'] : null].filter(Boolean);
     return `<div class="oa-away-head"><h2 class="hub-h2">${F('Check the room')}</h2>${on.length ? `<button class="hub-link" onclick="oaCheck3Reset()">${F('Start over')}</button>` : ''}</div>`
-      + `<div class="hub-list oa3-checks">${items.map(([icon, t, sub], i) => `<button class="hub-row${on.includes(i) ? ' is-on' : ''}" aria-pressed="${on.includes(i)}" onclick="oaCheck3(${i})"><span class="hub-dot">${hubArt(icon, CAT)}</span><span class="hub-row-copy"><b>${F(t)}</b><small>${F(sub)}</small></span><i class="oa3-tick" aria-hidden="true">✓</i></button>`).join('')}</div>`
+      + chkCard(items.map(([icon, t, sub]) => [t, sub]), i => on.includes(i), i => `oaCheck3(${i})`)
       + `<p class="oa-psteps-note">${F(`${on.length} of ${items.length} checked`)}</p>`;
   };
   const REST_PINS = [];
