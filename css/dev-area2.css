@@ -58,3 +58,11 @@
 #main .dev-area-page.dv2 .dev-try .dev-idea-art img{width:100%;height:100%;object-fit:cover}
 #main .dev-area-page.dv2 .dev-try .hub-row-copy{order:1}
 #main .dev-area-page.dv2 .dev-try .hub-chev{order:3}
+/* Nov 28 (Yarden): the big-question steps, compact like her inspiration — no arrows or pills, shorter photos, one-line captions */
+#main .dev-area-page.dv2 .dev-bigsteps-lead{margin:2px 0 10px;font-size:14px}
+#main .dev-area-page.dv2 .dev-bigsteps{gap:8px;margin:0 0 4px}
+#main .dev-area-page.dv2 .dev-bigsteps figure::after{display:none}
+#main .dev-area-page.dv2 .dev-bigsteps img{aspect-ratio:5/4;border-radius:12px;box-shadow:none}
+#main .dev-area-page.dv2 .dev-bigsteps b{margin-top:6px;background:none;padding:0;border:0;box-shadow:none;font-size:13px;color:var(--area-ink,#4a3d63);white-space:normal}
+#main .dev-area-page.dv2 .dev-bigsteps small{margin-top:1px;font-size:11.5px;line-height:1.3;color:#6b6672}
+#main .dev-area-page.dv2 .dev-bigq .dv2-note{margin-top:12px;padding:10px 12px;font-size:14px}
