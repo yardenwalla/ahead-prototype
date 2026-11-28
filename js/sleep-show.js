@@ -301,8 +301,8 @@
     const row = (to, ic, t, sub) => H().row({ cat: 'Sleep', icon: ic, title: t, sub, onclick: go(to) });
     const other = roughOther(mo, used);
     const body = `<div class="ssw-ch-grid">${four.map(x => tile(...x)).join('')}</div>`
-      + `<div class="hub-list">${row('chg:Sleep:d:yoursleep', 'heart', 'Getting more sleep yourself', 'Shifts, safe night feeds, and you')}${other.length ? row('chg:Sleep:d:hiccups', 'moon', 'Other sleep hiccups', mo < 3 ? 'Bedtime, travel and more' : 'Skipped or late naps, early mornings and more') : ''}</div>`
-      + T().calls(Object.assign({ ped: 'sleep changes come with ' + fever() + ', poor feeding or pain, or {s} {snore|snores} loudly or {have|has} long pauses in breathing.' }, CALL911));
+      + `<div class="hub-list">${other.length ? row('chg:Sleep:d:hiccups', 'moon', 'Other sleep hiccups', mo < 3 ? 'Bedtime, travel and more' : 'Skipped or late naps, early mornings and more') : ''}</div>`
+      + T().calls(Object.assign({ ped: 'a fever, pain or poor feeding, or loud snoring with pauses in breathing.' }, CALL911));
     return H().detail('Sleep', 'Sleep challenges', 'What’s keeping {o} up?', 'Pick what you’re noticing. Most of it is common, and fixable.', body, 'moon');
   }
   function hiccupsPage() {
