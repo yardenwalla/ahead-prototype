@@ -279,48 +279,37 @@
       helps: [['moon', 'Before 6 am', 'Dark, quiet and brief'], ['home', 'Blackout curtains', 'Light wakes babies early'], ['clock', 'Earlier bedtime', '15–30 minutes, for a week']] }) };
   function hiccupPage(k) { const h = HICCUP[k] ? HICCUP[k]() : HICCUP.bedtime(); return H().tplPage('Sleep', Object.assign({ type: 'check', label: 'Sleep challenges', art: 'moon', calls: { ped: 'sleep changes come with ' + fever() + ', poor feeding or pain.' } }, h)); }
   // The hub: what's keeping her up? Four tiles for this age, one row, everything else folded.
+  // Nov 28 (Yarden): the Before, with 'Other sleep hiccups' as its own page behind a clear row.
+  function roughOther(mo, used) {
+    return [mo >= 3 && ['chg:Sleep:d:naphelp:skip', 'sun', 'A nap didn’t happen', 'Usually, an earlier bedtime'], mo >= 3 && ['chg:Sleep:d:naphelp:late', 'clock', 'A nap running close to bedtime', 'Let {o} sleep, or wake {o}?'], mo >= 3 && mo < 6 && ['chg:Sleep:d:regress', 'moon', 'Was sleeping better', 'The 4-month sleep regression'], mo >= 8 && ['chg:Sleep:d:nightwake', 'moon', 'Standing in the crib', 'Or missing you at night'], mo >= 3 && ['chg:Sleep:d:hiccup:soon', 'clock', 'Up soon after bedtime', 'Often overtired'], mo >= 6 && ['chg:Sleep:d:hiccup:split', 'sunrise', 'Awake for an hour at night', 'Look at the day'],
+      mo >= 2 && ['chg:Sleep:d:hiccup:bedtime', 'book', 'Fighting bedtime', 'Usually the timing'], mo >= 4 && ['chg:Sleep:d:hiccup:early', 'sunrise', 'Up too early', 'Before 6 am'],
+      mo < 3 && ['chg:Sleep:d:crying', 'heart', 'Crying a lot', 'What helps, and when it eases'], mo >= 8 && ['chg:Sleep:d:nightwake', 'moon', 'Night waking comes back', 'New skills, missing you'],
+      ['chg:Sleep:d:away', 'plane', 'Traveling, or the clocks change', 'Keeping sleep on track']].filter(x => x && !used.includes(x[0]));
+  }
   function roughPage() {
     const mo = m();
-    // Nov 28 (Yarden): the list follows the Sleep stage, not the month, so nothing new appears partway through a stage.
-    const sn = stageNow(), st = sn >= 0 ? sn : mo < 1.4 ? 0 : mo < 5 ? 1 : mo < 7 ? 2 : 3;
     const tile = (to, ic, t, sub, tone) => `<button class="ssw-ch-tile is-${tone}" onclick="${go(to)}"><span class="ssw-ch-ic">${H().art(ic, 'Sleep')}</span><b>${F(t)}</b><small>${F(sub)}</small></button>`;
-    const W = ['chg:Sleep:d:wakes', 'moon', st < 2 ? 'Waking at night' : 'Waking often', st < 2 ? 'To feed, or something else' : 'Every hour or two', 'night'],
+    const W = ['chg:Sleep:d:wakes', 'moon', mo < 3 ? 'Waking at night' : 'Waking often', mo < 3 ? 'To feed, or something else' : 'Every hour or two', 'night'],
       N = ['chg:Sleep:d:shortnap', 'sun', 'A short nap', 'The rest of the day shifts', 'naps'], FN = ['chg:Sleep:d:naphelp:fight', 'crib', 'Fighting a nap', 'Crying instead of sleeping', 'bed'],
-      P = ['chg:Sleep:d:props', 'heart', st < 2 ? 'Only falls asleep on you' : 'Needs bouncing to sleep', st < 2 ? 'Wakes in the crib' : 'Or rocking, or a feed', 'soothe'],
+      P = ['chg:Sleep:d:props', 'heart', mo < 4 ? 'Only falls asleep on you' : 'Needs help falling asleep', mo < 4 ? 'Wakes when set down' : 'Rocking, feeding or holding', 'bed'],
       C = ['chg:Sleep:d:crying', 'heart', 'Crying a lot', 'Hard to settle in the evening', 'bed'],
-      R = ['chg:Sleep:d:regress', 'moon', 'Was sleeping better', 'The 4-month sleep regression', 'safe'];
-    const four = st === 0 ? [W, P, C, ['chg:Sleep:d:daynight', 'sunrise', 'Days and nights mixed', 'Awake when you’re not', 'naps']] : st === 1 ? [W, P, N, R] : [W, N, FN, P];
+      E = ['chg:Sleep:d:hiccup:early', 'sunrise', 'Up too early', 'Before 6 am', 'safe'],
+      R = ['chg:Sleep:d:regress', 'moon', 'Was sleeping better', 'The 4-month sleep regression', 'safe'],
+      S = ['chg:Sleep:d:nightwake', 'moon', 'Standing in the crib', 'Or missing you at night', 'safe'];
+    P[4] = 'soothe'; const four = mo < 3 ? [W, P, C, ['chg:Sleep:d:daynight', 'sunrise', 'Days and nights mixed', 'Awake when you’re not', 'naps']] : [W, N, FN, P];
     const used = four.map(x => x[0]);
     const row = (to, ic, t, sub) => H().row({ cat: 'Sleep', icon: ic, title: t, sub, onclick: go(to) });
-    const other = [st <= 1 && ['chg:Sleep:d:crying', 'heart', 'Crying a lot', 'What helps, and when it eases'], st === 1 && ['chg:Sleep:d:daynight', 'sunrise', 'Days and nights mixed', 'Bright days, dim nights'],
-      st >= 1 && ['chg:Sleep:d:naphelp:skip', 'sun', 'A nap didn’t happen', 'Usually, an earlier bedtime'], st >= 1 && ['chg:Sleep:d:naphelp:late', 'clock', 'A nap running close to bedtime', 'Let her sleep, or wake her?'],
-      st === 2 && ['chg:Sleep:d:regress', 'moon', 'Was sleeping better', 'The 4-month sleep regression'], st >= 1 && ['chg:Sleep:d:hiccup:soon', 'clock', 'Up soon after bedtime', 'Often overtired'], st >= 2 && ['chg:Sleep:d:hiccup:split', 'sunrise', 'Awake for an hour at night', 'Look at the day'],
-      st >= 1 && ['chg:Sleep:d:hiccup:bedtime', 'book', 'Fighting bedtime', 'Usually the timing'], st >= 1 && ['chg:Sleep:d:hiccup:early', 'sunrise', 'Up too early', 'Before 6 am'],
-      st === 3 && ['chg:Sleep:d:nightwake', 'moon', 'Night waking comes back', 'New skills, missing you'],
-      ['chg:Sleep:d:away', 'plane', 'Traveling, or the clocks change', 'Keeping sleep on track']].filter(x => x && !used.includes(x[0]));
-    // Nov 28 (Yarden): the same two-column layout as Feeding challenges, with everything in view (no "Other sleep hiccups" drawer).
-    const c = (to, t, sub) => [to, t, sub], D = 'chg:Sleep:d:';
-    // Nov 28 (Yarden): day and night, so the two headers never overlap. Bedtime sits with the night.
-    const night = [c(W[0], W[2], st < 2 ? 'To feed, or more' : 'Every hour or two'),
-      st >= 1 && st <= 2 && c(D + 'regress', 'Sleeping worse', 'The 4-month regression'),
-      st === 3 && c(D + 'nightwake', 'Waking again', 'Standing, or missing you'),
-      st === 0 && c(D + 'crying', 'Crying a lot', 'Evenings are hard'),
-      st >= 1 && c(D + 'hiccup:bedtime', 'Fighting bedtime', 'Usually the timing'),
-      st >= 1 && c(D + 'hiccup:soon', 'Up after bedtime', 'Often overtired'),
-      st >= 2 && c(D + 'hiccup:split', 'Up for an hour', 'Look at the day'),
-      st >= 1 && c(D + 'hiccup:early', 'Up too early', 'Before 6 am')].filter(Boolean);
-    const naps = [c(P[0], st < 2 ? 'Held to sleep' : 'Needs bouncing', st < 2 ? 'Wakes in the crib' : 'Or rocking, or a feed'),
-      st <= 1 && c(D + 'daynight', 'Days and nights', 'Mixed up, for now'),
-      st >= 1 && c(D + 'shortnap', 'A short nap', 'The day shifts'),
-      st >= 1 && c(D + 'naphelp:fight', 'Fighting a nap', 'Crying, not sleeping'),
-      st >= 1 && c(D + 'naphelp:skip', 'A skipped nap', 'Move bedtime earlier'),
-      st >= 1 && c(D + 'naphelp:late', 'A late nap', 'Wake, or let it run?')].filter(Boolean);
-    const cols = [['During the day', 'sun', naps], ['At night', 'lav', night]];
-    const others = [st === 1 && ['chg:Sleep:d:crying', 'heart', 'Crying a lot', 'What helps, and when it eases'], ['chg:Sleep:d:yoursleep', 'heart', 'Getting more sleep yourself', 'Shifts, safe night feeds, and you'], ['chg:Sleep:d:away', 'plane', 'Traveling, or the clocks change', 'Keeping sleep on track']].filter(Boolean);
-    const body = `<div class="ssw-cols">${cols.map(([g, tone, xs]) => `<section class="is-${tone}"><em>${F(g)}</em>${xs.map(([to, t, sub]) => `<button onclick="${go(to)}"><span><b>${F(t)}</b><small>${F(sub)}</small></span></button>`).join('')}</section>`).join('')}</div>`
-      + `<h2 class="hub-h2">${F('Other worries')}</h2><div class="hub-list">${others.map(x => row(...x)).join('')}</div>`
+    const other = roughOther(mo, used);
+    const body = `<div class="ssw-ch-grid">${four.map(x => tile(...x)).join('')}</div>`
+      + `<div class="hub-list">${row('chg:Sleep:d:yoursleep', 'heart', 'Getting more sleep yourself', 'Shifts, safe night feeds, and you')}${other.length ? row('chg:Sleep:d:hiccups', 'moon', 'Other sleep hiccups', mo < 3 ? 'Bedtime, travel and more' : 'Skipped or late naps, early mornings and more') : ''}</div>`
       + T().calls(Object.assign({ ped: 'sleep changes come with ' + fever() + ', poor feeding or pain, or {s} {snore|snores} loudly or {have|has} long pauses in breathing.' }, CALL911));
     return H().detail('Sleep', 'Sleep challenges', 'What’s keeping {o} up?', 'Pick what you’re noticing. Most of it is common, and fixable.', body, 'moon');
+  }
+  function hiccupsPage() {
+    const mo = m();
+    const used = mo < 3 ? ['chg:Sleep:d:wakes', 'chg:Sleep:d:props', 'chg:Sleep:d:crying', 'chg:Sleep:d:daynight'] : ['chg:Sleep:d:wakes', 'chg:Sleep:d:shortnap', 'chg:Sleep:d:naphelp:fight', 'chg:Sleep:d:props'];
+    const row = (to, ic, t, sub) => H().row({ cat: 'Sleep', icon: ic, title: t, sub, onclick: go(to) });
+    return H().detail('Sleep', 'Sleep challenges', 'Other sleep hiccups', 'Smaller bumps that come and go.', `<div class="hub-list">${roughOther(mo, used).map(x => row(...x)).join('')}</div>`, 'moon');
   }
   function shortNapPage() {
     const mo = m(), early = mo < 6, three = mo >= 4 && mo < 9 && answers.twoNaps !== 'Yes', start = 1;
@@ -489,7 +478,7 @@
     const html = H().detail('Sleep', stage + (now && live ? ' · Right now' : ''), T.name, '', `<div class="ssw-topic">${inner}</div>`, T.art);
     return html.replace('<div class="hub-detail-head">', tabsHtml + '<div class="hub-detail-head ssw-topic-head">');
   }
-  const routes = { 'chg:Sleep:d:routine': routinePage, 'chg:Sleep:d:shortnap': shortNapProb, 'chg:Sleep:d:wakes': nightProb, 'chg:Sleep:d:frequent': nightProb, 'chg:Sleep:d:props': propsProb, 'chg:Sleep:d:yoursleep': yourSleepPage, 'chg:Sleep:d:rough': roughPage, 'chg:Sleep:d:safegrow': safeGrowPage };
+  const routes = { 'chg:Sleep:d:routine': routinePage, 'chg:Sleep:d:shortnap': shortNapProb, 'chg:Sleep:d:wakes': nightProb, 'chg:Sleep:d:frequent': nightProb, 'chg:Sleep:d:props': propsProb, 'chg:Sleep:d:yoursleep': yourSleepPage, 'chg:Sleep:d:rough': roughPage, 'chg:Sleep:d:hiccups': hiccupsPage, 'chg:Sleep:d:safegrow': safeGrowPage };
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) { const nk = /^chg:Sleep:d:naphelp(?::(\w+))?$/.exec(p || ''); if (nk) return ({ skip: skipProb, late: lateProb, short: shortNapProb }[nk[1]] || fightProb)(); const hk = /^chg:Sleep:d:hiccup:(\w+)$/.exec(p || ''); if (hk) return hiccupPage(hk[1]); return routes[p] ? routes[p]() : /^chg:Sleep:t:/.test(p) ? topicPage(p) : baseRoute.apply(this, arguments); };
 
@@ -703,7 +692,7 @@
       rl.remove();
     }
     const rc = main.querySelector('.hub-rough-card small, [onclick*="chg:Sleep:d:rough"] small');
-    if (rc) rc.textContent = F(m() >= 5 ? 'Waking often, fighting naps, only sleeping on you' : 'Waking often, crying, only sleeping on you');
+    if (rc) rc.textContent = F(m() >= 3 ? 'Waking often, fighting naps, only sleeping on you' : 'Waking often, crying, only sleeping on you');
     // Rough day: short naps and night waking open their own pages.
     const rough = main.querySelector('.hub-rough');
     if (once(rough, 'r')) {
