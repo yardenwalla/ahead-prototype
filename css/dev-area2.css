@@ -74,3 +74,29 @@ html body #main .dev-area-page.dv2 .dev-try .hub-row-copy b{font-size:15px;line-
 html body #main .dev-area-page.dv2 .dev-try .hub-card-head b{font-size:17px}
 html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b{font-size:15px!important;font-weight:600!important;line-height:1.3}
 html body #main .dev-area-page.dv2 .dev-try .hub-card-head b{font-size:17px!important;font-weight:700!important}
+/* Nov 28 v2 (Yarden's mockup): rolling steps with arrows and pill labels under the photos; callout with an info mark; soft corner shapes */
+#main .dev-area-page.dv2 .dev-bigq{position:relative;overflow:hidden}
+#main .dev-area-page.dv2 .dev-bigq::before{content:"";position:absolute;top:-34px;right:-30px;width:120px;height:80px;border-radius:50%;background:#efe9fb;transform:rotate(-12deg)}
+#main .dev-area-page.dv2 .dev-bigq > *{position:relative}
+#main .dev-area-page.dv2 .dev-bigsteps{gap:20px;margin:0 0 4px}
+#main .dev-area-page.dv2 .dev-bigsteps figure:not(:last-child)::after{display:block;content:"→";position:absolute;right:-16px;top:0;margin-top:calc(40% - 9px);font-size:16px;font-weight:600;color:#4a3d63}
+#main .dev-area-page.dv2 .dev-bigsteps b{margin-top:8px;display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:700;color:#2f3d7a;background:#e8ecfb;border:0;border-radius:999px;padding:4px 10px}
+#main .dev-area-page.dv2 .dev-bigsteps small{margin-top:4px;font-size:12px;color:#4d4955}
+#main .dev-area-page.dv2 .dev-bigq .dv2-note{display:flex;gap:12px;align-items:flex-start;background:#eceafb;margin-top:14px}
+#main .dev-area-page.dv2 .dev-bigq .dv2-note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #4a3d63;color:#4a3d63;font:600 12px/18px Georgia,serif;text-align:center;margin-top:1px}
+/* Try this together: accent marks, title and line on the left, a bigger photo on the right, the whole card taps through */
+#main .dev-area-page.dv2 .dev-try{position:relative;overflow:hidden;padding:16px}
+#main .dev-area-page.dv2 .dev-try::after{content:"";position:absolute;left:-26px;bottom:-30px;width:90px;height:70px;border-radius:50%;background:#dcead3}
+#main .dev-area-page.dv2 .dev-try > *{position:relative;z-index:1}
+#main .dev-area-page.dv2 .dev-try .hub-card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#main .dev-area-page.dv2 .dev-try .hub-card-head::before{content:"";width:22px;height:18px;flex:none;background:linear-gradient(#7aa860,#7aa860) 3px 8px/3px 9px no-repeat,linear-gradient(#7aa860,#7aa860) 10px 2px/3px 10px no-repeat,linear-gradient(#7aa860,#7aa860) 17px 6px/3px 9px no-repeat;border-radius:2px;transform:rotate(-18deg)}
+#main .dev-area-page.dv2 .dev-try .dev-try-row{grid-template-columns:1fr 150px}
+#main .dev-area-page.dv2 .dev-try .dev-idea-art{width:150px;height:112px;margin-top:-34px}
+#main .dev-area-page.dv2 .dev-try .hub-chev{display:none}
+html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b{font-size:16px!important}
+#main .dev-area-page.dv2 .dev-try .hub-card-head{justify-content:flex-start;max-width:calc(100% - 166px)}
+#main .dev-area-page.dv2 .dev-try::after{opacity:.7;z-index:0}
+#main .dev-area-page.dv2 .dev-bigsteps b{font-size:11.5px;padding:4px 8px}
+#main .dev-area-page.dv2 .dev-try .hub-card-head{max-width:none;margin-bottom:10px}
+#main .dev-area-page.dv2 .dev-try .dev-try-row{grid-template-columns:1fr 140px}
+#main .dev-area-page.dv2 .dev-try .dev-idea-art{width:140px;height:100px;margin-top:0}
