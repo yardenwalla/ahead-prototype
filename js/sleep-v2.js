@@ -127,7 +127,7 @@
       + rows('What helps', [['clock', 'Wait a minute or two', 'Many cries settle on their own.'], ['moon', 'Dark and quiet', 'Keep visits brief.'], ['heart', 'A feed if hungry', 'Comfort the way you always do.']])
       + note('No need to sleep train.', 'Keep doing what works, and it passes.') + foot('Ages are typical. Every baby moves at {p} own pace.')),
     'd:settle4': () => page('Bedtime', 'Try putting {o} down drowsy, once a day', 'From around 4 months, many babies can start practicing falling asleep on their own.',
-      vis('Practice, once a day', 'Often at bedtime', photos([['book.jpg', 'Your usual steps', 'Same order as always'], ['down.jpg', 'Down sleepy', 'But awake, on {p} back'], ['crib.jpg', 'Give {o} a moment', 'If {s’s} calm, give {o} a chance to settle. If {s’s} upset, help {o}.']]) + `<p class="sv2-cap is-loop">${F('No luck? Try again another day.')}</p>`)
+      vis('Practice, once a day', 'Often at bedtime', photos([['book.jpg', 'Your usual steps', 'Same order as always'], ['down.jpg', 'Down sleepy', 'But awake, on {p} back'], ['crib.jpg', 'Give {o} a moment', 'If {s’s} calm, give {o} a chance to settle. If {s’s} upset, help {o}.']]))
       + note('It’s practice, not a test.', 'Helping {o} fall asleep, with a feed, rocking or a cuddle, is still okay.') + foot('Every baby moves at {p} own pace.')),
     'd:naphelp:fight': () => page('Naps', 'Fighting a nap?', 'You can’t make a baby sleep. Aim for rest: a fair try, a short break, then try again.',
       vis('A fair try, then a break', '', photos([['nap.jpg', 'Try 20–30 min', 'In a dark, calm room'], ['sleepy.jpg', 'Take a break', 'Up for a cuddle'], ['back.jpg', 'Try again', 'Or wait for the next nap']]))
