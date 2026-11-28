@@ -288,9 +288,12 @@
   // Nov 28 (Yarden): one checklist look across Outings — square ticks on the left, rows in one card, an optional time label.
   const chkCard = (items, isOn, tap) => `<section class="oa-chk">${items.map(([t, sub, when], i) => { const on = isOn(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap(i)}"><i aria-hidden="true"></i><span>${when ? `<em>${F(when)}</em>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></span></button>`; }).join('')}</section>`;
   // Going abroad: the before-you-go list (Nov 28). Ticks kept on this phone.
-  const ABROAD_KEY = 'ahead-abroad';
+  const ABROAD_KEY = 'ahead-abroad-2';
   const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
-  const abroadItems = () => [['Passport', 'It can take weeks.', 'As soon as you book'], ['Passport appointment', 'Only one parent going? Bring the other’s notarized consent.', 'As soon as you book'], ['Check vaccines', 'Ask what’s recommended for where you’re going.', '4–6 weeks before'], ['Save key info', 'The local emergency number, a doctor there, and your insurance details.', 'Before you leave']];
+  // Nov 28 (Yarden): three steps; the consent rule sits in Passport and the measles reminder in Vaccines.
+  const abroadItems = m => [['Passport', 'It can take weeks. Only one parent going? Bring the other’s notarized consent, or proof of sole custody.', 'As soon as you book'],
+    ['Vaccines', m >= 12 ? 'Ask what’s recommended, and whether {s} {need|needs} a second measles shot.' : m >= 6 ? 'Ask what’s recommended, including an early measles shot. It’s advised from 6 months.' : 'Ask what’s recommended. An early measles shot is possible from 6 months.', '4–6 weeks before'],
+    ['Emergency information', 'Save local numbers, medical contacts and your insurance details.', 'Before you leave']];
   window.oaAbroadTick = i => { let on = abroadOn(); on = on.includes(i) ? on.filter(x => x !== i) : on.concat(i); try { localStorage.setItem(ABROAD_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaAbroadReset = () => { try { localStorage.removeItem(ABROAD_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   // Staying away: the setup is a checklist, ticked off in each new place. Ticks are kept on this phone; "Start over" clears them.
@@ -305,10 +308,10 @@
      Every line from the one-page version is kept, in the step where it's needed. */
   window.oaPhase = (id, i, jump) => { phaseView[id] = i; render(); const bar = document.querySelector('#main .oa-steps'); if (jump && bar) scrollTo(0, bar.getBoundingClientRect().top + scrollY - 70); };
   const PHASE_ICON = { Book: 'notepad', Airport: 'bag', 'On board': 'plane', Arrive: 'home', 'Before you go': 'bag', 'While you’re there': 'sun', 'When you arrive': 'home', 'Settling in': 'moon' };
-  const phases = (id, list) => {
+  const phases = (id, list, opt = {}) => {
     const ps = list.filter(Boolean), i = Math.min(phaseView[id] || 0, ps.length - 1), c = SHOW() ? PAL.gear : PAL[id];   // Nov 24: the step tabs wear the guide's peach too
     const bar = `<div class="oa-steps${SHOW() ? ' oa-tabs' : ''}" role="tablist" style="--oa-ink:${c[1]};--oa-bg:${c[0]};--oa-acc:${c[2]};--n:${ps.length}">${ps.map(([label], k, _a, icon = PHASE_ICON[label]) => `<button role="tab" aria-selected="${k === i}" class="${k === i ? 'is-on' : ''}${k < i ? ' is-done' : ''}" onclick="oaPhase('${id}',${k})"><span>${SHOW() && icon ? hubArt(icon, CAT) : k + 1}</span><b>${F(label)}</b></button>`).join('')}</div>`;
-    const next = ps[i + 1] ? H().next('Next', ps[i + 1][0], `oaPhase('${id}',${i + 1},1)`, '', '') : '';   // Nov 24: the standard Next card, not a loose link
+    const next = ps[i + 1] && !opt.noNext ? H().next('Next', ps[i + 1][0], `oaPhase('${id}',${i + 1},1)`, '', '') : '';   // Nov 24: the standard Next card, not a loose link
     return bar + ps[i][1] + next;   // no wrapper: the page's own styles expect these blocks directly on the page
   };
   const rows = (items, heading = '') => H().list(heading, items.filter(Boolean).map(([icon, title, s]) => H().row({ icon, cat: CAT, title, sub: s })));
@@ -592,13 +595,13 @@
       phases('abroad', [
         // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
         ['Before you go', `<div class="oa-away-head"><h2 class="hub-h2">${F('Before you go')}</h2>${abroadOn().length ? `<button class="hub-link" onclick="oaAbroadReset()">${F('Start over')}</button>` : ''}</div>`
-          + chkCard(abroadItems(), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
+          + chkCard(abroadItems(m), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
           + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>`
-          + one3(m >= 12 ? 'Ask whether {s} {need|needs} a second measles shot before you travel.' : 'Traveling before {s’s} 12 months? Ask about an early measles shot. It’s recommended from 6 months.')],
+],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],
         ['While you’re there', plainRows([['cup', 'Your drinks', 'No ice. It’s often made with tap water.'], eats() ? ['bowl', 'Food', 'Cooked, or fruit you peel'] : null, ['bottle', 'A tummy bug', 'Keep feeding. Babies dry out faster than adults do.']])
-          + calls(['Call a doctor', (m < 3 ? 'Fewer' : 'A fever, fewer') + ' wet diapers, a dry mouth, or diarrhea that keeps going.'], ['Get care right away', m < 3 ? 'Any fever under 3 months or in a malaria area, trouble breathing, or hard to wake.' : 'Any fever in a malaria area, trouble breathing, or hard to wake.'])]]));
+          + calls(['Call a doctor', (m < 3 ? 'Fewer' : 'A fever, fewer') + ' wet diapers, a dry mouth, or diarrhea that keeps going.'], ['Get care right away', m < 3 ? 'Any fever under 3 months or in a malaria area, trouble breathing, or hard to wake.' : 'Any fever in a malaria area, trouble breathing, or hard to wake.'])]], { noNext: true }));
 
     if (id === 'weather') {
       const view = weatherView || season();
