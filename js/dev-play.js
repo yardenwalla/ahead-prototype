@@ -82,6 +82,14 @@
     if (m) return `<figure class="dev-photo"><img src="${m.href}" alt="${title || ''}" loading="lazy"><figcaption>Photo · CDC</figcaption></figure>`;
     return '';
   };
+  // Nov 28 (Yarden): a small picture for each milestone row: Ahead's own photo, the CDC photo, or the CDC video's still.
+  window.devThumb = function (key) {
+    const m = (typeof DEV_EXAMPLE_LINKS !== 'undefined' ? DEV_EXAMPLE_LINKS : {})[key];
+    if (OWN_PHOTO[key]) return { src: `assets/dev/${OWN_PHOTO[key]}.jpg?v=2`, video: false, pos: OWN_POS[OWN_PHOTO[key]] };
+    if (m && m.type === 'video') { const id = (m.href.match(/[?&]v=([\w-]{11})/) || [])[1]; return id ? { src: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`, video: true } : null; }
+    if (m) return { src: m.href, video: false };
+    return null;
+  };
   window.devSeeIt = function (btn, key) {
     const box = btn.closest('.dev-skill').querySelector('.dev-media');
     if (!box) return;

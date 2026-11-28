@@ -1,0 +1,42 @@
+/* Nov 28: Development milestone rows with pictures (Yarden's direction) */
+#main .dv2-chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
+#main .dv2-chips button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;background:#fffdfa;border:1px solid #ece7e2;font-size:14px;font-weight:600;color:#2b2733;white-space:nowrap}
+#main .dv2-chips button svg{width:20px;height:20px}
+#main .dv2-chips button.is-on{background:var(--area-ink,#5b4f8a);border-color:transparent;color:#fff}
+#main .dv2-chips button.is-on svg *{stroke:#fff}
+#main .dv2 .dev-skill{flex-wrap:wrap;align-items:center;gap:12px;padding:10px 12px 10px 10px}
+#main .dv2-thumb{all:unset;cursor:pointer;position:relative;flex:none;width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--area,#efedf8)}
+#main .dv2-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dv2-thumb.is-small{width:52px;height:52px;border-radius:12px}
+#main .dv2-play{position:absolute;left:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#main .dv2-play:after{content:"";position:absolute;left:9px;top:7px;border-left:8px solid #2b2733;border-top:5px solid transparent;border-bottom:5px solid transparent}
+#main .dv2-thumb.is-small .dv2-play{width:18px;height:18px;left:4px;bottom:4px}
+#main .dv2-thumb.is-small .dv2-play:after{left:7px;top:5px;border-left-width:6px;border-top-width:4px;border-bottom-width:4px}
+#main .dv2 .dev-skill .hub-row-copy{flex:1;min-width:0}
+#main .dv2 .dev-skill .hub-row-copy small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#main .dv2 .dev-skill .dev-media{flex-basis:100%}
+#main .dv2-area{background:#fffdfa;border:1px solid #ece7e2;border-radius:20px;padding:4px 14px 6px;margin:0 0 14px}
+#main .dv2-area-head{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic t ch" "ic s ch";column-gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ece7e2}
+#main .dv2-area-ic{grid-area:ic;width:40px;height:40px;border-radius:12px;background:var(--area);padding:8px;box-sizing:border-box}
+#main .dv2-area-ic svg{width:100%;height:100%}
+#main .dv2-area-head b{grid-area:t;font-size:16px;color:#2b2733}
+#main .dv2-area-head small{grid-area:s;font-size:13px;color:var(--area-ink)}
+#main .dv2-area-head i{grid-area:ch;font-style:normal;font-size:20px;color:#9a95a0}
+#main .dv2-mini{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f2eee9;background:none;border-radius:0}
+#main .dv2-mini:last-child{border-bottom:0}
+#main .dv2-mini b{flex:1;font-size:14.5px;font-weight:500;color:#2b2733;line-height:1.3}
+#main .dv2-mini .dev-media{flex-basis:100%}
+#main .dv2-mini{flex-wrap:wrap}
+/* row: picture | title and line | Seen it; the photo or video opens full width underneath */
+#main .dv2 .dev-area-page .dev-skill, #main .dev-area-page.dv2 .dev-skill{display:grid;grid-template-columns:76px 1fr auto;column-gap:12px;align-items:center}
+#main .dev-area-page.dv2 .dev-skill .hub-row-copy{flex-basis:auto;width:auto}
+#main .dev-area-page.dv2 .dev-skill .hub-row-copy b{display:block;font-size:15px;line-height:1.3}
+#main .dev-area-page.dv2 .dev-skill .hub-row-copy small{font-size:13px;line-height:1.35;margin-top:3px}
+#main .dev-area-page.dv2 .dev-skill > .hub-seen, #main .dev-area-page.dv2 .dev-skill > .hub-chip{margin:0;align-self:center}
+#main .dev-area-page.dv2 .dev-skill .dev-media{grid-column:1/-1}
+#main .dv2-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible}
+#main .dv2-chips button{justify-content:center;padding:8px 4px;gap:4px;font-size:13px}
+#main .dv2-chips button svg{width:16px;height:16px}
+#main .dev-area-page.dv2 .dev-skill .hub-row-copy{display:block!important}
+#main .dev-area-page.dv2 .dev-skill .hub-row-copy small{display:-webkit-box!important}
+#main .dev-area-page.dv2 .dev-skill .hub-row-copy small{display:block!important;-webkit-line-clamp:unset;overflow:visible}
