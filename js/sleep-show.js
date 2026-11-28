@@ -302,8 +302,8 @@
     const c = (to, t, sub) => [to, t, sub], D = 'chg:Sleep:d:';
     // Nov 28 (Yarden): day and night, so the two headers never overlap. Bedtime sits with the night.
     const night = [c(W[0], W[2], st < 2 ? 'To feed, or more' : 'Every hour or two'),
-      st >= 1 && st <= 2 && c(D + 'regress', 'Sleeping worse', 'Often near 4 months'),
-      st === 3 && c(D + 'nightwake', 'Waking again', 'Often new skills'),
+      st >= 1 && st <= 2 && c(D + 'regress', 'Sleeping worse', 'The 4-month regression'),
+      st === 3 && c(D + 'nightwake', 'Waking again', 'Standing, or missing you'),
       st === 0 && c(D + 'crying', 'Crying a lot', 'Evenings are hard'),
       st >= 1 && c(D + 'hiccup:bedtime', 'Fighting bedtime', 'Usually the timing'),
       st >= 1 && c(D + 'hiccup:soon', 'Up after bedtime', 'Often overtired'),
@@ -312,7 +312,7 @@
     const naps = [c(P[0], st < 2 ? 'Held to sleep' : 'Needs bouncing', st < 2 ? 'Wakes in the crib' : 'Or rocking, or a feed'),
       st <= 1 && c(D + 'daynight', 'Days and nights', 'Mixed up, for now'),
       st >= 1 && c(D + 'shortnap', 'A short nap', 'The day shifts'),
-      st >= 2 && c(D + 'naphelp:fight', 'Fighting a nap', 'Crying, not sleeping'),
+      st >= 1 && c(D + 'naphelp:fight', 'Fighting a nap', 'Crying, not sleeping'),
       st >= 1 && c(D + 'naphelp:skip', 'A skipped nap', 'Move bedtime earlier'),
       st >= 1 && c(D + 'naphelp:late', 'A late nap', 'Wake, or let it run?')].filter(Boolean);
     const cols = [['During the day', 'sun', naps], ['At night', 'lav', night]];
@@ -532,8 +532,8 @@
       const ess = (ic, t, sub, img, wide, extra = '') => `<div class="ssw-ess-c${wide ? ' is-wide' : ''}"><span class="ssw-ess-ic">${H().art(ic, 'Sleep')}</span><span class="ssw-ess-tx"><b>${F(t)}</b><small>${F(sub)}</small>${extra}</span><img class="ssw-ess-ph" src="${img}" alt="" loading="lazy"></div>`;
       if (tiles) tiles.outerHTML = `<h2 class="hub-h2">${F('The essentials')}</h2><div class="ssw-ess">`
         + ess('back', 'Back to sleep', 'Every sleep, even once {s} {roll|rolls}.', IMG + 'bassinetnap.jpg')
-        + ess('crib', 'Own sleep space', 'Crib, bassinet or play yard.', IMG + 'playyard.jpg')
-        + ess('shield', 'A bare crib', 'Firm mattress, fitted sheet, nothing else.', IMG + 'bare-crib.jpg')
+        + ess('crib', 'Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat.', IMG + 'playyard.jpg')
+        + ess('shield', 'A bare crib', 'Firm mattress and fitted sheet. No pillows, blankets, bumpers or toys.', IMG + 'bare-crib.jpg')
         + ess('home', 'A cool room', 'Smoke-free, and not too warm.', IMG + 'room.jpg')
         + ess('sack', 'Swaddle or sleep sack', 'Stop swaddling at the first try to roll.', IMG + 'swaddle-after.jpg', true)
         + ess('pacifier', 'Optional: a pacifier at sleep', fm ? 'At naps and bedtime. It lowers SIDS risk.' : 'Once feeding is going well. It lowers SIDS risk.', 'assets/care/obj-paci.jpg', true, `<button class="ssw-ess-link" onclick="openPage('chg:Daily rhythm:d:p:pacifier')">${F('How to offer one')} ›</button>`)

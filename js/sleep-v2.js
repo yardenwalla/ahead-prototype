@@ -106,7 +106,7 @@
       + note('Still waking {o} for feeds?', 'Keep going until {s}’s back to birth weight, or as your pediatrician says.') + foot('Every baby moves at {p} own pace.')),
     'd:stretch': () => page('Night sleep', '{P} longest sleep grows month by month', 'As {s} needs fewer night feeds, one stretch of sleep gets longer.',
       vis('Longest stretch of sleep', 'Typical', grow([['Newborn weeks', 3, '2–4 hrs'], ['3–4 months', 5, 'Often 4–5 hrs'], ['Around 6 months', 7, '6+ hrs, for many']], [0, 3, 5]))
-      + rows('What helps', [['moon', 'Let {o} sleep as long as {s} wants', 'Once your pediatrician says night feeds can wait.'], ['clock', 'Keep the same bedtime steps', 'They tell {o} the long sleep is coming.', 'd:routine']])
+      + rows('What helps', [['moon', 'Let {o} sleep as long as {s} wants', 'Once your pediatrician says night feeds can wait.'], ['clock', 'Keep the same bedtime steps', 'They tell {o} the long sleep is coming.', 'd:routine'], ['moon', 'Waking more around 4 months?', 'That’s the 4-month sleep regression. It passes.', 'd:regress']])
       + note('Not there yet?', 'Many healthy babies don’t sleep 6 hours straight at 6 months, or even at 1.') + foot('Ages are typical. Every baby moves at {p} own pace.')),
     'd:routine': () => page('Bedtime', 'Do the same bedtime steps every night', 'From about 6–8 weeks, a few calm steps in the same order tell {o} it’s bedtime.',
       vis('Four steps, same order', '15–20 minutes', photos([['pajamas.jpg', 'Pajamas', 'A bath is optional'], [nursing() ? 'feed-nurse.jpg' : 'feed.jpg', 'Feed', 'A calm last feed'], ['book.jpg', 'Book or song', 'The same most nights'], ['down.jpg', 'Down to sleep', 'Sleepy, on {p} back']]))
