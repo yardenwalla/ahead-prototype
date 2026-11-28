@@ -152,3 +152,5 @@
 #main .sv2.is-feed .sv2-tally > div.is-on { box-shadow: inset 0 0 0 2px #9b4766 }
 #main .sv2.is-feed .sv2-tally b span { background: #9b4766 }
 #main .sv2.is-feed .sv2-tally em { color: #9b4766 }
+/* Plain rows rotate the app's soft colors, like Other worries and Feeding. Checklists keep one color. */
+#main .sv2-rows > :nth-child(5n+1) > i{background:#e6f5ec}#main .sv2-rows > :nth-child(5n+2) > i{background:#e7effc}#main .sv2-rows > :nth-child(5n+3) > i{background:#fff3dc}#main .sv2-rows > :nth-child(5n+4) > i{background:#fdeee6}#main .sv2-rows > :nth-child(5n+5) > i{background:#fdeef2}

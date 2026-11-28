@@ -653,3 +653,57 @@
 /* Nov 25 (Yarden): a little more room so the overlays don't crowd the photo; still close to the other guides. */
 #main .ssv-photo { aspect-ratio: 16 / 11.5 }
 #main .ssv-photo.is-loop, #main .ssv-photo.is-compare { aspect-ratio: 16 / 13.2 }
+
+/* Nov 28: Sleep challenges use the Feeding challenges two-column layout */
+#main .ssw-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+#main .ssw-cols section{border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;gap:8px;align-self:start}
+#main .ssw-cols .is-lav{background:#efedf8}#main .ssw-cols .is-sun{background:#fdf0dc}
+#main .ssw-cols em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:2px 0}
+#main .ssw-cols .is-lav em{color:#5e5694}#main .ssw-cols .is-sun em{color:#8a6a2a}
+#main .ssw-cols button{all:unset;box-sizing:border-box;cursor:pointer;background:#fffdfa;border-radius:12px;padding:12px;height:64px;display:flex;align-items:center}
+#main .ssw-cols b{display:block;font-size:15px;line-height:1.25;color:#2b2733}
+#main .ssw-cols small{display:block;font-size:12.5px;color:#5e5a66;margin-top:2px;line-height:1.3}
+#main .ssw-checks li.is-link{cursor:pointer}#main .ssw-checks li.is-link em{font-style:normal;margin-left:auto;align-self:center;color:#9a95a0;font-size:20px;padding-left:8px}
+#main .ssw-checks small.ssw-more{color:#4d6a9a;font-weight:600;margin-top:4px}
+
+/* Nov 28: Safe sleep essentials (Yarden's mockup) */
+#main .ssw-ess{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+#main .ssw-ess-c{background:#fffdfa;border:1px solid #ece7e2;border-radius:18px;padding:12px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic ph" "tx tx";gap:10px;align-items:start}
+#main .ssw-ess-ic{grid-area:ic;width:36px;height:36px}
+#main .ssw-ess-ic svg{width:100%;height:100%}
+#main .ssw-ess-ph{grid-area:ph;justify-self:end;width:76px;height:64px;object-fit:cover;border-radius:12px}
+#main .ssw-ess-tx{grid-area:tx}
+#main .ssw-ess-tx b{display:block;font-size:15px;line-height:1.25;color:#2b2733;margin-bottom:3px}
+#main .ssw-ess-tx small{display:block;font-size:13px;line-height:1.4;color:#5e5a66}
+#main .ssw-ess-c.is-wide{grid-column:1/-1;grid-template-columns:auto 1fr 104px;grid-template-areas:"ic tx ph";align-items:center}
+#main .ssw-ess-c.is-wide .ssw-ess-ph{width:104px;height:80px}
+#main .ssw-ess-link{all:unset;cursor:pointer;display:inline-block;margin-top:6px;font-size:13.5px;font-weight:600;color:#3f63a8}
+#main .ssw-ess-ic{border-radius:50%;padding:8px;box-sizing:border-box;width:40px;height:40px}
+#main .ssw-ess-c:nth-child(6n+1) .ssw-ess-ic{background:#e6f1ea}#main .ssw-ess-c:nth-child(6n+2) .ssw-ess-ic{background:#e7edf8}
+#main .ssw-ess-c:nth-child(6n+3) .ssw-ess-ic{background:#fbf1d9}#main .ssw-ess-c:nth-child(6n+4) .ssw-ess-ic{background:#fbe9e0}
+#main .ssw-ess-c:nth-child(6n+5) .ssw-ess-ic{background:#efedf8}#main .ssw-ess-c:nth-child(6n+6) .ssw-ess-ic{background:#fbe4ec}
+#main .ssw-ess .ssw-ess-c button.ssw-ess-link{color:#3f63a8}
+/* Nov 28 (Yarden): tiles closer to her inspiration — photo fills the right side; icons in the app's rounded-square style */
+#main .ssw-ess-c:not(.is-wide){padding:0;overflow:hidden;grid-template-columns:1fr 40%;grid-template-areas:"ic ph" "tx ph";gap:0;min-height:150px}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ic{margin:12px 0 8px 12px}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-tx{padding:0 8px 12px 12px}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ph{width:100%;height:100%;border-radius:0;justify-self:stretch;align-self:stretch}
+#main .ssw-ess-ic{border-radius:14px;width:44px;height:44px;padding:10px}
+#main .ssw-ess-c.is-wide .ssw-ess-ph{border-radius:12px}
+#main .ssw-ess-c:not(.is-wide){grid-template-columns:1fr 38%;min-height:0}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ph{border-radius:12px;margin:10px 10px 10px 0;width:auto;height:calc(100% - 20px);min-height:110px}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ic{width:38px;height:38px;padding:9px;border-radius:12px}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-tx b{font-size:14.5px}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-tx small{font-size:12.5px}
+/* Nov 28 v3: photo across the top of each tile, so the picture reads */
+#main .ssw-ess-c:not(.is-wide){grid-template-columns:auto 1fr;grid-template-areas:"ph ph" "ic ic" "tx tx";padding:0}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ph{grid-area:ph;margin:0;width:100%;height:112px;min-height:0;border-radius:0}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ic{margin:-22px 0 6px 12px;position:relative;box-shadow:0 0 0 3px #fffdfa}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-tx{padding:0 12px 14px}
+/* Nov 28: compact rows. One tinted card per column, rows split by thin lines instead of separate white cards. */
+#main .ssw-cols section{gap:0;padding:12px 12px 4px}
+#main .ssw-cols em{padding:0 0 6px}
+#main .ssw-cols button{background:transparent;border-radius:0;height:auto;min-height:52px;padding:9px 2px;border-top:1px solid rgba(60,50,90,.1)}
+#main .ssw-cols em + button{border-top:0}
+#main .ssw-cols b{font-size:14.5px}
+#main .ssw-checks button.ssw-ess-link{color:#3f63a8!important;font-size:13.5px!important;font-weight:600!important;margin-top:4px}

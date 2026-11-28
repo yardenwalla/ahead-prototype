@@ -285,6 +285,18 @@
   const ifs = (items, caption, heading = 'When things don’t go to plan') => rows(items, heading);
   const plan = (title, items, caption) => timeline(title, items, caption);
 
+  // Nov 28 (Yarden): checklists look like Safety's — icon, title, one short line, round tick on the right, rows in one card.
+  const chkHead = (title, done, total, reset) => `<div class="oa-away-head"><h2 class="hub-h2">${F(title)}</h2><span class="oa-chk-count">${F(done + ' of ' + total + ' done')}</span>${done ? `<button class="hub-link" onclick="${reset}">${F('Start over')}</button>` : ''}</div>`;
+  const chkCard = (items, isOn, tap) => `<section class="oa-chk">${items.map(([icon, t, sub], i) => { const on = isOn(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap(i)}"><span class="hub-dot">${hubArt(icon, CAT)}</span><span class="oa-chk-tx"><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">✓</i></button>`; }).join('')}</section>`;
+  // Going abroad: the before-you-go list (Nov 28). Ticks kept on this phone.
+  const ABROAD_KEY = 'ahead-abroad-2';
+  const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
+  // Nov 28 (Yarden): three steps; the consent rule sits in Passport and the measles reminder in Vaccines.
+  const abroadItems = m => [['notepad', 'Apply for {p} passport', 'As soon as you book, since it can take weeks. One parent going? Bring notarized consent or proof of sole custody.'],
+    ['steth', 'Ask about vaccines', m >= 12 ? '4–6 weeks before, and whether {s} {need|needs} a second measles shot.' : m >= 6 ? '4–6 weeks before, including an early measles shot.' : '4–6 weeks before. An early measles shot is possible from 6 months.'],
+    ['home', 'Save emergency info', 'Before you leave: local numbers, a doctor and your insurance.']];
+  window.oaAbroadTick = i => { let on = abroadOn(); on = on.includes(i) ? on.filter(x => x !== i) : on.concat(i); try { localStorage.setItem(ABROAD_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  window.oaAbroadReset = () => { try { localStorage.removeItem(ABROAD_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   // Staying away: the setup is a checklist, ticked off in each new place. Ticks are kept on this phone; "Start over" clears them.
   const AWAY_KEY = 'ahead-away';
   const awayItems = m => [['Ask for a crib, or bring a play yard', 'Most hotels have one. Ask when you book', 'notepad'], ['Check the crib, then empty it', 'No loose or missing parts. Away from windows and cords', 'crib'], m >= 6 ? ['Medicines and cleaners up high', 'Cords and small things too, at {p} level. Block any stairs', 'lock'] : ['Bags with medicines up high', 'Yours and everyone else’s', 'bag'], m >= 6 ? ['Bathroom doors closed', 'And an adult right beside {o} near any water', 'bath'] : null, ['Same bedtime as at home', 'The same steps, in {p} own sleep sack', 'clock']].filter(Boolean);
@@ -297,10 +309,10 @@
      Every line from the one-page version is kept, in the step where it's needed. */
   window.oaPhase = (id, i, jump) => { phaseView[id] = i; render(); const bar = document.querySelector('#main .oa-steps'); if (jump && bar) scrollTo(0, bar.getBoundingClientRect().top + scrollY - 70); };
   const PHASE_ICON = { Book: 'notepad', Airport: 'bag', 'On board': 'plane', Arrive: 'home', 'Before you go': 'bag', 'While you’re there': 'sun', 'When you arrive': 'home', 'Settling in': 'moon' };
-  const phases = (id, list) => {
+  const phases = (id, list, opt = {}) => {
     const ps = list.filter(Boolean), i = Math.min(phaseView[id] || 0, ps.length - 1), c = SHOW() ? PAL.gear : PAL[id];   // Nov 24: the step tabs wear the guide's peach too
     const bar = `<div class="oa-steps${SHOW() ? ' oa-tabs' : ''}" role="tablist" style="--oa-ink:${c[1]};--oa-bg:${c[0]};--oa-acc:${c[2]};--n:${ps.length}">${ps.map(([label], k, _a, icon = PHASE_ICON[label]) => `<button role="tab" aria-selected="${k === i}" class="${k === i ? 'is-on' : ''}${k < i ? ' is-done' : ''}" onclick="oaPhase('${id}',${k})"><span>${SHOW() && icon ? hubArt(icon, CAT) : k + 1}</span><b>${F(label)}</b></button>`).join('')}</div>`;
-    const next = ps[i + 1] ? H().next('Next', ps[i + 1][0], `oaPhase('${id}',${i + 1},1)`, '', '') : '';   // Nov 24: the standard Next card, not a loose link
+    const next = ps[i + 1] && !opt.noNext ? H().next('Next', ps[i + 1][0], `oaPhase('${id}',${i + 1},1)`, '', '') : '';   // Nov 24: the standard Next card, not a loose link
     return bar + ps[i][1] + next;   // no wrapper: the page's own styles expect these blocks directly on the page
   };
   const rows = (items, heading = '') => H().list(heading, items.filter(Boolean).map(([icon, title, s]) => H().row({ icon, cat: CAT, title, sub: s })));
@@ -562,7 +574,7 @@
           + fold3('bag', 'What to pack', plainRows([['sack', '{P} sleep sack', 'Warm without blankets, and it feels like home'], ['moon', 'A night light', 'For feeds in a dark, new room']]))],
         ['When you arrive', `<h2 class="hub-h2">${F('A room that’s safe for Maya')}</h2>` + fig3('away-room', 'A hotel room with a bare play yard against the wall and a travel bag up on a high closet shelf', AWAY_PINS)
           + checks3(m)
-          + plainRows([['heart', 'Pets', 'Never leave {o} alone with a pet, even a gentle one.'], eats() ? ['bowl', 'Grandparents and treats', 'Share your food rules once, kindly, before the first meal.'] : null])],
+          + `<h2 class="hub-h2">${F('Good to know')}</h2>` + plainRows([['heart', 'Pets', 'Never leave {o} alone with a pet, even a gentle one.'], eats() ? ['bowl', 'Grandparents and treats', 'Share your food rules once, kindly, before the first meal.'] : null])],
         ['Settling in', plainRows([['clock', 'Same bedtime as at home', 'The same steps, in {p} own sleep sack'], ['moon', 'A rough first night', 'New places can unsettle sleep. A few off nights are common.']])]]));
 
     if (id === 'water') {
@@ -582,16 +594,15 @@
 
     if (id === 'abroad') return page3('abroad', 'notepad', 'Going abroad', 'Most of the work happens before you leave.',
       phases('abroad', [
-        ['Before you go', plan('Plan your trip', [
-            ['As soon as you book', 'notepad', 'Apply for {p} passport. It can take weeks.'],
-            ['4–6 weeks before', 'steth', m >= 12 ? 'Ask your pediatrician about shots, including whether {s} {need|needs} a second measles shot before you go.' : m >= 6 ? 'Ask your pediatrician about shots, including an early measles shot. It’s recommended before travel abroad from 6 months.' : 'Ask your pediatrician about shots. From 6 months, babies can get an early measles shot before going abroad.'],   // CDC: an early MMR dose at 6–11 months before international travel; 2 doses from 12 months
-            ['Before you leave', 'home', 'Save the local emergency number, and how you’d find a doctor there.']], 'Apply for the passport as soon as you book. Four to six weeks before, ask the pediatrician about shots. Before you leave, save the local emergency number and how you would find a doctor there.')
-          + plainRows([['chat', 'Only one parent at the passport appointment?', 'Bring the other parent’s notarized consent form, or proof that you have sole custody.']])
-          + fold3('bag', 'What to pack', plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']]))],
+        // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
+        ['Before you go', chkHead('Before you go', abroadOn().length, abroadItems(m).length, 'oaAbroadReset()')
+          + chkCard(abroadItems(m), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
+          + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>`
+],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],
         ['While you’re there', plainRows([['cup', 'Your drinks', 'No ice. It’s often made with tap water.'], eats() ? ['bowl', 'Food', 'Cooked, or fruit you peel'] : null, ['bottle', 'A tummy bug', 'Keep feeding. Babies dry out faster than adults do.']])
-          + calls(['Call a doctor', (m < 3 ? 'Fewer' : 'A fever, fewer') + ' wet diapers, a dry mouth, or diarrhea that keeps going.'], ['Get care right away', m < 3 ? 'Any fever under 3 months or in a malaria area, trouble breathing, or hard to wake.' : 'Any fever in a malaria area, trouble breathing, or hard to wake.'])]]));
+          + calls(['Call a doctor', (m < 3 ? 'Fewer' : 'A fever, fewer') + ' wet diapers, a dry mouth, or diarrhea that keeps going.'], ['Get care right away', m < 3 ? 'Any fever under 3 months or in a malaria area, trouble breathing, or hard to wake.' : 'Any fever in a malaria area, trouble breathing, or hard to wake.'])]], { noNext: true }));
 
     if (id === 'weather') {
       const view = weatherView || season();

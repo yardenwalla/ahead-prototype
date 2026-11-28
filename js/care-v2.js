@@ -276,11 +276,11 @@
     + H().TPLB.photoGrid([['care/glass-fade', '✓ Fades under the glass', 'Usually fine, if {s} {seem|seems} well'], ['care/glass-nofade', '✕ Doesn’t fade', 'Call 911 or go to the ER']]);
   // Poop colors, in the swatch style from the Feeding pages.
   // Nov 15: poop colors as circles. Normal colors with what usually explains them; colors that mean a call, with when.
-  const POOP_OK = [['#d9a62a', 'Yellow', 'Often seedy if breastfed'], ['#7d8a3a', 'Green', 'Common, and normal'], ['#c9a273', 'Tan', 'Common on formula'], ['#7a5232', 'Brown', 'Common after solids'], ['#d9822b', 'Orange', 'Normal too']];
-  const POOP_CALL = [['#ece8e0', 'White or gray', 'Call right away'], ['#2f2a26', 'Black', 'After day 5'], ['#b3312c', 'Red', 'Or streaks of blood']];
+  const POOP_OK = [['#d9a62a', 'Yellow', 'Seedy if breastfed'], ['#7d8a3a', 'Green', 'Common'], ['#c9a273', 'Tan', 'On formula'], ['#7a5232', 'Brown', 'After solids'], ['#d9822b', 'Orange', 'Common too']];
+  const POOP_CALL = [['#ece8e0', 'White or gray', 'Call right away'], ['#2f2a26', 'Black', 'After day 5'], ['#b3312c', 'Red', 'Or blood streaks']];
   const poopDot = ([c, t, n]) => `<div class="poop-dot"><span style="--c:${c}"></span><b>${F(t)}</b><small>${F(n)}</small></div>`;
-  const poopChart = () => { const fd = live() ? profile.feed : '', ok = POOP_OK.map(([c, t, n]) => [c, t, fd === 'Formula' && t === 'Yellow' ? 'Also normal' : fd === 'Breast milk' && t === 'Tan' ? 'Also normal' : n]);   // Nov 24: each family sees descriptors that fit their milk
-    return `<figure class="hub-card hub-poop2" role="img" aria-label="Normal poop colors are yellow, green, tan, brown and orange. Call your pediatrician for white or gray (right away), black after the first 2 to 3 days, or red."><div class="poop-group is-ok"><b class="poop-tag">${F('Normal')}</b><div class="poop-row is-5">${ok.map(poopDot).join('')}</div></div><div class="poop-group is-call"><b class="poop-tag">${F('Worth a call')}</b><div class="poop-row is-3">${POOP_CALL.map(poopDot).join('')}</div></div><figcaption>${F('Black and sticky is normal for the first few days.')}</figcaption></figure>`; };
+  const poopChart = () => { const fd = live() ? profile.feed : '', ok = POOP_OK.map(([c, t, n]) => [c, t, fd === 'Formula' && t === 'Yellow' ? 'Also common' : fd === 'Breast milk' && t === 'Tan' ? 'Also common' : n]);   // Nov 24: each family sees descriptors that fit their milk
+    return `<figure class="hub-card hub-poop2" role="img" aria-label="Common poop colors are yellow, green, tan, brown and orange. Call your pediatrician for white or gray (right away), black after the first 2 to 3 days, or red."><div class="poop-group is-ok"><b class="poop-tag">${F('Common')}</b><div class="poop-row is-5">${ok.map(poopDot).join('')}</div></div><div class="poop-group is-call"><b class="poop-tag">${F('Worth a call')}</b><div class="poop-row is-3">${POOP_CALL.map(poopDot).join('')}</div></div><figcaption>${F('Black and sticky is common in the first few days.')}</figcaption></figure>`; };
   const diaperCarousel = () => carousel('diapers', [
     [DIAPER_ART[0], 'Get everything ready', 'A clean diaper, wipes and cream within reach.'],
     [DIAPER_ART[1], 'Open and fold down', 'Unfasten, and use the front to wipe the worst away.'],
@@ -841,8 +841,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       rows: () => ['wriggly', 'teething', sixNow() ? 'six' : 'shade'],
       call: ['Drool, chewing and more fussing.', 'A fever (teething doesn’t cause one), or any sunburn.'] },
     { title: 'First teeth and the big tub', lead: 'Brushing starts with the first tooth, the big tub comes once sitting, and bare feet help when first steps come.',
-      tiles: () => [['Diapers', '6+ wet a day', 'Wriggly changes'], ['Baths', 'About 3 a week', 'The big tub once sitting'], walkingSoon() ? ['Clothes', 'Bare feet indoors', 'Soft shoes outside'] : ['Clothes', '+1 layer', 'One more than you'], ['Sun', 'Shade + SPF 30', 'Every 2 hours']],
-      rows: () => ['brush', 'bigtub', walkingSoon() ? 'feet' : null, 'wriggly'].filter(Boolean),
+      tiles: () => [['Diapers', '6+ wet a day', 'Wriggly changes'], ['Baths', 'About 3 a week', 'The big tub once sitting'], ['Clothes', 'Bare feet indoors', 'Soft shoes outside'], ['Sun', 'Shade + SPF 30', 'Every 2 hours']],
+      rows: () => ['brush', 'bigtub', 'feet', 'wriggly'],
       call: ['Wriggly changes, firmer poop, and no tooth yet.', 'A fever, hard poop for days, or any sunburn.'] }
   ];
   // "Now" means now: sunscreen only from 6 months, shoes only once pulling up and cruising are close.
@@ -888,7 +888,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     const diaperRow = `<div class="hub-list care-link">${rowK('diapers', 'Red under the diaper?', 'Diaper rash or yeast: see the difference', `openPage('chg:${CAT}:d:rash:diaper')`)}</div>`;
     const otherRashes = !rest.length ? '' : `<div class="hub-list care-link">${rowK('look', 'Other rashes', rest.slice(0, 3).map((id, i) => i ? RASH[id].t.toLowerCase() : RASH[id].t).join(', ') + (rest.length > 3 ? ' and more' : ''), `openPage('chg:${CAT}:d:look:${now}:rashmore')`)}</div>`;
     const items = {
-      poop: ['Nearly every poop color is normal', 'White, gray, red, or black after the first days means a call.', poopChart()
+      poop: ['Most poop colors are nothing to worry about', 'White, gray, red, or black after the first days means a call.', poopChart()
         + `<h2 class="hub-h2">${F('Also normal')}</h2>` + hubIconSteps([
           now === 0 ? ['clock', 'Black at first', 'For the first few days'] : live() && profile.feed === 'Formula' ? ['clock', 'Most days', 'Usual on formula'] : ['clock', 'Fewer poops', live() && profile.feed === 'Both' ? 'A few days apart can be normal' : 'Breastfed babies can go days between'],
           ['diaper', 'Straining, going red', 'Even when it comes out soft'],
@@ -1480,13 +1480,14 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   TPL['rash:drool'] = rashCheck('drool', [['towel', 'Pat {p} chin dry often', 'A soft cotton bib helps. Take it off for sleep.'], ['moon', 'A thin layer of petroleum jelly at bedtime', 'It protects the sore skin overnight.']], rc(['Cracked, bleeding or oozing skin', 'No better after a week']));
 
   let tplNow = 0;   // the stage a look:<stage>:<topic> page was opened for
-  TPL.poop = { type: 'check', k: 'diapers', eyebrow: 'Is this normal?', title: 'Nearly every poop color is normal',
+  TPL.poop = { type: 'check', k: 'diapers', eyebrow: 'Is this normal?', title: 'Most poop colors are nothing to worry about',
     why: 'Color mostly comes down to what {s} {eat|eats} and how fast it moves through.',
-    figure: () => poopChart(),
+    // Nov 28 (Yarden's pick): texture matters too, shown as two pictures.
+    figure: () => poopChart() + `<h2 class="hub-h2">${F('Texture matters too')}</h2><figure class="hub-card poop-tex"><div class="is-ok"><svg viewBox="0 0 64 44" aria-hidden="true"><defs><radialGradient id="ptx1" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ecc25a"/><stop offset="1" stop-color="#c8922a"/></radialGradient></defs><ellipse cx="32" cy="37" rx="24" ry="4" fill="#000" opacity=".06"/><path d="M9 36c-1-8 7-12 13-13 2-8 9-13 17-11 7 2 9 8 8 12 7 2 11 6 9 12z" fill="url(#ptx1)"/></svg><b class="poop-tag">${F('Typical')}</b><small>${F('Soft, mushy or pasty')}</small></div><div class="is-call"><svg viewBox="0 0 64 44" aria-hidden="true"><defs><radialGradient id="ptx2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#8a6243"/><stop offset="1" stop-color="#5a3a22"/></radialGradient></defs><ellipse cx="32" cy="38" rx="24" ry="3.5" fill="#000" opacity=".06"/><g fill="url(#ptx2)"><circle cx="18" cy="30" r="7"/><circle cx="33" cy="33" r="6"/><circle cx="46" cy="27" r="7"/><circle cx="28" cy="19" r="5.5"/><circle cx="41" cy="14" r="5"/></g></svg><b class="poop-tag">${F('Worth a call')}</b><small>${F('Hard, dry pebbles')}</small></div></figure>`,
     tellTiles: true,
     tell: () => [
-      tplNow === 0 ? null : live() && profile.feed === 'Formula' ? ['clock', 'Most days', 'Usual on formula'] : ['clock', 'Days apart', live() && profile.feed === 'Both' ? 'Fine if feeding well' : 'Normal if breastfed'],
-      ['diaper', 'Straining', 'Normal if poop is soft'],
+      tplNow === 0 ? null : live() && profile.feed === 'Formula' ? ['clock', 'Most days', 'Usual on formula'] : ['clock', 'Days apart', live() && profile.feed === 'Both' ? 'Fine if feeding well' : 'Common if breastfed'],
+      ['diaper', 'Straining', 'Fine if poop is soft'],
       tplNow >= 2 ? ['bowl', 'After solids', 'Thicker and smellier'] : null],
     helps: () => [['hand', 'Straining or gassy?', 'Bicycle {p} legs and rub {p} tummy'], (tplNow >= 3 || solids()) ? ['bowl', 'Hard poop?', 'Pears, prunes or peaches'] : ['bottle', 'Keep feeding as usual', 'Milk keeps it soft']],
     calls: { ped: () => ['Fewer than 6 wet diapers a day', 'Hard, pebble-like poop', 'White, gray or chalky poop. Call right away', tplNow <= 1 ? 'Watery poop many times a day. Call right away' : null] } };
@@ -1850,7 +1851,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   Object.assign(skinCare, { notice: () => stageNow() === 0 ? ['Peeling in the first weeks', 'Spots and blotches that come and go'] : ['Dry patches after baths or in cold weather', 'Redness on the chin from drool'], helpsShort: ['Short baths in plain warm water', 'Pat dry, into the creases', 'Thick, fragrance-free cream on dry patches'],
     calls: { ped: ['A rash that cracks, oozes or spreads', 'FEVER'] } });
   Object.assign(TPL['t:diapers:1'], { notice: ['Soft poop, even days apart', 'Still 6 or more wet diapers a day'], helpsShort: ['Change when wet or dirty', 'Let the skin air out before a fresh one', 'Size up when it leaks'] });
-  Object.assign(TPL.poop, { notice: () => [((tplNow >= 3 && careAge() >= 6) || solids()) ? 'Thicker and smellier after solids' : tplNow === 0 && careAge() < 1 ? (live() && profile.feed === 'Formula' ? 'Wet diapers matter more than how often {s} {poop|poops}' : '3 or more poops a day by day 5') : live() && profile.feed === 'Formula' ? 'A poop most days, on formula' : 'Days apart can be normal if breastfed', 'Straining and a red face, with soft poop'],
+  Object.assign(TPL.poop, { notice: () => [((tplNow >= 3 && careAge() >= 6) || solids()) ? 'Thicker and smellier after solids' : tplNow === 0 && careAge() < 1 ? (live() && profile.feed === 'Formula' ? 'Wet diapers matter more than how often {s} {poop|poops}' : '3 or more poops a day by day 5') : live() && profile.feed === 'Formula' ? 'A poop most days, on formula' : 'Days apart can be common if breastfed', 'Straining and a red face, with soft poop'],
     calls: () => ({ ped: [tplNow === 0 && careAge() < 1 && !(live() && profile.feed === 'Formula') ? 'Fewer than 3 poops a day after day 5' : 'Hard, pebble-like poop', 'Black poop after day 5', 'Blood in the poop', 'White, gray or chalky poop. Call right away', 'Watery poop with no wet diaper in 6–8 hours. Call right away'] }),
     helpsShort: () => ['Gas? Move {p} legs gently like pedaling a bike', ((tplNow >= 3 && careAge() >= 6) || solids()) ? 'Pears, prunes or peaches for hard poop' : 'Keep feeding as usual. Milk keeps it soft'] });
   Object.assign(TPL['t:diapers:0'], { helpsShort: ['Feed often, 8–12 times a day', 'Keep a rough count of wet diapers this week'] });
@@ -1962,13 +1963,13 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       const HINT = { 'p:sponge': 'Face first, diaper area last', 'p:tub': 'A safe hold, and 2 inches of warm water', 'cord': 'Diaper folded below it, and let it fall off',
         'h:diapers:0': 'Fresh diaper under first, then wipe', 'h:diapers:1': 'Fresh diaper under first, then wipe', 'h:diapers:2': 'Set up first, and a hand on {o}', 't:diapers:3': 'A toy to hold helps',
         'h:skin:1': 'Plain water, and cream for dry patches', 'h:skin:2': 'Plain water, and cream for dry patches', 'p:teething': 'What helps, and what to skip',
-        't:bath:2': 'Bath, feed, book, sleep', 't:bath:3': 'Once {s} {sit|sits} steadily', 'p:feet': 'Soft shoes once walking outside', 'h:gums:1': 'A soft cloth on your finger', 't:sun:1': 'A hat, long sleeves and the canopy up', 't:sun:2': 'Shade first, sunscreen from 6 months', 't:sun:3': 'Again every 2 hours, after shade and a hat', 't:clothes:0': 'One layer more than you',
-        't:clothes:0': 'One layer more than you', 'p:pacifier': live() && profile.feed === 'Formula' ? 'At naps and bedtime' : 'At sleep, once feeding is going well', 'p:brush': 'A rice-grain smear, twice a day' };
+        't:bath:2': 'Bath, feed, book, sleep', 't:bath:3': 'Once {s} {sit|sits} steadily', 'p:feet': 'Bare feet indoors, soft shoes once walking outside', 'h:gums:1': 'A soft cloth on your finger', 't:sun:1': 'A hat, long sleeves and the canopy up', 't:sun:2': 'Shade first, sunscreen from 6 months', 't:sun:3': 'Again every 2 hours, after shade and a hat', 't:clothes:0': 'One layer more than you',
+        't:clothes:0': 'One layer more than you', 'p:pacifier': live() && profile.feed === 'Formula' ? 'At naps and bedtime' : 'Once feeding is going well, often 3–4 weeks', 'p:brush': 'A rice-grain smear, twice a day' };
       const nail = r => /^t:nails/.test(r) ? 'While {s} {sleep|sleeps}, with a file or clippers' : null;
       // What matters most at each stage, in order (Nov 13: everything important shows on the page; "All how-tos" only adds the rest).
       // Nov 22 (Yarden): only what changes at this stage shows here; everything else lives in All how-tos.
-      const ORDER = [['diapers', 'cord', 'nails', 'clothes', ...(!live() || profile.feed === 'Formula' || (Date.now() - new Date(profile.dob + 'T12:00:00')) / 864e5 >= 21 ? ['paci'] : [])],   // Nov 25 (Yarden): the pacifier once feeding is going well
-         ['skin', 'sun'], ['diapers', 'bath'], ['bath', 'sun', ...(!live() || careAge() >= 9 || now < 3 ? ['clothes'] : [])]][v];   // shoes only once walking is near
+      const ORDER = [['diapers', 'cord', 'nails', 'clothes'],   // Nov 28 (Yarden): the pacifier's one home is Safe sleep in Sleep
+         ['skin', 'sun'], ['diapers', 'bath'], ['bath', 'sun', 'clothes']][v];   // Nov 28: bare feet and shoes show all stage, timed on the row
       const tiled = new Set(SEE.map(x => x[2])), byKey = k => HOWTO[v].find(x => x[0] === k);
       const rows = ORDER.map(byKey).filter(x => x && x[0] !== NEWKEY && !(N.also && x[0] === N.also.key) && !tiled.has(x[3])).slice(0, 5);   // Nov 25 (Yarden): everything new and relevant shows   // nothing twice: a tile that opens the same page wins
       // Nov 21: each row previews its page with a small real-life photo, like Feeding's guide rows (92px, full row height).

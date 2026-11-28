@@ -298,11 +298,15 @@
         + callout('There’s room to flex', 'Milk feeds and meals can move around naps, appetite, and your family’s routine.'), 'expect'); },
     // Nov 27 (Feeding challenges, Yarden's recommended updates). Each page: what it looks like, what to try, one note,
     // then the app's standard "When to call" card so the exact thresholds stay.
-    x_gas: () => { const m = mo(), T = H().TPLB;
-      return page(head('eye', 'Feeding challenges', 'Gas can make feeds fussy', m < 4 ? 'A little discomfort is common, and it usually eases by 3–4 months.' : 'A little is common. A lot, past 4 months, is worth a mention at the next checkup.'),
+    // Nov 28 (Yarden's mockup): burping lives here, its one home. Past 4 months, a tip on when it can ease off, by signs.
+    x_gas: () => { const m = mo(), rm = realMo(), T = H().TPLB, old = rm >= 4;
+      const age = rm >= 12 ? Math.floor(rm / 12) + (rm >= 24 ? ' years' : ' year') : Math.floor(rm) + ' months';
+      const tip = old ? `<div class="fd-tip"><span>${ic('clock')}</span><div><b>${F('Still burping at ' + age + '?')}</b><p>${F('Keep going if {s} {gulp|gulps}, {fuss|fusses} or {spit|spits} up. Calm feeds? {S} may not need it.')}</p></div></div>` : '';
+      const note = (t, x) => `<div class="fd-note"><b>${F(t)}</b> ${F(x)}</div>`;
+      return page(head('eye', 'Feeding challenges', 'Gas can make feeds fussy', old ? 'A little is common. A lot, past 4 months, is worth a mention at the next checkup.' : 'A little discomfort is common, and it usually eases by 3–4 months.'),
         sect('What gas can look like', '', compare(['pink', 'hand', 'Squirming or pulling up legs', 'Often between feeds'], ['lav', 'heart', 'Passing gas, then settling', 'Discomfort may come and go']))
-        + sect('What helps', '', `<section class="fd-try">${T.photoGrid([['feeding/burp-shoulder', 'Burp midway', 'Pause gently when {s} {need|needs} it.'], ['feeding/gas-bicycle', 'Move {p} legs', 'Bicycle them while {s’s} on {p} back and awake.']])}${rowsCard([m < 6 && ['sun', 'And tummy time', 'While awake and watched, between feeds.'], ['drop', 'Gas drops or gripe water?', 'Drops are safe, but often don’t help. Ask before gripe water.']].filter(Boolean))}</section>`)
-        + T.calls({ ped: 'crying 3 or more hours a day.', right: realMo() < 3 ? 'a rectal temperature of 100.4°F or higher' : '', now: 'grunting with every breath, ribs pulling in, or blue lips.', nowLabel: 'Call 911' }), 'expect'); },
+        + sect('What helps', '', `<section class="fd-try">${T.photoGrid([['feeding/burp-shoulder', rm >= 6 ? 'Burp only if needed' : old ? 'Burp if needed' : 'Burp midway', rm >= 6 ? 'Most babies outgrow it by now.' : old ? 'Many outgrow it by 6 months.' : 'Pause gently when {s} {need|needs} it.'], ['feeding/gas-bicycle', 'Move {p} legs', 'Gently, while {s’s} on {p} back and awake.']])}${rowsCard([m < 6 && ['sun', 'And tummy time', 'While awake and watched, between feeds.'], ['drop', 'Gas drops or gripe water?', 'Drops are safe, but often don’t help. Ask before gripe water.']].filter(Boolean))}</section>`)
+        + T.calls({ ped: old ? 'discomfort that keeps getting worse, or trouble feeding.' : 'crying 3 or more hours a day.', right: rm < 3 ? 'a rectal temperature of 100.4°F or higher' : '', now: 'grunting with every breath, ribs pulling in, or blue lips.', nowLabel: 'Call 911' }), 'expect'); },
     // Nov 27 (Yarden's pick from the Show and Tell zip): spot the clue, try the fix.
     x_refuse: () => { const m = mo(), X = window.__fdx || {}, bot = !(X.nurses && X.nurses()), T = H().TPLB;
       const rows = [['Gulps, coughs or fusses', 'Slow things down', bot ? 'Pause, let {o} settle, and check the nipple isn’t too fast.' : 'Pause, let {o} settle, and try a more laid-back hold.'], m >= 3 && ['Looks around mid-feed', 'Find a calm spot', 'Less light and noise can help {o} focus.'], ['Sounds stuffy', 'Clear {p} nose', 'Try saline drops, and gentle suction if needed.']].filter(Boolean);
@@ -343,7 +347,7 @@
         : [['During feeds', 'pink', [['x_refuse', 'Pulling away', 'Pulls off mid-feed'], ['x_gas', 'Gas or fussing', 'From swallowed air']]],
            ['Tummy and diapers', 'sun', [['x_spit', 'Spit-up', 'Milk comes back up'], ['chg:Daily rhythm:d:look:1:poop', 'Poop changes', 'Color or texture']]]];
       const rows = solids
-        ? [['z_teeth', 'tooth', 'Teething and meals', 'Sore gums, shorter feeds'], ['z_sick', 'thermo', 'Sick, or a stuffy nose', 'Feeding when {s’s} unwell']]
+        ? [['z_teeth', 'tooth', 'Teething and meals', 'Sore gums, shorter feeds'], ['z_sick', 'thermo', 'Sick, or a stuffy nose', 'Feeding when {s’s} unwell'], ['x_gas', 'hand', 'Gas, and still burping', 'Signs {s} still {need|needs} a burp']]
         : [['x_gain', 'steth', 'Weight gain', 'What helps, and what gets checked'], ['chg:Sleep:d:crying', 'moon', 'Crying a lot', 'What helps, and when it eases'], ['x_allergy', 'star', 'Could it be a milk allergy?', 'Blood in poop, a rash, or vomiting']];
       const m = realMo(), calls = solids
         ? T.calls({ ped: 'fewer wet diapers, or a fever over a day or 103°F.', er: 'green or bloody vomit.', now: 'trouble breathing, or a severe reaction.', nowLabel: 'Call 911' })
