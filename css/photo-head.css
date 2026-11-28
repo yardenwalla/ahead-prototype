@@ -1,16 +1,10 @@
-/* Nov 28 trial: photo header (Yarden's mockup) */
-#main .dev-area-head.ph-head{position:relative;overflow:hidden;min-height:196px;padding-right:46%;background:linear-gradient(135deg,var(--area,#e8eefb) 0%,#fff 140%)}
-#main .ph-head .ph-photo{position:absolute;right:0;bottom:0;height:100%;width:50%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:radial-gradient(120% 95% at 75% 45%,#000 55%,transparent 78%);mask-image:radial-gradient(120% 95% at 75% 45%,#000 55%,transparent 78%)}
-#main .ph-head .ph-wave{position:absolute;right:-6%;bottom:-2px;width:72%;height:46px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46C40 20 90 8 150 14C210 20 250 30 300 18V46Z' fill='%23ffffff' fill-opacity='.55'/%3E%3C/svg%3E") no-repeat bottom/100% 100%}
-#main .ph-head .ph-marks{position:absolute;z-index:2;left:52%;top:22px;width:28px;height:26px;fill:none;stroke:var(--area-ink,#5b6fb0);stroke-width:2.6;stroke-linecap:round;opacity:.8}
-#main .ph-head > p, #main .ph-head > h1{position:relative;z-index:2}
-#main .ph-head h1{font-size:25px;line-height:1.15}
-#main .ph-head .hub-lead{font-size:14.5px;line-height:1.45}
-#main .ph-head .ph-photo{display:block;position:absolute;right:0;top:0;bottom:0;width:48%;height:auto;background-size:cover;background-position:55% 35%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%);mask-image:linear-gradient(to right,transparent 0%,#000 38%)}
-#main .ph-head > p, #main .ph-head > h1{max-width:58%}
-#main .ph-head h1{font-size:24px}
-#main .ph-head .hub-lead{font-size:14px}
-#main .ph-head .ph-marks{left:50%;top:18px}
-#main .dev-area-head.ph-head{padding-right:24px!important;min-height:200px}
-#main .ph-head .ph-photo{top:0!important;bottom:0!important;height:100%!important;max-height:none!important;width:46%!important;margin:0!important;border-radius:0!important}
-#main .ph-head > p, #main .ph-head > h1{max-width:56%}
+/* Nov 28 trial v2 (Yarden's mockup): title on the left; on the right a cut-out photo sitting on a soft peach shape,
+   a wave along the bottom corner and accent marks beside the baby. Compact height. */
+#main .dev-area-head.ph-head{position:relative;overflow:hidden;min-height:0;padding:22px 24px 24px!important;background:var(--area,#e8eefb)}
+#main .ph-head > p, #main .ph-head > h1{position:relative;z-index:3;max-width:60%}
+#main .ph-head h1{font-size:23px;line-height:1.18;margin-top:4px}
+#main .ph-head .hub-lead{position:relative;z-index:3;max-width:58%;font-size:13.5px;line-height:1.45}
+#main .ph-head .ph-blob{position:absolute;z-index:1;right:-18px;top:34%;width:118px;height:130px;border-radius:60% 40% 0 50%/55% 45% 0 50%;background:#f6dccd}
+#main .ph-head .ph-wave{position:absolute;z-index:1;right:0;bottom:0;width:62%;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44C30 24 70 12 120 14C170 16 205 22 240 8V44Z' fill='%23c9d6f3'/%3E%3C/svg%3E") no-repeat bottom right/100% 100%}
+#main .ph-head .ph-cut{position:absolute;z-index:2;right:2px;bottom:8px;width:42%;height:auto;max-height:92%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 6px 10px rgba(60,50,80,.12))}
+#main .ph-head .ph-marks{position:absolute;z-index:3;right:39%;top:24px;left:auto;width:30px;height:28px;fill:none;stroke:var(--area-ink,#5b6fb0);stroke-width:2.8;stroke-linecap:round;opacity:.85}
