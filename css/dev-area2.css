@@ -40,3 +40,21 @@
 #main .dev-area-page.dv2 .dev-skill .hub-row-copy{display:block!important}
 #main .dev-area-page.dv2 .dev-skill .hub-row-copy small{display:-webkit-box!important}
 #main .dev-area-page.dv2 .dev-skill .hub-row-copy small{display:block!important;-webkit-line-clamp:unset;overflow:visible}
+/* Nov 28 combined direction: photo hero, one milestone card, callout answer, green try card */
+#main .dev-area-head.dv2-hero{position:relative;overflow:hidden;padding-right:44%;min-height:190px}
+#main .dev-area-head.dv2-hero .dv2-hero-ph{position:absolute;top:0;right:0;width:42%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28%);mask-image:linear-gradient(to right,transparent 0,#000 28%)}
+#main .dev-area-head.dv2-hero h1{font-size:24px;line-height:1.15}
+#main .dev-area-head.dv2-hero .hub-lead{font-size:14.5px}
+#main .dv2-list{display:block;background:#fffdfa;border:1px solid #ece7e2;border-radius:20px;padding:2px 12px}
+#main .dev-area-page.dv2 .dv2-list .dev-skill{border:0;border-radius:0;background:none;padding:12px 0;box-shadow:none}
+#main .dev-area-page.dv2 .dv2-list .dev-skill + .dev-skill{border-top:1px solid #ece7e2}
+#main .dev-area-page.dv2 .dv2-list .dv2-thumb{width:68px;height:68px}
+#main .dev-area-page.dv2 .dev-skill{grid-template-columns:68px 1fr auto}
+#main .dv2 .dv2-desc{background:var(--area,#eef2fb);border-radius:14px;padding:12px 14px;margin:4px 0 8px;font-size:14px;line-height:1.45;color:#3d3944}
+#main .dv2 .dev-bigq .dv2-note{background:#eef2fb;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45;margin-top:12px}
+#main .dev-area-page.dv2 .dev-try{background:#eef4ea;border-color:transparent}
+#main .dev-area-page.dv2 .dev-try .dev-try-row{display:grid;grid-template-columns:1fr 120px auto;align-items:center;gap:12px}
+#main .dev-area-page.dv2 .dev-try .dev-idea-art{order:2;width:120px;height:96px;border-radius:14px;overflow:hidden}
+#main .dev-area-page.dv2 .dev-try .dev-idea-art img{width:100%;height:100%;object-fit:cover}
+#main .dev-area-page.dv2 .dev-try .hub-row-copy{order:1}
+#main .dev-area-page.dv2 .dev-try .hub-chev{order:3}

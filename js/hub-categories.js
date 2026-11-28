@@ -401,7 +401,7 @@
   // The big question at each checkpoint, on the area it's about.
   const DEV_BIG = {
     2: ['Social', 'When will {s} smile at me?', 'Most babies smile back by about 6–8 weeks.'],
-    4: ['Movement', 'Should {s} be rolling yet?', 'Not yet is normal. Rolling usually shows up between 4 and 6 months, so it could be any time.'],
+    4: ['Movement', 'Should {s} be rolling yet?', 'Not rolling yet? That’s common at 4 months. Babies learn in different orders and at different times.'],
     6: ['Movement', 'When will {s} sit on {p} own?', 'Most babies sit without support by about 9 months. Sitting propped on {p} hands is right on track.'],
     9: ['Movement', 'What about crawling?', 'Many babies skip crawling. Some scoot or roll instead. What matters is that Maya finds a way to move.'],
     12: ['Movement', 'Should {s} be walking?', 'Not yet for most babies. First steps often come between 12 and 15 months.']
@@ -417,9 +417,9 @@
   };
   // Nov 22: at 6 months, how sitting usually comes together, as three photos (same room, seen from the side so the posture shows).
   const DEV_BIG_STEPS = {
-    4: [['roll-rock', 'A baby on her back on a play mat, rocking onto one side', 'Rocking', 'Side to side on {p} back.'],
-        ['roll-tummy-back', 'A baby rolling from her tummy onto her back', 'Front to back', 'Usually the first roll.'],
-        ['roll-back-tummy', 'A baby on her tummy, propped on her forearms after rolling over', 'Back to front', 'Often a little later.']],
+    4: [['roll-rock', 'A baby on her back on a play mat, rocking onto one side', 'Rocking', 'Shifting onto a side.'],
+        ['roll-tummy-back', 'A baby rolling from her tummy onto her back', 'Tummy to back', 'Often first, but not always.'],
+        ['roll-back-tummy', 'A baby on her tummy, propped on her forearms after rolling over', 'Back to tummy', 'May come later.']],
     9: [['crawl-fours', 'A baby up on hands and knees', 'On all fours', 'Up on hands and knees.'],
         ['crawl-rock', 'A baby rocking back and forth on hands and knees', 'Rocking', 'Back and forth, getting ready.'],
         ['crawl-go', 'A baby crawling toward a ball', 'Crawling', 'Off to explore.']],
@@ -430,7 +430,7 @@
         ['sit-hands', 'A baby sitting and leaning forward, propped on both hands', 'On {p} hands', 'Props {r} up for short stretches.'],
         ['sit-own', 'A baby sitting up straight alone, holding a ring toy in both hands', 'On {p} own', 'Back straight, hands free.']]
   };
-  const devBigSteps = ref => DEV_BIG_STEPS[ref] ? `<p class="dev-bigsteps-lead">${F({ 4: 'Rolling usually comes in this order.', 6: 'Sitting usually comes together in three steps.', 9: 'Crawling often builds in three steps.', 12: 'Walking usually comes together in three steps.' }[ref])}</p><div class="dev-bigsteps">${DEV_BIG_STEPS[ref].map(([img, alt, t, sub]) => `<figure><img src="assets/dev/${img}.jpg?v=2" alt="${alt}" loading="lazy"><figcaption><b>${F(t)}</b><small>${F(sub)}</small></figcaption></figure>`).join('')}</div>` : '';
+  const devBigSteps = ref => DEV_BIG_STEPS[ref] ? `<p class="dev-bigsteps-lead">${F({ 4: '{S} may rock onto {p} side before rolling all the way over.', 6: 'Sitting usually comes together in three steps.', 9: 'Crawling often builds in three steps.', 12: 'Walking usually comes together in three steps.' }[ref])}</p><div class="dev-bigsteps">${DEV_BIG_STEPS[ref].map(([img, alt, t, sub]) => `<figure><img src="assets/dev/${img}.jpg?v=2" alt="${alt}" loading="lazy"><figcaption><b>${F(t)}</b><small>${F(sub)}</small></figcaption></figure>`).join('')}</div>` : '';
   window.devBigSteps = devBigSteps;
   // An icon that matches each skill's words.
   // Skills whose words would draw the same icon as another skill in the same area get their own.
