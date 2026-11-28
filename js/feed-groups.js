@@ -150,6 +150,10 @@
   const numIcons = rows => `<section class="fd-list fd-numic">${rows.map(([svg, t, x], i) => `<div class="fd-list-r"><span class="fd-list-ic">${svg}<i>${i + 1}</i></span><div><b>${F(t)}</b><span>${F(x)}</span></div></div>`).join('')}</section>`;
   const nursing = () => !!(window.__fdx && window.__fdx.nurses && window.__fdx.nurses());
   const helpCard = (t, rows) => `<section class="fd-help"><header><span>${SPARK}</span><b>${F(t)}</b></header>${rowsCard(rows)}</section>`;
+  // Nov 28 (Yarden): when to keep burping goes by signs, not age. Many babies need it less from 4–6 months; some still do at 9 months or later.
+  const burpSect = () => sect('Still burping?', 'Many babies need it less from 4–6 months, and some still need it at 9 months or later. Go by {p} signs, not {p} age.',
+    helpCard('Keep burping if {s}', [['hand', 'Gulps, fusses or pulls off', 'During a feed, often from swallowed air.'], ['drop', 'Spits up a lot', 'Or squirms and seems uncomfortable after.'], ['heart', 'Fed right after crying', 'Crying means more swallowed air.'], ['moon', 'Has a stuffy nose', 'Breathing through the mouth adds air.']])
+    + `<p class="fd-g-lead">${F('Calm feeds, and happy right after? {S} may not need a burp at all.')}</p>`);
   const nightChart = () => { const m = mo(), k = m < 1.5 ? 0 : m < 2.5 ? 1 : m < 5 ? 2 : m < 8 ? 3 : 4;
     const rows = [['Newborn weeks', 4, 'Several a night'], ['Around 2 months', 3, 'Still common'], ['Around 3 months', 3, 'Often 1–2'], ['Around 6 months', 2, 'Often fewer'], ['Near 1 year', 1, 'Often none']];
     return `<div class="sv2 is-feed"><section class="sv2-vis"><header><em>${F('Night feeds over the first year')}</em><span>${F('Typical')}</span></header><div class="fd-tally">${rows.map(([l, nn, st], i) => `<div class="${i === k ? 'is-on' : ''}"><b>${F(l)}</b><span class="sv2-dots">${Array.from({ length: nn }, (_, j) => `<s class="${j === nn - 1 ? 'is-maybe' : ''}"></s>`).join('')}</span><em>${i === k ? `<i>${F('Now')}</i>` : ''}${F(st)}</em></div>`).join('')}</div><p class="sv2-key"><s></s>${F('One night feed')}<s class="is-maybe"></s>${F('Some nights')}</p></section></div>`; };
@@ -241,7 +245,8 @@
       return page(head('clock', 'How feeds are changing', 'Feeds change as {s} {grow|grows}', 'Hungrier days come and go, and daytime feeds get shorter. Both are common.'),
         sect('Hungrier days', lead || 'Feed more often for a few days, and things settle again.', spurtChart())
         + sect('Distracted feeds', 'Short daytime feeds are okay. {S} still {get|gets} enough over the day.',
-          helpCard('What helps', [['moon', 'Feed when {s’s} drowsy', '{S} may settle in more easily.'], ['hand', 'Let {o} hold your finger', 'It can help {o} stay focused.'], ['chat', 'Save the chatting for later', 'A quiet spot means less to look at.'], ['clock', 'Pops off? Try again a little later', '{S} may just need a short break.']]))); },
+          helpCard('What helps', [['moon', 'Feed when {s’s} drowsy', '{S} may settle in more easily.'], ['hand', 'Let {o} hold your finger', 'It can help {o} stay focused.'], ['chat', 'Save the chatting for later', 'A quiet spot means less to look at.'], ['clock', 'Pops off? Try again a little later', '{S} may just need a short break.']]))
+        + burpSect()); },
     // How to start: the safety rows become one short tips box (no mismatched icons).
     // Nov 27 (Ready for solids, Yarden's mockups): three ways as photo rows first, the iron-rich foods grid, then one
     // "before the first bite" callout that keeps every safety line from the old tips box.
@@ -302,6 +307,7 @@
       return page(head('eye', 'Feeding challenges', 'Gas can make feeds fussy', m < 4 ? 'A little discomfort is common, and it usually eases by 3–4 months.' : 'A little is common. A lot, past 4 months, is worth a mention at the next checkup.'),
         sect('What gas can look like', '', compare(['pink', 'hand', 'Squirming or pulling up legs', 'Often between feeds'], ['lav', 'heart', 'Passing gas, then settling', 'Discomfort may come and go']))
         + sect('What helps', '', `<section class="fd-try">${T.photoGrid([['feeding/burp-shoulder', 'Burp midway', 'Pause gently when {s} {need|needs} it.'], ['feeding/gas-bicycle', 'Move {p} legs', 'Bicycle them while {s’s} on {p} back and awake.']])}${rowsCard([m < 6 && ['sun', 'And tummy time', 'While awake and watched, between feeds.'], ['drop', 'Gas drops or gripe water?', 'Drops are safe, but often don’t help. Ask before gripe water.']].filter(Boolean))}</section>`)
+        + burpSect()
         + T.calls({ ped: 'crying 3 or more hours a day.', right: realMo() < 3 ? 'a rectal temperature of 100.4°F or higher' : '', now: 'grunting with every breath, ribs pulling in, or blue lips.', nowLabel: 'Call 911' }), 'expect'); },
     // Nov 27 (Yarden's pick from the Show and Tell zip): spot the clue, try the fix.
     x_refuse: () => { const m = mo(), X = window.__fdx || {}, bot = !(X.nurses && X.nurses()), T = H().TPLB;
@@ -343,7 +349,7 @@
         : [['During feeds', 'pink', [['x_refuse', 'Pulling away', 'Pulls off mid-feed'], ['x_gas', 'Gas or fussing', 'From swallowed air']]],
            ['Tummy and diapers', 'sun', [['x_spit', 'Spit-up', 'Milk comes back up'], ['chg:Daily rhythm:d:look:1:poop', 'Poop changes', 'Color or texture']]]];
       const rows = solids
-        ? [['z_teeth', 'tooth', 'Teething and meals', 'Sore gums, shorter feeds'], ['z_sick', 'thermo', 'Sick, or a stuffy nose', 'Feeding when {s’s} unwell']]
+        ? [['z_teeth', 'tooth', 'Teething and meals', 'Sore gums, shorter feeds'], ['z_sick', 'thermo', 'Sick, or a stuffy nose', 'Feeding when {s’s} unwell'], ['x_gas', 'hand', 'Gas, and still burping', 'Signs {s} still {need|needs} a burp']]
         : [['x_gain', 'steth', 'Weight gain', 'What helps, and what gets checked'], ['chg:Sleep:d:crying', 'moon', 'Crying a lot', 'What helps, and when it eases'], ['x_allergy', 'star', 'Could it be a milk allergy?', 'Blood in poop, a rash, or vomiting']];
       const m = realMo(), calls = solids
         ? T.calls({ ped: 'fewer wet diapers, or a fever over a day or 103°F.', er: 'green or bloody vomit.', now: 'trouble breathing, or a severe reaction.', nowLabel: 'Call 911' })

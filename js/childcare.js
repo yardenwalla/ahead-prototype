@@ -306,20 +306,13 @@
       // Nov 23 cohesion pass: the app's one When to call card, in place of a yellow callout and a separate 911 line.
       + H().TPLB.calls({ ped: m < 3 ? '' : m < 6 ? 'a fever of 101°F or higher, or one that lasts more than a day.' : 'a fever of 103°F or higher, or one that lasts more than a day.', right: m < 3 ? 'a rectal temperature of 100.4°F or higher' : '', nowLabel: 'Call 911', now: '{s} {struggle|struggles} to breathe, {turn|turns} blue, won’t wake, or {have|has} a seizure.' }), 'sun');
     // Doulas and help with recovery belong to the first weeks. From 4 months, the same page is about care for the baby.
-    if (id === 'help') { const early = m < 4; return sub('help', 'Help now and then', 'Extra help at home', early ? 'Help in the early months isn’t only for when you go back to work.' : 'Help at home isn’t only for when you go back to work.',
-      (early ? picSteps('Kinds of help', early ? [
-        ['heart', 'A postpartum doula', 'Feeding, rest and recovery.'],
-        ['moon', 'A night nanny', 'Overnight, so you can sleep.'],
-        ['home', 'Family and friends', 'Ask for one thing, like a meal or an hour.'],
-        ['clock', 'A sitter for a break', 'A few hours to rest or get out.', go('sitter')]] : [
-        ['heart', 'A helper at home', 'Plays with Maya while you work.'],
-        ['moon', 'A night nanny', 'Overnight, so you can sleep.'],
-        ['home', 'Family and friends', 'An hour or an afternoon with Maya.'],
-        ['clock', 'A sitter', 'A few hours with Maya, now and then.', go('sitter')]],
-        early ? 'A postpartum doula helps with feeding and recovery. A night nanny covers nights. Family and friends can help with specific tasks. A sitter gives you a break.' : 'A helper plays with Maya while you’re home. A night nanny covers nights. Family and friends can spend an hour or an afternoon with Maya. A sitter looks after Maya for a few hours.') : `<h2 class="hub-h2">${F('Kinds of help')}</h2>` + H().TPLB.photoGrid([['childcare/help-helper', 'A helper at home', 'Plays with Maya while you work'], ['childcare/help-night', 'A night nanny', 'Overnight, so you can sleep'], ['childcare/help-family', 'Family and friends', 'An hour or an afternoon with Maya'], ['childcare/help-sitter', 'A sitter', 'A few hours with Maya, now and then']]).replace('ph-grid', 'ph-grid cc-ph4') + `<div class="hub-list">${H().row({ icon: 'clock', cat: CAT, title: 'Find a babysitter', sub: '2 steps: a message, then a first visit', onclick: go('sitter') })}</div>`)
-      + peek('Where to look', early ? [['smile', 'Other parents', 'Ask who helped them, and what it was like'], ['steth', 'Your hospital or pediatrician’s office', 'Many keep lists of local doulas and night nannies'], ['eye', 'Doula directories and agencies', 'Search for postpartum doulas near you']]
-        : [['smile', 'Other parents', 'Ask who helped them, and what it was like'], ['steth', 'Your pediatrician’s office', 'Some keep lists of local nannies and sitters'], ['eye', 'Caregiver websites and agencies', 'Search for part-time or overnight help near you']])
-      + good([early ? ['coin', 'Insurance may cover a doula', 'Some insurance and some state health plans cover doula care. Ask yours.'] : null, ['notepad', 'Book a few weeks ahead', early ? 'Doulas and night nannies often fill up.' : 'Night nannies often fill up.']]), 'star'); }
+    // Nov 28 (Yarden): nothing in a stage waits for a later month. Every kind of help shows from the start, the doula marked for the first months.
+    if (id === 'help') { return sub('help', 'Help now and then', 'Extra help at home', 'Help at home isn’t only for when you go back to work.',
+      `<h2 class="hub-h2">${F('Kinds of help')}</h2>` + H().TPLB.photoGrid([['childcare/help-helper', 'A helper at home', 'Plays with Maya while you work'], ['childcare/help-night', 'A night nanny', 'Overnight, so you can sleep'], ['childcare/help-family', 'Family and friends', 'A meal, an hour, or an afternoon with Maya'], ['childcare/help-sitter', 'A sitter', 'A few hours, so you can rest or get out']]).replace('ph-grid', 'ph-grid cc-ph4')
+      + `<ol class="hub-card cc-line"><li><span>${hubArt('heart', CAT)}</span><div><b>${F('A postpartum doula')}</b><small>${F('In the first months: help with feeding, rest and recovery')}</small></div></li></ol>`
+      + `<div class="hub-list">${H().row({ icon: 'clock', cat: CAT, title: 'Find a babysitter', sub: '2 steps: a message, then a first visit', onclick: go('sitter') })}</div>`
+      + peek('Where to look', [['smile', 'Other parents', 'Ask who helped them, and what it was like'], ['steth', 'Your hospital or pediatrician’s office', 'Many keep lists of local doulas, nannies and sitters'], ['eye', 'Directories and agencies', 'Search for doulas, nannies or sitters near you']])
+      + good([['coin', 'Insurance may cover a doula', 'Some insurance and some state health plans cover doula care. Ask yours.'], ['notepad', 'Book a few weeks ahead', 'Doulas and night nannies often fill up.']]), 'star'); }
     return null;
   }
 
@@ -483,7 +476,7 @@
       // Round 12 (Yarden): the rest is one tap away, so the page is the four options and two next steps.
       b += `<details class="hub-card cc-more cc-more-links"><summary><span>${hubArt('star', CAT)}</span><div><b>${F('More help and planning')}</b><small>${F('Babysitters, extra help, paying, a quick quiz')}</small></div></summary><div class="hub-list">`
         + homeRow('sitter', 'moon', 'Babysitter', 'For a night out, or a break', 'sitter')
-        + homeRow('help', 'heart', 'Extra help at home', am < 4 ? 'A doula or a night nanny, early on' : 'A helper while you’re home, or at night', 'help')
+        + homeRow('help', 'heart', 'Extra help at home', 'A doula, a night nanny or a sitter', 'help')
         + homeRow('pay', 'coin', 'Paying for care', 'A pre-tax account, a tax credit and more', 'pay')
         + homeRow('quiz', 'eye', 'Not sure? Take the quick quiz', 'Four taps, and where to look first', 'fit') + `</div></details>`;
     } else if (view === 1) {
