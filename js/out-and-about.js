@@ -285,9 +285,9 @@
   const ifs = (items, caption, heading = 'When things don’t go to plan') => rows(items, heading);
   const plan = (title, items, caption) => timeline(title, items, caption);
 
-  // Nov 28 (Yarden): one checklist look across the app — Safety's: icon, title, one short line, round tick on the right, rows in one card.
+  // Nov 28 (Yarden): checklists look like Safety's — icon, title, one short line, round tick on the right, rows in one card.
   const chkHead = (title, done, total, reset) => `<div class="oa-away-head"><h2 class="hub-h2">${F(title)}</h2><span class="oa-chk-count">${F(done + ' of ' + total + ' done')}</span>${done ? `<button class="hub-link" onclick="${reset}">${F('Start over')}</button>` : ''}</div>`;
-  const chkCard = (items, isOn, tap) => `<section class="oa-chk is-sq">${items.map(([icon, t, sub, when], i) => { const on = isOn(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap(i)}"><i aria-hidden="true"></i><span class="oa-chk-tx">${when ? `<em>${F(when)}</em>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></span></button>`; }).join('')}</section>`;
+  const chkCard = (items, isOn, tap) => `<section class="oa-chk">${items.map(([icon, t, sub], i) => { const on = isOn(i); return `<button class="oa-chk-r${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap(i)}"><span class="hub-dot">${hubArt(icon, CAT)}</span><span class="oa-chk-tx"><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">✓</i></button>`; }).join('')}</section>`;
   // Going abroad: the before-you-go list (Nov 28). Ticks kept on this phone.
   const ABROAD_KEY = 'ahead-abroad-2';
   const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
