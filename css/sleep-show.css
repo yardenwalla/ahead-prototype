@@ -695,3 +695,8 @@
 #main .ssw-ess-c:not(.is-wide) .ssw-ess-ic{width:38px;height:38px;padding:9px;border-radius:12px}
 #main .ssw-ess-c:not(.is-wide) .ssw-ess-tx b{font-size:14.5px}
 #main .ssw-ess-c:not(.is-wide) .ssw-ess-tx small{font-size:12.5px}
+/* Nov 28 v3: photo across the top of each tile, so the picture reads */
+#main .ssw-ess-c:not(.is-wide){grid-template-columns:auto 1fr;grid-template-areas:"ph ph" "ic ic" "tx tx";padding:0}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ph{grid-area:ph;margin:0;width:100%;height:112px;min-height:0;border-radius:0}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-ic{margin:-22px 0 6px 12px;position:relative;box-shadow:0 0 0 3px #fffdfa}
+#main .ssw-ess-c:not(.is-wide) .ssw-ess-tx{padding:0 12px 14px}
