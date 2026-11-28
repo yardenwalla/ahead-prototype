@@ -292,9 +292,9 @@
   const ABROAD_KEY = 'ahead-abroad-2';
   const abroadOn = () => { try { return JSON.parse(localStorage.getItem(ABROAD_KEY)) || []; } catch (e) { return []; } };
   // Nov 28 (Yarden): three steps; the consent rule sits in Passport and the measles reminder in Vaccines.
-  const abroadItems = m => [['notepad', 'Passport', 'Can take weeks. One parent going? Bring notarized consent or proof of sole custody.', 'As soon as you book'],
-    ['steth', 'Vaccines', m >= 12 ? 'Ask about a second measles shot.' : 'Ask about an early measles shot, from 6 months.', '4–6 weeks before'],
-    ['home', 'Emergency info', 'Local numbers, a doctor and your insurance.', 'Before you leave']];
+  const abroadItems = m => [['notepad', 'Apply for {p} passport', 'As soon as you book. One parent going? Bring notarized consent or proof of sole custody.'],
+    ['steth', 'Ask about vaccines', m >= 12 ? '4–6 weeks before, and whether {s} {need|needs} a second measles shot.' : m >= 6 ? '4–6 weeks before, including an early measles shot.' : '4–6 weeks before. An early measles shot is possible from 6 months.'],
+    ['home', 'Save emergency info', 'Before you leave: local numbers, a doctor and your insurance.']];
   window.oaAbroadTick = i => { let on = abroadOn(); on = on.includes(i) ? on.filter(x => x !== i) : on.concat(i); try { localStorage.setItem(ABROAD_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaAbroadReset = () => { try { localStorage.removeItem(ABROAD_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   // Staying away: the setup is a checklist, ticked off in each new place. Ticks are kept on this phone; "Start over" clears them.
