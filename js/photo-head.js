@@ -3,7 +3,7 @@
 (function () {
   const PH = {
     'development-domain:4:Movement': 'assets/dev/ms/hero-4-movement-cut.png?v=1',
-    'chg:Feeding:mock:x_gas': 'assets/feeding/gas-head-cut.png?v=3'
+    'chg:Feeding:mock:x_gas': 'assets/feeding/gas-head-cut-v.png?v=1'
   };
   const marks = '<svg class="ph-marks" viewBox="0 0 26 24" aria-hidden="true"><path d="M14 19.5 L5 18.5"/><path d="M15.5 13.5 L9 6.5"/><path d="M21 11.5 L20.5 3"/></svg>';
   function apply(html, key) {
