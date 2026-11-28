@@ -531,10 +531,10 @@
       const fm = typeof profile !== 'undefined' && profile.feed === 'Formula';
       const ess = (ic, t, sub, img, wide, extra = '') => `<div class="ssw-ess-c${wide ? ' is-wide' : ''}"><span class="ssw-ess-ic">${H().art(ic, 'Sleep')}</span><span class="ssw-ess-tx"><b>${F(t)}</b><small>${F(sub)}</small>${extra}</span><img class="ssw-ess-ph" src="${img}" alt="" loading="lazy"></div>`;
       if (tiles) tiles.outerHTML = `<h2 class="hub-h2">${F('The essentials')}</h2><div class="ssw-ess">`
-        + ess('back', 'Back to sleep', 'Every sleep, even once {s} can roll.', IMG + 'bassinetnap.jpg')
-        + ess('crib', 'Own sleep space', 'A crib, bassinet or play yard.', IMG + 'playyard.jpg')
-        + ess('shield', 'A bare crib', 'Firm, flat mattress and a fitted sheet. Nothing else.', IMG + 'bare-crib.jpg')
-        + ess('home', 'A cool, smoke-free room', 'Too warm is less safe.', IMG + 'room.jpg')
+        + ess('back', 'Back to sleep', 'Every sleep, even once {s} {roll|rolls}.', IMG + 'bassinetnap.jpg')
+        + ess('crib', 'Own sleep space', 'Crib, bassinet or play yard.', IMG + 'playyard.jpg')
+        + ess('shield', 'A bare crib', 'Firm mattress, fitted sheet, nothing else.', IMG + 'bare-crib.jpg')
+        + ess('home', 'A cool room', 'Smoke-free, and not too warm.', IMG + 'room.jpg')
         + ess('sack', 'Swaddle or sleep sack', 'Stop swaddling at the first try to roll.', IMG + 'swaddle-after.jpg', true)
         + ess('pacifier', 'Optional: a pacifier at sleep', fm ? 'At naps and bedtime. It lowers SIDS risk.' : 'Once feeding is going well. It lowers SIDS risk.', 'assets/care/obj-paci.jpg', true, `<button class="ssw-ess-link" onclick="openPage('chg:Daily rhythm:d:p:pacifier')">${F('How to offer one')} ›</button>`)
         + `</div>`;
