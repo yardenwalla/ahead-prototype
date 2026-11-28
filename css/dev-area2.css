@@ -66,3 +66,11 @@
 #main .dev-area-page.dv2 .dev-bigsteps b{margin-top:6px;background:none;padding:0;border:0;box-shadow:none;font-size:13px;color:var(--area-ink,#4a3d63);white-space:normal}
 #main .dev-area-page.dv2 .dev-bigsteps small{margin-top:1px;font-size:11.5px;line-height:1.3;color:#6b6672}
 #main .dev-area-page.dv2 .dev-bigq .dv2-note{margin-top:12px;padding:10px 12px;font-size:14px}
+/* Nov 28 (Yarden): Try this together — the heading leads, the idea's title sits under it, then its line */
+#main .dev-area-page.dv2 .dev-try .hub-card-head b{font-size:17px;line-height:1.25}
+#main .dev-area-page.dv2 .dev-try .hub-row-copy b{font-size:15px;line-height:1.3;font-weight:650}
+#main .dev-area-page.dv2 .dev-try .hub-row-copy small{font-size:13.5px;line-height:1.4}
+html body #main .dev-area-page.dv2 .dev-try .hub-row-copy b{font-size:15px;line-height:1.3}
+html body #main .dev-area-page.dv2 .dev-try .hub-card-head b{font-size:17px}
+html body #main .dev-area-page.dv2 .dev-try .dev-try-row .hub-row-copy b{font-size:15px!important;font-weight:600!important;line-height:1.3}
+html body #main .dev-area-page.dv2 .dev-try .hub-card-head b{font-size:17px!important;font-weight:700!important}
