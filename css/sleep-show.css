@@ -700,3 +700,10 @@
 #main .ssw-ess-c:not(.is-wide) .ssw-ess-ph{grid-area:ph;margin:0;width:100%;height:112px;min-height:0;border-radius:0}
 #main .ssw-ess-c:not(.is-wide) .ssw-ess-ic{margin:-22px 0 6px 12px;position:relative;box-shadow:0 0 0 3px #fffdfa}
 #main .ssw-ess-c:not(.is-wide) .ssw-ess-tx{padding:0 12px 14px}
+/* Nov 28: compact rows. One tinted card per column, rows split by thin lines instead of separate white cards. */
+#main .ssw-cols section{gap:0;padding:12px 12px 4px}
+#main .ssw-cols em{padding:0 0 6px}
+#main .ssw-cols button{background:transparent;border-radius:0;height:auto;min-height:52px;padding:9px 2px;border-top:1px solid rgba(60,50,90,.1)}
+#main .ssw-cols em + button{border-top:0}
+#main .ssw-cols b{font-size:14.5px}
+#main .ssw-checks button.ssw-ess-link{color:#3f63a8!important;font-size:13.5px!important;font-weight:600!important;margin-top:4px}

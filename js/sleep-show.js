@@ -527,17 +527,9 @@
       fig.outerHTML = pinPhoto('crib.jpg', 'A baby asleep on their back in a sleep sack, arms out, in a bare crib with a fitted sheet', [['On {p} back', 56, 31, 'r'], ['Sleep sack, no blanket', 24, 40, 'b'], ['Bare crib, firm mattress', 80, 76, 'l']], 'ssw-crib');
       const [sh, sb] = sec('Setting up the crib'); if (sh) { sb.remove(); sh.remove(); }
       const check = (t, sub) => `<li><i aria-hidden="true">✓</i><span><b>${F(t)}</b><small>${F(sub)}</small></span></li>`;
-      // Nov 28 (Yarden's mockup): the essentials as cards, each with a real photo. Short copy, one idea per card.
-      const fm = typeof profile !== 'undefined' && profile.feed === 'Formula';
-      const ess = (ic, t, sub, img, wide, extra = '') => `<div class="ssw-ess-c${wide ? ' is-wide' : ''}"><span class="ssw-ess-ic">${H().art(ic, 'Sleep')}</span><span class="ssw-ess-tx"><b>${F(t)}</b><small>${F(sub)}</small>${extra}</span><img class="ssw-ess-ph" src="${img}" alt="" loading="lazy"></div>`;
-      if (tiles) tiles.outerHTML = `<h2 class="hub-h2">${F('The essentials')}</h2><div class="ssw-ess">`
-        + ess('back', 'Back to sleep', 'Every sleep, even once {s} {roll|rolls}.', IMG + 'bassinetnap.jpg')
-        + ess('crib', 'Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat.', IMG + 'playyard.jpg')
-        + ess('shield', 'A bare crib', 'Firm, flat mattress and fitted sheet. No pillows, blankets, bumpers or toys.', IMG + 'bare-crib.jpg')
-        + ess('home', 'A cool room', 'Smoke-free, and not too warm.', IMG + 'room.jpg')
-        + ess('sack', 'Swaddle or sleep sack', 'Stop swaddling at the first try to roll.', IMG + 'swaddle-after.jpg', true)
-        + ess('pacifier', 'Optional: a pacifier at sleep', fm ? 'At naps and bedtime. It lowers SIDS risk.' : 'Once feeding is going well. It lowers SIDS risk.', 'assets/care/obj-paci.jpg', true, `<button class="ssw-ess-link" onclick="openPage('chg:Daily rhythm:d:p:pacifier')">${F('How to offer one')} ›</button>`)
-        + `</div>`;
+      // Nov 28: Yarden prefers the original checklist; the annotated photo already teaches it. The pacifier tip lives here now, with its how-to one tap away.
+      const paci = `<li><i aria-hidden="true">✓</i><span><b>${F('A pacifier, if you like')}</b><small>${F('Once feeding is going well')}</small><button class="ssw-ess-link" onclick="openPage('chg:Daily rhythm:d:p:pacifier')">${F('How to offer one')} ›</button></span></li>`;
+      if (tiles) tiles.outerHTML = card('Check every sleep', `<ul class="ssw-checks">${check('Back to sleep, every time', 'Even once {s} can roll')}${check('Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat')}${check('Nothing else in the crib', 'A firm, flat mattress and a fitted sheet. No pillows, blankets, bumpers or toys')}${check('A cool, smoke-free room', 'Too warm is less safe')}${m() < 3 && answers.swaddleStopped !== 'Yes' ? check('A swaddle or a sleep sack', 'No swaddle once rolling starts') : ''}${paci}</ul>`, 'ssw-check');
       const acc = $('.hub-accs'); if (acc) acc.outerHTML = card('As ' + nm() + ' grows', `<button class="hub-row" onclick="${go('chg:Sleep:d:safegrow')}"><span class="hub-row-copy"><b>${F('What changes, and when')}</b><small>${F('Swaddle, crib, mattress and more, by age')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`, 'ssw-rowcard');
     }
   };
