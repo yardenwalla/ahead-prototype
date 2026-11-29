@@ -377,9 +377,9 @@
     finger: { lead: 'Around 7–9 months, food moves past smooth purées to soft lumps, and pieces {s} can pick up. Meals get messier, and that’s how {s} learns.', bar: [5, 11, 7, 9, 'Textures'], signs: ['Moving food around {p} mouth to chew', 'Raking food toward {o} with {p} fingers', 'Reaching for the spoon'],
       rows: [['bowl', 'Feeding', 'Thicker textures, step by step', 'From mashed to soft lumps', "openPage('chg:Feeding:d:lumpy')"], ['bowl', 'Feeding', 'Safe finger food sizes', 'Soft, and cut the right shape', "openPage('chg:Feeding:d:finger')"], ['shield', 'Safety', 'Gagging versus choking', 'Know the difference before you start', "openPage('chg:Feeding:safe')"]],
       tip: ['Lots of gagging at first?', 'It’s noisy and normal while {s} {learn|learns} to move food around. Choking is different: a weak cough or no sound at all.'] },
-    carseat: { lead: 'Many babies outgrow the infant car seat in the first year, usually by height before weight. The next seat still faces the back.', bar: [4, 14, 8, 12, 'Often here'], signs: ['{P} head is within an inch of the top of the seat', 'Close to the weight limit on the label'], signsNote: 'Feet touching the back seat is fine, and not a reason to switch.',
+    carseat: { lead: 'Many babies outgrow the infant car seat in the first year, usually by height before weight. The next seat still faces the back.', bar: [4, 14, 8, 12, 'Often here'], signs: ['{P} head is within an inch of the top of the seat', 'Close to the weight limit on the label'], 
       rows: [['car', 'Out and about', 'Which seat comes next', 'Infant seat, then a convertible seat, still rear-facing', "openPage('chg:Out and about:d:car')"]],
-      tip: ['Still facing the back', 'Keep {o} rear-facing as long as the new seat allows, often well past age 2.'] },
+      noRows: true },
     sep: { lead: 'Around 8–10 months, many babies get upset when you leave. It means {s} knows you, and knows when you’re gone.', bar: [5, 14, 8, 10, 'Often peaks'], signs: ['Crying when you leave the room', 'Clinging around new people', 'Waking at night looking for you'],
       rows: [['moon', 'Sleep', 'Night waking may come back', 'The same short goodbye helps', "openPage('chg:Sleep:d:nightwake')"], ['home', 'Childcare', 'Settling in with a caregiver', 'A familiar goodbye routine helps', "openPage('topic:Childcare')"], ['smile', 'Development', 'Peekaboo helps', 'Things that go away come back', "openPage('development-domain:9:Social')"]],
       tip: ['Short goodbyes work best', 'Say goodbye, then go. Sneaking out makes the next goodbye harder.'] },
@@ -421,7 +421,22 @@
   const vSteps = (title, items) => vH2(title) + `<ol class="ya-steps">${items.map(([icon, t, sub]) => `<li><i>${typeof hubArt === 'function' ? hubArt(icon, 'Development & play') : ''}</i><b>${F(t)}</b><small>${F(sub)}</small></li>`).join('')}</ol>`;
   const VIS = {
     tooth: () => vPhoto('tooth', [['Two little bottom teeth', 'br', 52, 60]], 'The two bottom front teeth usually come first.', '35%'),
-    carseat: () => vPhoto('carseat', [['Less than an inch to the top', 'tr', 50, 20]], '', '30%'),
+    // Nov 28 (Yarden's mockup): the three limits as photo tiles, bent legs as a reassurance, then the next seat.
+    carseat: () => {
+      const ic = d => `<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></i>`;
+      const lim = (icon, t, x, img, over = '') => `<section><div class="cs-lim-h">${ic(icon)}<b>${F(t)}</b></div><p>${F(x)}</p><span class="cs-lim-img"><img src="assets/timeline/${img}.jpg" alt="" loading="lazy">${over}</span></section>`;
+      return vH2('Time to switch when any limit is reached')
+        + `<div class="cs-lims">`
+        + lim('<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>', 'Height', 'Less than an inch of seat above {p} head.', 'cs-height')
+        + lim('<path d="M7 9h10l2 11H5Z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0"/>', 'Weight', 'At the weight limit on the seat’s label.', 'cs-weight', `<em class="cs-tag" aria-hidden="true">${F('Max')}<b>35 lb</b></em>`)
+        + lim('<path d="M5 20c0-4 3-7 7-7s7 3 7 7"/><circle cx="12" cy="7" r="3.2"/><path d="M8.5 14.5v5.5M15.5 14.5v5.5"/>', 'Fit', '{P} shoulders are above the top harness slots.', 'cs-fit')
+        + `</div>`
+        + `<section class="cs-legs"><span class="cs-legs-img"><img src="assets/timeline/cs-legs.jpg" alt="" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4L18 8"/></svg></i></span><div><b>${F('Bent legs? That’s okay.')}</b><p>${F('Feet touching the seat back don’t mean {s’s} outgrown it.')}</p></div></section>`
+        + vH2('What’s next')
+        + `<section class="cs-next"><div class="cs-next-seats"><figure><img src="assets/outings/seat-infant.jpg" alt=""><figcaption><b>${F('Infant seat')}</b>${F('Rear-facing')}</figcaption></figure><span aria-hidden="true">→</span><figure><img src="assets/outings/seat-convertible.jpg" alt=""><figcaption><b>${F('Convertible seat')}</b>${F('Rear-facing first')}</figcaption></figure></div>`
+        + `<p>${F('Keep {o} facing the back until {s} {reach|reaches} the new seat’s rear-facing limit, often 40–50 lb, and often well past age 2.')}</p>`
+        + `<button class="cs-next-go" onclick="openPage('chg:Out and about:d:car')">${F('Car seat guide')} ›</button></section>`;
+    },
     pull: () => vPhoto('pull', [['Standing while holding on', 'tl', 55, 40]], '', '40%'),
     milk: () => vSteps('Getting ready', [['bottle', 'Breast milk or formula', 'Until 12 months'], ['cup', 'Cup practice', 'From 6 months, with a little water'], ['cup', 'Whole milk in a cup', 'From 12 months. No juice needed']]),
   };
@@ -443,7 +458,7 @@
       + hubWindowBar({ title: '', from: B[0], to: B[1], zones: [[B[2], B[3], B[4], 'band']], ticks, now: a, cat: cat === 'Daily rhythm' || cat === 'Out and about' ? cat : cat, caption: F(whenLine || c.title) })
       + (whenLine ? `<p class="dev-bigq-a">${F(whenLine)}</p>` : '') + `</section>` : '';
     // Nov 23 (Yarden): a visual replaces the words it shows, it doesn't add to them.
-    const SHOWN = { milk: 'all', carseat: [0], pull: [2] }, cut = VIS[id] && SHOWN[id];
+    const SHOWN = { milk: 'all', carseat: 'all', pull: [2] }, cut = VIS[id] && SHOWN[id];
     const sg = !cut ? p.signs : cut === 'all' ? [] : p.signs.filter((x, k) => !cut.includes(k));
     const signsBody = p.pics ? h.TPLB.photoRows(p.pics) : `<div class="hub-card ya-signs2">${sg.map(x => `<p>${F(x)}</p>`).join('')}</div>`;
     // Nov 23: the page's own visual (a photo, a small chart or a strip) sits between the timing card and the signs.
@@ -452,9 +467,9 @@
     const look = when2 + vis + (steps || !sg.length ? '' : `<h2 class="hub-h2">${F(c.end <= a ? 'What it looked like' : p.signsTitle || 'Signs it’s close')}</h2>${signsBody}`) + (p.signsNote ? `<p class="ya-signs-note">${F(p.signsNote)}</p>` : '');
     return h.detail(cat, `${range(c)} · ${when}`, c.title, lead,
       look
-      + h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat: rc, title, sub, onclick: go }).replace(/<span class="hub-dot" style="background:([^";]+)/, '<span class="hub-dot" style="--tl:$1;background:$1').replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`)))
+      + (p.noRows ? '' : h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat: rc, title, sub, onclick: go }).replace(/<span class="hub-dot" style="background:([^";]+)/, '<span class="hub-dot" style="--tl:$1;background:$1').replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`))))
       // Nov 23: a tip that's really a call line uses the app's one When to call card.
-      + (p.calls ? h.TPLB.calls(p.calls) : h.tip(p.tip[0], p.tip[1])), c.icon)
+      + (p.calls ? h.TPLB.calls(p.calls) : p.tip ? h.tip(p.tip[0], p.tip[1]) : ''), c.icon)
       // Nov 23 cohesion pass: Feeding, Everyday care and Outings changes opened on a bare header (no card), unlike
       // Development and Sleep. Give them the same header card every guide page uses: the guide's soft color, its icon on a white tile.
       .replace(/<div class="hub-detail-head">\s*<span class="hub-big">/, m => {
