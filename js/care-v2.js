@@ -1822,7 +1822,11 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     helpsShort: ['Offer it after a feed, never in place of one', 'No need to put it back once {s’s} asleep', 'Sterilize it often until 6 months'],
     safe: [['No strings or clips', 'Never around {p} neck or tied to the crib'], ['One piece, never a bottle nipple', 'Replace it if it tears. Nothing sweet on it, and never honey']] };
   // Source: periodic breathing (Cleveland Clinic, KidsHealth): pauses up to 10 seconds, then quick breaths, gone by about 6 months.
-  TPL['look-breathing'] = { type: 'check', eyebrow: 'Is this normal?', lookImg: 'look-breathing', lookCap: 'Chest still for a few seconds, then quick breaths', k: 'skin', title: 'Pauses in breathing', verdict: ['ok', 'Common in the first months'],
+// Nov 28 (Yarden's mockup): periodic breathing is a rhythm, so it's drawn as one rather than shown in a still photo.
+  const breathFig = () => { const ink = '#3f7590'; const wave = (x0, n, w, h) => { let d = ''; for (let i = 0; i < n; i++) { const x = x0 + i * w; d += `M${x} 32 Q ${x + w / 4} ${32 - h} ${x + w / 2} 32 T ${x + w} 32 `; } return d; };
+    return `<figure class="ct-look ct-breath" id="ct-look"><svg viewBox="0 0 320 64" role="img" aria-label="${F('Regular breaths, a brief pause, then a few quick breaths')}"><rect x="104" y="4" width="112" height="56" rx="8" fill="#e3eff5"/><path d="M4 32H316" stroke="#c9d6dd" stroke-dasharray="3 4"/><path d="${wave(4, 3, 33, 26)}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/><path d="M103 32H216" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/><path d="${wave(216, 6, 16.5, 18)}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      + `<div class="ct-breath-k"><b>${F('Regular breaths')}</b><b>${F('Brief pause')}</b><b>${F('Quick breaths')}</b></div><figcaption>${F('A picture of the pattern, not a breathing monitor.')}</figcaption></figure>`; };
+  TPL['look-breathing'] = { type: 'check', eyebrow: 'Is this normal?', figure: breathFig, k: 'skin', title: 'Pauses in breathing', verdict: ['ok', 'Common in the first months'],
     why: 'A pause of up to 10 seconds, then quick breaths, is normal. It fades as {s} {grow|grows}.',
     notice: ['{P} color stays normal the whole time', 'Most often in deep sleep'],
     helpsShort: ['Keep every sleep safe: on {p} back, in a bare crib'],
