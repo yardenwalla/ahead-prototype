@@ -464,9 +464,10 @@
     sep: () => LIST('Signs it’s close', ['Clinging around new people', 'Waking at night looking for you'])
       + PR('What it changes', [['sleep/nightwake', 'Night waking may come back', 'The same short goodbye helps', go('chg:Sleep:d:nightwake')], ['childcare/card-nanny', 'Settling in with a caregiver', 'A familiar goodbye routine helps', go('topic:Childcare')], ['dev/play-peekaboo', 'Peekaboo helps', 'Things that go away come back', go('development-domain:9:Social')]])
       + TIP('Short goodbyes work best', 'Say goodbye, then go. Sneaking out makes the next goodbye harder.'),
-    nights: () => BARS('What a longer night can look like', [['Early weeks', '', [[0, 20, 'sleep'], [20, 23, 'woke'], [23, 45, 'sleep'], [45, 48, 'woke'], [48, 70, 'sleep'], [70, 73, 'woke'], [73, 100, 'sleep']]], ['As nights stretch', '', [[0, 44, 'sleep'], [44, 47, 'woke'], [47, 72, 'sleep'], [72, 75, 'woke'], [75, 100, 'sleep']]]], [['sleep', 'Sleep'], ['woke', 'Waking']], 'One stretch often gets longer. Still waking every 2–3 hours? That’s normal too, especially for breastfed babies. Examples, not a target.', ['Bedtime', 'Morning'])
+    nights: () => BARS('What a longer night can look like', [['Early weeks', '', [[0, 20, 'sleep'], [20, 23, 'woke'], [23, 45, 'sleep'], [45, 48, 'woke'], [48, 70, 'sleep'], [70, 73, 'woke'], [73, 100, 'sleep']]], ['As nights stretch', '', [[0, 44, 'sleep'], [44, 47, 'woke'], [47, 72, 'sleep'], [72, 75, 'woke'], [75, 100, 'sleep']]]], [['sleep', 'Sleep'], ['woke', 'Waking']], 'One stretch often gets longer. An example, not a target.', ['Bedtime', 'Morning'])
       + LIST('Signs it’s close', ['More awake during the day', 'The longest sleep moves to the night', 'Sleepy around the same time each evening'])
       + PR('What it changes', [['sleep/room', 'Help {o} tell day from night', 'Bright days, dim and quiet nights', go('chg:Sleep:d:daynight')], ['sleep/book', 'Start a short bedtime routine', 'From about 6–8 weeks', go('chg:Sleep:d:routine')], ['sleep/nightfeed', 'How long {s} can sleep at night', 'The longest stretch grows over months', go('chg:Sleep:d:stretch')]])
+      + TIP('Still waking every 2–3 hours?', 'That’s normal for many babies this age, especially breastfed babies. Stretches grow over months, not nights.')
       ,
   };
   const VIS = {
