@@ -217,13 +217,13 @@
   window.oaBagToggle = function (k) {
     let have = bagGet(); have = have.includes(k) ? have.filter(x => x !== k) : have.concat(k);
     try { localStorage.setItem(BAG_KEY, JSON.stringify({ day: today(), have })); } catch (e) { /* the list still works for this visit */ }
-    document.querySelectorAll(`.oa-pack[data-k="${k}"]`).forEach(el => { el.classList.toggle('is-on'); el.setAttribute('aria-pressed', el.classList.contains('is-on')); });
+    { const y = window.scrollY; render(); window.scrollTo(0, y); return; }
     const n = document.querySelector('.oa-pack-count'); if (n) n.textContent = `${document.querySelectorAll('.oa-pack.is-on').length} of ${document.querySelectorAll('.oa-pack').length} packed`;
   };
   window.oaBagReset = function () {
     // Clear what's saved, then clear the screen. (It used to call oaBagToggle on each ticked item, which saved them all again.)
     try { localStorage.removeItem(BAG_KEY); } catch (e) { /* nothing saved */ }
-    document.querySelectorAll('.oa-pack.is-on').forEach(el => { el.classList.remove('is-on'); el.setAttribute('aria-pressed', 'false'); });
+    { const y = window.scrollY; render(); window.scrollTo(0, y); return; }
     const n = document.querySelector('.oa-pack-count'); if (n) n.textContent = `0 of ${document.querySelectorAll('.oa-pack').length} packed`;
   };
   function bagItems(m) {
@@ -515,9 +515,10 @@
   function bagList3(m) {
     const items = bagItems(m), have = bagGet(), on = items.filter(i => have.includes(i[1])).length;
     const G = [['Essentials', ['diapers', 'wipes', 'clothes', 'sanitizer']], ['Feeding', ['pump', 'pumped', 'cover', 'formula', 'bottles', 'burp', 'snacks', 'cup']], ['Extras', ['pacifier', 'hat', 'layer']]];
-    const tile = ([icon, k, t, s]) => `<button class="oa-pack${have.includes(k) ? ' is-on' : ''}" data-k="${k}" aria-pressed="${have.includes(k)}" onclick="oaBagToggle('${k}')"><span class="oa-pack-art">${hubArt(icon, CAT)}</span><span><b>${F(t)}</b>${s ? `<small>${F(s)}</small>` : ''}</span><i aria-hidden="true">✓</i></button>`;
-    return `<section class="hub-card oa-bag"><div class="oa-bag-head"><b class="oa-pack-count">${on} of ${items.length} packed</b><button class="hub-link" onclick="oaBagReset()">Clear checks</button></div>`
-      + G.map(([label, keys]) => { const g = items.filter(i => keys.includes(i[1])); return g.length ? `<p class="oa3-group">${F(label)}</p><div class="oa-packs">${g.map(tile).join('')}</div>` : ''; }).join('') + `</section>`;
+    // Nov 28 (Yarden): the same checklist style as Safety and Going abroad, one row per item, in its three groups.
+    const gs = G.map(([label, keys]) => [label, items.filter(i => keys.includes(i[1]))]).filter(([, g]) => g.length);
+    return chkHead('What to pack', on, items.length, 'oaBagReset()').replace(' done<', ' packed<')
+      + gs.map(([label, g]) => `<p class="oa3-group">${F(label)}</p>` + chkCard(g.map(([icon, , t, sub]) => [icon, t, sub || '']), i => have.includes(g[i][1]), i => `oaBagToggle('${g[i][1]}')`)).join('');
   }
 
   function detail3(id) {
