@@ -493,6 +493,25 @@
     pull: () => vPhoto('pull', [['Standing while holding on', 'tl', 55, 40]], '', '40%'),
     milk: () => vSteps('Getting ready', [['bottle', 'Breast milk or formula', 'Until 12 months'], ['cup', 'Cup practice', 'From 6 months, with a little water'], ['cup', 'Whole milk in a cup', 'From 12 months. No juice needed']]),
   };
+  // Nov 28 (Yarden): the header eyebrow already says when, so the header line says what it means, with no timing card.
+  const HEAD = { 'crying': 'Many babies cry more in the late afternoon and evening. It eases by 3–4 months.',
+    'smile': 'Most babies start smiling back at you. It’s the first real back-and-forth between you.',
+    'nights': 'One sleep at night starts to stretch longer, often to 4–5 hours.',
+    'regress': 'Sleep cycles mature, and many babies wake more for a few weeks. It’s a step forward, not backward.',
+    'roll': 'It changes how {s} sleeps and where {s} can go.',
+    'sit': 'First comes sitting propped on {p} hands, then sitting on {p} own.',
+    'twonaps': 'The late-afternoon catnap drops, and days settle into two naps.',
+    'tooth': 'Usually a bottom front tooth, and it’s time to start brushing.',
+    'crawl': 'Some babies scoot or roll instead, and some skip crawling altogether.',
+    'solids': 'Food joins milk. It starts with a few bites a day, and milk stays the main food for months.',
+    'finger': 'Food moves past smooth purées to soft lumps, and pieces {s} can pick up. Meals get messier, and that’s how {s} learns.',
+    'carseat': 'Most babies outgrow it by height before weight. The next seat still faces the back.',
+    'sep': 'Many babies get upset when you leave. It means {s} knows you, and knows when you’re gone.',
+    'pull': 'Most babies pull up on furniture, then start cruising along it.',
+    'words': 'Many babies say “mama” or “dada” for a parent. Understanding comes before talking.',
+    'milk': 'Whole cow’s milk can replace formula, from a cup. Breastfeeding can carry on as long as you both want.',
+    'steps': 'Cruising comes first. Some babies walk earlier, and some later.',
+    'onenap': 'Two naps become one long midday nap.' };
   function changePage(id) {
     const h = H(), c = C.find(x => x.id === id), p = PAGES[id]; if (!c || !p) return null;
     const a = ageNow(), cat = c.cat, past = c.end <= a, now = c.start <= a && c.end > a;
@@ -503,13 +522,11 @@
     // with the baby marked, the steps as photos where the app has them, and one plain line. The lead's timing
     // sentence moves into that card, so the top card says why it matters and nothing repeats.
     const STEPS = { roll: 4, sit: 6, crawl: 9, steps: 12 };
-    const sents = String(p.lead).split(/(?<=[.!?])\s+/), whenLine = sents.length > 1 ? sents[0] : '', lead = sents.length > 1 ? sents.slice(1).join(' ') : p.lead;
+    const whenLine = '', lead = HEAD[id] || p.lead;
     const B = p.bar, tick = m => [m, m <= 0 ? 'Birth' : m === 12 ? '12 mo' : `${+m.toFixed(1)} mo`];
     const ticks = B ? [...new Set([B[0], B[2], B[3], B[1]].map(m => Math.round(m)))].sort((x, y) => x - y).map(tick) : [];
     const steps = !past && STEPS[id] && window.devBigSteps ? window.devBigSteps(STEPS[id]) : '';
-    const when2 = B && window.hubWindowBar && !p.noWhen ? `<h2 class="hub-h2">${F(past ? 'When it happened' : 'When it usually happens')}</h2><section class="hub-card dev-bigq ya-when">${steps}`
-      + hubWindowBar({ title: '', from: B[0], to: B[1], zones: [[B[2], B[3], B[4], 'band']], ticks, now: a, cat: cat === 'Daily rhythm' || cat === 'Out and about' ? cat : cat, caption: F(whenLine || c.title) })
-      + (whenLine ? `<p class="dev-bigq-a">${F(whenLine)}</p>` : '') + `</section>` : '';
+    const when2 = steps ? `<h2 class="hub-h2">${F('What it looks like')}</h2><section class="hub-card dev-bigq ya-when">${steps}</section>` : '';
     // Nov 23 (Yarden): a visual replaces the words it shows, it doesn't add to them.
     const SHOWN = { milk: 'all', carseat: 'all', pull: [2] }, cut = VIS[id] && SHOWN[id];
     const sg = !cut ? p.signs : cut === 'all' ? [] : p.signs.filter((x, k) => !cut.includes(k));
