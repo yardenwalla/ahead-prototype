@@ -304,7 +304,7 @@
         ['heart', 'Harder drop-offs', 'Common from about 8 months. Keep goodbyes short and warm.'],
         ['shield', 'Speak up about a real worry', 'Keep {o} home and speak up. At licensed care, you can also report it to your state.']])
       // Nov 23 cohesion pass: the app's one When to call card, in place of a yellow callout and a separate 911 line.
-      + H().TPLB.calls({ ped: m < 3 ? '' : m < 6 ? 'a fever of 101°F or higher, or one that lasts more than a day.' : 'a fever of 103°F or higher, or one that lasts more than a day.', right: m < 3 ? 'a rectal temperature of 100.4°F or higher' : '', nowLabel: 'Call 911', now: '{s} {struggle|struggles} to breathe, {turn|turns} blue, won’t wake, or {have|has} a seizure.' }), 'sun');
+      + H().TPLB.calls({ ped: m < 3 ? '' : m < 6 ? 'a fever of 101°F or higher.' : 'a fever of 103°F or higher.', right: m < 3 ? 'a fever of 100.4°F or higher' : '', nowLabel: 'Call 911', now: 'Trouble breathing, blue lips, a seizure, or floppy and hard to wake.' }), 'sun');
     // Doulas and help with recovery belong to the first weeks. From 4 months, the same page is about care for the baby.
     // Nov 28 (Yarden): nothing in a stage waits for a later month. Every kind of help shows from the start, the doula marked for the first months.
     if (id === 'help') { return sub('help', 'Help now and then', 'Extra help at home', 'Help at home isn’t only for when you go back to work.',

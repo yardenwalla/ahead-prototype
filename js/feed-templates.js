@@ -9,9 +9,9 @@
   const early = () => typeof profile !== 'undefined' && !!(profile && profile.early);
   const realMo = () => (typeof actualMonth === 'function' ? actualMonth() : mo());
   // The fever rule for the baby's age, short enough for a call line.
-  const fev = () => { const m = mo(); return m < 3 ? 'a fever of 100.4°F or higher, day or night' : m < 6 ? 'a fever that lasts more than a day or reaches 101°F' : 'a fever that lasts more than a day or reaches 103°F'; };
+  const fev = () => { const m = mo(); return m < 3 ? 'a fever of 100.4°F or higher, day or night' : m < 6 ? 'a fever of 101°F or higher' : 'a fever of 103°F or higher'; };
   // Nov 23 (round 3): under 3 months any fever gets its own "Call right away" row, as on Everyday care and Gas.
-  const fevCalls = (signs, extra) => mo() < 3 ? Object.assign({ ped: signs.join(', or ').replace(/, or ([^,]*), or /, ', $1, or ') + '.', right: 'a rectal temperature of 100.4°F or higher' }, extra || {}) : Object.assign({ ped: signs.join(', ') + ', or ' + fev() + '.' }, extra || {});
+  const fevCalls = (signs, extra) => mo() < 3 ? Object.assign({ ped: signs.join(', or ').replace(/, or ([^,]*), or /, ', $1, or ') + '.', right: 'a fever of 100.4°F or higher' }, extra || {}) : Object.assign({ ped: signs.join(', ') + ', or ' + fev() + '.' }, extra || {});
   // Nov 24 (Feeding fix): a bubbles icon for gas (the icon set has no tummy), in Feeding's pink.
   const BUBBLES = '<svg viewBox="0 0 24 24" fill="none" stroke="#884866" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="8" r="3"/><circle cx="17.5" cy="17" r="2"/><path d="M7 12.2a2.2 2.2 0 0 1 2-1.4" stroke-linecap="round"/></svg>';
   const T = {
@@ -177,7 +177,7 @@
       notice: ['Squirming and pulling {p} legs up', 'Passing gas, then settling'],
       helpMoves: () => [['photo:feeding/burp-shoulder', 'Burp {o} mid-feed', 'Not just at the end'], ['photo:feeding/gas-bicycle', 'Bicycle {p} legs', 'Gently, with {o} on {p} back'], ...(realMo() < 6 ? [['photo:feeding/gas-tummy', 'Tummy time', 'While {s’s} awake and watched']] : [])],
       helpNotes: [['Gas drops and gripe water?', 'Gas drops are safe, but often don’t help. Ask before gripe water']],
-      calls2: () => [['Call your pediatrician if:', 'crying 3 or more hours a day'], realMo() < 3 ? ['Call right away if:', 'a rectal temperature of 100.4°F or higher', 1] : null, ['Call 911 if:', 'grunting with every breath, ribs pulling in, or blue lips', 1]],
+      calls2: () => [['Call your pediatrician if:', 'crying 3 or more hours a day'], realMo() < 3 ? ['Call right away if:', 'a fever of 100.4°F or higher', 1] : null, ['Call 911 if:', 'grunting with every breath, ribs pulling in, or blue lips', 1]],
       why: () => realMo() < 4 ? 'It’s often worst in the evening, and it usually eases by 3–4 months.' : 'It’s past the usual peak now, so a lot of gas is worth a mention at the next checkup.',
       do: [['photo:feeding/gas-burp', 'Burp mid-feed', 'Not just at the end'], ['photo:feeding/gas-legs', 'Bicycle {p} legs', 'Gently, with {o} on {p} back'], ['photo:feeding/gas-tummy', 'Tummy time', 'Awake and watched']],
       doNotes: [['', 'Gas drops and gripe water', 'Gas drops are safe, but often don’t help. Ask before gripe water']],
@@ -304,7 +304,7 @@
       ordered: false, steps: [['peanut', 'One allergen at a time', 'At home, earlier in the day, so you can watch'], ['egg', 'In a safe form', 'Thinned peanut butter, egg well cooked'], ['plate', 'Keep it going', 'A few times a week once {s’ve} had it']],
       stepsTitle: 'Peanut, the safe way', stepsFig: () => ctPhotoSteps([['photo:feeding/pb-spoon', 'A little smooth peanut butter', 'About ½ teaspoon. Never whole nuts'], ['photo:feeding/pb-thin', 'Thin it', !breast() ? 'With warm water or formula, until runny' : fam() ? 'With warm water, breast milk or formula, until runny' : 'With warm water or breast milk, until runny'], ['photo:feeding/pb-offer', 'Offer it at home', 'Early in the day, so you can watch. Then a few times a week']], [['Egg works the same way', 'Well cooked, never runny']]),
       // Nov 24 flag 10: the reaction signs use the standard When to call card, like every other page.
-      calls: { ped: 'a few hives, or vomiting, after a new food.', nowLabel: 'Call 911', now: 'trouble breathing, swelling of the lips or face, hives all over, hives with vomiting, or {s’s} very sleepy or floppy.' } }),
+      calls: { ped: 'a few hives, or vomiting, after a new food.', nowLabel: 'Call 911', now: 'trouble breathing, a swollen face or lips, hives all over or with vomiting, or floppiness.' } }),
     z_plan: () => ({ type: 'expect', label: 'Foods to wait on', art: 'plate', title: mo() >= 12 ? 'Honey is fine now. Some foods wait until 4' : 'Honey waits until age 1, some foods until 4',
       why: 'A few foods aren’t safe for babies yet, even once solids are going well.',
       // Nov 19: photos, so a parent recognizes the food at a glance; a red cross marks each one.
@@ -342,7 +342,7 @@
       why: 'Sore gums usually settle in a few days.',
       do: [['snow', 'Chill a teether', 'Or a washcloth, to chew on'], mo() >= 6 ? ['bowl', 'Serve chilled food', 'Cool yogurt or mashed fruit soothes gums'] : ['hand', 'Rub {p} gums', 'With a clean finger, for a minute or two'], ['clock', 'Try shorter feeds', 'More often, until {p} gums settle']],
       doNotes: [['', 'Skip numbing gels and amber necklaces', 'Neither is safe for babies']],
-      calls: () => mo() < 3 ? { ped: 'refusing to drink.', right: 'a rectal temperature of 100.4°F or higher. Teething doesn’t cause a fever' } : { ped: 'refusing to drink, or ' + fev() + '. Teething doesn’t cause a fever.' } }),
+      calls: () => mo() < 3 ? { ped: 'refusing to drink.', right: 'a fever of 100.4°F or higher. Teething doesn’t cause a fever' } : { ped: 'refusing to drink, or ' + fev() + '. Teething doesn’t cause a fever.' } }),
     z_sick: () => ({ type: 'expect', ct: 'know', label: 'Feeding challenges', notice: ['A stuffy nose that makes feeding hard', 'Wanting milk more than food'], art: 'thermo', title: 'When {s’s} sick, milk and fluids come first',
       why: '{S} may eat less for a few days. That’s okay.',
       do: [['bottle', 'Offer milk more often', 'Small feeds stay down better'], ['drop', 'Clear {p} nose first', 'Saline drops, then suction'], ['bowl', 'Let solids wait', 'Milk keeps {o} hydrated for now']],
@@ -351,7 +351,7 @@
       why: 'Acidic foods can redden the skin they touch. A true reaction looks different.',
       look: () => H().TPLB.photoGrid([['feeding/rash-mouth', '✓ Usually fine', 'Red only where food touched, and it fades'], ['feeding/rash-hives', '✕ A true reaction', 'Raised hives that spread, or vomiting']]),
       helps: [['notepad', 'Note it', 'The food, and what happened. A photo helps'], ['clock', 'Hold off on that food', 'Ask before trying it again']],
-      calls: { ped: 'a few hives, or vomiting, after a new food. Call the same day.', now: 'trouble breathing, swelling of the lips or face, hives all over, hives with vomiting, or {s’s} very sleepy or floppy.', nowLabel: 'Call 911' } }),
+      calls: { ped: 'a few hives, or vomiting, after a new food. Call the same day.', now: 'trouble breathing, a swollen face or lips, hives all over or with vomiting, or floppiness.', nowLabel: 'Call 911' } }),
     // Nov 19: the two photo cards in the top card; what to do side by side; the first-aid steps in order, the video right after them, the call card last.
     z_gag: () => { const T = H().TPLB;
       // Nov 19 (review): no photo of choking (a baby clutching the neck isn't how babies show it), and no "silent":
@@ -372,7 +372,7 @@
   // The two "Does something seem not quite right?" menus keep their list, and end with the shared call card instead of the old boxes.
   const MENU = {
     x_tough: () => fevCalls(['fewer wet diapers', 'too sleepy to feed'], { er: 'green or bloody vomit.' }),
-    z_tough: () => fevCalls(['a few hives or vomiting after a food', 'fewer wet diapers'], { now: 'trouble breathing, swelling of the lips or face, hives all over, hives with vomiting, or {s’s} very sleepy or floppy.', nowLabel: 'Call 911' })
+    z_tough: () => fevCalls(['a few hives or vomiting after a food', 'fewer wet diapers'], { now: 'trouble breathing, a swollen face or lips, hives all over or with vomiting, or floppiness.', nowLabel: 'Call 911' })
   };
   const menuTail = (h, calls) => { const i = h.indexOf('<section class="ss-moment"><section class="hub-card hub-versus"'); if (i < 0) return h;
     const tail = h.slice(i), styles = (tail.match(/<style>[\s\S]*?<\/style>/g) || []).join(''), t = tail.replace(/<style>[\s\S]*?<\/style>/g, '');

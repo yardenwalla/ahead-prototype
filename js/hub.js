@@ -108,7 +108,7 @@
     rows: (rows, cat) => { rows = (tval(rows) || []).filter(Boolean); return rows.length ? `<div class="hub-list"${rows.length > 3 ? ' data-over-limit="rows"' : ''}>${rows.map(([icon, t, sub]) => row({ icon, cat, title: t, sub })).join('')}</div>` : ''; },
     calls: c => { c = tval(c); if (!c) return '';
       // Nov 23 (round 3): under 3 months a fever is its own "Call right away" row on every guide, never folded into the routine row.
-      { const FV = /(,? or has )?a temperature of 100\.4°F or higher \(call right away, day or night\)(, )?/; const p0 = tval(c.ped); if (typeof p0 === 'string' && FV.test(p0)) c = Object.assign({}, c, { ped: p0.replace(FV, (m, has, comma) => has ? '' : ''), right: c.right || 'a rectal temperature of 100.4°F or higher' }); } const PH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+      { const FV = /(,? or has )?a temperature of 100\.4°F or higher \(call right away, day or night\)(, )?/; const p0 = tval(c.ped); if (typeof p0 === 'string' && FV.test(p0)) c = Object.assign({}, c, { ped: p0.replace(FV, (m, has, comma) => has ? '' : ''), right: c.right || 'a fever of 100.4°F or higher' }); } const PH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
       return `<h2 class="hub-h2">${F('When to call')}</h2><section class="care-calls is-titled"><span class="care-calls-ico">${PH}</span><div>` + (c.ped ? `<p><b>${F((c.pedLabel || 'Call your pediatrician') + ' if:')}</b> ${F(tval(c.ped))}</p>` : '') + (c.right ? `<p class="is-urgent"><b>${F('Call right away if:')}</b> ${F(tval(c.right))}</p>` : '') + (c.er ? `<p class="is-urgent"><b>${F('Go to the ER if:')}</b> ${F(tval(c.er))}</p>` : '') + (c.now ? `<p class="is-urgent"><b>${F((c.nowLabel || 'Call right away') + ' if:')}</b> ${F(tval(c.now))}</p>` : '') + `</div></section>`; },
     // Nov 23 cohesion pass: one "When to call" card everywhere. A line from another page's sentence starts lowercase after "if:".
     callsFrom: (a, b) => TPLB.calls({ pedLabel: a && a[0], ped: a && a[1] && a[1][0].toLowerCase() + a[1].slice(1), nowLabel: b && b[0], now: b && b[1] && b[1][0].toLowerCase() + b[1].slice(1) }),
@@ -191,7 +191,7 @@
   const m = () => C().ageNow();
   // Sleep follows adjusted age for a baby born early, but fever numbers follow the AAP's age bands by birthday age, the same as Health.
   const sleepAdj = () => !!(profile.early && profile.due && typeof actualMonth === 'function' && m() !== actualMonth());
-  const sleepFever = () => { const a = actualMonth(); return a < 3 ? 'a temperature of 100.4°F or higher' : a < 6 ? 'a fever that lasts more than a day or reaches 101°F' : 'a fever that lasts more than a day or reaches 103°F'; };
+  const sleepFever = () => { const a = actualMonth(); return a < 3 ? 'a temperature of 100.4°F or higher' : a < 6 ? 'a fever of 101°F or higher' : 'a fever of 103°F or higher'; };
   const meth = () => C().method();
   const nursing = () => meth() === 'nurse';
   // One list of choking risks, used wherever foods come up (AAP).
@@ -923,7 +923,7 @@
           helpsFig: () => window.__sv2photos([['../care/see-diaper.jpg', 'Check the basics', 'Hungry, wet, too warm or cold'], ['cry-walk.jpg', 'Hold {o} close', 'A slow walk or gentle rocking'], ['cry-shush.jpg', 'A steady sound', 'Shushing close to {p} ear'] , ['cry-pacifier.jpg', 'Something calming', 'A pacifier in a dim room']])
             // Nov 24 (Sleep fix 21): the most important safety line sits in the orange safety card, like props, yoursleep and away.
             + `<div class="sv2 sv2-cry-safe"><div class="sv2-note is-safe"><i>${art('crib', 'Sleep')}</i><p><b>${F('Feeling overwhelmed?')}</b> ${F('Put {o} in the crib and step away for a few minutes. Never shake a baby.')}</p></div></div>`,
-          calls: { ped: 'the crying comes with poor feeding or vomiting, a weak or high-pitched cry, or sounds like {s’s} in pain' + (m() >= 3 ? ', or ' + sleepFever() + '.' : '.'), right: m() < 3 ? 'a temperature of 100.4°F or higher' : '', now: '{s} {struggle|struggles} to breathe or {turn|turns} blue, won’t wake, or {are|is} floppy.', nowLabel: 'Call 911' } }),
+          calls: { ped: 'a weak or high-pitched cry, pain, vomiting or poor feeding' + (m() >= 3 ? ', or ' + sleepFever() + '.' : '.'), right: m() < 3 ? 'a fever of 100.4°F or higher' : '', now: 'Trouble breathing, blue lips, or floppy and hard to wake.', nowLabel: 'Call 911' } }),
         steps0: () => ({ type: 'howto', label: 'Sleep, step by step', art: 'moon', title: 'Spot the yawn, soothe, then down',
           why: 'Winding down at the first sleepy cue makes settling easier than waiting for tears.',
           steps: [['eye', 'Sleepy cues', 'A quiet stare, yawning, rubbing eyes'], ['heart', 'Soothe', 'Feed, rock, hold or shush. All fine'], ['crib', 'Down', 'Drowsy or asleep, always on {p} back']],
