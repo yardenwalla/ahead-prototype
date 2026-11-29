@@ -1942,5 +1942,9 @@ label:has(> .hub-photo-input:focus-visible) { outline: 2px solid #884866; outlin
 #main .dev-area-page .dev-skill { row-gap: 0 }
 #main .dev-area-page .dev-skill .hub-row-copy > small { margin: 6px 0 0 }
 #main .dev-area-page .dev-skill .dev-see { margin: 8px 0 0 }
-/* Nov 28: Timeline "What it changes" rows keep their category color (labelled by category), over page-level tints. */
-html body #main .hub-detail .hub-list .hub-row .hub-dot[style*="--tl"]{background:var(--tl)!important}
+/* Nov 28 (Yarden): plain lists rotate the app's soft colors everywhere (checklists, the hl-row style, keep one color). */
+html body #main .hub-list > .hub-row:not(.hl-row):not(:has([role=checkbox])):nth-child(5n+1) .hub-dot { background: #e6f5ec !important }
+html body #main .hub-list > .hub-row:not(.hl-row):not(:has([role=checkbox])):nth-child(5n+2) .hub-dot { background: #e7effc !important }
+html body #main .hub-list > .hub-row:not(.hl-row):not(:has([role=checkbox])):nth-child(5n+3) .hub-dot { background: #fff3dc !important }
+html body #main .hub-list > .hub-row:not(.hl-row):not(:has([role=checkbox])):nth-child(5n+4) .hub-dot { background: #fdeee6 !important }
+html body #main .hub-list > .hub-row:not(.hl-row):not(:has([role=checkbox])):nth-child(5n+5) .hub-dot { background: #fdeef2 !important }

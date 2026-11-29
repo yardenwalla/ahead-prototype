@@ -379,7 +379,7 @@
       tip: ['Lots of gagging at first?', 'It’s noisy and normal while {s} {learn|learns} to move food around. Choking is different: a weak cough or no sound at all.'] },
     carseat: { lead: 'Many babies outgrow the infant car seat in the first year, usually by height before weight. The next seat still faces the back.', bar: [4, 14, 8, 12, 'Often here'], signs: ['{P} head is within an inch of the top of the seat', 'Close to the weight limit on the label'], 
       rows: [['car', 'Out and about', 'Which seat comes next', 'Infant seat, then a convertible seat, still rear-facing', "openPage('chg:Out and about:d:car')"]],
-      noRows: true },
+      noRows: true, noWhen: true },
     sep: { lead: 'Around 8–10 months, many babies get upset when you leave. It means {s} knows you, and knows when you’re gone.', bar: [5, 14, 8, 10, 'Often peaks'], signs: ['Crying when you leave the room', 'Clinging around new people', 'Waking at night looking for you'],
       rows: [['moon', 'Sleep', 'Night waking may come back', 'The same short goodbye helps', "openPage('chg:Sleep:d:nightwake')"], ['home', 'Childcare', 'Settling in with a caregiver', 'A familiar goodbye routine helps', "openPage('topic:Childcare')"], ['smile', 'Development', 'Peekaboo helps', 'Things that go away come back', "openPage('development-domain:9:Social')"]],
       tip: ['Short goodbyes work best', 'Say goodbye, then go. Sneaking out makes the next goodbye harder.'] },
@@ -421,20 +421,22 @@
   const vSteps = (title, items) => vH2(title) + `<ol class="ya-steps">${items.map(([icon, t, sub]) => `<li><i>${typeof hubArt === 'function' ? hubArt(icon, 'Development & play') : ''}</i><b>${F(t)}</b><small>${F(sub)}</small></li>`).join('')}</ol>`;
   const VIS = {
     tooth: () => vPhoto('tooth', [['Two little bottom teeth', 'br', 52, 60]], 'The two bottom front teeth usually come first.', '35%'),
-    // Nov 28 (Yarden's mockup): the three limits as photo tiles, bent legs as a reassurance, then the next seat.
+    // Nov 28 (Yarden's mockup): a photo that shows where to look, the three limits as photo tiles, bent legs as a reassurance, then the next seat.
     carseat: () => {
       const ic = d => `<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></i>`;
       const lim = (icon, t, x, img, over = '') => `<section><div class="cs-lim-h">${ic(icon)}<b>${F(t)}</b></div><p>${F(x)}</p><span class="cs-lim-img"><img src="assets/timeline/${img}.jpg" alt="" loading="lazy">${over}</span></section>`;
-      return vH2('Time to switch when any limit is reached')
+      const dash = (cls) => `<em class="cs-dash ${cls}" aria-hidden="true"></em>`;
+      return `<section class="cs-hero"><img src="assets/timeline/carseat.jpg" alt="${F('A baby in an infant car seat, head near the top of the seat')}"><svg class="cs-hero-arrow" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true"><path d="M43 13 C 52 5, 58 4, 63.5 8.5" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:2.4px"/><path d="M60.5 6.5 L64 9 L60.8 11" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:2.4px"/></svg><em class="cs-hero-call">${F('Check the space above {p} head')}</em></section>`
+        + vH2('Time to switch when any limit is reached')
         + `<div class="cs-lims">`
-        + lim('<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>', 'Height', 'Less than an inch of seat above {p} head.', 'cs-height')
-        + lim('<path d="M7 9h10l2 11H5Z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0"/>', 'Weight', 'At the weight limit on the seat’s label.', 'cs-weight', `<em class="cs-tag" aria-hidden="true">${F('Max')}<b>35 lb</b></em>`)
-        + lim('<path d="M5 20c0-4 3-7 7-7s7 3 7 7"/><circle cx="12" cy="7" r="3.2"/><path d="M8.5 14.5v5.5M15.5 14.5v5.5"/>', 'Fit', '{P} shoulders are above the top harness slots.', 'cs-fit')
+        + lim('<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>', 'Height', 'Less than an inch above {p} head.', 'cs-height', dash('is-top') + dash('is-head'))
+        + lim('<path d="M7 9h10l2 11H5Z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0"/>', 'Weight', 'At the limit on the seat’s label.', 'cs-weight', `<em class="cs-tag" aria-hidden="true">${F('Max')}<b>35 lb</b></em>`)
+        + lim('<path d="M5 20c0-4 3-7 7-7s7 3 7 7"/><circle cx="12" cy="7" r="3.2"/>', 'Fit', 'Shoulders above the top harness slots.', 'cs-fit', dash('is-sh-l') + dash('is-sh-r'))
         + `</div>`
         + `<section class="cs-legs"><span class="cs-legs-img"><img src="assets/timeline/cs-legs.jpg" alt="" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4L18 8"/></svg></i></span><div><b>${F('Bent legs? That’s okay.')}</b><p>${F('Feet touching the seat back don’t mean {s’s} outgrown it.')}</p></div></section>`
         + vH2('What’s next')
         + `<section class="cs-next"><div class="cs-next-seats"><figure><img src="assets/outings/seat-infant.jpg" alt=""><figcaption><b>${F('Infant seat')}</b>${F('Rear-facing')}</figcaption></figure><span aria-hidden="true">→</span><figure><img src="assets/outings/seat-convertible.jpg" alt=""><figcaption><b>${F('Convertible seat')}</b>${F('Rear-facing first')}</figcaption></figure></div>`
-        + `<p>${F('Keep {o} facing the back until {s} {reach|reaches} the new seat’s rear-facing limit, often 40–50 lb, and often well past age 2.')}</p>`
+        + `<p>${F('Keep {o} facing the back until {s} {reach|reaches} that seat’s rear-facing limit, often 40–50 lb.')}</p>`
         + `<button class="cs-next-go" onclick="openPage('chg:Out and about:d:car')">${F('Car seat guide')} ›</button></section>`;
     },
     pull: () => vPhoto('pull', [['Standing while holding on', 'tl', 55, 40]], '', '40%'),
@@ -454,7 +456,7 @@
     const B = p.bar, tick = m => [m, m <= 0 ? 'Birth' : m === 12 ? '12 mo' : `${+m.toFixed(1)} mo`];
     const ticks = B ? [...new Set([B[0], B[2], B[3], B[1]].map(m => Math.round(m)))].sort((x, y) => x - y).map(tick) : [];
     const steps = !past && STEPS[id] && window.devBigSteps ? window.devBigSteps(STEPS[id]) : '';
-    const when2 = B && window.hubWindowBar ? `<h2 class="hub-h2">${F(past ? 'When it happened' : 'When it usually happens')}</h2><section class="hub-card dev-bigq ya-when">${steps}`
+    const when2 = B && window.hubWindowBar && !p.noWhen ? `<h2 class="hub-h2">${F(past ? 'When it happened' : 'When it usually happens')}</h2><section class="hub-card dev-bigq ya-when">${steps}`
       + hubWindowBar({ title: '', from: B[0], to: B[1], zones: [[B[2], B[3], B[4], 'band']], ticks, now: a, cat: cat === 'Daily rhythm' || cat === 'Out and about' ? cat : cat, caption: F(whenLine || c.title) })
       + (whenLine ? `<p class="dev-bigq-a">${F(whenLine)}</p>` : '') + `</section>` : '';
     // Nov 23 (Yarden): a visual replaces the words it shows, it doesn't add to them.
@@ -467,7 +469,7 @@
     const look = when2 + vis + (steps || !sg.length ? '' : `<h2 class="hub-h2">${F(c.end <= a ? 'What it looked like' : p.signsTitle || 'Signs it’s close')}</h2>${signsBody}`) + (p.signsNote ? `<p class="ya-signs-note">${F(p.signsNote)}</p>` : '');
     return h.detail(cat, `${range(c)} · ${when}`, c.title, lead,
       look
-      + (p.noRows ? '' : h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat: rc, title, sub, onclick: go }).replace(/<span class="hub-dot" style="background:([^";]+)/, '<span class="hub-dot" style="--tl:$1;background:$1').replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`))))
+      + (p.noRows ? '' : h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat, title, sub, onclick: go }).replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`))))
       // Nov 23: a tip that's really a call line uses the app's one When to call card.
       + (p.calls ? h.TPLB.calls(p.calls) : p.tip ? h.tip(p.tip[0], p.tip[1]) : ''), c.icon)
       // Nov 23 cohesion pass: Feeding, Everyday care and Outings changes opened on a bare header (no card), unlike
