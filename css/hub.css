@@ -1942,3 +1942,5 @@ label:has(> .hub-photo-input:focus-visible) { outline: 2px solid #884866; outlin
 #main .dev-area-page .dev-skill { row-gap: 0 }
 #main .dev-area-page .dev-skill .hub-row-copy > small { margin: 6px 0 0 }
 #main .dev-area-page .dev-skill .dev-see { margin: 8px 0 0 }
+/* Nov 28: Timeline "What it changes" rows keep their category color (labelled by category), over page-level tints. */
+html body #main .hub-detail .hub-list .hub-row .hub-dot[style*="--tl"]{background:var(--tl)!important}
