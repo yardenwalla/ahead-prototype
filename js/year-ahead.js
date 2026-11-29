@@ -433,25 +433,27 @@
     + (ends ? `<div class="yb-ends"><small>${F(ends[0])}</small><small>${F(ends[1])}</small></div>` : '')
     + `<div class="yb-key">${key.map(([k, t]) => `<span><i class="is-${k}"></i>${F(t)}</span>`).join('')}</div>${cap ? `<p>${F(cap)}</p>` : ''}</section>`;
   const go = r => `openPage('${r}')`;
+  const ROWIMG = { smile: ['dev/play-close-face', 'dev/play-sound-answer'], solids: ['feeding/tray', 'feeding/choke', 'feeding/way-mix', 'health/checkup-6'],
+    sit: ['sleep/mattress', 'dev/sit-own', 'dev/play-toy-beside-knee'], crawl: ['safety/crawling', 'sleep/mattress', 'dev/crawl-go', 'outings/stroller'],
+    words: ['dev/play-follow-point', 'dev/play-signs', 'dev/play-book-voices'], steps: ['safety/pulling-window', 'dev/walk-cruise', 'dev/toy-push'] };
   const BODY = {
-    tooth: () => PR('What you might notice', [['care/see-teething', 'More drool and chewing', 'Sore or swollen gums can make {o} a little fussier']])
-      + PR('What helps', [['care/obj-teether', 'Soothe sore gums', 'A clean finger, or a chilled (not frozen) teething ring', go('chg:Daily rhythm:d:gums')], ['care/obj-brush', 'Brush from the first tooth', 'Twice a day, with a rice-grain smear of fluoride toothpaste', go('chg:Daily rhythm:d:teeth')]])
+    tooth: () => LIST('Signs it’s close', ['More drooling and chewing', 'Swollen or tender gums', 'A little fussier than usual'])
+      + PR('What it changes', [['care/obj-teether', 'Soothe sore gums', 'A clean finger, or a chilled (not frozen) teething ring', go('chg:Daily rhythm:d:gums')], ['care/obj-brush', 'Brush from the first tooth', 'Twice a day, with a rice-grain smear of fluoride toothpaste', go('chg:Daily rhythm:d:teeth')]])
       + TIP('A fever isn’t teething', 'Teething doesn’t cause a high fever. If {s} has one, look for another cause.', go('chg:Health:d:sick'), 'When {s} seems sick')
       + TIP('No tooth yet?', 'Some babies get their first tooth later. Ask at a checkup if you don’t see any by 18 months.'),
     finger: () => GRID('How food changes', [['feeding/tx-avo-1', 'Smooth'], ['feeding/tx-avo-2', 'Soft lumps'], ['feeding/tx-avo-3', 'Soft pieces']], 'Signs {s’s} ready: chewing motions, raking food toward {o}, and reaching for the spoon.')
-      + PR('Before you serve it', [['feeding/squish2', 'Soft enough to squish', 'It should flatten easily between your fingers', go('chg:Feeding:d:lumpy')], ['feeding/ff-spear', 'Easy to hold', 'Soft strips first, smaller pieces once {s} can pinch', go('chg:Feeding:d:finger')], ['feeding/sign-sits', 'Seated upright, with you', 'Every meal, watched the whole time', go('chg:Feeding:safe')]])
+      + PR('What it changes', [['feeding/squish2', 'Soft enough to squish', 'It should flatten easily between your fingers', go('chg:Feeding:d:lumpy')], ['feeding/ff-spear', 'Easy to hold', 'Soft strips first, smaller pieces once {s} can pinch', go('chg:Feeding:d:finger')], ['feeding/sign-sits', 'Seated upright, with you', 'Every meal, watched the whole time', go('chg:Feeding:safe')]])
       + TIP('Gagging or choking?', 'Gagging is noisy and common while {s} {learn|learns}. Choking is quiet, or a weak cough. If {s} can’t breathe or cry, act right away.', go('chg:Feeding:safe'), 'Learn infant choking first aid'),
     pull: () => LIST('Signs it’s close', ['Getting up on {p} knees', 'Pulling up on your legs or the sofa'])
-      + PR('What changes at home', [['safety/pulling', 'Anchor furniture and TVs', 'Before {s} pulls up on them', go('chg:Safety:d:step:anchor')], ['sleep/mattress', 'Crib mattress to its lowest', 'Before {s} pulls up to stand', go('chg:Sleep:d:mattress')], ['safety/pulling-window', 'Check what {s} can reach', 'Windows, the stove and water', go('safety-stage:pulling')]])
-      + PR('Try this together', [['dev/play-cruise-toy', 'Cruise to a toy', 'A toy along the sofa gets {o} stepping sideways', go('development-domain:12:Movement')]])
+      + PR('What it changes', [['safety/pulling', 'Anchor furniture and TVs', 'Before {s} pulls up on them', go('chg:Safety:d:step:anchor')], ['sleep/mattress', 'Crib mattress to its lowest', 'Before {s} pulls up to stand', go('chg:Sleep:d:mattress')], ['safety/pulling-window', 'Check what {s} can reach', 'Windows, the stove and water', go('safety-stage:pulling')], ['dev/play-cruise-toy', 'Cruise to a toy', 'A toy along the sofa gets {o} stepping sideways', go('development-domain:12:Movement')]])
       + TIP('Stuck standing at night?', 'Practice sitting back down by day, then it gets easier at night.'),
     roll: () => GRID('What it changes', [['sleep/swaddle-before', 'Swaddled', 'Until {s} tries to roll'], ['sleep/swaddle-after', 'Arms free', 'In a sleep sack after']], '', true).replace('ya-grid is-two', 'ya-grid is-two is-short')
       + PR('', [['safety/rolling', 'Clear {p} play space', 'Small things go straight in the mouth', go('chg:Safety:d:step:small')], ['dev/play-toy-reach', 'Tummy time to practice', 'A toy just to one side helps', go('development-domain:6:Movement')]])
       + TIP('Beds and sofas are off-limits', 'Even for a second.')
       + TIP('Rolled onto {p} tummy in sleep?', 'Always put {o} down on {p} back. Once {s} rolls both ways on {p} own, {s} can stay how {s} lands.'),
     twonaps: () => BARS('How the day changes', [['Three naps', '7 am – 7:30 pm', [[0, 100, 'wake'], [16, 28, 'nap'], [44, 56, 'nap'], [76, 82, 'nap']]], ['Two naps', '7 am – 7 pm', [[0, 96, 'wake'], [20, 32, 'nap'], [56, 68, 'nap']]]], [['wake', 'Awake'], ['nap', 'Nap']], 'Longer stretches awake leave less room for the late catnap. Example days, not a schedule.')
-      + LIST('Is {s} ready?', ['Skipping the catnap most days', 'The catnap pushes bedtime late', 'Fine until bedtime without it'])
-      + PR('What helps', [['sleep/nap', 'Making the switch', 'It takes a week or two', go('chg:Sleep:d:catnap')], ['sleep/book', 'Bedtime a little earlier', 'While the catnap goes', go('chg:Sleep:d:routine')]])
+      + LIST('Signs it’s close', ['Skipping the catnap most days', 'The catnap pushes bedtime late', 'Fine until bedtime without it'])
+      + PR('What it changes', [['sleep/nap', 'Making the switch', 'It takes a week or two', go('chg:Sleep:d:catnap')], ['sleep/book', 'Bedtime a little earlier', 'While the catnap goes', go('chg:Sleep:d:routine')]])
       + TIP('Messy days are normal', 'On a day with short naps, a catnap can still help.'),
     regress: () => BARS('What nights can look like', [['Before', '', [[0, 36, 'sleep'], [36, 39, 'woke'], [39, 63, 'sleep'], [63, 66, 'woke'], [66, 100, 'sleep']]], ['During the regression', '', [[0, 14, 'sleep'], [14, 16, 'woke'], [16, 30, 'sleep'], [30, 32, 'woke'], [32, 46, 'sleep'], [46, 48, 'woke'], [48, 62, 'sleep'], [62, 64, 'woke'], [64, 80, 'sleep'], [80, 82, 'woke'], [82, 100, 'sleep']]]], [['sleep', 'Sleep'], ['woke', 'Waking']], 'Example nights, not a prediction. Naps may shorten to 30–45 minutes, and settling may be harder.', ['Bedtime', 'Morning'])
       + PR('What it changes', [['sleep/nightfeed', 'What helps during the regression', 'Wait a minute before going in', go('chg:Sleep:d:regress')], ['sleep/book', 'Rough day or night? Quick fixes', 'Waking a lot, short naps, up too early', go('chg:Sleep:d:rough')], ['sleep/pickup', 'Looking after you', 'Broken sleep is hard. Your rest matters too', go('chg:Health:d:you')]]),
@@ -459,7 +461,7 @@
       + PR('What it changes', [['feeding/bottle-cup', 'The 12-month milk plan', 'How much, and when', go('chg:Feeding:d:milk12')], ['feeding/g-cups', 'From bottle to cup', 'One bottle at a time', go('chg:Feeding:d:cup')], ['health/checkup-12', 'The 12-month checkup', 'An anemia check and milk questions', go('health-visit:12')]])
       + TIP('How much milk?', 'About 16–24 oz a day after the first birthday. More can crowd out iron-rich food.'),
     crying: () => LIST('What it can look like', ['Fussier evenings', 'Crying that’s hard to settle, even after a feed', 'Pulling up legs or going red in the face'])
-      + PR('When {s} won’t settle', [['feeding/g-diapers', 'Check the basics', 'Hungry, wet, too warm or cold, or overtired?', go('chg:Sleep:d:crying')], ['sleep/cry-walk', 'Hold {o} close', 'Gentle rocking or walking', go('chg:Sleep:d:crying')], ['sleep/cry-shush', 'A steady sound', 'Shushing, a soft song or white noise', go('chg:Sleep:d:crying')]])
+      + PR('What helps', [['feeding/g-diapers', 'Check the basics', 'Hungry, wet, too warm or cold, or overtired?', go('chg:Sleep:d:crying')], ['sleep/cry-walk', 'Hold {o} close', 'Gentle rocking or walking', go('chg:Sleep:d:crying')], ['sleep/cry-shush', 'A steady sound', 'Shushing, a soft song or white noise', go('chg:Sleep:d:crying')]])
       + TIP('Feeling overwhelmed?', 'Put {o} on {p} back in a safe crib and step away for a few minutes. Never shake a baby.', go('chg:Health:d:you'), 'Looking after you'),
     sep: () => LIST('Signs it’s close', ['Clinging around new people', 'Waking at night looking for you'])
       + PR('What it changes', [['sleep/nightwake', 'Night waking may come back', 'The same short goodbye helps', go('chg:Sleep:d:nightwake')], ['childcare/card-nanny', 'Settling in with a caregiver', 'A familiar goodbye routine helps', go('topic:Childcare')], ['dev/play-peekaboo', 'Peekaboo helps', 'Things that go away come back', go('development-domain:9:Social')]])
@@ -491,6 +493,7 @@
         + `<button class="cs-next-go" onclick="openPage('chg:Out and about:d:car')">${F('Car seat guide')} ›</button></section>`;
     },
     sep: () => vPhoto('sep', [['Reaching for you as you go', 'tl', 53, 36]], '', '35%'),
+    words: () => vPhoto('dev/tile-12-talking', [['Waving to tell you something', 'tr', 32, 34]], '', '30%'),
     smile: () => vPhoto('smile', [['Smiling back at you', 'tr', 59, 54]], '', '45%'),
     pull: () => vPhoto('pull', [['Standing while holding on', 'tl', 55, 40]], '', '40%'),
     milk: () => vSteps('Getting ready', [['bottle', 'Breast milk or formula', 'Until 12 months'], ['cup', 'Cup practice', 'From 6 months, with a little water'], ['cup', 'Whole milk in a cup', 'From 12 months. No juice needed']]),
@@ -530,7 +533,7 @@
     const steps = !past && STEPS[id] && window.devBigSteps ? window.devBigSteps(STEPS[id]) : '';
     const when2 = steps ? `<h2 class="hub-h2">${F('What it looks like')}</h2><section class="hub-card dev-bigq ya-when">${steps}</section>` : '';
     // Nov 23 (Yarden): a visual replaces the words it shows, it doesn't add to them.
-    const SHOWN = { milk: 'all', carseat: 'all', pull: [2] }, cut = VIS[id] && SHOWN[id];
+    const SHOWN = { milk: 'all', carseat: 'all', pull: [2], words: [2] }, cut = VIS[id] && SHOWN[id];
     const sg = !cut ? p.signs : cut === 'all' ? [] : p.signs.filter((x, k) => !cut.includes(k));
     const signsBody = p.pics ? h.TPLB.photoRows(p.pics) : `<div class="hub-card ya-signs2">${sg.map(x => `<p>${F(x)}</p>`).join('')}</div>`;
     // Nov 23: the page's own visual (a photo, a small chart or a strip) sits between the timing card and the signs.
@@ -540,7 +543,8 @@
     const look = BODY[id] ? when2 + vis + BODY[id]() : when2 + vis + (steps || !sg.length ? '' : `<h2 class="hub-h2">${F(c.end <= a ? 'What it looked like' : p.signsTitle || 'Signs it’s close')}</h2>${signsBody}`) + (p.signsNote ? `<p class="ya-signs-note">${F(p.signsNote)}</p>` : '');
     return h.detail(cat, `${range(c)} · ${when}`, c.title, lead,
       look
-      + (p.noRows || BODY[id] ? '' : h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat, title, sub, onclick: go }).replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`))))
+      + (!p.noRows && !BODY[id] && ROWIMG[id] ? PR('What it changes', p.rows.slice(0, 4).map(([, , t, sub, g], i) => [ROWIMG[id][i], t, sub, g])) : '')
+      + (p.noRows || BODY[id] || ROWIMG[id] ? '' : h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat, title, sub, onclick: go }).replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`))))
       // Nov 23: a tip that's really a call line uses the app's one When to call card.
       + (p.calls ? h.TPLB.calls(p.calls) : p.tip && !BODY[id] ? h.tip(p.tip[0], p.tip[1]) : ''), c.icon)
       // Nov 23 cohesion pass: Feeding, Everyday care and Outings changes opened on a bare header (no card), unlike
