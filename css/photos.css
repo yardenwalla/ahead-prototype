@@ -620,3 +620,9 @@
 #main .lasts-card b { display: block; font-size: 15px; color: #2b2732 }
 #main .lasts-card p { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: #5b5560 }
 #main .sv2 > .lasts-card { margin-top: 0 }   /* the Sleep column already spaces cards 14px apart */
+/* Nov 28: the breathing pattern, drawn */
+#main .ct-look.ct-breath { aspect-ratio: auto; background: #fffdf9; border: 1px solid var(--line, #ebe5de); padding: 16px 14px 12px }
+#main .ct-breath svg { display: block; width: 100%; height: auto }
+#main .ct-breath-k { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 4px; margin: 6px 0 8px; text-align: center }
+#main .ct-breath-k b { font-size: 13px; font-weight: 700; color: #3f7590; line-height: 1.25 }
+#main .ct-look.ct-breath figcaption { position: static; padding: 0; background: none; color: #5d5764; font-size: 13px; font-weight: 400; text-shadow: none }

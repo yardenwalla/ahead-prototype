@@ -346,7 +346,7 @@
   const PAGES = {
     crying: { lead: 'From about 2 weeks, many babies cry more, often in the late afternoon and evening. It peaks around 6–8 weeks and eases by 3–4 months.', bar: [0, 4, 0.5, 3, 'Peaks at 6–8 weeks'], signsTitle: 'What it can look like', signs: ['Fussier evenings', 'Crying that’s hard to settle, even after a feed', 'Pulling up legs or going red in the face'],
       rows: [['heart', 'Sleep', 'When the crying won’t stop', 'What helps, and when it eases', "openPage('chg:Sleep:d:crying')"], ['heart', 'Health', 'Looking after you', 'It’s OK to put {o} down safely and step away', "openPage('chg:Health:d:you')"]],
-      calls: { ped: 'crying comes with a fever or poor feeding, or the cry sounds different.', now: 'under 3 months, a temperature of 100.4°F or higher.', nowLabel: 'Call right away' } },
+      calls: { ped: 'crying comes with a fever or poor feeding, or the cry sounds different.', now: 'under 3 months, a fever of 100.4°F or higher.', nowLabel: 'Call right away' } },
     smile: { lead: 'Around 6–8 weeks, most babies start smiling back at you. It’s the first real back-and-forth between you.', bar: [0, 4, 1.4, 2.1, 'Smiling back'], signs: ['Watching your face closely', 'Calming at your voice', 'Little coos when you talk'],
       rows: [['smile', 'Development', 'Lots of face-to-face time', 'Close up, where {s} can see you best', "openPage('development-domain:2:Social')"], ['chat', 'Development', 'Talk back to {p} sounds', 'Pause, and give {o} a turn', "openPage('development-domain:2:Talking')"]],
       tip: ['Not smiling back by 2 months?', 'Some babies take a little longer. Mention it at the 2-month checkup.'] },
@@ -360,7 +360,7 @@
       rows: [['sack', 'Sleep', 'Stop swaddling at the first signs of trying to roll', 'Then a sleep sack, arms free', "openPage('chg:Sleep:d:swaddleoff')"], ['coin', 'Safety', 'Clear {p} play space', 'Small things go straight in the mouth', "openPage('chg:Safety:d:step:small')"], ['shield', 'Safety', 'Beds and sofas are off-limits', 'Even for a second', "openPage('safety-stage:reaching')"], ['mat', 'Development', 'Tummy time to practice', 'A toy just to one side helps', "openPage('development-domain:6:Movement')"]],
       tip: ['Rolled onto {p} tummy in sleep?', 'Always put {o} down on {p} back. Once {s} rolls both ways on {p} own, {s} can stay how {s} lands.'] },
     sit: { pics: [['dev/m6-leans-on-hands', 'Sits propped on {p} hands', 'Leaning forward for balance'], ['feeding/sign-sits', 'A steady head and back', 'Upright, with a little support'], ['dev/play-toy-beside-knee', 'Reaches while sitting', 'For a toy just beside {o}']], lead: 'Most babies sit on their own by about 9 months. First comes sitting propped on their hands.', bar: [4, 12, 6, 9, 'Sitting up'], signs: ['Sitting propped on {p} hands', 'A steady head and back', 'Reaching for toys while sitting'],
-      rows: [['crib', 'Sleep', 'Lower the crib mattress', 'Before {s} can sit on {p} own', "openPage('chg:Sleep:d:mattress')"], ['mat', 'Safety', 'Time to retire the bouncer', 'Once {s} sits up or tries to climb out', "openPage('chg:Safety:d:gear')"], ['sit', 'Development', 'A toy beside your knee', 'Reaching while sitting builds balance', "openPage('development-domain:6:Movement')"]],
+      rows: [['crib', 'Sleep', 'Lower the crib mattress', 'Before {s} can sit on {p} own', "openPage('chg:Sleep:d:mattress')"], ['mat', 'Safety', 'Time to retire the bouncer', 'Once {s} sits up or tries to climb out', "openPage('chg:Safety:d:gear')"], ['sit', 'Development', 'Put a toy just out of reach', 'Reaching while sitting builds balance', "openPage('development-domain:6:Movement')"]],
       tip: ['Not sitting by 9 months?', 'Mention it at the 9-month checkup.'] },
     twonaps: { lead: 'Usually between 6 and 9 months, the late-afternoon catnap drops and days settle into two naps.', bar: [4, 12, 6, 9, 'Two naps'], signs: ['Skipping the catnap most days', 'The catnap pushes bedtime late', 'Fine until bedtime without it'],
       rows: [['sun', 'Sleep', 'How to make the switch', 'It takes a week or two', "openPage('chg:Sleep:d:catnap')"], ['book', 'Sleep', 'Bedtime a little earlier', 'While the catnap goes', "openPage('chg:Sleep:d:routine')"], ['stroller', 'Out and about', 'Longer outings between naps', 'More time out of the house', "openPage('topic:Out and about')"]],
@@ -369,7 +369,7 @@
       rows: [['tooth', 'Daily rhythm', 'Start brushing', 'A rice-grain smear of fluoride toothpaste', "openPage('chg:Daily rhythm:d:teeth')"], ['tooth', 'Daily rhythm', 'Soothing sore gums', 'A clean finger or a chilled teething ring', "openPage('chg:Daily rhythm:d:gums')"], ['thermo', 'Health', 'Teething doesn’t cause a high fever', 'A fever means checking for something else', "openPage('chg:Health:d:sick')"]],
       tip: ['No tooth yet?', 'Some babies get their first tooth later. Ask at a checkup if you don’t see any by 18 months.'] },
     crawl: { pics: [['dev/crawl-rock', 'Rocks on hands and knees', 'Back and forth, not moving yet'], ['dev/m6-straight-arms', 'Pushes up high', 'On straight arms in tummy time'], ['dev/reaching-6', 'Pivots on {p} tummy', 'Turning to reach a toy']], lead: 'Most babies start moving between 6 and 10 months. Some scoot or roll instead, and some skip crawling altogether.', bar: [4, 12, 6, 10, 'Crawling'], signs: ['Rocking on hands and knees', 'Pushing up high during tummy time', 'Pivoting in circles on {p} tummy'],
-      rows: [['shield', 'Safety', 'Babyproof before {s} moves', 'Stair gates, cabinet locks and outlet covers', "openPage('safety-stage:rolling')"], ['crib', 'Sleep', 'Lower the crib mattress', 'Before {s} can sit on {p} own', "openPage('chg:Sleep:d:mattress')"], ['crawl', 'Development', 'Lots of floor time to practice', 'A toy just out of reach helps', "openPage('development-domain:9:Movement')"], ['stroller', 'Out and about', 'Outings get busier', 'A blanket won’t keep {o} put for long', "openPage('topic:Out and about')"]],
+      rows: [['shield', 'Safety', 'Babyproof before {s} moves', 'Stair gates, cabinet locks and outlet covers', "openPage('safety-stage:rolling')"], ['crib', 'Sleep', 'Lower the crib mattress', 'Before {s} can sit on {p} own', "openPage('chg:Sleep:d:mattress')"], ['crawl', 'Development', 'Lots of floor time to practice', 'A toy just out of reach helps', "openPage('development-domain:9:Movement')"], ['stroller', 'Out and about', 'Bring a toy or two on outings', '{S} won’t stay put on a blanket for long', "openPage('topic:Out and about')"]],
       tip: ['Not crawling by 10 months?', 'Many babies skip crawling and go straight to pulling up. If Maya isn’t moving around at all, mention it at the next checkup.'] },
     solids: { pics: [['feeding/sign-head', 'Steady head', 'Holds it up on {p} own'], ['feeding/sign-sits', 'Sits with support', 'In a high chair, or on your lap'], ['feeding/sign-interest2', 'Leans in for food', 'Reaches for your food, or watches every bite'], ['feeding/sign-spoon', 'Swallows, not pushes out', 'Food goes down, not back out']], lead: 'Around 6 months, food joins milk. It starts with a few bites a day, and milk stays the main food for months.', bar: [4, 9, 5.4, 7, 'About 6 months'], signsTitle: 'Signs {s’s} ready', signs: ['Holds {p} head steady on {p} own', 'Sits with a little support', 'Leans in when food comes {p} way', 'Swallows food instead of pushing it out'],
       rows: [['highchair', 'Feeding', 'Get set up for the first bite', 'A high chair, a soft spoon and a bib', "openPage('chg:Feeding:d:setup')"], ['shield', 'Safety', 'Learn infant choking first aid', 'And how gagging is different', "openPage('chg:Feeding:safe')"], ['bowl', 'Feeding', 'Decide how you’d like to start', 'Spoon-feeding, finger foods or a bit of both', "openPage('chg:Feeding:d:approach')"], ['steth', 'Health', 'Ask about allergens at the checkup', 'The 6-month checkup is a good time', "openPage('health-visit:6')"]],
@@ -387,13 +387,13 @@
       rows: [['dresser', 'Safety', 'Check furniture and TVs are strapped down', 'Best done before crawling, so nothing tips when {s} pulls', "openPage('chg:Safety:d:step:anchor')"], ['crib', 'Sleep', 'Crib mattress to its lowest', 'Before {s} pulls up to stand', "openPage('chg:Sleep:d:mattress')"], ['shield', 'Safety', 'Windows, the stove and water', 'Everything higher is in reach', "openPage('safety-stage:pulling')"], ['stand', 'Development', 'Cruise to a toy', 'Steps along the sofa build balance', "openPage('development-domain:12:Movement')"]],
       tip: ['Stuck standing at night?', 'Practice sitting back down by day, then it gets easier at night.'] },
     words: { lead: 'Around the first birthday, many babies say “mama” or “dada” for a parent. Understanding comes before talking.', bar: [6, 16, 10, 14, 'First words'], signs: ['Babbling with lots of sounds', 'Turning when you say {p} name', 'Pointing or waving to tell you something'],
-      rows: [['chat', 'Development', 'Talk about what {s}’s looking at', 'Name it, then pause for {o}', "openPage('development-domain:12:Talking')"], ['signs', 'Development', 'Teach a few simple signs', 'More, eat, milk and all done', "openPage('chg:Development:d:signs')"], ['book', 'Development', 'Ideas for awake time', 'Books, songs and games', "openPage('chg:Development:d:more:12')"]],
+      rows: [['chat', 'Development', 'Talk about what {s}’s looking at', 'Name it, then pause for {o}', "openPage('development-domain:12:Talking')"], ['signs', 'Development', 'Teach a few simple signs', 'More, eat, milk and all done', "openPage('chg:Development:d:signs')"], ['book', 'Development', 'Read and sing together', 'Books, songs and simple games', "openPage('chg:Development:d:more:12')"]],
       tip: ['Not saying “mama” or “dada” yet?', 'Mention it at the 12-month checkup. Gestures like waving count too.'] },
     milk: { lead: 'At 12 months, whole cow’s milk can replace formula, from a cup. Breastfeeding can carry on as long as you both want.', bar: [9, 15, 12, 12.8, '12 months'], signsTitle: 'Getting ready', signs: ['Practice with an open or straw cup', 'Offer a little water with meals', 'No juice needed'],
       rows: [['cup', 'Feeding', 'The 12-month milk plan', 'How much, and when', "openPage('chg:Feeding:d:milk12')"], ['cup', 'Feeding', 'From bottle to cup', 'One bottle at a time', "openPage('chg:Feeding:d:cup')"], ['steth', 'Health', 'The 12-month checkup', 'An anemia check and milk questions', "openPage('health-visit:12')"]],
       tip: ['How much milk?', 'About 16–24 oz a day after the first birthday. More can crowd out iron-rich food.'] },
     steps: { lead: 'Most babies take their first steps between 12 and 15 months. Some walk earlier, and some later.', bar: [9, 18, 12, 15, 'First steps'], signs: ['Cruising along furniture', 'Standing alone for a moment', 'Walking while holding both your hands'],
-      rows: [['shield', 'Safety', 'Check what {s} can reach standing', 'Windows, the stove and water', "openPage('safety-stage:pulling')"], ['stand', 'Daily rhythm', 'Cruising and first steps', 'Barefoot is best indoors', "openPage('chg:Daily rhythm:d:steps')"], ['stand', 'Development', 'A push toy to walk with', 'Sturdy, and on a flat floor', "openPage('development-domain:12:Movement')"]],
+      rows: [['shield', 'Safety', 'Check what {s} can reach standing', 'Windows, the stove and water', "openPage('safety-stage:pulling')"], ['stand', 'Daily rhythm', 'Barefoot is best indoors', 'It helps {o} balance and grip', "openPage('chg:Daily rhythm:d:steps')"], ['stand', 'Development', 'A push toy to walk with', 'Sturdy, and on a flat floor', "openPage('development-domain:12:Movement')"]],
       tip: ['Not walking at 12 months?', 'Very common. Mention it if {s} isn’t walking on {p} own by 18 months.'] },
     onenap: { lead: 'Usually between 13 and 18 months, two naps become one long midday nap.', bar: [11, 20, 13, 18, 'One nap'], signs: ['Fighting the morning nap', 'Fine until the afternoon without it', 'A short afternoon nap after a long morning one'],
       rows: [['sun', 'Sleep', 'Making the switch', 'Push the first nap later', "openPage('chg:Sleep:d:after')"], ['book', 'Sleep', 'Bedtime a little earlier', 'While {s} adjusts', "openPage('chg:Sleep:d:routine')"]],
@@ -419,8 +419,60 @@
   const vDays = (title, rows) => vH2(title) + `<section class="ya-days">${rows.map(([t, naps]) => `<div><b>${F(t)}</b><span>${naps.map(([a, z]) => `<i style="left:${(a - 7) / 12 * 100}%;width:${(z - a) / 12 * 100}%"></i>`).join('')}</span></div>`).join('')}<p><span>7 am</span><span>Noon</span><span>7 pm</span></p></section>`;
   // A sequence: what comes first, next, then.
   const vSteps = (title, items) => vH2(title) + `<ol class="ya-steps">${items.map(([icon, t, sub]) => `<li><i>${typeof hubArt === 'function' ? hubArt(icon, 'Development & play') : ''}</i><b>${F(t)}</b><small>${F(sub)}</small></li>`).join('')}</ol>`;
+  // Nov 28 (Yarden's mockups): read-ahead pages show what changes and what helps, with photos. Every row still opens
+  // the page that's the one home for it (content guide), so nothing here is a dead end.
+  const yaImg = src => `<img src="assets/${src}.jpg" alt="" loading="lazy">`;
+  const PR = (title, items) => (title ? vH2(title) : '') + `<section class="ph-rows ya-pr">${items.filter(Boolean).map(([src, t, sub, go]) => go
+    ? `<button class="ph-sign ya-go" onclick="${go}"><span class="ph-thumb">${yaImg(src)}</span><span class="ph-sign-txt"><b>${F(t)}</b><span>${F(sub)}</span></span><i class="ya-chev" aria-hidden="true">›</i></button>`
+    : `<div class="ph-row"><span class="ph-thumb">${yaImg(src)}</span><span class="ph-sign-txt"><b>${F(t)}</b><span>${F(sub)}</span></span></div>`).join('')}</section>`;
+  const LIST = (title, items) => vH2(title) + `<div class="hub-card ya-signs2">${items.map(x => `<p>${F(x)}</p>`).join('')}</div>`;
+  const TIP = (t, x, go, label) => `<div class="hub-tip ya-tip"><b>${F(t)}</b>${F(x)}${go ? `<button class="ya-tip-go" onclick="${go}">${F(label)} ›</button>` : ''}</div>`;
+  const GRID = (title, items, cap, two) => vH2(title) + `<section class="hub-card ya-grid${two ? ' is-two' : ''}"><div class="ya-grid-row">${items.map(([src, t, sub]) => `<figure><span>${yaImg(src)}</span><figcaption><b>${F(t)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</figcaption></figure>`).join('')}</div>${cap ? `<p>${F(cap)}</p>` : ''}</section>`;
+  // Example days or nights as bars: rows of [label, right label, [[from %, to %, 'nap'|'sleep'|'wake']]].
+  const BARS = (title, rows, key, cap, ends) => vH2(title) + `<section class="hub-card yb-card">${rows.map(([t, r, segs]) => `<div class="yb-h"><b>${F(t)}</b>${r ? `<small>${F(r)}</small>` : ''}</div><div class="yb-bar">${segs.map(([a, b, k]) => `<i class="is-${k}" style="left:${a}%;width:${b - a}%"></i>`).join('')}</div>`).join('')}`
+    + (ends ? `<div class="yb-ends"><small>${F(ends[0])}</small><small>${F(ends[1])}</small></div>` : '')
+    + `<div class="yb-key">${key.map(([k, t]) => `<span><i class="is-${k}"></i>${F(t)}</span>`).join('')}</div>${cap ? `<p>${F(cap)}</p>` : ''}</section>`;
+  const go = r => `openPage('${r}')`;
+  const ROWIMG = { smile: ['dev/play-close-face', 'dev/play-sound-answer'], solids: ['feeding/tray', 'feeding/choke', 'feeding/way-mix', 'health/checkup-6'],
+    sit: ['sleep/mattress', 'dev/sit-own', 'dev/play-toy-beside-knee'], crawl: ['safety/crawling', 'sleep/mattress', 'dev/crawl-go', 'outings/stroller'],
+    words: ['dev/play-follow-point', 'dev/play-signs', 'dev/play-book-voices'], steps: ['safety/pulling-window', 'dev/walk-cruise', 'dev/toy-push'] };
+  const BODY = {
+    tooth: () => LIST('Signs it’s close', ['More drooling and chewing', 'Swollen or tender gums', 'A little fussier than usual'])
+      + PR('What to do', [['care/obj-teether', 'Soothe sore gums', 'A clean finger, or a chilled (not frozen) teething ring', go('chg:Daily rhythm:d:gums')], ['care/obj-brush', 'Brush from the first tooth', 'Twice a day, with a rice-grain smear of fluoride toothpaste', go('chg:Daily rhythm:d:teeth')]])
+      + TIP('A fever isn’t teething', 'Teething doesn’t cause a high fever. If {s} has one, look for another cause.', go('chg:Health:d:sick'), 'When {s} seems sick')
+      + TIP('No tooth yet?', 'Some babies get their first tooth later. Ask at a checkup if you don’t see any by 18 months.'),
+    finger: () => GRID('How food changes', [['feeding/tx-avo-1', 'Smooth'], ['feeding/tx-avo-2', 'Soft lumps'], ['feeding/tx-avo-3', 'Soft pieces']], 'Signs {s’s} ready: chewing motions, raking food toward {o}, and reaching for the spoon.')
+      + PR('What to do', [['feeding/squish2', 'Soft enough to squish', 'It should flatten easily between your fingers', go('chg:Feeding:d:lumpy')], ['feeding/ff-spear', 'Easy to hold', 'Soft strips first, smaller pieces once {s} can pinch', go('chg:Feeding:d:finger')], ['feeding/sign-sits', 'Seated upright, with you', 'Every meal, watched the whole time', go('chg:Feeding:safe')]])
+      + TIP('Gagging or choking?', 'Gagging is noisy and common while {s} {learn|learns}. Choking is quiet, or a weak cough. If {s} can’t breathe or cry, act right away.', go('chg:Feeding:safe'), 'Learn infant choking first aid'),
+    pull: () => LIST('Signs it’s close', ['Getting up on {p} knees', 'Pulling up on your legs or the sofa'])
+      + PR('What to do', [['safety/pulling', 'Anchor furniture and TVs', 'Before {s} pulls up on them', go('chg:Safety:d:step:anchor')], ['sleep/mattress', 'Crib mattress to its lowest', 'Before {s} pulls up to stand', go('chg:Sleep:d:mattress')], ['safety/pulling-window', 'Check what {s} can reach', 'Windows, the stove and water', go('safety-stage:pulling')], ['dev/play-cruise-toy', 'Put a toy along the sofa', 'It gets {o} stepping sideways', go('development-domain:12:Movement')]])
+      + TIP('Stuck standing at night?', 'Practice sitting back down by day. It gets easier at night.'),
+    roll: () => GRID('What to do', [['sleep/swaddle-before', 'Swaddled', 'Until {s} tries to roll'], ['sleep/swaddle-after', 'Arms free', 'In a sleep sack from then on']], '', true).replace('ya-grid is-two', 'ya-grid is-two is-short')
+      + PR('', [['safety/rolling', 'Clear {p} play space', 'Small things go straight in the mouth', go('chg:Safety:d:step:small')], ['dev/play-toy-reach', 'Tummy time to practice', 'A toy just to one side helps', go('development-domain:6:Movement')]])
+      + TIP('Never leave {o} on a bed or sofa', 'Even for a second. {S} can roll off.')
+      + TIP('Rolled onto {p} tummy in sleep?', 'Always put {o} down on {p} back. Once {s} rolls both ways on {p} own, {s} can stay how {s} lands.'),
+    twonaps: () => BARS('How the day changes', [['Three naps', '7 am – 7:30 pm', [[0, 100, 'wake'], [16, 28, 'nap'], [44, 56, 'nap'], [76, 82, 'nap']]], ['Two naps', '7 am – 7 pm', [[0, 96, 'wake'], [20, 32, 'nap'], [56, 68, 'nap']]]], [['wake', 'Awake'], ['nap', 'Nap']], 'Longer stretches awake leave less room for the late catnap. Example days, not a schedule.')
+      + LIST('Signs it’s close', ['Skipping the catnap most days', 'The catnap pushes bedtime late', 'Fine until bedtime without it'])
+      + PR('What to do', [['sleep/nap', 'Let the catnap go gradually', 'Over a week or two', go('chg:Sleep:d:catnap')], ['sleep/book', 'Bedtime a little earlier', 'While the catnap goes', go('chg:Sleep:d:routine')]])
+      + TIP('Messy days are normal', 'On a day with short naps, a catnap can still help.'),
+    regress: () => BARS('What nights can look like', [['Before', '', [[0, 36, 'sleep'], [36, 39, 'woke'], [39, 63, 'sleep'], [63, 66, 'woke'], [66, 100, 'sleep']]], ['During the regression', '', [[0, 14, 'sleep'], [14, 16, 'woke'], [16, 30, 'sleep'], [30, 32, 'woke'], [32, 46, 'sleep'], [46, 48, 'woke'], [48, 62, 'sleep'], [62, 64, 'woke'], [64, 80, 'sleep'], [80, 82, 'woke'], [82, 100, 'sleep']]]], [['sleep', 'Sleep'], ['woke', 'Waking']], 'Example nights, not a prediction. Naps may shorten to 30–45 minutes, and settling may be harder.', ['Bedtime', 'Morning'])
+      + PR('What to do', [['sleep/nightfeed', 'Wait a minute before going in', 'Many babies settle back on their own', go('chg:Sleep:d:regress')], ['sleep/book', 'Keep the same bedtime routine', 'Even on rough nights. It helps {o} settle', go('chg:Sleep:d:rough')], ['sleep/pickup', 'Take turns at night if you can', 'Broken sleep is hard. Your rest matters too', go('chg:Health:d:you')]]),
+    milk: () => VIS.milk()
+      + PR('What to do', [['feeding/bottle-cup', 'About 16–24 oz of whole milk a day', 'More can crowd out iron-rich food', go('chg:Feeding:d:milk12')], ['feeding/g-cups', 'Swap one bottle at a time', 'Start with the midday bottle', go('chg:Feeding:d:cup')], ['health/checkup-12', 'An anemia check at 12 months', 'A good time for milk questions', go('health-visit:12')]])
+      ,
+    crying: () => LIST('What it can look like', ['More crying than a few weeks ago', 'Hard to settle, even after a feed', 'Pulling up {p} legs'])
+      + PR('What to do', [['feeding/g-diapers', 'Check the basics', 'Hungry, wet, too warm or cold, or overtired?', go('chg:Sleep:d:crying')], ['sleep/cry-walk', 'Hold {o} close', 'Rocking, walking, or a steady shushing sound', go('chg:Sleep:d:crying')]])
+      + TIP('Feeling overwhelmed?', 'Put {o} on {p} back in a safe crib and step away for a few minutes. Never shake a baby.', go('chg:Health:d:you'), 'Looking after you'),
+    sep: () => LIST('Signs it’s close', ['Clinging around new people', 'Waking at night looking for you'])
+      + PR('What to do', [['childcare/card-nanny', 'Say a quick goodbye. Don’t sneak out', 'A hug and the same few words, every time', go('topic:Childcare')], ['sleep/nightwake', 'Keep night visits short and calm', 'Night waking may come back for a while', go('chg:Sleep:d:nightwake')], ['dev/play-peekaboo', 'Play peekaboo', 'It shows {o} that things that go away come back', go('development-domain:9:Social')]]),
+    nights: () => BARS('What a longer night can look like', [['Early weeks', '', [[0, 20, 'sleep'], [20, 23, 'woke'], [23, 45, 'sleep'], [45, 48, 'woke'], [48, 70, 'sleep'], [70, 73, 'woke'], [73, 100, 'sleep']]], ['As nights stretch', '', [[0, 44, 'sleep'], [44, 47, 'woke'], [47, 72, 'sleep'], [72, 75, 'woke'], [75, 100, 'sleep']]]], [['sleep', 'Sleep'], ['woke', 'Waking']], 'One stretch often gets longer. An example, not a target.', ['Bedtime', 'Morning'])
+      + LIST('Signs it’s close', ['More awake during the day', 'The longest sleep moves to the night', 'Sleepy around the same time each evening'])
+      + PR('What to do', [['sleep/room', 'Help {o} tell day from night', 'Bright days, dim and quiet nights', go('chg:Sleep:d:daynight')], ['sleep/book', 'Start a short bedtime routine', 'From about 6–8 weeks', go('chg:Sleep:d:routine')], ['sleep/nightfeed', 'Let {o} wake you for feeds', 'Until your pediatrician says otherwise', go('chg:Sleep:d:stretch')]])
+      + TIP('Still waking every 2–3 hours?', 'That’s normal for many babies this age, especially breastfed babies. Stretches grow over months, not nights.')
+      ,
+  };
   const VIS = {
-    tooth: () => vPhoto('tooth', [['Two little bottom teeth', 'br', 52, 60]], 'The two bottom front teeth usually come first.', '35%'),
+    tooth: () => vPhoto('tooth', [['Two little bottom teeth', 'br', 52, 60]], '', '35%'),
     // Nov 28 (Yarden's mockup): a photo that shows where to look, the three limits as photo tiles, bent legs as a reassurance, then the next seat.
     carseat: () => {
       const ic = d => `<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></i>`;
@@ -439,9 +491,32 @@
         + `<p>${F('Keep {o} facing the back until {s} {reach|reaches} that seat’s rear-facing limit, often 40–50 lb.')}</p>`
         + `<button class="cs-next-go" onclick="openPage('chg:Out and about:d:car')">${F('Car seat guide')} ›</button></section>`;
     },
+    sep: () => vPhoto('sep', [['Reaching for you as you go', 'tl', 53, 36]], '', '35%'),
+    crying: () => vPhoto('sleep/overtired', [['Going red in the face', 'tr', 52, 32]], '', '25%'),
+    words: () => vPhoto('dev/tile-12-talking', [['Waving to tell you something', 'tr', 32, 34]], '', '30%'),
+    smile: () => vPhoto('smile', [['Smiling back at you', 'tr', 59, 54]], '', '45%'),
     pull: () => vPhoto('pull', [['Standing while holding on', 'tl', 55, 40]], '', '40%'),
     milk: () => vSteps('Getting ready', [['bottle', 'Breast milk or formula', 'Until 12 months'], ['cup', 'Cup practice', 'From 6 months, with a little water'], ['cup', 'Whole milk in a cup', 'From 12 months. No juice needed']]),
   };
+  // Nov 28 (Yarden): the header eyebrow already says when, so the header line says what it means, with no timing card.
+  const HEAD = { 'crying': 'Many babies cry more in the late afternoon and evening. It eases by 3–4 months.',
+    'smile': 'Most babies start smiling back at you. It’s the first real back-and-forth between you.',
+    'nights': 'One sleep at night starts to stretch longer, often to 4–5 hours.',
+    'regress': 'Sleep cycles mature, and many babies wake more for a few weeks. It’s a step forward, not backward.',
+    'roll': 'It changes how {s} sleeps and where {s} can go.',
+    'sit': 'First comes sitting propped on {p} hands, then sitting on {p} own.',
+    'twonaps': 'The late-afternoon catnap drops, and days settle into two naps.',
+    'tooth': 'Usually a bottom front tooth, and it’s time to start brushing.',
+    'crawl': 'Some babies scoot or roll instead, and some skip crawling altogether.',
+    'solids': 'Food joins milk. It starts with a few bites a day, and milk stays the main food for months.',
+    'finger': 'Food moves past smooth purées to soft lumps, and pieces {s} can pick up. Meals get messier, and that’s how {s} learns.',
+    'carseat': 'Most babies outgrow it by height before weight. The next seat still faces the back.',
+    'sep': 'Many babies get upset when you leave. It means {s} knows you, and knows when you’re gone.',
+    'pull': 'Most babies pull up on furniture, then start cruising along it.',
+    'words': 'Many babies say “mama” or “dada” for a parent. Understanding comes before talking.',
+    'milk': () => (typeof profile !== 'undefined' && profile.feed === 'Formula') ? 'Cups take over from bottles, a little at a time.' : 'Breastfeeding can carry on as long as you both want.',
+    'steps': 'Cruising comes first. Some babies walk earlier, and some later.',
+    'onenap': 'Two naps become one long midday nap.' };
   function changePage(id) {
     const h = H(), c = C.find(x => x.id === id), p = PAGES[id]; if (!c || !p) return null;
     const a = ageNow(), cat = c.cat, past = c.end <= a, now = c.start <= a && c.end > a;
@@ -452,26 +527,26 @@
     // with the baby marked, the steps as photos where the app has them, and one plain line. The lead's timing
     // sentence moves into that card, so the top card says why it matters and nothing repeats.
     const STEPS = { roll: 4, sit: 6, crawl: 9, steps: 12 };
-    const sents = String(p.lead).split(/(?<=[.!?])\s+/), whenLine = sents.length > 1 ? sents[0] : '', lead = sents.length > 1 ? sents.slice(1).join(' ') : p.lead;
+    const whenLine = '', lead = (typeof HEAD[id] === 'function' ? HEAD[id]() : HEAD[id]) || p.lead;
     const B = p.bar, tick = m => [m, m <= 0 ? 'Birth' : m === 12 ? '12 mo' : `${+m.toFixed(1)} mo`];
     const ticks = B ? [...new Set([B[0], B[2], B[3], B[1]].map(m => Math.round(m)))].sort((x, y) => x - y).map(tick) : [];
     const steps = !past && STEPS[id] && window.devBigSteps ? window.devBigSteps(STEPS[id]) : '';
-    const when2 = B && window.hubWindowBar && !p.noWhen ? `<h2 class="hub-h2">${F(past ? 'When it happened' : 'When it usually happens')}</h2><section class="hub-card dev-bigq ya-when">${steps}`
-      + hubWindowBar({ title: '', from: B[0], to: B[1], zones: [[B[2], B[3], B[4], 'band']], ticks, now: a, cat: cat === 'Daily rhythm' || cat === 'Out and about' ? cat : cat, caption: F(whenLine || c.title) })
-      + (whenLine ? `<p class="dev-bigq-a">${F(whenLine)}</p>` : '') + `</section>` : '';
+    const when2 = steps ? `<h2 class="hub-h2">${F('What it looks like')}</h2><section class="hub-card dev-bigq ya-when">${steps}</section>` : '';
     // Nov 23 (Yarden): a visual replaces the words it shows, it doesn't add to them.
-    const SHOWN = { milk: 'all', carseat: 'all', pull: [2] }, cut = VIS[id] && SHOWN[id];
+    const SHOWN = { milk: 'all', carseat: 'all', pull: [2], words: [2] }, cut = VIS[id] && SHOWN[id];
     const sg = !cut ? p.signs : cut === 'all' ? [] : p.signs.filter((x, k) => !cut.includes(k));
     const signsBody = p.pics ? h.TPLB.photoRows(p.pics) : `<div class="hub-card ya-signs2">${sg.map(x => `<p>${F(x)}</p>`).join('')}</div>`;
     // Nov 23: the page's own visual (a photo, a small chart or a strip) sits between the timing card and the signs.
     // (Yarden: the timing card stays on read-ahead pages.)
-    const vis = VIS[id] ? VIS[id]() : '';
-    const look = when2 + vis + (steps || !sg.length ? '' : `<h2 class="hub-h2">${F(c.end <= a ? 'What it looked like' : p.signsTitle || 'Signs it’s close')}</h2>${signsBody}`) + (p.signsNote ? `<p class="ya-signs-note">${F(p.signsNote)}</p>` : '');
+    const KEEPVIS = { tooth: 1, pull: 1, sep: 1, crying: 1 };
+    const vis = VIS[id] && (!BODY[id] || KEEPVIS[id]) ? VIS[id]() : '';
+    const look = BODY[id] ? when2 + vis + BODY[id]() : when2 + vis + (steps || !sg.length ? '' : `<h2 class="hub-h2">${F(c.end <= a ? 'What it looked like' : p.signsTitle || 'Signs it’s close')}</h2>${signsBody}`) + (p.signsNote ? `<p class="ya-signs-note">${F(p.signsNote)}</p>` : '');
     return h.detail(cat, `${range(c)} · ${when}`, c.title, lead,
       look
-      + (p.noRows ? '' : h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat, title, sub, onclick: go }).replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`))))
+      + (!p.noRows && !BODY[id] && ROWIMG[id] ? PR('What to do', p.rows.slice(0, 4).map(([, , t, sub, g], i) => [ROWIMG[id][i], t, sub, g])) : '')
+      + (p.noRows || BODY[id] || ROWIMG[id] ? '' : h.list('What it changes', p.rows.slice(0, 4).map(([icon, rc, title, sub, go]) => h.row({ icon, cat, title, sub, onclick: go }).replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(AREA[rc] || rc)}</small>`))))
       // Nov 23: a tip that's really a call line uses the app's one When to call card.
-      + (p.calls ? h.TPLB.calls(p.calls) : p.tip ? h.tip(p.tip[0], p.tip[1]) : ''), c.icon)
+      + (p.calls ? h.TPLB.calls(p.calls) : p.tip && !BODY[id] ? h.tip(p.tip[0], p.tip[1]) : ''), c.icon)
       // Nov 23 cohesion pass: Feeding, Everyday care and Outings changes opened on a bare header (no card), unlike
       // Development and Sleep. Give them the same header card every guide page uses: the guide's soft color, its icon on a white tile.
       .replace(/<div class="hub-detail-head">\s*<span class="hub-big">/, m => {
