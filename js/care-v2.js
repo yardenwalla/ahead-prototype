@@ -1130,7 +1130,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const joinOr = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ', or ' + a[a.length - 1];
   /* Nov 23: When to call is the same card as Feeding and Sleep: the phone icon, "Call your pediatrician if:" and one
      short line of a few-word signs, then "Call right away if:" and "Call 911 if:" in red, all inside the one card. */
-  const ctFever = () => (!live() || careAge() < 3) ? 'a rectal temperature of 100.4°F or higher, or under 97.5°F' : careAge() < 6 ? 'a fever of 101°F or higher' : 'a fever of 103°F or higher';
+  const ctFever = () => (!live() || careAge() < 3) ? 'a fever of 100.4°F or higher' : careAge() < 6 ? 'a fever of 101°F or higher' : 'a fever of 103°F or higher';
   const ctCalls = c => { c = val(c); if (!c) return ''; const items = (val(c.ped) || []).filter(Boolean); if (!Array.isArray(items)) return callsCard(c);
     const under3 = !live() || careAge() < 3, urgent = [], plain = [];
     items.forEach(x => { if (x === 'FEVER') (under3 ? urgent : plain).push(ctFever());
@@ -1826,7 +1826,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     why: 'A pause of up to 10 seconds, then quick breaths, is normal. It fades as {s} {grow|grows}.',
     notice: ['{P} color stays normal the whole time', 'Most often in deep sleep'],
     helpsShort: ['Keep every sleep safe: on {p} back, in a bare crib'],
-    calls: { ped: ['Pauses still happening after 6 months', 'Snoring with long pauses', 'A pause longer than 10 seconds. Call right away'], now: 'Blue or gray lips or skin, {s} won’t wake, or {s} isn’t breathing. Start CPR, and never shake {o}.' } };
+    calls: { ped: ['Pauses still happening after 6 months', 'Snoring with long pauses', 'A pause longer than 10 seconds. Call right away'], now: 'Blue lips, won’t wake, or not breathing. Start CPR.' } };
   TPL['look-crossing'] = () => ({ type: 'check', eyebrow: 'Is this normal?', lookImg: 'look-crossing', lookCap: 'One eye drifting while the other looks ahead', k: 'skin',
     title: 'Eyes that cross or wander', verdict: tplNow >= 2 || careAge() >= 4 ? ['watch', 'Worth a check now'] : ['ok', 'Common before 4 months'],
     why: tplNow >= 2 || careAge() >= 4 ? 'By about 4 months, eyes usually move together.' : 'Eye muscles are still learning to work together, so eyes that drift now and then are normal at this age.',
@@ -1852,7 +1852,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     calls: { ped: ['A rash that cracks, oozes or spreads', 'FEVER'] } });
   Object.assign(TPL['t:diapers:1'], { notice: ['Soft poop, even days apart', 'Still 6 or more wet diapers a day'], helpsShort: ['Change when wet or dirty', 'Let the skin air out before a fresh one', 'Size up when it leaks'] });
   Object.assign(TPL.poop, { notice: () => [((tplNow >= 3 && careAge() >= 6) || solids()) ? 'Thicker and smellier after solids' : tplNow === 0 && careAge() < 1 ? (live() && profile.feed === 'Formula' ? 'Wet diapers matter more than how often {s} {poop|poops}' : '3 or more poops a day by day 5') : live() && profile.feed === 'Formula' ? 'A poop most days, on formula' : 'Days apart can be common if breastfed', 'Straining and a red face, with soft poop'],
-    calls: () => ({ ped: [tplNow === 0 && careAge() < 1 && !(live() && profile.feed === 'Formula') ? 'Fewer than 3 poops a day after day 5' : 'Hard, pebble-like poop', 'Black poop after day 5', 'Blood in the poop', 'White, gray or chalky poop. Call right away', 'Watery poop with no wet diaper in 6–8 hours. Call right away'] }),
+    calls: () => ({ ped: [tplNow === 0 && careAge() < 1 && !(live() && profile.feed === 'Formula') ? 'Under 3 poops a day after day 5' : 'Hard, pebble-like poop', 'Black poop after day 5', 'Blood in the poop', 'White or chalky poop. Call right away', 'Watery poop and no wet diaper in 6–8 hours. Call right away'] }),
     helpsShort: () => ['Gas? Move {p} legs gently like pedaling a bike', ((tplNow >= 3 && careAge() >= 6) || solids()) ? 'Pears, prunes or peaches for hard poop' : 'Keep feeding as usual. Milk keeps it soft'] });
   Object.assign(TPL['t:diapers:0'], { helpsShort: ['Feed often, 8–12 times a day', 'Keep a rough count of wet diapers this week'] });
   Object.assign(TPL['t:diapers:2'], { helpsShort: ['A hand on {o} the whole change', 'Everything in reach first', 'Or change {o} on the floor'] });

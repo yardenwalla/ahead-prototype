@@ -7,7 +7,7 @@
   const IMG = 'assets/sleep/';
   const art = n => H().art(n, 'Sleep');
   const go = r => `openPage('chg:Sleep:${r}')`;
-  const fever = () => { try { const mo = window.__chg.ageNow(); return mo < 3 ? 'a temperature of 100.4°F or higher (call right away, day or night)' : mo < 6 ? 'a fever that lasts more than a day or reaches 101°F' : 'a fever that lasts more than a day or reaches 103°F'; } catch (e) { return 'a fever'; } };
+  const fever = () => { try { const mo = window.__chg.ageNow(); return mo < 3 ? 'a temperature of 100.4°F or higher (call right away, day or night)' : mo < 6 ? 'a fever of 101°F or higher' : 'a fever of 103°F or higher'; } catch (e) { return 'a fever'; } };
 
   const nursing = () => { try { return /breast|nurs|both/i.test((JSON.parse(localStorage.getItem('ahead-v2-profile') || '{}').feed) || ''); } catch (e) { return false; } };
   const page = (eyebrow, title, lead, body) => H().detail('Sleep', eyebrow, title, lead, `<div class="sv2">${body}</div>`, 'moon').replace('<div class="hub-detail-head', '<div class="hub-detail-head sv2-head');
@@ -18,7 +18,7 @@
     const inner = `${lead}<span><b>${F(t)}</b>${s ? `<small>${F(s)}</small>` : ''}${chip ? `<em class="sv2-chip">${F(chip)}</em>` : ''}</span>${to ? '<u aria-hidden="true">›</u>' : ''}`;
     return to ? `<button class="sv2-row" onclick="${go(to)}">${inner}</button>` : `<div class="sv2-row">${inner}</div>`; }).join('')}</div>`;
   const note = (b, t, ic = 'star', tone = '') => `<div class="sv2-note ${tone}"><i>${art(ic)}</i><p><b>${F(b)}</b> ${F(t)}</p></div>`;
-  const calls = ped => H().TPLB.calls({ ped, now: '{s} {struggle|struggles} to breathe or {turn|turns} blue, won’t wake, or {are|is} floppy.', nowLabel: 'Call 911' });
+  const calls = ped => H().TPLB.calls({ ped, now: 'Trouble breathing, blue lips, or floppy and hard to wake.', nowLabel: 'Call 911' });
   const foot = t => `<p class="sv2-foot">${F(t)}</p>`;
   // Nov 25 (Yarden): how long a hard phase lasts, as one simple card.
   const lasts = t => window.__lastsCard ? window.__lastsCard(t) : '';

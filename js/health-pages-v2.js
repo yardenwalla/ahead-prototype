@@ -176,7 +176,7 @@
 
   /* ---------- When Maya seems sick ---------- */
   const m = () => actualMonth();
-  const feverLine = mo => mo < 3 ? ['At this age, any fever needs a call', 'Under 3 months: 100.4°F (38°C) or higher? Call your pediatrician right away, day or night.']
+  const feverLine = mo => mo < 3 ? ['At this age, any fever needs a call', 'Under 3 months: 100.4°F (38°C) or higher, or under 97.5°F (36.4°C)? Call your pediatrician right away, day or night.']
     : mo < 6 ? ['At this age, call about a fever', '3 to 6 months: 101°F (38.3°C) or higher, or any fever lasting more than a day.']
     : ['When a fever needs a call', 'From 6 months: 103°F (39.4°C) or higher, or any fever lasting more than a day.'];
   function youPage() {
@@ -240,7 +240,7 @@
         ['heart', 'blue', 'A fall or a bump on the head', 'What to check, and when to call', "openPage('chg:Health:d:fall')"],
         ['drop', 'green', 'Giving medicine', 'The right tool, and the right dose', "openPage('chg:Health:d:medicine')"]])
       + rows([['alarm', 'pink', 'Infant CPR, step by step', 'For a baby who won’t wake and isn’t breathing', "openPage('chg:Health:d:cpr')"]])
-      + H().TPLB.calls({ nowLabel: 'Call 911', now: '{s} {struggle|struggles} to breathe, {have|has} blue lips, won’t wake or {are|is} floppy, or {have|has} a seizure.' }) + `<p class="h2-small is-center">${F('Not sure? Call your pediatrician’s office, day or night.')}</p>`);
+      + H().TPLB.calls({ nowLabel: 'Call 911', now: 'Trouble breathing, blue lips, a seizure, or floppy and hard to wake.' }) + `<p class="h2-small is-center">${F('Not sure? Call your pediatrician’s office, day or night.')}</p>`);
   }
   function feverPage() {
     const mo = m(), u3 = mo < 3;
@@ -256,7 +256,7 @@
     const help = h2('What helps') + rows([[milkIcon(), 'yellow', 'Offer extra feeds', 'Little and often keeps {o} hydrated'], ['shirt', 'green', 'Dress {o} lightly', 'Extra layers keep a fever up'], ['moon', 'pink', 'Let {o} rest', 'Naps and quiet time']])
       + alert('Before any medicine', u3 ? 'Under 3 months, ask your pediatrician first.' : mo < 6 ? 'Acetaminophen can help. Ask your pediatrician for the dose.' : 'Acetaminophen or ibuprofen can help. Ask your pediatrician for the dose.', 'blue')
       + rows([['drop', 'green', 'Giving medicine', 'The right tool, and the right dose', "openPage('chg:Health:d:medicine')"]]);
-    return page(top('When Maya seems sick', title, lead) + big + check + help + H().TPLB.calls({ nowLabel: 'Call 911', now: '{s} {struggle|struggles} to breathe, {have|has} blue lips, won’t wake or {are|is} floppy, or {have|has} a seizure.' }));
+    return page(top('When Maya seems sick', title, lead) + big + check + help + H().TPLB.calls({ nowLabel: 'Call 911', now: 'Trouble breathing, blue lips, a seizure, or floppy and hard to wake.' }));
   }
   // Nov 24 (reader fixes): the milk icon follows the family's set-up: nursing only gets Feeding's nursing icon, anyone who bottle-feeds the bottle.
   const milkIcon = () => { try { const p = typeof profile !== 'undefined' ? profile : {}; return p.feed === 'Breast milk' && p.feedHow !== 'Bottle' ? 'drop' : 'bottle'; } catch (e) { return 'bottle'; } };
@@ -269,7 +269,7 @@
       + `<p class="h2-small">${F('Up to 3 times a day, so {p} nose doesn’t get sore. Not after a feed: it can bring the milk up.')}</p>`
       + h2('Also helps') + rows([['snow', 'blue', 'A cool-mist humidifier', 'In {p} room at night'], [milkIcon(), 'yellow', 'Smaller, more frequent feeds', 'Easier with a stuffy nose'], ['shield', 'pink', 'Skip cold medicines', 'Not safe for babies']])
       // Nov 23 cohesion pass: the app's one When to call card (was a yellow box plus a separate 911 box).
-      + H().TPLB.calls(mo < 3 ? { ped: 'a cold past 10 days, pulling at an ear or fussing more lying down, or fluid from an ear.', right: 'a rectal temperature of 100.4°F or higher', nowLabel: 'Call 911', now: '{s} {struggle|struggles} to breathe, {have|has} blue lips, won’t wake or {are|is} floppy, or {have|has} a seizure.' } : { ped: `a fever that lasts more than a day or reaches ${feverTemp(mo)}, a cold past 10 days, pulling at an ear or fussing more lying down, or fluid from an ear.`, nowLabel: 'Call 911', now: '{s} {struggle|struggles} to breathe, {have|has} blue lips, won’t wake or {are|is} floppy, or {have|has} a seizure.' }));
+      + H().TPLB.calls(mo < 3 ? { ped: 'a cold past 10 days, ear pain, or fluid from an ear.', right: 'a fever of 100.4°F or higher', nowLabel: 'Call 911', now: 'Trouble breathing, blue lips, a seizure, or floppy and hard to wake.' } : { ped: `a fever of ${feverTemp(mo)} or higher, a cold past 10 days, or ear pain or fluid.`, nowLabel: 'Call 911', now: 'Trouble breathing, blue lips, a seizure, or floppy and hard to wake.' }));
   }
   function tummyPage() {
     // Nov 19 review: check how sick the baby is before any reassurance, so the warning signs come first.
@@ -280,7 +280,7 @@
       + H().versus('How to tell', u3 ? ['Common', 'Spit-up after feeds, and soft, seedy poops.'] : ['Common', 'A few loose poops or a vomit or two, still feeding and peeing.'], ['Call your pediatrician', u3 ? 'Any real vomiting or watery poops, a dry mouth, or far fewer wet diapers.' : 'Can’t keep feeds down, a dry mouth, blood in poop, or far fewer wet diapers (none in 6 hours).'])
       + h2('What helps') + rows([[milkIcon(), 'yellow', 'Smaller feeds, more often', 'Easier to keep down'], ['hand', 'green', 'Wash hands after changes', 'Tummy bugs spread easily'], ['shield', 'pink', 'Skip anti-diarrhea medicine', 'Not safe for babies']])
       // Nov 23 cohesion pass: ER and 911 together in the app's one When to call card, at the end (was a peach ER box mid-page and a 911 box).
-      + H().TPLB.calls({ right: u3 ? 'a rectal temperature of 100.4°F or higher' : '', er: 'green or bloody vomit.', nowLabel: 'Call 911', now: '{s} {struggle|struggles} to breathe, {have|has} blue lips, won’t wake or {are|is} floppy, or {have|has} a seizure.' }), true);
+      + H().TPLB.calls({ right: u3 ? 'a fever of 100.4°F or higher' : '', er: 'green or bloody vomit.', nowLabel: 'Call 911', now: 'Trouble breathing, blue lips, a seizure, or floppy and hard to wake.' }), true);
   }
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {

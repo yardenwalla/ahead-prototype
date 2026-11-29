@@ -499,3 +499,4 @@
 #main .fd-group .fd-try .fd-note b{color:#2b2733}
 #main .fd-group .fd-try .fd-note:last-child{padding-bottom:14px}
 #main .fd-group .fd-try div.fd-note{border-radius:0;background:none}
+#main .fd-group .fd-list-r > span.fd-ck{display:grid;place-items:center;line-height:0;padding:0;color:#3f7a55}
