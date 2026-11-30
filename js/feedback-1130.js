@@ -633,22 +633,6 @@
   /* ---------- iron drops, said plainly ---------- */
   const ironLine = html => html.replace(new RegExp(`(${F(', and')} <button[^>]*>${F('iron drops')}</button>) ${F('if most of {p} milk is breast milk')}`), `${F('.')} <button class="hub-link" style="display:inline;padding:0;font:inherit;font-weight:650" onclick="openPage('chg:Feeding:mock:z_iron')">${F('Iron drops')}</button> ${F('too if {s} {get|gets} more breast milk than formula, since formula already has iron')}`);
 
-  /* ---------- the iron page, said plainly (tester: the iron drops tile was confusing) ---------- */
-  // AAP: breastfed babies get iron drops from 4 months (from the first weeks if born early) until iron-rich foods
-  // are going well every day. Formula has iron added, so formula-only families keep the formula version of this page.
-  function ironPage() {
-    const X = window.__fdx || {};
-    if (X.isBreast && !X.isBreast()) return null;
-    const early = typeof profile !== 'undefined' && !!profile.early, both = X.formulaFam ? X.formulaFam() : false;
-    const st = [
-      ['vitd-drop', early ? 'In the first weeks: start the drops' : 'At 4 months: start the drops', early ? 'Babies born early store less iron. {P} pediatrician will give you the dose.' : 'Ask {p} pediatrician for the dose at the 4-month checkup.'],
-      ['iron-meat', 'With first foods: keep the drops going', 'And offer an iron-rich food every day: meat, beans, lentils or iron-fortified cereal.'],
-      ['iron-lentils', 'Once iron-rich food is a daily thing: ask about stopping', '{P} pediatrician will tell you when.']];
-    return page(head('drop', 'Iron', early ? 'Iron drops from the first weeks' : 'Iron drops from 4 months', 'Babies are born with iron that runs low around 4 months. Breast milk has very little, so breastfed babies get drops until food takes over.'),
-      h2('How it goes') + `<ol class="fb-steps3">${st.map(([src, t, x], i) => `<li><span class="fb-s3-img">${img(src, '')}<i>${i + 1}</i></span><span><b>${F(t)}</b><small>${F(x)}</small></span></li>`).join('')}</ol>`
-      + h2('Good to know') + listCard([both && ['bottle', 'Mostly formula?', 'Then no drops. Formula already has iron. Drops are for babies who get more breast milk than formula.'], ['diaper', 'Darker poop?', 'Iron can turn it dark green or almost black. That’s common.']]));
-  }
-
   /* ---------- routes ---------- */
   const base = window.changesRoute;
   window.changesRoute = function (r, ...a) {
@@ -658,7 +642,6 @@
       if (id === 'serve') return servePage();
       if (/^serve-/.test(id)) { const p = foodPage(id.slice(6)); if (p) return p; }
       if (id === 'recipes') return recipesPage();
-      if (id === 'z_iron') { const p = ironPage(); if (p) return p; }
       if (/^recipe-/.test(id)) { const p = recipePage(id.slice(7)); if (p) return p; }
     }
     let h = base.call(this, r, ...a);
