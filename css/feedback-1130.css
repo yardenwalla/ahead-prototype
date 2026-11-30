@@ -187,3 +187,4 @@
 #main .fb-waitbar b{display:block;font-size:18px;font-weight:700;color:#2b2733;margin:2px 0 2px}
 #main .fb-waitbar p{margin:0;color:#57505f;font-size:14.5px;line-height:1.4}
 #main .fb-group-lead{margin:-4px 0 8px;color:#6b6472;font-size:14.5px}#main .fb-group-wait:not(.is-open) .fb-foods{display:none}#main .fb-group-wait.is-search .fb-foods{display:grid}
+#main button.fb-inlink{all:unset;cursor:pointer;display:inline-block;margin-top:6px;color:#9b4766;font-weight:700;font-size:14.5px}

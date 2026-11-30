@@ -353,8 +353,8 @@
       a: { 6: [['sv-nutbutter-oats', 'Thinned, stirred into food', 'Smooth nut butter thinned with water, or finely ground nuts, stirred into oatmeal or yogurt.', 'Spoon-fed']],
         9: [['nutbutter', 'Spread thin on toast', 'Smooth nut butter in a thin layer. Never a lump.', 'Finger food']],
         12: [['nutbutter', 'Spread thin', 'Still spread thin. Whole nuts wait until at least age 4.', '']] },
-      link: ['How to start peanut and tree nuts', 'z_allergens'],
-      safe: 'Nuts are common allergens. Offer them at home, and keep them coming once they’re in.' },
+      link: ['See how to start allergens', 'z_allergens'],
+      safe: 'Nuts are a common allergen. Offer them at home, and keep them coming once they’re in.' },
     { id: 'hotdogs', n: 'Hot dogs', al: ['hot dog', 'hotdog', 'sausage', 'sausages'], g: 'wait', pic: 'sv-hotdog', why: 'Salty, and the classic choking shape when sliced into coins.',
       wait: { from: 12, label: '12 months', why: 'Very salty, and round slices can block an airway.' }, inst: ['sv-chicken-pieces', 'Soft chicken or turkey', 'Small moist pieces, without the salt.'],
       no: { 6: 'Not yet.', 9: 'Not yet.' },
@@ -413,8 +413,8 @@
     const linkRow = f.link ? `<button class="fb-linkrow" onclick="${go(f.link[1])}"><b>${F(f.link[0])}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : '';
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
     return page(plainHead('How to serve', f.n, f.why),
-      waitCard + `<div class="fb-tabwrap">${tabs}${blocks}</div>` + linkRow
-      + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p></div></section>` : '')
+      waitCard + `<div class="fb-tabwrap">${tabs}${blocks}</div>`
+      + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p>${f.link ? `<button class="fb-inlink" onclick="${go(f.link[1])}">${F(f.link[0])} ›</button>` : ''}</div></section>` : '')
       + `<p class="fb-foot">${F('Always sit {o} upright and stay close while {s} {eat|eats}.')}</p>`, 'fb-food-page');
   }
 
