@@ -31,29 +31,29 @@ window.aheadCareCard = function (d, inApp) {
   const age = d.m == null ? '' : d.m === 0 ? 'Newborn' : `${d.m} month${d.m === 1 ? '' : 's'}`;
   // Nov 30 (Yarden's mockup, copied): a warm top card with the name, the age and a picture; two tiles; the routine; two tiles; the sleep line.
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
-  const leaf = '<svg class="leaves" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 62C4 30 22 6 54 4c4 30-14 56-46 58Z" fill="#f9d9c4"/><path d="M62 40c2-18 14-30 32-30 0 18-12 30-32 30Z" fill="#fbe7b9"/></svg>';
-  let h = `<header class="hero">${leaf}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}</div>${d.m != null ? `<img class="hero-art" src="assets/home/babies/baby-${d.m}.webp" alt="">` : ''}</header>`;
+  let h = `<header class="hero"><div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}</div>${d.m != null ? `<img class="hero-art" src="assets/home/babies/baby-${d.m}.webp" alt="">` : ''}</header>`;
 
   const napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0, tiles = [];
-  const feedTxt = d.milk || d.often ? `${esc(d.milk || 'Milk')}${d.often ? `, ${esc(d.often.toLowerCase())}` : ''}${d.oz ? ` (about ${esc(d.oz)} a bottle)` : ''}.${d.solids && d.solids !== 'Not yet' ? ` Solids: ${esc(d.solids.toLowerCase())}.` : ''}` : '';
-  if (feedTxt) tiles.push(['feed', 'bottle', 'Feeding', feedTxt]);
-  const sl = [napN && `${esc(d.naps)} ${d.naps === '1' ? 'nap' : 'naps'} a day${(d.times || []).length ? ` (${d.times.map(esc).join(', ')})` : ''}.`, d.bed && `Bedtime ${esc(d.bed)}.`, (d.asleep || []).length && `Falls asleep with ${esc(d.asleep.join(' and ').toLowerCase())}.`, (d.dress || []).length && `Sleeps in a ${esc(d.dress.join(' or ').toLowerCase())}.`].filter(Boolean).join(' ');
-  if (sl) tiles.push(['sleep', 'moon', 'Sleep', sl]);
-  const tileHtml = ([c, k, t, body]) => `<div class="tile is-${c}"><span class="ti">${svg(k)}</span><b>${t}</b><p>${body}</p></div>`;
+  // Short labeled facts, one per line: easy to scan, never a paragraph (Nov 30, Yarden: less text dense).
+  const facts = xs => { xs = xs.filter(x => x && x[1]); return xs.length ? `<dl class="facts">${xs.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
+  const pills = xs => xs.filter(Boolean).length ? `<div class="pills">${xs.filter(Boolean).map(x => `<i>${x}</i>`).join('')}</div>` : '';
+  if (d.milk || d.often) tiles.push(['feed', 'bottle', 'Feeding', esc(d.milk || 'Milk'), facts([['How often', d.often && esc(d.often)], ['Per bottle', d.oz && esc(d.oz)], ['Solids', d.solids && d.solids !== 'Not yet' && esc(cap(d.solids.toLowerCase()))]])]);
+  if (napN || (d.asleep || []).length || d.bed) tiles.push(['sleep', 'moon', 'Sleep', napN ? `${esc(d.naps)} ${d.naps === '1' ? 'nap' : 'naps'} a day` : 'Sleep', facts([['Naps at', (d.times || []).length && d.times.map(esc).join(', ')], ['Bedtime', d.bed && esc(d.bed)], ['Falls asleep with', (d.asleep || []).length && esc(cap(d.asleep.join(', ').toLowerCase()))], ['Sleeps in', (d.dress || []).length && esc(cap(d.dress.join(' or ').toLowerCase()))]])]);
+  const tileHtml = ([c, k, t, head, body]) => `<div class="tile is-${c}"><span class="ti">${svg(k)}</span><b>${t}</b>${head ? `<strong>${head}</strong>` : ''}${body || ''}</div>`;
   if (tiles.length) h += `<div class="tiles${tiles.length === 1 ? ' one' : ''}">${tiles.map(tileHtml).join('')}</div>`;
 
   if ((d.day || []).length) h += `<section class="day"><header><span class="ti">${svg('clock')}</span><b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
 
   const t2 = [];
-  const helps = [(d.calm || []).length && esc(d.calm.map((x, i) => i ? x.toLowerCase() : cap(x)).join(', ')), d.other && esc(d.other)].filter(Boolean);
-  if (helps.length) t2.push(['care', 'heart', `What comforts ${esc(d.o || 'them')}`, helps.join('<br>')]);
+  if ((d.calm || []).length || d.other) t2.push(['care', 'heart', `What comforts ${esc(d.o || 'them')}`, (d.calm || []).length ? esc(cap(d.calm.join(', ').toLowerCase())) : '', d.other ? `<p>${esc(d.other)}</p>` : '']);
   const ppl = [];
   if (d.par && (d.par[0] || d.par[1])) ppl.push(['You', d.par[0], d.par[1]]);
   (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => ppl.push(['Backup', nm, ph]));
   if (d.doc && (d.doc[0] || d.doc[1])) ppl.push(['Pediatrician', d.doc[0], d.doc[1]]);
-  const cbody = ppl.map(([who, nm, ph]) => `${who}: ${esc(nm || '')} ${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}`).concat(d.allergy ? [`Allergies: ${esc(d.allergy.toLowerCase() === 'none known' ? 'none known' : d.allergy)}`] : []).join('<br>');
-  if (cbody) t2.push(['call', 'steth', 'Contacts &amp; health', cbody + (ppl.length ? '<small>In an emergency, call 911 first.</small>' : '')]);
+  const who = ppl.map(([w, nm, ph]) => `<div class="who"><small>${w}</small><span>${esc(nm || w)}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`).join('');
+  if (ppl.length || d.allergy) t2.push(['call', 'steth', 'Contacts &amp; health', '', who + facts([['Allergies', d.allergy && esc(d.allergy)]])]);
   if (t2.length) h += `<div class="tiles${t2.length === 1 ? ' one' : ''}">${t2.map(tileHtml).join('')}</div>`;
+  if (ppl.length) h += `<p class="note">In an emergency, call 911 first.</p>`;
 
   h += `<section class="safe"><span class="ti">${svg('moon')}</span><div><small>Always included</small><p>${esc(d.a || '')}</p><span>No blankets, pillows or bumpers. Car seats, swings and couches aren’t for sleep.</span></div></section>`;
   if (!inApp) h += `<p class="thanks">Thank you for helping. ${n} is lucky to have you.</p>`;
@@ -62,9 +62,8 @@ window.aheadCareCard = function (d, inApp) {
 };
 window.aheadCareCard.css = `<style>
 .acc2{--ink:#2b2733;--soft:#4f4a55;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
-.acc2 .hero{position:relative;display:flex;min-height:190px;border-radius:26px;background:linear-gradient(120deg,#fdeee2 0%,#fdf3e6 45%,#fbeede 100%);overflow:hidden}
-.acc2 .leaves{position:absolute;left:18px;top:10px;width:92px;height:54px}
-.acc2 .hero-copy{position:relative;z-index:1;flex:1;padding:72px 0 22px 24px}
+.acc2 .hero{position:relative;display:flex;min-height:168px;border-radius:26px;background:linear-gradient(120deg,#fdeee2 0%,#fdf3e6 45%,#fbeede 100%);overflow:hidden}
+.acc2 .hero-copy{position:relative;z-index:1;flex:1;padding:30px 0 26px 24px}
 .acc2 .hello{margin:0;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7d6514}
 .acc2 .acc-h1{margin:4px 0 2px;font:800 40px/1.05 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 .acc2 .age{margin:0;font-size:19px;color:#4f4a55}
@@ -78,7 +77,20 @@ window.aheadCareCard.css = `<style>
 .acc2 .ti{display:block;width:30px;height:30px;color:var(--ti)}
 .acc2 .ti svg{width:30px;height:30px;stroke-width:1.6}
 .acc2 .tile b{display:block;margin-top:10px;font-size:18px;font-weight:700;line-height:1.2}
-.acc2 .tile p{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
+.acc2 .tile strong{display:block;margin-top:2px;font-size:16px;font-weight:600;color:var(--ink)}
+.acc2 .tile p{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--soft)}
+.acc2 .facts{margin:10px 0 0;display:grid;gap:9px}
+.acc2 .facts div{margin:0}
+.acc2 .facts dt{font-size:12.5px;color:#7a7360;line-height:1.2}
+.acc2 .facts dd{margin:1px 0 0;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}
+.acc2 .who + .facts,.acc2 .who ~ .facts{margin-top:12px}
+.acc2 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acc2 .pills i{font-style:normal;font-size:13.5px;font-weight:500;line-height:1.25;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--ink)}
+.acc2 .who{margin-top:10px}
+.acc2 .who small{display:block;font-size:12.5px;color:#7a7360}
+.acc2 .who span{display:block;font-size:15.5px;font-weight:600;line-height:1.25}
+.acc2 .who a{display:inline-block;margin-top:2px;font-size:14.5px;font-weight:600;color:var(--ti);text-decoration:none}
+.acc2 .note{margin:10px 6px 0!important;padding:0!important;background:none!important;border:0!important;color:#6b6670;font-size:13.5px}
 .acc2 .tile p a{color:var(--soft);text-decoration:none;white-space:nowrap}
 .acc2 .tile p small{display:block;margin-top:8px;font-size:13px;color:#7a7360}
 .acc2 .day{margin-top:14px;padding:16px 18px 10px;border-radius:22px;background:#fffbf1;border:1px solid #f3e9d2;--ti:#8a6c14}
