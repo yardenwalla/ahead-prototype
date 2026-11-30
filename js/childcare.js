@@ -778,7 +778,7 @@
   const CARD_SECS = [
     ['feed', 'bottle', 'Feeding', 'Milk, bottles and meals'],
     ['sleep', 'moon', 'Sleep', 'Naps, settling and what to wear'],
-    ['day', 'clock', 'A typical day', 'Feeds, meals and naps, with times'],
+    ['day', 'clock', 'A typical day', 'A daily schedule, if it helps'],
     ['calm', 'heart', 'What comforts {o}', 'How to help when {s’s} upset'],
     ['who', 'steth', 'Contacts and health', 'Who to call, and allergies']
   ];
@@ -829,14 +829,47 @@
         + `<p class="cc-privacy">${F('It sends as a link that opens this card. Anyone with the link can open it, so send it only to people caring for {o}.')}</p>`, 'notepad');
     }
     const secs = CARD_SECS.map(([k, icon, t, d]) => { const sum = secSummary(k, c), open = cardEdit === k;
+      // Nov 30 (Yarden's mockup): A typical day is optional and gets its own page, so the card stays short.
+      if (k === 'day') return `<section class="hub-card cc-csec"><button class="cc-csec-head" onclick="openPage('chg:${CAT}:d:carday')"><span>${hubArt(icon, CAT)}</span><div><b>${F(t)}${sum ? '' : ` <i class="cc-opt">${F('Optional')}</i>`}</b><small class="${sum ? 'is-set' : ''}">${sum ? esc3(sum) : F(d)}</small></div><em>${F(sum ? 'Edit' : 'Add')}</em></button></section>`;
       return `<section class="hub-card cc-csec${open ? ' is-open' : ''}"><button class="cc-csec-head" onclick="ccCardEdit('${k}')" aria-expanded="${open}"><span>${hubArt(icon, CAT)}</span><div><b>${F(t)}</b><small class="${sum ? 'is-set' : ''}">${sum ? esc3(sum) : F(d)}</small></div><em>${F(open ? 'Done' : sum ? 'Edit' : 'Add')}</em></button>${open ? `<div class="cc-csec-body">${secEdit(k, c)}</div>` : ''}</section>`; }).join('');
-    const filled = CARD_SECS.filter(([k]) => secSummary(k, c)).length;
     return sub('card', 'Care card', `${nm}’s care card`, 'Everything a caregiver needs, in one place.',
-      `<p class="cc-h2sub">${F(`${filled} of ${CARD_SECS.length} filled in. Change it anytime.`)}</p>` + secs
+      secs
       + `<p class="cc-always"><b>${F('Always included')}</b>${F(ALWAYS())}</p>`
       + `<button class="hub-button cc-next2" onclick="ccCardMode('view')">${F('Preview for a caregiver')} →</button>`
       + `<p class="cc-h2sub cc-center">${F('See exactly what they’ll get before you send it.')}</p>`, 'notepad');
   }
+  /* ---------- A typical day: its own page, a routine list, one Add button ---------- */
+  const DAY_IC = { Bottle: 'bottle', Nursing: 'heart', Meal: 'bowl', Snack: 'bowl', Nap: 'moon', Bath: 'bath', Bedtime: 'crib' };
+  const kindOf = x => x.k || (DAY_KINDS.find(([k]) => new RegExp('^' + k, 'i').test(x.what || '')) || [''])[0];
+  let dayDraft = null;   // { i (index or -1), t, k, note }
+  window.ccDayOpen = function (i) { const c = card(), x = i >= 0 ? (c.day || [])[i] || {} : {};
+    const k = i >= 0 ? kindOf(x) : '', note = i >= 0 ? String(x.what || '').replace(new RegExp('^' + k + '[,:]?\\s*', 'i'), '') : '';
+    dayDraft = { i, t: x.t || '', k, note }; rerender(); };
+  window.ccDayDraft = (f, v) => { if (dayDraft) dayDraft[f] = v; };
+  window.ccDayKind = k => { if (dayDraft) { dayDraft.k = dayDraft.k === k ? '' : k; rerender(); } };
+  window.ccDaySave = function () { const d = dayDraft; if (!d) return;
+    const t = (document.getElementById('ccDayT') || {}).value || d.t, note = ((document.getElementById('ccDayN') || {}).value || d.note).trim();
+    if (!t || !(d.k || note)) { if (typeof hubToast === 'function') hubToast('Add a time and what happens', 'Then tap Add.'); return; }
+    const c = card(); c.day = c.day || []; const e = { t, k: d.k, what: [d.k, note].filter(Boolean).join(', ') };
+    if (d.i >= 0) c.day[d.i] = e; else c.day.push(e);
+    save('ahead-carecard', c); dayDraft = null; rerender(); };
+  window.ccDayCancel = () => { dayDraft = null; rerender(); };
+  function dayPage() {
+    const c = card(), rows = (c.day || []).map((x, i) => [x, i]).filter(([x]) => x && (x.t || x.what)).sort((a, b) => String(a[0].t).localeCompare(String(b[0].t)));
+    if (!rows.length && !dayDraft) dayDraft = { i: -1, t: '', k: '', note: '' };
+    const d = dayDraft;
+    const panel = d ? `<section class="hub-card cc-dayform"><b class="cc-dayform-h">${F(d.i >= 0 ? 'Change this time' : 'Add a time')}</b>`
+      + `<label class="cc-field"><span>${F('Time')}</span><input id="ccDayT" type="time" value="${esc3(d.t)}" onchange="ccDayDraft('t', this.value)"></label>`
+      + `<p class="cc-q-label">${F('What happens')}</p><div class="cc-chips">${DAY_KINDS.map(([k]) => `<button class="cc-chip${d.k === k ? ' is-on' : ''}" aria-pressed="${d.k === k}" onclick="ccDayKind('${k}')">${F(k)}</button>`).join('')}</div>`
+      + `<label class="cc-field"><span>${F('Note (optional)')}</span><input id="ccDayN" type="text" value="${esc3(d.note)}" oninput="ccDayDraft('note', this.value)" placeholder="${esc3('For example, 7 oz, or about an hour')}" autocomplete="off"></label>`
+      + `<div class="cc-dayform-b"><button class="hub-button cc-next2" onclick="ccDaySave()">${F(d.i >= 0 ? 'Save' : 'Add')}</button>${rows.length ? `<button class="hub-link" onclick="ccDayCancel()">${F('Cancel')}</button>` : ''}</div></section>` : '';
+    const list = rows.length ? `<h2 class="hub-h2">${F('Routine')}</h2><section class="hub-card cc-rt">${rows.map(([x, i]) => `<div class="cc-rt-r"><button class="cc-rt-main" onclick="ccDayOpen(${i})" aria-label="${esc3('Change ' + (x.what || 'this time'))}"><span class="cc-rt-ic">${hubArt(DAY_IC[kindOf(x)] || 'clock', CAT)}</span><b>${esc3(clock(x.t) || '·')}</b><span>${esc3(x.what || '')}</span></button><button class="cc-day-x" onclick="ccDayRemove(${i})" aria-label="${F('Remove')}">×</button></div>`).join('')}</section>` : '';
+    return sub('card', 'Care card', 'A typical day', 'When {s} usually eats, naps and goes to bed. A rough routine is plenty.',
+      list + (d ? panel : `<button class="cc-rt-add" onclick="ccDayOpen(-1)">＋ ${F('Add another')}</button>`)
+      + (rows.length && !d ? `<button class="hub-button cc-next2" onclick="ccDayReset();openPage('chg:${CAT}:d:card')">${F('Done')}</button>` : ''), 'clock');
+  }
+  window.ccDayReset = () => { dayDraft = null; };
+
   // The card page (card.html) still opens a card for the preview; sharing no longer puts the details in a link.
   // The card page next to this app (so a preview shares its own card page). Opened from a file, fall back to the live one.
   const CARD_URL = typeof location !== 'undefined' && location.protocol.startsWith('http') ? new URL('card.html', location.href).href.split('?')[0] : 'https://yardenwalla.github.io/ahead-prototype/card.html';
@@ -902,6 +935,7 @@
     if (cat === CAT && screen === 's') return childcare();
     if (cat === CAT && screen === 'd') {
       if (a === 'card') return cardPage();
+      if (a === 'carday') return dayPage();
       const j = journey(a); if (j) return j;
       if (TYPES[a]) return typePage(a);
       const hp = /^hire-(\w+)$/.exec(a || ''); if (hp && PLAN_T[hp[1]]) return planPage(hp[1]);
