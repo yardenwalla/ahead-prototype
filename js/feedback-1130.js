@@ -19,7 +19,7 @@
   const plainHead = (eyebrow, title, lead) => `<header class="fb-plain">${eyebrow ? `<p class="fb-eb">${F(eyebrow)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</header>`;
   const page = (top, body, cls) => `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page ${cls || ''}" data-overview="${FCAT}" data-ss="1" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}${top}<div class="care-tpl is-howto">${body}</div></div>`;
   const h2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
-  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=4" alt="${esc(alt || '')}" loading="lazy">`;
+  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=5" alt="${esc(alt || '')}" loading="lazy">`;
   const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></svg>';
   const callout = (t, x) => `<section class="fd-callout"><span>${SPARK}</span><div><b>${F(t)}</b><p>${F(x)}</p></div></section>`;
   // Photo on the left, words on the right: the same card as "Peanut, the safe way".
@@ -309,9 +309,59 @@
       a: { 6: [['al-wheat', 'Lightly toasted strips', 'Finger-wide strips, toasted just enough to hold their shape.', 'Finger food'], ['nutbutter', 'With a thin spread', 'Mashed avocado, beans, or nut butter spread thin.', 'Finger food']],
         9: [['sv-toast-squares', 'Small squares', 'Small squares with a thin spread.', 'Finger food']],
         12: [['nutbutter', 'Squares or strips', 'With a thin spread.', '']] },
-      safe: 'Spread nut butters thin, never in a lump.' }
+      safe: 'Spread nut butters thin, never in a lump.' },
+    { id: 'plum', n: 'Plum', al: ['plums', 'apricot', 'apricots'], g: 'fruit', pic: 'sv-plum-slices', why: 'Sweet and juicy when ripe. Apricots work the same way.',
+      a: { 6: [['sv-plum-slices', 'Thick ripe slices', 'Very ripe and peeled, in thick slices, pit out.', 'Finger food']],
+        9: [['sv-plum-pieces', 'Small soft pieces', 'Ripe plum in chickpea-size pieces.', 'Finger food']],
+        12: [['sv-plum-pieces', 'Small pieces', 'Ripe plum in small pieces. Skin on is fine now.', '']] },
+      safe: 'Always take the pit out. Pick fruit soft enough to squish.' },
+    { id: 'raisins', n: 'Raisins', al: ['raisin', 'dried fruit', 'prunes'], g: 'fruit', pic: 'sv-raisins-whole', why: 'Sweet, but sticky. Soak and chop them first.',
+      a: { 6: [['sv-raisins', 'Minced into food', 'Soak in hot water until plump, mince finely and stir into oatmeal or yogurt.', 'Spoon-fed']],
+        9: [['sv-raisins', 'Soaked and chopped, in food', 'Plumped in hot water, chopped small and mixed into food.', 'Spoon-fed']],
+        12: [['sv-raisins', 'Chopped', 'Chopped small, mixed into food or a few on their own.', '']] },
+      safe: 'Dried fruit is sticky and hard to chew. Keep chopping it until {s} {chew|chews} well.' },
+    { id: 'hummus', n: 'Hummus', al: ['tahini', 'sesame'], g: 'iron', pic: 'sv-hummus-toast', why: 'Iron and protein, and a way to bring in sesame, a common allergen.',
+      a: { 6: [['sv-hummus-toast', 'Spread thin on toast', 'A thin layer on a toast strip.', 'Finger food'], ['sv-hummus-bowl', 'On a preloaded spoon', 'Plain hummus, a little at a time.', 'Spoon-fed']],
+        9: [['sv-hummus-toast', 'On toast or soft veg', 'Spread on toast squares, or on soft-cooked veg.', 'Finger food']],
+        12: [['sv-hummus-bowl', 'As a dip', 'With soft veg or toast to dip.', '']] },
+      safe: 'It brings in sesame, a common allergen. Pick a lower-salt one.' },
+    { id: 'puffs', n: 'Puffs and O-cereal', al: ['puff', 'puffs', 'cereal', 'cheerio', 'cheerios'], g: 'grain', pic: 'sv-puffs', why: 'Good practice for little fingers. Snacks, not a meal.',
+      a: { 6: [['sv-puffs', 'Puffs that melt', 'Puffs that dissolve in the mouth, a few at a time.', 'Finger food']],
+        9: [['sv-ocereal', 'Plain O-shaped cereal', 'A few pieces at a time, to practice the pinch.', 'Finger food']],
+        12: [['sv-ocereal', 'A small handful', 'Plain O-shaped cereal or puffs as a snack.', '']] },
+      safe: 'Pick ones with no added sugar.' },
+    { id: 'honey', n: 'Honey', g: 'wait', pic: 'sv-honey', why: 'Sweet, but it has to wait.',
+      wait: { from: 12, label: '12 months', why: 'Honey can cause infant botulism, a rare but serious illness. Cooking or baking doesn’t make it safe.', instead: 'Sweeten with mashed banana or other ripe fruit.' },
+      no: { 6: 'No honey yet, even baked into food.', 9: 'No honey yet, even baked into food.' },
+      a: { 12: [['sv-honey', 'A little stirred in', 'A small drizzle in yogurt or oatmeal. Keep it occasional.', '']] },
+      safe: 'Check labels before 12 months: honey turns up in cereals, crackers and baked goods.' },
+    { id: 'cowsmilk', n: 'Cow’s milk', al: ['milk', 'cow', 'whole milk'], g: 'wait', pic: 'sv-milk-cup', why: 'Fine in cooking now. As a drink, it waits.',
+      wait: { from: 12, label: '12 months', why: 'As a drink, it can crowd out breast milk or formula, and it doesn’t have enough iron.', instead: 'Cooking with it is fine: in oatmeal, eggs or pancakes.' },
+      no: { 6: 'Not as a drink yet. Fine in cooking.', 9: 'Not as a drink yet. Fine in cooking.' },
+      a: { 12: [['sv-milk-cup', 'Whole milk in an open cup', 'Plain whole milk with meals, up to 16–24 oz a day.', '']] },
+      safe: 'Pick plain, whole, pasteurized milk. Too much can fill {o} up and crowd out iron-rich food.' },
+    { id: 'juice', n: 'Juice', g: 'wait', pic: 'sv-juice', why: 'Mostly sugar, and not needed at any age.',
+      wait: { from: 12, label: '12 months', why: 'Juice is mostly sugar. It fills a small tummy without much nutrition, and it’s hard on new teeth.', instead: 'Offer whole fruit, and water in a cup.' },
+      no: { 6: 'No juice before 12 months.', 9: 'No juice before 12 months.', 12: 'Still not needed. If you offer it, 100% juice, no more than 4 oz a day, in a cup with a meal.' },
+      a: {} },
+    { id: 'popcorn', n: 'Popcorn', g: 'wait', pic: 'sv-popcorn', why: 'One of the top choking risks for little kids.',
+      wait: { from: 48, label: 'age 4', why: 'Hard kernels and light flakes are easy to breathe in, and hard to cough back up.', instead: 'Puffs that melt in the mouth give the same crunch safely.' },
+      no: { 6: 'Not yet.', 9: 'Not yet.', 12: 'Not yet. Wait until at least age 4.' },
+      a: {} },
+    { id: 'nuts', n: 'Whole nuts', al: ['nut', 'nuts', 'almond', 'almonds', 'cashew', 'walnut', 'pecan', 'peanut', 'peanuts', 'nut butter', 'peanut butter'], g: 'wait', pic: 'sv-nuts', why: 'Whole nuts wait. Smooth nut butter and ground nuts are fine now.',
+      wait: { from: 48, label: 'age 4', why: 'Whole nuts are the right size and firmness to block an airway.', instead: 'Smooth nut butter, thinned, or finely ground nuts stirred into food.' },
+      a: { 6: [['sv-nutbutter-oats', 'Thinned, stirred into food', 'Smooth nut butter thinned with water, or finely ground nuts, stirred into oatmeal or yogurt.', 'Spoon-fed']],
+        9: [['nutbutter', 'Spread thin on toast', 'Smooth nut butter in a thin layer. Never a lump.', 'Finger food']],
+        12: [['nutbutter', 'Spread thin', 'Still spread thin. Whole nuts wait until at least age 4.', '']] },
+      link: ['How to start peanut and tree nuts', 'z_allergens'],
+      safe: 'Nuts are common allergens. Offer them at home, and keep them coming once they’re in.' },
+    { id: 'hotdogs', n: 'Hot dogs', al: ['hot dog', 'hotdog', 'sausage', 'sausages'], g: 'wait', pic: 'sv-hotdog', why: 'Salty, and the classic choking shape when sliced into coins.',
+      wait: { from: 12, label: '12 months', why: 'They’re very salty, and round slices are the exact shape that blocks an airway.', instead: 'Soft ground meat or shredded chicken give the same protein.' },
+      no: { 6: 'Not yet.', 9: 'Not yet.' },
+      a: { 12: [['sv-hotdog', 'Quartered lengthwise, then small', 'Cut in quarters lengthwise, then into small pieces. Keep it occasional.', '']] },
+      safe: 'Never in round coins, at any age. The same goes for sausages.' }
   ];
-  const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains'], ['dairy', 'Dairy']];
+  const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains'], ['dairy', 'Dairy'], ['wait', 'Not yet']];
   const bucket = () => { const m = ageMo(); return m >= 12 ? 12 : m >= 9 ? 9 : 6; };
   const AGE_TABS = [['6', '6–8 months'], ['9', '9–11 months'], ['12', '12+ months']];
 
@@ -328,17 +378,6 @@
   // with the safety note that matters most for that food. Anything else gets the general rule for {p} age.
   // Sources: AAP (choking prevention; starting solids), CDC (foods and drinks for 6–24 months).
   const MORE = [
-    [['plum', 'apricot'], 'Plum, nectarine or apricot', 'Very ripe and peeled, in thick slices, pit out.', 'Small soft pieces.', 'Small pieces.', 'Pick fruit soft enough to squish.'],
-    [['hummus', 'tahini'], 'Hummus', 'Spread thin on toast, or on a spoon.', 'On toast or veg.', 'As a dip.', 'It brings in sesame, a common allergen.'],
-    [['peanut'], 'Peanut butter', 'Thinned with water or milk, or stirred into oatmeal.', 'Spread thin on toast.', 'Spread thin.', 'Never whole peanuts or a lump of peanut butter. See Common allergens for how to start.'],
-    [['nut', 'almond', 'cashew', 'walnut'], 'Nuts', 'Smooth nut butter thinned, or finely ground nuts stirred in.', 'Spread thin, or ground.', 'Spread thin, or ground.', 'No whole nuts until at least age 4.'],
-    [['popcorn'], 'Popcorn', 'Not yet.', 'Not yet.', 'Not yet.', 'Popcorn is a choking risk until at least age 4.'],
-    [['hot dog', 'hotdog', 'sausage'], 'Hot dogs', 'Not yet. They’re high in salt.', 'Not yet.', 'Cut in quarters lengthwise, then small pieces.', 'Never in round coins. That’s the shape that blocks an airway.'],
-    [['raisin', 'dried fruit'], 'Raisins', 'Soaked soft and chopped, or skip.', 'Soaked and chopped.', 'Chopped.', 'Dried fruit is sticky and hard to chew.'],
-    [['cereal', 'cheerio', 'puffs'], 'O-shaped cereal and puffs', 'Puffs that melt in the mouth.', 'Plain O-shaped cereal, a few at a time.', 'A small handful.', 'Pick ones with no added sugar.'],
-    [['honey'], 'Honey', 'Not yet.', 'Not yet.', 'From 12 months.', 'No honey before 12 months, even baked in. It can cause infant botulism.'],
-    [['milk', 'cow'], 'Cow’s milk', 'In cooking only.', 'In cooking only.', 'Whole milk from a cup, up to 16–24 oz a day.', 'As a drink, cow’s milk waits until 12 months.'],
-    [['juice'], 'Juice', 'Not yet.', 'Not yet.', 'Not needed. Whole fruit is better.', 'Pediatricians advise no juice before 12 months.']
   ];
   const GENERAL = ['Soft enough to squash between your fingers, in big pieces to hold, or mashed.', 'Small, soft pieces about the size of a chickpea, or a lumpier mash.', 'Most of what the family eats, cut small and soft.'];
   const moreCard = (t, l6, l9, l12, safe) => { const now = bucket(); const row = (v, label, line) => `<div class="fb-more-r${String(now) === v ? ' is-now' : ''}"><em>${F(label)}</em><span>${F(line)}</span></div>`;
@@ -360,13 +399,19 @@
     const f = FOODS.find(x => x.id === id); if (!f) return null;
     const now = String(bucket());
     const tabs = `<div class="fb-tabs" role="tablist">${AGE_TABS.map(([v, label]) => `<button role="tab" aria-selected="${v === now}" class="${v === now ? 'is-on' : ''}" onclick="fbTab(this,'${v}')">${F(label)}</button>`).join('')}</div>`;
-    const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || [];
-      return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>'}`
-        + h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it')
-        + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section></div>`; }).join('');
+    const PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+    const waitBox = isNow => `<section class="fb-wait"><span>${PAUSE}</span><div><em>${F(isNow ? 'Not yet for Maya' : 'Not yet at this age')}</em><b>${F('Not until ' + f.wait.label)}</b><p>${F(f.wait.why)}</p><p class="fb-wait-instead"><strong>${F('Instead:')}</strong> ${F(f.wait.instead)}</p></div></section>`;
+    const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || []; const none = (f.no || {})[v];
+      const body = opts.length
+        ? h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
+        : (f.wait && Number(v) < f.wait.from ? waitBox(v === now) : `<section class="fb-notnow"><b>${F(/not needed/i.test(none || '') ? 'Not needed' : 'Not yet')}</b><p>${F(none || 'Not yet.')}</p></section>`);
+      return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>'}` + body + `</div>`; }).join('');
+    // Whole nuts: there IS a way to serve at every age, so the wait sits above the tabs.
+    const waitCard = f.wait && ageMo() < f.wait.from && (f.a[now] || []).length ? waitBox(true) : '';
+    const linkRow = f.link ? `<button class="fb-linkrow" onclick="${go(f.link[1])}"><b>${F(f.link[0])}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : '';
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
     return page(plainHead('How to serve', f.n, f.why),
-      `<div class="fb-tabwrap">${tabs}${blocks}</div>`
+      waitCard + `<div class="fb-tabwrap">${tabs}${blocks}</div>` + linkRow
       + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p></div></section>` : '')
       + `<p class="fb-foot">${F('Always sit {o} upright and stay close while {s} {eat|eats}.')}</p>`, 'fb-food-page');
   }
