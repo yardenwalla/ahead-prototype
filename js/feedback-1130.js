@@ -420,64 +420,124 @@
     return page(plainHead('How to serve', f.n, f.why),
       waitCard + (f.wait && f.wait.from > 12 && !AGE_TABS.some(([v]) => (f.a[v] || []).length) ? `<div class="fb-tabwrap">${waitBox(true, '', '', 'Not yet for Maya') + instCard}</div>` : `<div class="fb-tabwrap">${tabs}${blocks}</div>`)
       + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p>${f.link ? `<button class="fb-inlink" onclick="${go(f.link[1])}">${F(f.link[0])} ›</button>` : ''}</div></section>` : '')
+      + (() => { const rs = RECIPES.filter(r => (r.uses || []).includes(f.id)).slice(0, 3); if (!rs.length || f.g === 'wait') return '';
+          return h2('Recipes with ' + (f.id === 'nutbutter' ? 'nut butter' : f.n.toLowerCase())) + `<div class="hub-list fd-plist">${rs.map(r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`; })()
       + `<p class="fb-foot">${F('Always sit {o} upright and stay close while {s} {eat|eats}.')}</p>`, 'fb-food-page');
   }
 
   /* ---------- Simple recipes ---------- */
   // No added salt or sugar, no honey, everything cooked through. Times are hands-on plus cooking.
   const RECIPES = [
-    { id: 'pancakes', n: 'Banana oat pancakes', pic: 'rc-pancakes', from: 6, time: '15 min', makes: 'Makes 8',
+    { id: 'pancakes', m: 'b', al: ['egg'], uses: ['banana', 'egg', 'oatmeal'], n: 'Banana oat pancakes', pic: 'rc-pancakes', from: 6, time: '15 min', makes: 'Makes 8',
       why: 'Three ingredients, easy to hold, and they freeze well.',
       need: ['1 ripe banana', '1 egg', '¼ cup quick oats'],
       how: ['Mash the banana in a bowl, then whisk in the egg and oats.', 'Heat a nonstick pan on medium-low with a little oil or butter.', 'Spoon in small rounds. Cook 2–3 minutes a side, until set all the way through.', 'Cool, then cut into finger-size strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 3 months.' },
-    { id: 'lentil', n: 'Lentil and sweet potato mash', pic: 'rc-lentil', from: 6, time: '25 min', makes: 'Makes 6',
+    { id: 'lentil', m: 'm', al: [], uses: ['lentils', 'sweetpotato'], n: 'Lentil and sweet potato mash', pic: 'rc-lentil', from: 6, time: '25 min', makes: 'Makes 6',
       why: 'Iron-rich, smooth, and easy to make thicker as {s} {grow|grows}.',
       need: ['¼ cup red lentils, rinsed', '1 small sweet potato, peeled and diced', '1½ cups water'],
       how: ['Put everything in a pot and bring to a boil.', 'Simmer 20 minutes, until the lentils and sweet potato are very soft.', 'Blend smooth, or mash with a fork for lumps.', 'Thin with breast milk, formula or water if it’s thick.'],
       serve: 'Smooth at 6 months, lumpy from 7–8.', keep: 'Fridge 3 days, freezer in an ice cube tray for 3 months.' },
-    { id: 'omelet', n: 'Spinach omelet strips', pic: 'rc-omelet', from: 6, time: '10 min', makes: 'Makes 1–2',
+    { id: 'omelet', m: 'b', al: ['egg'], uses: ['egg', 'spinach'], n: 'Spinach omelet strips', pic: 'rc-omelet', from: 6, time: '10 min', makes: 'Makes 1–2',
       why: 'Egg and a vegetable in one easy finger food.',
       need: ['1 egg', 'A small handful of spinach, finely chopped', 'A little oil or butter'],
       how: ['Whisk the egg with the spinach.', 'Pour into a small pan on medium-low, and let it spread thin.', 'Cook until set, then flip and cook until there’s no runny egg left.', 'Cut into finger-size strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 2 days.' },
-    { id: 'oats', n: 'Peanut butter oatmeal', pic: 'rc-oats', from: 6, time: '5 min', makes: 'Makes 1',
+    { id: 'oats', m: 'b', al: ['peanut'], uses: ['oatmeal', 'nutbutter'], n: 'Peanut butter oatmeal', pic: 'rc-oats', from: 6, time: '5 min', makes: 'Makes 1',
       why: 'A simple way to keep peanut in {p} week.',
       need: ['2 tablespoons quick oats', '¼ cup water, or the milk {s} already drinks', '1 teaspoon smooth peanut butter'],
       how: ['Cook the oats and water for 2–3 minutes, stirring.', 'Stir in the peanut butter until it melts in.', 'Let it cool. Thin with a little more milk if it’s thick.'],
       serve: 'Runny at 6 months, thicker from 8–9.', keep: 'Best made fresh.' },
-    { id: 'yogurt', n: 'Berry yogurt swirl', pic: 'rc-yogurt', from: 6, time: '5 min', makes: 'Makes 1',
+    { id: 'yogurt', m: 's', al: ['dairy'], uses: ['yogurt', 'strawberry', 'raspberry'], n: 'Berry yogurt swirl', pic: 'rc-yogurt', from: 6, time: '5 min', makes: 'Makes 1',
       why: 'No cooking, and a way to start dairy.',
       need: ['3 tablespoons plain whole-milk yogurt', 'A few ripe strawberries or raspberries'],
       how: ['Mash the berries with a fork.', 'Swirl them into the yogurt.', 'Preload a spoon and let {o} grab it.'],
       serve: 'Smooth at 6 months, with little bits of fruit from 9.', keep: 'Best made fresh.' },
-    { id: 'beans', n: 'Bean and avocado toast', pic: 'rc-beans', from: 6, time: '5 min', makes: 'Makes 1',
+    { id: 'beans', m: 'm', al: ['wheat'], uses: ['beans', 'avocado', 'toast'], n: 'Bean and avocado toast', pic: 'rc-beans', from: 6, time: '5 min', makes: 'Makes 1',
       why: 'Iron from the beans, healthy fats from the avocado.',
       need: ['2 tablespoons canned black beans, rinsed', '¼ ripe avocado', '1 slice of bread, lightly toasted'],
       how: ['Mash the beans and avocado together.', 'Spread a thin layer on the toast.', 'Cut into finger-wide strips.'],
       serve: 'Strips at 6 months, small squares from 9.', keep: 'Best made fresh.' },
-    { id: 'salmon', n: 'Salmon and potato cakes', pic: 'rc-salmon', from: 6, time: '30 min', makes: 'Makes 8',
+    { id: 'salmon', m: 'm', al: ['fish', 'egg'], uses: ['salmon', 'potato'], n: 'Salmon and potato cakes', pic: 'rc-salmon', from: 6, time: '30 min', makes: 'Makes 8',
       why: 'Soft, easy to hold, and a way to start fish.',
       need: ['1 small salmon fillet, cooked and flaked, bones out', '1 medium potato, boiled and mashed', '1 egg'],
       how: ['Heat the oven to 400°F, and line a tray with parchment.', 'Mix the salmon, potato and egg.', 'Shape into small, flat cakes.', 'Bake 15–18 minutes, until firm and cooked through.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 2 days, freezer 2 months.' },
-    { id: 'meatballs', n: 'Soft beef and veggie meatballs', pic: 'rc-meatballs', from: 9, time: '30 min', makes: 'Makes 15',
+    { id: 'meatballs', m: 'm', al: ['egg'], uses: ['beef', 'zucchini', 'oatmeal'], n: 'Soft beef and veggie meatballs', pic: 'rc-meatballs', from: 9, time: '30 min', makes: 'Makes 15',
       why: 'Iron-rich, soft, and easy to make ahead.',
       need: ['½ lb ground beef', '½ cup grated zucchini, squeezed dry', '1 egg', '2 tablespoons quick oats'],
       how: ['Heat the oven to 400°F, and line a tray with parchment.', 'Mix everything together with your hands.', 'Roll into small balls.', 'Bake 15–20 minutes, until there’s no pink left inside.'],
       serve: 'Cut each meatball in half or into small pieces.', keep: 'Fridge 3 days, freezer 3 months.' },
-    { id: 'pasta', n: 'Hidden veggie pasta', pic: 'rc-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
+    { id: 'pasta', m: 'm', al: ['wheat'], uses: ['pasta', 'carrot', 'tomato'], n: 'Hidden veggie pasta', pic: 'rc-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
       why: 'A family meal {s} can share.',
       need: ['½ cup small pasta shapes', '¼ cup steamed carrot or squash', '2 tablespoons plain tomato sauce, no added salt'],
       how: ['Cook the pasta a couple of minutes longer than the package says.', 'Blend the steamed veg with the tomato sauce.', 'Stir the sauce into the pasta.'],
-      serve: 'Small soft shapes. Cut long pasta short.', keep: 'Fridge 3 days.' }
+      serve: 'Small soft shapes. Cut long pasta short.', keep: 'Fridge 3 days.' },
+    { id: 'oatfingers', m: 'b', al: [], uses: ['oatmeal', 'banana'], n: 'Baked oat fingers', pic: 'rc-oatfingers', from: 6, time: '30 min', makes: 'Makes 12',
+      why: 'Oatmeal you can hold. Good warm or cold.',
+      need: ['1 cup quick oats', '1 ripe banana', '¾ cup milk (breast milk, formula, or whole milk for baking)'],
+      how: ['Heat the oven to 350°F, and line a small baking dish.', 'Mash the banana, then stir in the oats and milk.', 'Press it into the dish, about ½ inch thick.', 'Bake 20–25 minutes, until set. Cool, then cut into fingers.'],
+      serve: 'Fingers at 6 months, small squares from 9.', keep: 'Fridge 3 days, freezer 2 months.' },
+    { id: 'eggybread', m: 'b', al: ['egg', 'wheat', 'dairy'], uses: ['egg', 'toast'], n: 'Eggy bread strips', pic: 'rc-eggybread', from: 6, time: '10 min', makes: 'Makes 1–2',
+      why: 'French toast for babies. Soft, and easy to hold.',
+      need: ['1 egg', '2 tablespoons milk', '1 slice of bread'],
+      how: ['Whisk the egg and milk in a shallow dish.', 'Soak the bread on both sides.', 'Cook in a lightly oiled pan on medium-low, 2–3 minutes a side, until no wet egg is left.', 'Cool, then cut into finger-wide strips.'],
+      serve: 'Strips at 6 months, small squares from 9.', keep: 'Best fresh. Freezer 1 month.' },
+    { id: 'tofuscramble', m: 'b', al: ['soy'], uses: ['tofu', 'spinach'], n: 'Tofu and spinach scramble', pic: 'rc-tofuscramble', from: 6, time: '10 min', makes: 'Makes 2',
+      why: 'A quick way to bring in soy, with iron from the spinach.',
+      need: ['¼ block firm tofu', 'A handful of spinach, finely chopped', '1 teaspoon olive oil'],
+      how: ['Crumble the tofu with a fork.', 'Warm the oil in a pan, then add the tofu and spinach.', 'Stir 3–4 minutes, until hot and the spinach wilts.', 'Cool. Serve soft crumbles, or press them into small clumps.'],
+      serve: 'Soft clumps at 6 months, crumbles from 9.', keep: 'Fridge 2 days.' },
+    { id: 'eggbites', m: 's', al: ['egg', 'dairy'], uses: ['egg', 'broccoli', 'cheese'], n: 'Broccoli and cheese egg bites', pic: 'rc-eggbites', from: 6, time: '25 min', makes: 'Makes 12',
+      why: 'Make a batch, freeze them, and grab one on busy mornings.',
+      need: ['4 eggs', '½ cup steamed broccoli, finely chopped', '¼ cup shredded mild cheese'],
+      how: ['Heat the oven to 350°F, and grease a mini muffin pan.', 'Whisk the eggs, then stir in the broccoli and cheese.', 'Fill each cup two-thirds full.', 'Bake 12–15 minutes, until set in the middle with no wet egg.'],
+      serve: 'Halved at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 2 months.' },
+    { id: 'fritters', m: 'm', al: ['egg', 'wheat'], uses: ['zucchini', 'peas'], n: 'Zucchini and pea fritters', pic: 'rc-fritters', from: 6, time: '25 min', makes: 'Makes 10',
+      why: 'Two vegetables in a soft patty that’s easy to hold.',
+      need: ['1 small zucchini, grated and squeezed dry', '½ cup peas, cooked and mashed', '1 egg', '¼ cup flour'],
+      how: ['Mix everything into a thick batter.', 'Heat a little oil in a pan on medium-low.', 'Add spoonfuls and flatten them. Cook 3 minutes a side, until cooked through.', 'Cool, then cut into strips.'],
+      serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 2 months.' },
+    { id: 'shrimprice', m: 'm', al: ['shellfish', 'egg'], uses: ['shrimp', 'rice', 'peas', 'carrot'], n: 'Shrimp and veggie fried rice', pic: 'rc-shrimprice', from: 9, time: '15 min', makes: 'Makes 2–3',
+      why: 'A way to keep shellfish in, made from leftover rice.',
+      need: ['1 cup cooked rice', '4 cooked shrimp, minced finely', '¼ cup peas and diced carrot, cooked soft', '1 egg'],
+      how: ['Warm a little oil in a pan, then add the rice and veg.', 'Push it to one side, and scramble the egg until fully cooked. Mix it in.', 'Stir in the shrimp until hot. Skip soy sauce, which is very salty.', 'Cool, then press into small clumps {s} can pick up.'],
+      serve: 'Small clumps from 9 months.', keep: 'Fridge 1 day. Cool and chill rice quickly.' },
+    { id: 'chili', m: 'm', al: [], uses: ['beans', 'tomato', 'sweetpotato'], n: 'Mild bean chili for everyone', pic: 'rc-chili', from: 9, time: '30 min', makes: 'Serves the family',
+      why: 'One pot for the whole family. Season your share at the table.',
+      need: ['1 can low-sodium black or kidney beans, rinsed', '1 can no-salt diced tomatoes', '1 small sweet potato, diced', '½ teaspoon mild paprika or cumin'],
+      how: ['Simmer everything with ½ cup water for 20–25 minutes, until the sweet potato is very soft.', 'Mash some of the beans to thicken it.', 'Take out {p} portion, then season the rest for the grown-ups.', 'Serve {p} portion mashed, with the beans squashed flat.'],
+      serve: 'Mashed at 9 months. Keep squashing beans until {s} {chew|chews} well.', keep: 'Fridge 3 days, freezer 3 months.' },
+    { id: 'stew', m: 'm', al: [], uses: ['chicken', 'carrot', 'potato'], n: 'Slow-cooker chicken stew', pic: 'rc-stew', from: 9, time: '15 min, then 6 hours', makes: 'Serves the family',
+      why: 'Dark-meat chicken cooked until it falls apart. Dinner for everyone.',
+      need: ['1 lb boneless chicken thighs', '2 carrots, chopped', '2 potatoes, chopped', '1 cup low-sodium broth'],
+      how: ['Put everything in a slow cooker.', 'Cook on low for 6 hours, until the chicken falls apart.', 'Take out {p} portion before you add salt. Shred the chicken finely.', 'Mash the veg, or cut it into small soft pieces.'],
+      serve: 'Shredded and mashed at 9 months, small pieces from 12.', keep: 'Fridge 3 days, freezer 3 months.' },
+    { id: 'cottagepie', m: 'm', al: ['dairy'], uses: ['beef', 'carrot', 'potato', 'lentils'], n: 'Mini cottage pie', pic: 'rc-cottagepie', from: 9, time: '40 min', makes: 'Serves the family',
+      why: 'Iron-rich and soft all the way through. Lentils work instead of beef.',
+      need: ['½ lb ground beef, or 1 cup cooked lentils', '1 carrot, finely diced', '2 potatoes, boiled and mashed with a little milk', '2 tablespoons no-salt tomato sauce'],
+      how: ['Cook the beef in a pan, breaking it into fine crumbles, until no pink is left.', 'Add the carrot, tomato sauce and a splash of water. Simmer 10 minutes.', 'Spoon into a dish and top with the mashed potato.', 'Bake at 400°F for 15 minutes.'],
+      serve: 'Spoonfuls at 9 months, or let {o} scoop with {p} hands.', keep: 'Fridge 3 days, freezer 3 months.' },
+    { id: 'muffins', m: 's', al: ['tree nuts', 'egg'], uses: ['banana', 'nutbutter', 'oatmeal'], n: 'Banana almond muffins', pic: 'rc-muffins', from: 6, time: '30 min', makes: 'Makes 12 mini',
+      why: 'Sweet from the banana alone, and a way to keep tree nuts in.',
+      need: ['2 ripe bananas', '1 egg', '2 tablespoons smooth almond butter', '1 cup quick oats'],
+      how: ['Heat the oven to 350°F, and grease a mini muffin pan.', 'Mash the bananas, then mix in the egg and almond butter.', 'Stir in the oats.', 'Bake 15–18 minutes, until a toothpick comes out clean.'],
+      serve: 'Halved at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 3 months.' },
+    { id: 'tahinibites', m: 's', al: ['sesame'], uses: ['oatmeal', 'banana', 'hummus'], n: 'Tahini oat bites', pic: 'rc-tahinibites', from: 6, time: '25 min', makes: 'Makes 12',
+      why: 'Soft little bites that keep sesame in.',
+      need: ['1 cup quick oats', '1 ripe banana', '1 tablespoon tahini', '¼ cup unsweetened applesauce'],
+      how: ['Heat the oven to 350°F, and line a tray.', 'Mash the banana with the tahini and applesauce, then stir in the oats.', 'Press into small, flat rounds.', 'Bake 15 minutes, until set. Cool.'],
+      serve: 'Whole at 6 months, broken into pieces from 9.', keep: 'Fridge 4 days, freezer 2 months.' }
   ];
   function recipesPage() {
-    const m = ageMo(), list = RECIPES.slice().sort((a, b) => (a.from > m) - (b.from > m));
+    const m = ageMo();
     const row = r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
+    const groups = [['b', 'Breakfast'], ['m', 'Lunch and dinner'], ['s', 'Snacks']].map(([k, label]) => {
+      const list = RECIPES.filter(r => r.m === k).sort((a, b) => (a.from > m) - (b.from > m));
+      return `<section class="fb-group">${h2(label)}<div class="hub-list fd-plist">${list.map((r, i) => i < 3 ? row(r) : row(r).replace('class="hub-row fd-prow"', 'class="hub-row fd-prow fb-extra"')).join('')}</div>`
+        + (list.length > 3 ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase().replace('snacks', 'snack')} recipes">${F('Show all ' + list.length + ' ' + label.toLowerCase().replace('snacks', 'snack') + ' recipes')}</button>` : '') + `</section>`; }).join('');
     return page(head('bowl', 'Simple recipes', 'Easy meals with a few ingredients', 'Most freeze well, so you can make a batch.'),
-      `<div class="hub-list fd-plist">${list.map(row).join('')}</div>`
-      + callout('Good for every recipe', 'No added salt, sugar or honey. Let food cool, and stir to check for hot spots.'), 'fb-recipes');
+      groups + callout('Good for every recipe', 'No added salt, sugar or honey. Let food cool, and stir to check for hot spots.'), 'fb-recipes');
   }
   function recipePage(id) {
     const r = RECIPES.find(x => x.id === id); if (!r) return null;
@@ -485,6 +545,7 @@
     // Nov 30: the standard top card every guide page uses, with the dish as the first thing under it.
     return page(head('bowl', 'Simple recipe', r.n, r.why),
       `<figure class="fb-dish">${img(r.pic, r.n)}</figure><div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div>`
+      + (r.al && r.al.length ? `<p class="fb-rc-al">${F('Has ' + r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. Offer each on its own first.')}</p>` : '')
       + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
       + h2('How to make it') + steps(r.how)
       + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
