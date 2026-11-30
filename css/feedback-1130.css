@@ -159,3 +159,7 @@
 #main .care-rashchips button.is-on{background:#2a6078!important;border-color:#2a6078!important;color:#fff!important}
 #main .care-rashgrid button[hidden]{display:none}
 #main .fb-group[hidden]{display:none}#main .fb-group .hub-h2{margin-top:18px}#main .fb-group:first-of-type .hub-h2{margin-top:4px}
+#main .fb-group:not(.is-open) .fb-extra{display:none}
+#main .fb-group.is-search .fb-extra:not([hidden]){display:block}
+#main .fb-group.is-search .fb-showall{display:none}
+#main .fb-group button.fb-showall{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:9px;padding:11px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #efd5df inset;color:#9b4766 !important;font-size:14.5px;font-weight:650;text-align:center !important}

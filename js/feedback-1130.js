@@ -19,7 +19,7 @@
   const plainHead = (eyebrow, title, lead) => `<header class="fb-plain">${eyebrow ? `<p class="fb-eb">${F(eyebrow)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</header>`;
   const page = (top, body, cls) => `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page ${cls || ''}" data-overview="${FCAT}" data-ss="1" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}${top}<div class="care-tpl is-howto">${body}</div></div>`;
   const h2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
-  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=1" alt="${esc(alt || '')}" loading="lazy">`;
+  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=2" alt="${esc(alt || '')}" loading="lazy">`;
   const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></svg>';
   const callout = (t, x) => `<section class="fd-callout"><span>${SPARK}</span><div><b>${F(t)}</b><p>${F(x)}</p></div></section>`;
   // Photo on the left, words on the right: the same card as "Peanut, the safe way".
@@ -269,7 +269,9 @@
     const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" data-al="${esc((f.al || []).join(' '))}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
     return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
       `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
-      + GROUPS.map(([g, label]) => `<section class="fb-group">${h2(label)}<div class="fb-foods">${FOODS.filter(f => f.g === g).map(tile).join('')}</div></section>`).join('') + `<div class="fb-none" hidden></div>`
+      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => f.g === g); const SHOW = list.length > 8 ? 6 : list.length;
+        return `<section class="fb-group">${h2(label)}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
+          + (list.length > SHOW ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase()}">${F('Show all ' + list.length + ' ' + label.toLowerCase())}</button>` : '') + `</section>`; }).join('') + `<div class="fb-none" hidden></div>`
       + callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.'), 'fb-serve');
   }
   // Nov 30 (Yarden: can the search find the other foods?): foods without their own page still get an answer, by age,
@@ -300,9 +302,11 @@
   const GENERAL = ['Soft enough to squash between your fingers, in big pieces to hold, or mashed.', 'Small, soft pieces about the size of a chickpea, or a lumpier mash.', 'Most of what the family eats, cut small and soft.'];
   const moreCard = (t, l6, l9, l12, safe) => { const now = bucket(); const row = (v, label, line) => `<div class="fb-more-r${String(now) === v ? ' is-now' : ''}"><em>${F(label)}</em><span>${F(line)}</span></div>`;
     return `<section class="fb-more"><b>${F(t)}</b>${row('6', '6–8 months', l6)}${row('9', '9–11 months', l9)}${row('12', '12+ months', l12)}${safe ? `<p>${F(safe)}</p>` : ''}</section>`; };
+  window.fbShowAll = btn => { const g = btn.closest('.fb-group'); const open = g.classList.toggle('is-open');
+    btn.textContent = open ? 'Show fewer' : 'Show all ' + btn.dataset.n; if (!open) g.scrollIntoView({ block: 'start' }); };
   window.fbFoodFilter = q => { q = String(q || '').trim().toLowerCase(); let n = 0;
     document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q) || new RegExp('\\b' + b.dataset.name + 's?\\b').test(q); const al = (b.dataset.al || '').split(' ').filter(Boolean); const on2 = on || al.some(a => a.startsWith(q) || (q.length > 3 && q.includes(a))); b.hidden = !on2; if (on2 && !on) n++; if (on) n++; });
-    document.querySelectorAll('#main .fb-group').forEach(g => { g.hidden = ![...g.querySelectorAll('.fb-food')].some(b => !b.hidden); });
+    document.querySelectorAll('#main .fb-group').forEach(g => { g.classList.toggle('is-search', !!q); g.hidden = ![...g.querySelectorAll('.fb-food')].some(b => !b.hidden); });
     const none = document.querySelector('#main .fb-none'); if (!none) return;
     if (!q || n) { none.hidden = true; none.innerHTML = ''; return; }
     const hits = q.length < 3 ? [] : MORE.filter(([keys, name]) => keys.some(k => k.includes(q) || (k.length > 3 && q.includes(k))) || name.toLowerCase().includes(q));
