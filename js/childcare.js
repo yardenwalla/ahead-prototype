@@ -822,7 +822,7 @@
     if (c.saved) {
       // Preview: exactly what the caregiver gets.
       return sub('card', 'Care card', 'Preview for a caregiver', 'This is exactly what they’ll get.',
-        `<div class="acc cc-preview">${window.aheadCareCard ? aheadCareCard(cardData(), true) : ''}</div>`
+        `<div class="cc-preview">${window.aheadCareCard ? aheadCareCard(cardData(), true) : ''}</div>`
         + (c.pPhone || c.c1Phone ? '' : `<button class="cc-nudge" onclick="ccCardMode('edit');ccCardEdit('who')"><b>${F('Add who to call first')}</b><span>${F('So the caregiver can reach you, or your backup.')} ›</span></button>`)
         + (c.pPhone || c.c1Phone ? `<button class="hub-button cc-next2" onclick="ccShare()">${F('Send the card')}</button>` : '') + `<p class="cc-done" id="ccDone" hidden></p>`
         + `<button class="hub-link cc-quizlink" onclick="ccCardMode('edit')">${F('Back to editing')}</button>`
@@ -839,7 +839,7 @@
       + `<p class="cc-h2sub cc-center">${F('See exactly what they’ll get before you send it.')}</p>`, 'notepad');
   }
   /* ---------- A typical day: its own page, a routine list, one Add button ---------- */
-  const DAY_IC = { Bottle: 'bottle', Nursing: 'heart', Meal: 'bowl', Snack: 'bowl', Nap: 'moon', Bath: 'bath', Bedtime: 'crib' };
+  const DAY_IC = { Bottle: 'bottle', Nursing: 'heart', Meal: 'bowl', Snack: 'bowl', Nap: 'moon', Bath: 'bath', Bedtime: 'sunrise' };
   const kindOf = x => x.k || (DAY_KINDS.find(([k]) => new RegExp('^' + k, 'i').test(x.what || '')) || [''])[0];
   let dayDraft = null;   // { i (index or -1), t, k, note }
   window.ccDayOpen = function (i) { const c = card(), x = i >= 0 ? (c.day || [])[i] || {} : {};
