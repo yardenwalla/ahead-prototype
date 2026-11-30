@@ -241,3 +241,10 @@
 #main .cc-dayform-b .hub-button{flex:1;min-width:0;margin:0!important}
 #main .cc-dayform-b .hub-link{flex:none;margin:0;padding:10px 6px;color:#6b5a0e;font-weight:650}
 #main .cc-preview{background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
+/* Trip packing list: each group folds, with its count under the name */
+#main .oa-tripg summary b small{display:block;font-size:13px;font-weight:500;color:#8a7a70;margin-top:1px}
+#main .oa-tripg{margin:0 0 10px}
+#main .oa-tripg .oa3-fold-body .oa-chk{margin:0;border:0;box-shadow:none}
+/* Group icons sit outside the page's one-icon-each rule: a group and its first item may share a picture. */
+#main .oa-tripg .oa-gdot{width:42px;height:42px;border-radius:13px;background:var(--year-pale);padding:4px;flex:none;box-sizing:border-box}
+#main .oa-tripg .oa-gdot svg{width:100%;height:100%}

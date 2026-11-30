@@ -527,32 +527,39 @@
   const tripOn = () => { try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch (e) { return []; } };
   window.oaTripTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaTripReset = () => { try { localStorage.removeItem(TRIP_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  const tripFold = {};
+  window.oaTripFold = (label, open) => { tripFold[label] = open; };
   function tripGroups() {
     const m = ageNow(), bf = nursing(), fm = formula(), nurses = bf && how() !== 'Pumping' && how() !== 'Stored', bottles = fm || pumps();
     const perDay = m < 1 ? '10–12' : m < 6 ? '8–10' : '6–8';
     return [
-      ['Sleep', [['crib', 'pyard', 'A play yard or travel crib', 'Unless the place has a safe crib. Ask ahead'], ['home', 'sheet', 'Its own fitted sheet', 'Only the one made for it'], ['sack', 'sacks', m < 3 ? 'Two sleep sacks or swaddles' : 'Two sleep sacks', 'One to wear, one spare'], ['music', 'noise', 'White noise', 'A small machine, or an app'], ['moon', 'light', 'A night light', 'For feeds in a dark, new room'], ['pacifier', 'paci', 'Pacifiers, if {s} {use|uses} one', 'A spare or two']]],
+      ['Sleep', [['crib', 'pyard', 'A play yard or travel crib', 'Unless the place has a safe crib. Ask ahead'], ['home', 'sheet', 'Its own fitted sheet', 'Only the one made for it'], ['sack', 'sacks', m < 3 ? 'Two sleep sacks or swaddles' : 'Two sleep sacks', 'One to wear, one spare'], ['music', 'noise', 'White noise', 'A small machine, or an app'], ['idea', 'light', 'A night light', 'For feeds in a dark, new room'], ['pacifier', 'paci', 'Pacifiers, if {s} {use|uses} one', 'A spare or two']]],
       ['Feeding', [nurses ? ['heart', 'nurse', 'Anything that makes nursing easier', 'A cover or pillow, if you use one'] : null,
         bottles ? ['bottle', 'bottles', 'Bottles', 'One for each feed in a day, plus two'] : null,
         fm ? ['bowl', 'formula', 'Formula, measured out', 'More than you think, in case of delays'] : null,
-        pumping() ? ['bottle', 'pump', 'Your pump, parts and charger', 'Plus milk storage bags'] : null,
+        bf && pumping() ? ['plug', 'pump', 'Your pump, parts and charger', 'Plus milk storage bags'] : null,
         pumps() && bf ? ['snow', 'cooler', 'A cooler bag and ice packs', 'For pumped milk on the way'] : null,
-        bottles ? ['drop', 'wash', 'Bottle brush and dish soap', 'A small travel size'] : null,
+        bottles ? ['soap', 'wash', 'Bottle brush and dish soap', 'A small travel size'] : null,
         ['towel', 'burp', 'Burp cloths and bibs', 'A few of each'],
-        eats() ? ['bowl', 'snacks', 'Food and snacks {s} already {eat|eats}', 'Pouches, crackers, soft fruit'] : null,
+        eats() ? ['avocado', 'snacks', 'Food and snacks {s} already {eat|eats}', 'Pouches, crackers, soft fruit'] : null,
         eats() ? ['cup', 'cup', 'A cup, spoon and bowl', '{P} own, for water and meals'] : null,
         eats() ? ['highchair', 'seat', 'A travel high chair or booster', 'If there won’t be one'] : null]],
-      ['Diapers and bath', [['diaper', 'diapers', `Diapers: about ${perDay} a day`, 'Plus a day’s worth extra'], ['hand', 'wipes', 'Wipes, and diaper cream', 'And a changing pad'], ['bag', 'bags', 'Bags for dirty diapers', 'And for wet clothes'], ['soap', 'bathwash', 'A gentle wash and a soft towel', 'Hotel towels can be rough'], ['towel', 'swim', 'Swim diapers', 'If there’s a pool or beach']]],
-      ['Clothes', [['shirt', 'outfits', 'An outfit a day, plus two', 'Blowouts happen'], ['moon', 'pjs', 'Pajamas', 'One for each night, plus one'], ['sun', 'hat', season() === 'cold' ? 'A warm hat, socks and a jacket' : 'A sun hat and light layers', 'For the weather where you’re going'], ['shirt', 'spare', 'A spare top for you', 'In your carry-on or car bag']]],
+      ['Diapers and bath', [['diaper', 'diapers', `Diapers: about ${perDay} a day`, 'Plus a day’s worth extra'], ['hand', 'wipes', 'Wipes, diaper cream and a changing pad', 'Plus bags for dirty diapers and wet clothes'], ['bath', 'bathwash', 'A gentle wash and a soft towel', 'Hotel towels can be rough'], ['duck', 'swim', 'Swim diapers', 'If there’s a pool or beach']]],
+      ['Clothes', [['folded', 'outfits', 'An outfit a day, plus two', 'Blowouts happen'], ['moon', 'pjs', 'Pajamas', 'One for each night, plus one'], ['shirt', 'hat', season() === 'cold' ? 'A warm hat, socks and a jacket' : 'A sun hat and light layers', 'For the weather where you’re going'], ['person', 'spare', 'A spare top for you', 'In your carry-on or car bag']]],
       ['Health', [['thermo', 'thermo', 'A thermometer', 'One you know how to use'], ['drop', 'meds', m >= 3 ? 'Fever medicine your pediatrician OK’d' : 'Your pediatrician’s number', m >= 3 ? 'With its own syringe or dropper' : 'Any fever under 3 months means calling right away'], ['nose', 'saline', 'Saline drops and a nasal bulb', 'For a stuffy nose'], ['nail', 'nails', 'Nail file or clippers', ''], m >= 6 ? ['sun', 'sunscreen', 'Baby sunscreen', 'SPF 30 or more'] : null, ['notepad', 'docs', 'Insurance card and any prescriptions', 'And proof of age, if you’re flying']]],
       ['Out and about', [['car', 'carseat', '{P} car seat', 'Or a confirmed rental seat'], ['stroller', 'stroller', 'Stroller or carrier', 'Or both'], ['toy', 'toys', 'A few favorite toys and books', 'Something new helps on travel days'], m >= 4 ? ['ring', 'teether', 'A teether', ''] : null, ['bag', 'diaperbag', 'The everyday diaper bag', 'Packed for the trip there']]]
-    ].map(([t, g]) => [t, g.filter(Boolean)]);
+    ].map(([t, g]) => [t, g.filter(Boolean), { Sleep: 'crib', Feeding: 'bottle', 'Diapers and bath': 'diaper', Clothes: 'folded', Health: 'thermo', 'Out and about': 'stroller' }[t] || 'bag']);
   }
   function tripPack() {
     const gs = tripGroups(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k));
+    const firstOpen = (gs.find(([, g]) => g.some(x => !on.includes(x[1]))) || [])[0];
     return page3('tripbag', 'bag', 'Trip packing list', 'Everything for a few nights away, fitted to Maya’s age.',
       chkHead('What to pack', on.length, all.length, 'oaTripReset()').replace(' done<', ' packed<')
-      + gs.map(([label, g]) => `<p class="oa3-group">${F(label)}</p>` + chkCard(g.map(([icon, , t, sub]) => [icon, t, sub || '']), i => on.includes(g[i][1]), i => `oaTripTick('${g[i][1]}')`)).join('')
+      // Nov 30 (Yarden: collapse anything over 3): each group folds, with its own count. The first group with things
+      // left to pack starts open, and groups stay as the parent left them while ticking.
+      + gs.map(([label, g, icon]) => { const done = g.filter(x => on.includes(x[1])).length, open = tripFold[label] != null ? tripFold[label] : label === firstOpen;
+        return `<details class="oa3-fold oa-tripg"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)"><summary><span class="oa-gdot">${hubArt(icon, CAT)}</span><b>${F(label)}<small>${done === g.length ? F('All packed') : F(`${done} of ${g.length} packed`)}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">`
+          + chkCard(g.map(([ic, , t, sub]) => [ic, t, sub || '']), i => on.includes(g[i][1]), i => `oaTripTick('${g[i][1]}')`) + `</div></details>`; }).join('')
       + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'));
   }
   const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;
