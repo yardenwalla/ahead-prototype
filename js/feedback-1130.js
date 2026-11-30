@@ -352,15 +352,7 @@
 
   const CCAT = 'Daily rhythm';
   /* ---------- Everyday care: teething and the tummy ---------- */
-  function teethingTummy(html) {
-    if (/data-fb-tummy/.test(html)) return html;
-    // One note under What helps, in the template's note card (like cradle cap's "Stubborn flakes?").
-    const note = `<div class="hub-card care-help-note" data-fb-tummy><p><b>${F('More poops than usual?')}</b> ${F('Teething doesn’t cause that. At this age it’s usually a tummy bug from mouthing everything, or a new food. Keep feeds going, and watch for fewer wet diapers.')}</p></div>`;
-    const k = html.indexOf('</ul><div class="hub-list" style="margin-top:14px">');
-    if (k >= 0) return html.slice(0, k + 5) + note + html.slice(k + 5);
-    const w = html.indexOf('<h2 class="ct-h2">When to call</h2>');
-    return w < 0 ? html : html.slice(0, w) + note + html.slice(w);
-  }
+  const teethingTummy = html => html;   // Nov 30 (Yarden): no poop note on the teething page; teething doesn't cause it.
   const cbase = window.changesRoute;
   window.changesRoute = function (r, ...a) {
     let h = cbase.call(this, r, ...a);
