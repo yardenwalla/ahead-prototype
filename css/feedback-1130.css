@@ -163,3 +163,6 @@
 #main .fb-group.is-search .fb-extra:not([hidden]){display:block}
 #main .fb-group.is-search .fb-showall{display:none}
 #main .fb-group button.fb-showall{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:9px;padding:11px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #efd5df inset;color:#9b4766 !important;font-size:14.5px;font-weight:650;text-align:center !important}
+#main .fb-more-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#main .fb-more-chip{flex:none;padding:4px 10px;border-radius:999px;background:#fbe3ea;color:#9b4766;font-size:12.5px;font-weight:700}
+#main .fb-serve-tip[hidden]{display:none}

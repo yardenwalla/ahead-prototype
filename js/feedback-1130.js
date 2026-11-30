@@ -285,17 +285,17 @@
         9: [['sv-quinoa', 'Soft and loose', 'Cooked soft. {S} can scoop it, or pinch a little at a time.', 'Finger food']],
         12: [['sv-quinoa', 'With meals', 'In bowls, patties or family dishes.', '']] },
       safe: 'Rinse before cooking, and cook until soft.' },
-    { id: 'cheese', n: 'Cheese', g: 'grain', pic: 'sv-cheese-shred', why: 'An easy way to add dairy. Mild, soft cheeses work best.',
+    { id: 'cheese', n: 'Cheese', g: 'dairy', pic: 'sv-cheese-shred', why: 'An easy way to add dairy. Mild, soft cheeses work best.',
       a: { 6: [['sv-cheese-shred', 'Finely shredded', 'Mild pasteurized cheese, finely shredded, or melted into eggs.', 'Finger food']],
         9: [['sv-cheese-pieces', 'Very thin slices', 'Thin slices {s} can tear and pick up.', 'Finger food']],
         12: [['sv-cheese-pieces', 'Thin slices', 'Thin slices, or shredded into meals.', '']] },
       safe: 'Skip cubes of hard cheese at first. Pick lower-salt, pasteurized cheese.' },
-    { id: 'cottage', n: 'Cottage cheese', g: 'grain', pic: 'sv-cottage', why: 'Soft and mild, with plenty of protein.',
+    { id: 'cottage', n: 'Cottage cheese', g: 'dairy', pic: 'sv-cottage', why: 'Soft and mild, with plenty of protein.',
       a: { 6: [['sv-cottage', 'Plain, by the spoonful', 'Plain small-curd cottage cheese on a preloaded spoon.', 'Spoon-fed']],
         9: [['sv-cottage', 'Plain, or with fruit', 'Plain, or with mashed fruit stirred in.', 'Spoon-fed']],
         12: [['sv-cottage', 'Plain', 'By the spoonful, or as a dip.', '']] },
       safe: 'Pick a lower-salt one.' },
-    { id: 'yogurt', n: 'Yogurt', g: 'grain', pic: 'al-dairy', why: 'An easy way to start dairy, a common allergen.',
+    { id: 'yogurt', n: 'Yogurt', g: 'dairy', pic: 'al-dairy', why: 'An easy way to start dairy, a common allergen.',
       a: { 6: [['al-dairy', 'Plain, on a preloaded spoon', 'Plain whole-milk yogurt. Load the spoon and hand it to {o}.', 'Spoon-fed']],
         9: [['sv-yogurt-fruit', 'With fruit stirred in', 'Plain yogurt with mashed berries or banana.', 'Spoon-fed']],
         12: [['sv-yogurt-fruit', 'Plain or with fruit', 'Still plain, with your own fruit for sweetness.', '']] },
@@ -311,7 +311,7 @@
         12: [['nutbutter', 'Squares or strips', 'With a thin spread.', '']] },
       safe: 'Spread nut butters thin, never in a lump.' }
   ];
-  const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains and dairy']];
+  const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains'], ['dairy', 'Dairy']];
   const bucket = () => { const m = ageMo(); return m >= 12 ? 12 : m >= 9 ? 9 : 6; };
   const AGE_TABS = [['6', '6–8 months'], ['9', '9–11 months'], ['12', '12+ months']];
 
@@ -322,7 +322,7 @@
       + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => f.g === g); const SHOW = 3;
         return `<section class="fb-group">${h2(label)}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
           + (list.length > SHOW ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase()}">${F('Show all ' + list.length + ' ' + label.toLowerCase())}</button>` : '') + `</section>`; }).join('') + `<div class="fb-none" hidden></div>`
-      + callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.'), 'fb-serve');
+      + `<div class="fb-serve-tip">${callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.')}</div>`, 'fb-serve');
   }
   // Nov 30 (Yarden: can the search find the other foods?): foods without their own page still get an answer, by age,
   // with the safety note that matters most for that food. Anything else gets the general rule for {p} age.
@@ -342,11 +342,13 @@
   ];
   const GENERAL = ['Soft enough to squash between your fingers, in big pieces to hold, or mashed.', 'Small, soft pieces about the size of a chickpea, or a lumpier mash.', 'Most of what the family eats, cut small and soft.'];
   const moreCard = (t, l6, l9, l12, safe) => { const now = bucket(); const row = (v, label, line) => `<div class="fb-more-r${String(now) === v ? ' is-now' : ''}"><em>${F(label)}</em><span>${F(line)}</span></div>`;
-    return `<section class="fb-more"><b>${F(t)}</b>${row('6', '6–8 months', l6)}${row('9', '9–11 months', l9)}${row('12', '12+ months', l12)}${safe ? `<p>${F(safe)}</p>` : ''}</section>`; };
+    const nowLine = { 6: l6, 9: l9, 12: l12 }[now] || ''; const notYet = /^Not yet/.test(nowLine);
+    return `<section class="fb-more"><div class="fb-more-h"><b>${F(t)}</b>${notYet ? `<span class="fb-more-chip">${F('Not yet for Maya')}</span>` : ''}</div>${row('6', '6–8 months', l6)}${row('9', '9–11 months', l9)}${row('12', '12+ months', l12)}${safe ? `<p>${F(safe)}</p>` : ''}</section>`; };
   window.fbShowAll = btn => { const g = btn.closest('.fb-group'); const open = g.classList.toggle('is-open');
     btn.textContent = open ? 'Show fewer' : 'Show all ' + btn.dataset.n; if (!open) g.scrollIntoView({ block: 'start' }); };
   window.fbFoodFilter = q => { q = String(q || '').trim().toLowerCase(); let n = 0;
-    document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q) || new RegExp('\\b' + b.dataset.name + 's?\\b').test(q); const al = (b.dataset.al || '').split(' ').filter(Boolean); const on2 = on || al.some(a => a.startsWith(q) || (q.length > 3 && q.includes(a))); b.hidden = !on2; if (on2 && !on) n++; if (on) n++; });
+    document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q) || new RegExp('\\b' + b.dataset.name + 's?\\b').test(q); const al = (b.dataset.al || '').split(' ').filter(Boolean); const exactMore = MORE.some(([keys]) => keys.includes(q)); const on2 = on || (!exactMore && al.some(a => a.startsWith(q) || (q.length > 3 && q.includes(a)))); b.hidden = !on2; if (on2 && !on) n++; if (on) n++; });
+    { const tip = document.querySelector('#main .fb-serve-tip'); if (tip) tip.hidden = !!q; }
     document.querySelectorAll('#main .fb-group').forEach(g => { g.classList.toggle('is-search', !!q); g.hidden = ![...g.querySelectorAll('.fb-food')].some(b => !b.hidden); });
     const none = document.querySelector('#main .fb-none'); if (!none) return;
     if (!q || n) { none.hidden = true; none.innerHTML = ''; return; }
