@@ -1881,8 +1881,10 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     calls: { ped: ['It keeps getting bigger', 'It’s hard, swollen or tender, won’t go back in, or comes with vomiting. Call right away'] } };
   Object.assign(TPL['look-yellow'], { lookCap: 'Press the nose. Yellow shows as it pales', notice: ['It starts on the face, then moves down', 'On darker skin, check the eyes and gums'], helpsShort: ['Feed often. It helps clear the yellow', 'Go to every checkup, even if {s} looks fine'],
     calls: { ped: ['Yellow spreading to the belly or legs', 'Still yellow after 2 weeks', 'Any yellow in the first 24 hours. Call right away', 'Yellow and very sleepy or not feeding. Call right away', 'Pale, chalky poop. Call right away'] } });
-  Object.assign(TPL['p:teething'], { why: 'It comes and goes, a few days at a time, before each new tooth.', notice: ['More drooling and chewing', 'A few fussy days'], helpsShort: ['Rub sore gums with a clean finger', 'A chilled, not frozen, teething ring', 'Skip numbing gels and teething necklaces'],
-    calls: { ped: ['FEVER', 'Diarrhea', 'Very fussy or not feeding'] } });
+  Object.assign(TPL['p:teething'], { why: 'It comes and goes, a few days at a time, before each new tooth.', notice: ['More drooling and chewing', 'Shorter, fussier feeds'], helpsShort: ['Rub sore gums with a clean finger', 'A chilled, not frozen, teething ring', 'Skip numbing gels and teething necklaces'],
+    // Nov 30 (tester: "went from 1 poop a day to 5–6 while teething"): say plainly what's going on, since parents notice it.
+    // AAP: teething doesn't cause diarrhea; at this age it's usually a tummy bug or a new food (Pediatrics 2000, 2016 reviews).
+    calls: { ped: ['FEVER', 'Watery poop, or many more poops than usual', 'Very fussy or not feeding'] } });
   Object.assign(skinCare, { notice: () => stageNow() === 0 ? ['Peeling in the first weeks', 'Spots and blotches that come and go'] : ['Dry patches after baths or in cold weather', 'Redness on the chin from drool'], helpsShort: ['Short baths in plain warm water', 'Pat dry, into the creases', 'Thick, fragrance-free cream on dry patches'],
     calls: { ped: ['A rash that cracks, oozes or spreads', 'FEVER'] } });
   Object.assign(TPL['t:diapers:1'], { notice: ['Soft poop, even days apart', 'Still 6 or more wet diapers a day'], helpsShort: ['Change when wet or dirty', 'Let the skin air out before a fresh one', 'Size up when it leaks'] });
