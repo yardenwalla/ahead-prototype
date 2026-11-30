@@ -545,7 +545,7 @@
     // Nov 30: the standard top card every guide page uses, with the dish as the first thing under it.
     return page(head('bowl', 'Simple recipe', r.n, r.why),
       `<figure class="fb-dish">${img(r.pic, r.n)}</figure><div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div>`
-      + (r.al && r.al.length ? `<p class="fb-rc-al">${F('Has ' + r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. Offer each on its own first.')}</p>` : '')
+      + (r.al && r.al.length ? `<div class="fb-rc-al"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg></span><p><b>${F('Has ' + r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')}</b> ${F('Offer each on its own first.')}</p></div>` : '')
       + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
       + h2('How to make it') + steps(r.how)
       + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
