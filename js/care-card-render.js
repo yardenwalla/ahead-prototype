@@ -21,6 +21,7 @@ window.aheadCareCard = function (d, inApp) {
     steth: '<path d="M7 4v5a4 4 0 0 0 8 0V4M11 13v2.5a4 4 0 0 0 8 0V13"/><circle cx="19" cy="11" r="2"/>',
     shield: '<path d="M12 3.5 5.5 6v5.5c0 4 2.8 7.4 6.5 8.5 3.7-1.1 6.5-4.5 6.5-8.5V6Z"/><path d="m9.5 12 1.8 1.8 3.3-3.6"/>',
     clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     bed: '<path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M6.5 12.5h.01"/>',
     nurse: '<circle cx="12" cy="7" r="3"/><path d="M6 20a6 6 0 0 1 12 0M9 14l3 2 3-2"/>',
     alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/>'
@@ -41,7 +42,7 @@ window.aheadCareCard = function (d, inApp) {
 
   // Nov 30 (Yarden's mockup, matched closely): each tile has its icon and title on one line, the key facts in soft
   // boxes, then short lines with small icons.
-  const box = (top, big, sub, wide) => `<div class="box${wide ? ' wide' : ''}">${top ? `<small>${top}</small>` : ''}<b>${big}</b>${sub ? `<i>${sub}</i>` : ''}</div>`;
+  const box = (top, big, sub, wide, icon) => `<div class="box${wide ? ' wide' : ''}">${icon ? `<span class="bx-ic">${svg(icon)}</span>` : ''}${top ? `<small>${top}</small>` : ''}<b>${big}</b>${sub ? `<i>${sub}</i>` : ''}</div>`;
   const line = (k, t) => `<div class="ln">${svg(k)}<p>${t}</p></div>`;
   const nursing = d.milk === 'Breast milk' && !d.oz, tiles = [];
   { const bx = [], ln = [], hrs = d.often && /hour/.test(d.often) ? esc(d.often.replace(/^Every /, '')) : '';
@@ -54,18 +55,23 @@ window.aheadCareCard = function (d, inApp) {
     if (sol && sol !== 'Not yet') ln.push(line('shield', `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before`));
     if (bx.length || ln.length) tiles.push(['feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', bx, ln]); }
   { const bx = [], ln = [], napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0;
-    if (napN) bx.push(box('', `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day'));
+    if (napN) bx.push(box('', `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day', false, 'bed'));
     else if (nbn) bx.push(box('', 'Short naps', 'throughout the day', !(d.dress || []).length));
-    if ((d.dress || []).length) bx.push(box('', esc(d.dress[0]), 'for sleep', !bx.length));
+    if ((d.dress || []).length) bx.push(box('', esc(d.dress[0]), '', !bx.length, 'shirt'));
     if (bx.length === 1) bx[0] = bx[0].replace('class="box"', 'class="box wide"');
     if ((d.asleep || []).length) ln.push(line('bed', `Falls asleep with ${esc(d.asleep.join(' and ').toLowerCase())}`));
-    if (!(d.day || []).length && ((d.times || []).length || d.bed)) ln.push(line('clock', cap([(d.times || []).length && `naps at ${d.times.map(esc).join(', ')}`, d.bed && `bedtime ${esc(d.bed)}`].filter(Boolean).join(', '))));
     if (nbn) ln.push(line('bed', 'Often wakes to eat (this is normal)'));
     if (bx.length || ln.length) tiles.push(['sleep', 'moon', 'Sleep', bx, ln]); }
   if (tiles.length) h += `<div class="tiles${tiles.length === 1 ? ' one' : ''}">${tiles.map(([c, k, t, bx, ln]) => `<div class="tile is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="boxes">${bx.join('')}</div>` : ''}${ln.length ? `<div class="lns">${ln.join('')}</div>` : ''}</div>`).join('')}</div>`;
 
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
-  if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
+  // The day as tiles (Yarden's mockup): an icon, what happens, and when. Without a routine, the key times the parent gave.
+  const DKIND = [['Bottle', 'bottle'], ['Nurs', 'nurse'], ['Feed', 'bottle'], ['Breakfast', 'bowl'], ['Lunch', 'bowl'], ['Dinner', 'bowl'], ['Meal', 'bowl'], ['Snack', 'bowl'], ['Nap', 'moon'], ['Bath', 'bath'], ['Bed', 'dusk'], ['Wake', 'sun']];
+  const kindOf = w => (DKIND.find(([k]) => new RegExp('^' + k, 'i').test(w || '')) || ['', 'clock'])[1];
+  let dayTiles = (d.day || []).map(([t, w]) => { const parts = String(w || '').split(/[,:(]\s*/), head = parts[0].replace(/\)$/, ''), rest = String(w || '').slice(parts[0].length).replace(/^[,:]\s*/, '').replace(/^\((.*)\)$/, '$1');
+    return [kindOf(w), esc(head || w), big(t), esc(rest)]; });
+  if (!dayTiles.length) dayTiles = [d.often && /hour/.test(d.often) && ['bottle', 'Feed', esc(d.often.replace(/ hours$/, ' hr')), ''], ...(d.times || []).map(t => ['moon', 'Nap', '~' + big(t), '']), d.bed && ['dusk', 'Bedtime', '~' + big(d.bed), '']].filter(Boolean);
+  if (dayTiles.length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header><div class="dtiles">${dayTiles.map(([k, head, t, rest]) => `<div class="dt">${svg(k)}<b>${head}</b><span>${t}</span>${rest ? `<i>${rest}</i>` : ''}</div>`).join('')}</div></section>`;
 
   if ((d.calm || []).length || d.other) h += `<div class="row1 is-care">${svg('heart')}<b>What comforts ${esc(O)}</b><span class="sep"></span><p>${esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. ')))}.</p></div>`;
 
@@ -153,4 +159,15 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .brand span{color:#b7a48d}
 :is(#main,body) .acc2 .ahead p{margin:8px 0 14px;font-size:15px;line-height:1.45;color:var(--soft)}
 :is(#main,body) .acc2 .ahead a{display:inline-block;padding:11px 18px;border-radius:14px;background:#6b5a0e;color:#fff;text-decoration:none;font-weight:700}
+:is(#main,body) .acc2 .bx-ic{display:block;margin:0 auto 3px;width:18px;height:18px;color:var(--ti)}
+:is(#main,body) .acc2 .bx-ic svg{width:18px;height:18px}
+:is(#main,body) .acc2 .is-feed .lns{gap:0}
+:is(#main,body) .acc2 .is-feed .ln{padding:6px 0;border-top:1px solid rgba(199,106,53,.14)}
+:is(#main,body) .acc2 .is-feed .ln:first-child{border-top:0}
+:is(#main,body) .acc2 .dtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+:is(#main,body) .acc2 .dt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px;border-radius:14px;background:#fdf4df;color:#a07a12}
+:is(#main,body) .acc2 .dt svg{width:22px;height:22px;margin-bottom:4px}
+:is(#main,body) .acc2 .dt b{font-size:13.5px;font-weight:700;line-height:1.2;color:var(--ink)}
+:is(#main,body) .acc2 .dt span{font-size:12.5px;color:var(--soft);margin-top:1px}
+:is(#main,body) .acc2 .dt i{font-style:normal;font-size:11.5px;color:var(--mut);line-height:1.25;margin-top:2px}
 </style>`;

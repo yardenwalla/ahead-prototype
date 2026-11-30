@@ -802,14 +802,16 @@
   }
   const more = (label, inner, open) => `<details class="cc-opt"${open ? ' open' : ''}><summary>${F(label)}</summary>${inner}</details>`;
   function secEdit(k, c) {
-    if (k === 'feed') return chips('milk', false, c) + `<p class="cc-q-label">${F('How often')}</p>` + chips('often', false, c)
-      + (c.milk && c.milk !== 'Breast milk' || c.milk === 'Breast milk' ? `<p class="cc-q-label">${F('Per bottle')}</p>` + chips('oz', false, c) : '')
-      + (typeof actualMonth === 'function' && actualMonth() >= 5 ? `<p class="cc-q-label">${F('Solids')}</p>` + chips('solids', false, c)
-        + (c.solids && c.solids !== 'Not yet' ? `<label class="cc-field"><span>${F('Foods {s} likes (optional)')}</span><input type="text" value="${esc3(c.likes)}" oninput="ccText('likes', this.value)" placeholder="${esc3('For example, banana, oatmeal, scrambled egg')}" autocomplete="off"></label>` : '') : '');
+    // Nov 30 (Yarden's mockup): each question gets a small icon and its own row; answers sit in an even grid.
+    const q = (icon, label, body, cols) => `<div class="cc-q" style="--cols:${cols || 2}"><p class="cc-q-label"><span class="cc-q-ic">${hubArt(icon, CAT)}</span>${F(label)}</p>${body}</div>`;
+    if (k === 'feed') return q('bottle', 'Milk type', chips('milk', false, c), 3) + q('clock', 'How often', chips('often', false, c))
+      + (c.milk !== 'Breast milk' || c.oz ? q('cup', 'Per bottle', chips('oz', false, c), 3) : '')
+      + (typeof actualMonth === 'function' && actualMonth() >= 5 ? q('bowl', 'Solids', chips('solids', false, c))
+        + (c.solids && c.solids !== 'Not yet' ? q('heart', 'Foods {s} likes (optional)', `<input class="cc-other" type="text" value="${esc3(c.likes)}" oninput="ccText('likes', this.value)" placeholder="${esc3('For example, banana, oatmeal, scrambled egg')}" autocomplete="off">`) : '') : '');
     if (k === 'sleep') { const n = c.naps === '4 or more' ? 4 : Number(c.naps) || 0;
       const dressOpts = OPT.dress.filter(x => x !== 'Swaddle' || (typeof actualMonth === 'function' && actualMonth() < 3) || (c.dress || []).includes('Swaddle'));
       const dressChips = `<div class="cc-chips">${dressOpts.map(v => { const on = (c.dress || []).includes(v); return `<button class="cc-chip${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="ccPick('dress','${v}',true)">${F(v)}</button>`; }).join('')}</div>`;
-      return `<p class="cc-q-label">${F('Naps a day')}</p>` + chips('naps', false, c) + `<p class="cc-q-label">${F('Falls asleep with')}</p>` + chips('asleep', true, c) + `<p class="cc-q-label">${F('Dress {o} for sleep in')}</p>` + dressChips
+      return q('moon', 'Naps a day', chips('naps', false, c), 4) + q('heart', 'Falls asleep with', chips('asleep', true, c), 3) + q('sack', 'Dress {o} for sleep in', dressChips)
         + more('Add nap times and bedtime (optional)', `<div class="cc-times cc-nap-times">${[0, 1, 2, 3].map(i => `<label class="${i < n ? '' : 'is-off'}"><span>${F(['First', 'Second', 'Third', 'Fourth'][i])}</span><input type="time" value="${esc3((c.napTimes || [])[i])}" onchange="ccNapTime(${i}, this.value)" ${i < n ? '' : 'disabled tabindex="-1"'}></label>`).join('')}</div><div class="cc-times"><label><span>${F('Bedtime')}</span><input type="time" value="${esc3(c.bedtime)}" onchange="ccText('bedtime', this.value)"></label></div>`, c.bedtime || (c.napTimes || []).some(Boolean)); }
     if (k === 'day') { const dl = c.day || [];
       return `<p class="cc-q-label">${F('Add the times that matter, like feeds, meals and naps.')}</p>`

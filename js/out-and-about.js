@@ -550,17 +550,39 @@
       ['Out and about', [['car', 'carseat', '{P} car seat', 'Or a confirmed rental seat'], ['stroller', 'stroller', 'Stroller or carrier', 'Or both'], ['toy', 'toys', 'A few favorite toys and books', 'Something new helps on travel days'], m >= 4 ? ['ring', 'teether', 'A teether', ''] : null, ['bag', 'diaperbag', 'The everyday diaper bag', 'Packed for the trip there']]]
     ].map(([t, g]) => [t, g.filter(Boolean), { Sleep: 'crib', Feeding: 'bottle', 'Diapers and bath': 'diaper', Clothes: 'folded', Health: 'thermo', 'Out and about': 'stroller' }[t] || 'bag']);
   }
+  // Nov 30 (Yarden's mockup): a progress card, then one card per group (colored icon, count, what's in it), all folded.
+  // "Mark items as packed" opens the next group with things left. Extras holds the nice-to-haves.
+  const TRIP_META = {
+    Sleep: ['crib', '#fbe4ec', '#9b4766', 'A safe, familiar setup for good sleep.'],
+    Feeding: ['bottle', '#fdf0d6', '#a87516', 'Bottles, food and feeding supplies.'],
+    'Diapers and bath': ['diaper', '#e3f2e6', '#356651', 'Diapers, wipes and the basics for cleanup.'],
+    Clothes: ['folded', '#efeafb', '#6a5cc0', 'Comfortable, weather-ready outfits.'],
+    Health: ['thermo', '#fbe4ec', '#9b4766', 'A few essentials, just in case.'],
+    'Out and about': ['car', '#e3edfb', '#46638c', 'For travel days and getting around.'],
+    Extras: ['star', '#fdf3d6', '#a87516', 'Nice to have, depending on your trip.']
+  };
+  const EXTRA_KEYS = ['saline', 'nails', 'sunscreen', 'swim', 'teether'];
+  window.oaTripNext = function () {
+    const gs = tripGroups2(), on = tripOn(), next = gs.find(([, g]) => g.some(x => !on.includes(x[1])));
+    if (!next) return; Object.keys(tripFold).forEach(k => { tripFold[k] = false; }); tripFold[next[0]] = true;
+    render(); const el = document.querySelector(`.oa-tg[data-g="${next[0]}"]`); if (el) { el.open = true; el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  };
+  function tripGroups2() {
+    const gs = tripGroups().map(([t, g]) => [t, g.filter(x => !EXTRA_KEYS.includes(x[1]))]);
+    const extras = tripGroups().flatMap(([, g]) => g).filter(x => EXTRA_KEYS.includes(x[1]));
+    return gs.concat(extras.length ? [['Extras', extras]] : []).filter(([, g]) => g.length);
+  }
   function tripPack() {
-    const gs = tripGroups(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k));
-    const firstOpen = (gs.find(([, g]) => g.some(x => !on.includes(x[1]))) || [])[0];
+    const gs = tripGroups2(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k));
+    const pct = all.length ? Math.round(100 * on.length / all.length) : 0, done = on.length === all.length;
+    const prog = `<section class="oa-tprog"><div><b>${F(`${on.length} of ${all.length} packed`)}</b><span class="oa-tbar"><i style="width:${pct}%"></i></span>${on.length ? `<button class="hub-link" onclick="oaTripReset()">${F('Start over')}</button>` : ''}</div><span class="oa-tcheck${done ? ' is-on' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span></section>`;
+    const groups = gs.map(([label, g]) => { const [icon, bg, ink, sub] = TRIP_META[label] || TRIP_META.Extras, n = g.filter(x => on.includes(x[1])).length, open = !!tripFold[label];
+      return `<details class="oa-tg" data-g="${label}"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)" style="--tg-bg:${bg};--tg-ink:${ink}"><summary><span class="oa-tg-ic">${hubArt(icon, CAT)}</span><span class="oa-tg-t"><b>${F(label)}<em>${n === g.length ? F('All packed') : n ? F(`${n} of ${g.length}`) : F(`${g.length} items`)}</em></b><small>${F(sub)}</small></span><i aria-hidden="true"></i></summary><div class="oa-tg-body">`
+        + chkCard(g.map(([ic, , t, s2]) => [ic, t, s2 || '']), i => on.includes(g[i][1]), i => `oaTripTick('${g[i][1]}')`) + `</div></details>`; }).join('');
     return page3('tripbag', 'bag', 'Trip packing list', 'Everything for a few nights away, fitted to Maya’s age.',
-      chkHead('What to pack', on.length, all.length, 'oaTripReset()').replace(' done<', ' packed<')
-      // Nov 30 (Yarden: collapse anything over 3): each group folds, with its own count. The first group with things
-      // left to pack starts open, and groups stay as the parent left them while ticking.
-      + gs.map(([label, g, icon]) => { const done = g.filter(x => on.includes(x[1])).length, open = tripFold[label] != null ? tripFold[label] : label === firstOpen;
-        return `<details class="oa3-fold oa-tripg"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)"><summary><span class="oa-gdot">${hubArt(icon, CAT)}</span><b>${F(label)}<small>${done === g.length ? F('All packed') : F(`${done} of ${g.length} packed`)}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">`
-          + chkCard(g.map(([ic, , t, sub]) => [ic, t, sub || '']), i => on.includes(g[i][1]), i => `oaTripTick('${g[i][1]}')`) + `</div></details>`; }).join('')
-      + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'));
+      prog + groups + (done ? '' : `<button class="hub-button oa-tnext" onclick="oaTripNext()">${F('Mark items as packed')}</button>`)
+      + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'))
+      .replace('<header class="oa3-head">', '<header class="oa3-head oa-thead">').replace(/(<header class="oa3-head oa-thead">[\s\S]*?)<\/header>/, '$1<img class="oa-thead-img" src="assets/outings/trip-pack.jpg?v=1" alt=""></header>');
   }
   const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;
   function detail3(id) {
