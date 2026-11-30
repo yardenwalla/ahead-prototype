@@ -208,3 +208,11 @@
 #main .fb-al-links{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
 #main .fb-al-card .fb-al-links .fb-inlink{margin:0}
 #main button.fb-al-undo{all:unset;cursor:pointer;color:#8a8290;font-size:13.5px;text-decoration:underline}
+#main ol.fb-steps3{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:12px}
+#main ol.fb-steps3 li{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center}
+#main .fb-s3-img{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f4eee8}
+#main .fb-s3-img img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-s3-img i{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff;color:#9b4766;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#main ol.fb-steps3 b{display:block;font-size:16px;font-weight:700;color:#2b2733;line-height:1.3}
+#main ol.fb-steps3 small{display:block;color:#6b6472;font-size:14.5px;line-height:1.4;margin-top:4px}
+#main .fb-al-top.no-img{grid-template-columns:1fr}
