@@ -270,6 +270,12 @@
         9: [['sv-chick-flat', 'Squashed flat', 'Press each soft chickpea flat so {s} can pinch it.', 'Finger food']],
         12: [['sv-chick-flat', 'Squashed', 'Keep squashing them until {s} {chew|chews} well.', '']] },
       safe: 'Whole chickpeas are round and firm. Squash them. Pick low-sodium, and rinse well.' },
+    { id: 'nutbutter', n: 'Nut butter', al: ['peanut', 'peanuts', 'peanut butter', 'almond butter', 'nut butter', 'nuts'], g: 'iron', pic: 'nutbutter', why: 'Protein and healthy fats, and a safe way to start nuts.',
+      a: { 6: [['sv-nutbutter-oats', 'Thinned, stirred into food', 'Smooth nut butter thinned with water, stirred into oatmeal or yogurt.', 'Spoon-fed']],
+        9: [['nutbutter', 'Spread thin on toast', 'Smooth nut butter in a thin layer. Never a lump.', 'Finger food']],
+        12: [['nutbutter', 'Spread thin', 'Still spread thin, never by the spoonful.', '']] },
+      link: ['See how to start allergens', 'z_allergens'],
+      safe: 'Nuts are a common allergen. Offer them at home, and keep them coming once they’re in.' },
     { id: 'oatmeal', n: 'Oatmeal', g: 'grain', pic: 'iron-oats', why: 'An easy breakfast, and a good way to carry other foods in.',
       a: { 6: [['iron-oats', 'Smooth and runny', 'Cook quick oats, then blend or thin with breast milk or formula.', 'Spoon-fed']],
         9: [['rot-oats', 'Thicker, with a swirl', 'Thicker oatmeal, with thinned peanut butter or mashed fruit stirred in.', 'Spoon-fed']],
@@ -348,13 +354,10 @@
       wait: { from: 48, label: 'age 4', why: 'One of the top choking risks for little kids.' }, inst: ['sv-puffs', 'Puffs that melt', 'The same crunch, without the risk.'],
       no: { 6: 'Not yet.', 9: 'Not yet.', 12: 'Not yet. Wait until at least age 4.' },
       a: {} },
-    { id: 'nuts', n: 'Whole nuts', al: ['nut', 'nuts', 'almond', 'almonds', 'cashew', 'walnut', 'pecan', 'peanut', 'peanuts', 'nut butter', 'peanut butter'], g: 'wait', pic: 'sv-nuts', why: 'Whole nuts wait. Smooth nut butter and ground nuts are fine now.',
-      wait: { from: 48, label: 'age 4', why: 'They’re the right size to block an airway.', what: 'Whole nuts' },
-      a: { 6: [['sv-nutbutter-oats', 'Thinned, stirred into food', 'Smooth nut butter thinned with water, or finely ground nuts, stirred into oatmeal or yogurt.', 'Spoon-fed']],
-        9: [['nutbutter', 'Spread thin on toast', 'Smooth nut butter in a thin layer. Never a lump.', 'Finger food']],
-        12: [['nutbutter', 'Spread thin', 'Still spread thin. Whole nuts wait until at least age 4.', '']] },
-      link: ['See how to start allergens', 'z_allergens'],
-      safe: 'Nuts are a common allergen. Offer them at home, and keep them coming once they’re in.' },
+    { id: 'nuts', n: 'Whole nuts', al: ['nut', 'nuts', 'almond', 'almonds', 'cashew', 'cashews', 'walnut', 'walnuts', 'pecan'], g: 'wait', pic: 'sv-nuts', why: 'Whole nuts wait until at least age 4.',
+      wait: { from: 48, label: 'age 4', why: 'They’re the right size to block an airway.' }, inst: ['nutbutter', 'Smooth nut butter', 'Spread thin or stirred into food. It’s fine now.', 'serve-nutbutter'],
+      no: { 6: 'Not yet.', 9: 'Not yet.', 12: 'Not yet.' },
+      a: {} },
     { id: 'hotdogs', n: 'Hot dogs', al: ['hot dog', 'hotdog', 'sausage', 'sausages'], g: 'wait', pic: 'sv-hotdog', why: 'Salty, and the classic choking shape when sliced into coins.',
       wait: { from: 12, label: '12 months', why: 'Very salty, and round slices can block an airway.' }, inst: ['sv-chicken-pieces', 'Soft chicken or turkey', 'Small moist pieces, without the salt.'],
       no: { 6: 'Not yet.', 9: 'Not yet.' },
@@ -401,7 +404,8 @@
     const tabs = `<div class="fb-tabs" role="tablist">${AGE_TABS.map(([v, label]) => `<button role="tab" aria-selected="${v === now}" class="${v === now ? 'is-on' : ''}" onclick="fbTab(this,'${v}')">${F(label)}</button>`).join('')}</div>`;
     const PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
     const waitBox = (isNow, title, line, eyebrow) => `<section class="fb-waitbar"><span>${PAUSE}</span><div><em>${F(eyebrow || (isNow ? 'For Maya right now' : 'At this age'))}</em><b>${F(title || ((f.wait.what ? f.wait.what + ': not' : 'Not') + ' until ' + f.wait.label))}</b><p>${F(line || f.wait.why)}</p></div></section>`;
-    const instCard = f.inst ? h2('Try this instead') + `<section class="fb-ways"><div class="fb-way"><span class="fb-way-img">${img(f.inst[0], f.inst[1])}</span><div><b>${F(f.inst[1])}</b><p>${F(f.inst[2])}</p></div></div></section>` : '';
+    const instInner = f.inst ? `<span class="fb-way-img">${img(f.inst[0], f.inst[1])}</span><div><b>${F(f.inst[1])}</b><p>${F(f.inst[2])}</p></div>` : '';
+    const instCard = f.inst ? h2('Try this instead') + `<section class="fb-ways">${f.inst[3] ? `<button class="fb-way fb-way-go" onclick="${go(f.inst[3])}">${instInner}<svg class="fb-way-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : `<div class="fb-way">${instInner}</div>`}</section>` : '';
     const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || []; const none = (f.no || {})[v];
       const body = opts.length
         ? h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
@@ -413,7 +417,7 @@
     const linkRow = f.link ? `<button class="fb-linkrow" onclick="${go(f.link[1])}"><b>${F(f.link[0])}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : '';
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
     return page(plainHead('How to serve', f.n, f.why),
-      waitCard + `<div class="fb-tabwrap">${tabs}${blocks}</div>`
+      waitCard + (f.wait && f.wait.from > 12 && !AGE_TABS.some(([v]) => (f.a[v] || []).length) ? `<div class="fb-tabwrap">${waitBox(true, '', '', 'Not yet for Maya') + instCard}</div>` : `<div class="fb-tabwrap">${tabs}${blocks}</div>`)
       + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p>${f.link ? `<button class="fb-inlink" onclick="${go(f.link[1])}">${F(f.link[0])} ›</button>` : ''}</div></section>` : '')
       + `<p class="fb-foot">${F('Always sit {o} upright and stay close while {s} {eat|eats}.')}</p>`, 'fb-food-page');
   }

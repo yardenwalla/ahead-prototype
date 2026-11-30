@@ -188,3 +188,5 @@
 #main .fb-waitbar p{margin:0;color:#57505f;font-size:14.5px;line-height:1.4}
 #main .fb-group-lead{margin:-4px 0 8px;color:#6b6472;font-size:14.5px}#main .fb-group-wait:not(.is-open) .fb-foods{display:none}#main .fb-group-wait.is-search .fb-foods{display:grid}
 #main button.fb-inlink{all:unset;cursor:pointer;display:inline-block;margin-top:6px;color:#9b4766;font-weight:700;font-size:14.5px}
+#main button.fb-way-go{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;width:100%;position:relative;padding:12px 30px 12px 0}
+#main .fb-way-chev{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;color:#9b4766}
