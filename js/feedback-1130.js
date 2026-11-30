@@ -139,12 +139,62 @@
     const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
     return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
       `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
-      + `<div class="fb-foods">${GROUPS.map(([g]) => FOODS.filter(f => f.g === g).map(tile).join('')).join('')}</div><p class="fb-none" hidden>${F('No match yet. Try another food, or the recipes.')}</p>`
+      + `<div class="fb-foods">${GROUPS.map(([g]) => FOODS.filter(f => f.g === g).map(tile).join('')).join('')}</div><div class="fb-none" hidden></div>`
       + callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.'), 'fb-serve');
   }
+  // Nov 30 (Yarden: can the search find the other foods?): foods without their own page still get an answer, by age,
+  // with the safety note that matters most for that food. Anything else gets the general rule for {p} age.
+  // Sources: AAP (choking prevention; starting solids), CDC (foods and drinks for 6–24 months).
+  const MORE = [
+    [['grape', 'grapes'], 'Grapes', 'Squashed flat, or cut in quarters lengthwise.', 'Cut in quarters lengthwise.', 'Still quartered lengthwise.', 'Whole grapes are one of the most common choking risks. Keep cutting them lengthwise until at least age 4.'],
+    [['blueberr', 'blueberry'], 'Blueberries', 'Squashed flat between your fingers.', 'Squashed flat, or cut in half.', 'Cut in half until {s} chews well.', 'Small round foods can block a small airway, so flatten or cut them.'],
+    [['raspberr'], 'Raspberries', 'Whole and very ripe. They squish easily.', 'Torn in half.', 'Whole or halved.', ''],
+    [['mango'], 'Mango', 'A large peeled spear, or mashed.', 'Small soft pieces.', 'Small pieces.', 'Pick ripe mango that squishes easily.'],
+    [['peach', 'nectarine', 'plum'], 'Peach', 'Very ripe and peeled, in thick slices, pit out.', 'Small soft pieces.', 'Small pieces.', 'Pick fruit soft enough to squish.'],
+    [['pear'], 'Pear', 'Very ripe and peeled, in big slices, or cooked soft and mashed.', 'Small soft pieces, or grated.', 'Thin slices or small pieces.', 'Firm pears are a choking risk until cooked or very ripe.'],
+    [['melon', 'watermelon', 'cantaloupe'], 'Melon', 'Large seedless spears, rind off.', 'Small soft pieces.', 'Small pieces.', 'Take out every seed.'],
+    [['kiwi'], 'Kiwi', 'Peeled, in thick spears.', 'Small pieces.', 'Small pieces.', ''],
+    [['orange', 'clementine', 'mandarin'], 'Orange', 'A large segment with the membrane on, seeds out, to suck on.', 'Segments with the membrane off, cut small.', 'Small pieces.', ''],
+    [['tomato'], 'Cherry tomatoes', 'Quartered lengthwise.', 'Quartered lengthwise.', 'Still quartered lengthwise.', 'Whole cherry tomatoes are round and slippery, like grapes.'],
+    [['pea', 'peas'], 'Peas', 'Mashed or puréed.', 'Squashed flat, so they’re easy to pinch.', 'Squashed, or whole once {s} chews well.', ''],
+    [['corn'], 'Corn', 'Puréed, or a cob to gnaw on, kernels cut off.', 'Kernels squashed or mashed.', 'Kernels, in a mix.', 'Loose whole kernels can be hard to chew at first.'],
+    [['green bean', 'beans green'], 'Green beans', 'Steamed soft, whole for holding.', 'Steamed soft, cut small.', 'Small soft pieces.', 'Cook until they squash easily.'],
+    [['zucchini', 'squash'], 'Zucchini', 'Steamed soft spears, skin on for grip.', 'Small soft pieces.', 'Small pieces.', ''],
+    [['cauliflower'], 'Cauliflower', 'Big steamed florets, stem to hold.', 'Small soft florets.', 'Small pieces.', 'Cook until a fork slides in easily.'],
+    [['cucumber'], 'Cucumber', 'A long, thick spear, skin off, to gnaw.', 'Thin half-moons or grated.', 'Thin slices.', 'Raw, so keep it thin or big enough to gnaw, never small hard chunks.'],
+    [['spinach', 'kale', 'greens'], 'Spinach', 'Cooked and blended into a purée or egg.', 'Finely chopped, cooked into eggs or pasta.', 'Chopped into meals.', 'Raw leaves can stick to the roof of the mouth.'],
+    [['potato'], 'Potato', 'Mashed, or soft roasted wedges.', 'Soft cubes.', 'Cubes or mash.', ''],
+    [['rice'], 'Rice', 'Soft, sticky rice pressed into small balls, or rice cereal.', 'Soft rice, a spoonful at a time.', 'Rice with meals.', 'Vary grains. Rice can carry arsenic, so don’t serve it every day.'],
+    [['quinoa'], 'Quinoa', 'Cooked soft, mixed into a mash.', 'Cooked, pressed into small balls.', 'With meals.', ''],
+    [['bread'], 'Bread', 'Lightly toasted strips.', 'Small squares.', 'Small pieces.', 'Soft, doughy bread can form a ball. Toast it lightly.'],
+    [['cheese'], 'Cheese', 'Thin slices or shredded, pasteurized.', 'Shredded or small, thin pieces.', 'Small pieces.', 'Skip cubes of hard cheese at first. Pick lower-salt, pasteurized cheese.'],
+    [['cottage'], 'Cottage cheese', 'A spoonful, plain.', 'Plain, mixed with fruit.', 'Plain.', 'Pick a lower-salt one.'],
+    [['hummus', 'tahini'], 'Hummus', 'Spread thin on toast, or on a spoon.', 'On toast or veg.', 'As a dip.', 'It brings in sesame, a common allergen.'],
+    [['turkey'], 'Turkey', 'Ground and cooked, mixed into a purée.', 'Small moist pieces.', 'Small pieces.', 'Cook all the way through.'],
+    [['pork', 'ham'], 'Pork', 'Slow-cooked and shredded finely.', 'Small moist shreds.', 'Small pieces.', 'Skip ham and bacon. They’re high in salt.'],
+    [['shrimp', 'prawn'], 'Shrimp', 'Cooked, minced finely or blended.', 'Cooked, cut into small pieces.', 'Small pieces.', 'Never whole. Shellfish is a common allergen.'],
+    [['tuna'], 'Tuna', 'Canned light tuna, mashed into potato or yogurt.', 'Flaked.', 'Flaked.', 'Pick canned light tuna, which is lower in mercury.'],
+    [['peanut'], 'Peanut butter', 'Thinned with water or milk, or stirred into oatmeal.', 'Spread thin on toast.', 'Spread thin.', 'Never whole peanuts or a lump of peanut butter. See Common allergens for how to start.'],
+    [['nut', 'almond', 'cashew', 'walnut'], 'Nuts', 'Smooth nut butter thinned, or finely ground nuts stirred in.', 'Spread thin, or ground.', 'Spread thin, or ground.', 'No whole nuts until at least age 4.'],
+    [['popcorn'], 'Popcorn', 'Not yet.', 'Not yet.', 'Not yet.', 'Popcorn is a choking risk until at least age 4.'],
+    [['hot dog', 'hotdog', 'sausage'], 'Hot dogs', 'Not yet. They’re high in salt.', 'Not yet.', 'Cut in quarters lengthwise, then small pieces.', 'Never in round coins. That’s the shape that blocks an airway.'],
+    [['raisin', 'dried fruit'], 'Raisins', 'Soaked soft and chopped, or skip.', 'Soaked and chopped.', 'Chopped.', 'Dried fruit is sticky and hard to chew.'],
+    [['cereal', 'cheerio', 'puffs'], 'O-shaped cereal and puffs', 'Puffs that melt in the mouth.', 'Plain O-shaped cereal, a few at a time.', 'A small handful.', 'Pick ones with no added sugar.'],
+    [['honey'], 'Honey', 'Not yet.', 'Not yet.', 'From 12 months.', 'No honey before 12 months, even baked in. It can cause infant botulism.'],
+    [['milk', 'cow'], 'Cow’s milk', 'In cooking only.', 'In cooking only.', 'Whole milk from a cup, up to 16–24 oz a day.', 'As a drink, cow’s milk waits until 12 months.'],
+    [['juice'], 'Juice', 'Not yet.', 'Not yet.', 'Not needed. Whole fruit is better.', 'Pediatricians advise no juice before 12 months.']
+  ];
+  const GENERAL = ['Soft enough to squash between your fingers, in big pieces to hold, or mashed.', 'Small, soft pieces about the size of a chickpea, or a lumpier mash.', 'Most of what the family eats, cut small and soft.'];
+  const moreCard = (t, l6, l9, l12, safe) => { const now = bucket(); const row = (v, label, line) => `<div class="fb-more-r${String(now) === v ? ' is-now' : ''}"><em>${F(label)}</em><span>${F(line)}</span></div>`;
+    return `<section class="fb-more"><b>${F(t)}</b>${row('6', '6–8 months', l6)}${row('9', '9–11 months', l9)}${row('12', '12+ months', l12)}${safe ? `<p>${F(safe)}</p>` : ''}</section>`; };
   window.fbFoodFilter = q => { q = String(q || '').trim().toLowerCase(); let n = 0;
-    document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q); b.hidden = !on; if (on) n++; });
-    const none = document.querySelector('#main .fb-none'); if (none) none.hidden = n > 0; };
+    document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q) || new RegExp('\\b' + b.dataset.name + 's?\\b').test(q); b.hidden = !on; if (on) n++; });
+    const none = document.querySelector('#main .fb-none'); if (!none) return;
+    if (!q || n) { none.hidden = true; none.innerHTML = ''; return; }
+    const hits = q.length < 3 ? [] : MORE.filter(([keys, name]) => keys.some(k => k.includes(q) || (k.length > 3 && q.includes(k))) || name.toLowerCase().includes(q));
+    none.hidden = false;
+    none.innerHTML = hits.length ? hits.slice(0, 3).map(([, t, a6, a9, a12, safe]) => moreCard(t, a6, a9, a12, safe)).join('')
+      : moreCard('Any other food', ...GENERAL, 'Cook hard foods until soft, cut round foods lengthwise, and offer one new food at a time.'); };
   function foodPage(id) {
     const f = FOODS.find(x => x.id === id); if (!f) return null;
     const now = String(bucket());
@@ -219,8 +269,9 @@
   function recipePage(id) {
     const r = RECIPES.find(x => x.id === id); if (!r) return null;
     const facts = [['clock', r.time], ['bowl', r.makes], ['star', `From ${r.from} months`]];
-    return page(`<div class="fd-hero"><div class="fd-hero-copy"><p class="fd-hero-eb">${F('Simple recipe')}</p><h1>${F(r.n)}</h1><p>${F(r.why)}</p></div><img class="fd-hero-img" src="assets/feeding/${r.pic}.jpg?v=1" alt=""></div>`,
-      `<div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div>`
+    // Nov 30: the standard top card every guide page uses, with the dish as the first thing under it.
+    return page(head('bowl', 'Simple recipe', r.n, r.why),
+      `<section class="fb-dishcard"><span>${img(r.pic, r.n)}</span><div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div></section>`
       + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
       + h2('How to make it') + steps(r.how)
       + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
@@ -337,11 +388,10 @@
   wrapNav('openPage'); wrapNav('chgGo');
 
   /* ---------- Timeline: the First foods read-ahead, from Yarden's mockup ---------- */
-  // A photo beside the headline, the signs as photo tiles in one row, What to do as icon rows, and the tip with a sprout.
+  // The signs as photo tiles in one row, What to do as icon rows, and the tip with a sprout.
   const ROW_IC = [[/Feeding:d:setup/, 'highchair'], [/Feeding:safe/, 'shield'], [/Feeding:d:approach/, 'bowl'], [/health-visit/, 'steth']];
   function solidsReadAhead(h) {
-    h = h.replace('<div class="hub-detail-head dev-area-head ss-head ya-chg-head"', '<div class="hub-detail-head dev-area-head ss-head ya-chg-head fb-has-img"')
-      .replace(/(<p class="hub-lead">[^<]*<\/p>)(<\/div>)/, '$1<img class="fb-head-img" src="assets/feeding/first-foods.jpg?v=1" alt="">$2');
+    // (Yarden, Nov 30: no photo in the header.)
     h = h.replace(/<section class="ph-rows">([\s\S]*?)<\/section>/, (m, inner) => {
       const tiles = [...inner.matchAll(/<img src="([^"]+)" alt="([^"]*)"[\s\S]*?<b>([^<]*)<\/b>/g)].map(x => `<div class="fb-sign"><span><img src="${x[1]}" alt="" loading="lazy"></span><b>${x[3]}</b></div>`).join('');
       return `<section class="fb-signs">${tiles}</section>`; });
