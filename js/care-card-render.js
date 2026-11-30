@@ -37,119 +37,116 @@ window.aheadCareCard = function (d, inApp) {
   // and how old the baby is. Big facts with small labels, one-line rows for comfort and contacts, and allergies up top.
   let h = `<header class="hero"><div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}</div>${d.m != null ? `<img class="hero-art" src="assets/home/babies/baby-${d.m}.webp" alt="">` : ''}</header>`;
 
-  if (d.allergy && !/^none/i.test(d.allergy)) h += `<section class="alert"><span class="al-ic">!</span><div><b>Allergies: ${esc(d.allergy)}</b><span>Check with us before giving ${O} any new food or medicine.</span></div></section>`;
+  if (d.allergy && !/^none/i.test(d.allergy)) h += `<section class="alert"><span class="al-ic">!</span><div><b>Allergies: ${esc(d.allergy)}</b><span>Check with us before giving ${O} anything new.</span></div></section>`;
 
-  const stat = (big, small) => `<div class="stat"><b>${big}</b><small>${small}</small></div>`;
-  const line = (k, t) => `<div class="ln"><span>${svg(k)}</span><p>${t}</p></div>`;
-  const nursing = d.milk === 'Breast milk' && !d.oz;
-  const tiles = [];
-  // Feeding
-  { const st = [], ln = [];
-    const often = d.often ? esc(d.often.replace(/^Every /, '')) : '';
-    if (nursing) st.push(`<div class="stat wide"><b>${often && /hour/.test(often) ? `Nurses every ${often}` : d.often ? `Nurses ${esc(d.often.toLowerCase())}` : nbn ? 'Nurses on cue' : 'Nurses'}</b>${nbn && !d.often ? '<small>Often every 2–3 hours, 8–12 times a day</small>' : ''}</div>`);
-    else { if (d.often) st.push(/hour/.test(d.often) ? stat(often.replace(' hours', ' hrs'), 'between feeds') : stat(esc(d.often), 'feeds')); if (d.oz) st.push(stat(esc(d.oz), 'per bottle')); }
+  // Nov 30 (Yarden's mockup, matched closely): each tile has its icon and title on one line, the key facts in soft
+  // boxes, then short lines with small icons.
+  const box = (top, big, sub, wide) => `<div class="box${wide ? ' wide' : ''}">${top ? `<small>${top}</small>` : ''}<b>${big}</b>${sub ? `<i>${sub}</i>` : ''}</div>`;
+  const line = (k, t) => `<div class="ln">${svg(k)}<p>${t}</p></div>`;
+  const nursing = d.milk === 'Breast milk' && !d.oz, tiles = [];
+  { const bx = [], ln = [], hrs = d.often && /hour/.test(d.often) ? esc(d.often.replace(/^Every /, '')) : '';
+    if (nursing) { if (hrs) bx.push(box('Nurses every', hrs, '', true)); else if (d.often) bx.push(box('Nurses', esc(d.often.toLowerCase()), '', true)); else if (nbn) { bx.push(box('Nurses', 'on cue', '', true)); ln.push(line('clock', 'Often every 2–3 hours (8–12 times a day)')); } }
+    else { if (hrs) bx.push(box('Every', hrs, '', !d.oz)); else if (d.often) bx.push(box('', esc(d.often), '', !d.oz)); if (d.oz) bx.push(box('', esc(d.oz), 'per bottle', !d.often)); }
     if (d.milk && !nursing) ln.push(line('bottle', d.milk === 'Both' ? 'Breast milk and formula' : esc(d.milk)));
-    if (d.solids && d.m >= 4) ln.push(line('bowl', d.solids === 'Not yet' ? 'No solids yet' : `Solids: ${esc(d.solids.toLowerCase())}`));
-    if (st.length || ln.length) tiles.push(['feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', st, ln]); }
-  // Sleep
-  { const st = [], ln = [], napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0;
-    if (napN) st.push(stat(`${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day'));
-    else if (nbn) st.push(`<div class="stat wide"><b>Short naps</b><small>throughout the day</small></div>`);
-    if ((d.dress || []).length) st.push(stat(esc(d.dress[0]), 'for sleep'));
+    if (d.solids && d.m >= 4) ln.push(line('bowl', d.solids === 'Not yet' ? 'Solids: not yet' : `Solids: ${esc(d.solids.toLowerCase())}`));
+    if (bx.length || ln.length) tiles.push(['feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', bx, ln]); }
+  { const bx = [], ln = [], napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0;
+    if (napN) bx.push(box('', `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day'));
+    else if (nbn) bx.push(box('', 'Short naps', 'throughout the day', !(d.dress || []).length));
+    if ((d.dress || []).length) bx.push(box('', esc(d.dress[0]), 'for sleep', !bx.length));
+    if (bx.length === 1) bx[0] = bx[0].replace('class="box"', 'class="box wide"');
     if ((d.asleep || []).length) ln.push(line('bed', `Falls asleep with ${esc(d.asleep.join(' and ').toLowerCase())}`));
-    if (!(d.day || []).length && ((d.times || []).length || d.bed)) ln.push(line('clock', [(d.times || []).length && `Naps at ${d.times.map(esc).join(', ')}`, d.bed && `bedtime ${esc(d.bed)}`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase())));
-    if (nbn) ln.push(line('bed', 'Often wakes to eat. That’s normal.'));
-    if (st.length || ln.length) tiles.push(['sleep', 'moon', 'Sleep', st, ln]); }
-  if (tiles.length) h += `<div class="tiles${tiles.length === 1 ? ' one' : ''}">${tiles.map(([c, k, t, st, ln]) => `<div class="tile is-${c}"><header>${svg(k)}<b>${t}</b></header>${st.length ? `<div class="stats">${st.join('')}</div>` : ''}${ln.join('')}</div>`).join('')}</div>`;
+    if (!(d.day || []).length && ((d.times || []).length || d.bed)) ln.push(line('clock', cap([(d.times || []).length && `naps at ${d.times.map(esc).join(', ')}`, d.bed && `bedtime ${esc(d.bed)}`].filter(Boolean).join(', '))));
+    if (nbn) ln.push(line('bed', 'Often wakes to eat (this is normal)'));
+    if (bx.length || ln.length) tiles.push(['sleep', 'moon', 'Sleep', bx, ln]); }
+  if (tiles.length) h += `<div class="tiles${tiles.length === 1 ? ' one' : ''}">${tiles.map(([c, k, t, bx, ln]) => `<div class="tile is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="boxes">${bx.join('')}</div>` : ''}${ln.length ? `<div class="lns">${ln.join('')}</div>` : ''}</div>`).join('')}</div>`;
 
-  // The routine, only when the parent added one.
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
 
-  // What comforts them: one row.
-  if ((d.calm || []).length || d.other) h += `<div class="one-row is-care">${svg('heart')}<b>What comforts ${esc(O)}</b><span>${esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. ')))}</span></div>`;
+  if ((d.calm || []).length || d.other) h += `<div class="row1 is-care">${svg('heart')}<b>What comforts ${esc(O)}</b><span class="sep"></span><p>${esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. ')))}.</p></div>`;
 
-  // Contacts: each number is a call button, with who it is.
   const ppl = [];
   if (d.par && (d.par[0] || d.par[1])) ppl.push([d.par[0] || 'Parent', d.par[1]]);
   (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => ppl.push([nm || 'Backup', ph]));
   if (d.doc && (d.doc[0] || d.doc[1])) ppl.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1]]);
+  const calls = ppl.filter(x => x[1]).map(([nm, ph]) => `<a class="call" href="tel:${tel(ph)}" aria-label="Call ${esc(nm)}">${svg('phone')}<span>${ppl.length > 1 ? `<i>${esc(nm)}</i>` : ''}${esc(ph)}</span></a>`).join('');
   const noneKnown = d.allergy && /^none/i.test(d.allergy);
-  if (ppl.length || noneKnown) h += `<div class="contacts"><header>${svg('steth')}<b>Contacts${noneKnown ? ' &amp; health' : ''}</b></header><div class="calls">${ppl.map(([nm, ph]) => ph ? `<a class="call" href="tel:${tel(ph)}"><span>${svg('phone')}</span><i>${esc(nm)}</i>${esc(ph)}</a>` : `<i class="nm">${esc(nm)}</i>`).join('')}</div>${noneKnown ? `<p class="algy">Allergies: <b>none known</b></p>` : ''}</div>${ppl.some(x => x[1]) ? '<p class="note">In an emergency, call 911 first.</p>' : ''}`;
+  if (calls || noneKnown) h += noneKnown
+    ? `<div class="row1 is-call stack">${svg('steth')}<div class="cw"><b>Contacts &amp; health</b>${calls}</div><span class="sep"></span><div class="algy"><small>Allergies</small><b>None known</b></div></div>`
+    : `<div class="row1 is-call">${svg('steth')}<b>Contacts</b><span class="sep"></span><div class="cw">${calls}</div></div>`;
 
-  // Safe sleep, every time. (Not "Always included": that's how the app talks to the parent, not to a caregiver.)
-  h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it, even for naps. No blankets, pillows or bumpers.</p><span>Car seats, swings and couches aren’t for sleep.</span></div></section>`;
+  // Safe sleep, every time: short, the two things a caregiver must not miss.
+  h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
   if (!inApp) h += `<p class="thanks">Thank you for helping. ${n} is lucky to have you.</p>`;
   if (!inApp) h += `<section class="ahead"><div class="brand">ahead<span>.</span></div><p>${n}’s family made this card with Ahead, a calm guide to a baby’s first year. Expecting, or know someone who is?</p><a href="https://yardenwalla.github.io/ahead-prototype/">Try Ahead, it’s free</a></section>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
 };
 window.aheadCareCard.css = `<style>
-.acc2{--ink:#2b2733;--soft:#4f4a55;--mut:#7a7480;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.4}
-.acc2 svg{width:24px;height:24px;flex:none}
-.acc2 .hero{position:relative;display:flex;min-height:120px;border-radius:22px;background:linear-gradient(120deg,#fdeee2,#fdf3e6 55%,#fbeede);overflow:hidden}
-.acc2 .hero-copy{position:relative;z-index:1;flex:1;padding:18px 0 18px 20px}
-.acc2 .hello{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7d6514}
-.acc2 .acc-h1{margin:3px 0 1px;font:800 34px/1.05 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink)}
-.acc2 .age{margin:0;font-size:16px;color:var(--soft)}
-.acc2 .hero-art{position:absolute;right:-4px;bottom:-8px;height:132%;max-width:52%;object-fit:contain;object-position:bottom right}
-.acc2 .alert{display:flex;gap:12px;align-items:center;margin-top:10px;padding:14px 16px;border-radius:18px;background:#fbe4ec}
-.acc2 .alert .al-ic{display:grid!important;place-items:center;color:#fff!important;font-size:17px!important;line-height:1!important;font-weight:800}
-.acc2 .al-ic{flex:none;width:30px;height:30px;border-radius:50%;background:#9b4766;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
-.acc2 .alert b{display:block;font-size:16px;color:#7d2f4e}
-.acc2 .alert span{display:block;font-size:14px;color:var(--soft)}
-.acc2 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.acc2 .tiles.one{grid-template-columns:1fr}
-.acc2 .tile{padding:14px;border-radius:20px;background:var(--t);min-width:0;display:flex;flex-direction:column;gap:10px}
-.acc2 .tile.is-feed{--t:#fde9df;--ti:#c26a3c}
-.acc2 .tile.is-sleep{--t:#eeebfc;--ti:#6a5cc0}
-.acc2 .tile header{display:flex;align-items:center;gap:8px;color:var(--ti)}
-.acc2 .tile header b{font-size:17px;color:var(--ink)}
-.acc2 .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.acc2 .stat{min-width:0}
-.acc2 .stat.wide{grid-column:1/-1}
-.acc2 .stat b{display:block;font-size:16px;font-weight:700;line-height:1.2}
-.acc2 .stat small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
-.acc2 .ln{display:flex;gap:8px;align-items:flex-start;color:var(--ti)}
-.acc2 .ln svg{width:18px;height:18px;margin-top:1px}
-.acc2 .ln p{margin:0;font-size:13.5px;line-height:1.35;color:var(--soft)}
-.acc2 .day{margin-top:10px;padding:14px 16px 8px;border-radius:20px;background:#fffbf1;border:1px solid #f3e9d2;color:#8a6c14}
-.acc2 .day header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.acc2 .day header b{font-size:17px;color:var(--ink)}
-.acc2 .day-r{display:flex;align-items:center;gap:14px;padding:5px 0;border-top:1px solid #f4ecd9}
-.acc2 .day-r:first-of-type{border-top:0}
-.acc2 .day-r em{flex:none;min-width:78px;text-align:center;font-style:normal;font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fcefc4;color:#6e5810}
-.acc2 .day-r span{font-size:15px;line-height:1.3;color:var(--ink)}
-.acc2 .one-row{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 16px;border-radius:18px;background:var(--t);color:var(--ti)}
-.acc2 .one-row.is-care{--t:#fffbf1;--ti:#8a6c14;border:1px solid #f3e9d2}
-.acc2 .one-row.is-care b{font-size:15px;color:var(--ink);flex:none}
-.acc2 .one-row.is-care span{flex:1;text-align:right;font-size:14px;color:var(--soft)}
-.acc2 .one-row.is-call{--t:#eef6ef;--ti:#356651;align-items:center}
-.acc2 .contacts{margin-top:10px;padding:14px 16px;border-radius:18px;background:#eef6ef;color:#356651}
-.acc2 .contacts header{display:flex;align-items:center;gap:10px}
-.acc2 .contacts header b{font-size:15px;color:var(--ink)}
-.acc2 .calls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.acc2 .contacts .algy{margin:10px 0 0;font-size:14px;color:var(--soft)}
-.acc2 .contacts .algy b{color:var(--ink);font-weight:600}
-.acc2 .call{white-space:nowrap;min-height:0!important;margin:0!important;line-height:1.2}
-.acc2 .contacts .algy{border:0!important;padding:0!important}
-.acc2 .cwho{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.acc2 .cwho b{font-size:15px;color:var(--ink)}
-.acc2 .call{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;font-weight:700}
-.acc2 .call span{width:26px;height:26px;border-radius:50%;background:#356651;color:#fff;display:grid;place-items:center}
-.acc2 .call span svg{width:15px;height:15px}
-.acc2 .call i{font-style:normal;font-weight:500;color:var(--soft)}
-.acc2 .nm{font-style:normal;font-size:14.5px;color:var(--soft)}
-.acc2 .algy{flex:none;font-size:15px;font-weight:600;color:var(--ink);text-align:left;padding-left:12px;border-left:1px solid rgba(53,102,81,.18)}
-.acc2 .algy small{display:block;font-size:12.5px;font-weight:500;color:var(--mut)}
-.acc2 .note{margin:8px 6px 0!important;padding:0!important;background:none!important;border:0!important;color:var(--mut);font-size:13px}
-.acc2 .safe{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:14px 16px;border-radius:18px;background:#eeebfc;color:#6a5cc0}
-.acc2 .safe small{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5b4fa8}
-.acc2 .safe p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink)}
-.acc2 .safe span{display:block;margin-top:4px;font-size:13.5px;color:var(--soft)}
-.acc2 .thanks{text-align:center;margin:20px 8px 0;color:var(--mut);font-size:15px}
-.acc2 .ahead{margin-top:16px;padding:18px;border-radius:20px;background:#fffdf9;border:1px solid #ece5da}
-.acc2 .brand{font:800 20px/1 Nunito,Figtree,sans-serif;letter-spacing:-.02em}
-.acc2 .brand span{color:#b7a48d}
-.acc2 .ahead p{margin:8px 0 14px;font-size:15px;line-height:1.45;color:var(--soft)}
-.acc2 .ahead a{display:inline-block;padding:11px 18px;border-radius:14px;background:#6b5a0e;color:#fff;text-decoration:none;font-weight:700}
+:is(#main,body) .acc2{--ink:#25213a;--soft:#3f3a4d;--mut:#6f6a7a;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.35}
+:is(#main,body) .acc2 svg{flex:none}
+:is(#main,body) .acc2 .hero{position:relative;display:flex;align-items:center;min-height:112px;border-radius:20px;background:linear-gradient(110deg,#fde9de,#fdf0e4 60%,#fbe9dc);overflow:hidden}
+:is(#main,body) .acc2 .hero-copy{position:relative;z-index:1;flex:1;padding:14px 0 14px 20px}
+:is(#main,body) .acc2 .hello{margin:0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3d3850}
+:is(#main,body) .acc2 .acc-h1{margin:1px 0 0;font:800 31px/1.05 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+:is(#main,body) .acc2 .age{margin:2px 0 0;font-size:16px;color:var(--ink)}
+:is(#main,body) .acc2 .hero-art{position:absolute;right:0;top:-10%;height:130%;width:50%;object-fit:contain;object-position:right center}
+:is(#main,body) .acc2 .alert{display:flex;gap:12px;align-items:center;margin-top:8px;padding:12px 14px;border-radius:16px;background:#fbe3e6}
+:is(#main,body) .acc2 .alert .al-ic{flex:none;display:grid!important;place-items:center;width:30px;height:30px;border-radius:50%;background:#9b2c3c;color:#fff!important;font-size:18px!important;font-weight:800;line-height:1!important}
+:is(#main,body) .acc2 .alert b{display:block;font-size:15px;color:#9b2c3c}
+:is(#main,body) .acc2 .alert span:not(.al-ic){display:block;font-size:13px;color:var(--soft);margin-top:1px}
+:is(#main,body) .acc2 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+:is(#main,body) .acc2 .tiles.one{grid-template-columns:1fr}
+:is(#main,body) .acc2 .tile{padding:12px 10px 12px;border-radius:18px;background:var(--t);min-width:0}
+:is(#main,body) .acc2 .tile.is-feed{--t:#fce8dd;--ti:#c76a35}
+:is(#main,body) .acc2 .tile.is-sleep{--t:#ebe7fb;--ti:#5d50b8}
+:is(#main,body) .acc2 .tile header{display:flex;align-items:center;gap:8px;padding:0 4px;color:var(--ti)}
+:is(#main,body) .acc2 .tile header svg{width:24px;height:24px}
+:is(#main,body) .acc2 .tile header b{font-size:15.5px;font-weight:700;color:var(--ink)}
+:is(#main,body) .acc2 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+:is(#main,body) .acc2 .box{min-width:0;padding:7px 2px;border-radius:12px;background:rgba(255,255,255,.55);text-align:center;display:flex;flex-direction:column;justify-content:center}
+:is(#main,body) .acc2 .box.wide{grid-column:1/-1;text-align:left;padding:7px 10px}
+:is(#main,body) .acc2 .box small{display:block;font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.15}
+:is(#main,body) .acc2 .is-feed .boxes{grid-template-columns:1.2fr 1fr}
+:is(#main,body) .acc2 .box b{display:block;font-size:13.5px;font-weight:700;line-height:1.15}
+:is(#main,body) .acc2 .box i{display:block;font-style:normal;font-size:11px;color:var(--soft);margin-top:1px}
+:is(#main,body) .acc2 .lns{display:grid;gap:5px;margin-top:9px;padding:0 4px}
+:is(#main,body) .acc2 .ln{display:flex;gap:7px;align-items:flex-start;color:var(--ti)}
+:is(#main,body) .acc2 .ln svg{width:15px;height:15px;margin-top:1px}
+:is(#main,body) .acc2 .ln p{margin:0;font-size:12px;line-height:1.3;color:var(--ink)}
+:is(#main,body) .acc2 .day{margin-top:8px;padding:12px 14px 8px;border-radius:18px;background:#fffbf3;border:1px solid #f1e8d6;color:#8a6c14}
+:is(#main,body) .acc2 .day header{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+:is(#main,body) .acc2 .day header svg{width:24px;height:24px}
+:is(#main,body) .acc2 .day header b{font-size:16px;color:var(--ink)}
+:is(#main,body) .acc2 .day-r{display:flex;align-items:stretch;gap:10px}
+:is(#main,body) .acc2 .day-r em{flex:none;width:84px;margin:2px 0;text-align:center;font-style:normal;font-size:12.5px;font-weight:700;padding:3px 0;border-radius:999px;background:linear-gradient(90deg,#fbe9b4,#fdf0cd);color:#5c4708}
+:is(#main,body) .acc2 .day-r span{flex:1;display:flex;align-items:center;font-size:13.5px;line-height:1.25;color:var(--ink);border-bottom:1px solid #efe6d3}
+:is(#main,body) .acc2 .day-r:last-child span{border-bottom:0}
+:is(#main,body) .acc2 .row1{display:flex;align-items:center;gap:10px;margin-top:8px;padding:11px 14px;border-radius:16px;background:var(--t);border:1px solid var(--bd);color:var(--ti)}
+:is(#main,body) .acc2 .row1 > svg{width:24px;height:24px}
+:is(#main,body) .acc2 .row1 > b{flex:none;font-size:14.5px;font-weight:700;color:var(--ink)}
+:is(#main,body) .acc2 .row1 .sep{flex:none;align-self:stretch;width:1px;background:var(--bd);margin:0 4px}
+:is(#main,body) .acc2 .row1 > p{flex:1;margin:0;font-size:12.5px;color:var(--ink)}
+:is(#main,body) .acc2 .row1.is-care{--t:#fffbf3;--bd:#f1e8d6;--ti:#9a7414}
+:is(#main,body) .acc2 .row1.is-call{--t:#f2f3e7;--bd:#e3e6d3;--ti:#53652c}
+:is(#main,body) .acc2 .row1.stack > svg{width:28px;height:28px}
+:is(#main,body) .acc2 .cw{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+:is(#main,body) .acc2 .cw b{font-size:14.5px;color:var(--ink)}
+:is(#main,body) .acc2 .call{display:inline-flex;align-items:center;gap:8px;margin:0!important;min-height:0!important;padding:6px 12px;border-radius:999px;background:#fff;color:#4b5d22;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(60,70,30,.08)}
+:is(#main,body) .acc2 .call svg{width:16px;height:16px;color:#3f5a1f}
+:is(#main,body) .acc2 .call span{font-size:14.5px;font-weight:700;line-height:1.15}
+:is(#main,body) .acc2 .call i{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--mut)}
+:is(#main,body) .acc2 .algy{flex:none;min-width:84px}
+:is(#main,body) .acc2 .algy small{display:block;font-size:11.5px;color:var(--ink)}
+:is(#main,body) .acc2 .algy b{display:block;font-size:14.5px;font-weight:500;color:var(--ink);margin-top:1px}
+:is(#main,body) .acc2 .safe{display:flex;gap:12px;align-items:flex-start;margin-top:8px;padding:12px 14px;border-radius:16px;background:#ebe7fb;color:#5d50b8}
+:is(#main,body) .acc2 .safe svg{width:24px;height:24px;margin-top:2px}
+:is(#main,body) .acc2 .safe small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4c40a8}
+:is(#main,body) .acc2 .safe p{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink)}
+:is(#main,body) .acc2 .thanks{text-align:center;margin:20px 8px 0;color:var(--mut);font-size:15px}
+:is(#main,body) .acc2 .ahead{margin-top:16px;padding:18px;border-radius:20px;background:#fffdf9;border:1px solid #ece5da}
+:is(#main,body) .acc2 .brand{font:800 20px/1 Nunito,Figtree,sans-serif;letter-spacing:-.02em}
+:is(#main,body) .acc2 .brand span{color:#b7a48d}
+:is(#main,body) .acc2 .ahead p{margin:8px 0 14px;font-size:15px;line-height:1.45;color:var(--soft)}
+:is(#main,body) .acc2 .ahead a{display:inline-block;padding:11px 18px;border-radius:14px;background:#6b5a0e;color:#fff;text-decoration:none;font-weight:700}
 </style>`;
