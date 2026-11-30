@@ -2014,7 +2014,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
         + `<div class="hub-list">${rowK('need', 'All how-tos', 'Every step-by-step for this age', cgo('how:' + v))}</div>`; }
     // Is this normal? The three things parents most often see at this stage, as pictures, and one way into everything else.
     b += `<h2 class="hub-h2">${F('Is this normal?')}</h2><div class="care-see">${SEE.map(([id, t, r]) => `<button onclick="${cgo(r)}">${/:poop$/.test(r) ? `<span class="care-see-art"><img class="care-see-photo" src="assets/care/${id === 'diaper' ? 'show-diaper' : 'see-' + id}.jpg?v=3" alt="" loading="lazy"></span>` : `<span class="care-see-art">${window.careMini ? careMini(id) : ''}</span>`}<b>${F(t)}</b></button>`).join('')}</div>`;
-    b += `<div class="hub-list" style="margin-top:10px">${rowK('look', 'Something else look off?', 'Find the one that matches', cgo('look:' + v))}</div>`;
+    // Nov 30 (Yarden): the rash page is one tap from here, since rashes are what parents look up most.
+    b += `<div class="hub-list" style="margin-top:10px">${rowK('skin', 'Rashes and skin spots', 'All the common ones, with photos', cgo('look:' + v + ':rash'))}${rowK('look', 'Something else look off?', 'Find the one that matches', cgo('look:' + v))}</div>`;
     const NEXT_SUB = ['Tub baths and a weekly routine.', 'Most babies start drooling a lot. A bib saves outfits.', 'Get sunscreen and a soft toothbrush ready.', 'Twice-a-day brushing and a first dentist visit.'][v];
     b += nx ? h.next(v === 0 ? 'Next · after the first few weeks' : `Next · usually from ${STAGE[v + 1].split('–')[0]} months`, nx.title, `openPage('chg:${CAT}:s:${v + 1}')`, '', NEXT_SUB)
       : h.next('Next · after the first birthday', 'Brushing and baths after 1', `openPage('chg:${CAT}:d:after1')`, '', NEXT_SUB);
