@@ -65,6 +65,71 @@
         9: [['sv-apple-wedges', 'Small soft pieces', 'Cooked apple cut small, or raw apple grated finely.', 'Finger food'], ['sv-apple-puree', 'Chunky applesauce', 'Mash cooked apple, leaving soft lumps.', 'Spoon-fed']],
         12: [['sv-apple-wedges', 'Grated, or cooked pieces', 'Raw apple grated finely, or cooked pieces.', '']] },
       safe: 'Raw apple chunks and slices are a choking risk. Cook it soft, or grate it finely.' },
+    { id: 'pear', n: 'Pear', g: 'fruit', pic: 'sv-pear-wedges', why: 'Mild and sweet. Very ripe or cooked, it turns soft enough for first bites.',
+      a: { 6: [['sv-pear-wedges', 'Large soft wedges', 'Peel a very ripe pear and cut it into big wedges. Steam firm pears until they squash easily.', 'Finger food'], ['sv-pear-puree', 'Puréed', 'Steam peeled pear, then blend until smooth.', 'Spoon-fed']],
+        9: [['sv-pear-pieces', 'Small soft pieces', 'Ripe pear cut into chickpea-size pieces, or grated.', 'Finger food'], ['sv-pear-puree', 'Lumpy mash', 'Mash ripe pear with a fork, leaving soft lumps.', 'Spoon-fed']],
+        12: [['sv-pear-pieces', 'Thin slices or pieces', 'Ripe pear in thin slices or small pieces.', '']] },
+      safe: 'Firm, raw pear is a choking risk. It should squash between your fingers.' },
+    { id: 'peach', n: 'Peach', al: ['nectarine'], g: 'fruit', pic: 'sv-peach-slices', why: 'Juicy and soft when ripe. Nectarines and plums work the same way.',
+      a: { 6: [['sv-peach-slices', 'Thick ripe slices', 'Peel a very ripe peach and cut it into thick slices, pit out.', 'Finger food'], ['sv-peach-puree', 'Puréed', 'Blend ripe peeled peach until smooth.', 'Spoon-fed']],
+        9: [['sv-peach-pieces', 'Small soft pieces', 'Ripe peach in chickpea-size pieces.', 'Finger food'], ['sv-peach-puree', 'Mashed', 'Mash with a fork and stir into yogurt or oatmeal.', 'Spoon-fed']],
+        12: [['sv-peach-pieces', 'Small pieces', 'Ripe peach in small pieces, skin on if {s} {handle|handles} it.', '']] },
+      safe: 'Always take the pit out. Pick fruit soft enough to squish.' },
+    { id: 'mango', n: 'Mango', g: 'fruit', pic: 'sv-mango-spears', why: 'Sweet and soft. Slippery, so the long spears are easier to grip.',
+      a: { 6: [['sv-mango-spears', 'Large peeled spears', 'Long spears of ripe mango, skin off. Roll them in crushed cereal if they’re too slippery.', 'Finger food'], ['sv-mango-puree', 'Puréed', 'Blend ripe mango until smooth. No cooking needed.', 'Spoon-fed']],
+        9: [['sv-mango-pieces', 'Small soft pieces', 'Ripe mango in chickpea-size pieces.', 'Finger food'], ['sv-mango-puree', 'Mashed', 'Mash with a fork, leaving soft lumps.', 'Spoon-fed']],
+        12: [['sv-mango-pieces', 'Small pieces', 'Ripe mango in small pieces.', '']] },
+      safe: 'Pick ripe mango that squishes easily. Skip the pit for gnawing.' },
+    { id: 'blueberry', n: 'Blueberries', al: ['blueberry'], g: 'fruit', pic: 'sv-blue-flat', why: 'A great pincer-grasp food once they’re squashed flat.',
+      a: { 6: [['sv-blue-flat', 'Squashed flat', 'Press each berry flat between your fingers. Cook firm berries first so they squash.', 'Finger food'], ['sv-blue-puree', 'Puréed', 'Blend into a purée, or stir mashed berries into yogurt or oatmeal.', 'Spoon-fed']],
+        9: [['sv-blue-flat', 'Squashed or halved', 'Squashed flat, or cut in half.', 'Finger food'], ['sv-blue-puree', 'Mashed into food', 'Mash into yogurt, oatmeal or pancakes.', 'Spoon-fed']],
+        12: [['sv-blue-flat', 'Halved', 'Cut in half until {s} chews well.', '']] },
+      safe: 'Never whole at this age. Small round foods can block a small airway.' },
+    { id: 'raspberry', n: 'Raspberries', al: ['raspberry'], g: 'fruit', pic: 'sv-rasp-flat', why: 'Soft and easy to squish, so they’re ready with little prep.',
+      a: { 6: [['sv-rasp-flat', 'Squished flat', 'Very ripe raspberries, pressed flat with a fork.', 'Finger food']],
+        9: [['sv-rasp-flat', 'Torn in half', 'Tear each berry in half so {s} can pinch it.', 'Finger food']],
+        12: [['sv-rasp-flat', 'Whole or halved', 'Ripe raspberries, whole or halved.', '']] },
+      safe: 'Pick soft, ripe berries. Firm ones can be squashed first.' },
+    { id: 'melon', n: 'Melon', al: ['cantaloupe', 'honeydew'], g: 'fruit', pic: 'sv-melon-spears', why: 'Soft, juicy and cooling. Cantaloupe and honeydew work the same way.',
+      a: { 6: [['sv-melon-spears', 'Large ripe spears', 'Rind off, about two fingers wide, so {s} can hold and gnaw.', 'Finger food']],
+        9: [['sv-melon-pieces', 'Small soft pieces', 'Ripe melon in chickpea-size pieces.', 'Finger food']],
+        12: [['sv-melon-pieces', 'Small pieces', 'Ripe melon in small pieces.', '']] },
+      safe: 'Always cut the rind off. Wash the outside before cutting.' },
+    { id: 'watermelon', n: 'Watermelon', g: 'fruit', pic: 'sv-water-sticks', why: 'Juicy and soft. Lovely for sore gums on warm days.',
+      a: { 6: [['sv-water-sticks', 'Seedless sticks', 'Rind off, every seed out, in sticks about two fingers wide.', 'Finger food']],
+        9: [['sv-water-pieces', 'Small pieces', 'Seedless watermelon in small pieces.', 'Finger food']],
+        12: [['sv-water-pieces', 'Small pieces', 'Seedless watermelon in small pieces.', '']] },
+      safe: 'Take out every seed, and cut off all the rind.' },
+    { id: 'kiwi', n: 'Kiwi', g: 'fruit', pic: 'sv-kiwi-spears', why: 'Soft and tangy, and full of vitamin C.',
+      a: { 6: [['sv-kiwi-spears', 'Peeled spears', 'Peel a ripe kiwi and cut it lengthwise into thick spears.', 'Finger food']],
+        9: [['sv-kiwi-pieces', 'Small pieces', 'Ripe kiwi in chickpea-size pieces.', 'Finger food']],
+        12: [['sv-kiwi-pieces', 'Small pieces', 'Ripe kiwi in small pieces.', '']] },
+      safe: 'Kiwi is acidic, so some redness around the mouth is common. Hives or swelling elsewhere: check in with your pediatrician.' },
+    { id: 'orange', n: 'Orange', al: ['clementine', 'mandarin', 'tangerine'], g: 'fruit', pic: 'sv-orange-seg', why: 'Juicy and fun to suck on. Clementines and mandarins work the same way.',
+      a: { 6: [['sv-orange-seg', 'Large segments', 'A large segment, seeds out, for {o} to suck on.', 'Finger food']],
+        9: [['sv-orange-seg', 'Segments cut small', 'Membrane off, then cut into small pieces.', 'Finger food']],
+        12: [['sv-orange-seg', 'Small pieces', 'Segments cut in small pieces, membrane off.', '']] },
+      safe: 'Take out the seeds. If {s} {pull|pulls} off a piece of membrane, take it away.' },
+    { id: 'grapes', n: 'Grapes', al: ['grape'], g: 'fruit', pic: 'sv-grape-quarter', why: 'A favorite once they’re cut the safe way.',
+      a: { 6: [['sv-grape-quarter', 'Quartered lengthwise', 'Cut each grape lengthwise into four. Squash big ones flat too.', 'Finger food']],
+        9: [['sv-grape-quarter', 'Quartered lengthwise', 'Still cut into quarters, lengthwise.', 'Finger food']],
+        12: [['sv-grape-quarter', 'Quartered lengthwise', 'Keep cutting them lengthwise.', '']] },
+      safe: 'Whole grapes are one of the most common choking risks. Keep cutting them lengthwise until at least age 4.' },
+    { id: 'cherry', n: 'Cherries', al: ['cherry'], g: 'fruit', pic: 'sv-cherry-quarter', why: 'Sweet and soft once the pit is out.',
+      a: { 6: [['sv-cherry-quarter', 'Pitted and cut small', 'Halve each cherry to take out the pit, then cut each half again.', 'Finger food']],
+        9: [['sv-cherry-quarter', 'Pitted and cut small', 'Pit out, each cherry cut into quarters.', 'Finger food']],
+        12: [['sv-cherry-quarter', 'Pitted and quartered', 'Pit out, each cherry cut into quarters.', '']] },
+      safe: 'Always take out the pit. Whole cherries are round and the right size to block an airway.' },
+    { id: 'pineapple', n: 'Pineapple', g: 'fruit', pic: 'sv-pine-pieces', why: 'Sweet and tangy. The core is too tough, so cut it out.',
+      a: { 6: [['sv-pine-pieces', 'Finely chopped or crushed', 'Ripe pineapple, core out, chopped very fine or crushed into yogurt.', 'Spoon-fed']],
+        9: [['sv-pine-pieces', 'Small pieces', 'Ripe pineapple in small, thin pieces, core out.', 'Finger food']],
+        12: [['sv-pine-pieces', 'Small pieces', 'Ripe pineapple in small pieces.', '']] },
+      safe: 'It’s stringy, so keep pieces small and thin. Some redness around the mouth is common.' },
+    { id: 'papaya', n: 'Papaya', g: 'fruit', pic: 'sv-papaya-spears', why: 'Very soft when ripe, and gentle on the tummy.',
+      a: { 6: [['sv-papaya-spears', 'Large ripe spears', 'Skin and seeds off, cut into long spears.', 'Finger food']],
+        9: [['sv-papaya-spears', 'Small soft pieces', 'Ripe papaya cut into chickpea-size pieces.', 'Finger food']],
+        12: [['sv-papaya-spears', 'Small pieces', 'Ripe papaya in small pieces.', '']] },
+      safe: 'Pick papaya ripe enough to squash. Scoop out all the seeds.' },
     { id: 'broccoli', n: 'Broccoli', g: 'veg', pic: 'opt-broccoli', why: 'The stem makes a built-in handle.',
       a: { 6: [['opt-broccoli', 'Big florets with a stem', 'Steam until soft, about 6–8 minutes. The stem is the handle.', 'Finger food'], ['plate-veg', 'Mashed into a purée', 'Steam, then blend or mash. Mix with potato or sweet potato.', 'Spoon-fed']],
         9: [['opt-broccoli', 'Small soft florets', 'Chop well-cooked florets into small pieces.', 'Finger food']],
@@ -136,7 +201,7 @@
   const AGE_TABS = [['6', '6–8 months'], ['9', '9–11 months'], ['12', '12+ months']];
 
   function servePage() {
-    const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
+    const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" data-al="${esc((f.al || []).join(' '))}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
     return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
       `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
       + `<div class="fb-foods">${GROUPS.map(([g]) => FOODS.filter(f => f.g === g).map(tile).join('')).join('')}</div><div class="fb-none" hidden></div>`
@@ -146,15 +211,7 @@
   // with the safety note that matters most for that food. Anything else gets the general rule for {p} age.
   // Sources: AAP (choking prevention; starting solids), CDC (foods and drinks for 6–24 months).
   const MORE = [
-    [['grape', 'grapes'], 'Grapes', 'Squashed flat, or cut in quarters lengthwise.', 'Cut in quarters lengthwise.', 'Still quartered lengthwise.', 'Whole grapes are one of the most common choking risks. Keep cutting them lengthwise until at least age 4.'],
-    [['blueberr', 'blueberry'], 'Blueberries', 'Squashed flat between your fingers.', 'Squashed flat, or cut in half.', 'Cut in half until {s} chews well.', 'Small round foods can block a small airway, so flatten or cut them.'],
-    [['raspberr'], 'Raspberries', 'Whole and very ripe. They squish easily.', 'Torn in half.', 'Whole or halved.', ''],
-    [['mango'], 'Mango', 'A large peeled spear, or mashed.', 'Small soft pieces.', 'Small pieces.', 'Pick ripe mango that squishes easily.'],
-    [['peach', 'nectarine', 'plum'], 'Peach', 'Very ripe and peeled, in thick slices, pit out.', 'Small soft pieces.', 'Small pieces.', 'Pick fruit soft enough to squish.'],
-    [['pear'], 'Pear', 'Very ripe and peeled, in big slices, or cooked soft and mashed.', 'Small soft pieces, or grated.', 'Thin slices or small pieces.', 'Firm pears are a choking risk until cooked or very ripe.'],
-    [['melon', 'watermelon', 'cantaloupe'], 'Melon', 'Large seedless spears, rind off.', 'Small soft pieces.', 'Small pieces.', 'Take out every seed.'],
-    [['kiwi'], 'Kiwi', 'Peeled, in thick spears.', 'Small pieces.', 'Small pieces.', ''],
-    [['orange', 'clementine', 'mandarin'], 'Orange', 'A large segment with the membrane on, seeds out, to suck on.', 'Segments with the membrane off, cut small.', 'Small pieces.', ''],
+    [['plum', 'apricot'], 'Plum, nectarine or apricot', 'Very ripe and peeled, in thick slices, pit out.', 'Small soft pieces.', 'Small pieces.', 'Pick fruit soft enough to squish.'],
     [['tomato'], 'Cherry tomatoes', 'Quartered lengthwise.', 'Quartered lengthwise.', 'Still quartered lengthwise.', 'Whole cherry tomatoes are round and slippery, like grapes.'],
     [['pea', 'peas'], 'Peas', 'Mashed or puréed.', 'Squashed flat, so they’re easy to pinch.', 'Squashed, or whole once {s} chews well.', ''],
     [['corn'], 'Corn', 'Puréed, or a cob to gnaw on, kernels cut off.', 'Kernels squashed or mashed.', 'Kernels, in a mix.', 'Loose whole kernels can be hard to chew at first.'],
@@ -188,7 +245,7 @@
   const moreCard = (t, l6, l9, l12, safe) => { const now = bucket(); const row = (v, label, line) => `<div class="fb-more-r${String(now) === v ? ' is-now' : ''}"><em>${F(label)}</em><span>${F(line)}</span></div>`;
     return `<section class="fb-more"><b>${F(t)}</b>${row('6', '6–8 months', l6)}${row('9', '9–11 months', l9)}${row('12', '12+ months', l12)}${safe ? `<p>${F(safe)}</p>` : ''}</section>`; };
   window.fbFoodFilter = q => { q = String(q || '').trim().toLowerCase(); let n = 0;
-    document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q) || new RegExp('\\b' + b.dataset.name + 's?\\b').test(q); b.hidden = !on; if (on) n++; });
+    document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q) || new RegExp('\\b' + b.dataset.name + 's?\\b').test(q); const al = (b.dataset.al || '').split(' ').filter(Boolean); const on2 = on || al.some(a => a.startsWith(q) || (q.length > 3 && q.includes(a))); b.hidden = !on2; if (on2 && !on) n++; if (on) n++; });
     const none = document.querySelector('#main .fb-none'); if (!none) return;
     if (!q || n) { none.hidden = true; none.innerHTML = ''; return; }
     const hits = q.length < 3 ? [] : MORE.filter(([keys, name]) => keys.some(k => k.includes(q) || (k.length > 3 && q.includes(k))) || name.toLowerCase().includes(q));
