@@ -271,7 +271,7 @@
     const facts = [['clock', r.time], ['bowl', r.makes], ['star', `From ${r.from} months`]];
     // Nov 30: the standard top card every guide page uses, with the dish as the first thing under it.
     return page(head('bowl', 'Simple recipe', r.n, r.why),
-      `<section class="fb-dishcard"><span>${img(r.pic, r.n)}</span><div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div></section>`
+      `<figure class="fb-dish">${img(r.pic, r.n)}</figure><div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div>`
       + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
       + h2('How to make it') + steps(r.how)
       + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
