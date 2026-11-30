@@ -29,81 +29,73 @@ window.aheadCareCard = function (d, inApp) {
   const kindIc = w => KIND[(Object.keys(KIND).find(k => new RegExp('^' + k, 'i').test(w || '')) || '')] || 'clock';
 
   const age = d.m == null ? '' : d.m === 0 ? 'Newborn' : `${d.m} month${d.m === 1 ? '' : 's'}`;
-  // The top card: who this is for, with the app's own picture for this month (hands and toys, never a face).
-  let h = `<header class="hero"><div class="hero-copy"><p class="hello">Care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<span class="updated">Updated ${esc(d.d)}</span>` : ''}</div>${d.m != null ? `<img class="hero-art" src="assets/home/babies/baby-${d.m}.webp" alt="">` : ''}</header>`;
+  // Nov 30 (Yarden's mockup, copied): a warm top card with the name, the age and a picture; two tiles; the routine; two tiles; the sleep line.
+  const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
+  const leaf = '<svg class="leaves" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 62C4 30 22 6 54 4c4 30-14 56-46 58Z" fill="#f9d9c4"/><path d="M62 40c2-18 14-30 32-30 0 18-12 30-32 30Z" fill="#fbe7b9"/></svg>';
+  let h = `<header class="hero">${leaf}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}</div>${d.m != null ? `<img class="hero-art" src="assets/home/babies/baby-${d.m}.webp" alt="">` : ''}</header>`;
 
-  // The basics: Feeding in Feeding's pink, Sleep in Sleep's blue, the same colors as those tabs in the app.
-  const napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0, basics = [];
-  const feed = [d.often, d.oz && `About ${d.oz} a bottle`, d.solids && d.solids !== 'Not yet' && `Solids: ${d.solids.toLowerCase()}`].filter(Boolean);
-  if (d.milk || feed.length) basics.push(['feed', 'bottle', 'Feeding', esc(d.milk || 'Milk'), feed]);
-  const sleep = [(d.times || []).length && `Naps at ${d.times.map(nb).join(' and ')}`, d.bed && `Bedtime ${nb(d.bed)}`, (d.asleep || []).length && `Falls asleep with ${d.asleep.join(' and ').toLowerCase()}`, (d.dress || []).length && `Sleeps in a ${d.dress.join(' or ').toLowerCase()}`].filter(Boolean);
-  if (napN || sleep.length) basics.push(['sleep', 'moon', 'Sleep', napN ? `${esc(d.naps)} ${d.naps === '1' ? 'nap' : 'naps'} a day` : 'Sleep', sleep]);
-  if (basics.length) h += `<div class="tiles${basics.length === 1 ? ' one' : ''}">${basics.map(([c, k, label, big, lines]) => `<div class="tile is-${c}">${ic(k)}<b>${label}</b><strong>${big}</strong>${lines.map(l => `<span>${esc(l)}</span>`).join('')}</div>`).join('')}</div>`;
+  const napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0, tiles = [];
+  const feedTxt = d.milk || d.often ? `${esc(d.milk || 'Milk')}${d.often ? `, ${esc(d.often.toLowerCase())}` : ''}${d.oz ? ` (about ${esc(d.oz)} a bottle)` : ''}.${d.solids && d.solids !== 'Not yet' ? ` Solids: ${esc(d.solids.toLowerCase())}.` : ''}` : '';
+  if (feedTxt) tiles.push(['feed', 'bottle', 'Feeding', feedTxt]);
+  const sl = [napN && `${esc(d.naps)} ${d.naps === '1' ? 'nap' : 'naps'} a day${(d.times || []).length ? ` (${d.times.map(esc).join(', ')})` : ''}.`, d.bed && `Bedtime ${esc(d.bed)}.`, (d.asleep || []).length && `Falls asleep with ${esc(d.asleep.join(' and ').toLowerCase())}.`, (d.dress || []).length && `Sleeps in a ${esc(d.dress.join(' or ').toLowerCase())}.`].filter(Boolean).join(' ');
+  if (sl) tiles.push(['sleep', 'moon', 'Sleep', sl]);
+  const tileHtml = ([c, k, t, body]) => `<div class="tile is-${c}"><span class="ti">${svg(k)}</span><b>${t}</b><p>${body}</p></div>`;
+  if (tiles.length) h += `<div class="tiles${tiles.length === 1 ? ' one' : ''}">${tiles.map(tileHtml).join('')}</div>`;
 
-  // The day as a timetable: a time pill, then what happens.
-  if ((d.day || []).length) h += `<section class="day"><header>${ic('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${esc(t || '·')}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
+  if ((d.day || []).length) h += `<section class="day"><header><span class="ti">${svg('clock')}</span><b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
 
-  // What helps, and who to call, side by side. Every phone number is a Call button.
-  const helps = [(d.calm || []).length && esc(d.calm.map(cap).join(', ')), d.other && esc(d.other)].filter(Boolean);
-  const people = [];
-  if (d.par && (d.par[0] || d.par[1])) people.push(['You', d.par[0] || 'Parent', d.par[1]]);
-  (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => people.push(['Backup', nm || 'Backup', ph]));
-  if (d.doc && (d.doc[0] || d.doc[1])) people.push(['Pediatrician', d.doc[0] || 'Pediatrician', d.doc[1]]);
-  const care = [];
-  if (helps.length || d.allergy) care.push(`<div class="tile is-care">${ic('heart')}<b>If ${esc(they)}${they === 'they' ? '’re' : '’s'} upset</b>${helps.length ? `<strong>${helps[0]}</strong>${helps[1] ? `<span>${helps[1]}</span>` : ''}` : ''}${d.allergy ? `<span class="allergy">Allergies: ${esc(d.allergy)}</span>` : ''}</div>`);
-  if (people.length) care.push(`<div class="tile is-call">${ic('phone')}<b>Who to call</b>${people.map(([who, nm, ph]) => `<div class="who"><span><small>${esc(who)}</small>${esc(nm)}</span>${ph ? `<a class="call-btn" href="tel:${tel(ph)}">Call</a>` : ''}</div>`).join('')}</div>`);
-  if (care.length) h += `<div class="tiles${care.length === 1 ? ' one' : ''}">${care.join('')}</div>`;
-  if (people.length) h += `<p class="note">In an emergency, call 911 first.</p>`;
+  const t2 = [];
+  const helps = [(d.calm || []).length && esc(d.calm.map((x, i) => i ? x.toLowerCase() : cap(x)).join(', ')), d.other && esc(d.other)].filter(Boolean);
+  if (helps.length) t2.push(['care', 'heart', `What comforts ${esc(d.o || 'them')}`, helps.join('<br>')]);
+  const ppl = [];
+  if (d.par && (d.par[0] || d.par[1])) ppl.push(['You', d.par[0], d.par[1]]);
+  (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => ppl.push(['Backup', nm, ph]));
+  if (d.doc && (d.doc[0] || d.doc[1])) ppl.push(['Pediatrician', d.doc[0], d.doc[1]]);
+  const cbody = ppl.map(([who, nm, ph]) => `${who}: ${esc(nm || '')} ${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}`).concat(d.allergy ? [`Allergies: ${esc(d.allergy.toLowerCase() === 'none known' ? 'none known' : d.allergy)}`] : []).join('<br>');
+  if (cbody) t2.push(['call', 'steth', 'Contacts &amp; health', cbody + (ppl.length ? '<small>In an emergency, call 911 first.</small>' : '')]);
+  if (t2.length) h += `<div class="tiles${t2.length === 1 ? ' one' : ''}">${t2.map(tileHtml).join('')}</div>`;
 
-  // Safe sleep, always included, in Sleep's blue.
-  h += `<section class="safe">${ic('moon')}<div><small>Every sleep, every time</small><p>${esc(d.a || '')}</p><span>No blankets, pillows or bumpers. Car seats, swings and couches aren’t for sleep.</span></div></section>`;
+  h += `<section class="safe"><span class="ti">${svg('moon')}</span><div><small>Always included</small><p>${esc(d.a || '')}</p><span>No blankets, pillows or bumpers. Car seats, swings and couches aren’t for sleep.</span></div></section>`;
   if (!inApp) h += `<p class="thanks">Thank you for helping. ${n} is lucky to have you.</p>`;
   if (!inApp) h += `<section class="ahead"><div class="brand">ahead<span>.</span></div><p>${n}’s family made this card with Ahead, a calm guide to a baby’s first year. Expecting, or know someone who is?</p><a href="https://yardenwalla.github.io/ahead-prototype/">Try Ahead, it’s free</a></section>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
 };
 window.aheadCareCard.css = `<style>
-.acc2{--y:#fcf7dd;--y2:#f8edb3;--yi:#6b5a0e;--ink:#2f2b33;--mut:#6b6670;--card:#fffdf9;--line:#ece5da;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
-.acc2 .hero{position:relative;display:flex;align-items:stretch;min-height:168px;border-radius:28px;background:var(--y);overflow:hidden}
-.acc2 .hero-copy{position:relative;z-index:1;flex:1;padding:22px 0 20px 22px}
-.acc2 .hello{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--yi)}
-.acc2 .acc-h1{margin:4px 0 0;font:800 38px/1.05 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink)}
-.acc2 .age{margin:4px 0 0;font-size:17px;color:#5c5361}
-.acc2 .updated{display:inline-block;white-space:nowrap;margin-top:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.8);font-size:12.5px;font-weight:600;color:var(--mut)}
-.acc2 .hero-art{flex:none;width:48%;max-width:210px;align-self:flex-end;margin:0 -6px -10px 0;object-fit:contain;object-position:bottom right}
-.acc2 .ic{flex:none;width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--ti,var(--yi))}
-.acc2 .ic svg{width:21px;height:21px}
-.acc2 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acc2{--ink:#2b2733;--soft:#4f4a55;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
+.acc2 .hero{position:relative;display:flex;min-height:190px;border-radius:26px;background:linear-gradient(120deg,#fdeee2 0%,#fdf3e6 45%,#fbeede 100%);overflow:hidden}
+.acc2 .leaves{position:absolute;left:18px;top:10px;width:92px;height:54px}
+.acc2 .hero-copy{position:relative;z-index:1;flex:1;padding:72px 0 22px 24px}
+.acc2 .hello{margin:0;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7d6514}
+.acc2 .acc-h1{margin:4px 0 2px;font:800 40px/1.05 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.acc2 .age{margin:0;font-size:19px;color:#4f4a55}
+.acc2 .hero-art{position:absolute;right:-8px;bottom:-6px;width:52%;max-width:220px;height:auto}
+.acc2 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .acc2 .tiles.one{grid-template-columns:1fr}
-.acc2 .tile{padding:14px 14px 16px;border-radius:22px;background:var(--t);color:var(--ink);min-width:0}
-.acc2 .tile.is-feed{--t:#fceef3;--ti:#884866}
-.acc2 .tile.is-sleep{--t:#edf2fe;--ti:#46638c}
-.acc2 .tile.is-care,.acc2 .tile.is-call{--t:var(--y);--ti:var(--yi)}
-.acc2 .tile .ic{margin-bottom:12px}
-.acc2 .tile > b{display:block;font-size:13px;font-weight:700;color:var(--ti)}
-.acc2 .tile strong{display:block;font-size:17px;font-weight:700;line-height:1.25;margin:2px 0 6px}
-.acc2 .tile span{display:block;font-size:13.5px;line-height:1.4;color:#5c5361;margin-top:4px}
-.acc2 .tile .allergy{margin-top:10px;padding-top:8px;border-top:1px solid rgba(107,90,14,.15)}
-.acc2 .who{display:flex;align-items:center;gap:8px;margin-top:8px}
-.acc2 .who > span{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.25;color:var(--ink)}
-.acc2 .who small{display:block;font-size:12.5px;font-weight:500;color:#5c5361}
-.acc2 .call-btn{flex:none;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;background:var(--yi);color:#fff;text-decoration:none}
-.acc2 .day{margin-top:12px;padding:14px 16px 8px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
-.acc2 .day header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.acc2 .day header .ic{background:var(--y)}
-.acc2 .day header b{font-size:17px}
-.acc2 .day-r{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.acc2 .tile{padding:16px 14px;border-radius:22px;background:var(--t);min-width:0}
+.acc2 .tile.is-feed{--t:#fde9df;--ti:#c26a3c}
+.acc2 .tile.is-sleep{--t:#eeebfc;--ti:#6a5cc0}
+.acc2 .tile.is-care,.acc2 .tile.is-call{--t:#fdf4dc;--ti:#8a6c14}
+.acc2 .ti{display:block;width:30px;height:30px;color:var(--ti)}
+.acc2 .ti svg{width:30px;height:30px;stroke-width:1.6}
+.acc2 .tile b{display:block;margin-top:10px;font-size:18px;font-weight:700;line-height:1.2}
+.acc2 .tile p{margin:6px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
+.acc2 .tile p a{color:var(--soft);text-decoration:none;white-space:nowrap}
+.acc2 .tile p small{display:block;margin-top:8px;font-size:13px;color:#7a7360}
+.acc2 .day{margin-top:14px;padding:16px 18px 10px;border-radius:22px;background:#fffbf1;border:1px solid #f3e9d2;--ti:#8a6c14}
+.acc2 .day header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.acc2 .day header b{font-size:20px;font-weight:700}
+.acc2 .day-r{display:flex;align-items:center;gap:18px;padding:8px 0;border-top:1px solid #f1e8d3}
 .acc2 .day-r:first-of-type{border-top:0}
-.acc2 .day-r em{flex:none;min-width:76px;text-align:center;font-style:normal;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--y2);color:var(--yi)}
-.acc2 .day-r span{font-size:15.5px;line-height:1.35}
-.acc2 .note{margin:10px 6px 0!important;padding:0!important;background:none!important;border:0!important;color:var(--mut);font-size:13.5px}
-.acc2 .safe{display:flex;gap:12px;margin-top:16px;padding:16px;border-radius:22px;background:#edf2fe;--ti:#46638c}
-.acc2 .safe small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#46638c}
-.acc2 .safe p{margin:3px 0 0;font-size:15.5px;font-weight:600;line-height:1.45}
-.acc2 .safe span{display:block;margin-top:6px;font-size:14px;color:#4c4757}
-.acc2 .thanks{text-align:center;margin:22px 8px 0;color:var(--mut);font-size:15px}
-.acc2 .ahead{margin-top:18px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.acc2 .day-r em{flex:none;min-width:84px;text-align:center;font-style:normal;font-size:15px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fcefc4;color:#6e5810}
+.acc2 .day-r span{font-size:16px;line-height:1.35}
+.acc2 .safe{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:18px;border-radius:22px;background:#eeebfc;--ti:#6a5cc0}
+.acc2 .safe small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5b4fa8}
+.acc2 .safe p{margin:4px 0 0;font-size:16px;line-height:1.45;color:var(--ink)}
+.acc2 .safe span{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+.acc2 .thanks{text-align:center;margin:22px 8px 0;color:#6b6670;font-size:15px}
+.acc2 .ahead{margin-top:18px;padding:18px;border-radius:22px;background:#fffdf9;border:1px solid #ece5da}
 .acc2 .brand{font:800 20px/1 Nunito,Figtree,sans-serif;letter-spacing:-.02em}
 .acc2 .brand span{color:#b7a48d}
-.acc2 .ahead p{margin:8px 0 14px;font-size:15px;line-height:1.45;color:#4c4757}
-.acc2 .ahead a{display:inline-block;padding:11px 18px;border-radius:14px;background:var(--yi);color:#fff;text-decoration:none;font-weight:700}
+.acc2 .ahead p{margin:8px 0 14px;font-size:15px;line-height:1.45;color:var(--soft)}
+.acc2 .ahead a{display:inline-block;padding:11px 18px;border-radius:14px;background:#6b5a0e;color:#fff;text-decoration:none;font-weight:700}
 </style>`;
