@@ -35,7 +35,7 @@ window.aheadCareCard = function (d, inApp) {
   const P = d.p || 'their', O = d.o || 'them', S = d.s || 'they', nbn = d.m === 0;
   // Nov 30 (Yarden's adaptive mockups): each part shows only what this family filled in, in the words that fit how they feed
   // and how old the baby is. Big facts with small labels, one-line rows for comfort and contacts, and allergies up top.
-  let h = `<header class="hero"><div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}</div>${d.m != null ? `<img class="hero-art" src="assets/home/babies/baby-${d.m}.webp" alt="">` : ''}</header>`;
+  let h = `<header class="hero"><div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
 
   if (d.allergy && !/^none/i.test(d.allergy)) h += `<section class="alert"><span class="al-ic">!</span><div><b>Allergies: ${esc(d.allergy)}</b><span>Check with us before giving ${O} anything new.</span></div></section>`;
 
@@ -85,12 +85,13 @@ window.aheadCareCard = function (d, inApp) {
 window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2{--ink:#25213a;--soft:#3f3a4d;--mut:#6f6a7a;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.35}
 :is(#main,body) .acc2 svg{flex:none}
-:is(#main,body) .acc2 .hero{position:relative;display:flex;align-items:center;min-height:112px;border-radius:20px;background:linear-gradient(110deg,#fde9de,#fdf0e4 60%,#fbe9dc);overflow:hidden}
+:is(#main,body) .acc2 .hero{position:relative;display:flex;align-items:center;min-height:124px;border-radius:20px;background:#fcebdb;overflow:hidden}
 :is(#main,body) .acc2 .hero-copy{position:relative;z-index:1;flex:1;padding:14px 0 14px 20px}
 :is(#main,body) .acc2 .hello{margin:0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3d3850}
 :is(#main,body) .acc2 .acc-h1{margin:1px 0 0;font:800 31px/1.05 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 :is(#main,body) .acc2 .age{margin:2px 0 0;font-size:16px;color:var(--ink)}
-:is(#main,body) .acc2 .hero-art{position:absolute;right:0;top:-10%;height:130%;width:50%;object-fit:contain;object-position:right center}
+:is(#main,body) .acc2 .hero-art{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(to right,transparent,#000 28%);mask-image:linear-gradient(to right,transparent,#000 28%)}
+:is(#main,body) .acc2 .upd{margin:6px 0 0;font-size:11.5px;color:var(--mut)}
 :is(#main,body) .acc2 .alert{display:flex;gap:12px;align-items:center;margin-top:8px;padding:12px 14px;border-radius:16px;background:#fbe3e6}
 :is(#main,body) .acc2 .alert .al-ic{flex:none;display:grid!important;place-items:center;width:30px;height:30px;border-radius:50%;background:#9b2c3c;color:#fff!important;font-size:18px!important;font-weight:800;line-height:1!important}
 :is(#main,body) .acc2 .alert b{display:block;font-size:15px;color:#9b2c3c}
