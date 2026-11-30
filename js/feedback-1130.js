@@ -19,7 +19,7 @@
   const plainHead = (eyebrow, title, lead) => `<header class="fb-plain">${eyebrow ? `<p class="fb-eb">${F(eyebrow)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</header>`;
   const page = (top, body, cls) => `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page ${cls || ''}" data-overview="${FCAT}" data-ss="1" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}${top}<div class="care-tpl is-howto">${body}</div></div>`;
   const h2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
-  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=3" alt="${esc(alt || '')}" loading="lazy">`;
+  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=4" alt="${esc(alt || '')}" loading="lazy">`;
   const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></svg>';
   const callout = (t, x) => `<section class="fd-callout"><span>${SPARK}</span><div><b>${F(t)}</b><p>${F(x)}</p></div></section>`;
   // Photo on the left, words on the right: the same card as "Peanut, the safe way".
@@ -273,21 +273,41 @@
     { id: 'oatmeal', n: 'Oatmeal', g: 'grain', pic: 'iron-oats', why: 'An easy breakfast, and a good way to carry other foods in.',
       a: { 6: [['iron-oats', 'Smooth and runny', 'Cook quick oats, then blend or thin with breast milk or formula.', 'Spoon-fed']],
         9: [['rot-oats', 'Thicker, with a swirl', 'Thicker oatmeal, with thinned peanut butter or mashed fruit stirred in.', 'Spoon-fed']],
-        12: [['rot-oats', 'Oatmeal or oat fingers', 'Regular oatmeal, or baked oat fingers {s} can hold.', '']] },
+        12: [['rot-oats', 'Thick oatmeal', 'Regular oatmeal {s} can scoop, with fruit stirred in.', '']] },
       safe: 'Pick plain oats, with no added sugar.' },
+    { id: 'rice', n: 'Rice', g: 'grain', pic: 'sv-rice-balls', why: 'Soft and filling. Sticky rice is easiest to pick up.',
+      a: { 6: [['sv-rice-balls', 'Pressed into small balls', 'Soft, sticky rice squeezed into balls {s} can grab.', 'Finger food'], ['sv-rice-bowl', 'Soft and mashed', 'Overcooked soft rice, mashed with a little water, breast milk or formula.', 'Spoon-fed']],
+        9: [['sv-rice-bowl', 'Soft rice', 'Soft rice, by the spoonful or the handful.', 'Finger food']],
+        12: [['sv-rice-bowl', 'Rice with meals', 'Rice from the family meal.', '']] },
+      safe: 'Rice can carry arsenic, so mix up the grains and don’t serve rice every day.' },
+    { id: 'quinoa', n: 'Quinoa', g: 'grain', pic: 'sv-quinoa', why: 'Protein and iron, and it soaks up flavor.',
+      a: { 6: [['sv-quinoa', 'Mixed into a mash', 'Cooked soft, then stirred into a purée or yogurt.', 'Spoon-fed']],
+        9: [['sv-quinoa', 'Soft and loose', 'Cooked soft. {S} can scoop it, or pinch a little at a time.', 'Finger food']],
+        12: [['sv-quinoa', 'With meals', 'In bowls, patties or family dishes.', '']] },
+      safe: 'Rinse before cooking, and cook until soft.' },
+    { id: 'cheese', n: 'Cheese', g: 'grain', pic: 'sv-cheese-shred', why: 'An easy way to add dairy. Mild, soft cheeses work best.',
+      a: { 6: [['sv-cheese-shred', 'Finely shredded', 'Mild pasteurized cheese, finely shredded, or melted into eggs.', 'Finger food']],
+        9: [['sv-cheese-pieces', 'Very thin slices', 'Thin slices {s} can tear and pick up.', 'Finger food']],
+        12: [['sv-cheese-pieces', 'Thin slices', 'Thin slices, or shredded into meals.', '']] },
+      safe: 'Skip cubes of hard cheese at first. Pick lower-salt, pasteurized cheese.' },
+    { id: 'cottage', n: 'Cottage cheese', g: 'grain', pic: 'sv-cottage', why: 'Soft and mild, with plenty of protein.',
+      a: { 6: [['sv-cottage', 'Plain, by the spoonful', 'Plain small-curd cottage cheese on a preloaded spoon.', 'Spoon-fed']],
+        9: [['sv-cottage', 'Plain, or with fruit', 'Plain, or with mashed fruit stirred in.', 'Spoon-fed']],
+        12: [['sv-cottage', 'Plain', 'By the spoonful, or as a dip.', '']] },
+      safe: 'Pick a lower-salt one.' },
     { id: 'yogurt', n: 'Yogurt', g: 'grain', pic: 'al-dairy', why: 'An easy way to start dairy, a common allergen.',
       a: { 6: [['al-dairy', 'Plain, on a preloaded spoon', 'Plain whole-milk yogurt. Load the spoon and hand it to {o}.', 'Spoon-fed']],
-        9: [['al-dairy', 'With fruit stirred in', 'Plain yogurt with mashed berries or banana.', 'Spoon-fed']],
-        12: [['al-dairy', 'Plain or with fruit', 'Still plain, with your own fruit for sweetness.', '']] },
+        9: [['sv-yogurt-fruit', 'With fruit stirred in', 'Plain yogurt with mashed berries or banana.', 'Spoon-fed']],
+        12: [['sv-yogurt-fruit', 'Plain or with fruit', 'Still plain, with your own fruit for sweetness.', '']] },
       safe: 'Plain and whole milk, with no added sugar. Cow’s milk as a drink waits until 12 months.' },
     { id: 'pasta', n: 'Pasta', g: 'grain', pic: 'opt-pasta', why: 'Easy to hold, and a way to start wheat, a common allergen.',
       a: { 6: [['opt-pasta', 'Big shapes, cooked soft', 'Fusilli or penne, cooked a few minutes past the package time.', 'Finger food']],
-        9: [['opt-pasta', 'Small shapes', 'Small, soft pasta with a little sauce.', 'Finger food']],
-        12: [['opt-pasta', 'Family pasta', 'Cut long pasta into short pieces.', '']] },
+        9: [['sv-pasta-small', 'Small shapes', 'Small, soft pasta with a little sauce.', 'Finger food']],
+        12: [['sv-pasta-small', 'Family pasta', 'Small shapes, or long pasta cut into short pieces.', '']] },
       safe: 'Cook it soft. Wheat is a common allergen, so offer it at home first.' },
-    { id: 'toast', n: 'Toast', g: 'grain', pic: 'al-wheat', why: 'A great base for spreads.',
+    { id: 'toast', n: 'Toast', al: ['bread'], g: 'grain', pic: 'al-wheat', why: 'A great base for spreads.',
       a: { 6: [['al-wheat', 'Lightly toasted strips', 'Finger-wide strips, toasted just enough to hold their shape.', 'Finger food'], ['nutbutter', 'With a thin spread', 'Mashed avocado, beans, or nut butter spread thin.', 'Finger food']],
-        9: [['nutbutter', 'Small squares', 'Small squares with a thin spread.', 'Finger food']],
+        9: [['sv-toast-squares', 'Small squares', 'Small squares with a thin spread.', 'Finger food']],
         12: [['nutbutter', 'Squares or strips', 'With a thin spread.', '']] },
       safe: 'Spread nut butters thin, never in a lump.' }
   ];
@@ -309,11 +329,6 @@
   // Sources: AAP (choking prevention; starting solids), CDC (foods and drinks for 6–24 months).
   const MORE = [
     [['plum', 'apricot'], 'Plum, nectarine or apricot', 'Very ripe and peeled, in thick slices, pit out.', 'Small soft pieces.', 'Small pieces.', 'Pick fruit soft enough to squish.'],
-    [['rice'], 'Rice', 'Soft, sticky rice pressed into small balls, or rice cereal.', 'Soft rice, a spoonful at a time.', 'Rice with meals.', 'Vary grains. Rice can carry arsenic, so don’t serve it every day.'],
-    [['quinoa'], 'Quinoa', 'Cooked soft, mixed into a mash.', 'Cooked, pressed into small balls.', 'With meals.', ''],
-    [['bread'], 'Bread', 'Lightly toasted strips.', 'Small squares.', 'Small pieces.', 'Soft, doughy bread can form a ball. Toast it lightly.'],
-    [['cheese'], 'Cheese', 'Thin slices or shredded, pasteurized.', 'Shredded or small, thin pieces.', 'Small pieces.', 'Skip cubes of hard cheese at first. Pick lower-salt, pasteurized cheese.'],
-    [['cottage'], 'Cottage cheese', 'A spoonful, plain.', 'Plain, mixed with fruit.', 'Plain.', 'Pick a lower-salt one.'],
     [['hummus', 'tahini'], 'Hummus', 'Spread thin on toast, or on a spoon.', 'On toast or veg.', 'As a dip.', 'It brings in sesame, a common allergen.'],
     [['peanut'], 'Peanut butter', 'Thinned with water or milk, or stirred into oatmeal.', 'Spread thin on toast.', 'Spread thin.', 'Never whole peanuts or a lump of peanut butter. See Common allergens for how to start.'],
     [['nut', 'almond', 'cashew', 'walnut'], 'Nuts', 'Smooth nut butter thinned, or finely ground nuts stirred in.', 'Spread thin, or ground.', 'Spread thin, or ground.', 'No whole nuts until at least age 4.'],
