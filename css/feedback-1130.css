@@ -180,3 +180,10 @@
 #main button.fb-linkrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #efe9e2 inset}
 #main button.fb-linkrow b{font-size:15.5px;font-weight:650;color:#2b2733}
 #main button.fb-linkrow svg{width:18px;height:18px;color:#9b4766}
+#main .fb-waitbar{display:flex;gap:12px;align-items:center;background:#fbe9ef;border-radius:18px;padding:14px 16px;margin:4px 0 6px}
+#main .fb-waitbar>span{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#9b4766;display:grid;place-items:center}
+#main .fb-waitbar>span svg{width:22px;height:22px}
+#main .fb-waitbar em{display:block;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9b4766}
+#main .fb-waitbar b{display:block;font-size:18px;font-weight:700;color:#2b2733;margin:2px 0 2px}
+#main .fb-waitbar p{margin:0;color:#57505f;font-size:14.5px;line-height:1.4}
+#main .fb-group-lead{margin:-4px 0 8px;color:#6b6472;font-size:14.5px}#main .fb-group-wait:not(.is-open) .fb-foods{display:none}#main .fb-group-wait.is-search .fb-foods{display:grid}

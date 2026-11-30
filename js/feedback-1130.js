@@ -331,32 +331,32 @@
         12: [['sv-ocereal', 'A small handful', 'Plain O-shaped cereal or puffs as a snack.', '']] },
       safe: 'Pick ones with no added sugar.' },
     { id: 'honey', n: 'Honey', g: 'wait', pic: 'sv-honey', why: 'Sweet, but it has to wait.',
-      wait: { from: 12, label: '12 months', why: 'Honey can cause infant botulism, a rare but serious illness. Cooking or baking doesn’t make it safe.', instead: 'Sweeten with mashed banana or other ripe fruit.' },
+      wait: { from: 12, label: '12 months', why: 'It can cause infant botulism, even baked in.' }, inst: ['tx-ban-1', 'Mashed banana', 'Stir into yogurt or oatmeal for sweetness.'],
       no: { 6: 'No honey yet, even baked into food.', 9: 'No honey yet, even baked into food.' },
       a: { 12: [['sv-honey', 'A little stirred in', 'A small drizzle in yogurt or oatmeal. Keep it occasional.', '']] },
       safe: 'Check labels before 12 months: honey turns up in cereals, crackers and baked goods.' },
     { id: 'cowsmilk', n: 'Cow’s milk', al: ['milk', 'cow', 'whole milk'], g: 'wait', pic: 'sv-milk-cup', why: 'Fine in cooking now. As a drink, it waits.',
-      wait: { from: 12, label: '12 months', why: 'As a drink, it can crowd out breast milk or formula, and it doesn’t have enough iron.', instead: 'Cooking with it is fine: in oatmeal, eggs or pancakes.' },
+      wait: { from: 12, label: '12 months', why: 'As a drink, it crowds out breast milk or formula.' }, inst: ['iron-oats', 'Milk in cooking', 'Fine now in oatmeal, eggs or pancakes.'],
       no: { 6: 'Not as a drink yet. Fine in cooking.', 9: 'Not as a drink yet. Fine in cooking.' },
       a: { 12: [['sv-milk-cup', 'Whole milk in an open cup', 'Plain whole milk with meals, up to 16–24 oz a day.', '']] },
       safe: 'Pick plain, whole, pasteurized milk. Too much can fill {o} up and crowd out iron-rich food.' },
     { id: 'juice', n: 'Juice', g: 'wait', pic: 'sv-juice', why: 'Mostly sugar, and not needed at any age.',
-      wait: { from: 12, label: '12 months', why: 'Juice is mostly sugar. It fills a small tummy without much nutrition, and it’s hard on new teeth.', instead: 'Offer whole fruit, and water in a cup.' },
-      no: { 6: 'No juice before 12 months.', 9: 'No juice before 12 months.', 12: 'Still not needed. If you offer it, 100% juice, no more than 4 oz a day, in a cup with a meal.' },
+      wait: { from: 12, label: '12 months', why: 'It’s mostly sugar, and hard on new teeth.' }, inst: ['sv-orange-pieces', 'Whole fruit', 'Soft fruit pieces, and water in a cup.'],
+      no: { 6: 'No juice before 12 months.', 9: 'No juice before 12 months.', 12: 'If you offer it: 100% juice, 4 oz a day at most.' },
       a: {} },
     { id: 'popcorn', n: 'Popcorn', g: 'wait', pic: 'sv-popcorn', why: 'One of the top choking risks for little kids.',
-      wait: { from: 48, label: 'age 4', why: 'Hard kernels and light flakes are easy to breathe in, and hard to cough back up.', instead: 'Puffs that melt in the mouth give the same crunch safely.' },
+      wait: { from: 48, label: 'age 4', why: 'One of the top choking risks for little kids.' }, inst: ['sv-puffs', 'Puffs that melt', 'The same crunch, without the risk.'],
       no: { 6: 'Not yet.', 9: 'Not yet.', 12: 'Not yet. Wait until at least age 4.' },
       a: {} },
     { id: 'nuts', n: 'Whole nuts', al: ['nut', 'nuts', 'almond', 'almonds', 'cashew', 'walnut', 'pecan', 'peanut', 'peanuts', 'nut butter', 'peanut butter'], g: 'wait', pic: 'sv-nuts', why: 'Whole nuts wait. Smooth nut butter and ground nuts are fine now.',
-      wait: { from: 48, label: 'age 4', why: 'Whole nuts are the right size and firmness to block an airway.', instead: 'Smooth nut butter, thinned, or finely ground nuts stirred into food.' },
+      wait: { from: 48, label: 'age 4', why: 'They’re the right size to block an airway.', what: 'Whole nuts' },
       a: { 6: [['sv-nutbutter-oats', 'Thinned, stirred into food', 'Smooth nut butter thinned with water, or finely ground nuts, stirred into oatmeal or yogurt.', 'Spoon-fed']],
         9: [['nutbutter', 'Spread thin on toast', 'Smooth nut butter in a thin layer. Never a lump.', 'Finger food']],
         12: [['nutbutter', 'Spread thin', 'Still spread thin. Whole nuts wait until at least age 4.', '']] },
       link: ['How to start peanut and tree nuts', 'z_allergens'],
       safe: 'Nuts are common allergens. Offer them at home, and keep them coming once they’re in.' },
     { id: 'hotdogs', n: 'Hot dogs', al: ['hot dog', 'hotdog', 'sausage', 'sausages'], g: 'wait', pic: 'sv-hotdog', why: 'Salty, and the classic choking shape when sliced into coins.',
-      wait: { from: 12, label: '12 months', why: 'They’re very salty, and round slices are the exact shape that blocks an airway.', instead: 'Soft ground meat or shredded chicken give the same protein.' },
+      wait: { from: 12, label: '12 months', why: 'Very salty, and round slices can block an airway.' }, inst: ['sv-chicken-pieces', 'Soft chicken or turkey', 'Small moist pieces, without the salt.'],
       no: { 6: 'Not yet.', 9: 'Not yet.' },
       a: { 12: [['sv-hotdog', 'Quartered lengthwise, then small', 'Cut in quarters lengthwise, then into small pieces. Keep it occasional.', '']] },
       safe: 'Never in round coins, at any age. The same goes for sausages.' }
@@ -369,9 +369,9 @@
     const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" data-al="${esc((f.al || []).join(' '))}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
     return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
       `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
-      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => f.g === g); const SHOW = 3;
-        return `<section class="fb-group">${h2(label)}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
-          + (list.length > SHOW ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase()}">${F('Show all ' + list.length + ' ' + label.toLowerCase())}</button>` : '') + `</section>`; }).join('') + `<div class="fb-none" hidden></div>`
+      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => f.g === g); const SHOW = g === 'wait' ? 0 : 3;
+        return `<section class="fb-group${g === 'wait' ? ' fb-group-wait' : ''}">${h2(label)}${g === 'wait' ? `<p class="fb-group-lead">${F('Foods to hold off on, and when they’re OK.')}</p>` : ''}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
+          + (list.length > SHOW ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase()}" data-wait="${g === 'wait' ? list.length : ''}">${F(g === 'wait' ? 'See ' + list.length + ' foods to wait on' : 'Show all ' + list.length + ' ' + label.toLowerCase())}</button>` : '') + `</section>`; }).join('') + `<div class="fb-none" hidden></div>`
       + `<div class="fb-serve-tip">${callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.')}</div>`, 'fb-serve');
   }
   // Nov 30 (Yarden: can the search find the other foods?): foods without their own page still get an answer, by age,
@@ -384,7 +384,7 @@
     const nowLine = { 6: l6, 9: l9, 12: l12 }[now] || ''; const notYet = /^Not yet/.test(nowLine);
     return `<section class="fb-more"><div class="fb-more-h"><b>${F(t)}</b>${notYet ? `<span class="fb-more-chip">${F('Not yet for Maya')}</span>` : ''}</div>${row('6', '6–8 months', l6)}${row('9', '9–11 months', l9)}${row('12', '12+ months', l12)}${safe ? `<p>${F(safe)}</p>` : ''}</section>`; };
   window.fbShowAll = btn => { const g = btn.closest('.fb-group'); const open = g.classList.toggle('is-open');
-    btn.textContent = open ? 'Show fewer' : 'Show all ' + btn.dataset.n; if (!open) g.scrollIntoView({ block: 'start' }); };
+    btn.textContent = open ? 'Show fewer' : (btn.dataset.wait ? 'See ' + btn.dataset.wait + ' foods to wait on' : 'Show all ' + btn.dataset.n); if (!open) g.scrollIntoView({ block: 'start' }); };
   window.fbFoodFilter = q => { q = String(q || '').trim().toLowerCase(); let n = 0;
     document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q) || new RegExp('\\b' + b.dataset.name + 's?\\b').test(q); const al = (b.dataset.al || '').split(' ').filter(Boolean); const exactMore = MORE.some(([keys]) => keys.includes(q)); const on2 = on || (!exactMore && al.some(a => a.startsWith(q) || (q.length > 3 && q.includes(a)))); b.hidden = !on2; if (on2 && !on) n++; if (on) n++; });
     { const tip = document.querySelector('#main .fb-serve-tip'); if (tip) tip.hidden = !!q; }
@@ -400,14 +400,16 @@
     const now = String(bucket());
     const tabs = `<div class="fb-tabs" role="tablist">${AGE_TABS.map(([v, label]) => `<button role="tab" aria-selected="${v === now}" class="${v === now ? 'is-on' : ''}" onclick="fbTab(this,'${v}')">${F(label)}</button>`).join('')}</div>`;
     const PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
-    const waitBox = isNow => `<section class="fb-wait"><span>${PAUSE}</span><div><em>${F(isNow ? 'Not yet for Maya' : 'Not yet at this age')}</em><b>${F('Not until ' + f.wait.label)}</b><p>${F(f.wait.why)}</p><p class="fb-wait-instead"><strong>${F('Instead:')}</strong> ${F(f.wait.instead)}</p></div></section>`;
+    const waitBox = (isNow, title, line, eyebrow) => `<section class="fb-waitbar"><span>${PAUSE}</span><div><em>${F(eyebrow || (isNow ? 'For Maya right now' : 'At this age'))}</em><b>${F(title || ((f.wait.what ? f.wait.what + ': not' : 'Not') + ' until ' + f.wait.label))}</b><p>${F(line || f.wait.why)}</p></div></section>`;
+    const instCard = f.inst ? h2('Try this instead') + `<section class="fb-ways"><div class="fb-way"><span class="fb-way-img">${img(f.inst[0], f.inst[1])}</span><div><b>${F(f.inst[1])}</b><p>${F(f.inst[2])}</p></div></div></section>` : '';
     const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || []; const none = (f.no || {})[v];
       const body = opts.length
         ? h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
-        : (f.wait && Number(v) < f.wait.from ? waitBox(v === now) : `<section class="fb-notnow"><b>${F(/not needed/i.test(none || '') ? 'Not needed' : 'Not yet')}</b><p>${F(none || 'Not yet.')}</p></section>`);
-      return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>'}` + body + `</div>`; }).join('');
+        : (f.wait && Number(v) < f.wait.from ? waitBox(v === now) : waitBox(v === now, 'Not needed', none)) + instCard;
+      const nowLine = opts.length ? (v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>') : '';
+      return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${nowLine}` + body + `</div>`; }).join('');
     // Whole nuts: there IS a way to serve at every age, so the wait sits above the tabs.
-    const waitCard = f.wait && ageMo() < f.wait.from && (f.a[now] || []).length ? waitBox(true) : '';
+    const waitCard = f.wait && ageMo() < f.wait.from && (f.a[now] || []).length ? waitBox(true, '', '', 'Not yet for Maya') : '';
     const linkRow = f.link ? `<button class="fb-linkrow" onclick="${go(f.link[1])}"><b>${F(f.link[0])}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : '';
     const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
     return page(plainHead('How to serve', f.n, f.why),
