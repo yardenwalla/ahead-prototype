@@ -49,3 +49,4 @@
 #main .acc .ahead a {display: inline-block; padding: 11px 18px; border-radius: 14px; background: var(--green); color: var(--green-ink); text-decoration: none; font-weight: 700 }
 #main .acc .empty {margin-top: 10px; padding: 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); text-align: center; color: var(--muted) }
 #main .acc .note { background: none; padding: 0; border-radius: 0 }
+#main .acc .acc-day-t{flex:none;min-width:64px;font-size:14px;font-weight:700;color:#87496a}

@@ -516,8 +516,18 @@
     el.querySelector('.st-tap-l').onclick = function () { go(S.i - 1); };
     el.querySelector('.st-tap-r').onclick = function () { go(S.i + 1); };
     // Hold anywhere to pause, like any story.
-    var hold = function (v) { return function (e) { if (e.target.closest('.st-close,.st-btn,.st-opt,[data-peek]')) return; pause(v); }; };
-    el.addEventListener('pointerdown', hold(true)); el.addEventListener('pointerup', hold(false)); el.addEventListener('pointercancel', hold(false));
+    // Nov 30 (tester: holding didn't pause): pause the moment a finger goes down, resume when it lifts, and a hold of more
+    // than a moment never also counts as a tap that skips to the next screen. A browser long-press (pointercancel,
+    // contextmenu) keeps the story paused until the finger lifts.
+    var downAt = 0, held = false;
+    var isCtl = function (e) { return e.target.closest && e.target.closest('.st-close,.st-btn,.st-opt,[data-peek]'); };
+    var down = function (e) { if (isCtl(e)) return; downAt = Date.now(); held = false; pause(true); };
+    var up = function (e) { if (!downAt) return; held = Date.now() - downAt > 250; downAt = 0; pause(false); };
+    el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointerleave', up);
+    el.addEventListener('touchstart', function (e) { if (!downAt) down(e); }, { passive: true });
+    el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    el.addEventListener('click', function (e) { if (held && !isCtl(e)) { e.stopPropagation(); e.preventDefault(); held = false; } }, true);
     el.addEventListener('click', function (e) {
       var o = e.target.closest('.st-opt'); if (o) { answer(o.closest('.st-slide'), +o.dataset.i); return; }
       var pk = e.target.closest('[data-peek]'); if (pk) { pk.classList.add('is-open'); return; }
@@ -550,13 +560,16 @@
     if (cur.querySelector('.st-opts')) S.auto = setTimeout(function () { answer(cur, -1); }, 4600);
     var pk = cur.querySelector('[data-peek]'); if (pk) { pk.classList.remove('is-open'); S.auto = setTimeout(function () { pk.classList.add('is-open'); }, 3800); }
     var dur = S.list[i].dur;
+    // Nov 30 (tester: "kind of fast paced"): at least about a third of a second per word on the screen, plus a beat to look.
+    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = Math.max(dur * 1.25, 2600 + words * 330); }
+    S.list[i].durNow = dur;
     S.left = dur; S.t0 = performance.now(); S.paused = false;
     if (dur) tick();
     else bars[i].style.width = '100%';
   }
   function tick() {
     if (!S || S.paused) return;
-    var dur = S.list[S.i].dur, el = performance.now() - S.t0, done = dur - S.left + el;
+    var dur = S.list[S.i].durNow || S.list[S.i].dur, el = performance.now() - S.t0, done = dur - S.left + el;
     S.el.querySelectorAll('.st-bars i')[S.i].style.width = Math.min(100, done / dur * 100) + '%';
     if (done >= dur) { go(S.i + 1); return; }
     S.raf = requestAnimationFrame(tick);

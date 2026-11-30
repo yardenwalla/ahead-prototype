@@ -725,14 +725,22 @@
     naps: ['1', '2', '3', '4 or more'],
     asleep: ['Feeding', 'Rocking', 'Pacifier', 'White noise', 'On their own'],
     calm: ['Holding', 'Rocking', 'Singing', 'Walking around', 'Pacifier', 'Going outside'],
-    allergy: ['None known', 'Yes']
+    allergy: ['None known', 'Yes'],
+    // Nov 30 (tester: "add like feed x food at x time or how to dress them for sleep"): what to wear to sleep, and a typical day.
+    dress: ['Sleep sack', 'Swaddle', 'Footed pajamas', 'A light onesie']
   };
+  const DAY_KINDS = [['Bottle', 'bottle'], ['Nursing', 'heart'], ['Meal', 'bowl'], ['Snack', 'bowl'], ['Nap', 'moon'], ['Bath', 'bath'], ['Bedtime', 'moon']];
   const card = () => { const c = load('ahead-carecard', {}); if (!c.milk && profile.feed) c.milk = OPT.milk.includes(profile.feed) ? profile.feed : null; return c; };
   window.ccPick = function (k, v, multi) {
     const c = card();
     if (multi) { const a = c[k] || []; c[k] = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); } else c[k] = c[k] === v ? null : v;
     save('ahead-carecard', c); rerender();
   };
+  const dayList = c => (c.day || []).filter(x => x && (x.t || x.what));
+  window.ccDayAdd = function (kind) { const c = card(); c.day = (c.day || []).concat({ t: '', what: kind || '' }); save('ahead-carecard', c); rerender();
+    setTimeout(() => { const els = document.querySelectorAll('.cc-day-row input[type=time]'); const el = els[els.length - 1]; if (el) el.focus(); }, 0); };
+  window.ccDaySet = (i, k, v) => { const c = card(); c.day = c.day || []; c.day[i] = Object.assign({}, c.day[i], { [k]: v }); save('ahead-carecard', c); };
+  window.ccDayRemove = function (i) { const c = card(); (c.day || []).splice(i, 1); save('ahead-carecard', c); rerender(); };
   window.ccNapTime = (i, v) => { const c = card(); c.napTimes = c.napTimes || []; c.napTimes[i] = v; save('ahead-carecard', c); };
   const clock = v => { if (!v) return ''; const [h, m] = v.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
   window.ccText = (k, v) => { const c = card(); c[k] = v; save('ahead-carecard', c); };
@@ -750,6 +758,9 @@
     const times = (c.napTimes || []).slice(0, c.naps === '4 or more' ? 4 : Number(c.naps) || 0).filter(Boolean).map(clock);
     if (times.length) L.push(['Nap times', times.join(', ')]);
     if (c.bedtime) L.push(['Bedtime', clock(c.bedtime)]);
+    if ((c.dress || []).length) L.push(['Dress for sleep', c.dress.join(', ')]);
+    const dl = dayList(c).slice().sort((a, b) => String(a.t).localeCompare(String(b.t)));
+    if (dl.length) L.push(['A typical day', dl.map(x => [clock(x.t), x.what].filter(Boolean).join(' ')).join(', ')]);
     if ((c.calm || []).length) L.push(['What helps', c.calm.map((x, i) => i ? x.toLowerCase() : x).join(', ')]);
     if (c.allergy) L.push(['Allergies and medicines', c.allergy === 'Yes' ? (c.allergyText || 'Yes, ask us') : 'None known']);
     if (c.pName || c.pPhone) L.push(['Parent', [c.pName, c.pPhone].filter(Boolean).join(' · ')]);
@@ -766,7 +777,8 @@
   window.ccCardEdit = k => { cardEdit = cardEdit === k ? null : k; rerender(); };
   const CARD_SECS = [
     ['feed', 'bottle', 'Feeding', 'Milk, bottles and meals'],
-    ['sleep', 'moon', 'Sleep', 'Naps and settling'],
+    ['sleep', 'moon', 'Sleep', 'Naps, settling and what to wear'],
+    ['day', 'clock', 'A typical day', 'Feeds, meals and naps, with times'],
     ['calm', 'heart', 'What comforts {o}', 'How to help when {s’s} upset'],
     ['who', 'steth', 'Contacts and health', 'Who to call, and allergies']
   ];
@@ -779,7 +791,10 @@
     const P = babyPronouns();
     if (k === 'feed') return [c.milk === 'Both' ? 'Nursing and formula' : c.milk, c.often && c.often.toLowerCase(), c.milk && c.milk !== 'Breast milk' || c.oz ? c.oz && `about ${c.oz} a bottle` : null, c.solids && c.solids !== 'Not yet' && `solids: ${c.solids.toLowerCase()}`].filter(Boolean).join(', ');
     if (k === 'sleep') { const n = c.naps === '4 or more' ? 4 : Number(c.naps) || 0, t = (c.napTimes || []).slice(0, n).filter(Boolean).map(clock);
-      return [c.naps && `${c.naps} nap${c.naps === '1' ? '' : 's'} a day${t.length ? ` (${t.join(', ')})` : ''}`, c.bedtime && `bedtime ${clock(c.bedtime)}`, (c.asleep || []).length && `falls asleep with ${(c.asleep || []).map(x => x === 'On their own' ? `nothing, on ${P.p} own` : x.toLowerCase()).join(', ')}`].filter(Boolean).join(', '); }
+      return [c.naps && `${c.naps} nap${c.naps === '1' ? '' : 's'} a day${t.length ? ` (${t.join(', ')})` : ''}`, c.bedtime && `bedtime ${clock(c.bedtime)}`, (c.asleep || []).length && `falls asleep with ${(c.asleep || []).map(x => x === 'On their own' ? `nothing, on ${P.p} own` : x.toLowerCase()).join(', ')}`, (c.dress || []).length && `sleeps in ${c.dress.map(x => x.toLowerCase()).join(' or ')}`].filter(Boolean).join(', '); }
+    if (k === 'day') { const dl = dayList(c).slice().sort((a, b) => String(a.t).localeCompare(String(b.t))).map(x => [clock(x.t), x.what].filter(Boolean).join(' '));
+      const ts = dayList(c).map(x => x.t).filter(Boolean).sort();
+      return dl.length ? `${dl.length} ${dl.length === 1 ? 'time' : 'times'}${ts.length > 1 ? `, ${clock(ts[0])} to ${clock(ts[ts.length - 1])}` : ''}` : ''; }
     if (k === 'calm') return (c.calm || []).map((x, i) => i ? x.toLowerCase() : x).join(', ');
     return [c.pName || c.pPhone ? `You: ${[c.pName, c.pPhone].filter(Boolean).join(' ')}` : '', c.c1Name || c.c1Phone ? `Backup: ${[c.c1Name, c.c1Phone].filter(Boolean).join(' ')}` : '', c.docName ? `Pediatrician: ${c.docName}` : '', c.allergy ? `Allergies: ${c.allergy === 'Yes' ? (c.allergyText || 'yes') : 'none known'}` : ''].filter(Boolean).join(' · ');
   }
@@ -789,8 +804,14 @@
       + (c.milk && c.milk !== 'Breast milk' || c.milk === 'Breast milk' ? `<p class="cc-q-label">${F('Per bottle')}</p>` + chips('oz', false, c) : '')
       + (typeof actualMonth === 'function' && actualMonth() >= 5 ? `<p class="cc-q-label">${F('Solids')}</p>` + chips('solids', false, c) : '');
     if (k === 'sleep') { const n = c.naps === '4 or more' ? 4 : Number(c.naps) || 0;
-      return `<p class="cc-q-label">${F('Naps a day')}</p>` + chips('naps', false, c) + `<p class="cc-q-label">${F('Falls asleep with')}</p>` + chips('asleep', true, c)
+      const dressOpts = OPT.dress.filter(x => x !== 'Swaddle' || (typeof actualMonth === 'function' && actualMonth() < 3) || (c.dress || []).includes('Swaddle'));
+      const dressChips = `<div class="cc-chips">${dressOpts.map(v => { const on = (c.dress || []).includes(v); return `<button class="cc-chip${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="ccPick('dress','${v}',true)">${F(v)}</button>`; }).join('')}</div>`;
+      return `<p class="cc-q-label">${F('Naps a day')}</p>` + chips('naps', false, c) + `<p class="cc-q-label">${F('Falls asleep with')}</p>` + chips('asleep', true, c) + `<p class="cc-q-label">${F('Dress {o} for sleep in')}</p>` + dressChips
         + more('Add nap times and bedtime (optional)', `<div class="cc-times cc-nap-times">${[0, 1, 2, 3].map(i => `<label class="${i < n ? '' : 'is-off'}"><span>${F(['First', 'Second', 'Third', 'Fourth'][i])}</span><input type="time" value="${esc3((c.napTimes || [])[i])}" onchange="ccNapTime(${i}, this.value)" ${i < n ? '' : 'disabled tabindex="-1"'}></label>`).join('')}</div><div class="cc-times"><label><span>${F('Bedtime')}</span><input type="time" value="${esc3(c.bedtime)}" onchange="ccText('bedtime', this.value)"></label></div>`, c.bedtime || (c.napTimes || []).some(Boolean)); }
+    if (k === 'day') { const dl = c.day || [];
+      return `<p class="cc-q-label">${F('Add the times that matter, like feeds, meals and naps.')}</p>`
+        + (dl.length ? `<div class="cc-day">${dl.map((x, i) => `<div class="cc-day-row"><input type="time" value="${esc3(x.t)}" onchange="ccDaySet(${i},'t',this.value)" aria-label="${F('Time')}"><input type="text" value="${esc3(x.what)}" oninput="ccDaySet(${i},'what',this.value)" placeholder="${esc3('For example, bottle, 6 oz')}" aria-label="${F('What happens')}" autocomplete="off"><button class="cc-day-x" onclick="ccDayRemove(${i})" aria-label="${F('Remove')}">×</button></div>`).join('')}</div>` : '')
+        + `<p class="cc-q-label">${F('Add')}</p><div class="cc-chips">${DAY_KINDS.map(([k2]) => `<button class="cc-chip" onclick="ccDayAdd('${k2}')">＋ ${F(k2)}</button>`).join('')}</div>`; }
     if (k === 'calm') return chips('calm', true, c) + more('Add a note (optional)', `<input class="cc-other" value="${esc3(c.other)}" oninput="ccText('other', this.value)" placeholder="${esc3('For example, likes being sung to')}" autocomplete="off">`, !!c.other);
     return input('pName', 'Your name', c) + input('pPhone', 'Your phone', c, 'tel') + input('c1Name', 'Backup person', c) + input('c1Phone', 'Their phone', c, 'tel')
       + `<p class="cc-q-label">${F('Allergies or medicines')}</p>` + chips('allergy', false, c) + (c.allergy === 'Yes' ? input('allergyText', 'Which ones', c) : '')
@@ -811,7 +832,7 @@
       return `<section class="hub-card cc-csec${open ? ' is-open' : ''}"><button class="cc-csec-head" onclick="ccCardEdit('${k}')" aria-expanded="${open}"><span>${hubArt(icon, CAT)}</span><div><b>${F(t)}</b><small class="${sum ? 'is-set' : ''}">${sum ? esc3(sum) : F(d)}</small></div><em>${F(open ? 'Done' : sum ? 'Edit' : 'Add')}</em></button>${open ? `<div class="cc-csec-body">${secEdit(k, c)}</div>` : ''}</section>`; }).join('');
     const filled = CARD_SECS.filter(([k]) => secSummary(k, c)).length;
     return sub('card', 'Care card', `${nm}’s care card`, 'Everything a caregiver needs, in one place.',
-      `<p class="cc-h2sub">${F(`${filled} of 4 filled in. Change it anytime.`)}</p>` + secs
+      `<p class="cc-h2sub">${F(`${filled} of ${CARD_SECS.length} filled in. Change it anytime.`)}</p>` + secs
       + `<p class="cc-always"><b>${F('Always included')}</b>${F(ALWAYS())}</p>`
       + `<button class="hub-button cc-next2" onclick="ccCardMode('view')">${F('Preview for a caregiver')} →</button>`
       + `<p class="cc-h2sub cc-center">${F('See exactly what they’ll get before you send it.')}</p>`, 'notepad');
@@ -826,6 +847,7 @@
       milk: c.milk, often: c.often, oz: c.milk ? c.oz : null, solids: c.solids, naps: c.naps,
       times: (c.napTimes || []).slice(0, n).filter(Boolean).map(clock), bed: clock(c.bedtime), asleep: low(c.asleep, `On ${P.p} own`), calm: low(c.calm),
       allergy: c.allergy ? (c.allergy === 'Yes' ? (c.allergyText || 'Yes, please ask us') : 'None known') : null, other: c.other,
+      dress: (c.dress || []).length ? c.dress : null, day: dayList(c).slice().sort((a, b) => String(a.t).localeCompare(String(b.t))).map(x => [clock(x.t), x.what || '']),
       par: (c.pName || c.pPhone) ? [c.pName, c.pPhone] : null, c: [[c.c1Name, c.c1Phone], [c.c2Name, c.c2Phone]], doc: [c.docName, c.docPhone], a: ALWAYS() };
     Object.keys(data).forEach(k => { if (data[k] == null || data[k] === '' || (Array.isArray(data[k]) && !data[k].length)) delete data[k]; });
     return data;
@@ -842,6 +864,8 @@
     if (d.milk) L.push(`Feeding: ${[d.milk, d.often && d.often.toLowerCase(), d.oz].filter(Boolean).join(', ')}${d.solids ? `. Solids: ${d.solids.toLowerCase()}` : ''}`);
     if (nap || d.bed) L.push(`Sleep: ${[nap, d.bed && `bedtime ${d.bed}`].filter(Boolean).join(', ')}`);
     if (d.asleep) L.push(`Falls asleep with: ${d.asleep.join(', ').toLowerCase()}`);
+    if (d.dress) L.push(`Dress for sleep: ${d.dress.join(' or ').toLowerCase()}`);
+    if (d.day) L.push(`A typical day: ${d.day.map(x => x.filter(Boolean).join(' ')).join(', ')}`);
     if (d.calm) L.push(`If upset, try: ${d.calm.join(', ').toLowerCase()}`);
     if (d.allergy) L.push(`Allergies: ${d.allergy}`);
     if (d.other) L.push(d.other);

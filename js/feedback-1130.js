@@ -1,0 +1,352 @@
+/* Ahead · Tester feedback round (Nov 30, 2026).
+   One file for the new pages and the small fixes, layered on top like the other passes:
+   - Feeding: "How to serve" food by food (each food by age, Huckleberry-style), simple recipes, and an allergen page
+     where tapping an allergen shows how to give it. The Feeding stage page links to both from solids prep on.
+   - Feeding: the "Every day" line says plainly why iron drops depend on breast milk versus formula.
+   - Everyday care: every common rash on the main page, and how teething can change feeds and poop.
+   - Navigation: switching between a guide's age tabs no longer adds a step to Back, so Back goes to the page before. */
+(function () {
+  const H = () => window.__hub, F = s => (H() ? H().F(s) : String(s));
+  const FCAT = 'Feeding';
+  const ic = (n, cat) => (typeof hubArt === 'function' ? hubArt(n, cat || FCAT) : '');
+  const go = r => `openPage('chg:${FCAT}:mock:${r}')`;
+  const ageMo = () => (window.__fdx && window.__fdx.ageMo ? window.__fdx.ageMo() : (typeof actualMonth === 'function' ? actualMonth() : 7));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- Feeding page pieces (the same look as the other Feeding guides) ---------- */
+  const head = (art, label, title, why) => `<div class="dev-area-head ss-head" style="--area:#fbe4ec;--area-ink:#9b4766"><span class="dev-area-head-art sf-head-art">${ic(art)}</span><p class="hub-context">${F(label)}</p><h1>${F(title)}</h1>${why ? `<p class="hub-lead">${F(why)}</p>` : ''}</div>`;
+  const page = (top, body, cls) => `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page ${cls || ''}" data-overview="${FCAT}" data-ss="1" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}${top}<div class="care-tpl is-howto">${body}</div></div>`;
+  const h2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
+  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=1" alt="${esc(alt || '')}" loading="lazy">`;
+  const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></svg>';
+  const callout = (t, x) => `<section class="fd-callout"><span>${SPARK}</span><div><b>${F(t)}</b><p>${F(x)}</p></div></section>`;
+  // Photo on the left, words on the right: the same card as "Peanut, the safe way".
+  const photoCard = (items, notes) => `<div class="ct-stepcard fb-opts" style="--ct-ink:#2b2733;--ct-soft:#6b6573;--ct-purple:#884866;--ct-lav:#f9e4ec;--ct-line:#ece7e2"><ol class="ct-steps2">${items.map(([src, t, sub, label]) => `<li><span class="ct-th">${src ? img(src, t) : ''}</span><span class="ct-tx">${label ? `<em class="fb-opt-label">${F(label)}</em>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></span></li>`).join('')}</ol>${notes ? `<div class="ct-notes">${notes.filter(Boolean).map(([t, d]) => `<p><b>${F(t)}</b> ${F(d)}</p>`).join('')}</div>` : ''}</div>`;
+  const listCard = rows => `<section class="fd-list">${rows.filter(Boolean).map(([icon, t, x]) => `<div class="fd-list-r"><span class="fd-list-ic">${ic(icon)}</span><div><b>${F(t)}</b><span>${F(x)}</span></div></div>`).join('')}</section>`;
+  const steps = xs => `<ol class="fb-steps">${xs.map((t, i) => `<li><i>${i + 1}</i><span>${Array.isArray(t) ? `<b>${F(t[0])}${/[.?!]$/.test(t[0]) ? "" : "."}</b> ${F(t[1])}` : F(t)}</span></li>`).join('')}</ol>`;
+  // Age tabs inside one page: switching shows that age's block. Not a page change, so Back isn't affected.
+  const ageTabs = (key, tabs, now) => `<div class="fb-tabs" role="tablist" data-tabs="${key}">${tabs.map(([v, label], i) => `<button role="tab" aria-selected="${v === now}" class="${v === now ? 'is-on' : ''}" onclick="fbTab(this,'${v}')">${F(label)}${v === now && i >= 0 ? '' : ''}</button>`).join('')}</div>`;
+  window.fbTab = function (btn, v) {
+    const wrap = btn.closest('.fb-tabwrap'); if (!wrap) return;
+    wrap.querySelectorAll('[role=tab]').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+    wrap.querySelectorAll('[data-tab]').forEach(p => { p.hidden = p.dataset.tab !== v; });
+  };
+
+  /* ---------- How to serve: food by food ---------- */
+  // Each food: list photo, one line on why it's a good pick, then by age: options [photo, title, how, label] and an optional safety note.
+  // Ages follow how most babies eat: around 6 months (soft and big enough to hold, or smooth), 9 months (small soft pieces once
+  // the pincer grasp comes in, and lumpier mash), 12 months (most of what the family eats, cut small and soft).
+  // Sources: AAP (HealthyChildren: starting solids, choking prevention), CDC (foods and drinks for 6–24 months), NIAID (allergens).
+  const FOODS = [
+    { id: 'avocado', n: 'Avocado', g: 'fruit', pic: 'opt-avocado', why: 'Soft, creamy and full of healthy fats, with no cooking.',
+      a: { 6: [['opt-avocado', 'Thick spears', 'Ripe avocado cut into spears about two fingers wide. Leave a little skin on one end for grip.', 'Finger food'], ['tx-avo-1', 'Mashed smooth', 'Mash with a fork. Thin with a little breast milk or formula if it’s thick.', 'Spoon-fed']],
+        9: [['tx-avo-3', 'Small soft pieces', 'Chickpea-size cubes {s} can pinch between finger and thumb.', 'Finger food'], ['tx-avo-2', 'Lumpy mash', 'Mash it less, so {s} {get|gets} used to soft lumps.', 'Spoon-fed']],
+        12: [['tx-avo-3', 'Pieces, or spread on toast', 'Small cubes, or mashed thin on a strip of toast.', '']] },
+      safe: 'Pick avocados ripe enough to squish easily between your fingers.' },
+    { id: 'banana', n: 'Banana', g: 'fruit', pic: 'opt-banana', why: 'Soft, sweet and easy to hold. No cooking needed.',
+      a: { 6: [['opt-banana', 'A long spear', 'Cut the banana in half, then press a finger into the end. It splits into three easy spears.', 'Finger food'], ['tx-ban-1', 'Mashed smooth', 'Mash a ripe banana with a fork until there are no lumps.', 'Spoon-fed']],
+        9: [['tx-ban-3', 'Small pieces', 'Chickpea-size pieces, or thin slices cut in half.', 'Finger food'], ['tx-ban-2', 'Lumpy mash', 'Leave some soft lumps in.', 'Spoon-fed']],
+        12: [['tx-ban-3', 'Pieces or half-moons', 'Slices cut in half, or small pieces.', '']] },
+      safe: 'Skip round banana coins at first. They’re slippery and the right shape to block a small airway.' },
+    { id: 'sweetpotato', n: 'Sweet potato', g: 'veg', pic: 'tx-sp-3', why: 'Naturally sweet, and soft once it’s cooked.',
+      a: { 6: [['ff-spear', 'Soft wedges', 'Roast or steam until a fork slides in easily. Cut into finger-length wedges.', 'Finger food'], ['tx-sp-1', 'Smooth purée', 'Steam, then blend with a little water, breast milk or formula.', 'Spoon-fed']],
+        9: [['tx-sp-3', 'Soft cubes', 'Small, soft cubes {s} can pick up.', 'Finger food'], ['tx-sp-2', 'Mashed', 'Mash with a fork, leaving soft lumps.', 'Spoon-fed']],
+        12: [['tx-sp-3', 'Cubes or wedges', 'Soft cubes, or wedges from the family meal.', '']] },
+      safe: 'It should squash easily between your thumb and finger.' },
+    { id: 'strawberry', n: 'Strawberry', g: 'fruit', pic: 'sv-straw-whole', why: 'A juicy first fruit. The bigger the berry, the easier to hold.',
+      a: { 6: [['sv-straw-whole', 'A large whole berry', 'A very ripe, large strawberry with the green top off. Bigger than {p} mouth, so {s} can gnaw and suck on it.', 'Finger food'], ['sv-straw-puree', 'Puréed', 'Blend ripe strawberries until smooth. Strain out the seeds if they bother {o}.', 'Spoon-fed']],
+        9: [['sv-straw-pieces', 'Small pieces', 'Cut into quarters lengthwise, then into small pieces.', 'Finger food'], ['sv-straw-puree', 'Mashed', 'Mash with a fork and stir into yogurt or oatmeal.', 'Spoon-fed']],
+        12: [['sv-straw-pieces', 'Quartered', 'Quarter small berries lengthwise. Cut big ones into pieces.', '']] },
+      safe: 'Strawberries are acidic, so some redness around the mouth is common and fades on its own. Hives or swelling anywhere else: check in with your pediatrician.' },
+    { id: 'apple', n: 'Apple', g: 'fruit', pic: 'sv-apple-wedges', why: 'A family favorite, as long as it’s cooked soft first.',
+      a: { 6: [['sv-apple-wedges', 'Soft-cooked wedges', 'Peel and core, cut into wedges, then steam or bake until they squash easily.', 'Finger food'], ['sv-apple-puree', 'Applesauce', 'Unsweetened. Or blend cooked apple until smooth.', 'Spoon-fed']],
+        9: [['sv-apple-wedges', 'Small soft pieces', 'Cooked apple cut small, or raw apple grated finely.', 'Finger food'], ['sv-apple-puree', 'Chunky applesauce', 'Mash cooked apple, leaving soft lumps.', 'Spoon-fed']],
+        12: [['sv-apple-wedges', 'Grated, or cooked pieces', 'Raw apple grated finely, or cooked pieces.', '']] },
+      safe: 'Raw apple chunks and slices are a choking risk. Cook it soft, or grate it finely.' },
+    { id: 'broccoli', n: 'Broccoli', g: 'veg', pic: 'opt-broccoli', why: 'The stem makes a built-in handle.',
+      a: { 6: [['opt-broccoli', 'Big florets with a stem', 'Steam until soft, about 6–8 minutes. The stem is the handle.', 'Finger food'], ['plate-veg', 'Mashed into a purée', 'Steam, then blend or mash. Mix with potato or sweet potato.', 'Spoon-fed']],
+        9: [['opt-broccoli', 'Small soft florets', 'Chop well-cooked florets into small pieces.', 'Finger food']],
+        12: [['opt-broccoli', 'Pieces in meals', 'Small soft pieces, stirred into pasta or eggs.', '']] },
+      safe: 'Cook it until a fork slides in easily. Raw broccoli is too hard.' },
+    { id: 'carrot', n: 'Carrot', g: 'veg', pic: 'ff-spear', why: 'Sweet and bright, and a good one for practicing the squish test.',
+      a: { 6: [['ff-spear', 'Soft-cooked sticks', 'Steam or roast finger-length sticks until they squash easily.', 'Finger food'], ['tx-sp-1', 'Smooth purée', 'Steam until soft, then blend.', 'Spoon-fed']],
+        9: [['ff-pieces', 'Small soft pieces', 'Cooked carrot cut into small pieces.', 'Finger food']],
+        12: [['ff-pieces', 'Pieces, or grated raw', 'Cooked pieces, or raw carrot grated finely.', '']] },
+      safe: 'Raw carrot sticks and coins are a choking risk for young children. Cook it soft, or grate it.' },
+    { id: 'egg', n: 'Egg', g: 'iron', pic: 'opt-egg', why: 'Rich in iron and protein, and a common allergen worth starting early.',
+      a: { 6: [['opt-egg', 'Omelet strips', 'Cook a beaten egg flat, all the way through, then cut into finger-size strips.', 'Finger food'], ['al-egg', 'Scrambled and mashed', 'Fully cooked scrambled egg, mashed with a little milk {s} already drinks.', 'Spoon-fed']],
+        9: [['al-egg', 'Scrambled pieces', 'Small pieces of fully cooked scrambled egg.', 'Finger food']],
+        12: [['al-egg', 'Scrambled or hard-boiled', 'Scrambled, or hard-boiled and cut into small pieces.', '']] },
+      safe: 'Always fully cooked, never runny. Egg is a common allergen, so offer it at home, then keep it coming a few times a week.' },
+    { id: 'salmon', n: 'Salmon', g: 'iron', pic: 'al-fish', why: 'Soft, flaky and full of healthy fats.',
+      a: { 6: [['al-fish', 'Soft flakes', 'Bake or poach until it flakes easily. Pick out every bone, then flake it.', 'Finger food'], ['iron-beans', 'Mashed in', 'Mash flaked salmon into potato, sweet potato or yogurt.', 'Spoon-fed']],
+        9: [['al-fish', 'Small flakes', 'Small boneless flakes, or soft salmon cakes cut into strips.', 'Finger food']],
+        12: [['al-fish', 'Flakes and pieces', 'Small pieces from the family meal, bones out.', '']] },
+      safe: 'Check for bones with your fingers. Salmon, cod and canned light tuna are low in mercury; skip shark, swordfish and king mackerel.' },
+    { id: 'chicken', n: 'Chicken', g: 'iron', pic: 'plate-chicken', why: 'Iron and protein. Dark meat stays softest.',
+      a: { 6: [['plate-chicken', 'Shredded and moist', 'Slow-cooked thigh meat, shredded finely and mixed with a little broth or purée.', 'Spoon-fed'], ['plate-chicken', 'A long soft strip', 'A strip of very tender thigh meat {s} can suck and gnaw on.', 'Finger food']],
+        9: [['plate-chicken', 'Small shreds', 'Finely shredded, moist pieces.', 'Finger food']],
+        12: [['plate-chicken', 'Small pieces', 'Small, moist pieces from the family meal.', '']] },
+      safe: 'Cook it all the way through. Dry, stringy pieces are hard to chew, so keep it moist.' },
+    { id: 'beef', n: 'Beef', g: 'iron', pic: 'iron-meat', why: 'One of the best sources of iron for babies.',
+      a: { 6: [['iron-meat', 'Ground and mixed in', 'Well-cooked ground beef, crumbled finely and stirred into a purée.', 'Spoon-fed'], ['iron-meat', 'Soft meatball halves', 'Small, very soft meatballs, cut in half so {s} can hold them.', 'Finger food']],
+        9: [['iron-meat', 'Small crumbles', 'Soft crumbles, or meatballs cut into pieces.', 'Finger food']],
+        12: [['iron-meat', 'Small pieces', 'Ground beef or small pieces of a slow-cooked stew.', '']] },
+      safe: 'Cook ground beef until there’s no pink left. Skip chewy steak pieces for now.' },
+    { id: 'beans', n: 'Beans', g: 'iron', pic: 'plate-beans', why: 'Iron and fiber, and they help when poop gets firmer.',
+      a: { 6: [['iron-beans', 'Mashed smooth', 'Canned beans, rinsed, then mashed or blended.', 'Spoon-fed'], ['plate-beans', 'Smeared on toast', 'Mashed beans spread on a toast strip.', 'Finger food']],
+        9: [['plate-beans', 'Squashed whole beans', 'Soft beans, each one gently squashed flat.', 'Finger food']],
+        12: [['plate-beans', 'Squashed beans', 'Soft beans, squashed or cut in half.', '']] },
+      safe: 'Pick low-sodium beans, and rinse them well.' },
+    { id: 'lentils', n: 'Lentils', g: 'iron', pic: 'iron-lentils', why: 'Quick to cook, soft, and full of iron.',
+      a: { 6: [['iron-lentils', 'Cooked soft and mashed', 'Red lentils simmered until very soft, about 20 minutes, then mashed.', 'Spoon-fed']],
+        9: [['iron-lentils', 'Thick and lumpy', 'Cooked a little thicker, mixed with mashed veg.', 'Spoon-fed']],
+        12: [['iron-lentils', 'Stews and patties', 'In a soft stew, or as small lentil patties.', '']] },
+      safe: 'Cook them until they mash easily.' },
+    { id: 'tofu', n: 'Tofu', g: 'iron', pic: 'iron-tofu', why: 'Soft, easy to hold, and it brings in soy, a common allergen.',
+      a: { 6: [['iron-tofu', 'Long strips', 'Firm tofu cut into finger-size strips. Warm it, or bake it briefly so it’s easier to hold.', 'Finger food'], ['al-soy', 'Mashed', 'Soft tofu mashed with a fork, or blended into a purée.', 'Spoon-fed']],
+        9: [['al-soy', 'Small cubes', 'Soft cubes {s} can pinch.', 'Finger food']],
+        12: [['al-soy', 'Cubes', 'Small cubes, plain or from a family stir-fry.', '']] },
+      safe: 'Soy is a common allergen. Offer it at home, and keep it coming once it’s in.' },
+    { id: 'oatmeal', n: 'Oatmeal', g: 'grain', pic: 'iron-oats', why: 'An easy breakfast, and a good way to carry other foods in.',
+      a: { 6: [['iron-oats', 'Smooth and runny', 'Cook quick oats, then blend or thin with breast milk or formula.', 'Spoon-fed']],
+        9: [['rot-oats', 'Thicker, with a swirl', 'Thicker oatmeal, with thinned peanut butter or mashed fruit stirred in.', 'Spoon-fed']],
+        12: [['rot-oats', 'Oatmeal or oat fingers', 'Regular oatmeal, or baked oat fingers {s} can hold.', '']] },
+      safe: 'Pick plain oats, with no added sugar.' },
+    { id: 'yogurt', n: 'Yogurt', g: 'grain', pic: 'al-dairy', why: 'An easy way to start dairy, a common allergen.',
+      a: { 6: [['al-dairy', 'Plain, on a preloaded spoon', 'Plain whole-milk yogurt. Load the spoon and hand it to {o}.', 'Spoon-fed']],
+        9: [['al-dairy', 'With fruit stirred in', 'Plain yogurt with mashed berries or banana.', 'Spoon-fed']],
+        12: [['al-dairy', 'Plain or with fruit', 'Still plain, with your own fruit for sweetness.', '']] },
+      safe: 'Plain and whole milk, with no added sugar. Cow’s milk as a drink waits until 12 months.' },
+    { id: 'pasta', n: 'Pasta', g: 'grain', pic: 'opt-pasta', why: 'Easy to hold, and a way to start wheat, a common allergen.',
+      a: { 6: [['opt-pasta', 'Big shapes, cooked soft', 'Fusilli or penne, cooked a few minutes past the package time.', 'Finger food']],
+        9: [['opt-pasta', 'Small shapes', 'Small, soft pasta with a little sauce.', 'Finger food']],
+        12: [['opt-pasta', 'Family pasta', 'Cut long pasta into short pieces.', '']] },
+      safe: 'Cook it soft. Wheat is a common allergen, so offer it at home first.' },
+    { id: 'toast', n: 'Toast', g: 'grain', pic: 'al-wheat', why: 'A great base for spreads.',
+      a: { 6: [['al-wheat', 'Lightly toasted strips', 'Finger-wide strips, toasted just enough to hold their shape.', 'Finger food'], ['nutbutter', 'With a thin spread', 'Mashed avocado, beans, or nut butter spread thin.', 'Finger food']],
+        9: [['nutbutter', 'Small squares', 'Small squares with a thin spread.', 'Finger food']],
+        12: [['nutbutter', 'Squares or strips', 'With a thin spread.', '']] },
+      safe: 'Spread nut butters thin, never in a lump.' }
+  ];
+  const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains and dairy']];
+  const bucket = () => { const m = ageMo(); return m >= 12 ? 12 : m >= 9 ? 9 : 6; };
+  const AGE_TABS = [['6', '6+ months'], ['9', '9+ months'], ['12', '12+ months']];
+
+  function servePage() {
+    const tile = f => `<button class="fb-food" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
+    return page(head('bowl', 'How to serve', 'Food by food, at {p} age', 'Tap a food to see how to cut, cook and serve it.'),
+      `<div class="fb-foods">${GROUPS.map(([g]) => FOODS.filter(f => f.g === g).map(tile).join('')).join('')}</div>`
+      + callout('There’s no perfect first food', 'Start with what your family eats, and include something rich in iron every day.'), 'fb-serve');
+  }
+  function foodPage(id) {
+    const f = FOODS.find(x => x.id === id); if (!f) return null;
+    const now = String(bucket());
+    const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || [];
+      return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${photoCard(opts.map(([src, t, how, label]) => [src, t, how, label]))}</div>`; }).join('');
+    return page(head('bowl', 'How to serve', f.n, f.why),
+      h2('By age') + `<div class="fb-tabwrap">${ageTabs(f.id, AGE_TABS, now)}${blocks}</div>`
+      + (f.safe ? `<section class="fb-safe"><b>${F('Safety note')}</b><p>${F(f.safe)}</p></section>` : ''), 'fb-food-page');
+  }
+
+  /* ---------- Simple recipes ---------- */
+  // No added salt or sugar, no honey, everything cooked through. Times are hands-on plus cooking.
+  const RECIPES = [
+    { id: 'pancakes', n: 'Banana oat pancakes', pic: 'rot-pancake', from: 6, time: '15 min', makes: 'Makes 8',
+      why: 'Three ingredients, easy to hold, and they freeze well.',
+      need: ['1 ripe banana', '1 egg', '¼ cup quick oats'],
+      how: ['Mash the banana in a bowl, then whisk in the egg and oats.', 'Heat a nonstick pan on medium-low with a little oil or butter.', 'Spoon in small rounds. Cook 2–3 minutes a side, until set all the way through.', 'Cool, then cut into finger-size strips.'],
+      serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 3 months.' },
+    { id: 'lentil', n: 'Lentil and sweet potato mash', pic: 'iron-lentils', from: 6, time: '25 min', makes: 'Makes 6',
+      why: 'Iron-rich, smooth, and easy to make thicker as {s} {grow|grows}.',
+      need: ['¼ cup red lentils, rinsed', '1 small sweet potato, peeled and diced', '1½ cups water'],
+      how: ['Put everything in a pot and bring to a boil.', 'Simmer 20 minutes, until the lentils and sweet potato are very soft.', 'Blend smooth, or mash with a fork for lumps.', 'Thin with breast milk, formula or water if it’s thick.'],
+      serve: 'Smooth at 6 months, lumpy from 7–8.', keep: 'Fridge 3 days, freezer in an ice cube tray for 3 months.' },
+    { id: 'omelet', n: 'Spinach omelet strips', pic: 'opt-egg', from: 6, time: '10 min', makes: 'Makes 1–2',
+      why: 'Egg and a vegetable in one easy finger food.',
+      need: ['1 egg', 'A small handful of spinach, finely chopped', 'A little oil or butter'],
+      how: ['Whisk the egg with the spinach.', 'Pour into a small pan on medium-low, and let it spread thin.', 'Cook until set, then flip and cook until there’s no runny egg left.', 'Cut into finger-size strips.'],
+      serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 2 days.' },
+    { id: 'oats', n: 'Peanut butter oatmeal', pic: 'rot-oats', from: 6, time: '5 min', makes: 'Makes 1',
+      why: 'A simple way to keep peanut in {p} week.',
+      need: ['2 tablespoons quick oats', '¼ cup water, or the milk {s} already drinks', '1 teaspoon smooth peanut butter'],
+      how: ['Cook the oats and water for 2–3 minutes, stirring.', 'Stir in the peanut butter until it melts in.', 'Let it cool. Thin with a little more milk if it’s thick.'],
+      serve: 'Runny at 6 months, thicker from 8–9.', keep: 'Best made fresh.' },
+    { id: 'yogurt', n: 'Berry yogurt swirl', pic: 'al-dairy', from: 6, time: '5 min', makes: 'Makes 1',
+      why: 'No cooking, and a way to start dairy.',
+      need: ['3 tablespoons plain whole-milk yogurt', 'A few ripe strawberries or raspberries'],
+      how: ['Mash the berries with a fork.', 'Swirl them into the yogurt.', 'Preload a spoon and let {o} grab it.'],
+      serve: 'Smooth at 6 months, with little bits of fruit from 9.', keep: 'Best made fresh.' },
+    { id: 'beans', n: 'Bean and avocado toast', pic: 'plate-beans', from: 6, time: '5 min', makes: 'Makes 1',
+      why: 'Iron from the beans, healthy fats from the avocado.',
+      need: ['2 tablespoons canned black beans, rinsed', '¼ ripe avocado', '1 slice of bread, lightly toasted'],
+      how: ['Mash the beans and avocado together.', 'Spread a thin layer on the toast.', 'Cut into finger-wide strips.'],
+      serve: 'Strips at 6 months, small squares from 9.', keep: 'Best made fresh.' },
+    { id: 'salmon', n: 'Salmon and potato cakes', pic: 'al-fish', from: 6, time: '30 min', makes: 'Makes 8',
+      why: 'Soft, easy to hold, and a way to start fish.',
+      need: ['1 small salmon fillet, cooked and flaked, bones out', '1 medium potato, boiled and mashed', '1 egg'],
+      how: ['Heat the oven to 400°F, and line a tray with parchment.', 'Mix the salmon, potato and egg.', 'Shape into small, flat cakes.', 'Bake 15–18 minutes, until firm and cooked through.'],
+      serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 2 days, freezer 2 months.' },
+    { id: 'meatballs', n: 'Soft beef and veggie meatballs', pic: 'iron-meat', from: 9, time: '30 min', makes: 'Makes 15',
+      why: 'Iron-rich, soft, and easy to make ahead.',
+      need: ['½ lb ground beef', '½ cup grated zucchini, squeezed dry', '1 egg', '2 tablespoons quick oats'],
+      how: ['Heat the oven to 400°F, and line a tray with parchment.', 'Mix everything together with your hands.', 'Roll into small balls.', 'Bake 15–20 minutes, until there’s no pink left inside.'],
+      serve: 'Cut each meatball in half or into small pieces.', keep: 'Fridge 3 days, freezer 3 months.' },
+    { id: 'pasta', n: 'Hidden veggie pasta', pic: 'opt-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
+      why: 'A family meal {s} can share.',
+      need: ['½ cup small pasta shapes', '¼ cup steamed carrot or squash', '2 tablespoons plain tomato sauce, no added salt'],
+      how: ['Cook the pasta a couple of minutes longer than the package says.', 'Blend the steamed veg with the tomato sauce.', 'Stir the sauce into the pasta.'],
+      serve: 'Small soft shapes. Cut long pasta short.', keep: 'Fridge 3 days.' }
+  ];
+  function recipesPage() {
+    const m = ageMo(), list = RECIPES.slice().sort((a, b) => (a.from > m) - (b.from > m));
+    const row = r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
+    return page(head('bowl', 'Simple recipes', 'Easy meals with a few ingredients', 'Most freeze well, so you can make a batch.'),
+      `<div class="hub-list fd-plist">${list.map(row).join('')}</div>`
+      + callout('Good for every recipe', 'No added salt, sugar or honey. Let food cool, and stir to check for hot spots.'), 'fb-recipes');
+  }
+  function recipePage(id) {
+    const r = RECIPES.find(x => x.id === id); if (!r) return null;
+    const facts = [['clock', r.time], ['bowl', r.makes], ['star', `From ${r.from} months`]];
+    return page(`<div class="fd-hero"><div class="fd-hero-copy"><p class="fd-hero-eb">${F('Simple recipe')}</p><h1>${F(r.n)}</h1><p>${F(r.why)}</p></div><img class="fd-hero-img" src="assets/feeding/${r.pic}.jpg?v=1" alt=""></div>`,
+      `<div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div>`
+      + h2('You’ll need') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
+      + h2('How to make it') + steps(r.how)
+      + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
+  }
+
+  /* ---------- Allergens: tap one to see how to give it ---------- */
+  const thinner = () => { const X = window.__fdx, b = X && X.isBreast ? X.isBreast() : true, f = X && X.formulaFam ? X.formulaFam() : false; return !b ? 'formula' : f ? 'breast milk or formula' : 'breast milk'; };
+  const AL = [
+    ['Peanut', 'al-peanut', 'Smooth peanut butter, thinned', () => [['About ½ teaspoon smooth peanut butter', 'Never whole nuts or a thick lump.'], ['Thin it until runny', 'With warm water or ' + thinner() + ', or stir it into oatmeal or a purée.'], ['Then a few times a week', 'Spread thin on toast, or swirled into yogurt.']]],
+    ['Egg', 'al-egg', 'Well cooked, never runny', () => [['A little fully cooked egg', 'Scrambled and mashed, or hard-boiled and mashed with milk.'], ['Or omelet strips', 'Cooked flat all the way through, cut into strips.'], ['Then a few times a week', 'Egg baked into pancakes or muffins counts too.']]],
+    ['Dairy', 'al-dairy', 'Plain whole-milk yogurt', () => [['A spoonful of plain yogurt', 'Whole milk, with no added sugar.'], ['Or a little soft cheese', 'Shredded finely, or melted into eggs.'], ['Then a few times a week', 'Cow’s milk as a drink waits until 12 months.']]],
+    ['Wheat', 'al-wheat', 'Soft toast or pasta', () => [['A soft piece of wheat', 'Lightly toasted bread strips, or well-cooked pasta.'], ['Or wheat cereal', 'Mixed with ' + thinner() + ' until smooth.'], ['Then a few times a week', 'Toast, pasta and crackers soaked soft all count.']]],
+    ['Soy', 'al-soy', 'Soft tofu', () => [['A little soft tofu', 'Mashed, or in finger-size strips.'], ['Or plain soy yogurt', 'Unsweetened.'], ['Then a few times a week', 'Tofu in a stir-fry or mashed into veg.']]],
+    ['Fish', 'al-fish', 'Flaked, cooked salmon', () => [['A little flaked, cooked fish', 'Salmon or cod, with every bone picked out.'], ['Mash it into something familiar', 'Potato, sweet potato or yogurt.'], ['Then a few times a week', 'Pick low-mercury fish like salmon, cod and canned light tuna.']]],
+    ['Shellfish', 'al-shellfish', 'Cooked shrimp, minced', () => [['A little cooked shrimp', 'Minced very finely, or blended into a purée.'], ['Never whole', 'Whole shrimp are a choking risk.'], ['Then a few times a week', 'Stirred into rice or pasta.']]],
+    ['Sesame', 'al-sesame', 'Tahini, thinned', () => [['About ½ teaspoon tahini', 'Thinned with water, stirred into a purée or yogurt.'], ['Or a little hummus', 'Spread thin on a toast strip.'], ['Then a few times a week', 'Hummus is an easy way to keep it in.']]],
+    ['Tree nuts', 'al-treenuts', 'Smooth nut butter, thinned', () => [['A little smooth almond or cashew butter', 'Thinned until runny. Never whole nuts.'], ['One nut at a time', 'Each tree nut is different. Start with the ones your family eats.'], ['Then a few times a week', 'Stirred into oatmeal or yogurt.']]]
+  ];
+  const alDone = () => { try { return JSON.parse(localStorage.getItem('ahead-fd-allergens') || '[]'); } catch (e) { return window.__alMem || []; } };
+  let alPick = null;
+  const TICK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  function alSection() {
+    const done = alDone(), cur = AL.find(a => a[0] === alPick) || AL.find(a => !done.includes(a[0])) || AL[0];
+    const [n, pic, short, how] = cur, had = done.includes(n);
+    const strip = `<div class="fb-al-strip" role="tablist" aria-label="${esc(F('The 9 common allergens'))}">${AL.map(([a, p]) => `<button role="tab" aria-selected="${a === n}" class="fb-al-t${a === n ? ' is-on' : ''}${done.includes(a) ? ' is-done' : ''}" onclick="fbAlPick('${a}')"><span>${img(p, '')}${done.includes(a) ? `<i>${TICK}</i>` : ''}</span><b>${F(a)}</b></button>`).join('')}</div>`;
+    const card = `<section class="fb-al-card"><div class="fb-al-top">${img(pic, n)}<div><em>${F(short)}</em><b>${F('How to give ' + (n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()))}</b></div></div>${steps(how())}`
+      + `<button class="fb-al-had${had ? ' is-on' : ''}" aria-pressed="${had}" onclick="fbAlHad('${n}')">${had ? TICK + F(`{S’s} had ${n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()}`) : F(`Mark as tried`)}</button></section>`;
+    return `<div id="fb-al">${h2('Tap one to see how')}<p class="fd-g-lead fb-al-count">${F(`One new allergen at a time, at home, earlier in the day. ${done.length} of ${AL.length} tried.`)}</p>${strip}${card}</div>`;
+  }
+  const alRedraw = () => { const el = document.getElementById('fb-al'); if (el) el.outerHTML = alSection(); };
+  window.fbAlPick = a => { alPick = a; alRedraw(); const s = document.querySelector('#fb-al .fb-al-t.is-on'); if (s) s.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); };
+  window.fbAlHad = a => { let d = alDone(); d = d.includes(a) ? d.filter(x => x !== a) : d.concat(a); window.__alMem = d; try { localStorage.setItem('ahead-fd-allergens', JSON.stringify(d)); } catch (e) { } alPick = a; alRedraw(); };
+  // On the Common allergens page: the "Peanut, the safe way" steps and the tracker become one place to pick an allergen and see how.
+  function allergensPage(html) {
+    const box = document.createElement('div'); box.innerHTML = html;
+    const hs = [...box.querySelectorAll('h2')];
+    const first = hs.find(h => /safe way|How to introduce|Keep track|The 9 common/i.test(h.textContent));
+    if (!first) return html;
+    // Remove everything from that heading until "When to call".
+    let n = first; const ins = document.createElement('div'); ins.innerHTML = alSection(); first.before(...ins.childNodes);
+    while (n && !(n.matches && n.matches('h2') && /When to call/i.test(n.textContent))) { const nx = n.nextElementSibling; n.remove(); n = nx; }
+    return box.innerHTML;
+  }
+
+  /* ---------- the Feeding stage page: two doors once solids are close ---------- */
+  function addDoors(html) {
+    if (/data-fb-doors/.test(html)) return html;
+    const doors = `<h2 class="hub-h2" data-fb-doors>${F('What to make')}</h2><div class="fb-doors"><button onclick="${go('serve')}"><span>${img('tx-avo-3', '')}</span><b>${F('Food by food')}</b><small>${F('How to serve each food at {p} age')}</small></button><button onclick="${go('recipes')}"><span>${img('rot-pancake', '')}</span><b>${F('Simple recipes')}</b><small>${F('Quick meals with a few ingredients')}</small></button></div>`;
+    // Right after the "Right now" rows.
+    const i = html.indexOf('<div class="hub-list fd-plist">'); if (i < 0) return html;
+    let depth = 0, j = i;
+    const re = /<\/?div\b[^>]*>/g; re.lastIndex = i; let m;
+    while ((m = re.exec(html))) { depth += m[0][1] === '/' ? -1 : 1; if (depth === 0) { j = m.index + m[0].length; break; } }
+    return html.slice(0, j) + doors + html.slice(j);
+  }
+
+  /* ---------- iron drops, said plainly ---------- */
+  const ironLine = html => html.replace(new RegExp(`(${F(', and')} <button[^>]*>${F('iron drops')}</button>) ${F('if most of {p} milk is breast milk')}`), `${F('.')} <button class="hub-link" style="display:inline;padding:0;font:inherit;font-weight:650" onclick="openPage('chg:Feeding:mock:z_iron')">${F('Iron drops')}</button> ${F('too if {s} {get|gets} more breast milk than formula, since formula already has iron')}`);
+
+  /* ---------- routes ---------- */
+  const base = window.changesRoute;
+  window.changesRoute = function (r, ...a) {
+    const q = String(r).split(':');
+    if (q[0] === 'chg' && q[1] === FCAT && q[2] === 'mock') {
+      const id = q[3] || '';
+      if (id === 'serve') return servePage();
+      if (/^serve-/.test(id)) { const p = foodPage(id.slice(6)); if (p) return p; }
+      if (id === 'recipes') return recipesPage();
+      if (/^recipe-/.test(id)) { const p = recipePage(id.slice(7)); if (p) return p; }
+    }
+    let h = base.call(this, r, ...a);
+    if (typeof h !== 'string') return h;
+    if (/^chg:Feeding:mock:z_allergens$/.test(String(r))) { alPick = null; h = allergensPage(h); }
+    if (/^chg:Feeding:mock:dirD(:\d)?$/.test(String(r))) { h = ironLine(h); if (window.__fdx && window.__fdx.stg && window.__fdx.stg() >= 2) h = addDoors(h); }
+    return h;
+  };
+
+  /* ---------- Everyday care: every common rash on the main page ---------- */
+  const CCAT = 'Daily rhythm';
+  const RASH_NAME = { diaper: 'Diaper rash', drool: 'Drool rash', eczema: 'Eczema', heat: 'Heat rash', acne: 'Baby acne', cradle: 'Cradle cap', newborn: 'Newborn rash', peeling: 'Peeling skin', strawberry: 'Strawberry mark' };
+  const RASH_PIC = { diaper: 'th-skin', drool: 'rash-drool', eczema: 'rash-eczema', heat: 'rash-heat', acne: 'rash-acne', cradle: 'rash-cradle', newborn: 'rash-newborn', peeling: 'rash-peeling', strawberry: 'rash-strawberry' };
+  // Most common at each stage first; every one is on the page at every stage.
+  const RASH_BY_STAGE = [['diaper', 'newborn', 'acne', 'peeling', 'cradle', 'heat', 'eczema', 'strawberry', 'drool'],
+    ['diaper', 'acne', 'cradle', 'eczema', 'drool', 'heat', 'strawberry', 'newborn', 'peeling'],
+    ['drool', 'diaper', 'eczema', 'heat', 'cradle', 'acne', 'strawberry', 'newborn', 'peeling'],
+    ['diaper', 'drool', 'eczema', 'heat', 'cradle', 'strawberry', 'acne', 'newborn', 'peeling']];
+  function careRashes(html) {
+    const m = /data-care-stage="(\d)"/.exec(html); if (!m) return html;
+    const v = Number(m[1]), ids = RASH_BY_STAGE[v] || RASH_BY_STAGE[0];
+    const tile = id => `<button onclick="openPage('chg:${CCAT}:d:rash:${id}')"><span class="care-see-art"><img class="care-see-photo" src="assets/care/${RASH_PIC[id]}.jpg?v=1" alt="" loading="lazy"></span><b>${F(RASH_NAME[id])}</b></button>`;
+    const sec = `<h2 class="hub-h2" data-fb-rashes>${F('Rashes and skin')}</h2><div class="care-see fb-rashes">${ids.map(tile).join('')}</div>`;
+    // Into the "Is this normal?" section: the rashes lead, and whatever else was there (poop colors, yellow skin, teething) stays.
+    return html.replace(/<h2 class="hub-h2">Is this normal\?<\/h2><div class="care-see">([\s\S]*?)<\/div>(<div class="hub-list" style="margin-top:10px">)/, (all, tiles, after) => {
+      const kept = [...tiles.matchAll(/<button onclick="([^"]*)">[\s\S]*?<b>([^<]*)<\/b><\/button>/g)].filter(t => !/:rash:/.test(t[1]));
+      const SUB = { 'Poop colors': 'What each color means', 'Poop after solids': 'Thicker, smellier and more colorful', 'Yellow skin': 'Jaundice, and when to call', 'Teething': 'Drool, chewing and sore gums' };
+      const COLR = { diaper: ['#e7effc', '#46638c'], tooth: ['#e6f5ec', '#356651'], sun: ['#fff3dc', '#8a6a2a'] };
+      const rows = kept.map(t => { const k = /poop/.test(t[1]) ? 'diaper' : /teeth|teething/.test(t[1]) ? 'tooth' : 'sun'; return `<button class="hub-row hl-row" style="--hl-bg:${COLR[k][0]};--hl-ink:${COLR[k][1]}" onclick="${t[1]}"><span class="hub-dot">${ic(k, CCAT)}</span><span class="hub-row-copy"><b>${t[2]}</b>${SUB[t[2]] ? `<small>${F(SUB[t[2]])}</small>` : ''}</span><span class="hub-chev" aria-hidden="true">›</span></button>`; }).join('');
+      return sec + `<h2 class="hub-h2">${F('Is this normal?')}</h2>` + after.replace('margin-top:10px', 'margin-top:0') + rows;
+    });
+  }
+  /* ---------- Everyday care: teething and the tummy ---------- */
+  function teethingTummy(html) {
+    if (/data-fb-tummy/.test(html)) return html;
+    const sec = `<h2 class="ct-h2" data-fb-tummy>${F('How it can change feeds and poop')}</h2>`
+      + `<div class="hub-list fb-tummy">${[['bottle', 'Shorter, fussier feeds', 'Sore gums make sucking uncomfortable for a few days. Offer feeds a little more often.'],
+        ['bowl', 'Less interest in solids', 'Cool, soft foods like yogurt or a chilled purée go down easiest.'],
+        ['diaper', 'No change in poop', 'Teething doesn’t cause diarrhea. Watery poop means something else, like a tummy bug.']]
+        .map(([i, t, s]) => H().row({ icon: i, cat: CCAT, title: t, sub: s })).join('')}</div>`;
+    // After "What helps", before the first-tooth row and When to call.
+    const k = html.indexOf('</ul><div class="hub-list" style="margin-top:14px">');
+    if (k >= 0) return html.slice(0, k + 5) + sec + html.slice(k + 5);
+    const w = html.indexOf('<h2 class="ct-h2">When to call</h2>');
+    return w < 0 ? html : html.slice(0, w) + sec + html.slice(w);
+  }
+  const cbase = window.changesRoute;
+  window.changesRoute = function (r, ...a) {
+    let h = cbase.call(this, r, ...a);
+    if (typeof h !== 'string') return h;
+    if (String(r) === `chg:${CCAT}:d:p:teething`) h = teethingTummy(h);
+    return h;
+  };
+  if (typeof window.careHome === 'function') { const ch = window.careHome; window.careHome = function () { return careRashes(ch.apply(this, arguments)); }; }
+
+  /* ---------- Back goes to the page before, not the tab before ---------- */
+  // A guide's age tabs (Development's ages, Feeding and Everyday care's stage pills, Sleep's tabs, Health's checkups) switch
+  // the page in place. Tapping between them replaces the page instead of adding a step, so Back leaves the guide.
+  const TABS = '.dvx-ages,.st-pills,.ssw-tabs,.h2-track,.hub-pills,.stages-nav,.dev-stage-tabs';
+  const fromTab = () => { const e = window.event, t = e && e.target; return !!(t && t.closest && t.closest(TABS) && t.closest('#main')); };
+  const wrapNav = name => { const f = window[name]; if (typeof f !== 'function' || f.__fb) return;
+    const w = function () { const tab = fromTab(), before = typeof historyStack !== 'undefined' ? historyStack.length : 0;
+      const out = f.apply(this, arguments);
+      if (tab && typeof historyStack !== 'undefined' && historyStack.length === before + 1) historyStack.pop();
+      return out; };
+    w.__fb = true; window[name] = w; try { if (name === 'openPage') openPage = w; if (name === 'chgGo') chgGo = w; } catch (e) { } };
+  wrapNav('openPage'); wrapNav('chgGo');
+
+  /* ---------- search: the new pages can be found ---------- */
+  try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:serve', 'Feeding', 'How to serve foods', 'Food by food, at each age', 8191, 0], ['chg:Feeding:mock:recipes', 'Feeding', 'Simple recipes', 'Easy baby meals with a few ingredients', 8191, 0]); } catch (e) { }
+  window.__fb = { FOODS, RECIPES, AL };
+})();

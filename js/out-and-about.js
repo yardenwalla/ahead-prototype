@@ -521,11 +521,47 @@
       + gs.map(([label, g]) => `<p class="oa3-group">${F(label)}</p>` + chkCard(g.map(([icon, , t, sub]) => [icon, t, sub || '']), i => have.includes(g[i][1]), i => `oaBagToggle('${g[i][1]}')`)).join('');
   }
 
+  // Nov 30 (tester: "more comprehensive packing lists for travel would be helpful"): one full packing list for any trip
+  // away overnight, grouped the way you'd pack, and fitted to the baby's age and how {s’s} fed. Ticks stay on this phone.
+  const TRIP_KEY = 'ahead-oa-trippack';
+  const tripOn = () => { try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch (e) { return []; } };
+  window.oaTripTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  window.oaTripReset = () => { try { localStorage.removeItem(TRIP_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  function tripGroups() {
+    const m = ageNow(), bf = nursing(), fm = formula(), nurses = bf && how() !== 'Pumping' && how() !== 'Stored', bottles = fm || pumps();
+    const perDay = m < 1 ? '10–12' : m < 6 ? '8–10' : '6–8';
+    return [
+      ['Sleep', [['crib', 'pyard', 'A play yard or travel crib', 'Unless the place has a safe crib. Ask ahead'], ['home', 'sheet', 'Its own fitted sheet', 'Only the one made for it'], ['sack', 'sacks', m < 3 ? 'Two sleep sacks or swaddles' : 'Two sleep sacks', 'One to wear, one spare'], ['music', 'noise', 'White noise', 'A small machine, or an app'], ['moon', 'light', 'A night light', 'For feeds in a dark, new room'], ['pacifier', 'paci', 'Pacifiers, if {s} {use|uses} one', 'A spare or two']]],
+      ['Feeding', [nurses ? ['heart', 'nurse', 'Anything that makes nursing easier', 'A cover or pillow, if you use one'] : null,
+        bottles ? ['bottle', 'bottles', 'Bottles', 'One for each feed in a day, plus two'] : null,
+        fm ? ['bowl', 'formula', 'Formula, measured out', 'More than you think, in case of delays'] : null,
+        pumping() ? ['bottle', 'pump', 'Your pump, parts and charger', 'Plus milk storage bags'] : null,
+        pumps() && bf ? ['snow', 'cooler', 'A cooler bag and ice packs', 'For pumped milk on the way'] : null,
+        bottles ? ['drop', 'wash', 'Bottle brush and dish soap', 'A small travel size'] : null,
+        ['towel', 'burp', 'Burp cloths and bibs', 'A few of each'],
+        eats() ? ['bowl', 'snacks', 'Food and snacks {s} already {eat|eats}', 'Pouches, crackers, soft fruit'] : null,
+        eats() ? ['cup', 'cup', 'A cup, spoon and bowl', '{P} own, for water and meals'] : null,
+        eats() ? ['highchair', 'seat', 'A travel high chair or booster', 'If there won’t be one'] : null]],
+      ['Diapers and bath', [['diaper', 'diapers', `Diapers: about ${perDay} a day`, 'Plus a day’s worth extra'], ['hand', 'wipes', 'Wipes, and diaper cream', 'And a changing pad'], ['bag', 'bags', 'Bags for dirty diapers', 'And for wet clothes'], ['soap', 'bathwash', 'A gentle wash and a soft towel', 'Hotel towels can be rough'], ['towel', 'swim', 'Swim diapers', 'If there’s a pool or beach']]],
+      ['Clothes', [['shirt', 'outfits', 'An outfit a day, plus two', 'Blowouts happen'], ['moon', 'pjs', 'Pajamas', 'One for each night, plus one'], ['sun', 'hat', season() === 'cold' ? 'A warm hat, socks and a jacket' : 'A sun hat and light layers', 'For the weather where you’re going'], ['shirt', 'spare', 'A spare top for you', 'In your carry-on or car bag']]],
+      ['Health', [['thermo', 'thermo', 'A thermometer', 'One you know how to use'], ['drop', 'meds', m >= 3 ? 'Fever medicine your pediatrician OK’d' : 'Your pediatrician’s number', m >= 3 ? 'With its own syringe or dropper' : 'Any fever under 3 months means calling right away'], ['nose', 'saline', 'Saline drops and a nasal bulb', 'For a stuffy nose'], ['nail', 'nails', 'Nail file or clippers', ''], m >= 6 ? ['sun', 'sunscreen', 'Baby sunscreen', 'SPF 30 or more'] : null, ['notepad', 'docs', 'Insurance card and any prescriptions', 'And proof of age, if you’re flying']]],
+      ['Out and about', [['car', 'carseat', '{P} car seat', 'Or a confirmed rental seat'], ['stroller', 'stroller', 'Stroller or carrier', 'Or both'], ['toy', 'toys', 'A few favorite toys and books', 'Something new helps on travel days'], m >= 4 ? ['ring', 'teether', 'A teether', ''] : null, ['bag', 'diaperbag', 'The everyday diaper bag', 'Packed for the trip there']]]
+    ].map(([t, g]) => [t, g.filter(Boolean)]);
+  }
+  function tripPack() {
+    const gs = tripGroups(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k));
+    return page3('tripbag', 'bag', 'Trip packing list', 'Everything for a few nights away, fitted to Maya’s age.',
+      chkHead('What to pack', on.length, all.length, 'oaTripReset()').replace(' done<', ' packed<')
+      + gs.map(([label, g]) => `<p class="oa3-group">${F(label)}</p>` + chkCard(g.map(([icon, , t, sub]) => [icon, t, sub || '']), i => on.includes(g[i][1]), i => `oaTripTick('${g[i][1]}')`)).join('')
+      + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'));
+  }
+  const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;
   function detail3(id) {
     const m = ageNow(), bf = nursing(), fm = formula();
     const nurses = bf && how() !== 'Pumping' && how() !== 'Stored';
     const feedLine = nurses && fm ? 'Nurse or give a bottle, wherever you’re comfortable.' : nurses ? 'Nurse wherever you’re comfortable, or give a bottle of pumped milk.' : bf && !fm ? 'Give a bottle of pumped milk where you are. No need to warm it.' : bf ? 'Give a bottle where you are. Neither milk needs warming.' : 'Give a bottle where you are. Formula doesn’t need warming.';
 
+    if (id === 'tripbag') return tripPack();
     if (id === 'gear') return page3('gear', 'bag', 'Your gear', 'What to check on each one, every time you go out.',
       gear(ageNow()).replace(`<h2 class="hub-h2">${F('Your gear')}</h2>`, '')
       + h3note('Car seats, carriers and strollers each have their own height and weight limits. You’ll find them in the manual and on the gear itself.'));
@@ -558,7 +594,7 @@
         ['Book', `<h2 class="hub-h2">${F('Where will Maya sit?')}</h2>` + choicePair([[PH('seat-own'), 'A rear-facing infant car seat installed in a plane window seat with the lap belt', 'Own seat', 'Safest, in a car seat labeled for aircraft', 1], [PH('seat-lap'), 'A parent holding a baby on their lap in a plane seat', 'On your lap', 'Often free under 2, but less safe in turbulence', 0]])
           + plainRows([['notepad', 'When you book', 'Add {o} to the booking either way. If {s}’ll be on your lap, ask for a bassinet seat.'], m < 2 ? ['steth', 'Flying in the first weeks', 'Ask your pediatrician first.'] : null])
           + fold3('shield', 'Check the car seat label', aircraftLabel())
-          + fold3('bag', 'Flight packing extras', plainRows([fm || (bf && pumps()) ? ['bottle', 'One extra bottle', 'In case of delays'] : null, ['diaper', 'Diapers for the trip, plus extra', 'At least one more than you think'], ['shirt', 'A change of clothes', 'For {o}, in your carry-on'], eats() ? ['bowl', 'Snacks {s} already eats', 'Soft and easy, for delays'] : null, m >= 3 ? ['drop', 'Medicine you might need', 'A fever reducer your pediatrician has OK’d, with its syringe'] : ['chat', 'Your pediatrician’s number', 'In case of a fever. Under 3 months, call right away.'], ['book', 'Proof of {p} age', 'Like {p} birth certificate, for a lap seat']]))],
+          + fold3('bag', 'Flight packing extras', plainRows([fm || (bf && pumps()) ? ['bottle', 'One extra bottle', 'In case of delays'] : null, ['diaper', 'Diapers for the trip, plus extra', 'At least one more than you think'], ['shirt', 'A change of clothes', 'For {o}, in your carry-on'], eats() ? ['bowl', 'Snacks {s} already eats', 'Soft and easy, for delays'] : null, m >= 3 ? ['drop', 'Medicine you might need', 'A fever reducer your pediatrician has OK’d, with its syringe'] : ['chat', 'Your pediatrician’s number', 'In case of a fever. Under 3 months, call right away.'], ['book', 'Proof of {p} age', 'Like {p} birth certificate, for a lap seat']])) + tripRow()],
         ['Airport', plainRows([['bag', 'At security', bf && !fm && !pumps() ? 'Nothing extra for nursing. If you bring pumped milk, tell the officer.' : bf && !fm && !pumping() ? 'Breast milk can go through, even more than 3.4 oz. Tell the officer.' : bf && !fm ? 'Pumped milk and your pump can go through. Tell the officer.' : !bf ? 'Formula and water can go through. Tell the officer.' : pumping() ? 'Breast milk, formula and your pump can go through. Tell the officer.' : 'Breast milk and formula can go through. Tell the officer.'], ['stroller', 'At the gate', 'Gate-check the stroller. It waits at the plane door.'], ['car', 'If the car seat can’t go on', 'Not labeled for aircraft, or doesn’t fit? Check it at the gate.']])],
         ['On board', one3('In {p} own seat, keep {o} buckled in the car seat the whole flight. On your lap, take {o} out of the carrier for taxi, takeoff and landing.')
           + plainRows([['mouth', 'Ears on the way up and down', bf && !fm && how() === 'Nursing' ? 'Nursing or a pacifier helps.' : 'A feed or a pacifier helps.'], ['heart', 'Crying on board', 'Walk the aisle or offer a feed. Most people understand.'], ['hand', 'A diaper change', 'Ask the crew which restroom has the fold-down table.']])],
@@ -572,7 +608,7 @@
             [PH('hotel-after'), 'The same hotel room with a bare play yard beside the bed', 'Bare play yard', null],
             [['crib', 'A play yard, or a crib made after June 2011', 'Ask the hotel for one, or bring your own'], ['sofa', 'Not a couch either', 'Even for a nap, with you right there']], ['28%', '30%'])
           + plainRows([['home', 'Bringing your own play yard?', 'Use only the mattress and sheet made for it. No extra padding.']])
-          + fold3('bag', 'What to pack', plainRows([['sack', '{P} sleep sack', 'Warm without blankets, and it feels like home'], ['moon', 'A night light', 'For feeds in a dark, new room']]))],
+          + tripRow()],
         ['When you arrive', `<h2 class="hub-h2">${F('A room that’s safe for Maya')}</h2>` + fig3('away-room', 'A hotel room with a bare play yard against the wall and a travel bag up on a high closet shelf', AWAY_PINS)
           + checks3(m)
           + `<h2 class="hub-h2">${F('Good to know')}</h2>` + plainRows([['heart', 'Pets', 'Never leave {o} alone with a pet, even a gentle one.'], eats() ? ['bowl', 'Grandparents and treats', 'Share your food rules once, kindly, before the first meal.'] : null])],
@@ -598,7 +634,7 @@
         // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
         ['Before you go', chkHead('Before you go', abroadOn().length, abroadItems(m).length, 'oaAbroadReset()')
           + chkCard(abroadItems(m), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
-          + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>`
+          + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>` + tripRow()
 ],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],

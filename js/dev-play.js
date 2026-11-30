@@ -130,7 +130,7 @@
       9: { lead: '{S’s} learning that things go in, out and under. Stacking and hiding toys fit now.', now: [['toy-cups', 'Stacking cups'], ['toy-ball', 'Soft ball'], ['toy-flap', 'Lift\u2011the\u2011flap books']] },
       12: { lead: '{S’s} cruising and copying you, so pushing and pretend play fit now.', now: [['toy-push', 'Push toy'], ['toy-sorter', 'Shape sorter'], ['toy-pretend', 'Cup, spoon and teddy']] } }[ref];
     const toys = TOYS ? `<section class="dev-toys"><h2 class="hub-h2">${F('Toys that fit now')}</h2><p class="dev-toys-lead">${F(TOYS.lead)}</p>`
-      + `<div class="dev-toy-grid">${TOYS.now.map(([img, t]) => `<div class="dev-toy"><img src="assets/dev/${img}.jpg?v=3" alt=""><b>${F(t)}</b></div>`).join('')}</div></section>` : '';
+      + `<div class="dev-toy-grid">${TOYS.now.map(([img, t]) => `<button class="dev-toy" onclick="openPage('chg:Development:d:toy:${ref}:${img}')"><img src="assets/dev/${img}.jpg?v=3" alt=""><b>${F(t)}</b></button>`).join('')}</div></section>` : '';
     return frame('A few minutes is plenty', `Play ideas · by ${ref} months`, lead, `<div class="dev-ideas is-grid">${pics.map(a => tile(a, ref)).join('')}</div>${more}` + H().note('Looking away or fussing is Maya’s way of saying “enough for now.”') + toys);
   }
   window.devPlayPhoto = id => PHOTO[id] || '';
@@ -146,6 +146,30 @@
     return frame(B(a.title), 'Ideas to try together' + ahead(ref), B(ctx.explain || a.why || ''),
       (photo(a.id) ? `<figure class="dev-idea-hero is-photo">${photo(a.id)}</figure>` : devPlayArt(a.id) ? `<figure class="dev-idea-hero">${devPlayArt(a.id)}</figure>` : '') + h.steps(steps) + (ctx.notice ? h.tip('What to notice', B(ctx.notice)) : ''));
   }
+  // Nov 30 (tester feedback: "I thought I'd be able to click the toys"): each toy opens a short page. Why it fits now,
+  // how to play with it, and what to look for when you buy one (AAP toys report; CPSC small-parts rule).
+  const TOY_PAGE = {
+    'toy-cards': ['High-contrast cards', 'Bold black-and-white shapes are the easiest thing for a young baby to see.', ['Hold a card 8–12 inches from {p} face.', 'Move it slowly side to side, and watch {p} eyes follow.', 'Prop one beside {o} during tummy time.'], 'Thick card or fabric, with no small pieces. Swap them out when {s} {lose|loses} interest.'],
+    'toy-mat': ['Play mat', 'A soft, flat space for tummy time and kicking on {p} back.', ['Lay {o} on {p} back, then on {p} tummy for a few minutes at a time.', 'Get down at {p} level and talk to {o}.', 'Put a toy just within reach to look at.'], 'A firm, flat mat on the floor. Never for sleep.'],
+    'toy-soft-rattle': ['Soft rattle', 'A gentle sound helps {o} find where it’s coming from.', ['Shake it softly to one side, and wait for {o} to turn.', 'Try the other side.', 'Once {s} {grab|grabs}, put it in {p} hand.'], 'Light and soft, with no parts that come off.'],
+    'toy-ring-rattle': ['Ring rattle', 'Easy to grab, and the sound rewards {o} for moving it.', ['Hold it near {p} hand so {s} can reach for it.', 'Let {o} bring it to {p} mouth. That’s how {s} {explore|explores}.', 'Shake it together, then pause.'], 'Too big to fit in {p} mouth, with no small parts.'],
+    'toy-crinkle': ['Crinkle book', 'Soft pages make a sound when {s} {squeeze|squeezes} them.', ['Sit {o} on your lap and turn the pages slowly.', 'Name what you see on each page.', 'Let {o} grab and crinkle it.'], 'Fabric, washable, with stitched-on details rather than glued ones.'],
+    'toy-gym': ['Play gym', 'Toys hanging just above {o} make reaching and kicking worth trying.', ['Lay {o} on {p} back under it.', 'Move one toy closer to {p} hand.', 'Swap the toys now and then to keep it new.'], 'Sturdy legs, and toys tied on tight. Take it away once {s} can pull up on it.'],
+    'toy-rattle': ['Ball rattle', 'Easy to hold, safe to chew, and fun to bang and drop.', ['Hand it to {o} while {s} {sit|sits} with support.', 'Roll it gently and let {o} reach for it.', 'Shake it, then hide it under a cloth.'], 'Bigger than a toilet paper tube is wide, so it can’t be swallowed.'],
+    'toy-bowl': ['Pot and spoon', 'Banging teaches cause and effect, and you already own it.', ['Give {o} a small pot and a wooden spoon.', 'Show {o} a bang, then wait for {p} turn.', 'Add a second spoon, or a lid.'], 'Light, unbreakable pots from your kitchen. Nothing heavy or sharp.'],
+    'toy-books': ['Board books', 'Thick pages are easy to grab and turn, even when they’re chewed.', ['Sit together and point to the pictures.', 'Name things, and make the sounds.', 'Let {o} turn the pages, even backward.'], 'Thick card pages with rounded corners.'],
+    'toy-cups': ['Stacking cups', 'In, out and under are big ideas right now, and cups are made for them.', ['Stack two or three, and let {o} knock them down.', 'Hide a small toy under one and lift it.', 'Nest them, then take them apart together.'], 'Smooth edges, BPA-free plastic or silicone. Bath-time cups work too.'],
+    'toy-ball': ['Soft ball', 'Rolling it back and forth is an early way to take turns.', ['Sit facing {o}, legs apart, and roll it gently.', 'Cheer when {s} {push|pushes} it back.', 'Roll it a little out of reach to tempt crawling.'], 'Soft fabric or knit, too big to fit in {p} mouth.'],
+    'toy-flap': ['Lift-the-flap books', 'Finding what’s hiding behind a flap is peekaboo in a book.', ['Ask “Where’s the bunny?” and lift the flap together.', 'Let {o} try lifting it.', 'Read the same one again and again.'], 'Board books with thick, sturdy flaps.'],
+    'toy-push': ['Push toy', 'Something steady to lean on helps {o} practice walking.', ['Stand it in front of {o} once {s} can pull up.', 'Stay close the first few times.', 'Use it on flat floors, away from stairs.'], 'Wide and stable, with a weighted base. Skip seated baby walkers.'],
+    'toy-sorter': ['Shape sorter', 'Fitting shapes into holes builds problem-solving and hand control.', ['Start with one shape and its hole.', 'Show {o}, then hand it over.', 'Add more shapes as {s} {get|gets} the idea.'], 'Chunky shapes, too big to fit in {p} mouth.'],
+    'toy-pretend': ['Cup, spoon and teddy', 'Copying what you do is the start of pretend play.', ['Pretend to feed the teddy.', 'Hand {o} the spoon and see what {s} {do|does}.', 'Give teddy a nap, a bath or a hug.'], 'A soft toy with stitched eyes, and a cup and spoon made for babies.']
+  };
+  function toyPage(ref, id) {
+    const t = TOY_PAGE[id], h = H(); if (!t) return ideasPage(ref);
+    return frame(t[0], `Toys that fit now · by ${ref} months`, t[1], `<figure class="dev-idea-hero is-photo fb-toy-hero"><img src="assets/dev/${id}.jpg?v=3" alt=""></figure>`
+      + `<h2 class="hub-h2">${F('How to play')}</h2>` + h.steps(t[2]) + h.tip('What to look for', t[3]));
+  }
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {
     const [, cat, screen, a, b, c] = p.split(':');
@@ -158,6 +182,7 @@
         return `<h2 class="hub-h2">${F(NAMES[d] || d)}</h2><div class="hub-card" style="padding:4px 16px">${L.map((l, i) => { const key = typeof journeySkillKey === 'function' ? journeySkillKey(l) : ''; return `<p style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0;padding:10px 0;${i < L.length - 1 ? 'border-bottom:1px solid var(--line,#f0ebe8);' : ''}font-size:14.5px"><span>${hb(F(l))}</span>${seen(l) ? `<span class="hub-chip is-done" style="flex:none">${F('Seen')} ✓</span>` : `<button class="hub-seen" style="flex:none" onclick="hubSeen('${key}')">${F('Seen it')}</button>`}</p>`; }).join('')}</div>`; }).join('');
       return frame(`What Maya may do by ${ref === 12 ? '12 months' : ref + ' months'}`, 'All milestones', 'There’s no score to complete, and every baby gets there at their own pace.', body); }
     if (cat === 'Development' && screen === 'd' && a === 'move') return movePage(DEV_STAGES[b] ? Number(b) : devRef(Number(b)));
+    if (cat === 'Development' && screen === 'd' && a === 'toy') return toyPage(DEV_STAGES[b] ? Number(b) : devRef(Number(b)), c);
     if (cat === 'Development' && screen === 'd' && a === 'idea') return ideaPage(DEV_STAGES[b] ? Number(b) : devRef(Number(b)), c);
     return baseRoute(p);
   };

@@ -71,7 +71,8 @@
       let ok = savePhotos(all);
       if (!ok) { all[m] = shrink(image, 360, 0.8); ok = savePhotos(all); }
       if (ok && typeof storyResetPosition === 'function') storyResetPosition(m);
-      const y = scrollY; render(); scrollTo(0, y);
+      // Nov 30 (tester: "it jumped to 7 months"): stay on the month the photo was added to, after the page redraws.
+      const y = scrollY; render(); if (typeof memPick === 'function' && document.querySelector(`.mem-card[data-m="${m}"]`)) memPick(m); scrollTo(0, y);
       if (!ok) return hubToast('Couldn’t keep that photo', 'This viewer can’t store photos. Open Ahead in your phone’s browser to keep them.');
       // Saved first, calmly. Sharing is one tap away, never automatic.
       hubToast('Photo saved', `${m === 0 ? 'Newborn' : m === 12 ? '1 year' : m + ' month' + (m === 1 ? '' : 's')} · in Memories`, typeof storyShare === 'function' ? ['Share', `storyShare(${m}, { saved: true })`] : null);
@@ -430,7 +431,7 @@
   function saveFirstPage() {
     const a = developmentMonth(actualMonth()), ideas = a < 2 ? ['First smile', 'First bath', 'First outing', 'Lifted head on tummy'] : a < 5 ? ['First laugh', 'Held head up', 'Rolled over', 'Grabbed a toy'] : a < 8 ? ['Sat up', 'First taste of food', 'First tooth', 'Rolled over'] : a < 11 ? ['Crawled', 'Pulled up', 'First tooth', 'Waved bye-bye'] : ['First word', 'First steps', 'Waved bye-bye', 'Clapped'];
     return detailPage('Development', 'Firsts', 'Save a first', 'What did Maya do? It goes in Memories.',
-      `<section class="hub-card hub-own-first"><label for="firstTitle">${F('What happened')}</label><input id="firstTitle" class="search" maxlength="80" placeholder="${F('For example, ' + ideas[0].charAt(0).toLowerCase() + ideas[0].slice(1))}"><p class="hub-own-ideas">${F('Ideas')}</p><div class="hub-choice-chips">${ideas.map(t => `<button onclick="hubFirstFill('${t}')">${t}</button>`).join('')}</div><p class="hub-own-ideas">${F('Which month?')}</p>${memMonthChips(window.__firstMonth != null ? window.__firstMonth : actualMonth(), 'hubFirstMonth')}<button class="hub-button" onclick="hubSaveFirst()">${F('Save to Memories')}</button></section>`, 'star');
+      `<section class="hub-card hub-own-first"><label for="firstTitle">${F('What happened')}</label><input id="firstTitle" class="search" maxlength="80" placeholder="${F('For example, ' + ideas[0].charAt(0).toLowerCase() + ideas[0].slice(1))}"><p class="hub-own-ideas">${F('Ideas')}</p><div class="hub-choice-chips">${ideas.map(t => `<button onclick="hubFirstFill('${t}')">${t}</button>`).join('')}</div><label class="hub-own-ideas" for="firstDate">${F('When?')}</label>${(() => { const d0 = window.__firstMonth != null ? memMonthDate(window.__firstMonth) : iso(NOW); return `<input id="firstDate" class="search hub-first-date" type="date" value="${d0}" min="${profile.dob}" max="${iso(NOW)}" oninput="hubFirstDateHint(this.value)"><p class="hub-first-when" id="firstWhen">${F(hubFirstWhen(d0))}</p>`; })()}<button class="hub-button" onclick="hubSaveFirst()">${F('Save to Memories')}</button></section>`, 'star');
   }
   function detailPage(cat, context, title, lead, inner, artName) { return H().detail(cat, context, title, lead, inner, artName); }
 
@@ -800,7 +801,7 @@
 
   /* ---------- Your own firsts, with a date ---------- */
   window.hubSaveFirst = function () {
-    const t = (document.getElementById('firstTitle') || {}).value || '', d = memMonthDate(window.__firstMonth != null ? window.__firstMonth : actualMonth());
+    const t = (document.getElementById('firstTitle') || {}).value || '', dv = (document.getElementById('firstDate') || {}).value, d = dv && dv >= profile.dob && dv <= iso(NOW) ? dv : memMonthDate(window.__firstMonth != null ? window.__firstMonth : actualMonth());
     if (!t.trim()) return hubToast('Add what happened', 'For example: Crawled.');
     const data = journeyData();
     data.records.push({ id: 'milestone-own-' + Date.now(), type: 'milestone', title: t.trim().slice(0, 80), date: d, notes: '', status: 'attended', own: true });
@@ -808,6 +809,9 @@
     const rec = data.records[data.records.length - 1];
     window.__firstMonth = null; memShowMonth(memMonthOf(d)); hubToast('A first, saved', `“${t.trim()}” is in Memories`, ['See it in Memories', `document.querySelectorAll('.hub-toast').forEach(t=>t.remove());memShowMonth(memMonthOf('${d}'))`]);
   };
+  // Nov 30 (tester feedback): a first is added by its date, and Memories puts it in the right month.
+  window.hubFirstWhen = d => { if (!d) return ''; const m = memMonthOf(d); return `In Memories, it goes under ${m === 0 ? 'Newborn' : m === 12 ? '1 year' : m === 1 ? '1 month' : m + ' months'}`; };
+  window.hubFirstDateHint = d => { const el = document.getElementById('firstWhen'); if (el) el.textContent = hubFirstWhen(d); };
   window.hubFirstFill = t => { const el = document.getElementById('firstTitle'); if (el) { el.value = t; el.focus(); } };
 
   /* ---------- Saves are plain taps: some in-app viewers block form submits ---------- */

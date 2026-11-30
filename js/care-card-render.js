@@ -24,8 +24,11 @@ window.aheadCareCard = function (d, inApp) {
   if (napN || (d.times || []).length) tiles.push(tile('nap', 'nap-ink', `<svg viewBox="0 0 ${Math.max(1, napN) * 22} 26" aria-hidden="true">${Array.from({ length: Math.max(1, napN) }, (_, i) => `<rect x="${i * 22}" y="9" width="16" height="9" rx="4.5" fill="#f3d58a"/>`).join('')}</svg>`, 'Naps', napN ? `${esc(d.naps)} ${d.naps === '1' ? 'nap' : 'naps'} a day` : 'Naps', (d.times || []).length ? `<div class="times">${d.times.map(t => `<em>${esc(t)}</em>`).join('')}</div>` : '', !(d.milk || d.often)));
   if (d.bed) tiles.push(tile('dusk', 'dusk-ink', '<svg viewBox="0 0 60 26" aria-hidden="true"><path d="M2 22h56" stroke="#e3b8cf" stroke-width="2.5" stroke-linecap="round"/><path d="M18 22a10 10 0 0 1 20 0Z" fill="#f4c3a8"/></svg>', 'Bedtime', esc(d.bed), '', false));
   if ((d.asleep || []).length) tiles.push(tile('night', 'night-ink', '<svg viewBox="0 0 60 26" aria-hidden="true"><path d="M12 3a10 10 0 1 0 9 15A8.5 8.5 0 0 1 12 3Z" fill="#8e9ad0"/></svg>', 'Falls asleep with', esc(d.asleep.join(', ')), '', false));
+  if ((d.dress || []).length) tiles.push(tile('night', 'night-ink', '<svg viewBox="0 0 60 26" aria-hidden="true"><path d="M8 4h14l6 6-4 4v10H8V14l-4-4Z" fill="#c9cff0"/></svg>', 'Dress for sleep', esc(d.dress.join(' or ')), '', false));
   if (tiles.length % 2 && tiles.length > 1) tiles[tiles.length - 1] = tiles[tiles.length - 1].replace('class="tile"', 'class="tile wide"');
   if (tiles.length) h += `<h2 class="acc-h2">The day</h2><div class="tiles">${tiles.join('')}</div>`;
+  // Nov 30: the day, hour by hour, as the parent wrote it.
+  if ((d.day || []).length) h += `<h2 class="acc-h2">A typical day</h2><div class="list acc-day">${d.day.map(([t, w]) => `<div class="row acc-day-r"><span class="acc-day-t">${esc(t || '·')}</span><span class="row-copy"><b>${esc(w || '')}</b></span></div>`).join('')}</div>`;
   // Good to know: what helps, allergies, anything else.
   const know = [];
   if ((d.calm || []).length) know.push(row('heart', 'feed', `If ${esc(they)}${they === 'they' ? '’re' : '’s'} upset, try`, esc(d.calm.map(cap).join(', '))));
