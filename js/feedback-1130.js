@@ -3,7 +3,7 @@
    - Feeding: "How to serve" food by food (each food by age, Huckleberry-style), simple recipes, and an allergen page
      where tapping an allergen shows how to give it. The Feeding stage page links to both from solids prep on.
    - Feeding: the "Every day" line says plainly why iron drops depend on breast milk versus formula.
-   - Everyday care: every common rash on the main page, and how teething can change feeds and poop.
+   - Everyday care: how teething can change feeds and poop (every common rash now sits on the rash page, in care-v2.js).
    - Navigation: switching between a guide's age tabs no longer adds a step to Back, so Back goes to the page before. */
 (function () {
   const H = () => window.__hub, F = s => (H() ? H().F(s) : String(s));
@@ -15,6 +15,8 @@
 
   /* ---------- Feeding page pieces (the same look as the other Feeding guides) ---------- */
   const head = (art, label, title, why) => `<div class="dev-area-head ss-head" style="--area:#fbe4ec;--area-ink:#9b4766"><span class="dev-area-head-art sf-head-art">${ic(art)}</span><p class="hub-context">${F(label)}</p><h1>${F(title)}</h1>${why ? `<p class="hub-lead">${F(why)}</p>` : ''}</div>`;
+  // Nov 30 (Yarden's inspiration): the food guide opens with a plain header, no colored card.
+  const plainHead = (eyebrow, title, lead) => `<header class="fb-plain">${eyebrow ? `<p class="fb-eb">${F(eyebrow)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</header>`;
   const page = (top, body, cls) => `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page ${cls || ''}" data-overview="${FCAT}" data-ss="1" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}${top}<div class="care-tpl is-howto">${body}</div></div>`;
   const h2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
   const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=1" alt="${esc(alt || '')}" loading="lazy">`;
@@ -38,11 +40,11 @@
   // the pincer grasp comes in, and lumpier mash), 12 months (most of what the family eats, cut small and soft).
   // Sources: AAP (HealthyChildren: starting solids, choking prevention), CDC (foods and drinks for 6–24 months), NIAID (allergens).
   const FOODS = [
-    { id: 'avocado', n: 'Avocado', g: 'fruit', pic: 'opt-avocado', why: 'Soft, creamy and full of healthy fats, with no cooking.',
-      a: { 6: [['opt-avocado', 'Thick spears', 'Ripe avocado cut into spears about two fingers wide. Leave a little skin on one end for grip.', 'Finger food'], ['tx-avo-1', 'Mashed smooth', 'Mash with a fork. Thin with a little breast milk or formula if it’s thick.', 'Spoon-fed']],
+    { id: 'avocado', n: 'Avocado', g: 'fruit', pic: 'opt-avocado', why: 'Soft, creamy and ready to serve without cooking.',
+      a: { 6: [['opt-avocado', 'Thick, long wedges', 'Cut into pieces long enough to stick out of {p} fist.', 'Finger food'], ['tx-avo-2', 'Soft mash', 'Mash ripe avocado with a fork. Offer on a spoon.', 'Spoon-fed']],
         9: [['tx-avo-3', 'Small soft pieces', 'Chickpea-size cubes {s} can pinch between finger and thumb.', 'Finger food'], ['tx-avo-2', 'Lumpy mash', 'Mash it less, so {s} {get|gets} used to soft lumps.', 'Spoon-fed']],
         12: [['tx-avo-3', 'Pieces, or spread on toast', 'Small cubes, or mashed thin on a strip of toast.', '']] },
-      safe: 'Pick avocados ripe enough to squish easily between your fingers.' },
+      safe: 'Remove the skin and pit. Choose ripe avocado soft enough to squish between your fingers.' },
     { id: 'banana', n: 'Banana', g: 'fruit', pic: 'opt-banana', why: 'Soft, sweet and easy to hold. No cooking needed.',
       a: { 6: [['opt-banana', 'A long spear', 'Cut the banana in half, then press a finger into the end. It splits into three easy spears.', 'Finger food'], ['tx-ban-1', 'Mashed smooth', 'Mash a ripe banana with a fork until there are no lumps.', 'Spoon-fed']],
         9: [['tx-ban-3', 'Small pieces', 'Chickpea-size pieces, or thin slices cut in half.', 'Finger food'], ['tx-ban-2', 'Lumpy mash', 'Leave some soft lumps in.', 'Spoon-fed']],
@@ -131,22 +133,31 @@
   ];
   const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains and dairy']];
   const bucket = () => { const m = ageMo(); return m >= 12 ? 12 : m >= 9 ? 9 : 6; };
-  const AGE_TABS = [['6', '6+ months'], ['9', '9+ months'], ['12', '12+ months']];
+  const AGE_TABS = [['6', '6–8 months'], ['9', '9–11 months'], ['12', '12+ months']];
 
   function servePage() {
-    const tile = f => `<button class="fb-food" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
-    return page(head('bowl', 'How to serve', 'Food by food, at {p} age', 'Tap a food to see how to cut, cook and serve it.'),
-      `<div class="fb-foods">${GROUPS.map(([g]) => FOODS.filter(f => f.g === g).map(tile).join('')).join('')}</div>`
-      + callout('There’s no perfect first food', 'Start with what your family eats, and include something rich in iron every day.'), 'fb-serve');
+    const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
+    return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
+      `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
+      + `<div class="fb-foods">${GROUPS.map(([g]) => FOODS.filter(f => f.g === g).map(tile).join('')).join('')}</div><p class="fb-none" hidden>${F('No match yet. Try another food, or the recipes.')}</p>`
+      + callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.'), 'fb-serve');
   }
+  window.fbFoodFilter = q => { q = String(q || '').trim().toLowerCase(); let n = 0;
+    document.querySelectorAll('#main .fb-food').forEach(b => { const on = !q || b.dataset.name.includes(q); b.hidden = !on; if (on) n++; });
+    const none = document.querySelector('#main .fb-none'); if (none) none.hidden = n > 0; };
   function foodPage(id) {
     const f = FOODS.find(x => x.id === id); if (!f) return null;
     const now = String(bucket());
+    const tabs = `<div class="fb-tabs" role="tablist">${AGE_TABS.map(([v, label]) => `<button role="tab" aria-selected="${v === now}" class="${v === now ? 'is-on' : ''}" onclick="fbTab(this,'${v}')">${F(label)}</button>`).join('')}</div>`;
     const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || [];
-      return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${photoCard(opts.map(([src, t, how, label]) => [src, t, how, label]))}</div>`; }).join('');
-    return page(head('bowl', 'How to serve', f.n, f.why),
-      h2('By age') + `<div class="fb-tabwrap">${ageTabs(f.id, AGE_TABS, now)}${blocks}</div>`
-      + (f.safe ? `<section class="fb-safe"><b>${F('Safety note')}</b><p>${F(f.safe)}</p></section>` : ''), 'fb-food-page');
+      return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>'}`
+        + h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it')
+        + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section></div>`; }).join('');
+    const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+    return page(plainHead('How to serve', f.n, f.why),
+      `<div class="fb-tabwrap">${tabs}${blocks}</div>`
+      + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p></div></section>` : '')
+      + `<p class="fb-foot">${F('Always sit {o} upright and stay close while {s} {eat|eats}.')}</p>`, 'fb-food-page');
   }
 
   /* ---------- Simple recipes ---------- */
@@ -210,7 +221,7 @@
     const facts = [['clock', r.time], ['bowl', r.makes], ['star', `From ${r.from} months`]];
     return page(`<div class="fd-hero"><div class="fd-hero-copy"><p class="fd-hero-eb">${F('Simple recipe')}</p><h1>${F(r.n)}</h1><p>${F(r.why)}</p></div><img class="fd-hero-img" src="assets/feeding/${r.pic}.jpg?v=1" alt=""></div>`,
       `<div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div>`
-      + h2('You’ll need') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
+      + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
       + h2('How to make it') + steps(r.how)
       + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
   }
@@ -231,13 +242,14 @@
   const alDone = () => { try { return JSON.parse(localStorage.getItem('ahead-fd-allergens') || '[]'); } catch (e) { return window.__alMem || []; } };
   let alPick = null;
   const TICK = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  const CIRCLE_TICK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></svg>';
   function alSection() {
     const done = alDone(), cur = AL.find(a => a[0] === alPick) || AL.find(a => !done.includes(a[0])) || AL[0];
     const [n, pic, short, how] = cur, had = done.includes(n);
     const strip = `<div class="fb-al-strip" role="tablist" aria-label="${esc(F('The 9 common allergens'))}">${AL.map(([a, p]) => `<button role="tab" aria-selected="${a === n}" class="fb-al-t${a === n ? ' is-on' : ''}${done.includes(a) ? ' is-done' : ''}" onclick="fbAlPick('${a}')"><span>${img(p, '')}${done.includes(a) ? `<i>${TICK}</i>` : ''}</span><b>${F(a)}</b></button>`).join('')}</div>`;
-    const card = `<section class="fb-al-card"><div class="fb-al-top">${img(pic, n)}<div><em>${F(short)}</em><b>${F('How to give ' + (n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()))}</b></div></div>${steps(how())}`
-      + `<button class="fb-al-had${had ? ' is-on' : ''}" aria-pressed="${had}" onclick="fbAlHad('${n}')">${had ? TICK + F(`{S’s} had ${n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()}`) : F(`Mark as tried`)}</button></section>`;
-    return `<div id="fb-al">${h2('Tap one to see how')}<p class="fd-g-lead fb-al-count">${F(`One new allergen at a time, at home, earlier in the day. ${done.length} of ${AL.length} tried.`)}</p>${strip}${card}</div>`;
+    const card = `<section class="fb-al-card"><div class="fb-al-top">${img(pic, n)}<div><em>${F(short)}</em><b>${F('How to give ' + (n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()))}</b></div></div><ol class="fb-steps fb-steps2">${how().map(([t, d], i) => `<li><i>${i + 1}</i><span><b>${F(t)}${/[.?!]$/.test(t) ? '' : '.'}</b><small>${F(d)}</small></span></li>`).join('')}</ol>`
+      + `<button class="fb-al-had${had ? ' is-on' : ''}" aria-pressed="${had}" onclick="fbAlHad('${n}')">${had ? TICK + F(`{S’s} had ${n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()}`) : CIRCLE_TICK + F('Mark as tried')}</button></section>`;
+    return `<div id="fb-al">${h2('Tap one to see how')}<p class="fd-g-lead fb-al-count">${F('One new allergen at a time, at home, earlier in the day.')}</p>${strip}${card}</div>`;
   }
   const alRedraw = () => { const el = document.getElementById('fb-al'); if (el) el.outerHTML = alSection(); };
   window.fbAlPick = a => { alPick = a; alRedraw(); const s = document.querySelector('#fb-al .fb-al-t.is-on'); if (s) s.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); };
@@ -257,7 +269,7 @@
   /* ---------- the Feeding stage page: two doors once solids are close ---------- */
   function addDoors(html) {
     if (/data-fb-doors/.test(html)) return html;
-    const doors = `<h2 class="hub-h2" data-fb-doors>${F('What to make')}</h2><div class="fb-doors"><button onclick="${go('serve')}"><span>${img('tx-avo-3', '')}</span><b>${F('Food by food')}</b><small>${F('How to serve each food at {p} age')}</small></button><button onclick="${go('recipes')}"><span>${img('rot-pancake', '')}</span><b>${F('Simple recipes')}</b><small>${F('Quick meals with a few ingredients')}</small></button></div>`;
+    const doors = `<h2 class="hub-h2" data-fb-doors>${F('Food ideas')}</h2><div class="fb-doors"><button onclick="${go('serve')}"><span>${img('tx-avo-3', '')}</span><b>${F('How to serve foods')}</b><small>${F('See how to cut and prepare each food.')}</small></button><button onclick="${go('recipes')}"><span>${img('rot-pancake', '')}</span><b>${F('Simple recipes')}</b><small>${F('Easy meals with a few ingredients.')}</small></button></div>`;
     // Right after the "Right now" rows.
     const i = html.indexOf('<div class="hub-list fd-plist">'); if (i < 0) return html;
     let depth = 0, j = i;
@@ -287,29 +299,7 @@
     return h;
   };
 
-  /* ---------- Everyday care: every common rash on the main page ---------- */
   const CCAT = 'Daily rhythm';
-  const RASH_NAME = { diaper: 'Diaper rash', drool: 'Drool rash', eczema: 'Eczema', heat: 'Heat rash', acne: 'Baby acne', cradle: 'Cradle cap', newborn: 'Newborn rash', peeling: 'Peeling skin', strawberry: 'Strawberry mark' };
-  const RASH_PIC = { diaper: 'th-skin', drool: 'rash-drool', eczema: 'rash-eczema', heat: 'rash-heat', acne: 'rash-acne', cradle: 'rash-cradle', newborn: 'rash-newborn', peeling: 'rash-peeling', strawberry: 'rash-strawberry' };
-  // Most common at each stage first; every one is on the page at every stage.
-  const RASH_BY_STAGE = [['diaper', 'newborn', 'acne', 'peeling', 'cradle', 'heat', 'eczema', 'strawberry', 'drool'],
-    ['diaper', 'acne', 'cradle', 'eczema', 'drool', 'heat', 'strawberry', 'newborn', 'peeling'],
-    ['drool', 'diaper', 'eczema', 'heat', 'cradle', 'acne', 'strawberry', 'newborn', 'peeling'],
-    ['diaper', 'drool', 'eczema', 'heat', 'cradle', 'strawberry', 'acne', 'newborn', 'peeling']];
-  function careRashes(html) {
-    const m = /data-care-stage="(\d)"/.exec(html); if (!m) return html;
-    const v = Number(m[1]), ids = RASH_BY_STAGE[v] || RASH_BY_STAGE[0];
-    const tile = id => `<button onclick="openPage('chg:${CCAT}:d:rash:${id}')"><span class="care-see-art"><img class="care-see-photo" src="assets/care/${RASH_PIC[id]}.jpg?v=1" alt="" loading="lazy"></span><b>${F(RASH_NAME[id])}</b></button>`;
-    const sec = `<h2 class="hub-h2" data-fb-rashes>${F('Rashes and skin')}</h2><div class="care-see fb-rashes">${ids.map(tile).join('')}</div>`;
-    // Into the "Is this normal?" section: the rashes lead, and whatever else was there (poop colors, yellow skin, teething) stays.
-    return html.replace(/<h2 class="hub-h2">Is this normal\?<\/h2><div class="care-see">([\s\S]*?)<\/div>(<div class="hub-list" style="margin-top:10px">)/, (all, tiles, after) => {
-      const kept = [...tiles.matchAll(/<button onclick="([^"]*)">[\s\S]*?<b>([^<]*)<\/b><\/button>/g)].filter(t => !/:rash:/.test(t[1]));
-      const SUB = { 'Poop colors': 'What each color means', 'Poop after solids': 'Thicker, smellier and more colorful', 'Yellow skin': 'Jaundice, and when to call', 'Teething': 'Drool, chewing and sore gums' };
-      const COLR = { diaper: ['#e7effc', '#46638c'], tooth: ['#e6f5ec', '#356651'], sun: ['#fff3dc', '#8a6a2a'] };
-      const rows = kept.map(t => { const k = /poop/.test(t[1]) ? 'diaper' : /teeth|teething/.test(t[1]) ? 'tooth' : 'sun'; return `<button class="hub-row hl-row" style="--hl-bg:${COLR[k][0]};--hl-ink:${COLR[k][1]}" onclick="${t[1]}"><span class="hub-dot">${ic(k, CCAT)}</span><span class="hub-row-copy"><b>${t[2]}</b>${SUB[t[2]] ? `<small>${F(SUB[t[2]])}</small>` : ''}</span><span class="hub-chev" aria-hidden="true">›</span></button>`; }).join('');
-      return sec + `<h2 class="hub-h2">${F('Is this normal?')}</h2>` + after.replace('margin-top:10px', 'margin-top:0') + rows;
-    });
-  }
   /* ---------- Everyday care: teething and the tummy ---------- */
   function teethingTummy(html) {
     if (/data-fb-tummy/.test(html)) return html;
@@ -331,7 +321,7 @@
     if (String(r) === `chg:${CCAT}:d:p:teething`) h = teethingTummy(h);
     return h;
   };
-  if (typeof window.careHome === 'function') { const ch = window.careHome; window.careHome = function () { return careRashes(ch.apply(this, arguments)); }; }
+  // Nov 30 (Yarden): rashes don't belong on the main page; they're all on the rash page instead (care-v2.js).
 
   /* ---------- Back goes to the page before, not the tab before ---------- */
   // A guide's age tabs (Development's ages, Feeding and Everyday care's stage pills, Sleep's tabs, Health's checkups) switch
@@ -345,6 +335,23 @@
       return out; };
     w.__fb = true; window[name] = w; try { if (name === 'openPage') openPage = w; if (name === 'chgGo') chgGo = w; } catch (e) { } };
   wrapNav('openPage'); wrapNav('chgGo');
+
+  /* ---------- Timeline: the First foods read-ahead, from Yarden's mockup ---------- */
+  // A photo beside the headline, the signs as photo tiles in one row, What to do as icon rows, and the tip with a sprout.
+  const ROW_IC = [[/Feeding:d:setup/, 'highchair'], [/Feeding:safe/, 'shield'], [/Feeding:d:approach/, 'bowl'], [/health-visit/, 'steth']];
+  function solidsReadAhead(h) {
+    h = h.replace('<div class="hub-detail-head dev-area-head ss-head ya-chg-head"', '<div class="hub-detail-head dev-area-head ss-head ya-chg-head fb-has-img"')
+      .replace(/(<p class="hub-lead">[^<]*<\/p>)(<\/div>)/, '$1<img class="fb-head-img" src="assets/feeding/first-foods.jpg?v=1" alt="">$2');
+    h = h.replace(/<section class="ph-rows">([\s\S]*?)<\/section>/, (m, inner) => {
+      const tiles = [...inner.matchAll(/<img src="([^"]+)" alt="([^"]*)"[\s\S]*?<b>([^<]*)<\/b>/g)].map(x => `<div class="fb-sign"><span><img src="${x[1]}" alt="" loading="lazy"></span><b>${x[3]}</b></div>`).join('');
+      return `<section class="fb-signs">${tiles}</section>`; });
+    h = h.replace(/<section class="ph-rows ya-pr">([\s\S]*?)<\/section>/, (m, inner) => `<section class="hub-list fb-icrows">` + inner.replace(/<button class="ph-sign ya-go" onclick="([^"]*)"><span class="ph-thumb"><img[^>]*><\/span>/g, (q, oc) => {
+      const icn = (ROW_IC.find(([re]) => re.test(oc)) || [0, 'bowl'])[1];
+      return `<button class="hub-row fb-icrow" onclick="${oc}"><span class="hub-dot">${ic(icn)}</span>`; }).replace(/<span class="ph-sign-txt"><b>/g, '<span class="hub-row-copy"><b>').replace(/<\/b><span>([^<]*)<\/span><\/span><i class="ya-chev"[^>]*>›<\/i>/g, '</b><small>$1</small></span><span class="hub-chev" aria-hidden="true">›</span>') + `</section>`);
+    h = h.replace('<div class="hub-tip"><b>No need to rush</b>', `<div class="hub-tip fb-tip-sprout"><span class="fb-sprout">${ic('leaf')}</span><div><b>${F('No need to rush')}</b>`).replace(/(fb-tip-sprout[\s\S]*?<\/b>[^<]*)(<\/div>)/, '$1</div>$2');
+    return h;
+  }
+  { const tb = window.changesRoute; window.changesRoute = function (r, ...a) { const h = tb.call(this, r, ...a); return typeof h === 'string' && String(r) === 'chg:Timeline:c:solids' ? solidsReadAhead(h) : h; }; }
 
   /* ---------- search: the new pages can be found ---------- */
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:serve', 'Feeding', 'How to serve foods', 'Food by food, at each age', 8191, 0], ['chg:Feeding:mock:recipes', 'Feeding', 'Simple recipes', 'Easy baby meals with a few ingredients', 8191, 0]); } catch (e) { }

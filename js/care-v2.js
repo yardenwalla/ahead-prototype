@@ -465,7 +465,7 @@
     if (window.careMini) { window.__carePhotoOff = true; const m = careMini(mini); window.__carePhotoOff = false; if (m) b = b.replace(/<span class="dev-area-head-art">[\s\S]*?<\/svg><\/span>/, `<span class="dev-area-head-art care-rash-art">${m}</span>`); photo = careMini(mini); if (!/<img/.test(photo)) photo = ''; }
     b += (photo ? rashMap(id).replace(/<svg viewBox="0 0 160 190"[\s\S]*?<\/svg>/, photo.replace('care-see-photo', 'care-map-photo')) : rashMap(id)) + h2('What helps') + h.steps(r.steps);
     if (id === 'diaper') b += `<div class="hub-list care-link">${rowK('diapers', 'Diapers', 'How to change one, and what’s normal', go('diapers'))}</div>`;
-    if (r.alt) b += `<div class="hub-list care-link">${r.alt.map(a => `<button class="hub-row care-rash" onclick="openPage('chg:${CAT}:d:rash:${a}')"><span class="hub-row-copy"><b>${F('Not quite it? ' + RASH[a].t)}</b><small>${F(RASH[a].look)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
+    if (r.alt && (id === 'diaper' || id === 'yeast')) b += `<div class="hub-list care-link">${r.alt.map(a => `<button class="hub-row care-rash" onclick="openPage('chg:${CAT}:d:rash:${a}')"><span class="hub-row-copy"><b>${F('Not quite it? ' + RASH[a].t)}</b><small>${F(RASH[a].look)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
     b += rashCall(r);
     return page('skin', b);
   }
@@ -870,6 +870,15 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   // Older links: a topic at a stage opens that stage's main question for it.
   const T2Q = { diapers: ['firstweek', 'fewer', 'solids', 'wriggly'], bath: ['sponge', 'tub', 'bedbath', 'bigtub'], skin: ['newskin', 'acne', 'drool', 'rashes'], clothes: ['dress', 'dress', 'dress', 'feet'], sun: ['shade', 'shade', 'six', 'six'], teeth: ['gums', 'gums', 'teething', 'brush'], nails: ['nailsnose', 'nailsnose', 'nailsnose', 'nailsnose'] };
 
+  // Nov 30 (Yarden: no rabbit holes): every common rash sits on this one page, as photo tiles, most common at this age
+  // first. No "Other rashes" page and no separate diaper row; each tile opens that rash, and nothing past it.
+  const GRID_NAME = { diaper: 'Diaper rash', drool: 'Drool rash', eczema: 'Eczema', heat: 'Heat rash', acne: 'Baby acne', cradle: 'Cradle cap', newborn: 'Newborn rash', peeling: 'Peeling skin', strawberry: 'Strawberry mark' };
+  const GRID_PIC = { diaper: 'th-skin', drool: 'rash-drool', eczema: 'rash-eczema', heat: 'rash-heat', acne: 'rash-acne', cradle: 'rash-cradle', newborn: 'rash-newborn', peeling: 'rash-peeling', strawberry: 'rash-strawberry' };
+  const GRID_ORDER = [['diaper', 'newborn', 'acne', 'peeling', 'cradle', 'heat', 'eczema', 'strawberry', 'drool'],
+    ['diaper', 'acne', 'cradle', 'eczema', 'drool', 'heat', 'strawberry', 'newborn', 'peeling'],
+    ['drool', 'diaper', 'eczema', 'heat', 'cradle', 'acne', 'strawberry', 'newborn', 'peeling'],
+    ['diaper', 'drool', 'eczema', 'heat', 'cradle', 'strawberry', 'acne', 'newborn', 'peeling']];
+  const rashGrid = v => `<div class="care-see care-rashgrid">${(GRID_ORDER[v] || GRID_ORDER[0]).map(id => `<button onclick="openPage('chg:${CAT}:d:rash:${id}')"><span class="care-see-art"><img class="care-see-photo" src="assets/care/${GRID_PIC[id]}.jpg?v=1" alt="" loading="lazy"></span><b>${F(GRID_NAME[id])}</b></button>`).join('')}</div>`;
   /* ---------- "Something look off?" ----------
      The in-the-moment door, like Sleep's "Rough night?": pick what you're seeing, and the answer opens right there
      (what's normal, what to do, when to call), with anything urgent first. Ordered for the baby's stage. */
@@ -894,7 +903,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
           ['diaper', 'Straining, going red', 'Even when it comes out soft'],
           solidsOn || now >= 3 ? ['bowl', 'Thicker with solids', 'Hard? Pears, prunes, peaches'] : ['drop', '6+ wet diapers', 'Every day']], CAT, 'Also normal.', false)
         + block('', '', 'Fewer than 6 wet diapers a day, or hard, pebble-like poop.', (now <= 1 ? 'White, gray or chalky poop, or watery poop many times a day.' : 'White, gray or chalky poop.') + ' Call your pediatrician right away.')],
-      rash: ['Spots, bumps or patches of dry skin', now >= 2 ? 'Heat rash, cradle cap and other skin spots' : 'Rashes, acne, cradle cap', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Which one looks like it?')}</h2>` + rashPick(rashOrder) + diaperRow + otherRashes
+      rash: ['Spots, bumps or patches of dry skin', now >= 2 ? 'Heat rash, cradle cap and other skin spots' : 'Rashes, acne, cradle cap', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Which one looks like it?')}</h2>` + rashGrid(now)
         // One call line: the glass test above already holds the 911 sign.
         + `<h2 class="hub-h2">${F('Worried? Press a glass on the spots')}</h2>` + glassTest() + rashCalls],
       // The less common rashes for this age, on their own page, each with what it looks like and what to do.
@@ -935,8 +944,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     const lookGo = k => `openPage('chg:${CAT}:d:${k === 'gums' ? 'p:teething' : `look:${now}:${k}`}')`;
     const prow = (thumb, t, sub, go) => `<button class="care-prow" onclick="${go}"><span class="care-thumb">${thumb}</span><span><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">›</i></button>`;
     const dots = `<span class="care-thumb-dots" aria-hidden="true"><i style="background:#d9b13b"></i><i style="background:#7f9a46"></i><i style="background:#8a5a35"></i></span>`;
-    b += h2('Common ' + WHEN) + `<div class="hub-card care-prows">${COMMON.map(([id, t, sub]) => prow(`<img src="assets/care/rash-${id}.jpg?v=1" alt="" loading="lazy">`, t, sub, cgo('rash:' + id))).join('')}${prow(dots, 'Different poop?', 'What the colors mean, and which need a call', lookGo('poop'))}</div>`;
-    b += h2('Something else?') + `<div class="hub-card care-folds care-lookoff">${order.filter(k => k !== 'poop').map(k => { const [t, sub] = items[k]; const lc = COL[{ rash: 'skin', cord: 'cord', yellow: 'sun', breathing: 'diapers', quirks: 'clothes', swelling: 'nails', eyes: 'teeth', nose: 'bath', hearing: 'clothes', head: 'sun', belly: 'skin', crossing: 'teeth', gums: 'teeth', hot: 'sun' }[k] || 'bath']; return `<button class="care-pick" onclick="${lookGo(k)}"><span class="care-ico" style="background:${lc[0]}">${hubArt(LI[k], CAT)}</span><span><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">›</i></button>`; }).join('')}</div>`;
+    b += h2('Common ' + WHEN) + `<div class="hub-card care-prows">${COMMON.map(([id, t, sub]) => prow(`<img src="assets/care/rash-${id}.jpg?v=1" alt="" loading="lazy">`, t, sub, cgo('rash:' + id))).join('')}${prow(`<img src="assets/care/th-skin.jpg?v=1" alt="" loading="lazy">`, 'A different rash?', 'Every common rash, with photos', lookGo('rash'))}${prow(dots, 'Different poop?', 'What the colors mean, and which need a call', lookGo('poop'))}</div>`;
+    b += h2('Something else?') + `<div class="hub-card care-folds care-lookoff">${order.filter(k => k !== 'poop' && k !== 'rash').map(k => { const [t, sub] = items[k]; const lc = COL[{ rash: 'skin', cord: 'cord', yellow: 'sun', breathing: 'diapers', quirks: 'clothes', swelling: 'nails', eyes: 'teeth', nose: 'bath', hearing: 'clothes', head: 'sun', belly: 'skin', crossing: 'teeth', gums: 'teeth', hot: 'sun' }[k] || 'bath']; return `<button class="care-pick" onclick="${lookGo(k)}"><span class="care-ico" style="background:${lc[0]}">${hubArt(LI[k], CAT)}</span><span><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">›</i></button>`; }).join('')}</div>`;
     return page('lookhub', b);
   }
 

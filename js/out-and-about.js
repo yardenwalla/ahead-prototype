@@ -601,14 +601,12 @@
         ['Arrive', plainRows([['clock', 'After you land', 'Short trip? Keep naps on home time. Longer? Shift them a little each day.']])
           + `<button class="hub-link" onclick="openPage('chg:Sleep:d:away')">${F('Sleep in a new time zone')} ›</button>`]]));
 
-    if (id === 'away') return page3('away', 'crib', 'Staying away', 'A play yard or crib for every sleep, with nothing in it.',
+    // Nov 30 (Yarden's mockup): the sleep basics as three short rows, and the full packing list as its own card.
+    if (id === 'away') return page3('away', 'crib', 'Staying away', 'Help Maya sleep well in a new place, with a few simple steps.',
       phases('away', [
-        ['Before you go', `<h2 class="hub-h2">${F('Where {s} will sleep')}</h2>` + beforeAfter(
-            [PH('hotel-before'), 'A hotel room with a big adult bed, pillows and a thick duvet', 'Adult bed', null],
-            [PH('hotel-after'), 'The same hotel room with a bare play yard beside the bed', 'Bare play yard', null],
-            [['crib', 'A play yard, or a crib made after June 2011', 'Ask the hotel for one, or bring your own'], ['sofa', 'Not a couch either', 'Even for a nap, with you right there']], ['28%', '30%'])
-          + plainRows([['home', 'Bringing your own play yard?', 'Use only the mattress and sheet made for it. No extra padding.']])
-          + tripRow()],
+        ['Before you go', `<h2 class="hub-h2">${F('The basics for better sleep away')}</h2>`
+          + plainRows([['crib', 'Use a play yard or crib', 'Bare, with only its own mattress and sheet. Borrowed cribs should be made after June 2011.'], ['sofa', 'Skip the couch and the big bed', 'Not safe for sleep, even for a nap with you right there.'], ['moon', 'Keep it simple', 'Dark, cool and quiet, with the same bedtime steps as home.']])
+          + `<button class="oa-tripcard" onclick="${open('tripbag')}"><img src="assets/outings/trip-suitcase.jpg?v=1" alt=""><span><small>${F('Trip packing list')}</small><b>${F('Pack for the trip')}</b><em>${F('A ready-to-go list, fitted to Maya’s age.')}</em></span><i aria-hidden="true">→</i></button>`],
         ['When you arrive', `<h2 class="hub-h2">${F('A room that’s safe for Maya')}</h2>` + fig3('away-room', 'A hotel room with a bare play yard against the wall and a travel bag up on a high closet shelf', AWAY_PINS)
           + checks3(m)
           + `<h2 class="hub-h2">${F('Good to know')}</h2>` + plainRows([['heart', 'Pets', 'Never leave {o} alone with a pet, even a gentle one.'], eats() ? ['bowl', 'Grandparents and treats', 'Share your food rules once, kindly, before the first meal.'] : null])],
