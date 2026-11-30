@@ -218,3 +218,5 @@
 #main .fb-al-top.no-img{grid-template-columns:1fr}
 #main .fb-al-then{margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:#f7f2ee;color:#57505f;font-size:14.5px;font-weight:600}
 #main .fb-rc-al{display:flex;gap:10px;align-items:center;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #efe9e2 inset}#main .fb-rc-al>span{flex:none;width:32px;height:32px;border-radius:50%;background:#fbe3ea;color:#9b4766;display:grid;place-items:center}#main .fb-rc-al>span svg{width:18px;height:18px}#main .fb-rc-al p{margin:0;color:#57505f;font-size:14.5px;line-height:1.4}#main .fb-rc-al b{color:#2b2733}
+#main .fb-rc-steps b{font-weight:550;font-size:15.5px;line-height:1.4}#main ol.fb-rc-steps li{grid-template-columns:38% 1fr}
+#main ol.fb-steps3.fb-rc-steps b{font-weight:500;font-size:15.5px;line-height:1.45;color:#2b2733}

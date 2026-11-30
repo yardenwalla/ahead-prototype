@@ -431,7 +431,8 @@
     { id: 'pancakes', m: 'b', al: ['egg'], uses: ['banana', 'egg', 'oatmeal'], n: 'Banana oat pancakes', pic: 'rc-pancakes', from: 6, time: '15 min', makes: 'Makes 8',
       why: 'Three ingredients, easy to hold, and they freeze well.',
       need: ['1 ripe banana', '1 egg', '¼ cup quick oats'],
-      how: ['Mash the banana in a bowl, then whisk in the egg and oats.', 'Heat a nonstick pan on medium-low with a little oil or butter.', 'Spoon in small rounds. Cook 2–3 minutes a side, until set all the way through.', 'Cool, then cut into finger-size strips.'],
+      pics: ['rs-pan-1', 'rs-pan-2', 'rs-pan-3', 'rs-pan-4'],
+      how: ['Mash the banana in a bowl, then add the egg and oats.', 'Whisk into a thick batter.', 'Spoon small rounds into a lightly oiled nonstick pan on medium-low. Cook 2–3 minutes a side, until set all the way through.', 'Cool, then cut into finger-size strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'lentil', m: 'm', al: [], uses: ['lentils', 'sweetpotato'], n: 'Lentil and sweet potato mash', pic: 'rc-lentil', from: 6, time: '25 min', makes: 'Makes 6',
       why: 'Iron-rich, smooth, and easy to make thicker as {s} {grow|grows}.',
@@ -547,7 +548,7 @@
       `<figure class="fb-dish">${img(r.pic, r.n)}</figure><div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div>`
       + (r.al && r.al.length ? `<div class="fb-rc-al"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg></span><p><b>${F('Has ' + r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')}</b> ${F('Offer each on its own first.')}</p></div>` : '')
       + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
-      + h2('How to make it') + steps(r.how)
+      + h2('How to make it') + (r.pics ? `<ol class="fb-steps3 fb-rc-steps">${r.how.map((t, i) => `<li><span class="fb-s3-img">${img(r.pics[i], '')}<i>${i + 1}</i></span><span><b>${F(t)}</b></span></li>`).join('')}</ol>` : steps(r.how))
       + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
   }
 
