@@ -493,15 +493,15 @@
   /* ---------- Allergens: tap one to see how to give it ---------- */
   const thinner = () => { const X = window.__fdx, b = X && X.isBreast ? X.isBreast() : true, f = X && X.formulaFam ? X.formulaFam() : false; return !b ? 'formula' : f ? 'breast milk or formula' : 'breast milk'; };
   const AL = [
-    ['Peanut', 'al-peanut', 'Smooth peanut butter, thinned', () => [['About ½ teaspoon smooth peanut butter', 'Never whole nuts or a thick lump.'], ['Thin it until runny', 'With warm water or ' + thinner() + ', or stir it into oatmeal or a purée.'], ['Then a few times a week', 'Spread thin on toast, or swirled into yogurt.']]],
-    ['Egg', 'al-egg', 'Well cooked, never runny', () => [['A little fully cooked egg', 'Scrambled and mashed, or hard-boiled and mashed with milk.'], ['Or omelet strips', 'Cooked flat all the way through, cut into strips.'], ['Then a few times a week', 'Egg baked into pancakes or muffins counts too.']]],
-    ['Dairy', 'al-dairy', 'Plain whole-milk yogurt', () => [['A spoonful of plain yogurt', 'Whole milk, with no added sugar.'], ['Or a little soft cheese', 'Shredded finely, or melted into eggs.'], ['Then a few times a week', 'Cow’s milk as a drink waits until 12 months.']]],
-    ['Wheat', 'al-wheat', 'Soft toast or pasta', () => [['A soft piece of wheat', 'Lightly toasted bread strips, or well-cooked pasta.'], ['Or wheat cereal', 'Mixed with ' + thinner() + ' until smooth.'], ['Then a few times a week', 'Toast, pasta and crackers soaked soft all count.']]],
-    ['Soy', 'al-soy', 'Soft tofu', () => [['A little soft tofu', 'Mashed, or in finger-size strips.'], ['Or plain soy yogurt', 'Unsweetened.'], ['Then a few times a week', 'Tofu in a stir-fry or mashed into veg.']]],
-    ['Fish', 'al-fish', 'Flaked, cooked salmon', () => [['A little flaked, cooked fish', 'Salmon or cod, with every bone picked out.'], ['Mash it into something familiar', 'Potato, sweet potato or yogurt.'], ['Then a few times a week', 'Pick low-mercury fish like salmon, cod and canned light tuna.']]],
-    ['Shellfish', 'al-shellfish', 'Cooked shrimp, minced', () => [['A little cooked shrimp', 'Minced very finely, or blended into a purée.'], ['Never whole', 'Whole shrimp are a choking risk.'], ['Then a few times a week', 'Stirred into rice or pasta.']]],
-    ['Sesame', 'al-sesame', 'Tahini, thinned', () => [['About ½ teaspoon tahini', 'Thinned with water, stirred into a purée or yogurt.'], ['Or a little hummus', 'Spread thin on a toast strip.'], ['Then a few times a week', 'Hummus is an easy way to keep it in.']]],
-    ['Tree nuts', 'al-treenuts', 'Smooth nut butter, thinned', () => [['A little smooth almond or cashew butter', 'Thinned until runny. Never whole nuts.'], ['One nut at a time', 'Each tree nut is different. Start with the ones your family eats.'], ['Then a few times a week', 'Stirred into oatmeal or yogurt.']]]
+    ['Peanut', 'al-peanut', 'Smooth peanut butter, thinned', () => [['About ½ teaspoon smooth peanut butter', 'Never whole nuts or a thick lump.'], ['Thin it until runny', 'With warm water or ' + thinner() + ', or stir it into oatmeal or a purée.']], 'Spread thin on toast, or swirled into yogurt.', 'nutbutter'],
+    ['Egg', 'al-egg', 'Well cooked, never runny', () => [['A little fully cooked egg', 'Scrambled and mashed, or hard-boiled and mashed with milk.'], ['Or omelet strips', 'Cooked flat all the way through, cut into strips.']], 'Egg baked into pancakes or muffins counts too.', 'egg'],
+    ['Dairy', 'al-dairy', 'Plain whole-milk yogurt', () => [['A spoonful of plain yogurt', 'Whole milk, with no added sugar.'], ['Or a little soft cheese', 'Shredded finely, or melted into eggs.']], 'Cow’s milk as a drink waits until 12 months.', 'yogurt'],
+    ['Wheat', 'al-wheat', 'Soft toast or pasta', () => [['A soft piece of wheat', 'Lightly toasted bread strips, or well-cooked pasta.'], ['Or wheat cereal', 'Mixed with ' + thinner() + ' until smooth.']], 'Toast, pasta and crackers soaked soft all count.', 'pasta'],
+    ['Soy', 'al-soy', 'Soft tofu', () => [['A little soft tofu', 'Mashed, or in finger-size strips.'], ['Or plain soy yogurt', 'Unsweetened.']], 'Tofu in a stir-fry or mashed into veg.', 'tofu'],
+    ['Fish', 'al-fish', 'Flaked, cooked salmon', () => [['A little flaked, cooked fish', 'Salmon or cod, with every bone picked out.'], ['Mash it into something familiar', 'Potato, sweet potato or yogurt.']], 'Pick low-mercury fish like salmon, cod and canned light tuna.', 'salmon'],
+    ['Shellfish', 'al-shellfish', 'Cooked shrimp, minced', () => [['A little cooked shrimp', 'Minced very finely, or blended into a purée.'], ['Never whole', 'Whole shrimp are a choking risk.']], 'Stirred into rice or pasta.', 'shrimp'],
+    ['Sesame', 'al-sesame', 'Tahini, thinned', () => [['About ½ teaspoon tahini', 'Thinned with water, stirred into a purée or yogurt.'], ['Or a little hummus', 'Spread thin on a toast strip.']], 'Hummus is an easy way to keep it in.', 'hummus'],
+    ['Tree nuts', 'al-treenuts', 'Smooth nut butter, thinned', () => [['A little smooth almond or cashew butter', 'Thinned until runny. Never whole nuts.'], ['One nut at a time', 'Each tree nut is different. Start with the ones your family eats.']], 'Stirred into oatmeal or yogurt.', 'nutbutter']
   ];
   const alDone = () => { try { return JSON.parse(localStorage.getItem('ahead-fd-allergens') || '[]'); } catch (e) { return window.__alMem || []; } };
   let alPick = null;
@@ -509,11 +509,18 @@
   const CIRCLE_TICK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.6 12.2 2.4 2.4 4.4-4.8"/></svg>';
   function alSection() {
     const done = alDone(), cur = AL.find(a => a[0] === alPick) || AL.find(a => !done.includes(a[0])) || AL[0];
-    const [n, pic, short, how] = cur, had = done.includes(n);
+    const [n, pic, short, how, keep, food] = cur, had = done.includes(n);
+    const low = n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase();
+    const tried = AL.filter(a => done.includes(a[0])).length;
+    const progress = `<div class="fb-al-prog"><div class="fb-al-row"><span class="fb-al-bar"><i style="width:${Math.round(tried / AL.length * 100)}%"></i></span><b>${F(tried + ' of ' + AL.length + ' tried')}</b></div><p>${F('One new allergen at a time, at home and earlier in the day, so you can watch for 2 hours.')}</p></div>`;
     const strip = `<div class="fb-al-strip" role="tablist" aria-label="${esc(F('The 9 common allergens'))}">${AL.map(([a, p]) => `<button role="tab" aria-selected="${a === n}" class="fb-al-t${a === n ? ' is-on' : ''}${done.includes(a) ? ' is-done' : ''}" onclick="fbAlPick('${a}')"><span>${img(p, '')}${done.includes(a) ? `<i>${TICK}</i>` : ''}</span><b>${F(a)}</b></button>`).join('')}</div>`;
-    const card = `<section class="fb-al-card"><div class="fb-al-top">${img(pic, n)}<div><em>${F(short)}</em><b>${F('How to give ' + (n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()))}</b></div></div><ol class="fb-steps fb-steps2">${how().map(([t, d], i) => `<li><i>${i + 1}</i><span><b>${F(t)}${/[.?!]$/.test(t) ? '' : '.'}</b><small>${F(d)}</small></span></li>`).join('')}</ol>`
-      + `<button class="fb-al-had${had ? ' is-on' : ''}" aria-pressed="${had}" onclick="fbAlHad('${n}')">${had ? TICK + F(`{S’s} had ${n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase()}`) : CIRCLE_TICK + F('Mark as tried')}</button></section>`;
-    return `<div id="fb-al">${h2('Tap one to see how')}<p class="fd-g-lead fb-al-count">${F('One new allergen at a time, at home, earlier in the day.')}</p>${strip}${card}</div>`;
+    const steps = had
+      ? `<div class="fb-al-keep"><span>${CIRCLE_TICK}</span><div><b>${F('Keep it in a few times a week')}</b><small>${F(keep)}</small></div></div>`
+      : `<ol class="fb-steps fb-steps2">${how().map(([t, d], i) => `<li><i>${i + 1}</i><span><b>${F(t)}${/[.?!]$/.test(t) ? '' : '.'}</b><small>${F(d)}</small></span></li>`).join('')}</ol>`;
+    const card = `<section class="fb-al-card"><div class="fb-al-top">${img(pic, n)}<div><em>${F(short)}</em><b>${F(had ? `{S’s} had ${low}` : 'How to start ' + low)}</b></div></div>${steps}`
+      + (had ? '' : `<button class="fb-al-had" aria-pressed="false" onclick="fbAlHad('${n}')">${CIRCLE_TICK + F('Mark as tried')}</button>`)
+      + `<div class="fb-al-links"><button class="fb-inlink" onclick="${go('serve-' + food)}">${F('See how to serve ' + (food === 'nutbutter' ? 'nut butter' : FOODS.find(x => x.id === food).n.toLowerCase()))} ›</button>${had ? `<button class="fb-al-undo" onclick="fbAlHad('${n}')">${F('Mark as not tried')}</button>` : ''}</div></section>`;
+    return `<div id="fb-al">${h2('The 9 common allergens')}${progress}${strip}${card}</div>`;
   }
   const alRedraw = () => { const el = document.getElementById('fb-al'); if (el) el.outerHTML = alSection(); };
   window.fbAlPick = a => { alPick = a; alRedraw(); const s = document.querySelector('#fb-al .fb-al-t.is-on'); if (s) s.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); };

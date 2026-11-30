@@ -190,3 +190,21 @@
 #main button.fb-inlink{all:unset;cursor:pointer;display:inline-block;margin-top:6px;color:#9b4766;font-weight:700;font-size:14.5px}
 #main button.fb-way-go{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;width:100%;position:relative;padding:12px 30px 12px 0}
 #main .fb-way-chev{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;color:#9b4766}
+#main .fb-al-prog{margin:-2px 0 12px}
+#main .fb-al-prog b{display:block;font-size:16px;font-weight:700;color:#2b2733}
+#main .fb-al-bar{display:block;height:8px;border-radius:99px;background:#f1e6ea;margin:8px 0 8px;overflow:hidden}
+#main .fb-al-bar i{display:block;height:100%;border-radius:99px;background:#9b4766}
+#main .fb-al-prog p{margin:0;color:#6b6472;font-size:14.5px;line-height:1.4}
+#main .fb-al-keep{display:flex;gap:12px;align-items:flex-start;padding:12px 0 4px}
+#main .fb-al-keep>span{flex:none;width:34px;height:34px;border-radius:50%;background:#fbe3ea;color:#9b4766;display:grid;place-items:center}
+#main .fb-al-keep b{display:block;font-size:15.5px;color:#2b2733}
+#main .fb-al-keep small{display:block;color:#6b6472;font-size:14px;line-height:1.4;margin-top:2px}
+#main .fb-al-card button.fb-al-had.is-on{background:#fff;color:#6b6472;border-color:#e6dde2}
+#main .fb-al-card .fb-al-food{display:block;margin:12px auto 2px;text-align:center}
+#main .fb-al-row{display:flex;align-items:center;gap:12px}
+#main .fb-al-row .fb-al-bar{flex:1;margin:0}
+#main .fb-al-row b{flex:none;font-size:14px;font-weight:700;color:#9b4766}
+#main .fb-al-prog p{margin-top:8px}
+#main .fb-al-links{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+#main .fb-al-card .fb-al-links .fb-inlink{margin:0}
+#main button.fb-al-undo{all:unset;cursor:pointer;color:#8a8290;font-size:13.5px;text-decoration:underline}
