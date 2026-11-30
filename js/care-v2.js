@@ -882,7 +882,17 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     ['diaper', 'acne', 'cradle', 'eczema', 'drool', 'heat', 'strawberry', 'hives', 'newborn', 'peeling', 'roseola', 'hfm'],
     ['drool', 'diaper', 'eczema', 'heat', 'cradle', 'hives', 'roseola', 'hfm', 'acne', 'strawberry', 'newborn', 'peeling'],
     ['diaper', 'drool', 'eczema', 'hives', 'roseola', 'hfm', 'heat', 'cradle', 'strawberry', 'acne', 'newborn', 'peeling']];
-  const rashGrid = v => `<div class="care-see care-rashgrid">${(GRID_ORDER[v] || GRID_ORDER[0]).map(id => `<button onclick="openPage('chg:${CAT}:d:rash:${id}')"><span class="care-see-art"><img class="care-see-photo" src="assets/care/${GRID_PIC[id]}.jpg?v=1" alt="" loading="lazy"></span><b>${F(GRID_NAME[id])}</b></button>`).join('')}</div>`;
+  // Nov 30 (Yarden: too much to look at once): six tiles at a time. A worried parent knows where the rash is, so chips
+  // filter by place, starting on the six most common at this age. Switching chips stays on the page.
+  const GRID_WHERE = [['now', 'Common now'], ['face', 'Face'], ['body', 'Body'], ['diaper', 'Diaper area'], ['scalp', 'Scalp, hands, feet']];
+  const GRID_AT = { face: ['acne', 'drool', 'eczema', 'hives', 'newborn', 'strawberry'], body: ['heat', 'eczema', 'roseola', 'hives', 'newborn', 'peeling'],
+    diaper: ['diaper', 'hfm', 'heat'], scalp: ['cradle', 'hfm', 'peeling', 'strawberry'] };
+  const rashGrid = v => { const all = GRID_ORDER[v] || GRID_ORDER[0], sets = Object.assign({ now: all.slice(0, 6) }, GRID_AT);
+    const tile = id => `<button data-in="${Object.keys(sets).filter(k => sets[k].includes(id)).join(' ')}"${sets.now.includes(id) ? '' : ' hidden'} onclick="openPage('chg:${CAT}:d:rash:${id}')"><span class="care-see-art"><img class="care-see-photo" src="assets/care/${GRID_PIC[id]}.jpg?v=1" alt="" loading="lazy"></span><b>${F(GRID_NAME[id])}</b></button>`;
+    return `<div class="care-rashwrap"><div class="hub-seg oa-seg care-rashchips" role="tablist">${GRID_WHERE.map(([k, t], i) => `<button role="tab" aria-selected="${!i}" class="${i ? '' : 'is-on'}" onclick="careRashWhere(this,'${k}')">${F(t)}</button>`).join('')}</div><div class="care-see care-rashgrid">${all.map(tile).join('')}</div></div>`; };
+  window.careRashWhere = function (btn, k) { const w = btn.closest('.care-rashwrap'); if (!w) return;
+    w.querySelectorAll('[role=tab]').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+    w.querySelectorAll('.care-rashgrid button').forEach(t => { t.hidden = !t.dataset.in.split(' ').includes(k); }); };
   /* ---------- "Something look off?" ----------
      The in-the-moment door, like Sleep's "Rough night?": pick what you're seeing, and the answer opens right there
      (what's normal, what to do, when to call), with anything urgent first. Ordered for the baby's stage. */
@@ -907,7 +917,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
           ['diaper', 'Straining, going red', 'Even when it comes out soft'],
           solidsOn || now >= 3 ? ['bowl', 'Thicker with solids', 'Hard? Pears, prunes, peaches'] : ['drop', '6+ wet diapers', 'Every day']], CAT, 'Also normal.', false)
         + block('', '', 'Fewer than 6 wet diapers a day, or hard, pebble-like poop.', (now <= 1 ? 'White, gray or chalky poop, or watery poop many times a day.' : 'White, gray or chalky poop.') + ' Call your pediatrician right away.')],
-      rash: ['Rashes and skin spots', 'All the common ones in the first year', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Which one looks like it?')}</h2>` + rashGrid(now)
+      rash: ['Rashes and skin spots', 'All the common ones in the first year', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Where is it?')}</h2>` + rashGrid(now)
         // One call line: the glass test above already holds the 911 sign.
         + `<h2 class="hub-h2">${F('Worried? Press a glass on the spots')}</h2>` + glassTest() + rashCalls],
       // The less common rashes for this age, on their own page, each with what it looks like and what to do.
