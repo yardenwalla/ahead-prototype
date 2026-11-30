@@ -62,16 +62,14 @@ window.aheadCareCard = function (d, inApp) {
     if ((d.asleep || []).length) ln.push(line('bed', `Falls asleep with ${esc(d.asleep.join(' and ').toLowerCase())}`));
     if (nbn) ln.push(line('bed', 'Often wakes to eat (this is normal)'));
     if (bx.length || ln.length) tiles.push(['sleep', 'moon', 'Sleep', bx, ln]); }
-  if (tiles.length) h += `<div class="tiles${tiles.length === 1 ? ' one' : ''}">${tiles.map(([c, k, t, bx, ln]) => `<div class="tile is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="boxes">${bx.join('')}</div>` : ''}${ln.length ? `<div class="lns">${ln.join('')}</div>` : ''}</div>`).join('')}</div>`;
+  // Side by side only when the two carry about the same amount; otherwise each takes the full width, so neither
+  // tile is left with an empty bottom half (Yarden, Nov 30).
+  const weight = t => t[3].length * 2 + t[4].length, uneven = tiles.length === 2 && Math.abs(weight(tiles[0]) - weight(tiles[1])) >= 2;
+  if (tiles.length) h += `<div class="tiles${tiles.length === 1 || uneven ? ' one' : ''}">${tiles.map(([c, k, t, bx, ln]) => `<div class="tile is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="boxes">${bx.join('')}</div>` : ''}${ln.length ? `<div class="lns">${ln.join('')}</div>` : ''}</div>`).join('')}</div>`;
 
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
-  // The day as tiles (Yarden's mockup): an icon, what happens, and when. Without a routine, the key times the parent gave.
-  const DKIND = [['Bottle', 'bottle'], ['Nurs', 'nurse'], ['Feed', 'bottle'], ['Breakfast', 'bowl'], ['Lunch', 'bowl'], ['Dinner', 'bowl'], ['Meal', 'bowl'], ['Snack', 'bowl'], ['Nap', 'moon'], ['Bath', 'bath'], ['Bed', 'dusk'], ['Wake', 'sun']];
-  const kindOf = w => (DKIND.find(([k]) => new RegExp('^' + k, 'i').test(w || '')) || ['', 'clock'])[1];
-  let dayTiles = (d.day || []).map(([t, w]) => { const parts = String(w || '').split(/[,:(]\s*/), head = parts[0].replace(/\)$/, ''), rest = String(w || '').slice(parts[0].length).replace(/^[,:]\s*/, '').replace(/^\((.*)\)$/, '$1');
-    return [kindOf(w), esc(head || w), big(t), esc(rest)]; });
-  if (!dayTiles.length) dayTiles = [d.often && /hour/.test(d.often) && ['bottle', 'Feed', esc(d.often.replace(/ hours$/, ' hr')), ''], ...(d.times || []).map(t => ['moon', 'Nap', '~' + big(t), '']), d.bed && ['dusk', 'Bedtime', '~' + big(d.bed), '']].filter(Boolean);
-  if (dayTiles.length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header><div class="dtiles">${dayTiles.map(([k, head, t, rest]) => `<div class="dt">${svg(k)}<b>${head}</b><span>${t}</span>${rest ? `<i>${rest}</i>` : ''}</div>`).join('')}</div></section>`;
+  // The day in order, as the parent wrote it (Yarden: keep the chronological list).
+  if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
 
   if ((d.calm || []).length || d.other) h += `<div class="row1 is-care">${svg('heart')}<b>What comforts ${esc(O)}</b><span class="sep"></span><p>${esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. ')))}.</p></div>`;
 
@@ -170,4 +168,9 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .dt b{font-size:13.5px;font-weight:700;line-height:1.2;color:var(--ink)}
 :is(#main,body) .acc2 .dt span{font-size:12.5px;color:var(--soft);margin-top:1px}
 :is(#main,body) .acc2 .dt i{font-style:normal;font-size:11.5px;color:var(--mut);line-height:1.25;margin-top:2px}
+:is(#main,body) .acc2 .tiles.one .boxes{display:flex;gap:6px}
+:is(#main,body) .acc2 .tiles.one .box{flex:1 1 0}
+:is(#main,body) .acc2 .tiles.one .lns{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:6px}
+:is(#main,body) .acc2 .tiles.one .is-feed .ln{border-top:0;padding:0}
+:is(#main,body) .acc2 .box.wide .bx-ic{margin:0 0 3px}
 </style>`;
