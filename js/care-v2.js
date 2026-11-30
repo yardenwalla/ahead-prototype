@@ -883,8 +883,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     ['drool', 'diaper', 'eczema', 'heat', 'cradle', 'hives', 'roseola', 'hfm', 'acne', 'strawberry', 'newborn', 'peeling'],
     ['diaper', 'drool', 'eczema', 'hives', 'roseola', 'hfm', 'heat', 'cradle', 'strawberry', 'acne', 'newborn', 'peeling']];
   // Nov 30 (Yarden: too much to look at once): six tiles at a time. A worried parent knows where the rash is, so chips
-  // filter by place, starting on the six most common at this age. Switching chips stays on the page.
-  const GRID_WHERE = [['now', 'Common now'], ['face', 'Face'], ['body', 'Body'], ['diaper', 'Diaper area'], ['scalp', 'Scalp, hands, feet']];
+  // filter by place, starting on the six most common at this age (a filter row, like Popular then categories). Switching chips stays on the page.
+  const GRID_WHERE = [['now', 'Most common'], ['face', 'Face'], ['body', 'Body'], ['diaper', 'Diaper area'], ['scalp', 'Scalp, hands, feet']];
   const GRID_AT = { face: ['acne', 'drool', 'eczema', 'hives', 'newborn', 'strawberry'], body: ['heat', 'eczema', 'roseola', 'hives', 'newborn', 'peeling'],
     diaper: ['diaper', 'hfm', 'heat'], scalp: ['cradle', 'hfm', 'peeling', 'strawberry'] };
   const rashGrid = v => { const all = GRID_ORDER[v] || GRID_ORDER[0], sets = Object.assign({ now: all.slice(0, 6) }, GRID_AT);
@@ -917,7 +917,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
           ['diaper', 'Straining, going red', 'Even when it comes out soft'],
           solidsOn || now >= 3 ? ['bowl', 'Thicker with solids', 'Hard? Pears, prunes, peaches'] : ['drop', '6+ wet diapers', 'Every day']], CAT, 'Also normal.', false)
         + block('', '', 'Fewer than 6 wet diapers a day, or hard, pebble-like poop.', (now <= 1 ? 'White, gray or chalky poop, or watery poop many times a day.' : 'White, gray or chalky poop.') + ' Call your pediatrician right away.')],
-      rash: ['Rashes and skin spots', 'All the common ones in the first year', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Where is it?')}</h2>` + rashGrid(now)
+      rash: ['Rashes and skin spots', 'All the common ones in the first year', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Which one looks like it?')}</h2>` + rashGrid(now)
         // One call line: the glass test above already holds the 911 sign.
         + `<h2 class="hub-h2">${F('Worried? Press a glass on the spots')}</h2>` + glassTest() + rashCalls],
       // The less common rashes for this age, on their own page, each with what it looks like and what to do.
