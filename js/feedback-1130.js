@@ -319,7 +319,7 @@
     const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" data-al="${esc((f.al || []).join(' '))}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
     return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
       `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
-      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => f.g === g); const SHOW = list.length > 8 ? 6 : list.length;
+      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => f.g === g); const SHOW = 3;
         return `<section class="fb-group">${h2(label)}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
           + (list.length > SHOW ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase()}">${F('Show all ' + list.length + ' ' + label.toLowerCase())}</button>` : '') + `</section>`; }).join('') + `<div class="fb-none" hidden></div>`
       + callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.'), 'fb-serve');
