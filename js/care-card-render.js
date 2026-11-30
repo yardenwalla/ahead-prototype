@@ -48,7 +48,10 @@ window.aheadCareCard = function (d, inApp) {
     if (nursing) { if (hrs) bx.push(box('Nurses every', hrs, '', true)); else if (d.often) bx.push(box('Nurses', esc(d.often.toLowerCase()), '', true)); else if (nbn) { bx.push(box('Nurses', 'on cue', '', true)); ln.push(line('clock', 'Often every 2–3 hours (8–12 times a day)')); } }
     else { if (hrs) bx.push(box('Every', hrs, '', !d.oz)); else if (d.often) bx.push(box('', esc(d.often), '', !d.oz)); if (d.oz) bx.push(box('', esc(d.oz), 'per bottle', !d.often)); }
     if (d.milk && !nursing) ln.push(line('bottle', d.milk === 'Both' ? 'Breast milk and formula' : esc(d.milk)));
-    if (d.solids && d.m >= 4) ln.push(line('bowl', d.solids === 'Not yet' ? 'Solids: not yet' : `Solids: ${esc(d.solids.toLowerCase())}`));
+    const SOL = { 'A few foods': 'Mashed and soft pieces', 'Most foods': 'Finger foods, cut small' }, sol = SOL[d.solids] || d.solids;
+    if (sol && d.m >= 4) ln.push(line('bowl', sol === 'Not yet' ? 'No solids yet' : `Solids: ${esc(sol.toLowerCase())}`));
+    if (sol && sol !== 'Not yet' && d.likes) ln.push(line('heart', `Likes ${esc(d.likes)}`));
+    if (sol && sol !== 'Not yet') ln.push(line('shield', `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before`));
     if (bx.length || ln.length) tiles.push(['feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', bx, ln]); }
   { const bx = [], ln = [], napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0;
     if (napN) bx.push(box('', `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day'));

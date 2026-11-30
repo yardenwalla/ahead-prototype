@@ -721,7 +721,8 @@
     milk: ['Breast milk', 'Formula', 'Both'],
     often: ['Every 2–3 hours', 'Every 3–4 hours', 'A few times a day', 'When hungry'],
     oz: ['2–3 oz', '4–5 oz', '6–8 oz'],
-    solids: ['Not yet', 'A few foods', 'Most foods'],
+    // Nov 30 (Yarden: "a few foods" doesn't tell a sitter anything): what to serve, by texture, plus the foods {s} likes.
+    solids: ['Not yet', 'Purées', 'Mashed and soft pieces', 'Finger foods, cut small'],
     naps: ['1', '2', '3', '4 or more'],
     asleep: ['Feeding', 'Rocking', 'Pacifier', 'White noise', 'On their own'],
     calm: ['Holding', 'Rocking', 'Singing', 'Walking around', 'Pacifier', 'Going outside'],
@@ -730,7 +731,8 @@
     dress: ['Sleep sack', 'Swaddle', 'Footed pajamas', 'A light onesie']
   };
   const DAY_KINDS = [['Bottle', 'bottle'], ['Nursing', 'heart'], ['Meal', 'bowl'], ['Snack', 'bowl'], ['Nap', 'moon'], ['Bath', 'bath'], ['Bedtime', 'moon']];
-  const card = () => { const c = load('ahead-carecard', {}); if (!c.milk && profile.feed) c.milk = OPT.milk.includes(profile.feed) ? profile.feed : null; return c; };
+  const OLD_SOLIDS = { 'A few foods': 'Mashed and soft pieces', 'Most foods': 'Finger foods, cut small' };
+  const card = () => { const c = load('ahead-carecard', {}); if (OLD_SOLIDS[c.solids]) c.solids = OLD_SOLIDS[c.solids]; if (!c.milk && profile.feed) c.milk = OPT.milk.includes(profile.feed) ? profile.feed : null; return c; };
   window.ccPick = function (k, v, multi) {
     const c = card();
     if (multi) { const a = c[k] || []; c[k] = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); } else c[k] = c[k] === v ? null : v;
@@ -802,7 +804,8 @@
   function secEdit(k, c) {
     if (k === 'feed') return chips('milk', false, c) + `<p class="cc-q-label">${F('How often')}</p>` + chips('often', false, c)
       + (c.milk && c.milk !== 'Breast milk' || c.milk === 'Breast milk' ? `<p class="cc-q-label">${F('Per bottle')}</p>` + chips('oz', false, c) : '')
-      + (typeof actualMonth === 'function' && actualMonth() >= 5 ? `<p class="cc-q-label">${F('Solids')}</p>` + chips('solids', false, c) : '');
+      + (typeof actualMonth === 'function' && actualMonth() >= 5 ? `<p class="cc-q-label">${F('Solids')}</p>` + chips('solids', false, c)
+        + (c.solids && c.solids !== 'Not yet' ? `<label class="cc-field"><span>${F('Foods {s} likes (optional)')}</span><input type="text" value="${esc3(c.likes)}" oninput="ccText('likes', this.value)" placeholder="${esc3('For example, banana, oatmeal, scrambled egg')}" autocomplete="off"></label>` : '') : '');
     if (k === 'sleep') { const n = c.naps === '4 or more' ? 4 : Number(c.naps) || 0;
       const dressOpts = OPT.dress.filter(x => x !== 'Swaddle' || (typeof actualMonth === 'function' && actualMonth() < 3) || (c.dress || []).includes('Swaddle'));
       const dressChips = `<div class="cc-chips">${dressOpts.map(v => { const on = (c.dress || []).includes(v); return `<button class="cc-chip${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="ccPick('dress','${v}',true)">${F(v)}</button>`; }).join('')}</div>`;
@@ -877,7 +880,7 @@
     const c = card(), P = babyPronouns(), n = c.naps === '4 or more' ? 4 : Number(c.naps) || 0;
     const low = (a, own) => (a || []).map((x, i) => x === 'On their own' ? own : i ? x.toLowerCase() : x);
     const data = { n: name(), ag: typeof babyAge === 'function' ? babyAge() : null, m: typeof actualMonth === 'function' ? Math.max(0, Math.min(11, Math.floor(actualMonth()))) : null, s: P.s, o: P.o, p: P.p, d: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
-      milk: c.milk, often: c.often, oz: c.milk ? c.oz : null, solids: c.solids, naps: c.naps,
+      milk: c.milk, often: c.often, oz: c.milk ? c.oz : null, solids: c.solids, likes: c.solids && c.solids !== 'Not yet' ? c.likes : null, naps: c.naps,
       times: (c.napTimes || []).slice(0, n).filter(Boolean).map(clock), bed: clock(c.bedtime), asleep: low(c.asleep, `On ${P.p} own`), calm: low(c.calm),
       allergy: c.allergy ? (c.allergy === 'Yes' ? (c.allergyText || 'Yes, please ask us') : 'None known') : null, other: c.other,
       dress: (c.dress || []).length ? c.dress : null, day: dayList(c).slice().sort((a, b) => String(a.t).localeCompare(String(b.t))).map(x => [clock(x.t), x.what || '']),
@@ -894,7 +897,7 @@
     const d = cardData(), L = [];
     const nap = d.naps ? `${d.naps === '4 or more' ? '4 or more' : d.naps} nap${d.naps === '1' ? '' : 's'} a day${d.times ? ` (${d.times.join(', ')})` : ''}` : '';
     L.push(`${d.n}’s care card`);
-    if (d.milk) L.push(`Feeding: ${[d.milk, d.often && d.often.toLowerCase(), d.oz].filter(Boolean).join(', ')}${d.solids ? `. Solids: ${d.solids.toLowerCase()}` : ''}`);
+    if (d.milk) L.push(`Feeding: ${[d.milk, d.often && d.often.toLowerCase(), d.oz].filter(Boolean).join(', ')}${d.solids ? `. Solids: ${d.solids.toLowerCase()}${d.likes ? ` (likes ${d.likes})` : ''}, only foods ${!d.s || d.s === 'they' ? 'they’ve' : d.s + '’s'} had before` : ''}`);
     if (nap || d.bed) L.push(`Sleep: ${[nap, d.bed && `bedtime ${d.bed}`].filter(Boolean).join(', ')}`);
     if (d.asleep) L.push(`Falls asleep with: ${d.asleep.join(', ').toLowerCase()}`);
     if (d.dress) L.push(`Dress for sleep: ${d.dress.join(' or ').toLowerCase()}`);
