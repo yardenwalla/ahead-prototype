@@ -216,3 +216,4 @@
 #main ol.fb-steps3 b{display:block;font-size:16px;font-weight:700;color:#2b2733;line-height:1.3}
 #main ol.fb-steps3 small{display:block;color:#6b6472;font-size:14.5px;line-height:1.4;margin-top:4px}
 #main .fb-al-top.no-img{grid-template-columns:1fr}
+#main .fb-al-then{margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:#f7f2ee;color:#57505f;font-size:14.5px;font-weight:600}

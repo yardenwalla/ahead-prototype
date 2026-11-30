@@ -516,7 +516,7 @@
     const strip = `<div class="fb-al-strip" role="tablist" aria-label="${esc(F('The 9 common allergens'))}">${AL.map(([a, p]) => `<button role="tab" aria-selected="${a === n}" class="fb-al-t${a === n ? ' is-on' : ''}${done.includes(a) ? ' is-done' : ''}" onclick="fbAlPick('${a}')"><span>${img(p, '')}${done.includes(a) ? `<i>${TICK}</i>` : ''}</span><b>${F(a)}</b></button>`).join('')}</div>`;
     const steps = had
       ? `<div class="fb-al-keep"><span>${CIRCLE_TICK}</span><div><b>${F('Keep it in a few times a week')}</b><small>${F(keep)}</small></div></div>`
-      : `<ol class="fb-steps3">${how().map(([t, d, ph], i) => `<li><span class="fb-s3-img">${img(ph, t)}<i>${i + 1}</i></span><span><b>${F(t)}</b><small>${F(d)}</small></span></li>`).join('')}</ol>`;
+      : `<ol class="fb-steps3">${how().map(([t, d, ph], i) => `<li><span class="fb-s3-img">${img(ph, t)}<i>${i + 1}</i></span><span><b>${F(t)}</b><small>${F(d)}</small></span></li>`).join('')}</ol><p class="fb-al-then">${F('Once it’s in, keep it in a few times a week.')}</p>`;
     const card = `<section class="fb-al-card"><div class="fb-al-top${had ? '' : ' no-img'}">${had ? img(pic, n) : ''}<div><em>${F(short)}</em><b>${F(had ? `{S’s} had ${low}` : 'How to start ' + low)}</b></div></div>${steps}`
       + (had ? '' : `<button class="fb-al-had" aria-pressed="false" onclick="fbAlHad('${n}')">${CIRCLE_TICK + F('Mark as tried')}</button>`)
       + `<div class="fb-al-links"><button class="fb-inlink" onclick="${go('serve-' + food)}">${F('See how to serve ' + (food === 'nutbutter' ? 'nut butter' : FOODS.find(x => x.id === food).n.toLowerCase()))} ›</button>${had ? `<button class="fb-al-undo" onclick="fbAlHad('${n}')">${F('Mark as not tried')}</button>` : ''}</div></section>`;
