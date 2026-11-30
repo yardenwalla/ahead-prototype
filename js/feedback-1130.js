@@ -336,17 +336,17 @@
         9: [['sv-ocereal', 'Plain O-shaped cereal', 'A few pieces at a time, to practice the pinch.', 'Finger food']],
         12: [['sv-ocereal', 'A small handful', 'Plain O-shaped cereal or puffs as a snack.', '']] },
       safe: 'Pick ones with no added sugar.' },
-    { id: 'honey', n: 'Honey', g: 'wait', pic: 'sv-honey', why: 'Sweet, but it has to wait.',
+    { id: 'honey', n: 'Honey', g: 'wait', after: 'sometimes', pic: 'sv-honey', why: 'Sweet, but it has to wait.',
       wait: { from: 12, label: '12 months', why: 'It can cause infant botulism, even baked in.' }, inst: ['tx-ban-1', 'Mashed banana', 'Stir into yogurt or oatmeal for sweetness.'],
       no: { 6: 'No honey yet, even baked into food.', 9: 'No honey yet, even baked into food.' },
       a: { 12: [['sv-honey', 'A little stirred in', 'A small drizzle in yogurt or oatmeal. Keep it occasional.', '']] },
       safe: 'Check labels before 12 months: honey turns up in cereals, crackers and baked goods.' },
-    { id: 'cowsmilk', n: 'Cow’s milk', al: ['milk', 'cow', 'whole milk'], g: 'wait', pic: 'sv-milk-cup', why: 'Fine in cooking now. As a drink, it waits.',
+    { id: 'cowsmilk', n: 'Cow’s milk', al: ['milk', 'cow', 'whole milk'], g: 'wait', after: 'dairy', pic: 'sv-milk-cup', why: 'Fine in cooking now. As a drink, it waits.',
       wait: { from: 12, label: '12 months', why: 'As a drink, it crowds out breast milk or formula.' }, inst: ['iron-oats', 'Milk in cooking', 'Fine now in oatmeal, eggs or pancakes.'],
       no: { 6: 'Not as a drink yet. Fine in cooking.', 9: 'Not as a drink yet. Fine in cooking.' },
       a: { 12: [['sv-milk-cup', 'Whole milk in an open cup', 'Plain whole milk with meals, up to 16–24 oz a day.', '']] },
       safe: 'Pick plain, whole, pasteurized milk. Too much can fill {o} up and crowd out iron-rich food.' },
-    { id: 'juice', n: 'Juice', g: 'wait', pic: 'sv-juice', why: 'Mostly sugar, and not needed at any age.',
+    { id: 'juice', n: 'Juice', g: 'wait', after: 'sometimes', pic: 'sv-juice', why: 'Mostly sugar, and not needed at any age.',
       wait: { from: 12, label: '12 months', why: 'It’s mostly sugar, and hard on new teeth.' }, inst: ['sv-orange-pieces', 'Whole fruit', 'Soft fruit pieces, and water in a cup.'],
       no: { 6: 'No juice before 12 months.', 9: 'No juice before 12 months.', 12: 'If you offer it: 100% juice, 4 oz a day at most.' },
       a: {} },
@@ -358,13 +358,14 @@
       wait: { from: 48, label: 'age 4', why: 'They’re the right size to block an airway.' }, inst: ['nutbutter', 'Smooth nut butter', 'Spread thin or stirred into food. It’s fine now.', 'serve-nutbutter'],
       no: { 6: 'Not yet.', 9: 'Not yet.', 12: 'Not yet.' },
       a: {} },
-    { id: 'hotdogs', n: 'Hot dogs', al: ['hot dog', 'hotdog', 'sausage', 'sausages'], g: 'wait', pic: 'sv-hotdog', why: 'Salty, and the classic choking shape when sliced into coins.',
+    { id: 'hotdogs', n: 'Hot dogs', al: ['hot dog', 'hotdog', 'sausage', 'sausages'], g: 'wait', after: 'sometimes', pic: 'sv-hotdog', why: 'Salty, and the classic choking shape when sliced into coins.',
       wait: { from: 12, label: '12 months', why: 'Very salty, and round slices can block an airway.' }, inst: ['sv-chicken-pieces', 'Soft chicken or turkey', 'Small moist pieces, without the salt.'],
       no: { 6: 'Not yet.', 9: 'Not yet.' },
       a: { 12: [['sv-hotdog', 'Quartered lengthwise, then small', 'Cut in quarters lengthwise, then into small pieces. Keep it occasional.', '']] },
       safe: 'Never in round coins, at any age. The same goes for sausages.' }
   ];
-  const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains'], ['dairy', 'Dairy'], ['wait', 'Not yet']];
+  const GROUPS = [['fruit', 'Fruits'], ['veg', 'Vegetables'], ['iron', 'Iron-rich foods'], ['grain', 'Grains'], ['dairy', 'Dairy'], ['sometimes', 'Now and then'], ['wait', 'Not yet']];
+  const groupOf = f => (f.wait && f.after && ageMo() >= f.wait.from ? f.after : f.g);
   const bucket = () => { const m = ageMo(); return m >= 12 ? 12 : m >= 9 ? 9 : 6; };
   const AGE_TABS = [['6', '6–8 months'], ['9', '9–11 months'], ['12', '12+ months']];
 
@@ -372,8 +373,8 @@
     const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" data-al="${esc((f.al || []).join(' '))}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
     return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
       `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
-      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => f.g === g); const SHOW = g === 'wait' ? 0 : 3;
-        return `<section class="fb-group${g === 'wait' ? ' fb-group-wait' : ''}">${h2(label)}${g === 'wait' ? `<p class="fb-group-lead">${F('Foods to hold off on, and when they’re OK.')}</p>` : ''}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
+      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => groupOf(f) === g); if (!list.length) return ''; const SHOW = g === 'wait' ? 0 : 3;
+        return `<section class="fb-group${g === 'wait' ? ' fb-group-wait' : ''}">${h2(label)}${g === 'wait' ? `<p class="fb-group-lead">${F('Foods to hold off on, and when they’re OK.')}</p>` : g === 'sometimes' ? `<p class="fb-group-lead">${F('Fine now, but keep them small and occasional.')}</p>` : ''}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
           + (list.length > SHOW ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase()}" data-wait="${g === 'wait' ? list.length : ''}">${F(g === 'wait' ? 'See ' + list.length + ' foods to wait on' : 'Show all ' + list.length + ' ' + label.toLowerCase())}</button>` : '') + `</section>`; }).join('') + `<div class="fb-none" hidden></div>`
       + `<div class="fb-serve-tip">${callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.')}</div>`, 'fb-serve');
   }
