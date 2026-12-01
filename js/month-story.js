@@ -404,13 +404,14 @@
     var pr = (profile && profile.pronouns) || 'she'; if (pr === 'she') return s;
     var he = pr === 'he';
     var map = he ? { she: 'he', She: 'He', Her: 'His', herself: 'himself', 'she’s': 'he’s', 'She’s': 'He’s', 'she’ll': 'he’ll', 'She’ll': 'He’ll' } : { she: 'they', She: 'They', Her: 'Their', herself: 'themself', 'she’s': 'they’re', 'She’s': 'They’re', 'she’ll': 'they’ll', 'She’ll': 'They’ll' };
-    return s.replace(/\b(She’s|she’s|She’ll|she’ll|herself|She|she|Her|her)\b/g, function (w) { if (w === 'her') return he ? 'his' : 'their'; return map[w] || w; });
+    // "her" is "him" when it's the object ("help her feel", "for her."), "his" when it's possessive ("her hands").
+    return s.replace(/\b(She’s|she’s|She’ll|she’ll|herself|She|she|Her|her)\b(?=(\W*)(\w*))/g, function (w, _, gap, nx) { if (w === 'her') { var obj = !nx || /[.,!?;:)]/.test(gap) || /^(look|looks|feel|on|a|an|the|and|up|down|in|out|back|close|know|see|try|reach|explore|grab|move|be|get|go|do|sit|stand|play|learn|settle|sleep|rest|eat|enjoy|start|keep|practice|work|crawl|roll|watch|hear|find|show|take|put|turn|use)$/i.test(nx); return obj ? (he ? 'him' : 'them') : (he ? 'his' : 'their'); } return map[w] || w; });
   }
   function vis(v) { if (!v) return ''; var f = V[v[0]]; return f ? f(v[1]) : ''; }
 
   var FOLLOW = {
     roll: { c: 'peach', yes: 'She rolled over!', kick: 'Rolling, or about to?', no: 'She can end up anywhere.', body: 'Once babies roll, a second is all it takes. Keep a hand on her on the changing table.', tip: 'Stop swaddling once she tries to roll.', vis: 'roll' },
-    sit: { c: 'peach', yes: 'She’s sitting up!', kick: 'Sitting, or getting close?', no: 'A whole new view.', body: 'Steady sitting frees her hands to play, and lets her see the world from up high.', tip: 'Lower the crib mattress now.', vis: 'crib' },
+    sit: { c: 'peach', yes: 'She’s sitting up!', kick: 'Sitting, or getting close?', no: 'A whole new view.', body: 'Steady sitting frees her hands to play, and puts the whole room in view.', tip: 'Lower the crib mattress now.', vis: 'crib' },
     crawl: { c: 'peach', yes: 'She’s crawling!', kick: 'Crawling, or about to?', no: 'Her world just got bigger.', body: 'Scooting, rolling or crawling, she’ll find a way. Get down at her level and look around.', tip: 'Gates and cabinet locks go up now.', vis: 'crawl' },
     pull: { c: 'pink', yes: 'She’s pulling up!', kick: 'Pulling up, or getting there?', no: 'Everything is a handhold.', body: 'Furniture becomes something to climb. Anything she pulls on needs to stay put.', tip: 'Anchor dressers and shelves to the wall.', vis: 'anchor' },
     cruise: { c: 'sage', yes: 'She’s cruising!', kick: 'Cruising, or getting there?', no: 'Shuffling along the furniture.', body: 'Holding on and stepping sideways is how walking starts. Bare feet help her feel the floor and balance.', tip: 'Barefoot is best indoors.', vis: 'steps' }
@@ -560,8 +561,10 @@
     if (cur.querySelector('.st-opts')) S.auto = setTimeout(function () { answer(cur, -1); }, 4600);
     var pk = cur.querySelector('[data-peek]'); if (pk) { pk.classList.remove('is-open'); S.auto = setTimeout(function () { pk.classList.add('is-open'); }, 3800); }
     var dur = S.list[i].dur;
-    // Nov 30 (tester: "kind of fast paced"): at least about a third of a second per word on the screen, plus a beat to look.
-    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = Math.max(dur * 1.25, 2600 + words * 330); }
+    // Nov 30 (Yarden: pace it like a motion designer): each screen gets a beat to land (about 1.2s, while it animates in),
+    // then reading time at a relaxed 3.5 words a second. Short punchy screens stay short, wordy ones get longer, and
+    // nothing passes 9 seconds (hold to pause is there for the rest). The whole story runs about 50 seconds.
+    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = Math.min(9000, Math.max(dur, 1200 + words * 285)); }
     S.list[i].durNow = dur;
     S.left = dur; S.t0 = performance.now(); S.paused = false;
     if (dur) tick();
