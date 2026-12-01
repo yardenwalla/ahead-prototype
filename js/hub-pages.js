@@ -970,6 +970,14 @@ window.hubCenterStages = function () {
     memShowMonth(m);
     hubToast('Moved', `“${r.title}” is now in ${m === 0 ? 'the newborn month' : WORDS[m]}.`, ['Undo', `document.querySelectorAll('.hub-toast').forEach(t=>t.remove());memUndoMove('${id}','${before}')`]);
   };
+  // Nov 30 (Yarden): a moment moves by its date, like Save a first. Changing the date moves it; Undo puts it back.
+  window.memMoveDate = function (id, d) {
+    if (!d) return; const data = journeyData(), r = data.records.find(x => x.id === id); if (!r || r.date === d) return;
+    const before = r.date; r.date = d;
+    if (!saveJourneyData(data)) return hubToast('Couldn’t save that', 'This viewer can’t store entries.');
+    const m = memMonthOf(d); memShowMonth(m);
+    hubToast('Moved', `“${r.title}” is now in ${m === 0 ? 'the newborn month' : WORDS[m]}.`, ['Undo', `document.querySelectorAll('.hub-toast').forEach(t=>t.remove());memUndoMove('${id}','${before}')`]);
+  };
   window.memUndoMove = (id, d) => { const data = journeyData(), r = data.records.find(x => x.id === id); if (r) { r.date = d; saveJourneyData(data); render(); } };
   if (typeof journeyEventEdit !== 'function') return;
   const base = journeyEventEdit;
@@ -977,6 +985,6 @@ window.hubCenterStages = function () {
     const r = journeyData().records.find(x => x.id === id);
     if (!r || r.type !== 'milestone') return base(id);
     const m = memMonthOf(r.date);
-    return `<div class="quiet-category hub-page hub-detail mem-move" style="${yearTheme('Memories')}">${typeof detailPageTop === 'function' ? detailPageTop('Memories') : ''}<div class="hub-detail-head"><p class="hub-context">In ${esc(name())}’s memory book</p><h1>${esc(r.title)}</h1><p class="hub-lead">${esc('In the wrong month? Tap the right one and it moves.')}</p></div><section class="hub-card mem-move-card">${memMonthChips(m, 'memMoveTo', id)}</section><button class="journey-remove mem-move-remove" type="button" onclick="if(removeJourneyRecord('${id}'))memShowMonth(${m})">Remove from Memories</button></div>`;
+    return `<div class="quiet-category hub-page hub-detail mem-move" style="${yearTheme('Memories')}">${typeof detailPageTop === 'function' ? detailPageTop('Memories') : ''}<div class="hub-detail-head"><p class="hub-context">In ${esc(name())}’s memory book</p><h1>${esc(r.title)}</h1><p class="hub-lead">${esc('Wrong date? Change it here.')}</p></div><section class="hub-card mem-move-card hub-own-first"><label class="hub-own-ideas" for="memDate">When?</label><input id="memDate" class="search hub-first-date" type="date" value="${esc(r.date)}" min="${profile.dob}" max="${iso(NOW)}" onchange="memMoveDate('${id}', this.value)"></section><button class="journey-remove mem-move-remove" type="button" onclick="if(removeJourneyRecord('${id}'))memShowMonth(${m})">Remove from Memories</button></div>`;
   };
 })();

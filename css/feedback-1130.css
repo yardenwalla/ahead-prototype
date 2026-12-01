@@ -325,3 +325,6 @@
 #main .oa-tnights button.is-on{background:#8a4b2c;border-color:#8a4b2c;color:#fff}
 #main .oa-tnights + .oa-tprog{margin-top:10px}
 #main .oa-tg-item > span{flex:1;min-width:0}
+/* Nov 30: labels sit right on their fields (the global .search margin left a 23px gap) */
+#main .hub-own-first .search{margin:0 0 4px}
+#main .hub-own-first .hub-first-date{margin:0 0 6px}
