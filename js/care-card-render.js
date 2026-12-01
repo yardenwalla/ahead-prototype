@@ -66,18 +66,33 @@ window.aheadCareCard = function (d, inApp) {
       ['Often', nursing && nbn && !d.often && 'Every 2–3 hours (8–12 times a day)', 'clock'],
       ['Solids', sol && d.m >= 4 && (sol === 'Not yet' ? 'Not yet' : esc(cap(sol.toLowerCase()))), 'bowl'],
       ['Likes', sol && sol !== 'Not yet' && d.likes && esc(cap(d.likes)), 'heart'],
-      ['Stick to', sol && sol !== 'Not yet' && `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before`, 'shield']])); }
+      ['Stick to', sol && sol !== 'Not yet' && `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before`, 'shield'],
+      // Nov 30 (Yarden: the card looked empty): what any caregiver needs at this age, even when the parent filled in little.
+      ['Hungry when', d.m != null && d.m < 6 && 'Rooting, hands to mouth', 'heart'],
+      ['Bottles', !nursing && d.milk && 'Upright and paced. Never propped', 'bottle'],
+      ['Burp', d.m != null && d.m < 6 && 'Halfway and after', 'clock']])); }
   { const bx = [], napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0;
-    if (napN) bx.push(box(`${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day')); else if (nbn) bx.push(box('Short naps', 'throughout the day'));
+    // Typical for the age when the parent hasn't said: naps and how long awake between, from the Sleep guide's stages.
+    const TYP = d.m == null ? null : d.m < 3 ? ['4–6 short naps', '45–90 min'] : d.m < 5 ? ['3–4 naps', '1½–2 hours'] : d.m < 9 ? ['2–3 naps', '2–3 hours'] : ['2 naps', '3–4 hours'];
+    if (napN) bx.push(box(`${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day')); else if (nbn) bx.push(box('Short naps', 'throughout the day')); else if (TYP) bx.push(box(TYP[0], 'a day', 'Usually'));
+    if (TYP && !(d.dress || []).length) bx.push(box(TYP[1], 'awake between', 'Usually'));
     if ((d.dress || []).length) bx.push(box(esc(d.dress[0]), 'for sleep'));
     h += card('sleep', 'moon', 'Sleep', bx, rows([
-      ['Falls asleep with', (d.asleep || []).length && esc(cap(d.asleep.join(' and ').toLowerCase())), 'bed'],
-      ['Often', nbn && 'Wakes to eat (this is normal)', 'clock']])); }
+      ['Settles with', (d.asleep || []).length && esc(cap(d.asleep.join(' and ').toLowerCase())), 'bed'],
+      ['Often', nbn && 'Wakes to eat (this is normal)', 'clock'],
+      ['Sleepy when', d.m != null && 'Yawning, staring off, fussing', 'moon'],
+      ['Calms with', ((d.calm || []).length || d.other) && esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. '))), 'heart'],
+      ['Wear', (d.dress || []).length > 1 && esc(d.dress.slice(1).join(', ')), 'shirt']])); }
+  // Day to day: diapers and play, the same for every family at this age.
+  h += card('day2', 'sun', 'Day to day', [], rows([
+    ['Diapers', 'Every 2–3 hours. Cream if red', 'clock'],
+    ['Play', d.m == null ? '' : d.m < 4 ? 'Tummy time, a few minutes at a time' : d.m < 8 ? 'Floor time, toys just out of reach' : 'Floor play, books and songs', 'heart'],
+    ['Outside', d.m != null && d.m < 6 && 'Shade and a hat. No sunscreen yet', 'sun']]));
 
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
 
-  if ((d.calm || []).length || d.other) h += `<div class="row1 is-care">${svg('heart')}<b>What comforts ${esc(O)}</b><span class="sep"></span><p>${esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. ')))}.</p></div>`;
+  // Comfort lives in the Sleep card now, as one more row (Nov 30).
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
@@ -87,6 +102,7 @@ window.aheadCareCard = function (d, inApp) {
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
 };
 window.aheadCareCard.css = `<style>
+:is(#main,body) .acc2 .cd.is-day2{--t:#fffbf3;--ti:#9a7414;box-shadow:inset 0 0 0 1px #f1e8d6}
 :is(#main,body) .acc2{--ink:#25213a;--soft:#3f3a4d;--mut:#6f6a7a;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.35}
 :is(#main,body) .acc2 svg{flex:none}
 :is(#main,body) .acc2 .hero{position:relative;display:flex;align-items:center;min-height:124px;border-radius:20px;background:#fcebdb;overflow:hidden}
@@ -224,9 +240,6 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .rows dt span{font-size:14.5px;font-weight:700;color:var(--ti);line-height:1.2}
 :is(#main,body) .acc2 .rows dd{display:flex;align-items:center;padding:7px 0 7px 14px;font-size:15px;border-bottom:1px solid color-mix(in srgb,var(--ti) 12%,transparent)}
 :is(#main,body) .acc2 .rows div:last-child dd{border-bottom:0}
-:is(#main,body) .acc2 .is-sleep .rows div{grid-template-columns:auto 1fr}
-:is(#main,body) .acc2 .is-sleep .rows dt{border-right:0}
-:is(#main,body) .acc2 .is-sleep .rows dd{border-bottom:0}
 :is(#main,body) .acc2 .day{background:#fff7e5;border-color:#fff7e5;color:#8a6510}
 :is(#main,body) .acc2 .day header b{color:#7a560c;font-size:20px}
 :is(#main,body) .acc2 .day-r em{background:#fcecb8;color:#5a430a}
@@ -257,7 +270,6 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .rows dd{font-size:13.5px;padding-left:12px}
 :is(#main,body) .acc2 .rows dt{gap:8px}
 :is(#main,body) .acc2 .rows dt svg{width:17px;height:17px}
-:is(#main,body) .acc2 .is-sleep .rows dt span{white-space:nowrap}
 :is(#main,body) .acc2 .day-r span{font-size:14px}
 :is(#main,body) .acc2 .row1.is-care p{font-size:14px}
 </style>`;
