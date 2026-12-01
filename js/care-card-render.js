@@ -239,4 +239,24 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .e911{margin-top:16px;padding-top:14px;border-top:1px solid #ebe5dc}
 :is(#main,body) .acc2 .leaves{position:absolute;left:10px;top:12px;width:46px;height:43px;z-index:0}
 :is(#main,body) .acc2 .hero-copy{padding-left:58px}
+:is(#main,body) .acc2 .cd header b,:is(#main,body) .acc2 .day header b{color:var(--ink)!important;font-size:20px}
+:is(#main,body) .acc2 .cr-who a{display:inline-block!important;margin-top:3px!important;padding:3px 12px;border-radius:999px;background:#e8f0d6;color:#3f5a1f}
+:is(#main,body) .acc2 .ccall{background:#fffdf9}
+:is(#main,body) .acc2 .day{background:#fffbf2;border:1px solid #efe6d2}
+:is(#main,body) .acc2 .row1.is-care{background:#fffdf9}
+:is(#main,body) .acc2 .rows div{grid-template-columns:98px 1fr}
+:is(#main,body) .acc2 .rows dd{font-size:14.5px}
+:is(#main,body) .acc2 .safe small{font-size:14px;letter-spacing:.03em}
+:is(#main,body) .acc2 .hero-copy{padding-left:48px}
+:is(#main,body) .acc2 .leaves{left:8px;top:8px;width:40px;height:38px}
+:is(#main,body) .acc2 .cr-who a{white-space:nowrap;font-size:19px!important}
+:is(#main,body) .acc2 .cr-alg b{white-space:nowrap}
+:is(#main,body) .acc2 .rows div{grid-template-columns:92px 1fr}
+:is(#main,body) .acc2 .rows dt span{font-size:13.5px}
+:is(#main,body) .acc2 .rows dd{font-size:13.5px;padding-left:12px}
+:is(#main,body) .acc2 .rows dt{gap:8px}
+:is(#main,body) .acc2 .rows dt svg{width:17px;height:17px}
+:is(#main,body) .acc2 .is-sleep .rows dt span{white-space:nowrap}
+:is(#main,body) .acc2 .day-r span{font-size:14px}
+:is(#main,body) .acc2 .row1.is-care p{font-size:14px}
 </style>`;
