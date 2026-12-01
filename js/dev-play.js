@@ -129,8 +129,17 @@
       6: { lead: '{S} {reach|reaches}, {bang|bangs} and {mouth|mouths} everything, so pick toys that are safe to chew.', now: [['toy-rattle', 'Ball rattle'], ['toy-bowl', 'Pot and spoon'], ['toy-books', 'Board books']] },
       9: { lead: '{S’s} learning that things go in, out and under. Stacking and hiding toys fit now.', now: [['toy-cups', 'Stacking cups'], ['toy-ball', 'Soft ball'], ['toy-flap', 'Lift\u2011the\u2011flap books']] },
       12: { lead: '{S’s} cruising and copying you, so pushing and pretend play fit now.', now: [['toy-push', 'Push toy'], ['toy-sorter', 'Shape sorter'], ['toy-pretend', 'Cup, spoon and teddy']] } }[ref];
-    const toys = TOYS ? `<section class="dev-toys"><h2 class="hub-h2">${F('Toys that fit now')}</h2><p class="dev-toys-lead">${F(TOYS.lead)}</p>`
-      + `<div class="dev-toy-grid">${TOYS.now.map(([img, t]) => `<button class="dev-toy" onclick="openPage('chg:Development:d:toy:${ref}:${img}')"><img src="assets/dev/${img}.jpg?v=3" alt=""><b>${F(t)}</b></button>`).join('')}</div></section>` : '';
+    // Nov 30 (Yarden): a bigger library per age, three shown and the rest one tap away, like the food guide.
+    const MORE_TOYS = { 2: [['toy-mirror', 'Baby-safe mirror'], ['toy-clothbook', 'Black-and-white cloth book'], ['toy-wrist', 'Wrist rattles']],
+      4: [['toy-teether', 'Teether'], ['toy-links', 'Linking rings'], ['toy-grabball', 'Easy-grab ball']],
+      6: [['toy-softblocks', 'Soft blocks'], ['toy-bathcups', 'Bath cups'], ['toy-shaker', 'Shaker']],
+      9: [['toy-popup', 'Pop-up toy'], ['toy-drum', 'Drum'], ['toy-balldrop', 'Ball drop box'], ['toy-busy', 'Busy board']],
+      12: [['toy-woodblocks', 'Wooden blocks'], ['toy-crayons', 'Chunky crayons'], ['toy-puzzle', 'Knob puzzle'], ['toy-pull', 'Pull-along toy']] }[ref] || [];
+    const allToys = TOYS ? TOYS.now.concat(MORE_TOYS) : [];
+    const toyTile = ([img, t], i) => `<button class="dev-toy${i >= 3 ? ' fb-extra' : ''}" onclick="openPage('chg:Development:d:toy:${ref}:${img}')"><img src="assets/dev/${img}.jpg?v=4" alt=""><b>${F(t)}</b></button>`;
+    const toys = TOYS ? `<section class="dev-toys fb-group"><h2 class="hub-h2">${F('Toys that fit now')}</h2><p class="dev-toys-lead">${F(TOYS.lead)}</p>`
+      + `<div class="dev-toy-grid">${allToys.map(toyTile).join('')}</div>`
+      + (allToys.length > 3 ? `<button class="fb-showall" onclick="this.closest('.fb-group').classList.add('is-open');this.remove()">${F(`Show all ${allToys.length} toys`)}</button>` : '') + `</section>` : '';
     return frame('A few minutes is plenty', `Play ideas · by ${ref} months`, lead, `<div class="dev-ideas is-grid">${pics.map(a => tile(a, ref)).join('')}</div>${more}` + H().note('Looking away or fussing is Maya’s way of saying “enough for now.”') + toys);
   }
   window.devPlayPhoto = id => PHOTO[id] || '';
@@ -163,11 +172,28 @@
     'toy-flap': ['Lift-the-flap books', 'Finding what’s hiding behind a flap is peekaboo in a book.', ['Ask “Where’s the bunny?” and lift the flap together.', 'Let {o} try lifting it.', 'Read the same one again and again.'], 'Board books with thick, sturdy flaps.'],
     'toy-push': ['Push toy', 'Something steady to lean on helps {o} practice walking.', ['Stand it in front of {o} once {s} can pull up.', 'Stay close the first few times.', 'Use it on flat floors, away from stairs.'], 'Wide and stable, with a weighted base. Skip seated baby walkers.'],
     'toy-sorter': ['Shape sorter', 'Fitting shapes into holes builds problem-solving and hand control.', ['Start with one shape and its hole.', 'Show {o}, then hand it over.', 'Add more shapes as {s} {get|gets} the idea.'], 'Chunky shapes, too big to fit in {p} mouth.'],
+    'toy-mirror': ['Baby-safe mirror', 'Faces are {p} favorite thing to look at, including {p} own.', ['Stand it beside {o} during tummy time.', 'Point and say “Who’s that?”', 'Smile into it together.'], 'Shatterproof, with a soft frame. Never in the crib.'],
+    'toy-clothbook': ['Black-and-white cloth book', 'Bold pictures {s} can see, on pages that are safe to grab and chew.', ['Hold it open 8–12 inches from {p} face.', 'Turn one page at a time, slowly.', 'Prop it up during tummy time.'], 'Fabric, washable, with stitched details.'],
+    'toy-wrist': ['Wrist rattles', 'A soft jingle every time {s} {move|moves} helps {o} discover {p} own hands.', ['Slip one on {p} wrist or ankle.', 'Watch {o} notice the sound.', 'Swap sides after a while.'], 'Soft, with no parts that come off. Take them off for sleep.'],
+    'toy-teether': ['Teether', 'Something safe to chew soothes gums and keeps {p} hands busy.', ['Hand it to {o} when {s’s} chewing on everything.', 'Chill it in the fridge, not the freezer.', 'Wash it after each use.'], 'Solid silicone or rubber. No gel-filled teethers or amber necklaces.'],
+    'toy-links': ['Linking rings', 'Easy to grab, pass between hands and chew, and they clip onto the stroller.', ['Hand {o} one ring at a time.', 'Link two together and give a gentle tug.', 'Let {o} pass a ring from hand to hand.'], 'Big enough not to fit in {p} mouth. Never as a strap or necklace.'],
+    'toy-grabball': ['Easy-grab ball', 'Holes all over make it easy for small hands to catch and hold.', ['Hold it out for {o} to reach.', 'Roll it slowly in front of {o}.', 'Let {o} shake and mouth it.'], 'Bigger than a toilet paper tube is wide, and flexible.'],
+    'toy-softblocks': ['Soft blocks', 'Stacking and knocking down teach cause and effect, safely.', ['Stack two and let {o} knock them over.', 'Hand {o} one for each hand.', 'Bang two together.'], 'Soft and light, too big to fit in {p} mouth.'],
+    'toy-bathcups': ['Bath cups', 'Pouring and watching water drip is science at bath time.', ['Pour water slowly over {p} hands.', 'Let {o} hold a cup and splash.', 'Stack them on the side of the tub.'], 'Holes in the bottom so they dry out. Stay within arm’s reach in the bath.'],
+    'toy-shaker': ['Shaker', 'Shaking it makes a sound, and {s} {learn|learns} {s} made it happen.', ['Shake it to a song.', 'Hand it over and wait.', 'Shake fast, then slow.'], 'Sealed, with a big rounded handle. Nothing loose inside that could come out.'],
+    'toy-popup': ['Pop-up toy', 'Push, and something pops up: a big lesson in “I made that happen.”', ['Show {o} one button, then wait.', 'Cheer when it pops.', 'Push it back down together.'], 'Easy buttons, sturdy, with no small parts.'],
+    'toy-drum': ['Drum', 'Banging makes noise {s} can control, and copying a beat is early turn-taking.', ['Tap a simple beat, then pause.', 'Let {o} have a turn.', 'Try loud, then soft.'], 'Short, rounded mallets. Ears like a quiet room, so keep it gentle.'],
+    'toy-balldrop': ['Ball drop box', 'The ball goes in, disappears, then comes back: things still exist when hidden.', ['Drop the ball in and say “Where did it go?”', 'Point when it rolls out.', 'Hand {o} the ball.'], 'Balls too big to fit in {p} mouth.'],
+    'toy-busy': ['Busy board', 'Switches, doors and wheels are things {s} {see|sees} you use, at {p} size.', ['Show {o} one thing at a time.', 'Name it: “Open the door.”', 'Let {o} explore on {p} own.'], 'Parts fixed on firmly, no cords, no button batteries.'],
+    'toy-woodblocks': ['Wooden blocks', 'Building and knocking down towers builds hand control and patience.', ['Build a tower of two or three.', 'Let {o} add one, or knock it down.', 'Line them up like a train.'], 'Smooth edges, safe paint, big enough not to be a choking risk.'],
+    'toy-crayons': ['Chunky crayons', 'Scribbling is the first step to drawing, and {s’ll} love the marks {s} {make|makes}.', ['Tape paper to the table.', 'Show one scribble, then hand over the crayon.', 'Stay close, since crayons go in mouths.'], 'Chunky, non-toxic and made for under-3s.'],
+    'toy-puzzle': ['Knob puzzle', 'Fitting a shape back in its spot is real problem-solving.', ['Start with one piece out.', 'Show where it goes, then let {o} try.', 'Name the shapes as you go.'], 'Big knobs that are firmly attached.'],
+    'toy-pull': ['Pull-along toy', 'Something that follows {o} makes those first steps more fun.', ['Show {o} how it follows when you pull.', 'Let {o} pull it across the room.', 'Play only while you’re watching.'], 'A short cord, under 12 inches. Put it away after play.'],
     'toy-pretend': ['Cup, spoon and teddy', 'Copying what you do is the start of pretend play.', ['Pretend to feed the teddy.', 'Hand {o} the spoon and see what {s} {do|does}.', 'Give teddy a nap, a bath or a hug.'], 'A soft toy with stitched eyes, and a cup and spoon made for babies.']
   };
   function toyPage(ref, id) {
     const t = TOY_PAGE[id], h = H(); if (!t) return ideasPage(ref);
-    return frame(t[0], `Toys that fit now · by ${ref} months`, t[1], `<figure class="dev-idea-hero is-photo fb-toy-hero"><img src="assets/dev/${id}.jpg?v=3" alt=""></figure>`
+    return frame(t[0], `Toys that fit now · by ${ref} months`, t[1], `<figure class="dev-idea-hero is-photo fb-toy-hero"><img src="assets/dev/${id}.jpg?v=4" alt=""></figure>`
       + `<h2 class="hub-h2">${F('How to play')}</h2>` + h.steps(t[2]) + h.tip('What to look for', t[3]));
   }
   const baseRoute = window.changesRoute;
