@@ -47,37 +47,39 @@ window.aheadCareCard = function (d, inApp) {
   (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => ppl.push([nm || 'Backup', ph]));
   if (d.doc && (d.doc[0] || d.doc[1])) ppl.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1]]);
   const noneKnown = d.allergy && /^none/i.test(d.allergy);
-  if (ppl.length) h += `<section class="ccall">${ppl.map(([nm, ph], i) => `<div class="cr">${svg('phone')}<div class="cr-who"><small>${esc(nm)}${ph ? ' · call or text' : ''}</small>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>${i === 0 && noneKnown ? '<div class="cr-alg"><small>Allergies</small><b>None known</b></div>' : ''}</div>`).join('')}</section>`;
+  if (ppl.length) h += `<section class="ccall">${ppl.map(([nm, ph], i) => `<div class="cr">${svg('phone')}<div class="cr-who"><small>${esc(nm)}${ph ? ' · call or text' : ''}</small>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>${i === 0 && noneKnown ? '<span class="cr-sep"></span><div class="cr-alg"><small>Allergies</small><b>None known</b></div>' : ''}</div>`).join('')}</section>`;
 
-  const box = (big, sub) => `<div class="bx"><b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
-  const rows = xs => { xs = xs.filter(x => x && x[1]); return xs.length ? `<dl class="rows">${xs.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
+  // Nov 30 (Yarden's color system): every color has one job. Peach header, rose Feeding, lavender Sleep (and safe sleep),
+  // butter routine, cream for support (contacts, comfort), blush for alerts, olive for anything you can tap.
+  const box = (big, sub, top) => `<div class="bx">${top ? `<small>${top}</small>` : ''}<b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  const rows = xs => { xs = xs.filter(x => x && x[1]); return xs.length ? `<dl class="rows">${xs.map(([l, v, k]) => `<div><dt>${k ? svg(k) : ''}<span>${l}</span></dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
   const card = (c, k, t, bx, rw) => (bx.length || rw) ? `<section class="cd is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="bxs${bx.length === 1 ? ' one' : ''}">${bx.join('')}</div>` : ''}${rw}</section>` : '';
   const nursing = d.milk === 'Breast milk' && !d.oz, hrs = d.often && /hour/.test(d.often) ? esc(d.often.replace(/^Every /, '')) : '';
   const SOL = { 'A few foods': 'Mashed and soft pieces', 'Most foods': 'Finger foods, cut small' }, sol = SOL[d.solids] || d.solids;
   { const bx = [];
     if (nursing) bx.push(box(hrs ? `Every ${hrs}` : d.often ? esc(cap(d.often.toLowerCase())) : nbn ? 'Nurses on cue' : 'Nurses', hrs || d.often ? 'Nursing' : 'Breast milk'));
-    else { if (d.oz) bx.push(box(esc(d.oz), 'per bottle')); if (hrs) bx.push(box(hrs, 'between feeds')); else if (d.often) bx.push(box(esc(d.often), 'feeds')); }
+    else { if (hrs) bx.push(box(hrs, '', 'Every')); else if (d.often) bx.push(box(esc(d.often), '')); if (d.oz) bx.push(box(esc(d.oz), 'per bottle')); }
     h += card('feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', bx, rows([
-      ['Milk', d.milk && !nursing && (d.milk === 'Both' ? 'Breast milk and formula' : esc(d.milk))],
-      ['Often', nursing && nbn && !d.often && 'Every 2–3 hours (8–12 times a day)'],
-      ['Solids', sol && d.m >= 4 && (sol === 'Not yet' ? 'Not yet' : esc(cap(sol.toLowerCase())))],
-      ['Likes', sol && sol !== 'Not yet' && d.likes && esc(cap(d.likes))],
-      ['Stick to', sol && sol !== 'Not yet' && `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before`]])); }
+      ['Milk', d.milk && !nursing && (d.milk === 'Both' ? 'Breast milk and formula' : esc(d.milk)), 'bottle'],
+      ['Often', nursing && nbn && !d.often && 'Every 2–3 hours (8–12 times a day)', 'clock'],
+      ['Solids', sol && d.m >= 4 && (sol === 'Not yet' ? 'Not yet' : esc(cap(sol.toLowerCase()))), 'bowl'],
+      ['Likes', sol && sol !== 'Not yet' && d.likes && esc(cap(d.likes)), 'heart'],
+      ['Stick to', sol && sol !== 'Not yet' && `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before`, 'shield']])); }
   { const bx = [], napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0;
     if (napN) bx.push(box(`${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day')); else if (nbn) bx.push(box('Short naps', 'throughout the day'));
-    if ((d.dress || []).length) bx.push(box(esc(d.dress[0]), 'what to wear'));
+    if ((d.dress || []).length) bx.push(box(esc(d.dress[0]), 'for sleep'));
     h += card('sleep', 'moon', 'Sleep', bx, rows([
-      ['Falls asleep with', (d.asleep || []).length && esc(cap(d.asleep.join(' and ').toLowerCase()))],
-      ['Often', nbn && 'Wakes to eat (this is normal)']])); }
+      ['Falls asleep with', (d.asleep || []).length && esc(cap(d.asleep.join(' and ').toLowerCase())), 'bed'],
+      ['Often', nbn && 'Wakes to eat (this is normal)', 'clock']])); }
 
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
 
-  if ((d.calm || []).length || d.other) h += `<div class="row1 is-care">${svg('heart')}<b>What comforts ${esc(O)}</b><p>${esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. ')))}.</p></div>`;
+  if ((d.calm || []).length || d.other) h += `<div class="row1 is-care">${svg('heart')}<b>What comforts ${esc(O)}</b><span class="sep"></span><p>${esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. ')))}.</p></div>`;
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
-  if (ppl.some(x => x[1])) h += `<p class="e911">In an emergency, call 911.</p>`;
+  if (ppl.some(x => x[1])) h += `<p class="e911"><span>In an emergency, call 911.</span></p>`;
   if (!inApp) h += `<p class="thanks">Thank you for helping. ${n} is lucky to have you.</p>`;
   if (!inApp) h += `<section class="ahead"><div class="brand">ahead<span>.</span></div><p>${n}’s family made this card with Ahead, a calm guide to a baby’s first year. Expecting, or know someone who is?</p><a href="https://yardenwalla.github.io/ahead-prototype/">Try Ahead, it’s free</a></section>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
@@ -196,4 +198,42 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .row1.is-care b{flex:none}
 :is(#main,body) .acc2 .row1.is-care p{font-size:14.5px}
 :is(#main,body) .acc2 .e911{margin:14px 0 0;text-align:center;font-size:13.5px;color:var(--mut)}
+:is(#main,body) .acc2 .hero{background:#fdede4}
+:is(#main,body) .acc2 .alert{background:#ffe4e6;border:1.5px solid #f3b7c0}
+:is(#main,body) .acc2 .ccall{background:#f9f7f3;border:1px solid #ebe5dc;color:#4f6b1f}
+:is(#main,body) .acc2 .cr{border-top-color:#ebe5dc}
+:is(#main,body) .acc2 .cr-who a{color:#4f6b1f}
+:is(#main,body) .acc2 .cr-sep{align-self:stretch;width:1px;background:#e3ddd3}
+:is(#main,body) .acc2 .cr-alg{text-align:left}
+:is(#main,body) .acc2 .cr-alg small{color:var(--ink)}
+:is(#main,body) .acc2 .cr-alg b{color:var(--ink)}
+:is(#main,body) .acc2 .cd.is-feed{--t:#fde8ed;--ti:#8a2f4e}
+:is(#main,body) .acc2 .cd.is-sleep{--t:#ece8fb;--ti:#5b4bb0}
+:is(#main,body) .acc2 .cd header b{color:var(--ti);font-size:20px}
+:is(#main,body) .acc2 .bx{text-align:center;padding:10px 8px;background:rgba(255,255,255,.75)}
+:is(#main,body) .acc2 .bx small{display:block;font-size:14px;color:var(--ink)}
+:is(#main,body) .acc2 .bx b{font-size:19px}
+:is(#main,body) .acc2 .bx span{font-size:14.5px;color:var(--ink);margin-top:1px}
+:is(#main,body) .acc2 .bx span::first-letter{text-transform:none}
+:is(#main,body) .acc2 .rows{gap:0;margin-top:10px}
+:is(#main,body) .acc2 .rows div{grid-template-columns:106px 1fr;column-gap:0;align-items:stretch}
+:is(#main,body) .acc2 .rows dt{display:flex;align-items:center;gap:10px;padding:7px 12px 7px 0;border-right:1px solid color-mix(in srgb,var(--ti) 22%,transparent);min-width:0}
+:is(#main,body) .acc2 .rows dt svg{width:19px;height:19px;color:var(--ti)}
+:is(#main,body) .acc2 .rows dt span{font-size:14.5px;font-weight:700;color:var(--ti);line-height:1.2}
+:is(#main,body) .acc2 .rows dd{display:flex;align-items:center;padding:7px 0 7px 14px;font-size:15px;border-bottom:1px solid color-mix(in srgb,var(--ti) 12%,transparent)}
+:is(#main,body) .acc2 .rows div:last-child dd{border-bottom:0}
+:is(#main,body) .acc2 .is-sleep .rows div{grid-template-columns:auto 1fr}
+:is(#main,body) .acc2 .is-sleep .rows dt{border-right:0}
+:is(#main,body) .acc2 .is-sleep .rows dd{border-bottom:0}
+:is(#main,body) .acc2 .day{background:#fff7e5;border-color:#fff7e5;color:#8a6510}
+:is(#main,body) .acc2 .day header b{color:#7a560c;font-size:20px}
+:is(#main,body) .acc2 .day-r em{background:#fcecb8;color:#5a430a}
+:is(#main,body) .acc2 .day-r span{border-bottom-color:#f3e7c8}
+:is(#main,body) .acc2 .row1.is-care{background:#f9f7f3;border:1px solid #ebe5dc;--ti:#8a6510}
+:is(#main,body) .acc2 .row1.is-care .sep{flex:none;align-self:stretch;width:1px;background:#e3ddd3;margin:0 4px}
+:is(#main,body) .acc2 .row1.is-care p{font-size:15px}
+:is(#main,body) .acc2 .safe{background:#ece8fb}
+:is(#main,body) .acc2 .safe small{font-size:13px;color:#5b4bb0}
+:is(#main,body) .acc2 .safe p{font-size:14.5px}
+:is(#main,body) .acc2 .e911{margin-top:16px;padding-top:14px;border-top:1px solid #ebe5dc}
 </style>`;
