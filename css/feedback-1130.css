@@ -425,3 +425,22 @@
 #main .fb-al-grid .fb-al-t.is-on{outline:2.5px solid #9b4766;outline-offset:-1px}
 #main .fb-door1 .fd-thumb{width:96px}
 #main .fb-door1+.fb-tipbox,#main .fb-tipbox+.hub-rough-card{margin-top:12px}
+/* Dec 1 (Yarden's mockup): trip list set-up and one list card */
+#main .oa-tnights hr{border:0;border-top:1px solid #efe7de;margin:16px 0 14px}
+#main .oa-tnights small{display:block;margin:-6px 0 10px;color:#6b6472;font-size:14px}
+#main .oa-tnights div.oa-tmode{grid-template-columns:1fr 1fr;gap:10px}
+#main .oa-tmode button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;background:#f6f1ea;border:1.5px solid #ece3d8;font-weight:650;font-size:15.5px;color:#2b2733}
+#main .oa-tmode button svg{width:30px;height:30px}
+#main .oa-tmode button.is-on{background:#fde9dd;border-color:#c98a62;color:#8a4b2c}
+#main .oa-tnights div.oa-tchecks{display:grid;grid-template-columns:1fr;gap:4px}
+#main .oa-tnights .oa-tchecks button.oa-tcheck{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#2b2733}
+#main .oa-tnights .oa-tcheck i{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid #d9cfc4;background:#fff;color:transparent;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}
+#main .oa-tnights .oa-tcheck.is-on i{background:#a5532f;border-color:#a5532f;color:#fff}
+#main .oa-tlist{margin:16px 0 0;border-radius:20px;background:#fffdf9;border:1px solid #efe7de;overflow:hidden}
+#main .oa-tlist>header{padding:16px 16px 8px}
+#main .oa-tlist>header b{display:block;font-size:19px;color:#2b2733}
+#main .oa-tlist>header small{display:block;margin-top:3px;color:#6b6472;font-size:14px}
+#main .oa-tlist .oa-tprog{margin:0 16px 8px;padding:0;background:none;border:0;box-shadow:none}
+#main .oa-tlist .oa-tg{margin:0;border-radius:0;border:0;border-top:1px solid #efe7de;background:none}
+#main .oa-tlist .oa-tg-ic{background:#fde9dd;color:#a5532f}
+#main .oa-thead.is-plain{background:#fde9dd}

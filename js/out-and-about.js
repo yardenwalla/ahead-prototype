@@ -534,6 +534,10 @@
   const tripAbroad = () => { try { return localStorage.getItem('ahead-oa-tripabroad') === '1'; } catch (e) { return false; } };
   window.oaTripAbroad = v => { try { localStorage.setItem('ahead-oa-tripabroad', v ? '1' : '0'); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaTripOpen = abroad => { if (abroad != null) try { localStorage.setItem('ahead-oa-tripabroad', abroad ? '1' : '0'); } catch (e) {} openPage('chg:' + CAT + ':d:tripbag'); };
+  // Dec 1 (Yarden's mockup): how you're getting there, and anything else (abroad, pool or beach), shape the list.
+  const tripLS = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  const tripMode = () => tripLS('ahead-oa-tripmode', 'drive'), tripBeach = () => tripLS('ahead-oa-tripbeach', '0') === '1';
+  window.oaTripSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   const tripOn = () => { try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch (e) { return []; } };
   window.oaTripTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaTripReset = () => { try { localStorage.removeItem(TRIP_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
@@ -554,12 +558,21 @@
         eats() ? ['avocado', 'snacks', 'Food and snacks {s} already {eat|eats}', 'Pouches, crackers, soft fruit'] : null,
         eats() ? ['cup', 'cup', 'A cup, spoon and bowl', '{P} own, for water and meals'] : null,
         eats() ? ['highchair', 'seat', 'A travel high chair or booster', 'If there won’t be one'] : null]],
-      ['Diapers and bath', [['diaper', 'diapers', `Diapers: about ${perDay} a day`, 'Plus a day’s worth extra'], ['hand', 'wipes', 'Wipes, diaper cream and a changing pad', 'Plus bags for dirty diapers and wet clothes'], ['bath', 'bathwash', 'A gentle wash and a soft towel', 'Hotel towels can be rough'], ['duck', 'swim', 'Swim diapers', 'If there’s a pool or beach']]],
+      ['Diapers and bath', [['diaper', 'diapers', `Diapers: about ${perDay} a day`, 'Plus a day’s worth extra'], ['hand', 'wipes', 'Wipes, diaper cream and a changing pad', 'Plus bags for dirty diapers and wet clothes'], ['bath', 'bathwash', 'A gentle wash and a soft towel', 'Hotel towels can be rough']]],
       ['Clothes', [['folded', 'outfits', 'An outfit a day, plus two', 'Blowouts happen'], ['moon', 'pjs', 'Pajamas', 'One for each night, plus one'], ['shirt', 'hat', season() === 'cold' ? 'A warm hat, socks and a jacket' : 'A sun hat and light layers', 'For the weather where you’re going'], ['person', 'spare', 'A spare top for you', 'In your carry-on or car bag']]],
-      ['Health', [['thermo', 'thermo', 'A thermometer', 'One you know how to use'], ['drop', 'meds', m >= 3 ? 'Fever medicine your pediatrician OK’d' : 'Your pediatrician’s number', m >= 3 ? 'With its own syringe or dropper' : 'Any fever under 3 months means calling right away'], ['nose', 'saline', 'Saline drops and a nasal bulb', 'For a stuffy nose'], tripAbroad() ? ['drop', 'ors', 'Rehydration salts', 'Ask your pediatrician which kind'] : null, ['nail', 'nails', 'Nail file or clippers', ''], m >= 6 ? ['sun', 'sunscreen', 'Baby sunscreen', 'SPF 30 or more'] : null, ['notepad', 'docs', 'Insurance card and any prescriptions', 'And proof of age, if you’re flying']]],
+      ['Health', [['thermo', 'thermo', 'A thermometer', 'One you know how to use'], ['drop', 'meds', m >= 3 ? 'Fever medicine your pediatrician OK’d' : 'Your pediatrician’s number', m >= 3 ? 'With its own syringe or dropper' : 'Any fever under 3 months means calling right away'], ['nose', 'saline', 'Saline drops and a nasal bulb', 'For a stuffy nose'], tripAbroad() ? ['drop', 'ors', 'Rehydration salts', 'Ask your pediatrician which kind'] : null, ['nail', 'nails', 'Nail file or clippers', ''], m >= 6 && !tripBeach() ? ['sun', 'sunscreen', 'Baby sunscreen', 'SPF 30 or more'] : null, ['notepad', 'docs', 'Insurance card and any prescriptions', 'And proof of age, if you’re flying']]],
       tripAbroad() ? ['Travel documents', [['notepad', 'passport', '{P} passport', 'And yours, valid for 6 months past the trip'], ['notepad', 'birthcert', 'A copy of {p} birth certificate', 'Some borders ask for it'],
         ['person', 'consent', 'A consent letter, if one parent is traveling', 'Signed by the other parent, often notarized'], ['shield', 'travelins', 'Travel insurance that covers {o}', 'And your insurance cards'],
         ['plug', 'adapter', 'A plug adapter', 'For the white noise machine' + (pumping() && nursing() ? ' and pump' : '')]]] : null,
+      tripMode() === 'fly' ? ['Flight essentials', [['notepad', 'ids', 'Boarding passes, and ID for you', tripAbroad() ? '{P} passport is in Travel documents' : 'Some airlines ask for a birth certificate for a lap baby'],
+        ['bottle', 'takeoff', nursing() && !formula() ? 'Nurse at takeoff and landing' : 'A bottle or pacifier for takeoff and landing', 'Sucking helps {p} ears'],
+        ['folded', 'carryon', 'A change of clothes for both of you', 'In your carry-on'], ['diaper', 'delays', 'Extra diapers and feeds for delays', 'Enough for the trip plus a few hours'],
+        ['car', 'faa', 'Car seat with an FAA label, or a gate-check bag', 'The safest place is {p} own seat'], ['stroller', 'gatecheck', 'A gate-check bag for the stroller', '']]] : null,
+      tripMode() === 'drive' ? ['Driving essentials', [['car', 'seatcheck', 'Car seat installed and checked', 'Snug harness, chest clip at armpit level'], ['sun', 'shades', 'Window sun shades', ''],
+        ['clock', 'stops', 'Plan a stop every 2 hours', 'Out of the seat for feeds and changes'], ['snow', 'coolerd', 'A cooler for bottles and food', ''], ['toy', 'reach', 'Toys you can hand back', 'Soft ones only in the car']]] : null,
+      tripBeach() ? ['Pool or beach', [['duck', 'swim', 'Swim diapers', 'A few, they’re single use'], ['shirt', 'sunhat', 'A sun hat and a light long-sleeve layer', ''],
+        ['sun', 'shade', 'A beach tent or umbrella', 'Shade is best under 6 months'], ageNow() >= 6 ? ['drop', 'sunscreen', 'Baby sunscreen, SPF 30+', 'Reapply every 2 hours'] : ['drop', 'sunscreen', 'Sunscreen only on small spots, if no shade', 'Under 6 months, shade and clothing first'],
+        ['towel', 'towels', 'Two towels and a dry outfit', '']]] : null,
       ['Out and about', [['car', 'carseat', '{P} car seat', 'Or a confirmed rental seat'], ['stroller', 'stroller', 'Stroller or carrier', 'Or both'], ['toy', 'toys', 'A few favorite toys and books', 'Something new helps on travel days'], m >= 4 ? ['ring', 'teether', 'A teether', ''] : null, ['bag', 'diaperbag', 'The everyday diaper bag', 'Packed for the trip there']]]
     ].filter(Boolean).map(([t, g]) => [t, g.filter(Boolean), { Sleep: 'crib', Feeding: 'bottle', 'Diapers and bath': 'diaper', Clothes: 'folded', Health: 'thermo', 'Out and about': 'stroller' }[t] || 'bag']);
   }
@@ -573,9 +586,10 @@
     Health: ['thermo', '#fbe4ec', '#9b4766', 'A few essentials, just in case.'],
     'Out and about': ['car', '#e3edfb', '#46638c', 'For travel days and getting around.'],
     'Travel documents': ['notepad', '#fde9dd', '#8a4b2c', 'Papers and plugs for crossing a border.'],
+    'Flight essentials': ['plane', '#fde9dd', '#8a4b2c', ''], 'Driving essentials': ['car', '#fde9dd', '#8a4b2c', ''], 'Pool or beach': ['sun', '#fde9dd', '#8a4b2c', ''],
     Extras: ['star', '#fdf3d6', '#a87516', 'Nice to have, depending on your trip.']
   };
-  const EXTRA_KEYS = ['saline', 'nails', 'sunscreen', 'swim', 'teether'];
+  const EXTRA_KEYS = ['saline', 'nails', 'teether'];
   window.oaTripNext = function () {
     const gs = tripGroups2(), on = tripOn(), next = gs.find(([, g]) => g.some(x => !on.includes(x[1])));
     if (!next) return; Object.keys(tripFold).forEach(k => { tripFold[k] = false; }); tripFold[next[0]] = true;
@@ -597,20 +611,25 @@
     nurse: 'Nursing cover or pillow (if you use one)', bottles: 'Bottles (one per feed, plus two)', formula: 'Formula, measured out, plus extra', pump: 'Pump, parts and charger', cooler: 'Cooler bag and ice packs',
     wash: 'Bottle brush and dish soap', burp: 'Burp cloths and bibs', cup: 'Cup, spoon and bowl', seat: 'Travel high chair or booster', wipes: 'Wipes, cream and a changing pad',
     bathwash: 'Gentle wash and a soft towel', pjs: 'Pajamas, one per night plus one', saline: 'Saline drops and a nasal bulb', docs: 'Insurance card and prescriptions',
-    carseat: 'Car seat (or a confirmed rental)', passport: 'Passports (valid 6+ months past the trip)', birthcert: 'Copy of {p} birth certificate', consent: 'Consent letter, if one parent is traveling', travelins: 'Travel insurance and insurance cards', adapter: 'Plug adapter', ors: 'Rehydration salts (ask which kind)', toys: 'Favorite toys and books', diaperbag: 'The everyday diaper bag' };
+    carseat: 'Car seat (or a confirmed rental)', passport: 'Passports (valid 6+ months past the trip)', birthcert: 'Copy of {p} birth certificate', consent: 'Consent letter, if one parent is traveling', travelins: 'Travel insurance and insurance cards', adapter: 'Plug adapter', ors: 'Rehydration salts (ask which kind)', ids: 'Boarding passes and your ID', takeoff: nursing() && !formula() ? 'Nurse at takeoff and landing' : 'Bottle or pacifier for takeoff and landing', carryon: 'A change of clothes for both of you, in your carry-on', delays: 'Extra diapers and feeds for delays', faa: 'Car seat with an FAA label, or a gate-check bag', gatecheck: 'Gate-check bag for the stroller', seatcheck: 'Car seat installed and checked', shades: 'Window sun shades', stops: 'A stop every 2 hours', coolerd: 'Cooler for bottles and food', reach: 'Soft toys you can hand back', swim: 'Swim diapers', sunhat: 'Sun hat and a light long-sleeve layer', shade: 'Beach tent or umbrella', towels: 'Two towels and a dry outfit', toys: 'Favorite toys and books', diaperbag: 'The everyday diaper bag' };
   function tripPack() {
     const gs = tripGroups2(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k));
     const pct = all.length ? Math.round(100 * on.length / all.length) : 0, cnt = tripCount(), nn = tripNights();
     const ab = tripAbroad();
+    const mode = tripMode(), beach = tripBeach();
+    const chk = (k, on, t) => `<button class="oa-tcheck${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="oaTripSet('${k}', '${on ? 0 : 1}')"><i aria-hidden="true">✓</i>${F(t)}</button>`;
     const nights = `<section class="oa-tnights"><b>${F('How many nights?')}</b><div>${[1, 2, 3, 4, 5, 6, 7].map(n => `<button class="${n === nn ? 'is-on' : ''}" aria-pressed="${n === nn}" onclick="oaTripNights(${n})">${n === 7 ? '7+' : n}</button>`).join('')}</div>`
-      + `<b class="oa-twhere">${F('Where to?')}</b><div class="oa-twhere-row">${[[0, 'In the country'], [1, 'Abroad']].map(([v, t]) => `<button class="${ab === !!v ? 'is-on' : ''}" aria-pressed="${ab === !!v}" onclick="oaTripAbroad(${v})">${F(t)}</button>`).join('')}</div></section>`;
+      + `<hr><b>${F('How are you getting there?')}</b><div class="oa-tmode">${[['drive', 'car', 'Driving'], ['fly', 'plane', 'Flying']].map(([k, ic, t]) => `<button class="${mode === k ? 'is-on' : ''}" aria-pressed="${mode === k}" onclick="oaTripSet('ahead-oa-tripmode', '${k}')">${hubArt(ic, CAT)}<span>${F(t)}</span></button>`).join('')}</div>`
+      + `<hr><b>${F('Anything else?')}</b><small>${F('Select everything that applies.')}</small><div class="oa-tchecks">${chk('ahead-oa-tripabroad', ab, 'Going abroad')}${chk('ahead-oa-tripbeach', beach, 'Pool or beach')}</div></section>`;
     const prog = `<section class="oa-tprog"><div class="oa-tprog-top"><b>${F(`${on.length} of ${all.length} packed`)}</b>${on.length ? `<button class="hub-link" onclick="oaTripReset()">${F('Start over')}</button>` : ''}</div><span class="oa-tbar"><i style="width:${pct}%"></i></span></section>`;
     const groups = gs.map(([label, g]) => { const [icon, bg, ink] = TRIP_META[label] || TRIP_META.Extras, n = g.filter(x => on.includes(x[1])).length, open = !!tripFold[label];
       return `<details class="oa-tg" data-g="${label}"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)" style="--tg-bg:${bg};--tg-ink:${ink}"><summary><span class="oa-tg-ic">${hubArt(icon, CAT)}</span><b>${F(label)}</b><em>${n === g.length ? F('All packed') : F(`${n} of ${g.length}`)}</em><i aria-hidden="true"></i></summary>`
         + `<div class="oa-tg-list">${g.map(([, k, t]) => { const ok = on.includes(k); return `<button class="oa-tg-item${ok ? ' is-on' : ''}" role="checkbox" aria-checked="${ok}" onclick="oaTripTick('${k}')"><span>${F(cnt[k] || TRIP_SHORT[k] || t)}</span><i class="oa-tg-chk" aria-hidden="true">✓</i></button>`; }).join('')}</div></details>`; }).join('');
-    return page3('tripbag', 'bag', 'Trip packing list', ab ? 'Everything for a trip abroad with Maya, papers included.' : 'Everything you need for nights away with Maya.', nights + prog + groups
+    const sub = [nn === 7 ? '7+ nights' : nn + (nn === 1 ? ' night' : ' nights'), mode === 'fly' ? 'Flying' : 'Driving', ab && 'Going abroad', beach && 'Pool or beach'].filter(Boolean).join(' · ');
+    const listCard = `<section class="oa-tlist"><header><b>${F('Your personalized packing list')}</b><small>${F(sub)}</small></header>${prog}${groups}</section>`;
+    return page3('tripbag', 'bag', 'Pack for your trip', 'Let’s get Maya ready for the adventure.', nights + listCard
       + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'))
-      .replace('<header class="oa3-head">', '<header class="oa3-head oa-thead">').replace(/(<header class="oa3-head oa-thead">[\s\S]*?)<\/header>/, '$1<img class="oa-thead-img" src="assets/outings/trip-pack.jpg?v=1" alt=""></header>');
+      .replace('<header class="oa3-head">', '<header class="oa3-head oa-thead is-plain">');
   }
   const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;
   function detail3(id) {
