@@ -613,17 +613,17 @@
     const low = n === 'Tree nuts' ? 'tree nuts' : n.toLowerCase();
     const tried = AL.filter(a => done.includes(a[0])).length;
     const progress = `<div class="fb-al-prog"><div class="fb-al-row"><span class="fb-al-bar"><i style="width:${Math.round(tried / AL.length * 100)}%"></i></span><b>${F(tried + ' of ' + AL.length + ' tried')}</b></div><p>${F('One new allergen at a time, at home and earlier in the day, so you can watch for 2 hours.')}</p></div>`;
-    const strip = `<div class="fb-al-strip" role="tablist" aria-label="${esc(F('The 9 common allergens'))}">${AL.map(([a, p]) => `<button role="tab" aria-selected="${a === n}" class="fb-al-t${a === n ? ' is-on' : ''}${done.includes(a) ? ' is-done' : ''}" onclick="fbAlPick('${a}')"><span>${img(p, '')}${done.includes(a) ? `<i>${TICK}</i>` : ''}</span><b>${F(a)}</b></button>`).join('')}</div>`;
+    const strip = `<div class="fb-al-strip fb-al-grid" role="tablist" aria-label="${esc(F('The 9 common allergens'))}">${AL.map(([a, p]) => `<button role="tab" aria-selected="${a === n}" class="fb-al-t${a === n ? ' is-on' : ''}${done.includes(a) ? ' is-done' : ''}" onclick="fbAlPick('${a}')"><span>${img(p, '')}${done.includes(a) ? `<i>${TICK}</i>` : ''}</span><b>${F(a)}</b></button>`).join('')}</div>`;
     const steps = had
       ? `<div class="fb-al-keep"><span>${CIRCLE_TICK}</span><div><b>${F('Keep it in a few times a week')}</b><small>${F(keep)}</small></div></div>`
-      : `<ol class="fb-steps3">${how().map(([t, d, ph], i) => `<li><span class="fb-s3-img">${img(ph, t)}<i>${i + 1}</i></span><span><b>${F(t)}</b><small>${F(d)}</small></span></li>`).join('')}</ol><p class="fb-al-then">${F('Once it’s in, keep it in a few times a week.')}</p>`;
-    const card = `<section class="fb-al-card"><div class="fb-al-top${had ? '' : ' no-img'}">${had ? img(pic, n) : ''}<div><em>${F(short)}</em><b>${F(had ? `{S’s} had ${low}` : 'How to start ' + low)}</b></div></div>${steps}`
+      : `<ol class="fb-al-steps">${how().map(([t, d, ph], i) => `<li><span class="fb-al-ph">${img(ph, t)}</span><span><b>${F((i + 1) + '. ' + t)}</b><small>${F(d)}</small></span></li>`).join('')}</ol><p class="fb-al-then">${F('Once introduced, keep it in rotation a few times a week.')}</p>`;
+    const card = (had ? '' : h2('How to start ' + low)) + `<section class="fb-al-card${had ? '' : ' is-steps'}">${had ? `<div class="fb-al-top">${img(pic, n)}<div><em>${F(short)}</em><b>${F(`{S’s} had ${low}`)}</b></div></div>` : ''}${steps}`
       + (had ? '' : `<button class="fb-al-had" aria-pressed="false" onclick="fbAlHad('${n}')">${CIRCLE_TICK + F('Mark as tried')}</button>`)
       + `<div class="fb-al-links"><button class="fb-inlink" onclick="${go('serve-' + food)}">${F('See how to serve ' + (food === 'nutbutter' ? 'nut butter' : FOODS.find(x => x.id === food).n.toLowerCase()))} ›</button>${had ? `<button class="fb-al-undo" onclick="fbAlHad('${n}')">${F('Mark as not tried')}</button>` : ''}</div></section>`;
-    return `<div id="fb-al">${h2('The 9 common allergens')}${progress}${strip}${card}</div>`;
+    return `<div id="fb-al">${h2('Choose an allergen')}${progress}${strip}${card}</div>`;
   }
   const alRedraw = () => { const el = document.getElementById('fb-al'); if (el) el.outerHTML = alSection(); };
-  window.fbAlPick = a => { alPick = a; alRedraw(); const s = document.querySelector('#fb-al .fb-al-t.is-on'); if (s) s.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); };
+  window.fbAlPick = a => { alPick = a; alRedraw(); const s = document.querySelector('#fb-al .fb-al-card'); if (s && s.getBoundingClientRect().top > innerHeight - 120) s.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
   window.fbAlHad = a => { let d = alDone(); d = d.includes(a) ? d.filter(x => x !== a) : d.concat(a); window.__alMem = d; try { localStorage.setItem('ahead-fd-allergens', JSON.stringify(d)); } catch (e) { } alPick = a; alRedraw(); };
   // On the Common allergens page: the "Peanut, the safe way" steps and the tracker become one place to pick an allergen and see how.
   function allergensPage(html) {

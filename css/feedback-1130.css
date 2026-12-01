@@ -404,3 +404,22 @@
 #main .fb-serve .fb-food b{text-align:center}
 #main .fb-count{color:#6b6472;font-size:14px;flex:none}
 #main .fb-allfoods .fb-foods{margin-bottom:18px}
+/* Dec 1 (Yarden's mockup): allergens as a 3 × 3 grid of photo tiles, then How to start as photo rows */
+#main .fb-al-strip.fb-al-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible;margin:4px 0 18px;padding:0}
+#main .fb-al-grid .fb-al-t{width:auto;display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #efe9e2 inset;overflow:hidden;padding-bottom:9px}
+#main .fb-al-grid .fb-al-t span{width:100%;height:auto;aspect-ratio:3/2;border-radius:0;box-shadow:none}
+#main .fb-al-grid .fb-al-t b{margin-top:8px;font-size:14.5px;font-weight:650;color:#2b2733}
+#main .fb-al-grid .fb-al-t.is-on{box-shadow:0 0 0 2.5px #9b4766 inset}
+#main .fb-al-grid .fb-al-t.is-on b{color:#9b4766}
+#main .fb-al-grid .fb-al-t span i{top:6px;right:6px}
+#main .fb-al-card.is-steps{padding:6px 16px 16px}
+#main .fb-al-steps{list-style:none;margin:0;padding:0}
+#main .fb-al-steps li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #f1ece6}
+#main .fb-al-ph{flex:none;width:92px;height:80px;border-radius:12px;overflow:hidden}
+#main .fb-al-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-al-steps b{display:block;font-size:16px;font-weight:700;color:#2b2733;line-height:1.3}
+#main .fb-al-steps small{display:block;margin-top:3px;font-size:14px;color:#6b6472;line-height:1.4}
+#main .fb-al-grid .fb-al-t{text-align:center}
+#main .fb-al-grid .fb-al-t.is-on span{box-shadow:none}
+#main .fb-al-card.is-steps .fb-al-then{background:none;padding:12px 0 2px;margin:0;color:#6b6472;font-size:14.5px}
+#main .fb-al-grid .fb-al-t.is-on{outline:2.5px solid #9b4766;outline-offset:-1px}
