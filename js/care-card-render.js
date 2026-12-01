@@ -36,7 +36,8 @@ window.aheadCareCard = function (d, inApp) {
   const P = d.p || 'their', O = d.o || 'them', S = d.s || 'they', nbn = d.m === 0;
   // Nov 30 (Yarden's adaptive mockups): each part shows only what this family filled in, in the words that fit how they feed
   // and how old the baby is. Big facts with small labels, one-line rows for comfort and contacts, and allergies up top.
-  let h = `<header class="hero"><div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
+  const leaves = '<svg class="leaves" viewBox="0 0 60 56" aria-hidden="true"><path d="M4 52C1 30 12 12 34 6c3 22-8 40-30 46Z" fill="#f8cdb6"/><path d="M30 34c2-14 12-23 26-24 0 14-10 23-26 24Z" fill="#fbdcc8"/></svg>';
+  let h = `<header class="hero">${leaves}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
 
   if (d.allergy && !/^none/i.test(d.allergy)) h += `<section class="alert"><span class="al-ic">!</span><div><b>Allergies: ${esc(d.allergy)}</b><span>Check with us before giving ${O} anything new.</span></div></section>`;
 
@@ -236,4 +237,6 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .safe small{font-size:13px;color:#5b4bb0}
 :is(#main,body) .acc2 .safe p{font-size:14.5px}
 :is(#main,body) .acc2 .e911{margin-top:16px;padding-top:14px;border-top:1px solid #ebe5dc}
+:is(#main,body) .acc2 .leaves{position:absolute;left:10px;top:12px;width:46px;height:43px;z-index:0}
+:is(#main,body) .acc2 .hero-copy{padding-left:58px}
 </style>`;
