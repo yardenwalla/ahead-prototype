@@ -292,9 +292,9 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .callp svg{width:22px;height:22px}
 :is(#main,body) .acc2 .callp span{flex:1;font-size:15px;color:var(--ink)}
 :is(#main,body) .acc2 .callp em{font-style:normal;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;background:#e3e8c8;color:#3f5a1f}
-:is(#main,body) .acc2 .algp{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:18px;background:#fbe3e3}
+:is(#main,body) .acc2 .algp{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #d9626c}
 :is(#main,body) .acc2 .algp .al-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b2343f;color:#fff;font-weight:800;font-size:15px}
-:is(#main,body) .acc2 .algp p{margin:0;font-size:14px;color:#8a2a34;line-height:1.35}
+:is(#main,body) .acc2 .algp p{margin:0;font-size:14px;color:var(--ink);line-height:1.35}
 :is(#main,body) .acc2 .algp b{color:#8a2a34}
 :is(#main,body) .acc2 .mts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 :is(#main,body) .acc2 .mts.n1{grid-template-columns:1fr}
