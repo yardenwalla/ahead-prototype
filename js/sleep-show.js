@@ -518,10 +518,23 @@
       const check = (t, sub) => `<li><i aria-hidden="true">✓</i><span><b>${F(t)}</b><small>${F(sub)}</small></span></li>`;
       // Nov 28: Yarden prefers the original checklist; the annotated photo already teaches it. The pacifier tip lives here now, with its how-to one tap away.
       const paci = `<li><i aria-hidden="true">✓</i><span><b>${F('A pacifier, if you like')}</b><small>${F('Once feeding is going well')}</small><button class="ssw-ess-link" onclick="openPage('chg:Daily rhythm:d:p:pacifier')">${F('How to offer one')} ›</button></span></li>`;
-      if (tiles) tiles.outerHTML = card('Check every sleep', `<ul class="ssw-checks">${check('Back to sleep, every time', 'Even once {s} can roll')}${check('Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat')}${check('Nothing else in the crib', 'A firm, flat mattress and a fitted sheet. No pillows, blankets, bumpers or toys')}${check('A cool, smoke-free room', 'Too warm is less safe')}${m() < 3 && answers.swaddleStopped !== 'Yes' ? check('A swaddle or a sleep sack', 'No swaddle once rolling starts') : ''}${paci}</ul>`, 'ssw-check');
+      if (tiles) tiles.outerHTML = card('Check every sleep', `<ul class="ssw-checks">${check('Back to sleep, every time', 'Even once {s} can roll')}${check('Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat')}${check('Nothing else in the crib', 'A firm, flat mattress and a fitted sheet. No pillows, blankets, bumpers or toys')}${check('A smoke-free room, not too warm', 'Too warm is less safe')}${m() < 3 && answers.swaddleStopped !== 'Yes' ? check('A swaddle or a sleep sack', 'No swaddle once rolling starts') : check('A sleep sack, not a blanket', 'Arms out, sized to fit')}${paci}</ul>`, 'ssw-check')
+        // Dec 1 (Yarden): what to wear depends on the room, and plenty of homes have no AC or heat. Pick the room you have.
+        // AAP: dress baby in no more than one layer more than an adult would wear; avoid overheating; no hats indoors for sleep.
+        + card('Dress for the room', (() => { const mo = new Date().getMonth(), def = mo >= 5 && mo <= 8 ? 'hot' : (mo >= 10 || mo <= 2) ? 'cold' : 'mild';
+          let k = def; try { k = localStorage.getItem('ahead-ssw-room') || def; } catch (e) {}
+          const R = [['hot', 'Warm room', 'Over about 75°F, no AC', ['A diaper and a short-sleeve bodysuit, or a light sleep sack (0.5 TOG)', 'A fan to move the air, not pointed at {o}', 'No hat, and nothing heavy']],
+            ['mild', 'Just right', 'About 68–72°F', ['Light pajamas and a regular sleep sack (1.0 TOG)', 'One layer more than you’d wear to sleep']],
+            ['cold', 'Cool room', 'Under about 65°F, no heat', ['Warm footed pajamas and a thick sleep sack (2.5 TOG)', 'Still no blankets or hats in the crib', 'Keep space heaters well away from the crib']]];
+          return `<div class="ssw-room" role="group" aria-label="${F('How warm is the room?')}">${R.map(([id, t, sub]) => `<button class="${id === k ? 'is-on' : ''}" aria-pressed="${id === k}" onclick="sswRoom('${id}', this)"><b>${F(t)}</b><small>${F(sub)}</small></button>`).join('')}</div>`
+            + R.map(([id, , , L]) => `<ul class="ssw-room-what" data-room="${id}"${id === k ? '' : ' hidden'}>${L.map(x => `<li>${F(x)}</li>`).join('')}</ul>`).join('')
+            + `<p class="ssw-room-check">${F('Feel the back of {p} neck: sweaty means too warm, so take a layer off.')}</p>`; })(), 'ssw-roomcard');
       const acc = $('.hub-accs'); if (acc) acc.outerHTML = card('As ' + nm() + ' grows', `<button class="hub-row" onclick="${go('chg:Sleep:d:safegrow')}"><span class="hub-row-copy"><b>${F('What changes, and when')}</b><small>${F('Swaddle, crib, mattress and more, by age')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`, 'ssw-rowcard');
     }
   };
+  window.sswRoom = (k, btn) => { try { localStorage.setItem('ahead-ssw-room', k); } catch (e) {} const c = btn.closest('.ssw-roomcard') || document;
+    c.querySelectorAll('.ssw-room button').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    c.querySelectorAll('.ssw-room-what').forEach(u => { u.hidden = u.dataset.room !== k; }); };
   // Rough day or night: the two helpers lead, because they answer what parents ask most (Yarden, Nov 21).
   // How to swaddle: a photo for each step.
   PAGES['chg:Sleep:d:swaddle'] = () => {

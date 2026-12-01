@@ -349,3 +349,14 @@
 #main .care-ctiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
 #main .care-ctile .care-thumb-dots{display:flex;width:100%;height:100%;align-items:center;justify-content:center;gap:6px;background:#eaf3f8}
 #main .care-ctile .care-thumb-dots i{flex:none;width:22%;height:auto;aspect-ratio:1;border-radius:50%}
+/* Dec 1: safe sleep, dress for the room */
+#main .ssw-room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#main .ssw-room button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;padding:10px 8px;text-align:center;background:#f3f5fb;box-shadow:0 0 0 1px #e1e7f3 inset}
+#main .ssw-room button b{display:block;font-size:14.5px;font-weight:700;color:#2b2733}
+#main .ssw-room button small{display:block;font-size:12px;color:#6b6472;margin-top:2px;line-height:1.3}
+#main .ssw-room button.is-on{background:#e7edfb;box-shadow:0 0 0 2px #4a63a8 inset}
+#main .ssw-room button.is-on b{color:#3a4f8f}
+#main .ssw-room-what{margin:0;padding:0 0 0 18px;display:grid;gap:7px;font-size:15px;line-height:1.4;color:#2b2733}
+#main .ssw-room-what[hidden]{display:none}
+#main .ssw-room-check{margin:12px 0 0;padding-top:10px;border-top:1px solid #eceaf2;font-size:14px;color:#57505f}
+#main .ssw-room button{display:flex;flex-direction:column;justify-content:flex-start}
