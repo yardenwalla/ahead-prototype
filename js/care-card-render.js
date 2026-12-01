@@ -40,49 +40,59 @@ window.aheadCareCard = function (d, inApp) {
   const leaves = '<svg class="leaves" viewBox="0 0 66 58" aria-hidden="true"><path d="M3 37C5 19 21 6 41 5C39 24 23 35 3 37Z" fill="#f8c4a7"/><path d="M21 56C24 36 41 19 64 13C61 36 44 52 21 56Z" fill="#f8c4a7"/></svg>';
   let h = `<header class="hero">${leaves}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
 
-  // Dec 1 (Yarden's Less info / More info mockup): a warm note first, then only what the family filled in. Nothing is
-  // filled in for them, so a card with little in it is short, not padded with typical-for-the-age guesses.
-  h += `<p class="welcome">Thanks for helping care for ${n}! Here’s what’s helpful to know.</p>`;
-  const ppl = [];
-  if (d.par && (d.par[0] || d.par[1])) ppl.push([d.par[0] || 'Parent', d.par[1], 'Parent']);
-  (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => ppl.push([nm || 'Backup', ph, 'Backup']));
-  if (d.doc && (d.doc[0] || d.doc[1])) ppl.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1], 'Pediatrician']);
-  const box = (big, sub, top) => `<div class="bx">${top ? `<small>${top}</small>` : ''}<b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
-  const rows = xs => { xs = xs.filter(x => x && x[1]); return xs.length ? `<dl class="rows">${xs.map(([l, v, k]) => `<div><dt>${k ? svg(k) : ''}<span>${l}</span></dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
-  const card = (c, k, t, bx, rw) => (bx.length || rw) ? `<section class="cd is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="bxs${bx.length === 1 ? ' one' : bx.length === 3 ? ' three' : ''}">${bx.join('')}</div>` : ''}${rw}</section>` : '';
+  // Dec 1 (Yarden's Minimal / Typical / Detailed mockup): the card changes shape with how much the family filled in.
+  // Minimal: a big thank-you and two illustrated tiles. Typical: a card per topic with two big facts. Detailed: who to
+  // call first, then everything, in rows. Nothing is ever filled in for the family.
+  const A = 'assets/childcare/cc-';
+  const sentence = xs => xs.length < 2 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+  const nursing = d.milk === 'Breast milk' && !d.oz, hrs = d.often && /hour/.test(d.often) ? String(d.often).replace(/^Every /i, '') : '';
+  const SOL = { 'A few foods': 'Mashed and soft pieces', 'Most foods': 'Finger foods, cut small' }, sol = d.solids && d.solids !== 'Not yet' ? (SOL[d.solids] || d.solids) : '';
+  const milkName = nursing ? 'Breast milk' : d.milk === 'Both' ? 'Breast milk and formula' : d.milk ? esc(d.milk) : '';
+  const comf = [...(d.calm || []), d.other].filter(Boolean).map(x => String(x).toLowerCase());
+  const backups = [];
+  (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => backups.push([nm || 'Backup', ph, '']));
+  if (d.doc && (d.doc[0] || d.doc[1])) backups.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1], d.doc[0] ? 'Pediatrician' : '']);
+  const parName = d.par && d.par[0] ? esc(d.par[0]) : '', parPh = d.par && d.par[1];
+  const alg = d.allergy && !/^none/i.test(d.allergy) ? esc(d.allergy) : '';
+  const score = [d.milk, hrs || d.often || d.oz, sol, d.likes, d.naps, (d.times || []).length, d.bed, (d.dress || []).length, (d.asleep || []).length, comf.length, alg, backups.length, (d.day || []).length].filter(Boolean).length;
+  const tier = score <= 3 ? 'min' : score <= 7 ? 'typ' : 'det';
+  const napsTxt = d.naps ? `${esc(d.naps)} a day` : '';
+  const bedTxt = d.bed ? esc(nb(String(d.bed).replace(/:00 /, ' '))) : '';
+  const col = (label, big, sub) => `<div class="col"><small>${label}</small><b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  const cols = xs => { xs = xs.filter(Boolean); return xs.length ? `<div class="cols n${xs.length}">${xs.join('')}</div>` : ''; };
+  const line = (k, label, v) => v ? `<div class="ln2">${svg(k)}<p><b>${label}:</b> ${v}</p></div>` : '';
 
-  // Allergies and medicines: one row, red only when there's something to know.
-  if (d.allergy) { const none = /^none/i.test(d.allergy);
-    h += `<section class="alg${none ? ' is-none' : ''}">${none ? svg('shield') : '<span class="al-ic">!</span>'}<div><small>Allergies and medicines</small><b>${esc(d.allergy)}</b>${none ? '' : `<span>Check with us before giving ${O} anything new.</span>`}</div></section>`; }
+  if (tier !== 'det') h += `<p class="welcome w-${tier}">${tier === 'min' ? `Thanks for taking care of ${n}! <span aria-hidden="true">💛</span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}</p>`;
+  if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'my parent'}</span><em>${esc(parPh)}</em></a>`;
+  if (alg) h += `<section class="algp"><span class="al-ic">!</span><p><b>${alg}</b> · Check with ${parName || 'us'} before new foods.</p></section>`;
 
-  // Feeding: milk and solids side by side, then what they like.
-  const nursing = d.milk === 'Breast milk' && !d.oz, hrs = d.often && /hour/.test(d.often) ? esc(d.often.replace(/^Every /, '')) : '';
-  const SOL = { 'A few foods': 'Mashed and soft pieces', 'Most foods': 'Finger foods, cut small' }, sol = SOL[d.solids] || d.solids;
-  { const bx = [];
-    if (d.milk || d.often || d.oz) { const kind = nursing ? 'Nursing' : d.milk === 'Both' ? 'Breast milk and formula' : d.milk ? esc(d.milk) : 'Milk';
-      const amt = [hrs ? `Every ${hrs}` : d.often ? esc(cap(d.often.toLowerCase())) : '', d.oz ? `${esc(d.oz)} a bottle` : ''].filter(Boolean).join(' · ');
-      bx.push(box(kind, amt, 'Milk')); }
-    if (sol) bx.push(box(sol === 'Not yet' ? 'Not yet' : esc(cap(sol.toLowerCase())), sol !== 'Not yet' ? `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before` : '', 'Solids'));
-    h += card('feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', bx, rows([['Likes', sol && sol !== 'Not yet' && d.likes && esc(cap(d.likes)), 'heart']])); }
-
-  // Sleep: naps, bedtime and what they sleep in, as up to three cells.
-  { const bx = [];
-    if (d.naps) bx.push(box(`${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, (d.times || []).length ? d.times.map(t => esc(nb(t))).join(', ') : 'a day', 'Naps'));
-    if (d.bed) bx.push(box(esc(nb(d.bed)), '', 'Bedtime'));
-    if ((d.dress || []).length) bx.push(box(esc(d.dress[0]), d.dress.length > 1 ? esc(d.dress.slice(1).join(', ')) : '', 'Sleeps in'));
-    h += card('sleep', 'moon', 'Sleep', bx, rows([['Settles with', (d.asleep || []).length && esc(cap(d.asleep.join(' and ').toLowerCase())), 'bed']])); }
-
+  if (tier === 'min') {
+    const t = [];
+    if (milkName) t.push(`<section class="mt is-feed"><img src="${A}bottle.jpg?v=1" alt=""><b>Feeding</b><span>${milkName}${hrs ? `, every ${esc(hrs)}` : ''}</span></section>`);
+    if (napsTxt || bedTxt) t.push(`<section class="mt is-sleep"><img src="${A}moon.jpg?v=1" alt=""><b>Sleep</b><span>${napsTxt ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}<br>a day` : `Bedtime ${bedTxt}`}</span></section>`);
+    if (t.length) h += `<div class="mts n${t.length}">${t.join('')}</div>`;
+    if (comf.length) h += `<section class="cd is-help"><header>${svg('heart')}<b>What helps</b></header><p class="cd-p">${esc(cap(sentence(comf)))}.</p></section>`;
+  } else {
+    // Feeding
+    const fcols = tier === 'typ'
+      ? [milkName && col('Milk', milkName), hrs ? col('Every', esc(hrs)) : d.oz ? col('Per bottle', esc(d.oz)) : sol ? col('Solids', esc(cap(sol.toLowerCase()))) : '']
+      : [milkName && col('Milk', milkName, [hrs && `Every ${esc(hrs)}`, d.oz && `${esc(d.oz)} per bottle`].filter(Boolean).join(' · ')), sol && col('Solids', esc(cap(sol.toLowerCase())))];
+    const frows = tier === 'det' ? line('heart', 'Likes', sol && d.likes ? esc(d.likes) : '') : '';
+    if (fcols.some(Boolean) || frows) h += `<section class="cd2 is-feed">${tier === 'det' && sol ? `<img class="acc-art" src="${A}bowl.jpg?v=1" alt="">` : ''}<header>${svg(d.milk === 'Breast milk' ? 'nurse' : 'bottle')}<b>Feeding</b></header>${cols(fcols)}${frows}</section>`;
+    // Sleep
+    const scols = [napsTxt && col('Naps', napsTxt), bedTxt && col('Bedtime', bedTxt), tier === 'det' && (d.dress || []).length && col('Sleeps in', esc(d.dress[0]))];
+    const srows = tier === 'det' ? line('bed', 'Nap times', (d.times || []).length ? d.times.map(t => esc(nb(t))).join(', ') : '') + line('moon', 'Settles with', (d.asleep || []).length ? esc(d.asleep.join(' and ').toLowerCase()) : '') + line('heart', 'Calms with', comf.length ? esc(sentence(comf)) : '') : '';
+    if (scols.some(Boolean) || srows) h += `<section class="cd2 is-sleep"><span class="stars" aria-hidden="true">✦ ✦</span><header>${svg('moon')}<b>Sleep</b></header>${cols(scols)}${srows}</section>`;
+    if (tier === 'typ' && comf.length) h += `<section class="cd2 is-comf"><img class="acc-art" src="${A}rainbow.jpg?v=1" alt=""><header>${svg('heart')}<b>Comforts</b></header><p class="cd-p">${esc(cap(comf.join(', ')))}</p></section>`;
+  }
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
-
-  // Comforts, then who to call (Dec 1 mockup order).
-  { const cf = [...(d.calm || []), d.other].filter(Boolean);
-    if (cf.length) h += `<section class="cd is-calm"><header>${svg('heart')}<b>Comforts</b></header><div class="pills">${cf.map(x => `<span>${esc(cap(String(x)))}</span>`).join('')}</div></section>`; }
-  if (ppl.length) h += `<section class="cd is-call"><header>${svg('phone')}<b>Contacts</b></header>${ppl.map(([nm, ph, role]) => `<div class="cr"><div class="cr-who"><small>${esc(role)}</small><b>${esc(nm)}</b></div>${ph ? `<a class="cr-ph" href="tel:${tel(ph)}">${svg('phone')}${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
+  if (backups.length) h += `<section class="cd2 is-call"><header>${svg('nurse')}<b>${parPh ? 'Additional contacts' : 'Contacts'}</b></header>${backups.map(([nm, ph, role]) => `<div class="ct"><span><b>${esc(nm)}</b>${role ? ` (${role})` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
+  if (tier !== 'det') h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
-  if (ppl.some(x => x[1])) h += `<p class="e911"><span>In an emergency, call 911.</span></p>`;
+  if (parPh || backups.some(x => x[1])) h += `<p class="e911"><span>In an emergency, call 911.</span></p>`;
   if (!inApp) h += `<p class="thanks">${n} is lucky to have you.</p>`;
   if (!inApp) h += `<section class="ahead"><div class="brand">ahead<span>.</span></div><p>${n}’s family made this card with Ahead, a calm guide to a baby’s first year. Expecting, or know someone who is?</p><a href="https://yardenwalla.github.io/ahead-prototype/">Try Ahead, it’s free</a></section>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
@@ -276,4 +286,52 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .cd.is-call .cr-who b{display:block;font-size:16px;color:var(--ink)}
 :is(#main,body) .acc2 .cr-ph{flex:none;display:inline-flex;align-items:center;gap:6px;margin:0!important;min-height:0!important;padding:7px 12px;border-radius:999px;background:#fff;color:#3f5a1f;font-weight:700;font-size:14.5px;text-decoration:none}
 :is(#main,body) .acc2 .cr-ph svg{width:16px;height:16px}
+:is(#main,body) .acc2 .welcome.w-min{margin:22px 10px 16px;font:600 28px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+:is(#main,body) .acc2 .welcome.w-typ{margin:20px 10px 14px;font:500 19px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+:is(#main,body) .acc2 .callp{display:flex;align-items:center;gap:10px;margin:12px 0 0!important;min-height:0!important;padding:10px 12px 10px 16px;border-radius:18px;background:#f6f4e3;color:#4b5d22;text-decoration:none}
+:is(#main,body) .acc2 .callp svg{width:22px;height:22px}
+:is(#main,body) .acc2 .callp span{flex:1;font-size:15px;color:var(--ink)}
+:is(#main,body) .acc2 .callp em{font-style:normal;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;background:#e3e8c8;color:#3f5a1f}
+:is(#main,body) .acc2 .algp{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:18px;background:#fbe3e3}
+:is(#main,body) .acc2 .algp .al-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b2343f;color:#fff;font-weight:800;font-size:15px}
+:is(#main,body) .acc2 .algp p{margin:0;font-size:14px;color:#8a2a34;line-height:1.35}
+:is(#main,body) .acc2 .algp b{color:#8a2a34}
+:is(#main,body) .acc2 .mts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+:is(#main,body) .acc2 .mts.n1{grid-template-columns:1fr}
+:is(#main,body) .acc2 .mt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 20px;border-radius:24px}
+:is(#main,body) .acc2 .mt.is-feed{background:#fbe6e4}
+:is(#main,body) .acc2 .mt.is-sleep{background:#ece8f9}
+:is(#main,body) .acc2 .mt img{width:96px;height:96px;object-fit:cover;margin-bottom:6px}
+:is(#main,body) .acc2 .mt b{font-size:21px;font-weight:750;color:var(--ink)}
+:is(#main,body) .acc2 .mt span{font-size:16px;color:var(--soft);margin-top:4px;line-height:1.3}
+:is(#main,body) .acc2 .cd.is-help{--t:#eef1e1;--ti:#5f7330;margin-top:12px}
+:is(#main,body) .acc2 .cd-p{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--ink)}
+:is(#main,body) .acc2 .cd2{position:relative;margin-top:12px;padding:16px;border-radius:22px;overflow:hidden}
+:is(#main,body) .acc2 .cd2 header{position:relative;display:flex;align-items:center;gap:10px;color:var(--ti)}
+:is(#main,body) .acc2 .cd2 header svg{width:26px;height:26px}
+:is(#main,body) .acc2 .cd2 header b{font-size:20px;font-weight:750;color:var(--ink)}
+:is(#main,body) .acc2 .cd2.is-feed{--ti:#c8645a;background:#fbe6e4}
+:is(#main,body) .acc2 .cd2.is-sleep{--ti:#5d50b8;background:#ece8f9}
+:is(#main,body) .acc2 .cd2.is-comf{--ti:#c98a2b;background:#fdf6ec}
+:is(#main,body) .acc2 .cd2.is-call{--ti:#5f7330;background:#eef1e1}
+:is(#main,body) .acc2 .cols{position:relative;display:grid;margin-top:10px}
+:is(#main,body) .acc2 .cols.n2{grid-template-columns:1fr 1fr}
+:is(#main,body) .acc2 .cols.n3{grid-template-columns:1fr 1fr 1fr}
+:is(#main,body) .acc2 .col{text-align:center;padding:2px 6px}
+:is(#main,body) .acc2 .col + .col{border-left:1px solid rgba(60,50,80,.14)}
+:is(#main,body) .acc2 .col small{display:block;font-size:13px;color:var(--soft)}
+:is(#main,body) .acc2 .col b{display:block;font-size:19px;font-weight:750;color:var(--ink);line-height:1.2;margin-top:2px}
+:is(#main,body) .acc2 .cols.n3 .col b{font-size:16.5px}
+:is(#main,body) .acc2 .col span{display:block;font-size:13.5px;color:var(--soft);margin-top:2px}
+:is(#main,body) .acc2 .ln2{position:relative;display:flex;align-items:flex-start;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(60,50,80,.10);color:var(--ti)}
+:is(#main,body) .acc2 .ln2 svg{width:18px;height:18px;margin-top:1px}
+:is(#main,body) .acc2 .ln2 p{margin:0;font-size:14.5px;line-height:1.35;color:var(--ink)}
+:is(#main,body) .acc2 .acc-art{position:absolute;right:-6px;bottom:-6px;width:84px;height:84px;object-fit:cover;opacity:.95}
+:is(#main,body) .acc2 .cd2.is-feed:has(.acc-art) .ln2 p{padding-right:64px}
+:is(#main,body) .acc2 .cd2.is-comf .cd-p{padding-right:70px}
+:is(#main,body) .acc2 .stars{position:absolute;right:20px;top:14px;color:#e8b93c;font-size:13px;letter-spacing:4px}
+:is(#main,body) .acc2 .ct{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid rgba(60,70,30,.12);font-size:15px;color:var(--ink)}
+:is(#main,body) .acc2 .ct:first-of-type{margin-top:8px}
+:is(#main,body) .acc2 .ct a{margin:0!important;min-height:0!important;color:#3f5a1f;font-weight:600;text-decoration:none}
+:is(#main,body) .acc2 .deco{display:block;width:100%;height:130px;object-fit:cover;object-position:50% 15%;margin:10px 0 0}
 </style>`;
