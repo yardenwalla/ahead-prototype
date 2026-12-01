@@ -345,3 +345,7 @@
 #main .fb-group-wait.is-open button.fb-showall::after{content:''}
 #main .fb-serve-tip{margin-top:22px}
 #main .oa3-tripcard{margin:6px 0 16px}
+/* Dec 1: Is this normal? common tiles (Feeding's food tile structure, Everyday care's blue) */
+#main .care-ctiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+#main .care-ctile .care-thumb-dots{display:flex;width:100%;height:100%;align-items:center;justify-content:center;gap:6px;background:#eaf3f8}
+#main .care-ctile .care-thumb-dots i{flex:none;width:22%;height:auto;aspect-ratio:1;border-radius:50%}
