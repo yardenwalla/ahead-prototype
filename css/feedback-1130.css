@@ -336,3 +336,12 @@
 #main .oa-tnights b.oa-twhere{margin:14px 0 10px}
 #main .oa-tnights div.oa-twhere-row{grid-template-columns:1fr 1fr}
 #main .oa-tnights .oa-twhere-row button{padding:10px 6px;font-size:14.5px}
+/* Dec 1 (Yarden's iPhone): Safari centres a button's content, so short-named tiles got a gap above the photo. Stack from the top. */
+#main .fb-food{display:flex;flex-direction:column;justify-content:flex-start}
+#main .fb-food span{flex:none;width:100%}
+/* Not yet: one row like the other "open a list" rows, then air before the tip */
+#main .fb-group-wait button.fb-showall{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;background:#fff;box-shadow:0 0 0 1px #efe9e2 inset;color:#2b2733 !important}
+#main .fb-group-wait button.fb-showall::after{content:'›';margin-left:auto;font-size:22px;color:#9b4766;line-height:1}
+#main .fb-group-wait.is-open button.fb-showall::after{content:''}
+#main .fb-serve-tip{margin-top:22px}
+#main .oa3-tripcard{margin:6px 0 16px}

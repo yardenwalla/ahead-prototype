@@ -502,6 +502,8 @@
     const ICON3 = { errands: hubArt('stroller', CAT), road: hubArt('car', CAT), fly: hubArt('plane', CAT), away: hubArt('crib', CAT), abroad: GLOBE, water: WAVES };
     const SUB3 = { errands: 'Walks and stores', road: 'Stops and naps', fly: 'Airport and plane', away: 'Sleep and setup', abroad: 'Passport and shots', water: 'Sun and water' };
     b += `<h2 class="hub-h2">${F('Where are you headed?')}</h2><div class="oa3-places is-icons">${PLACES.map(([id, label]) => `<button class="oa3-place" onclick="${open(id)}"><span class="oa3-place-ic" style="background:${PAL[id][0]}">${ICON3[id]}</span><b>${F(label)}</b><small>${F(SUB3[id])}</small></button>`).join('')}</div>`;
+    // Dec 1 (Yarden): one trip packing list for every trip, on the guide's home, not repeated on each place's page.
+    b += `<button class="oa-tripcard oa3-tripcard" onclick="oaTripOpen()"><img src="assets/outings/trip-suitcase.jpg?v=1" alt=""><span><small>${F('Trip packing list')}</small><b>${F('Pack for a trip')}</b><em>${F('Nights away or abroad, counted for your trip.')}</em></span><i aria-hidden="true">→</i></button>`;
     const k = season();
     b += `<div class="hub-list oa3-more">`
       // Nov 22: like the place tiles (and Health's rows), Outings orange icons on the background of the page each row opens.
@@ -531,7 +533,7 @@
   // that adds travel documents and the few things that are hard to find abroad. Going abroad opens it switched on.
   const tripAbroad = () => { try { return localStorage.getItem('ahead-oa-tripabroad') === '1'; } catch (e) { return false; } };
   window.oaTripAbroad = v => { try { localStorage.setItem('ahead-oa-tripabroad', v ? '1' : '0'); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
-  window.oaTripOpen = abroad => { try { localStorage.setItem('ahead-oa-tripabroad', abroad ? '1' : '0'); } catch (e) {} openPage('chg:' + CAT + ':d:tripbag'); };
+  window.oaTripOpen = abroad => { if (abroad != null) try { localStorage.setItem('ahead-oa-tripabroad', abroad ? '1' : '0'); } catch (e) {} openPage('chg:' + CAT + ':d:tripbag'); };
   const tripOn = () => { try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch (e) { return []; } };
   window.oaTripTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaTripReset = () => { try { localStorage.removeItem(TRIP_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
@@ -664,7 +666,7 @@
             [PH('hotel-after'), 'The same hotel room with a bare play yard beside the bed', 'Bare play yard', null],
             [['crib', 'A play yard, or a crib made after June 2011', 'Ask the hotel for one, or bring your own'], ['sofa', 'Not a couch either', 'Even for a nap, with you right there']], ['28%', '30%'])
           + plainRows([['home', 'Bringing your own play yard?', 'Use only the mattress and sheet made for it. No extra padding.']])
-          + `<button class="oa-tripcard" onclick="oaTripOpen(0)"><img src="assets/outings/trip-suitcase.jpg?v=1" alt=""><span><small>${F('Trip packing list')}</small><b>${F('Pack for the trip')}</b><em>${F('A ready-to-go list, fitted to Maya’s age.')}</em></span><i aria-hidden="true">→</i></button>`],
+],
         ['When you arrive', `<h2 class="hub-h2">${F('A room that’s safe for Maya')}</h2>` + fig3('away-room', 'A hotel room with a bare play yard against the wall and a travel bag up on a high closet shelf', AWAY_PINS)
           + checks3(m)
           + `<h2 class="hub-h2">${F('Good to know')}</h2>` + plainRows([['heart', 'Pets', 'Never leave {o} alone with a pet, even a gentle one.'], eats() ? ['bowl', 'Grandparents and treats', 'Share your food rules once, kindly, before the first meal.'] : null])],
@@ -690,7 +692,7 @@
         // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
         ['Before you go', chkHead('Before you go', abroadOn().length, abroadItems(m).length, 'oaAbroadReset()')
           + chkCard(abroadItems(m), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
-          + `<button class="oa-tripcard" onclick="oaTripOpen(1)"><img src="assets/outings/trip-suitcase.jpg?v=1" alt=""><span><small>${F('Trip packing list')}</small><b>${F('Pack for the trip')}</b><em>${F('Passports and papers included, plus what’s hard to find abroad.')}</em></span><i aria-hidden="true">→</i></button>`
+
 ],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],

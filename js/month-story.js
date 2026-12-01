@@ -561,9 +561,9 @@
     if (cur.querySelector('.st-opts')) S.auto = setTimeout(function () { answer(cur, -1); }, 4600);
     var pk = cur.querySelector('[data-peek]'); if (pk) { pk.classList.remove('is-open'); S.auto = setTimeout(function () { pk.classList.add('is-open'); }, 3800); }
     var dur = S.list[i].dur;
-    // Nov 30 (Yarden: 50s felt slow): a short beat to land, then skim-reading time (about 4 words a second). Short
-    // screens stay short, wordy ones a little longer, nothing past 7 seconds. Hold to pause for more. About 40 seconds.
-    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = Math.min(7000, Math.max(dur, 800 + words * 230)); }
+    // Dec 1 (Yarden: copy Instagram): a photo story shows for about 5–7 seconds, so every screen gets 6, the wordiest 7.
+    // Screens that wait for an answer keep their own time. Hold to pause for more.
+    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = dur > 8000 ? dur : words > 22 ? 7000 : 6000; }
     S.list[i].durNow = dur;
     S.left = dur; S.t0 = performance.now(); S.paused = false;
     if (dur) tick();
