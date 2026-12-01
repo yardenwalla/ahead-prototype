@@ -666,7 +666,7 @@
   /* ---------- Back goes to the page before, not the tab before ---------- */
   // A guide's age tabs (Development's ages, Feeding and Everyday care's stage pills, Sleep's tabs, Health's checkups) switch
   // the page in place. Tapping between them replaces the page instead of adding a step, so Back leaves the guide.
-  const TABS = '.dvx-ages,.st-pills,.ssw-tabs,.h2-track,.hub-pills,.stages-nav,.dev-stage-tabs';
+  const TABS = '.dvx-ages,.st-pills,.ssw-tabs,.h2-track,.hub-pills,.stages-nav,.dev-stage-tabs,.dv2-chips,.h2-track-line,.cc-pills';
   const fromTab = () => { const e = window.event, t = e && e.target; return !!(t && t.closest && t.closest(TABS) && t.closest('#main')); };
   const wrapNav = name => { const f = window[name]; if (typeof f !== 'function' || f.__fb) return;
     const w = function () { const tab = fromTab(), before = typeof historyStack !== 'undefined' ? historyStack.length : 0;
