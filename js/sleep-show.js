@@ -523,12 +523,12 @@
         // AAP: dress baby in no more than one layer more than an adult would wear; avoid overheating; no hats indoors for sleep.
         + card('Dress for the room', (() => { const mo = new Date().getMonth(), def = mo >= 5 && mo <= 8 ? 'hot' : (mo >= 10 || mo <= 2) ? 'cold' : 'mild';
           let k = def; try { k = localStorage.getItem('ahead-ssw-room') || def; } catch (e) {}
-          const R = [['hot', 'Warm room', 'Over about 75°F, no AC', ['A diaper and a short-sleeve bodysuit, or a light sleep sack (0.5 TOG)', 'A fan to move the air, not pointed at {o}', 'No hat, and nothing heavy']],
-            ['mild', 'Just right', 'About 68–72°F', ['Light pajamas and a regular sleep sack (1.0 TOG)', 'One layer more than you’d wear to sleep']],
-            ['cold', 'Cool room', 'Under about 65°F, no heat', ['Warm footed pajamas and a thick sleep sack (2.5 TOG)', 'Still no blankets or hats in the crib', 'Keep space heaters well away from the crib']]];
+          // Dec 1 (Yarden's mockup): cool to warm, the layers as a picture with labels, then the room's own safety tips.
+          const R = [['cold', 'Cool', 'Under 68°F', ['Footed pajamas', 'Thick sleep sack', 'about 2.5 TOG'], ['Still no blankets or hats in the crib', 'Keep space heaters well away from the crib']],
+            ['mild', 'Comfortable', '68–72°F', ['Light pajamas', 'Sleep sack', 'about 1.0 TOG'], ['One layer more than you’d wear to sleep']],
+            ['hot', 'Warm', 'Over 72°F', ['Short-sleeve bodysuit', 'Light sleep sack', 'about 0.5 TOG'], ['Very warm? The bodysuit alone is fine', 'A fan to move the air, not pointed at {o}', 'No hat, and nothing heavy']]];
           return `<div class="ssw-room" role="group" aria-label="${F('How warm is the room?')}">${R.map(([id, t, sub]) => `<button class="${id === k ? 'is-on' : ''}" aria-pressed="${id === k}" onclick="sswRoom('${id}', this)"><b>${F(t)}</b><small>${F(sub)}</small></button>`).join('')}</div>`
-            // Dec 1 (Yarden's mockup): the outfit photo beside the list, and the neck check in a blue info box.
-            + R.map(([id, , , L]) => `<div class="ssw-room-what" data-room="${id}"${id === k ? '' : ' hidden'}><img src="assets/sleep/dress-${id}.jpg?v=1" alt="" loading="lazy"><ul>${L.map(x => `<li>${F(x)}</li>`).join('')}</ul></div>`).join('')
+            + R.map(([id, , , [l1, l2, tog], L]) => `<div class="ssw-room-what" data-room="${id}"${id === k ? '' : ' hidden'}><figure class="ssw-layers"><img src="assets/sleep/dress-${id}.jpg?v=3" alt="${F(`${l1} and a ${l2.toLowerCase()}`)}" loading="lazy"><span class="ssw-plus" aria-hidden="true">+</span><figcaption><span>${F(l1)}</span><span>${F(l2)}<small>(${F(tog)})</small></span></figcaption></figure><p class="ssw-layers-note">${F('Example layers. Check your sleep sack’s temperature guide.')}</p><ul>${L.map(x => `<li>${F(x)}</li>`).join('')}</ul></div>`).join('')
             + `<p class="ssw-room-check"><i aria-hidden="true">i</i><span>${F('Feel the back of {p} neck: sweaty means too warm, so take a layer off.')}</span></p>`; })(), 'ssw-roomcard');
       const acc = $('.hub-accs'); if (acc) acc.outerHTML = card('As ' + nm() + ' grows', `<button class="hub-row" onclick="${go('chg:Sleep:d:safegrow')}"><span class="hub-row-copy"><b>${F('What changes, and when')}</b><small>${F('Swaddle, crib, mattress and more, by age')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`, 'ssw-rowcard');
     }
