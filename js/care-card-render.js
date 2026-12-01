@@ -64,6 +64,7 @@ window.aheadCareCard = function (d, inApp) {
 
   if (tier !== 'det') h += `<p class="welcome w-${tier}">${tier === 'min' ? `Thanks for taking care of ${n}! <span aria-hidden="true">💛</span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}</p>`;
   if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'my parent'}</span><em>${esc(parPh)}</em></a>`;
+  if (parPh || backups.some(x => x[1])) h += `<p class="e911s">In an emergency, call 911 first.</p>`;
   if (alg) h += `<section class="algp"><span class="al-ic">!</span><p><b>${alg}</b> · Check with ${parName || 'us'} before new foods.</p></section>`;
 
   if (tier === 'min') {
@@ -92,9 +93,8 @@ window.aheadCareCard = function (d, inApp) {
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
-  if (parPh || backups.some(x => x[1])) h += `<p class="e911"><span>In an emergency, call 911.</span></p>`;
-  if (!inApp) h += `<p class="thanks">${n} is lucky to have you.</p>`;
-  if (!inApp) h += `<section class="ahead"><div class="brand">ahead<span>.</span></div><p>${n}’s family made this card with Ahead, a calm guide to a baby’s first year. Expecting, or know someone who is?</p><a href="https://yardenwalla.github.io/ahead-prototype/">Try Ahead, it’s free</a></section>`;
+  // Dec 1 (Yarden): nothing under safe sleep but one small line. 911 moves up, under the parent's number.
+  if (!inApp) h += `<p class="made">Made with <a href="https://yardenwalla.github.io/ahead-prototype/">ahead<span>.</span></a></p>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
 };
 window.aheadCareCard.css = `<style>
@@ -334,4 +334,8 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .ct:first-of-type{margin-top:8px}
 :is(#main,body) .acc2 .ct a{margin:0!important;min-height:0!important;color:#3f5a1f;font-weight:600;text-decoration:none}
 :is(#main,body) .acc2 .deco{display:block;width:100%;height:130px;object-fit:cover;object-position:50% 15%;margin:10px 0 0}
+:is(#main,body) .acc2 .e911s{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:var(--mut)}
+:is(#main,body) .acc2 .made{margin:18px 0 4px;text-align:center;font-size:13px;color:var(--mut)}
+:is(#main,body) .acc2 .made a{margin:0!important;min-height:0!important;display:inline;font:800 14px/1 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+:is(#main,body) .acc2 .made a span{color:#b7a48d}
 </style>`;

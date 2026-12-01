@@ -516,6 +516,15 @@
       // Dec 1 (Yarden): back to the labeled photo and checklist, minus the rows the photo already shows (on the back, a
       // sleep sack, a bare crib). The list keeps what a photo can't: where, the room, a pacifier. Rolling moves to the lead.
       const lead = [...document.querySelectorAll('.hub-detail-head p')].find(e => /naps and nights/.test(e.textContent)); if (lead) lead.textContent = F('The same rules for naps and nights, even once {s} can roll.');
+      // Dec 1 (Yarden): this page is Safe sleep at every stage, so it leads with what's new at this one.
+      { const a = m(), low = answers.mattressLowered === 'Yes' || answers.mattressLowest === 'Yes';
+        const N = a < 2 ? null : a < 4 && answers.swaddleStopped !== 'Yes' ? ['Stop swaddling at the first try to roll', 'Then a sleep sack, arms free', 'swaddleoff']
+          : a < 6 ? ['Rolling onto {p} tummy?', 'What to do before and after {s} can roll back', 'rolling']
+          : a < 12 && !low ? ['Lower the crib mattress', 'Before {s} can sit on {p} own', 'mattress']
+          : a >= 8 && a < 12 && answers.mattressLowest !== 'Yes' ? ['Set the mattress to its lowest', 'Before {s} can pull up to stand', 'mattress']
+          : a < 12 ? ['Rolling onto {p} tummy?', 'Let {o} stay there once {s} can roll both ways', 'rolling']
+          : ['A lovey is fine after 12 months', 'Small and soft. No bottle in the crib', 'lovey'];
+        if (N) fig.insertAdjacentHTML('beforebegin', `<button class="ssw-newbox" onclick="${go('chg:Sleep:d:' + N[2])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span><small>${F('New at this stage')}</small><b>${F(N[0])}</b><em>${F(N[1])}</em></span><i aria-hidden="true">›</i></button>`); }
       fig.outerHTML = pinPhoto('crib.jpg', 'A baby asleep on their back in a sleep sack, arms out, in a bare crib with a fitted sheet', [['On {p} back', 56, 31, 'r'], ['Sleep sack, no blanket', 24, 40, 'b'], ['Bare crib, firm mattress', 80, 76, 'l']], 'ssw-crib');
       const [sh, sb] = sec('Setting up the crib'); if (sh) { sb.remove(); sh.remove(); }
       const check = (t, sub) => `<li><i aria-hidden="true">✓</i><span><b>${F(t)}</b><small>${F(sub)}</small></span></li>`;
