@@ -400,3 +400,7 @@
 #main .fb-keepcard b{display:block;font-size:16px;color:#2b2733}
 #main .fb-keepcard p{margin:3px 0 0;color:#6b6472;font-size:14.5px}
 #main button.fb-seeall{color:#9b4766 !important}
+/* Dec 1: food library, one grid with chips; names centred under the photo (Yarden's mockup) */
+#main .fb-serve .fb-food b{text-align:center}
+#main .fb-count{color:#6b6472;font-size:14px;flex:none}
+#main .fb-allfoods .fb-foods{margin-bottom:18px}

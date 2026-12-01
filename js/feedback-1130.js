@@ -369,15 +369,24 @@
   const bucket = () => { const m = ageMo(); return m >= 12 ? 12 : m >= 9 ? 9 : 6; };
   const AGE_TABS = [['6', '6–8 months'], ['9', '9–11 months'], ['12', '12+ months']];
 
+  // Dec 1 (Yarden's mockup): every food in one grid, with chips to narrow it by kind; foods to wait on stay their own row.
   function servePage() {
-    const tile = f => `<button class="fb-food" data-name="${esc(f.n.toLowerCase())}" data-al="${esc((f.al || []).join(' '))}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
-    return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya’s age.'),
-      `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
-      + GROUPS.map(([g, label]) => { const list = FOODS.filter(f => groupOf(f) === g); if (!list.length) return ''; const SHOW = g === 'wait' ? 0 : 3;
-        return `<section class="fb-group${g === 'wait' ? ' fb-group-wait' : ''}">${h2(label)}${g === 'wait' ? `<p class="fb-group-lead">${F('Foods to hold off on, and when they’re OK.')}</p>` : g === 'sometimes' ? `<p class="fb-group-lead">${F('Fine now, but keep them small and occasional.')}</p>` : ''}<div class="fb-foods">${list.map((f, i) => i < SHOW ? tile(f) : tile(f).replace('class="fb-food"', 'class="fb-food fb-extra"')).join('')}</div>`
-          + (list.length > SHOW ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase()}" data-wait="${g === 'wait' ? list.length : ''}">${F(g === 'wait' ? 'See ' + list.length + ' foods to wait on' : 'Show all ' + list.length + ' ' + label.toLowerCase())}</button>` : '') + `</section>`; }).join('') + `<div class="fb-none" hidden></div>`
+    const tile = f => `<button class="fb-food" data-g="${groupOf(f)}" data-name="${esc(f.n.toLowerCase())}" data-al="${esc((f.al || []).join(' '))}" onclick="${go('serve-' + f.id)}"><span>${img(f.pic, '')}</span><b>${F(f.n)}</b></button>`;
+    const ok = FOODS.filter(f => groupOf(f) !== 'wait'), wait = FOODS.filter(f => groupOf(f) === 'wait');
+    const order = ['fruit', 'veg', 'iron', 'grain', 'dairy', 'sometimes'], list = ok.slice().sort((a, b) => order.indexOf(groupOf(a)) - order.indexOf(groupOf(b)));
+    const CH = [['all', 'All'], ['fruit', 'Fruit'], ['veg', 'Veg'], ['iron', 'Iron-rich'], ['grain', 'Grains'], ['dairy', 'Dairy'], ['sometimes', 'Now and then']].filter(([k]) => k === 'all' || ok.some(f => groupOf(f) === k));
+    return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya.'),
+      `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search ' + FOODS.length + ' foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
+      + `<div class="fb-chips fb-foodchips" role="group" aria-label="${esc(F('Filter foods'))}">${CH.map(([k, t], i) => `<button class="${i ? '' : 'is-on'}" aria-pressed="${!i}" onclick="fbFoodKind('${k}', this)">${F(t)}</button>`).join('')}</div>`
+      + `<section class="fb-group fb-allfoods is-open"><div class="fb-rhead"><h2 class="hub-h2" data-kind-title>${F('All foods')}</h2><span class="fb-count" data-kind-count>${F(ok.length + ' foods')}</span></div><div class="fb-foods">${list.map(tile).join('')}</div></section>`
+      + (wait.length ? `<section class="fb-group fb-group-wait">${h2('Not yet')}<p class="fb-group-lead">${F('Foods to hold off on, and when they’re OK.')}</p><div class="fb-foods">${wait.map(tile).join('')}</div><button class="fb-showall" onclick="fbShowAll(this)" data-n="" data-wait="${wait.length}">${F('See ' + wait.length + ' foods to wait on')}</button></section>` : '')
+      + `<div class="fb-none" hidden></div>`
       + `<div class="fb-serve-tip">${callout('There’s no perfect first food.', 'Start with what your family eats and include iron-rich foods every day.')}</div>`, 'fb-serve');
   }
+  window.fbFoodKind = (k, btn) => { const pg = btn.closest('.fb-page'); btn.parentNode.querySelectorAll('button').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    const inp = pg.querySelector('.fb-search input'); if (inp && inp.value) { inp.value = ''; fbFoodFilter(''); }
+    let n = 0; pg.querySelectorAll('.fb-allfoods .fb-food').forEach(b => { b.hidden = k !== 'all' && b.dataset.g !== k; if (!b.hidden) n++; });
+    pg.querySelector('[data-kind-title]').textContent = k === 'all' ? F('All foods') : btn.textContent; pg.querySelector('[data-kind-count]').textContent = n + ' foods'; };
   // Nov 30 (Yarden: can the search find the other foods?): foods without their own page still get an answer, by age,
   // with the safety note that matters most for that food. Anything else gets the general rule for {p} age.
   // Sources: AAP (choking prevention; starting solids), CDC (foods and drinks for 6–24 months).
