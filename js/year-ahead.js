@@ -214,7 +214,7 @@
         return homeOf(s) <= x + 0.25 ? 'now' : 'ahead';
       };
       const TIP = { crying: x >= 2 ? 'Past the worst now' : 'Plan for fussy evenings', smile: 'Lots of face time', nights: 'Start a bedtime routine', regress: 'Line up night help', roll: 'Keep {o} off beds and sofas', solids: 'Get a high chair', twonaps: 'Move bedtime earlier', sit: 'Lower the crib mattress', crawl: 'Babyproof first', tooth: 'Start brushing', sep: 'Keep goodbyes short', pull: 'Anchor furniture', carseat: 'Head near the top? Time for the next seat', words: 'Name things all day', milk: 'Offer it in a cup', steps: 'Barefoot indoors' };
-      const line = s => s.v != null ? (where(s) === 'now' ? 'Due now · Book it if you haven’t' : 'Book it a few weeks ahead') : `Usually ${shortRange(s)}`;
+      const line = s => s.v != null ? (where(s) === 'now' ? 'Due now · Book it if you haven’t' : 'Book it a few weeks ahead') : where(s) === 'now' && TIP[s.c.id] ? `${shortRange(s)} · ${TIP[s.c.id]}` : `Usually ${shortRange(s)}`;
       const catOf = s => s.v != null ? 'Health' : s.c.cat;
       const tile = s => `<span class="tl-ic" style="${yearTheme(catOf(s))}">${hubArt(s.v != null ? 'steth' : s.c.icon, catOf(s))}</span>`;
       const row = s => `<li class="tl-gr"><button onclick="${go(s)}">${tile(s)}<span class="tl-t"><b>${F(title(s))}</b><small>${F(line(s))}</small></span><span class="hub-chev" aria-hidden="true">›</span></button></li>`;
@@ -224,7 +224,7 @@
       // path starts with what comes next (a sentence naming it only repeated the rows right under it).
       // Nov 30 (tester: "Around now" and "Around 8 months" looked like two different things): now is the first stop on the
       // same path, in the same design, with its stop filled in.
-      let h = now.length ? `<li class="tl-ent tl-nowstop"><i class="tl-dot"></i><div class="tl-ghead"><span class="tl-pill is-now">${F(isToday(x) ? 'Now' : 'Around ' + ageTxt(x))}</span><span class="tl-gmon">${F(isToday(x) ? `${nm} is ${ageTxt(x)}` : calMon(Math.floor(x)))}</span></div><ol class="tl-gcard">${now.map(row).join('')}</ol></li>` : '';
+      let h = now.length ? `<li class="tl-ent tl-nowstop"><i class="tl-dot"></i><div class="tl-ghead"><span class="tl-pill is-now">${F(isToday(x) ? 'Now' : 'Around ' + ageTxt(x))}</span><span class="tl-gmon">${F(calMon(Math.floor(x)))}</span></div><ol class="tl-gcard">${now.map(row).join('')}</ol></li>` : '';
       // The months ahead: one card per month, each change at its home month.
       const months = [...new Set(ahead.map(s => Math.round(homeOf(s))))].sort((p, q) => p - q);
       months.forEach(mm => {
