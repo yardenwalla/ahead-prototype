@@ -130,10 +130,10 @@
       9: { lead: '{S’s} learning that things go in, out and under. Stacking and hiding toys fit now.', now: [['toy-cups', 'Stacking cups'], ['toy-ball', 'Soft ball'], ['toy-flap', 'Lift\u2011the\u2011flap books']] },
       12: { lead: '{S’s} cruising and copying you, so pushing and pretend play fit now.', now: [['toy-push', 'Push toy'], ['toy-sorter', 'Shape sorter'], ['toy-pretend', 'Cup, spoon and teddy']] } }[ref];
     // Nov 30 (Yarden): a bigger library per age, three shown and the rest one tap away, like the food guide.
-    const MORE_TOYS = { 2: [['toy-mirror', 'Baby-safe mirror'], ['toy-clothbook', 'Black-and-white cloth book'], ['toy-mobile', 'Black-and-white mobile']],
+    const MORE_TOYS = { 2: [['toy-mirror', 'Baby-safe mirror'], ['toy-clothbook', 'Black-and-white cloth book'], ['toy-mobile', 'Black-and-white mobile'], ['toy-wrist', 'Wrist rattles']],
       4: [['toy-teether', 'Teether'], ['toy-links', 'Linking rings'], ['toy-grabball', 'Easy-grab ball']],
-      6: [['toy-softblocks', 'Soft blocks'], ['toy-bathcups', 'Bath cups'], ['toy-scarfbox', 'Scarf pull box']],
-      9: [['toy-roller', 'Rolling bell toy'], ['toy-drum', 'Drum'], ['toy-balldrop', 'Ball drop box'], ['toy-rings', 'Stacking rings']],
+      6: [['toy-softblocks', 'Soft blocks'], ['toy-bathcups', 'Bath cups'], ['toy-scarfbox', 'Scarf pull box'], ['toy-shaker', 'Shaker']],
+      9: [['toy-roller', 'Rolling bell toy'], ['toy-popup', 'Pop-up toy'], ['toy-drum', 'Drum'], ['toy-balldrop', 'Ball drop box'], ['toy-rings', 'Stacking rings'], ['toy-busy', 'Busy board']],
       12: [['toy-woodblocks', 'Wooden blocks'], ['toy-crayons', 'Chunky crayons'], ['toy-puzzle', 'Knob puzzle'], ['toy-pull', 'Pull-along toy']] }[ref] || [];
     const allToys = TOYS ? TOYS.now.concat(MORE_TOYS) : [];
     const toyTile = ([img, t], i) => `<button class="dev-toy${i >= 3 ? ' fb-extra' : ''}" onclick="openPage('chg:Development:d:toy:${ref}:${img}')"><img src="assets/dev/${img}.jpg?v=4" alt=""><b>${F(t)}</b></button>`;
@@ -185,6 +185,10 @@
     'toy-drum': ['Drum', 'Banging makes noise {s} can control, and copying a beat is early turn-taking.', ['Tap a simple beat, then pause.', 'Let {o} have a turn.', 'Try loud, then soft.'], 'Short, rounded mallets. Ears like a quiet room, so keep it gentle.'],
     'toy-balldrop': ['Ball drop box', 'The ball goes in, disappears, then comes back: things still exist when hidden.', ['Drop the ball in and say “Where did it go?”', 'Point when it rolls out.', 'Hand {o} the ball.'], 'Balls too big to fit in {p} mouth.'],
     'toy-rings': ['Stacking rings', 'Taking rings off, then putting them back on, builds hand control step by step.', ['Start with the rings off and the post in front of {o}.', 'Show one ring going on, then hand one over.', 'Take them off together, one at a time.'], 'Big rings and a rounded post, too big to fit in {p} mouth.'],
+    'toy-wrist': ['Wrist rattles', 'A soft jingle every time {s} {move|moves} helps {o} discover {p} own hands.', ['Slip one on {p} wrist or ankle.', 'Watch {o} notice the sound.', 'Swap sides after a while.'], 'Soft, with no parts that come off. Take them off for sleep.'],
+    'toy-shaker': ['Shaker', 'Shaking it makes a sound, and {s} {learn|learns} {s} made it happen.', ['Shake it to a song.', 'Hand it over and wait.', 'Shake fast, then slow.'], 'Sealed, with a big rounded handle. Nothing loose inside that could come out.'],
+    'toy-popup': ['Pop-up toy', 'Push, and something pops up: a big lesson in “I made that happen.”', ['Show {o} one button, then wait.', 'Cheer when it pops.', 'Push it back down together.'], 'Easy buttons, sturdy, with no small parts.'],
+    'toy-busy': ['Busy board', 'Switches, doors and wheels are things {s} {see|sees} you use, at {p} size.', ['Show {o} one thing at a time.', 'Name it: “Open the door.”', 'Let {o} explore on {p} own.'], 'Parts fixed on firmly, no cords, no button batteries.'],
     'toy-woodblocks': ['Wooden blocks', 'Building and knocking down towers builds hand control and patience.', ['Build a tower of two or three.', 'Let {o} add one, or knock it down.', 'Line them up like a train.'], 'Smooth edges, safe paint, big enough not to be a choking risk.'],
     'toy-crayons': ['Chunky crayons', 'Scribbling is the first step to drawing, and {s’ll} love the marks {s} {make|makes}.', ['Tape paper to the table.', 'Show one scribble, then hand over the crayon.', 'Stay close, since crayons go in mouths.'], 'Chunky, non-toxic and made for under-3s.'],
     'toy-puzzle': ['Knob puzzle', 'Fitting a shape back in its spot is real problem-solving.', ['Start with one piece out.', 'Show where it goes, then let {o} try.', 'Name the shapes as you go.'], 'Big knobs that are firmly attached.'],
