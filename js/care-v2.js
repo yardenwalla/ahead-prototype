@@ -884,9 +884,11 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     ['diaper', 'drool', 'eczema', 'hives', 'roseola', 'hfm', 'heat', 'cradle', 'strawberry', 'acne', 'newborn', 'peeling']];
   // Nov 30 (Yarden: too much to look at once): six tiles at a time. A worried parent knows where the rash is, so chips
   // filter by place, starting on the six most common at this age (a filter row, like Popular then categories). Switching chips stays on the page.
-  const GRID_WHERE = [['now', 'Most common'], ['face', 'Face'], ['body', 'Body'], ['diaper', 'Diaper area'], ['scalp', 'Scalp, hands, feet']];
-  const GRID_AT = { face: ['acne', 'drool', 'eczema', 'hives', 'newborn', 'strawberry'], body: ['heat', 'eczema', 'roseola', 'hives', 'newborn', 'peeling'],
-    diaper: ['diaper', 'hfm', 'heat'], scalp: ['cradle', 'hfm', 'peeling', 'strawberry'] };
+  // Nov 30 (Yarden: heat rash and hand, foot and mouth aren't diaper rashes): each chip holds only where that rash starts
+  // or mostly shows. Diaper area is the diaper rash page, which also tells it apart from yeast.
+  const GRID_WHERE = [['now', 'Most common'], ['face', 'Face'], ['body', 'Body'], ['diaper', 'Diaper area'], ['scalp', 'Scalp'], ['hands', 'Hands and feet']];
+  const GRID_AT = { face: ['acne', 'drool', 'eczema', 'hives', 'newborn', 'strawberry'], body: ['heat', 'eczema', 'roseola', 'hives', 'newborn', 'strawberry'],
+    diaper: ['diaper'], scalp: ['cradle'], hands: ['hfm', 'peeling'] };
   const rashGrid = v => { const all = GRID_ORDER[v] || GRID_ORDER[0], sets = Object.assign({ now: all.slice(0, 6) }, GRID_AT);
     const tile = id => `<button data-in="${Object.keys(sets).filter(k => sets[k].includes(id)).join(' ')}"${sets.now.includes(id) ? '' : ' hidden'} onclick="openPage('chg:${CAT}:d:rash:${id}')"><span class="care-see-art"><img class="care-see-photo" src="assets/care/${GRID_PIC[id]}.jpg?v=1" alt="" loading="lazy"></span><b>${F(GRID_NAME[id])}</b></button>`;
     return `<div class="care-rashwrap"><div class="hub-seg oa-seg care-rashchips" role="tablist">${GRID_WHERE.map(([k, t], i) => `<button role="tab" aria-selected="${!i}" class="${i ? '' : 'is-on'}" onclick="careRashWhere(this,'${k}')">${F(t)}</button>`).join('')}</div><div class="care-see care-rashgrid">${all.map(tile).join('')}</div></div>`; };

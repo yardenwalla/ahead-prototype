@@ -1,0 +1,6 @@
+{
+  "name": "ahead-qa",
+  "private": true,
+  "description": "Dependencies for the node QA checks (run npm install here once).",
+  "dependencies": { "linkedom": "0.18.9" }
+}

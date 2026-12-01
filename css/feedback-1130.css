@@ -328,3 +328,11 @@
 /* Nov 30: labels sit right on their fields (the global .search margin left a 23px gap) */
 #main .hub-own-first .search{margin:0 0 4px}
 #main .hub-own-first .hub-first-date{margin:0 0 6px}
+/* Nov 30 (Yarden: recipe pictures blurry and huge): the dish as a small photo beside its facts; step photos smaller */
+#main .fb-rc-dish>span{width:112px;height:112px}
+#main ol.fb-steps3.fb-rc-steps li{grid-template-columns:96px 1fr;align-items:center}
+#main ol.fb-rc-steps .fb-s3-img{width:96px}
+/* Nov 30: trip list, where to (abroad adds travel documents) */
+#main .oa-tnights b.oa-twhere{margin:14px 0 10px}
+#main .oa-tnights div.oa-twhere-row{grid-template-columns:1fr 1fr}
+#main .oa-tnights .oa-twhere-row button{padding:10px 6px;font-size:14.5px}

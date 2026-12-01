@@ -561,10 +561,9 @@
     if (cur.querySelector('.st-opts')) S.auto = setTimeout(function () { answer(cur, -1); }, 4600);
     var pk = cur.querySelector('[data-peek]'); if (pk) { pk.classList.remove('is-open'); S.auto = setTimeout(function () { pk.classList.add('is-open'); }, 3800); }
     var dur = S.list[i].dur;
-    // Nov 30 (Yarden: pace it like a motion designer): each screen gets a beat to land (about 1.2s, while it animates in),
-    // then reading time at a relaxed 3.5 words a second. Short punchy screens stay short, wordy ones get longer, and
-    // nothing passes 9 seconds (hold to pause is there for the rest). The whole story runs about 50 seconds.
-    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = Math.min(9000, Math.max(dur, 1200 + words * 285)); }
+    // Nov 30 (Yarden: 50s felt slow): a short beat to land, then skim-reading time (about 4 words a second). Short
+    // screens stay short, wordy ones a little longer, nothing past 7 seconds. Hold to pause for more. About 40 seconds.
+    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = Math.min(7000, Math.max(dur, 800 + words * 230)); }
     S.list[i].durNow = dur;
     S.left = dur; S.t0 = performance.now(); S.paused = false;
     if (dur) tick();
