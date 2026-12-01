@@ -99,13 +99,14 @@
     // Nov 18 preview: a real photo of the age's story, labeled with the story's own steps (the labels replace the lead line, so it lives in one place).
     // Nov 18 (Safety's pattern: show, don't tell): a photo set in the card, with pins on what she's doing. Each pin opens its milestone.
     const PHOTO = {
-      2: { src: 'assets/dev/hero-2.jpg?v=3', alt: 'A baby gazing up at her mom' },
-      4: { src: 'assets/dev/hero-4.jpg?v=3', alt: 'A baby cooing up at his dad' },
-      6: { src: 'assets/dev/reaching-6h.jpg?v=2', alt: 'A baby on her tummy reaching for a soft ball' },
-      9: { src: 'assets/dev/hero-9.jpg?v=5', alt: 'A baby lifting a cloth to find her hidden bunny, her mom smiling beside her' },
-      12: { src: 'assets/dev/hero-12.jpg?v=2', alt: 'A toddler putting a block in a cup' } }[ref];
+      2: { src: 'assets/dev/hero-2.jpg?v=3', pos: '78% 50%', alt: 'A baby gazing up at her mom' },
+      4: { src: 'assets/dev/hero-4.jpg?v=3', pos: '92% 50%', alt: 'A baby cooing up at his dad' },
+      6: { src: 'assets/dev/reaching-6h.jpg?v=2', pos: '62% 50%', alt: 'A baby on her tummy reaching for a soft ball' },
+      9: { src: 'assets/dev/hero-9.jpg?v=5', pos: '34% 50%', alt: 'A baby lifting a cloth to find her hidden bunny, her mom smiling beside her' },
+      12: { src: 'assets/dev/hero-12.jpg?v=2', pos: '80% 50%', alt: 'A toddler putting a block in a cup' } }[ref];
     const photoHtml = PHOTO ? `<div class="dvx-photo sf-photo"><img src="${PHOTO.src}" alt="${PHOTO.alt}"></div>` : '';
-    let b = css + (PHOTO ? `<section class="dev-hero dvx-hero has-photo"><p class="dev-hero-eyebrow">${F(STAGE_TABLE.Development.stages[devKeys.indexOf(ref)].label)}</p><h1>${T(IN.t)}</h1><p class="dev-hero-lead">${T(IN.lead)}</p>${photoHtml}</section>`
+    // Dec 1 (Yarden's mockup): words on the left, the photo on the right, bleeding off the card's edge.
+    let b = css + (PHOTO ? `<section class="dev-hero dvy-hero"><div class="dvy-hero-copy"><p class="dev-hero-eyebrow">${F(STAGE_TABLE.Development.stages[devKeys.indexOf(ref)].label)}</p><h1>${T(IN.t)}</h1><p class="dev-hero-lead">${T(IN.lead)}</p></div><div class="dvy-hero-pic" style="--pos:${PHOTO.pos || '50% 50%'}"><img src="${PHOTO.src}" alt="${PHOTO.alt}"></div></section>`
       : `<section class="dev-hero dvx-hero"><p class="dev-hero-eyebrow">${F(STAGE_TABLE.Development.stages[devKeys.indexOf(ref)].label)}</p><h1>${T(IN.t)}</h1><p class="dev-hero-lead">${T(IN.lead)}</p><div class="dvx-art" aria-hidden="true">${window.devScene ? devScene(ref) : (window.devHeroArt ? devHeroArt(ref) : '')}</div></section>`);
     // Three little things to notice. Each opens its area at that milestone, where "Seen it" is one deliberate tap (Nov 12). The area tiles below are the one way into each area (Nov 12).
     const tint = d => { const c = window.devTileColors ? devTileColors(d) : null; return c ? `--dt-bg:${c[0]};--dt-ink:${c[1]}` : ''; };
@@ -115,8 +116,17 @@
     const PLAY_PHOTO = { 'close-face': 'play-close-face', 'sound-answer': 'play-sound-answer', 'floor-drum': 'play-floor-drum', 'hidden-toy': 'play-hidden-toy', 'put-in': 'play-put-in' };
     const A = all[IN.idea];
     let tryHtml = '', qHtml = '';
-    if (A) tryHtml = `<section class="dvx-trycard"><button class="dvx-try" onclick="openPage('chg:Development:d:idea:${ref}:${A.id}')"><span class="dvx-try-art${PLAY_PHOTO[A.id] ? ' is-photo' : ''}" aria-hidden="true">${PLAY_PHOTO[A.id] ? `<img src="assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3" alt="">` : (window.devPlayArt ? devPlayArt(A.id) : '')}</span><span><small>${F('Try this together')}</small><b>${T(A.title)}</b><span class="dvx-sub">${IN.w ? T(IN.w) : playLine(A)}</span></span><span class="hub-chev" aria-hidden="true">›</span></button>`
-      + `<button class="dvx-trymore" onclick="openPage('chg:Development:d:more:${ref}')">${F('More ways to play')}<span aria-hidden="true">›</span></button></section>`;
+    const BOOKS_SUB = { 2: 'Bold pictures and your voice', 4: 'Books to touch, hold and chew', 6: 'Name the pictures together', 9: 'Flaps to lift, things to point at', 12: 'Let {o} pick, point and turn' };
+    // Dec 1 (Yarden's mockup): "Try this together" as its own section: the idea for this age, more ways to play,
+    // books for this age, and baby signs from 6 months. Each is a photo row that opens its own page.
+    const tRow = (cls, img, title, sub, go) => `<button class="dvy-try${cls}" onclick="${go}"><span class="dvy-try-pic"><img src="${img}" alt=""></span><span class="dvy-try-copy"><b>${title}</b><small>${sub}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
+    const MORE_PIC = { 2: 'play-chest-chat', 4: 'play-easy-grip', 6: 'play-stack-pair', 9: 'play-knock-stack', 12: 'play-pretend-cup' };
+    tryHtml = `<section class="dvy-trysec"><h2 class="hub-h2">${F('Try this together')}</h2>`
+      + (A ? tRow('', PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`, T(A.title), IN.w ? T(IN.w) : playLine(A), `openPage('chg:Development:d:idea:${ref}:${A.id}')`) : '')
+      + tRow('', `assets/dev/${MORE_PIC[ref] || 'play-stack-pair'}.jpg?v=3`, F('More ways to play'), F('Simple ideas and toys for this age'), `openPage('chg:Development:d:more:${ref}')`)
+      + tRow('', 'assets/dev/books-hero.jpg?v=1', F('Books to read together'), T(BOOKS_SUB[ref] || 'What to read, and how'), `openPage('chg:Development:d:books:${ref}')`)
+      + (ref >= 6 ? tRow(' is-signs', 'assets/dev/play-signs.jpg?v=1', F('Baby signs'), F('Give little hands a way to talk'), `openPage('chg:Development:d:signs')`) : '')
+      + `</section>`;
     // The big question of the age, answered once, here.
     const Q = DEV_BIG[ref], W = DEV_BIG_BAR[ref];
     if (Q) { const nowMo = live() && !other ? (NOW - parse(profile.early && profile.due && developmentMonth(actualMonth()) !== actualMonth() ? profile.due : profile.dob)) / 2629746e3 : null;
@@ -129,14 +139,13 @@
     // Nov 18: each area tile shows a photo of its skill; a badge marks a sound clip or a video inside.
     const TILE_PHOTO = { 2: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 4: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 6: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 9: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 12: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' } };   // no sound/video badges: a tile opens its area page, not a clip
     const noticed = Object.fromEntries((IN.n || []).map(([d, t, sub]) => [d, words(t + ' ' + sub)])), noticedL = new Set((IN.n || []).map(x => x[3]));
-    b += `<section class="dvx-look"><h2 class="hub-h2">${F('What to look for')}</h2><div class="dvx-areas">${Object.keys(DEV_DOMAINS).map(d => { const labels = DEVELOPMENT_DOMAINS[ref][d] || [], seen = labels.filter(devSkillSeen).length, n = labels.length;
+    // Dec 1 (Yarden's mockup): four side-by-side tiles, photo on the left and the words on the right, straight on the page.
+    b += `<section class="dvy-look"><h2 class="hub-h2">${F('What to look for')}</h2><div class="dvy-areas">${Object.keys(DEV_DOMAINS).map(d => { const labels = DEVELOPMENT_DOMAINS[ref][d] || [];
       const name = l => { const c = clearMilestone(l); return TILE_WORDS[c] || (c === 'Closes lips to show they don’t want more food' ? 'Shows when they’re full' : c); };
       const fresh = l => { if (noticedL.has(l)) return false; const w = words(name(l)), seenW = noticed[d]; return !seenW || ![...w].some(x => seenW.has(x)); };
       const ex = labels.find(l => !devSkillSeen(l) && fresh(l)) || labels.find(l => !devSkillSeen(l)) || labels[0], look = (IN.n || []).find(x => x[0] === d);
-      const foot = F(n === 1 ? '1 milestone' : `${n} milestones`);   // the same line on every tile; marking happens on the area page
-      const tp = TILE_PHOTO[ref] && TILE_PHOTO[ref][d];
-      return `<button class="dvx-area${tp ? ' has-photo' : ''}" style="${tint(d)}" onclick="${look ? `devFocusSkill('${journeySkillKey(look[3])}');` : ''}openPage('development-domain:${ref}:${d}')">${tp ? `<span class="dvx-area-pic"><img src="assets/dev/tile-${ref}-${d.toLowerCase()}.jpg?v=10" alt="">${tp === 'sound' ? '<i class="dvx-badge" aria-label="Has a sound clip"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></i>' : tp === 'video' ? '<i class="dvx-badge" aria-label="Has a video"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" fill="currentColor" stroke="none"/></svg></i>' : ''}</span>` : ''}<small>${tp ? `<i class="dvx-area-ico" aria-hidden="true">${H().art(DOMAIN_ICONS[d], 'Development')}</i>` : ''}${DOMAIN_TITLES[d]}${tp ? '<em class="dvx-area-go" aria-hidden="true">›</em>' : ''}</small><b>${T(look ? look[1] : name(ex))}</b><span>${foot} ›</span></button>`; }).join('')}</div>`
-      + `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'star', cat: 'Development', title: `See all ${Object.values(DEVELOPMENT_DOMAINS[ref]).flat().length} milestones`, sub: 'In one list, by area', onclick: `openPage('chg:Development:d:all:${ref}')` })}</div></section>` + tryHtml;
+      return `<button class="dvy-area" style="${tint(d)}" onclick="${look ? `devFocusSkill('${journeySkillKey(look[3])}');` : ''}openPage('development-domain:${ref}:${d}')"><span class="dvy-area-pic"><img src="assets/dev/tile-${ref}-${d.toLowerCase()}.jpg?v=10" alt=""></span><span class="dvy-area-copy"><b>${DOMAIN_TITLES[d]}</b><small>${T(look ? look[1] : name(ex))}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`; }).join('')}</div>`
+      + `<div class="hub-list dvy-all">${H().row({ icon: 'star', cat: 'Development', title: `See all ${Object.values(DEVELOPMENT_DOMAINS[ref]).flat().length} milestones`, sub: 'In one list, by area', onclick: `openPage('chg:Development:d:all:${ref}')` })}</div></section>` + tryHtml;
     // Coming into view: the next checkpoint, in a line.
     // Next (design system, Nov 13): "Next · " and when, the next stage's name, and one line on what to watch for or get ready for.
     // Nov 19: Next shows the next page's own headline, so the tap lands on the same words.
