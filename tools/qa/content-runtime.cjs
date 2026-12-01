@@ -12,8 +12,8 @@ module.exports = function boot(profile, answers = {}, storage = {}, clock = '202
   storage['ahead-v2-profile'] = JSON.stringify(profile);
   storage['ahead-v2-answers'] = JSON.stringify(answers);
   const elements = {};
-  const element = () => ({ innerHTML: '', value: '', checked: false, hidden: false,
-    classList: { toggle() {}, add() {}, remove() {} }, querySelectorAll() { return []; },
+  const element = () => ({ innerHTML: '', value: '', checked: false, hidden: false, dataset: {}, style: {},
+    classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } }, querySelectorAll() { return []; },
     querySelector() { return null; }, setAttribute() {}, getAttribute() { return null; },
     scrollIntoView() {}, focus() {}, remove() {}, setCustomValidity() {}, reportValidity() {} });
   const document = { querySelector(s) { return ['.monthstrip', '.month.active'].includes(s) ? null : elements[s] ||= element(); },
