@@ -467,3 +467,33 @@
 #main .oa4-trip b{display:block;font-size:18px;color:#2b2733}
 #main .oa4-trip small{display:block;font-size:14.5px;color:#57505f;margin-top:4px;line-height:1.35}
 #main .oa4-trip i{flex:none;font-style:normal;font-size:28px;line-height:1;color:#8a4b2c}
+/* Dec 1 (Yarden: "why don't these look as good as the inspiration?"): Dress for the room as one soft lavender panel,
+   light buttons, cut-out clothes floating on a tinted stage, small label pills. */
+#main .ssw-card.ssw-roomcard{background:#f5f2fc;border-color:#e8e3f6;padding:12px}
+#main .ssw-roomcard .ssw-room{gap:8px;margin-bottom:10px}
+#main .ssw-roomcard .ssw-room button{background:#fff;box-shadow:0 0 0 1px #e6e1f4 inset;padding:9px 6px;border-radius:14px}
+#main .ssw-roomcard .ssw-room button b{font-size:15px;font-weight:650}
+#main .ssw-roomcard .ssw-room button small{font-size:12.5px}
+#main .ssw-roomcard .ssw-room button.is-on{background:#ece7fb;box-shadow:0 0 0 1.5px #8d82cf inset}
+#main .ssw-roomcard .ssw-room button.is-on b{color:#3f3585}
+#main .ssw-roomcard .ssw-layers{background:linear-gradient(180deg,#ece7f9,#e6e0f6);border-radius:16px}
+#main .ssw-roomcard .ssw-layers img{object-fit:contain;padding:14px 18px 34px;box-sizing:border-box}
+#main .ssw-roomcard .ssw-plus{width:26px;height:26px;font-size:19px;color:#6b5fbf;top:43%}
+#main .ssw-roomcard .ssw-layers figcaption{left:12px;right:12px;bottom:10px}
+#main .ssw-roomcard .ssw-layers figcaption span{padding:4px 11px;font-size:12.5px;font-weight:650}
+#main .ssw-roomcard .ssw-layers figcaption small{font-size:11px}
+#main .ssw-roomcard .ssw-layers-note{font-size:12.5px;color:#6f6880;margin-top:8px}
+#main .ssw-roomcard .ssw-room-what ul{margin:10px 2px 0;font-size:14px;color:#3d3750;gap:4px}
+#main .ssw-roomcard .ssw-room-check{background:#fff;color:#3d3750;margin-top:10px}
+#main .ssw-roomcard .ssw-room-check i{border-color:#8d82cf;color:#6b5fbf}
+#main .oa4-trip{padding:14px 16px 14px 14px;background:linear-gradient(100deg,#fbe1d4,#fdeee6)}
+#main .oa4-trip img{width:100px;height:84px;border-radius:0;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(140,80,50,.18))}
+#main .ssw-roomcard .ssw-layers{background:#ece8fa}
+#main .ssw-roomcard .ssw-layers img{object-fit:cover;padding:0}
+#main .ssw-roomcard .ssw-plus{top:46%}
+#main .sv2-page .care-tpl-card.ssw-roomcard{background:#f6f3fd!important;border-color:#e8e3f6!important;padding:12px}
+#main .ssw-roomcard .ssw-layers{padding-bottom:12px}
+#main .ssw-roomcard .ssw-layers figcaption{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 22px;margin-top:-6px}
+#main .ssw-roomcard .ssw-layers figcaption span{max-width:none;justify-self:center;align-self:start}
+#main .ssw-roomcard .ssw-layers figcaption span:first-child{justify-self:end;margin-right:6%}
+#main .ssw-roomcard .ssw-layers figcaption span:last-child{justify-self:start;margin-left:6%}

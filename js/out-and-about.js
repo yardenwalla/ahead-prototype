@@ -507,7 +507,7 @@
     const k = season();
     // Dec 1 (Yarden's mockup): the trip list, gear and weather together under "Get ready to go", the trip list first with its photo.
     b += `<h2 class="hub-h2">${F('Get ready to go')}</h2>`
-      + `<button class="oa4-trip" onclick="oaTripOpen()"><img src="assets/outings/trip-bag-open.jpg?v=1" alt=""><span><b>${F('Trip packing list')}</b><small>${F('One checklist, tailored to your trip.')}</small></span><i aria-hidden="true">›</i></button>`
+      + `<button class="oa4-trip" onclick="oaTripOpen()"><img src="assets/outings/trip-bag-cut.png?v=1" alt=""><span><b>${F('Trip packing list')}</b><small>${F('One checklist, tailored to your trip.')}</small></span><i aria-hidden="true">›</i></button>`
       + `<div class="hub-list oa3-more oa4-ready">`
       // Nov 22: like the place tiles (and Health's rows), Outings orange icons on the background of the page each row opens.
       + h.row({ icon: 'bag', cat: CAT, title: 'Your gear', sub: 'Car seat, stroller, carrier and diaper bag', onclick: open('gear') }).replace('<span class="hub-dot">', `<span class="hub-dot" style="background:${PAL.gear[0]}">`)
