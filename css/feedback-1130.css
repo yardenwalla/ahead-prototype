@@ -312,3 +312,16 @@
 #main .oa-tg-box{flex:none;width:24px;height:24px;border-radius:6px;border:1.5px solid #c9c2b8;background:#fff;display:grid;place-items:center;color:transparent}
 #main .oa-tg-box svg{width:16px;height:16px}
 #main .oa-tg-item.is-on .oa-tg-box{background:#6d6a14;border-color:#6d6a14;color:#fff}
+/* Trip list: the app's own round checks on the right, in Outings brown (Nov 30); nights picker */
+#main .oa-tg-item{gap:12px}
+#main .oa-tg-item.is-on > span{color:#8a7f78}
+#main .oa-tg-chk{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #e2b9a2;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:transparent}
+#main .oa-tg-item.is-on .oa-tg-chk{background:#8a4b2c;border-color:#8a4b2c;color:#fff}
+#main .oa-tbar i{background:#8a4b2c!important}
+#main .oa-tnights{margin:14px 0 0;padding:14px 16px;border-radius:20px;background:#fffdf9;border:1px solid #efe7de}
+#main .oa-tnights b{display:block;font-size:15.5px;color:#2b2733;margin-bottom:10px}
+#main .oa-tnights div{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#main .oa-tnights button{all:unset;box-sizing:border-box;text-align:center;padding:8px 0;border-radius:12px;border:1.5px solid #ece4da;background:#fff;font-weight:600;font-size:15px;color:#3f3a4d;cursor:pointer}
+#main .oa-tnights button.is-on{background:#8a4b2c;border-color:#8a4b2c;color:#fff}
+#main .oa-tnights + .oa-tprog{margin-top:10px}
+#main .oa-tg-item > span{flex:1;min-width:0}

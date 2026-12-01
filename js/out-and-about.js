@@ -524,6 +524,9 @@
   // Nov 30 (tester: "more comprehensive packing lists for travel would be helpful"): one full packing list for any trip
   // away overnight, grouped the way you'd pack, and fitted to the baby's age and how {s’s} fed. Ticks stay on this phone.
   const TRIP_KEY = 'ahead-oa-trippack';
+  // Nov 30 (Yarden): how many nights decides how many outfits, pajamas and diapers to pack.
+  const tripNights = () => { try { return Math.max(1, Math.min(7, Number(localStorage.getItem('ahead-oa-tripnights')) || 3)); } catch (e) { return 3; } };
+  window.oaTripNights = n => { try { localStorage.setItem('ahead-oa-tripnights', String(n)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   const tripOn = () => { try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch (e) { return []; } };
   window.oaTripTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   window.oaTripReset = () => { try { localStorage.removeItem(TRIP_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
@@ -573,6 +576,9 @@
     return gs.concat(extras.length ? [['Extras', extras]] : []).filter(([, g]) => g.length);
   }
   // Nov 30 (Yarden's second mockup): one compact row per group (icon, name, count), folded; open, a plain checklist.
+  const tripCount = () => { const n = tripNights(), m = typeof actualMonth === 'function' ? actualMonth() : 6, per = m < 1 ? 11 : m < 6 ? 9 : 7;
+    return { diapers: `Diapers (about ${per * (n + 2)}: ${n + 1} days, plus a spare day)`, outfits: `${n + 3} outfits (one a day, plus two)`, pjs: `${n + 1} pajamas (one a night, plus one)`,
+      formula: `Formula for ${n + 1} days, plus extra`, sacks: m < 3 ? 'Two sleep sacks or swaddles (one to wear, one spare)' : 'Two sleep sacks (one to wear, one spare)' }; };
   const TRIP_SHORT = { pyard: 'Travel crib or play yard', sheet: 'Fitted sheet (only the one made for it)', noise: 'White noise (machine or app)', light: 'Night light', paci: 'Pacifier (if {s} {use|uses} one)',
     nurse: 'Nursing cover or pillow (if you use one)', bottles: 'Bottles (one per feed, plus two)', formula: 'Formula, measured out, plus extra', pump: 'Pump, parts and charger', cooler: 'Cooler bag and ice packs',
     wash: 'Bottle brush and dish soap', burp: 'Burp cloths and bibs', cup: 'Cup, spoon and bowl', seat: 'Travel high chair or booster', wipes: 'Wipes, cream and a changing pad',
@@ -580,12 +586,13 @@
     carseat: 'Car seat (or a confirmed rental)', toys: 'Favorite toys and books', diaperbag: 'The everyday diaper bag' };
   function tripPack() {
     const gs = tripGroups2(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k));
-    const pct = all.length ? Math.round(100 * on.length / all.length) : 0;
+    const pct = all.length ? Math.round(100 * on.length / all.length) : 0, cnt = tripCount(), nn = tripNights();
+    const nights = `<section class="oa-tnights"><b>${F('How many nights?')}</b><div>${[1, 2, 3, 4, 5, 6, 7].map(n => `<button class="${n === nn ? 'is-on' : ''}" aria-pressed="${n === nn}" onclick="oaTripNights(${n})">${n === 7 ? '7+' : n}</button>`).join('')}</div></section>`;
     const prog = `<section class="oa-tprog"><div class="oa-tprog-top"><b>${F(`${on.length} of ${all.length} packed`)}</b>${on.length ? `<button class="hub-link" onclick="oaTripReset()">${F('Start over')}</button>` : ''}</div><span class="oa-tbar"><i style="width:${pct}%"></i></span></section>`;
     const groups = gs.map(([label, g]) => { const [icon, bg, ink] = TRIP_META[label] || TRIP_META.Extras, n = g.filter(x => on.includes(x[1])).length, open = !!tripFold[label];
       return `<details class="oa-tg" data-g="${label}"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)" style="--tg-bg:${bg};--tg-ink:${ink}"><summary><span class="oa-tg-ic">${hubArt(icon, CAT)}</span><b>${F(label)}</b><em>${n === g.length ? F('All packed') : F(`${n} of ${g.length}`)}</em><i aria-hidden="true"></i></summary>`
-        + `<div class="oa-tg-list">${g.map(([, k, t]) => { const ok = on.includes(k); return `<button class="oa-tg-item${ok ? ' is-on' : ''}" role="checkbox" aria-checked="${ok}" onclick="oaTripTick('${k}')"><span class="oa-tg-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4 8-9"/></svg></span><span>${F(TRIP_SHORT[k] || t)}</span></button>`; }).join('')}</div></details>`; }).join('');
-    return page3('tripbag', 'bag', 'Trip packing list', 'Everything you need for a few nights away with Maya.', prog + groups
+        + `<div class="oa-tg-list">${g.map(([, k, t]) => { const ok = on.includes(k); return `<button class="oa-tg-item${ok ? ' is-on' : ''}" role="checkbox" aria-checked="${ok}" onclick="oaTripTick('${k}')"><span>${F(cnt[k] || TRIP_SHORT[k] || t)}</span><i class="oa-tg-chk" aria-hidden="true">✓</i></button>`; }).join('')}</div></details>`; }).join('');
+    return page3('tripbag', 'bag', 'Trip packing list', 'Everything you need for a few nights away with Maya.', nights + prog + groups
       + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'))
       .replace('<header class="oa3-head">', '<header class="oa3-head oa-thead">').replace(/(<header class="oa3-head oa-thead">[\s\S]*?)<\/header>/, '$1<img class="oa-thead-img" src="assets/outings/trip-pack.jpg?v=1" alt=""></header>');
   }
