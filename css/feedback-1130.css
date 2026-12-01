@@ -444,3 +444,17 @@
 #main .oa-tlist .oa-tg{margin:0;border-radius:0;border:0;border-top:1px solid #efe7de;background:none}
 #main .oa-tlist .oa-tg-ic{background:#fde9dd;color:#a5532f}
 #main .oa-thead.is-plain{background:#fde9dd}
+/* Dec 1: Outings home per Yarden's mockup — words left, photo right; trip list leads "Get ready to go" */
+#main .oa4-hero.has-photo{display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:14px;align-items:center}
+#main .oa4-hero.has-photo .oa4-hero-txt h1{font-size:24px;line-height:1.18}
+#main .oa4-hero.has-photo .hub-lead{font-size:15px}
+#main .oa4-hero.has-photo .oa4-hero-photo{margin:0;aspect-ratio:auto;width:100%;height:100%;min-height:170px;max-height:240px;align-self:center}
+#main .oa4-hero.has-photo .oa4-hero-photo img{width:100%;height:100%;object-fit:cover}
+#main .oa4-hero.has-photo .oa3-hero-cta{grid-column:1/-1;justify-self:start;margin-top:16px}
+#main .oa4-ready{overflow:hidden}
+#main .oa4-trip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:16px;background:linear-gradient(90deg,#fdf0ee,#fbe3e2);border-bottom:1px solid #efe7de}
+#main .oa4-trip span{flex:1;min-width:0}
+#main .oa4-trip b{display:block;font-size:18px;color:#2b2733}
+#main .oa4-trip small{display:block;font-size:14.5px;color:#6b6573;margin-top:3px}
+#main .oa4-trip em{display:inline-block;font-style:normal;font-weight:700;font-size:14.5px;color:#a24d4d;margin-top:10px}
+#main .oa4-trip img{width:96px;height:96px;border-radius:14px;object-fit:cover;flex:none}
