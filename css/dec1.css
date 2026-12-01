@@ -4,7 +4,7 @@
 #main .dvy-hero{position:relative;overflow:hidden;border-radius:24px;margin:0 0 22px;min-height:286px;display:flex;align-items:stretch;background:linear-gradient(160deg,#ebe4fb,#f3e8f6 60%,#fbefe9);padding:0}
 #main .dvy-hero-copy{position:relative;z-index:1;width:57%;box-sizing:border-box;padding:22px 0 22px 20px!important;max-width:none!important;display:flex;flex-direction:column;justify-content:center}
 #main .dvy-hero .dev-hero-eyebrow{margin:0}
-#main .dvy-hero h1{margin:6px 0 10px;color:#2e2845;font-size:27px;line-height:1.1;letter-spacing:-.01em}
+#main .dvy-hero h1{margin:6px 0 10px;color:#2e2845;font-size:25px;line-height:1.1;letter-spacing:-.01em}
 #main .dvy-hero .dev-hero-lead{margin:0;font-size:14.5px;line-height:1.42;color:#4b4560}
 #main .dvy-hero-pic{position:absolute;top:0;right:0;bottom:0;width:52%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 34%);mask-image:linear-gradient(to right,transparent 0,#000 34%)}
 #main .dvy-hero-pic img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
@@ -175,3 +175,5 @@
 #main .dz-change{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:15px 16px;margin:0 0 6px}
 #main .dz-change b{color:#5b4e8f;font-size:16px}#main .dz-change p{margin:4px 0 0;font-size:14.5px;color:var(--ink-2,#55505c)}
 #main .dz-poster .hub-embed-play{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;transform:none!important;margin:0 auto}
+@media (max-width:360px){#main .dvy-hero h1{font-size:21px}#main .dvy-hero-copy{width:60%}#main .dvy-hero .dev-hero-lead{font-size:13.5px}}
+@media (max-width:340px){#main .dvy-hero h1{font-size:19.5px}}
