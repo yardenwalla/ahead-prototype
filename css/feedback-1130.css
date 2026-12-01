@@ -510,3 +510,10 @@
 #main .ssw-roomcard .ssw-neck{margin-top:2px}
 #main .ssw-roomcard .ssw-room-q{margin:-2px 4px 10px;font-size:14.5px;color:#57505f}
 #main .ssw-roomcard .ssw-layers-note{margin:10px 4px 2px;text-align:left;font-size:13.5px;line-height:1.45;color:#57505f}
+/* Dec 1 (Yarden): Dress for the room in Sleep's blue, not lavender */
+#main .sv2-page .care-tpl-card.ssw-roomcard{background:#f1f5fc!important;border-color:#dfe7f5!important}
+#main .ssw-roomcard .ssw-room button{box-shadow:0 0 0 1px #dfe6f3 inset}
+#main .ssw-roomcard .ssw-room button.is-on{background:#e3ebfb;box-shadow:0 0 0 1.5px #4a63a8 inset}
+#main .ssw-roomcard .ssw-room button.is-on b{color:#34508f}
+#main .ssw-roomcard .ssw-layers{background:#e2eaf8}
+#main .ssw-roomcard .ssw-plus{color:#4a63a8}
