@@ -116,17 +116,15 @@
     const PLAY_PHOTO = { 'close-face': 'play-close-face', 'sound-answer': 'play-sound-answer', 'floor-drum': 'play-floor-drum', 'hidden-toy': 'play-hidden-toy', 'put-in': 'play-put-in' };
     const A = all[IN.idea];
     let tryHtml = '', qHtml = '';
-    const BOOKS_SUB = { 2: 'Bold pictures and your voice', 4: 'Books to touch, hold and chew', 6: 'Name the pictures together', 9: 'Flaps to lift, things to point at', 12: 'Let {o} pick, point and turn' };
-    // Dec 1 (Yarden's mockup): "Try this together" as its own section: the idea for this age, more ways to play,
-    // books for this age, and baby signs from 6 months. Each is a photo row that opens its own page.
-    const tRow = (cls, img, title, sub, go) => `<button class="dvy-try${cls}" onclick="${go}"><span class="dvy-try-pic"><img src="${img}" alt=""></span><span class="dvy-try-copy"><b>${title}</b><small>${sub}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
-    const MORE_PIC = { 2: 'play-chest-chat', 4: 'play-easy-grip', 6: 'play-stack-pair', 9: 'play-knock-stack', 12: 'play-pretend-cup' };
-    tryHtml = `<section class="dvy-trysec"><h2 class="hub-h2">${F('Try this together')}</h2>`
-      + (A ? tRow('', PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`, T(A.title), IN.w ? T(IN.w) : playLine(A), `openPage('chg:Development:d:idea:${ref}:${A.id}')`) : '')
-      + tRow('', `assets/dev/${MORE_PIC[ref] || 'play-stack-pair'}.jpg?v=3`, F('More ways to play'), F('Simple ideas and toys for this age'), `openPage('chg:Development:d:more:${ref}')`)
-      + tRow('', 'assets/dev/books-hero.jpg?v=1', F('Books to read together'), T(BOOKS_SUB[ref] || 'What to read, and how'), `openPage('chg:Development:d:books:${ref}')`)
-      + (ref >= 6 ? tRow(' is-signs', 'assets/dev/play-signs.jpg?v=1', F('Baby signs'), F('Give little hands a way to talk'), `openPage('chg:Development:d:signs')`) : '')
-      + `</section>`;
+    // Dec 1, later (Yarden's mockup): one card for today's idea with "More play ideas & toys" under it, then
+    // "Little ways to connect": books and baby signs (from 6 months) as two photo cards side by side.
+    const ideaImg = A ? (PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`) : '';
+    const conn = [[F('Books to read together'), F('What to read, and how to make it fun.'), 'assets/dev/books-hero.jpg?v=1', `openPage('chg:Development:d:books:${ref}')`, '']]
+      .concat(ref >= 6 ? [[F('Baby signs'), F('Give little hands a way to talk.'), 'assets/dev/play-signs.jpg?v=1', `openPage('chg:Development:d:signs')`, ' is-signs']] : []);
+    tryHtml = `<section class="dvy-trysec"><h2 class="hub-h2">${F('Try this together')}</h2><div class="dvy-idea">`
+      + (A ? `<button class="dvy-idea-main" onclick="openPage('chg:Development:d:idea:${ref}:${A.id}')"><span class="dvy-idea-pic"><img src="${ideaImg}" alt=""></span><span class="dvy-idea-copy"><small>${F('An idea for today')}</small><b>${T(A.title)}</b><span>${IN.w ? T(IN.w) + '.' : playLine(A)}</span></span><span class="hub-chev" aria-hidden="true">›</span></button>` : '')
+      + `<button class="dvy-idea-more" onclick="openPage('chg:Development:d:more:${ref}')"><span>${F('More play ideas & toys')}</span><span class="hub-chev" aria-hidden="true">›</span></button></div></section>`
+      + `<section class="dvy-connect"><h2 class="hub-h2">${F('Little ways to connect')}</h2><div class="dvy-conn-grid${conn.length === 1 ? ' is-one' : ''}">${conn.map(([t, sub, img, go, cls]) => `<button class="dvy-conn${cls}" onclick="${go}"><span class="dvy-conn-pic"><img src="${img}" alt=""></span><span class="dvy-conn-copy"><b>${t}</b><small>${sub}</small></span></button>`).join('')}</div></section>`;
     // The big question of the age, answered once, here.
     const Q = DEV_BIG[ref], W = DEV_BIG_BAR[ref];
     if (Q) { const nowMo = live() && !other ? (NOW - parse(profile.early && profile.due && developmentMonth(actualMonth()) !== actualMonth() ? profile.due : profile.dob)) / 2629746e3 : null;

@@ -177,3 +177,26 @@
 #main .dz-poster .hub-embed-play{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;transform:none!important;margin:0 auto}
 @media (max-width:360px){#main .dvy-hero h1{font-size:21px}#main .dvy-hero-copy{width:60%}#main .dvy-hero .dev-hero-lead{font-size:13.5px}}
 @media (max-width:340px){#main .dvy-hero h1{font-size:19.5px}}
+/* Dec 1, later: Try this together as one idea card, then "Little ways to connect" as two photo cards */
+#main .dvy-idea{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(43,40,64,.05)}
+#main .dvy-idea-main{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px 14px 12px}
+#main .dvy-idea-pic{width:108px;height:108px;flex:none;border-radius:16px;overflow:hidden;background:#efedff}
+#main .dvy-idea-pic img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dvy-idea-copy{flex:1;min-width:0}
+#main .dvy-idea-copy small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#625084}
+#main .dvy-idea-copy b{display:block;font-size:17px;line-height:1.25;margin:4px 0 3px;color:var(--ink,#2b2732)}
+#main .dvy-idea-copy span{display:block;font-size:14px;line-height:1.38;color:var(--ink-2,#625f6d)}
+#main .dvy-idea-more{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;border-top:1px solid var(--line,#eee8e3);font-size:15.5px;font-weight:650;color:#5b4e8f}
+#main .dvy-connect{margin:22px 0 16px}
+#main .dvy-connect .hub-h2{margin:0 2px 12px}
+#main .dvy-conn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .dvy-conn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);box-shadow:0 1px 2px rgba(43,40,64,.05)}
+#main .dvy-conn:active{transform:scale(.98)}
+#main .dvy-conn-pic{aspect-ratio:4/3;overflow:hidden;background:#efedff}
+#main .dvy-conn-pic img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dvy-conn-copy{padding:11px 13px 14px}
+#main .dvy-conn-copy b{display:block;font-size:16px;line-height:1.25;color:var(--ink,#2b2732)}
+#main .dvy-conn-copy small{display:block;font-size:13.5px;line-height:1.38;color:var(--ink-2,#625f6d);margin-top:4px}
+#main .dvy-conn-grid.is-one{grid-template-columns:1fr}
+#main .dvy-conn-grid.is-one .dvy-conn-pic{aspect-ratio:16/8}
+#main .dvy-idea-more span:first-child{color:#5b4e8f!important;font-weight:650}
