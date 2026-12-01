@@ -356,9 +356,12 @@
 #main .ssw-room button small{display:block;font-size:12px;color:#6b6472;margin-top:2px;line-height:1.3}
 #main .ssw-room button.is-on{background:#e7edfb;box-shadow:0 0 0 2px #4a63a8 inset}
 #main .ssw-room button.is-on b{color:#3a4f8f}
-#main .ssw-room-what{margin:0;padding:0 0 0 18px;display:grid;gap:7px;font-size:15px;line-height:1.4;color:#2b2733}
+#main .ssw-room-what{display:grid;grid-template-columns:38% minmax(0,1fr);gap:14px;align-items:center}
+#main .ssw-room-what img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#f3f5fb}
+#main .ssw-room-what ul{margin:0;padding:0 0 0 18px;display:grid;gap:7px;font-size:15px;line-height:1.4;color:#2b2733}
 #main .ssw-room-what[hidden]{display:none}
-#main .ssw-room-check{margin:12px 0 0;padding-top:10px;border-top:1px solid #eceaf2;font-size:14px;color:#57505f}
+#main .ssw-room-check{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#eaf0fb;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;color:#2f3d66}
+#main .ssw-room-check i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #4a63a8;color:#4a63a8;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;margin-top:1px}
 #main .ssw-room button{display:flex;flex-direction:column;justify-content:flex-start}
 /* Dec 1 (Yarden's mockups): recipes */
 #main .fb-chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 14px;padding:2px 16px;scrollbar-width:none}

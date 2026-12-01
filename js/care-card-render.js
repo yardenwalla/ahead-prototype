@@ -40,68 +40,55 @@ window.aheadCareCard = function (d, inApp) {
   const leaves = '<svg class="leaves" viewBox="0 0 66 58" aria-hidden="true"><path d="M3 37C5 19 21 6 41 5C39 24 23 35 3 37Z" fill="#f8c4a7"/><path d="M21 56C24 36 41 19 64 13C61 36 44 52 21 56Z" fill="#f8c4a7"/></svg>';
   let h = `<header class="hero">${leaves}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
 
-  if (d.allergy && !/^none/i.test(d.allergy)) h += `<section class="alert"><span class="al-ic">!</span><div><b>Allergies: ${esc(d.allergy)}</b><span>Check with us before giving ${O} anything new.</span></div></section>`;
-
-  // Nov 30 (Yarden's third mockup): who to call first, then Feeding and Sleep as full-width cards, each with two big
-  // facts in boxes and the details as labeled rows. Same words as before.
+  // Dec 1 (Yarden's Less info / More info mockup): a warm note first, then only what the family filled in. Nothing is
+  // filled in for them, so a card with little in it is short, not padded with typical-for-the-age guesses.
+  h += `<p class="welcome">Thanks for helping care for ${n}! Here’s what’s helpful to know.</p>`;
   const ppl = [];
-  if (d.par && (d.par[0] || d.par[1])) ppl.push([d.par[0] || 'Parent', d.par[1]]);
-  (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => ppl.push([nm || 'Backup', ph]));
-  if (d.doc && (d.doc[0] || d.doc[1])) ppl.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1]]);
-  const noneKnown = d.allergy && /^none/i.test(d.allergy);
-  if (ppl.length) h += `<section class="ccall">${ppl.map(([nm, ph], i) => `<div class="cr">${svg('phone')}<div class="cr-who"><small>${esc(nm)}${ph ? ' · call or text' : ''}</small>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>${i === 0 && noneKnown ? '<span class="cr-sep"></span><div class="cr-alg"><small>Allergies</small><b>None known</b></div>' : ''}</div>`).join('')}</section>`;
-
-  // Nov 30 (Yarden's color system): every color has one job. Peach header, rose Feeding, lavender Sleep (and safe sleep),
-  // butter routine, cream for support (contacts, comfort), blush for alerts, olive for anything you can tap.
+  if (d.par && (d.par[0] || d.par[1])) ppl.push([d.par[0] || 'Parent', d.par[1], 'Parent']);
+  (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => ppl.push([nm || 'Backup', ph, 'Backup']));
+  if (d.doc && (d.doc[0] || d.doc[1])) ppl.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1], 'Pediatrician']);
   const box = (big, sub, top) => `<div class="bx">${top ? `<small>${top}</small>` : ''}<b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
   const rows = xs => { xs = xs.filter(x => x && x[1]); return xs.length ? `<dl class="rows">${xs.map(([l, v, k]) => `<div><dt>${k ? svg(k) : ''}<span>${l}</span></dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
-  const card = (c, k, t, bx, rw) => (bx.length || rw) ? `<section class="cd is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="bxs${bx.length === 1 ? ' one' : ''}">${bx.join('')}</div>` : ''}${rw}</section>` : '';
+  const card = (c, k, t, bx, rw) => (bx.length || rw) ? `<section class="cd is-${c}"><header>${svg(k)}<b>${t}</b></header>${bx.length ? `<div class="bxs${bx.length === 1 ? ' one' : bx.length === 3 ? ' three' : ''}">${bx.join('')}</div>` : ''}${rw}</section>` : '';
+
+  // Allergies and medicines: one row, red only when there's something to know.
+  if (d.allergy) { const none = /^none/i.test(d.allergy);
+    h += `<section class="alg${none ? ' is-none' : ''}">${none ? svg('shield') : '<span class="al-ic">!</span>'}<div><small>Allergies and medicines</small><b>${esc(d.allergy)}</b>${none ? '' : `<span>Check with us before giving ${O} anything new.</span>`}</div></section>`; }
+
+  // Feeding: milk and solids side by side, then what they like.
   const nursing = d.milk === 'Breast milk' && !d.oz, hrs = d.often && /hour/.test(d.often) ? esc(d.often.replace(/^Every /, '')) : '';
   const SOL = { 'A few foods': 'Mashed and soft pieces', 'Most foods': 'Finger foods, cut small' }, sol = SOL[d.solids] || d.solids;
   { const bx = [];
-    if (nursing) bx.push(box(hrs ? `Every ${hrs}` : d.often ? esc(cap(d.often.toLowerCase())) : nbn ? 'Nurses on cue' : 'Nurses', hrs || d.often ? 'Nursing' : 'Breast milk'));
-    else { if (hrs) bx.push(box(hrs, '', 'Every')); else if (d.often) bx.push(box(esc(d.often), '')); if (d.oz) bx.push(box(esc(d.oz), 'per bottle')); }
-    h += card('feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', bx, rows([
-      ['Milk', d.milk && !nursing && (d.milk === 'Both' ? 'Breast milk and formula' : esc(d.milk)), 'bottle'],
-      ['Often', nursing && nbn && !d.often && 'Every 2–3 hours (8–12 times a day)', 'clock'],
-      ['Solids', sol && d.m >= 4 && (sol === 'Not yet' ? 'Not yet' : esc(cap(sol.toLowerCase()))), 'bowl'],
-      ['Likes', sol && sol !== 'Not yet' && d.likes && esc(cap(d.likes)), 'heart'],
-      ['Stick to', sol && sol !== 'Not yet' && `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before`, 'shield'],
-      // Nov 30 (Yarden: the card looked empty): what any caregiver needs at this age, even when the parent filled in little.
-      ['Hungry when', d.m != null && d.m < 6 && 'Rooting, hands to mouth', 'heart'],
-      ['Bottles', !nursing && d.milk && 'Upright and paced. Never propped', 'bottle'],
-      ['Burp', d.m != null && d.m < 6 && 'Halfway and after', 'clock']])); }
-  { const bx = [], napN = d.naps === '4 or more' ? 4 : Number(d.naps) || 0;
-    // Typical for the age when the parent hasn't said: naps and how long awake between, from the Sleep guide's stages.
-    const TYP = d.m == null ? null : d.m < 3 ? ['4–6 short naps', '45–90 min'] : d.m < 5 ? ['3–4 naps', '1½–2 hours'] : d.m < 9 ? ['2–3 naps', '2–3 hours'] : ['2 naps', '3–4 hours'];
-    if (napN) bx.push(box(`${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, 'a day')); else if (nbn) bx.push(box('Short naps', 'throughout the day')); else if (TYP) bx.push(box(TYP[0], 'a day', 'Usually'));
-    if (TYP && !(d.dress || []).length) bx.push(box(TYP[1], 'awake between', 'Usually'));
-    if ((d.dress || []).length) bx.push(box(esc(d.dress[0]), 'for sleep'));
-    h += card('sleep', 'moon', 'Sleep', bx, rows([
-      ['Settles with', (d.asleep || []).length && esc(cap(d.asleep.join(' and ').toLowerCase())), 'bed'],
-      ['Often', nbn && 'Wakes to eat (this is normal)', 'clock'],
-      ['Sleepy when', d.m != null && 'Yawning, staring off, fussing', 'moon'],
-      ['Calms with', ((d.calm || []).length || d.other) && esc(cap([(d.calm || []).join(', ').toLowerCase(), d.other].filter(Boolean).join('. '))), 'heart'],
-      ['Wear', (d.dress || []).length > 1 && esc(d.dress.slice(1).join(', ')), 'shirt']])); }
-  // Day to day: diapers and play, the same for every family at this age.
-  h += card('day2', 'sun', 'Day to day', [], rows([
-    ['Diapers', 'Every 2–3 hours. Cream if red', 'clock'],
-    ['Play', d.m == null ? '' : d.m < 4 ? 'Tummy time, a few minutes at a time' : d.m < 8 ? 'Floor time, toys just out of reach' : 'Floor play, books and songs', 'heart'],
-    ['Outside', d.m != null && d.m < 6 && 'Shade and a hat. No sunscreen yet', 'sun']]));
+    if (d.milk || d.often || d.oz) { const kind = nursing ? 'Nursing' : d.milk === 'Both' ? 'Breast milk and formula' : d.milk ? esc(d.milk) : 'Milk';
+      const amt = [hrs ? `Every ${hrs}` : d.often ? esc(cap(d.often.toLowerCase())) : '', d.oz ? `${esc(d.oz)} a bottle` : ''].filter(Boolean).join(' · ');
+      bx.push(box(kind, amt, 'Milk')); }
+    if (sol) bx.push(box(sol === 'Not yet' ? 'Not yet' : esc(cap(sol.toLowerCase())), sol !== 'Not yet' ? `Only foods ${S === 'they' ? 'they’ve' : esc(S) + '’s'} had before` : '', 'Solids'));
+    h += card('feed', d.milk === 'Breast milk' ? 'nurse' : 'bottle', 'Feeding', bx, rows([['Likes', sol && sol !== 'Not yet' && d.likes && esc(cap(d.likes)), 'heart']])); }
+
+  // Sleep: naps, bedtime and what they sleep in, as up to three cells.
+  { const bx = [];
+    if (d.naps) bx.push(box(`${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`, (d.times || []).length ? d.times.map(t => esc(nb(t))).join(', ') : 'a day', 'Naps'));
+    if (d.bed) bx.push(box(esc(nb(d.bed)), '', 'Bedtime'));
+    if ((d.dress || []).length) bx.push(box(esc(d.dress[0]), d.dress.length > 1 ? esc(d.dress.slice(1).join(', ')) : '', 'Sleeps in'));
+    h += card('sleep', 'moon', 'Sleep', bx, rows([['Settles with', (d.asleep || []).length && esc(cap(d.asleep.join(' and ').toLowerCase())), 'bed']])); }
 
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
 
-  // Comfort lives in the Sleep card now, as one more row (Nov 30).
+  // Comforts, then who to call (Dec 1 mockup order).
+  { const cf = [...(d.calm || []), d.other].filter(Boolean);
+    if (cf.length) h += `<section class="cd is-calm"><header>${svg('heart')}<b>Comforts</b></header><div class="pills">${cf.map(x => `<span>${esc(cap(String(x)))}</span>`).join('')}</div></section>`; }
+  if (ppl.length) h += `<section class="cd is-call"><header>${svg('phone')}<b>Contacts</b></header>${ppl.map(([nm, ph, role]) => `<div class="cr"><div class="cr-who"><small>${esc(role)}</small><b>${esc(nm)}</b></div>${ph ? `<a class="cr-ph" href="tel:${tel(ph)}">${svg('phone')}${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
   if (ppl.some(x => x[1])) h += `<p class="e911"><span>In an emergency, call 911.</span></p>`;
-  if (!inApp) h += `<p class="thanks">Thank you for helping. ${n} is lucky to have you.</p>`;
+  if (!inApp) h += `<p class="thanks">${n} is lucky to have you.</p>`;
   if (!inApp) h += `<section class="ahead"><div class="brand">ahead<span>.</span></div><p>${n}’s family made this card with Ahead, a calm guide to a baby’s first year. Expecting, or know someone who is?</p><a href="https://yardenwalla.github.io/ahead-prototype/">Try Ahead, it’s free</a></section>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
 };
 window.aheadCareCard.css = `<style>
+@font-face{font-family:'Ahead Hand';src:url('assets/fonts/caveat-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
 :is(#main,body) .acc2 .cd.is-day2{--t:#fffbf3;--ti:#9a7414;box-shadow:inset 0 0 0 1px #f1e8d6}
 :is(#main,body) .acc2{--ink:#25213a;--soft:#3f3a4d;--mut:#6f6a7a;color:var(--ink);font-family:Figtree,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.35}
 :is(#main,body) .acc2 svg{flex:none}
@@ -272,4 +259,21 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .rows dt svg{width:17px;height:17px}
 :is(#main,body) .acc2 .day-r span{font-size:14px}
 :is(#main,body) .acc2 .row1.is-care p{font-size:14px}
+:is(#main,body) .acc2 .welcome{margin:14px 6px 2px;font:600 27px/1.1 'Ahead Hand','Bradley Hand',cursive;color:#7a4a2e}
+:is(#main,body) .acc2 .alg{display:flex;gap:12px;align-items:center;margin-top:10px;padding:12px 16px;border-radius:18px;background:#fbe3e6;color:#9b2c3c}
+:is(#main,body) .acc2 .alg.is-none{background:#f4f1ea;color:#6b6472}
+:is(#main,body) .acc2 .alg > svg{width:26px;height:26px}
+:is(#main,body) .acc2 .alg .al-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#9b2c3c;color:#fff;font-weight:800}
+:is(#main,body) .acc2 .alg small{display:block;font-size:12.5px;color:inherit}
+:is(#main,body) .acc2 .alg b{display:block;font-size:16px;color:var(--ink)}
+:is(#main,body) .acc2 .alg span:not(.al-ic){display:block;font-size:13px;color:var(--soft);margin-top:1px}
+:is(#main,body) .acc2 .bxs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#main,body) .acc2 .cd.is-calm{--t:#fffbf3;--ti:#9a7414;box-shadow:inset 0 0 0 1px #f1e8d6}
+:is(#main,body) .acc2 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+:is(#main,body) .acc2 .pills span{padding:7px 12px;border-radius:999px;background:#fff;font-size:14px;color:var(--ink);box-shadow:inset 0 0 0 1px #efe4cc}
+:is(#main,body) .acc2 .cd.is-call{--t:#eef1e3;--ti:#4b5d22}
+:is(#main,body) .acc2 .cd.is-call .cr{gap:10px}
+:is(#main,body) .acc2 .cd.is-call .cr-who b{display:block;font-size:16px;color:var(--ink)}
+:is(#main,body) .acc2 .cr-ph{flex:none;display:inline-flex;align-items:center;gap:6px;margin:0!important;min-height:0!important;padding:7px 12px;border-radius:999px;background:#fff;color:#3f5a1f;font-weight:700;font-size:14.5px;text-decoration:none}
+:is(#main,body) .acc2 .cr-ph svg{width:16px;height:16px}
 </style>`;

@@ -527,8 +527,9 @@
             ['mild', 'Just right', 'About 68–72°F', ['Light pajamas and a regular sleep sack (1.0 TOG)', 'One layer more than you’d wear to sleep']],
             ['cold', 'Cool room', 'Under about 65°F, no heat', ['Warm footed pajamas and a thick sleep sack (2.5 TOG)', 'Still no blankets or hats in the crib', 'Keep space heaters well away from the crib']]];
           return `<div class="ssw-room" role="group" aria-label="${F('How warm is the room?')}">${R.map(([id, t, sub]) => `<button class="${id === k ? 'is-on' : ''}" aria-pressed="${id === k}" onclick="sswRoom('${id}', this)"><b>${F(t)}</b><small>${F(sub)}</small></button>`).join('')}</div>`
-            + R.map(([id, , , L]) => `<ul class="ssw-room-what" data-room="${id}"${id === k ? '' : ' hidden'}>${L.map(x => `<li>${F(x)}</li>`).join('')}</ul>`).join('')
-            + `<p class="ssw-room-check">${F('Feel the back of {p} neck: sweaty means too warm, so take a layer off.')}</p>`; })(), 'ssw-roomcard');
+            // Dec 1 (Yarden's mockup): the outfit photo beside the list, and the neck check in a blue info box.
+            + R.map(([id, , , L]) => `<div class="ssw-room-what" data-room="${id}"${id === k ? '' : ' hidden'}><img src="assets/sleep/dress-${id}.jpg?v=1" alt="" loading="lazy"><ul>${L.map(x => `<li>${F(x)}</li>`).join('')}</ul></div>`).join('')
+            + `<p class="ssw-room-check"><i aria-hidden="true">i</i><span>${F('Feel the back of {p} neck: sweaty means too warm, so take a layer off.')}</span></p>`; })(), 'ssw-roomcard');
       const acc = $('.hub-accs'); if (acc) acc.outerHTML = card('As ' + nm() + ' grows', `<button class="hub-row" onclick="${go('chg:Sleep:d:safegrow')}"><span class="hub-row-copy"><b>${F('What changes, and when')}</b><small>${F('Swaddle, crib, mattress and more, by age')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`, 'ssw-rowcard');
     }
   };
