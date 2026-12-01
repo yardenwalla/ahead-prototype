@@ -36,8 +36,8 @@ window.aheadCareCard = function (d, inApp) {
   const P = d.p || 'their', O = d.o || 'them', S = d.s || 'they', nbn = d.m === 0;
   // Nov 30 (Yarden's adaptive mockups): each part shows only what this family filled in, in the words that fit how they feed
   // and how old the baby is. Big facts with small labels, one-line rows for comfort and contacts, and allergies up top.
-  // Two soft leaves from one point, like a small sprout (Nov 30, cleaned up).
-  const leaves = '<svg class="leaves" viewBox="0 0 48 44" aria-hidden="true"><path d="M20 42C9 36 6 22 14 8c9 9 12 22 6 34Z" fill="#f6c4a9"/><path d="M22 42c1-12 8-21 22-24-2 13-10 21-22 24Z" fill="#f9d8c5"/></svg>';
+  // Two soft peach leaves side by side, both tilted up to the right (Yarden's mockup).
+  const leaves = '<svg class="leaves" viewBox="0 0 66 58" aria-hidden="true"><path d="M3 37C5 19 21 6 41 5C39 24 23 35 3 37Z" fill="#f8c4a7"/><path d="M21 56C24 36 41 19 64 13C61 36 44 52 21 56Z" fill="#f8c4a7"/></svg>';
   let h = `<header class="hero">${leaves}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
 
   if (d.allergy && !/^none/i.test(d.allergy)) h += `<section class="alert"><span class="al-ic">!</span><div><b>Allergies: ${esc(d.allergy)}</b><span>Check with us before giving ${O} anything new.</span></div></section>`;
@@ -248,8 +248,8 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .rows div{grid-template-columns:98px 1fr}
 :is(#main,body) .acc2 .rows dd{font-size:14.5px}
 :is(#main,body) .acc2 .safe small{font-size:14px;letter-spacing:.03em}
-:is(#main,body) .acc2 .hero-copy{padding-left:48px}
-:is(#main,body) .acc2 .leaves{left:8px;top:8px;width:40px;height:38px}
+:is(#main,body) .acc2 .hero-copy{padding-left:62px}
+:is(#main,body) .acc2 .leaves{left:10px;top:12px;width:42px;height:37px}
 :is(#main,body) .acc2 .cr-who a{white-space:nowrap;font-size:19px!important}
 :is(#main,body) .acc2 .cr-alg b{white-space:nowrap}
 :is(#main,body) .acc2 .rows div{grid-template-columns:92px 1fr}
