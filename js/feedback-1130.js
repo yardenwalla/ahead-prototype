@@ -549,26 +549,36 @@
       how: ['Heat the oven to 350°F. Mash the banana with the tahini and applesauce, then stir in the oats.', 'Press into small, flat rounds on a lined tray. Bake at 350°F for 15 minutes, until set.', 'Cool, then serve whole or broken into pieces.'],
       serve: 'Whole at 6 months, broken into pieces from 9.', keep: 'Fridge 4 days, freezer 2 months.' }
   ];
+  // Dec 1 (Yarden's mockups): the recipe library as photo cards, two to a row, with chips to filter by meal.
+  // Each meal shows two to start, and "See all" opens the rest in place.
+  const tipBox = (t, x) => `<section class="fb-tipbox"><b>${F(t)}</b><p>${F(x)}</p></section>`;
   function recipesPage() {
     const m = ageMo();
-    const row = r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
-    const groups = [['b', 'Breakfast'], ['m', 'Lunch and dinner'], ['s', 'Snacks']].map(([k, label]) => {
+    const card = r => `<button class="fb-rcard" onclick="${go('recipe-' + r.id)}"><span>${img(r.pic, '')}</span><b>${F(r.n)}</b><small>${F(`${r.time} · ${r.from}+ months`)}</small></button>`;
+    const MEALS = [['b', 'Breakfast'], ['m', 'Lunch & dinner'], ['s', 'Snacks']];
+    const chips = `<div class="fb-chips" role="group" aria-label="${esc(F('Filter recipes'))}">${[['all', 'All']].concat(MEALS).map(([k, t], i) => `<button class="${i ? '' : 'is-on'}" aria-pressed="${!i}" onclick="fbRcFilter('${k}', this)">${F(t)}</button>`).join('')}</div>`;
+    const groups = MEALS.map(([k, label]) => {
       const list = RECIPES.filter(r => r.m === k).sort((a, b) => (a.from > m) - (b.from > m));
-      return `<section class="fb-group">${h2(label)}<div class="hub-list fd-plist">${list.map((r, i) => i < 3 ? row(r) : row(r).replace('class="hub-row fd-prow"', 'class="hub-row fd-prow fb-extra"')).join('')}</div>`
-        + (list.length > 3 ? `<button class="fb-showall" onclick="fbShowAll(this)" data-n="${list.length} ${label.toLowerCase().replace('snacks', 'snack')} recipes">${F('Show all ' + list.length + ' ' + label.toLowerCase().replace('snacks', 'snack') + ' recipes')}</button>` : '') + `</section>`; }).join('');
-    return page(head('bowl', 'Simple recipes', 'Easy meals with a few ingredients', 'Most freeze well, so you can make a batch.'),
-      groups + callout('Good for every recipe', 'No added salt, sugar or honey. Let food cool, and stir to check for hot spots.'), 'fb-recipes');
+      return `<section class="fb-group fb-rgroup" data-meal="${k}"><div class="fb-rhead">${h2(label)}${list.length > 2 ? `<button class="fb-seeall" onclick="fbRcAll(this)">${F('See all')} ›</button>` : ''}</div>`
+        + `<div class="fb-rcards">${list.map((r, i) => i < 2 ? card(r) : card(r).replace('class="fb-rcard"', 'class="fb-rcard fb-extra"')).join('')}</div></section>`; }).join('');
+    return page(plainHead('', 'Simple recipes', 'Easy meals with a few ingredients.'),
+      chips + groups + tipBox('Good for every recipe', 'No added salt, sugar or honey. Let food cool before serving.'), 'fb-recipes');
   }
+  window.fbRcFilter = (k, btn) => { const pg = btn.closest('.fb-page'); btn.parentNode.querySelectorAll('button').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    pg.querySelectorAll('.fb-rgroup').forEach(g => { g.hidden = k !== 'all' && g.dataset.meal !== k; if (k !== 'all' && !g.hidden) g.classList.add('is-open'); }); };
+  window.fbRcAll = btn => { const g = btn.closest('.fb-rgroup'); const open = g.classList.toggle('is-open'); btn.innerHTML = F(open ? 'Show fewer' : 'See all') + (open ? '' : ' ›'); };
+  // Dec 1 (Yarden's mockup): the dish photo leads the top card; how to serve it at this age comes before the ingredients,
+  // and the steps are plain numbered lines.
   function recipePage(id) {
     const r = RECIPES.find(x => x.id === id); if (!r) return null;
-    const facts = [['clock', r.time], ['bowl', r.makes], ['star', `From ${r.from} months`]];
-    // Nov 30: the standard top card every guide page uses, with the dish as the first thing under it.
-    return page(head('bowl', 'Simple recipe', r.n, r.why),
-      `<div class="fb-dishcard fb-rc-dish"><span>${img(r.pic, r.n)}</span><div class="fb-facts">${facts.map(([i, t]) => `<span>${ic(i)}${F(t)}</span>`).join('')}</div></div>`
-      + (r.al && r.al.length ? `<div class="fb-rc-al"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg></span><p><b>${F('Has ' + r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')}</b> ${F('Offer each on its own first.')}</p></div>` : '')
+    const m = ageMo(), band = m < 9 ? '6–8 months' : m < 12 ? '9–11 months' : '12+ months';
+    const al = r.al && r.al.length ? r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') : '';
+    return page(`<header class="fb-rhero"><figure>${img(r.pic, r.n)}</figure><div><p class="fb-eb">${F('Simple recipe')}</p><h1>${F(r.n)}</h1><p>${F(r.why)}</p><div class="fb-pills">${[r.time, r.makes, r.from + '+ months'].map(t => `<span>${F(t)}</span>`).join('')}</div></div></header>`,
+      `<section class="fb-servecard"><p class="fb-eb">${F('How to serve · ' + band)}</p><p>${F(r.serve)}</p></section>`
+      + (al ? `<p class="fb-contains"><b>${F('Contains ' + al + '.')}</b> ${F('Introduce ' + (r.al.length > 1 ? 'each' : al) + ' on its own first.')}</p>` : '')
       + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
-      + h2('How to make it') + (r.pics ? `<ol class="fb-steps3 fb-rc-steps">${r.how.map((t, i) => `<li><span class="fb-s3-img">${img(r.pics[i], '')}<i>${i + 1}</i></span><span><b>${F(t)}</b></span></li>`).join('')}</ol>` : steps(r.how))
-      + listCard([['plate', 'How to serve it', r.serve], ['fridge', 'How long it keeps', r.keep]]), 'fb-recipe');
+      + h2('How to make it') + `<ol class="fb-numsteps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${F(t)}</span></li>`).join('')}</ol>`
+      + `<section class="fb-keepcard"><b>${F('How long it keeps')}</b><p>${F(r.keep)}</p></section>`, 'fb-recipe');
   }
 
   /* ---------- Allergens: tap one to see how to give it ---------- */

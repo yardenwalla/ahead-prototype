@@ -360,3 +360,43 @@
 #main .ssw-room-what[hidden]{display:none}
 #main .ssw-room-check{margin:12px 0 0;padding-top:10px;border-top:1px solid #eceaf2;font-size:14px;color:#57505f}
 #main .ssw-room button{display:flex;flex-direction:column;justify-content:flex-start}
+/* Dec 1 (Yarden's mockups): recipes */
+#main .fb-chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 14px;padding:2px 16px;scrollbar-width:none}
+#main .fb-chips::-webkit-scrollbar{display:none}
+#main .fb-chips button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;padding:8px 15px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #efd5df inset;color:#9b4766;font-weight:650;font-size:14.5px}
+#main .fb-chips button.is-on{background:#9b4766;color:#fff;box-shadow:none}
+#main .fb-rgroup[hidden]{display:none}
+#main .fb-rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#main .fb-rhead .hub-h2{margin-bottom:10px}
+#main .fb-seeall{all:unset;cursor:pointer;color:#9b4766;font-weight:650;font-size:14.5px;flex:none}
+#main .fb-rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+#main .fb-rgroup:not(.is-open) .fb-rcard.fb-extra{display:none}
+#main .fb-rcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #efe9e2 inset;overflow:hidden;padding-bottom:12px}
+#main .fb-rcard>span{display:block;aspect-ratio:4/3;overflow:hidden}
+#main .fb-rcard img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rcard b{display:block;padding:10px 12px 0;font-size:15px;font-weight:700;color:#2b2733;line-height:1.25}
+#main .fb-rcard small{display:block;padding:4px 12px 0;font-size:13px;color:#6b6472}
+#main .fb-tipbox{background:#fbe4ec;border-radius:18px;padding:16px 18px;margin:6px 0 10px}
+#main .fb-tipbox b{display:block;color:#9b4766;font-size:16px;font-weight:700}
+#main .fb-tipbox p{margin:4px 0 0;color:#57505f;font-size:15px;line-height:1.45}
+#main .fb-rhero{background:#fbe4ec;border-radius:22px;overflow:hidden;margin:6px 0 14px}
+#main .fb-rhero figure{margin:0;aspect-ratio:16/9;overflow:hidden}
+#main .fb-rhero figure img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rhero>div{padding:16px 18px 18px}
+#main .fb-rhero .fb-eb{margin:0;color:#9b4766;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#main .fb-rhero h1{margin:6px 0 6px;font-size:26px;line-height:1.15;color:#2b2733}
+#main .fb-rhero>div>p{margin:0;color:#57505f;font-size:15.5px;line-height:1.45}
+#main .fb-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#main .fb-pills span{background:#fff;color:#9b4766;font-weight:650;font-size:13.5px;padding:6px 12px;border-radius:999px}
+#main .fb-servecard,#main .fb-keepcard{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe9e2 inset;padding:15px 18px;margin:0 0 12px}
+#main .fb-servecard .fb-eb{margin:0 0 4px;color:#9b4766;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#main .fb-servecard p:not(.fb-eb){margin:0;font-size:16px;font-weight:650;color:#2b2733;line-height:1.4}
+#main .fb-contains{background:#fdf1ec;border-radius:14px;padding:11px 16px;margin:0 0 6px;font-size:14.5px;color:#57505f}
+#main .fb-contains b{color:#9a5a3c}
+#main .fb-numsteps{list-style:none;margin:0 0 14px;padding:4px 16px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe9e2 inset}
+#main .fb-numsteps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f1ece6;font-size:15.5px;line-height:1.45;color:#2b2733}
+#main .fb-numsteps li:last-child{border-bottom:0}
+#main .fb-numsteps i{flex:none;width:26px;height:26px;border-radius:50%;background:#fbe4ec;color:#9b4766;font-style:normal;font-weight:700;font-size:13.5px;display:grid;place-items:center;margin-top:-1px}
+#main .fb-keepcard b{display:block;font-size:16px;color:#2b2733}
+#main .fb-keepcard p{margin:3px 0 0;color:#6b6472;font-size:14.5px}
+#main button.fb-seeall{color:#9b4766 !important}
