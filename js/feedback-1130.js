@@ -637,6 +637,20 @@
     return box.innerHTML;
   }
 
+  // Dec 1 (Yarden's mockup): Ready for solids reads as getting ready. Milk, solids (not yet) and wet diapers at a glance;
+  // three rows in the order a parent meets them (the signs, the set-up with first aid, allergens); one door to the foods;
+  // and a reminder there's no rush.
+  function readyStage(h) {
+    const X = window.__fdx, bottle = X.isBottle && X.isBottle();
+    h = h.replace(/<div style="--sm-bg:#fbe4ec;--sm-ink:#9b4766"><small>Feeds a day<\/small><b>([^<]*)<\/b><span>[^<]*<\/span><\/div>/, (m0, n) => `<div style="--sm-bg:#fbe4ec;--sm-ink:#9b4766"><small>${F('Milk')}</small><b>${n}</b><span>${F('Feeds a day')}</span></div>`)
+      .replace(/<div style="--sm-bg:#fdeee6;--sm-ink:#9a5a3c"><small>Per bottle<\/small>[\s\S]*?<\/div>/, `<div style="--sm-bg:#e6f1e8;--sm-ink:#356651"><small>${F('Solids')}</small><b>${F('Not yet')}</b><span>${F('Until ready')}</span></div>`);
+    const row = (id, pic, t, sub, extra) => `<button class="hub-row fd-prow"${extra || ''} onclick="${go(id)}"><span class="fd-thumb"><img src="assets/feeding/${pic}" alt="" loading="lazy"></span><span class="hub-row-copy"><b>${F(t)}</b><small>${F(sub)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
+    const rows = row('z_ready', 'sign-sits.jpg', 'Ready for solids?', 'The signs to look for') + row('z_start', 'tray.jpg', 'Get set up for the first bite', 'High chair, first foods and first aid') + row('z_plan', 'al-peanut.jpg', 'Allergens', 'What to ask at the checkup');
+    h = h.replace(/(<div class="hub-list fd-plist">)[\s\S]*?(<\/div>)(?=<h2 class="hub-h2" data-fb-doors>|<button class="hub-rough-card)/, `$1${rows}$2`);
+    h = h.replace(/<div class="fb-doors">[\s\S]*?<\/div>/, `<div class="hub-list fd-plist fb-door1">${row('serve', 'tx-avo-3.jpg', 'How to serve foods', 'Get ready for those first bites.')}</div>`);
+    return h.replace('<button class="hub-rough-card', `${`<section class="fb-tipbox"><b>${F('No need to rush')}</b><p>${F('Start around 6 months, when {s} {show|shows} the signs of readiness.')}</p></section>`}<button class="hub-rough-card`);
+  }
+
   /* ---------- the Feeding stage page: two doors once solids are close ---------- */
   function addDoors(html) {
     if (/data-fb-doors/.test(html)) return html;
@@ -667,6 +681,8 @@
     if (typeof h !== 'string') return h;
     if (/^chg:Feeding:mock:z_allergens$/.test(String(r))) { alPick = null; h = allergensPage(h); }
     if (/^chg:Feeding:mock:dirD(:\d)?$/.test(String(r))) { h = ironLine(h); if (window.__fdx && window.__fdx.stg && window.__fdx.stg() >= 2) h = addDoors(h); }
+    if (/^chg:Feeding:mock:dirD(:\d)?$/.test(String(r)) && window.__fdx && window.__fdx.stg && window.__fdx.stg() === 2) h = readyStage(h);
+    if (/^chg:Feeding:mock:z_start$/.test(String(r)) && !/data-fd-choke/.test(h)) h = h.replace(/(<p class="[^"]*">[^<]*Milk is still (?:his|her|their) main food[^<]*<\/p>)/, `<div class="hub-list fd-plist" style="margin:4px 0 14px"><button class="hub-row fd-prow" data-fd-choke onclick="${go('z_gag')}"><span class="fd-thumb"><img src="assets/feeding/choke-chest.jpg?v=3" alt="" loading="lazy"></span><span class="hub-row-copy"><b>${F('Choking first aid, step by step')}</b><small>${F('Learn it before the first bite')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button></div>$1`);
     return h;
   };
 

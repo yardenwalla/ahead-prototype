@@ -423,3 +423,5 @@
 #main .fb-al-grid .fb-al-t.is-on span{box-shadow:none}
 #main .fb-al-card.is-steps .fb-al-then{background:none;padding:12px 0 2px;margin:0;color:#6b6472;font-size:14.5px}
 #main .fb-al-grid .fb-al-t.is-on{outline:2.5px solid #9b4766;outline-offset:-1px}
+#main .fb-door1 .fd-thumb{width:96px}
+#main .fb-door1+.fb-tipbox,#main .fb-tipbox+.hub-rough-card{margin-top:12px}
