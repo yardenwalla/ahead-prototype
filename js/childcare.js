@@ -841,12 +841,12 @@
     const miss = mustMissing(c);
     if (c.saved && !miss.length) {
       // Preview: exactly what the caregiver gets.
-      // Dec 1 (Yarden's mockup): a plain heading, so the card itself is the first thing that stands out.
-      return `<div class="quiet-category hub-page hub-detail" data-overview="${CAT}" data-ss="1" data-cc-page="card" style="${yearTheme(CAT)}">${detailPageTop(CAT)}<header class="cc-pvhead"><h1>${F('Preview for a caregiver')}</h1><p>${F('This is exactly what they’ll get.')}</p></header>`
-        + `<div class="cc-preview">${window.aheadCareCard ? aheadCareCard(cardData(), true) : ''}</div>`
+      // Preview: exactly what the caregiver gets (Yarden kept the header card; Send has a share icon).
+      return sub('card', 'Care card', 'Preview for a caregiver', 'This is exactly what they’ll get.',
+        `<div class="cc-preview">${window.aheadCareCard ? aheadCareCard(cardData(), true) : ''}</div>`
         + `<button class="hub-button cc-next2 cc-send" onclick="ccShare()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>${F('Send the card')}</button>` + `<p class="cc-done" id="ccDone" hidden></p>`
         + `<button class="hub-link cc-quizlink" onclick="ccCardMode('edit')">${F('Back to editing')}</button>`
-        + `<p class="cc-privacy">${F('It sends as a link that opens this card. Anyone with the link can open it, so send it only to people caring for {o}.')}</p></div>`;
+        + `<p class="cc-privacy">${F('It sends as a link that opens this card. Anyone with the link can open it, so send it only to people caring for {o}.')}</p>`, 'notepad');
     }
     // Dec 1 (Yarden's mockup): the essentials in one card, each a row with its icon, its answer and a check once it's in.
     // Then the helpful extras as rows with a photo, each opening its own page. Preview turns on once the essentials are in.
