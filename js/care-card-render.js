@@ -95,11 +95,11 @@ window.aheadCareCard = function (d, inApp) {
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
   if (backups.length) h += `<section class="cd2 is-call"><header>${svg('nurse')}<b>${parPh ? 'Other people to call' : 'Who to call'}</b></header>${backups.map(([nm, ph, role]) => `<div class="ct"><span><b>${esc(nm)}</b>${role ? ` (${role})` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
-  // Dec 1 (Yarden): the bunny is the bookend on every card, just above safe sleep.
-  h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
+  // Dec 1 (Yarden): the bunny is the bookend on every card, after safe sleep.
+  h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
   // Dec 1 (Yarden): nothing under safe sleep but one small line. 911 moves up, under the parent's number.
   if (!inApp) h += `<p class="made">Made with <a href="https://yardenwalla.github.io/ahead-prototype/">ahead<span>.</span></a></p>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
@@ -358,7 +358,7 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .welcome.w-min{font-size:24px!important}
 :is(#main,body) .acc2 .algnone{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:14px;color:var(--soft)}
 :is(#main,body) .acc2 .algnone svg{width:18px;height:18px;color:#5f7330}
-:is(#main,body) .acc2 .deco{width:64%!important;height:auto!important;object-fit:contain!important;margin:6px 0 -2px 0!important;border-radius:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);mask-composite:intersect}
+:is(#main,body) .acc2 .deco{width:64%!important;height:auto!important;object-fit:contain!important;margin:12px 0 -2px 0!important;border-radius:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);mask-composite:intersect}
 :is(#main,body) .acc2 .solo{position:relative;margin-top:8px;padding:0 2px}
 :is(#main,body) .acc2 .solo .col{text-align:left;padding:0}
 :is(#main,body) .acc2 .solo .col small{font-size:13px}
