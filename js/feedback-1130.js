@@ -483,7 +483,7 @@
       why: 'Iron-rich, soft, and easy to make ahead.',
       need: ['½ lb ground beef', '½ cup grated zucchini, squeezed dry', '1 egg', '2 tablespoons quick oats'],
       pics: ['rs-meatballs-1', 'rs-meatballs-2', 'rc-meatballs'],
-      how: ['Heat the oven to 400°F. Mix the beef, zucchini, egg and oats with your hands.', 'Roll into small balls on a lined tray. Bake at 400°F for 15–20 minutes, until no pink is left inside.', 'Cool, then squash each one flat or cut it into quarters.'],
+      how: ['Heat the oven to 400°F. Mix the beef, zucchini, egg and oats with your hands.', 'Roll into small balls on a lined tray. Bake at 400°F for 15–20 minutes, until no pink is left inside (160°F if you have a thermometer).', 'Cool, then squash each one flat or cut it into quarters.'],
       serve: 'Squashed flat or quartered, so nothing round is left.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'pasta', m: 'm', al: ['wheat'], uses: ['pasta', 'carrot', 'tomato'], n: 'Hidden veggie pasta', pic: 'rc-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
       why: 'A family meal {s} can share.',
@@ -537,13 +537,13 @@
       why: 'Dark-meat chicken cooked until it falls apart. Dinner for everyone.',
       need: ['1 lb boneless chicken thighs', '2 carrots, chopped', '2 potatoes, chopped', '1 cup water or no-salt-added broth'],
       pics: ['rs-stew-1', 'rs-stew-2', 'rs-stew-3'],
-      how: ['Put everything in a slow cooker. Cook on low for 6 hours, until the chicken falls apart.', 'Take out {p} portion before you add salt, and shred the chicken finely.', 'Mash the veg, or cut it into small soft pieces.'],
+      how: ['Put everything in a slow cooker. Cook on low for 6 hours, until the chicken falls apart (165°F if you have a thermometer).', 'Take out {p} portion before you add salt, and shred the chicken finely.', 'Mash the veg, or cut it into small soft pieces.'],
       serve: 'Shredded and mashed at 9 months, small pieces from 12.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'cottagepie', m: 'm', al: ['dairy'], uses: ['beef', 'carrot', 'potato', 'lentils'], n: 'Mini cottage pie', pic: 'rc-cottagepie', from: 9, time: '40 min', makes: 'Serves the family',
       why: 'Iron-rich and soft all the way through. Lentils work instead of beef.',
       need: ['½ lb ground beef, or 1 cup cooked lentils', '1 carrot, finely diced', '2 potatoes, boiled and mashed with a little milk', '2 tablespoons no-salt tomato sauce'],
       pics: ['rs-cottagepie-1', 'rs-cottagepie-2', 'rc-cottagepie'],
-      how: ['Heat the oven to 400°F. Cook the beef in fine crumbles until no pink is left. Add the carrot, tomato sauce and a splash of water, and simmer 10 minutes.', 'Spoon into a dish and top with the mashed potato. Bake at 400°F for 15 minutes.', 'Cool, and serve by the spoonful.'],
+      how: ['Heat the oven to 400°F. Cook the beef in fine crumbles until no pink is left (160°F if you have a thermometer). Add the carrot, tomato sauce and a splash of water, and simmer 10 minutes.', 'Spoon into a dish and top with the mashed potato. Bake at 400°F for 15 minutes.', 'Cool, and serve by the spoonful.'],
       serve: 'Spoonfuls at 9 months, or let {o} scoop with {p} hands.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'muffins', m: 's', al: ['tree nuts', 'egg'], uses: ['banana', 'nutbutter', 'oatmeal'], n: 'Banana almond muffins', pic: 'rc-muffins', from: 6, time: '30 min', makes: 'Makes 12 mini',
       why: 'Sweet from the banana alone, and a way to keep tree nuts in.',
@@ -594,6 +594,9 @@
     play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5-3.2z" fill="currentColor"/></svg>',
     box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 10h14M9 6.5v1M9 13.5v2"/></svg>',
     heat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-2 1-3 1.5-4 .5 1.5 1.5 2 2.5 2-.5-3 0-5 0-7z"/></svg>',
+    oven: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 8.5h17"/><rect x="7" y="11.5" width="10" height="6" rx="1"/><path d="M7 6h.01M10 6h.01"/></svg>',
+    drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.5 4.2 5.5 7.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-3 2-6.3 5.5-10.5z"/></svg>',
+    snow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -648,10 +651,12 @@
     const keep = r.keep.replace(/\.$/, '').split(/, /).map((s, i) => i ? s.charAt(0).toUpperCase() + s.slice(1) : s);
     return page(`<header class="fb-rp-head"><figure>${img(r.pic, r.n)}</figure><h1>${F(r.n)}</h1><p class="fb-rp-meta">${I.clock}<span>${F(r.time)}</span><span class="fb-rp-bar"></span>${I.fork}<span>${F(r.makes)}</span></p></header>`,
       `<section class="fb-rp-serve"><span class="fb-rp-sph"><img src="assets/feeding/rv-${r.id}.jpg?v=1" alt="" loading="lazy"></span><div><b>${F(forLine)}</b><p>${F(serveTxt)}</p><p class="fb-rp-band">${F(r.serve)}</p></div></section>`
-      + (al ? `<p class="fb-rp-al">${I.link}<span>${F(al)}</span></p>` : '')
+      + ((al || /freezer/i.test(r.keep)) ? `<p class="fb-rp-tags">${al ? `<span>${I.drop}${F(al)}</span>` : ''}${/freezer/i.test(r.keep) ? `<span>${I.snow}${F('Freezer friendly')}</span>` : ''}</p>` : '')
       + h2('Ingredients') + `<div class="fb-rp-ing" style="--n:${ing.length === 4 || ing.length < 3 ? 2 : 3}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
-      + h2('Steps') + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${F(t)}</span></li>`).join('')}</ol>`
-      + `<div class="fb-rp-cta"><button class="fb-rp-cook" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button><p class="fb-rp-keep">${I.box}<span>${keep.map(F).join(' ·<br>')}</span></p></div>`, 'fb-recipe fb-rp');
+      // Dec 1 (Yarden): each step has its short title to skim and the full instruction under it, so the page works without Cook with me.
+      + `<div class="fb-rp-sh">${h2('Steps')}<button class="fb-rp-cookpill" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button></div>`
+      + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span><b>${F((RX[r.id] && RX[r.id].t[i]) || '')}</b>${F(t)}</span></li>`).join('')}</ol>`
+      + `<p class="fb-rp-store">${I.box}<span><b>${F('Store:')}</b> ${keep.map(F).join(' · ')}</span></p>`, 'fb-recipe fb-rp');
   }
   // Cook with me: one step at a time, with its photo, what goes in, and what's next.
   const cookAt = {};
@@ -662,12 +667,12 @@
     const chips = (x.use[n] || []).map(i => ing[i]).filter(Boolean);
     // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
     const facts = t => { const out = []; const tm = String(t).match(/(\d+(?:–\d+)?)\s*(minutes?|hours?)( a side)?/); if (tm) out.push([I.clock, `${tm[1]} ${tm[2].startsWith('h') ? (tm[1] === '1' ? 'hour' : 'hours') : 'min'}${tm[3] || ''}`]);
-      const deg = String(t).match(/(\d{3})°F/); if (deg) out.push([I.heat, `Oven ${deg[1]}°F`]); else { const h = String(t).match(/on (medium-low|medium|low)(?! for)/); if (h) out.push([I.heat, `${h[1].charAt(0).toUpperCase() + h[1].slice(1)} heat`]); }
+      const deg = String(t).match(/(\d{3})°F/); if (deg) out.push([I.oven, `Oven ${deg[1]}°F`]); else { const h = String(t).match(/on (medium-low|medium|low)(?! for)/); if (h) out.push([I.heat, `${h[1].charAt(0).toUpperCase() + h[1].slice(1)} heat`]); }
       return out; };
     const fx = facts(r.how[n]);
     const up = last
       ? `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pic, '')}</span><div><em>${F('Then serve')}</em><b>${F(r.serve)}</b><small>${F(r.keep)}</small></div></div>`
-      : `<button class="fb-ck-up" onclick="fbCookGo(1)"><span class="fb-ck-uph">${img(r.pics[n + 1] || r.pic, '')}</span><div><em>${F(`Up next · Step ${n + 2}`)}</em><b>${F(title(n + 1))}</b></div></button>`;
+      : '';
     return `<div class="fb-cook" data-id="${r.id}" data-n="${n}">
       <div class="fb-ck-top"><button class="fb-ck-x" onclick="back()" aria-label="${esc(F('Close'))}">${I.x}</button><p>${F(`Step ${n + 1} of ${N}`)}</p><span></span></div>
       <div class="fb-ck-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${n + 1}">${r.how.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
@@ -677,7 +682,7 @@
       ${chips.length ? `<p class="fb-ck-chips">${chips.map(c => `<span>${ingImg(c.k)}<b>${F(c.q)}</b></span>`).join('<em aria-hidden="true">+</em>')}</p>` : ''}
       <p class="fb-ck-text">${F(r.how[n])}</p>
       <div class="fb-ck-nav"><button class="fb-ck-back" ${n ? '' : 'disabled'} onclick="fbCookGo(-1)" aria-label="${esc(F('Previous step'))}">${I.left}</button>
-      <button class="fb-ck-next" onclick="${last ? 'back()' : 'fbCookGo(1)'}"><span>${F(last ? 'Done' : 'Next step')}</span>${I.right}</button></div>
+      <button class="fb-ck-next" onclick="${last ? 'back()' : 'fbCookGo(1)'}">${last ? `<span>${F('Done')}</span>` : `<span class="fb-ck-n2"><small>${F(`Next · Step ${n + 2}`)}</small><b>${F(title(n + 1))}</b></span>`}${I.right}</button></div>
       ${up}</div>`;
   }
   function cookPage(id) {
