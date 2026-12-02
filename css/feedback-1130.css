@@ -570,3 +570,14 @@
 #main .oa-th2 .oa-tchips i{flex:none;white-space:nowrap;padding:5px 11px;font-size:13px}
 #main .oa-tlist .oa-th2 button.oa-tedit{grid-row:1;grid-column:3;align-self:center;background:none;padding:6px 2px;font-size:14px;color:#8a4b2c;text-decoration:underline;text-underline-offset:3px}
 #main .oa-tlist .oa-th2 button.oa-tedit svg{display:none}
+/* Dec 1 (Yarden): care card must-haves first; preview only once they're in */
+#main .cc-req{border:1.5px solid #e8d7a8}
+#main .cc-req-head{display:flex;align-items:center;gap:12px;padding:16px 16px 4px}
+#main .cc-req-head > span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fdf3d6}
+#main .cc-req-head > span svg{width:24px;height:24px}
+#main .cc-req-head > div{flex:1;min-width:0}
+#main .cc-req-head b{display:block;font-size:17px;color:#2b2733}
+#main .cc-req-head small{display:block;font-size:13.5px;color:#6b6472;margin-top:2px;line-height:1.35}
+#main .cc-req-head em{flex:none;font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fdf3d6;color:#7a5a12}
+#main .cc-req-head em.is-done{background:#e6f1e1;color:#3f6a2a}
+#main .cc-next2.is-off,#main .cc-next2:disabled{opacity:.45;cursor:not-allowed}

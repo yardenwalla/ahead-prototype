@@ -57,7 +57,8 @@ window.aheadCareCard = function (d, inApp) {
   (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => backups.push([nm || 'Backup', ph, '']));
   if (d.doc && (d.doc[0] || d.doc[1])) backups.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1], d.doc[0] ? 'Pediatrician' : '']);
   const alg = d.allergy && !/^none/i.test(d.allergy) ? esc(d.allergy) : '';
-  const napsTxt = d.naps ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'} a day` : '';
+  const noNaps = /^No set naps/i.test(d.naps || '');
+  const napsTxt = !d.naps ? '' : noNaps ? 'No set nap times yet' : `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'} a day`;
   const bedTxt = d.bed ? esc(nb(String(d.bed).replace(/:00 /, ' '))) : '';
   const dress = (d.dress || []).map(x => esc(x)), times = (d.times || []).map(t => esc(nb(t))), asleep = (d.asleep || []).map(x => esc(String(x).toLowerCase()));
   const likes = sol && d.likes ? esc(d.likes) : '';
@@ -87,7 +88,7 @@ window.aheadCareCard = function (d, inApp) {
   }
   if (sleepLines.length && sleepTile) h += `<div class="mts n1"><section class="mt is-sleep"><img src="${A}moon.png?v=3" alt=""><b>Sleep</b><span>${sleepLines.join('<br>')}</span></section></div>`;
   else {
-    const sx = [d.naps && col('Naps', `${esc(d.naps)} a day`), bedTxt && col('Bedtime', bedTxt), dress.length && col('Sleeps in', dress[0], dress.slice(1).join(', '))];
+    const sx = [d.naps && col('Naps', noNaps ? 'No set times' : `${esc(d.naps)} a day`), bedTxt && col('Bedtime', bedTxt), dress.length && col('Sleeps in', dress[0], dress.slice(1).join(', '))];
     const sr = line('bed', 'Nap times', times.join(', ')) + line('moon', 'Settles with', sentence(asleep));
     if (sx.some(Boolean) || sr) h += `<section class="cd2 is-sleep"><span class="stars" aria-hidden="true">✦ ✦</span><header>${svg('moon')}<b>Sleep</b></header>${facts(sx)}${sr}</section>`;
   }

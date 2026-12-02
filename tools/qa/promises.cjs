@@ -176,10 +176,20 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 //     people you send it to could see it. Anyone with the link can open it, so the page must say so, not promise privacy.
 {
   const a = family(4);
-  a.run(`localStorage.setItem('ahead-carecard', JSON.stringify({ milk: 'Formula', saved: true }))`);
+  // Dec 1: a card only opens to its preview once the must-haves are in (phone, milk, naps, allergies).
+  a.run(`localStorage.setItem('ahead-carecard', JSON.stringify({ milk: 'Formula', pPhone: '650-555-0101', naps: '2', allergy: 'None known', saved: true }))`);
   const t = text(open(a, 'chg:Childcare:d:card'));
   check(!/Only people you send it to/.test(t), 'The care card makes no privacy promise it can’t keep');
   check(/Anyone with the link can open it/.test(t), 'The care card says plainly who can open the link');
+}
+
+// 15. Dec 1 (Yarden): a care card can't be previewed or sent until it has the four must-haves.
+{
+  const a = family(4);
+  a.run(`localStorage.setItem('ahead-carecard', JSON.stringify({ milk: 'Formula', saved: true }))`);
+  const h = open(a, 'chg:Childcare:d:card');
+  check(/id="ccPrevBtn"[^>]*disabled/.test(h) && !/Send the card/.test(h), 'A care card missing the must-haves stays in editing, with Preview turned off');
+  check(/Still needed: your phone, naps, allergies/.test(text(h)), 'The care card says which must-haves are still needed');
 }
 
 console.log(`Promise checks: ${checks} passed`);

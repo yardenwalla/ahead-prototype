@@ -32,6 +32,9 @@ def scen(i):
   if r()<.3: c['c1Phone']='650-555-0122'
   if r()<.2: c['docName']=random.choice(['Lee','Dr. Patel']); c['docPhone']='650-555-0199'
   if r()<.25: c['day']=random.sample([{'t':'07:00','what':'Bottle'},{'t':'09:30','what':'Nap'},{'t':'12:00','what':'Lunch'},{'t':'18:30','what':'Bath and book'}],random.choice([1,2,4]))
+  # Dec 1: a card exists only once the must-haves are in.
+  c.setdefault('pPhone','650-555-0101'); c.setdefault('milk',random.choice(['Breast milk','Formula','Both'])); c.setdefault('naps',random.choice(['1','2','3','No set naps yet'])); c.setdefault('allergy','None known')
+  if c.get('allergy')=='Yes' and not c.get('allergyText'): c['allergyText']='Peanuts'
   return age,c
 async def main():
   out=[]

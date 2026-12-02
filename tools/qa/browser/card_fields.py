@@ -29,6 +29,8 @@ async def main():
       if 'napTimes' in ks and 'naps' not in ks: ks=ks+['naps']
       if 'oz' in ks and 'milk' not in ks: ks=ks+['milk']
       c={k:FIELDS[k][0] for k in ks}; c['saved']=True
+      # Dec 1: a card exists only once the must-haves are in (phone, milk, naps, allergies).
+      c.setdefault('pPhone','650-555-0101'); c.setdefault('milk','Formula'); c.setdefault('naps','2'); c.setdefault('allergy','None known')
       await pg.evaluate("([p,c])=>{localStorage.clear();localStorage.setItem('ahead-v2-profile',JSON.stringify(p));localStorage.setItem('ahead-carecard',JSON.stringify(c))}",[profile(8,'Formula','','he','Finley',0),c])
       await pg.reload(); await pg.wait_for_timeout(250); await pg.evaluate(opener('chg:Childcare:d:card')); await pg.wait_for_timeout(250)
       txt=await pg.evaluate("(document.querySelector('.acc2')||{}).innerText||''")
