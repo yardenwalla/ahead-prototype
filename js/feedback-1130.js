@@ -660,7 +660,11 @@
     let depth = 0, j = i;
     const re = /<\/?div\b[^>]*>/g; re.lastIndex = i; let m;
     while ((m = re.exec(html))) { depth += m[0][1] === '/' ? -1 : 1; if (depth === 0) { j = m.index + m[0].length; break; } }
-    return html.slice(0, j) + doors + html.slice(j);
+    // Dec 1 (Yarden): Common allergens moves out of Right now to the bottom of Food ideas, as a full-width row.
+    let head = html.slice(0, j), al = '';
+    const mA = new RegExp(`<button class="hub-row fd-prow"[^>]*>(?:(?!</button>)[\\s\\S])*?${F('Common allergens')}(?:(?!</button>)[\\s\\S])*?</button>`).exec(head);
+    if (mA) { al = mA[0]; head = head.replace(al, ''); }
+    return head + doors + (al ? `<div class="hub-list fd-plist fb-al-door">${al}</div>` : '') + html.slice(j);
   }
 
   /* ---------- iron drops, said plainly ---------- */

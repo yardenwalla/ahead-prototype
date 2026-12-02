@@ -69,8 +69,8 @@ window.aheadCareCard = function (d, inApp) {
 
   if (tier === 'min') {
     const t = [];
-    if (milkName) t.push(`<section class="mt is-feed"><img src="${A}bottle.jpg?v=1" alt=""><b>Feeding</b><span>${milkName}${hrs ? `, every ${esc(hrs)}` : ''}</span></section>`);
-    if (napsTxt || bedTxt) t.push(`<section class="mt is-sleep"><img src="${A}moon.jpg?v=1" alt=""><b>Sleep</b><span>${napsTxt ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}<br>a day` : `Bedtime ${bedTxt}`}</span></section>`);
+    if (milkName) t.push(`<section class="mt is-feed"><img src="${A}bottle.png?v=3" alt=""><b>Feeding</b><span>${milkName}${hrs ? `, every ${esc(hrs)}` : ''}</span></section>`);
+    if (napsTxt || bedTxt) t.push(`<section class="mt is-sleep"><img src="${A}moon.png?v=3" alt=""><b>Sleep</b><span>${napsTxt ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}<br>a day` : `Bedtime ${bedTxt}`}</span></section>`);
     if (t.length) h += `<div class="mts n${t.length}">${t.join('')}</div>`;
     if (comf.length) h += `<section class="cd is-help"><header>${svg('heart')}<b>What helps</b></header><p class="cd-p">${esc(cap(sentence(comf)))}.</p></section>`;
   } else {
@@ -79,12 +79,12 @@ window.aheadCareCard = function (d, inApp) {
       ? [milkName && col('Milk', milkName), hrs ? col('Every', esc(hrs)) : d.oz ? col('Per bottle', esc(d.oz)) : sol ? col('Solids', esc(cap(sol.toLowerCase()))) : '']
       : [milkName && col('Milk', milkName, [hrs && `Every ${esc(hrs)}`, d.oz && `${esc(d.oz)} per bottle`].filter(Boolean).join(' · ')), sol && col('Solids', esc(cap(sol.toLowerCase())))];
     const frows = tier === 'det' ? line('heart', 'Likes', sol && d.likes ? esc(d.likes) : '') : '';
-    if (fcols.some(Boolean) || frows) h += `<section class="cd2 is-feed">${tier === 'det' && sol ? `<img class="acc-art" src="${A}bowl.jpg?v=1" alt="">` : ''}<header>${svg(d.milk === 'Breast milk' ? 'nurse' : 'bottle')}<b>Feeding</b></header>${cols(fcols)}${frows}</section>`;
+    if (fcols.some(Boolean) || frows) h += `<section class="cd2 is-feed">${tier === 'det' && sol ? `<img class="acc-art" src="${A}bowl.png?v=3" alt="">` : ''}<header>${svg(d.milk === 'Breast milk' ? 'nurse' : 'bottle')}<b>Feeding</b></header>${cols(fcols)}${frows}</section>`;
     // Sleep
     const scols = [napsTxt && col('Naps', napsTxt), bedTxt && col('Bedtime', bedTxt), tier === 'det' && (d.dress || []).length && col('Sleeps in', esc(d.dress[0]))];
     const srows = tier === 'det' ? line('bed', 'Nap times', (d.times || []).length ? d.times.map(t => esc(nb(t))).join(', ') : '') + line('moon', 'Settles with', (d.asleep || []).length ? esc(d.asleep.join(' and ').toLowerCase()) : '') + line('heart', 'Calms with', comf.length ? esc(sentence(comf)) : '') : '';
     if (scols.some(Boolean) || srows) h += `<section class="cd2 is-sleep"><span class="stars" aria-hidden="true">✦ ✦</span><header>${svg('moon')}<b>Sleep</b></header>${cols(scols)}${srows}</section>`;
-    if (tier === 'typ' && comf.length) h += `<section class="cd2 is-comf"><img class="acc-art" src="${A}rainbow.jpg?v=1" alt=""><header>${svg('heart')}<b>Comforts</b></header><p class="cd-p">${esc(cap(comf.join(', ')))}</p></section>`;
+    if (tier === 'typ' && comf.length) h += `<section class="cd2 is-comf"><img class="acc-art" src="${A}rainbow.png?v=3" alt=""><header>${svg('heart')}<b>Comforts</b></header><p class="cd-p">${esc(cap(comf.join(', ')))}</p></section>`;
   }
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
@@ -286,8 +286,8 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .cd.is-call .cr-who b{display:block;font-size:16px;color:var(--ink)}
 :is(#main,body) .acc2 .cr-ph{flex:none;display:inline-flex;align-items:center;gap:6px;margin:0!important;min-height:0!important;padding:7px 12px;border-radius:999px;background:#fff;color:#3f5a1f;font-weight:700;font-size:14.5px;text-decoration:none}
 :is(#main,body) .acc2 .cr-ph svg{width:16px;height:16px}
-:is(#main,body) .acc2 .welcome.w-min{margin:22px 10px 16px;font:600 28px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
-:is(#main,body) .acc2 .welcome.w-typ{margin:20px 10px 14px;font:500 19px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+:is(#main,body) .acc2 .welcome.w-min{padding:0;background:none;margin:14px 6px 12px;font:600 28px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+:is(#main,body) .acc2 .welcome.w-typ{padding:0;background:none;margin:14px 6px 10px;font:500 19px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
 :is(#main,body) .acc2 .callp{display:flex;align-items:center;gap:10px;margin:12px 0 0!important;min-height:0!important;padding:10px 12px 10px 16px;border-radius:18px;background:#f6f4e3;color:#4b5d22;text-decoration:none}
 :is(#main,body) .acc2 .callp svg{width:22px;height:22px}
 :is(#main,body) .acc2 .callp span{flex:1;font-size:15px;color:var(--ink)}
@@ -298,10 +298,14 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .algp b{color:#8a2a34}
 :is(#main,body) .acc2 .mts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 :is(#main,body) .acc2 .mts.n1{grid-template-columns:1fr}
+:is(#main,body) .acc2 .mts.n1 .mt{display:grid;grid-template-columns:84px 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;text-align:left;padding:16px 20px}
+:is(#main,body) .acc2 .mts.n1 .mt img{grid-row:1/3;margin:0;justify-self:center;height:76px}
+:is(#main,body) .acc2 .mts.n1 .mt b{align-self:end}
+:is(#main,body) .acc2 .mts.n1 .mt span{align-self:start;margin-top:2px}
 :is(#main,body) .acc2 .mt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 20px;border-radius:24px}
 :is(#main,body) .acc2 .mt.is-feed{background:#fbe6e4}
 :is(#main,body) .acc2 .mt.is-sleep{background:#ece8f9}
-:is(#main,body) .acc2 .mt img{width:96px;height:96px;object-fit:cover;margin-bottom:6px}
+:is(#main,body) .acc2 .mt img{width:auto;height:84px;max-width:96px;object-fit:contain;margin:4px 0 8px;filter:drop-shadow(0 6px 8px rgba(120,80,80,.12))}
 :is(#main,body) .acc2 .mt b{font-size:21px;font-weight:750;color:var(--ink)}
 :is(#main,body) .acc2 .mt span{font-size:16px;color:var(--soft);margin-top:4px;line-height:1.3}
 :is(#main,body) .acc2 .cd.is-help{--t:#eef1e1;--ti:#5f7330;margin-top:12px}
@@ -326,7 +330,7 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .ln2{position:relative;display:flex;align-items:flex-start;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(60,50,80,.10);color:var(--ti)}
 :is(#main,body) .acc2 .ln2 svg{width:18px;height:18px;margin-top:1px}
 :is(#main,body) .acc2 .ln2 p{margin:0;font-size:14.5px;line-height:1.35;color:var(--ink)}
-:is(#main,body) .acc2 .acc-art{position:absolute;right:-6px;bottom:-6px;width:84px;height:84px;object-fit:cover;opacity:.95}
+:is(#main,body) .acc2 .acc-art{position:absolute;right:12px;bottom:10px;width:64px;height:auto;object-fit:contain}
 :is(#main,body) .acc2 .cd2.is-feed:has(.acc-art) .ln2 p{padding-right:64px}
 :is(#main,body) .acc2 .cd2.is-comf .cd-p{padding-right:70px}
 :is(#main,body) .acc2 .stars{position:absolute;right:20px;top:14px;color:#e8b93c;font-size:13px;letter-spacing:4px}

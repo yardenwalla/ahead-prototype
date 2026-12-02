@@ -630,9 +630,12 @@
         + `<div class="oa-tg-list">${g.map(([, k, t]) => { const ok = on.includes(k); return `<button class="oa-tg-item${ok ? ' is-on' : ''}" role="checkbox" aria-checked="${ok}" onclick="oaTripTick('${k}')"><span>${F(cnt[k] || TRIP_SHORT[k] || t)}</span><i class="oa-tg-chk" aria-hidden="true">✓</i></button>`; }).join('')}</div></details>`; }).join('');
     const sub = [nn === 7 ? '7+ nights' : nn + (nn === 1 ? ' night' : ' nights'), mode === 'fly' ? 'Flying' : 'Driving', ab && 'Going abroad', beach && 'Pool or beach'].filter(Boolean).join(' · ');
     const listCard = `<section class="oa-tlist"><header><b>${F('Your personalized packing list')}</b><small>${F(sub)}</small></header>${prog}${groups}</section>`;
+    // Dec 1 (Yarden: the header "looks wrong and not designed"): the same peach and packed-bag cut-out as the Trip
+    // packing list card on the Outings page, so tapping the card lands somewhere that looks like it.
+    const head = `<header class="oa-thead2"><div><small>${F('Trip packing list')}</small><h1>${F('Pack for your trip')}</h1><p>${F('Answer three quick questions and get a list made for Maya.')}</p></div><img src="assets/outings/trip-bag-cut.png?v=1" alt=""></header>`;
     return page3('tripbag', 'bag', 'Pack for your trip', 'Let’s get Maya ready for the adventure.', nights + listCard
       + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'))
-      .replace('<header class="oa3-head">', '<header class="oa3-head oa-thead is-plain">');
+      .replace(/<header class="oa3-head">[\s\S]*?<\/header>/, head);
   }
   const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;
   function detail3(id) {
