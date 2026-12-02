@@ -207,7 +207,7 @@
     items.push(['night', one(b0), 'Bedtime', `Between ${rng(b0, b1)}` + (early ? '. An earlier night is fine after short naps' : '')]);
     const chips = [0, ...D.naps.map((_, i) => i + 1)].map(i => `<button aria-pressed="${i === P.ev}" onclick="dzPlan(${v},'ev',${i})">${F(evLabel(i))}</button>`).join('');
     return `<section class="dz-pin"><h2 class="hub-h2">${F('What just ended?')}</h2><div class="dz-sseg is-${D.naps.length + 1}">${chips}</div>`
-      + `<h2 class="hub-h2">${F('At what time?')}</h2><label class="dz-when">${ic('clock', 'Sleep', 1)}<span class="dz-when-v">${one(P.t)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="time" value="${toInput(P.t)}" aria-label="${F('At what time?')}" onchange="dzPlan(${v},'t',this.value)"></label>`
+      + `<h2 class="hub-h2">${F('At what time?')}</h2><label class="dz-when">${ic('clock', 'Sleep', 0)}<span class="dz-when-v">${one(P.t)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="time" value="${toInput(P.t)}" aria-label="${F('At what time?')}" onchange="dzPlan(${v},'t',this.value)"></label>`
       + (P.ev > 0 ? `<h2 class="hub-h2">${F('How long was it?')}</h2><div class="dz-sseg">${[['Under 45 minutes', true], ['About usual', false]].map(([l, on]) => `<button aria-pressed="${P.short === on}" onclick="dzPlan(${v},'short',${on})">${F(l)}</button>`).join('')}</div>` : '')
       + `</section><h2 class="hub-h2">${F('The rest of today')}</h2><section class="dz-tlcard">${tl(items)}</section>`
       + `<div class="sv2-note"><i>${hubArt('eye', 'Sleep')}</i><p><b>${F('Watch {o}, not the clock.')}</b> ${F('Yawning, rubbing eyes or looking away means it’s time, even a little early.')}</p></div>`;

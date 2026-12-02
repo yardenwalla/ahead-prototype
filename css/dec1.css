@@ -236,3 +236,4 @@
 #main .dz-dayroot .sv2-note{margin:0 0 12px}
 #main .dz-dayroot .sv2-note>i svg{width:23px;height:23px}
 #main .dz-tl .dz-k-done i svg,#main .dz-tl .dz-k-done i svg *{stroke:#fff!important}
+#main .dz-dayroot .dz-ic svg,#main .dz-dayroot .dz-ic svg *:not([stroke="none"]){stroke:#5677a6!important}
