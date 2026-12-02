@@ -73,28 +73,25 @@ window.aheadCareCard = function (d, inApp) {
   const facts = xs => { xs = xs.filter(Boolean); return !xs.length ? '' : xs.length === 1 ? `<div class="solo">${xs[0]}</div>` : `<div class="cols n${xs.length}">${xs.join('')}</div>`; };
   const line = (k, label, v) => v ? `<div class="ln2">${svg(k)}<p><b>${label}:</b> ${v}</p></div>` : '';
 
-  h += `<p class="welcome w-${short ? 'min' : 'typ'}">${short ? `Thanks for taking care of <span style="white-space:nowrap">${n}! <span aria-hidden="true">💛</span></span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}${parName && !parPh ? `<small class="sig">From ${parName}</small>` : ''}</p>`;
+  h += `<p class="welcome w-min">Thanks for taking care of <span style="white-space:nowrap">${n}! <span aria-hidden="true">💛</span></span>${parName && !parPh ? `<small class="sig">From ${parName}</small>` : ''}</p>`;
   if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'us'}</span><em>${esc(parPh)}</em></a>`;
   if (parPh || backups.some(x => x[1])) h += `<p class="e911s">In an emergency, call 911 first.</p>`;
   if (alg) h += `<section class="algp"><span class="al-ic">!</span><p>${/^Yes, please ask/i.test(d.allergy) ? `<b>Has an allergy</b> · Ask ${parName || 'us'} before giving anything new.` : `<b>${alg}</b> · Check with ${parName || 'us'} before new foods.`}</p></section>`;
-  else if (d.allergy) h += `<p class="algnone">${svg('shield')}No known allergies or medicines</p>`;
+  else if (d.allergy) h += `<section class="tx is-alg0"><span class="tx-ic">${svg('shield')}</span><div><b>Allergies or medicines</b><p>None known</p></div></section>`;
 
-  // Dec 2 (Yarden: "the preview still doesn't look good"): every section is the same card. A small photo (the same ones
-  // as the form rows) and the title, then label and value rows. No tiles, big stats, stars or rainbows mixed in.
-  const sec = (cls, pic, title, rows) => rows.length ? `<section class="sx ${cls}"><header><img src="${A}row-${pic}.jpg?v=1" alt=""><b>${title}</b></header><div class="sx-rows">${rows.join('')}</div></section>` : '';
-  const r2 = (label, v) => v ? `<div class="sx-r"><small>${label}</small><span>${v}</span></div>` : '';
-  const one = v => v ? `<div class="sx-r is-one"><span>${v}</span></div>` : '';
-  h += sec('is-feed', 'bottle', 'Feeding', [r2(nursing ? 'Feeds' : 'Milk', milkName && cap(milkName)), r2('How often', oftenTxt && cap(oftenTxt)), r2('Per bottle', d.oz && esc(d.oz)), r2('Solids', sol && esc(cap(String(sol).toLowerCase()))), r2('Likes', likes && cap(likes))].filter(Boolean));
-  h += sec('is-sleep', 'blanket', 'Sleep', [r2('Naps', !d.naps ? '' : noNaps ? 'No set times yet' : `${esc(d.naps)} a day`), r2('Nap times', times.join(', ')), r2('Bedtime', bedTxt), r2('Settles with', asleep.length && cap(sentence(asleep))), r2('Sleeps in', dress.length && cap(dress.join(' and ').toLowerCase()))].filter(Boolean));
-  if (comf.length) h += sec('is-comf', 'bunny', 'What helps', [one(esc(cap(sentence(comf))) + '.')]);
+  // Dec 2 (Yarden's care card mockup): every section is the same soft tile. A colored icon, the title, then what to know,
+  // one short line each. Nothing is filled in for the family; empty sections don't show.
+  const tx = (cls, icon, title, lines) => { lines = lines.filter(Boolean); return lines.length ? `<section class="tx ${cls}"><span class="tx-ic">${svg(icon)}</span><div><b>${title}</b>${lines.map(l => `<p>${l}</p>`).join('')}</div></section>` : ''; };
+  h += tx('is-feed', 'bottle', 'Feeding', [milkName && cap(milkName), [oftenTxt && cap(oftenTxt), d.oz && `${esc(d.oz)} a bottle`].filter(Boolean).join(' · '), sol && `Solids: ${esc(String(sol).toLowerCase())}`, likes && `Likes ${likes}`]);
+  h += tx('is-sleep', 'moon', 'Sleep', [napsTxt, times.length && `Naps at ${times.join(', ')}`, bedTxt && `Bedtime ${bedTxt}`, asleep.length && `Settles with ${sentence(asleep)}`, dress.length && `Sleeps in ${dress.join(' and ').toLowerCase().replace(/^sleep sack/, 'a sleep sack')}`]);
+  if (comf.length) h += tx('is-comf', 'heart', 'What helps', [`${esc(cap(sentence(comf)))}.`]);
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
-  if ((d.day || []).length) h += sec('is-day', 'rings', 'Daily routine', d.day.map(([t, w]) => `<div class="sx-r is-time"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`));
-  if (backups.length) h += sec('is-call', 'phone', parPh ? 'Other people to call' : 'Who to call', backups.map(([nm, ph, role]) => `<div class="sx-r is-ct"><span><b>${esc(nm)}</b>${role ? ` · ${role}` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`));
+  if ((d.day || []).length) h += tx('is-day', 'clock', 'Daily routine', d.day.map(([t, w]) => `<em>${big(t)}</em> ${esc(w || '')}`));
+  if (backups.length) h += tx('is-call', 'nurse', parPh ? 'Other people to call' : 'Who to call', backups.map(([nm, ph, role]) => `${esc(nm)}${role ? ` (${role})` : ''}${ph ? ` · <a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}`));
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
-  h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
+  h += `<section class="safe safe2"><div class="safe-t">${svg('bed')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></div><img class="safe-bun" src="${A}bunny.jpg?v=1" alt=""></section>`;
   // Dec 1 (Yarden): the bunny is the bookend on every card, after safe sleep.
-  h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
   // Dec 1 (Yarden): nothing under safe sleep but one small line. 911 moves up, under the parent's number.
   if (!inApp) h += `<p class="made">Made with <a href="https://yardenwalla.github.io/ahead-prototype/">ahead<span>.</span></a></p>`;
   return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
@@ -383,4 +380,23 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .sx-r.is-ct a{font-weight:700;color:var(--sxi);text-decoration:none;white-space:nowrap}
 :is(#main,body) .acc2 .algnone{margin:10px 0 0!important;padding:11px 14px;border-radius:16px;background:#f3f3e4;font-size:14.5px!important}
 :is(#main,body) .acc2 .deco{display:block;width:70%!important;margin:14px auto -2px!important;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent 100%)!important;mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent 100%)!important}
+/* Dec 2: Yarden's mockup tiles */
+:is(#main,body) .acc2 .welcome.w-min{font-size:22px!important;font-weight:750!important;line-height:1.25!important;margin:16px 2px 4px!important}
+:is(#main,body) .acc2 .tx{display:flex;gap:14px;align-items:flex-start;margin-top:10px;padding:14px 16px;border-radius:18px;background:var(--tb)}
+:is(#main,body) .acc2 .tx-ic{flex:none;width:30px;display:grid;place-items:center;color:var(--ti);margin-top:1px}
+:is(#main,body) .acc2 .tx-ic svg{width:28px;height:28px}
+:is(#main,body) .acc2 .tx b{display:block;font-size:17px;font-weight:750;color:var(--ink);margin-bottom:2px}
+:is(#main,body) .acc2 .tx p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}
+:is(#main,body) .acc2 .tx p em{font-style:normal;font-weight:700;color:var(--ti)}
+:is(#main,body) .acc2 .tx a{color:var(--ti);font-weight:700;text-decoration:none;white-space:nowrap}
+:is(#main,body) .acc2 .tx.is-feed{--tb:#fcf2e4;--ti:#a8761c}
+:is(#main,body) .acc2 .tx.is-sleep{--tb:#efebfc;--ti:#5d50b8}
+:is(#main,body) .acc2 .tx.is-comf{--tb:#fdecee;--ti:#c2566c}
+:is(#main,body) .acc2 .tx.is-day{--tb:#fbf6e6;--ti:#8a6d14}
+:is(#main,body) .acc2 .tx.is-call{--tb:#f1f4e4;--ti:#4b6a22}
+:is(#main,body) .acc2 .tx.is-alg0{--tb:#f1f4e4;--ti:#4b6a22}
+:is(#main,body) .acc2 .safe.safe2{display:block;padding:0;overflow:hidden;margin-top:10px;background:#ece8fb}
+:is(#main,body) .acc2 .safe2 .safe-t{display:flex;gap:14px;align-items:flex-start;padding:14px 16px 0}
+:is(#main,body) .acc2 .safe2 .safe-t svg{width:28px;height:28px;color:#5d50b8}
+:is(#main,body) .acc2 .safe2 .safe-bun{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 40%;margin-top:6px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)}
 </style>`;

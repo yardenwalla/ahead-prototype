@@ -748,7 +748,7 @@
     const steps = had
       ? `<div class="fb-al-keep"><span>${CIRCLE_TICK}</span><div><b>${F('Keep it in a few times a week')}</b><small>${F(keep)}</small></div></div>`
       : `<ol class="fb-al-steps">${how().map(([t, d, ph], i) => `<li><span class="fb-al-ph">${img(ph, t)}</span><span><b>${F((i + 1) + '. ' + t)}</b><small>${F(d)}</small></span></li>`).join('')}</ol><p class="fb-al-then">${F('Once introduced, keep it in rotation a few times a week.')}</p>`;
-    const card = (had ? '' : h2('How to start ' + low)) + `<section class="fb-al-card${had ? '' : ' is-steps'}">${had ? `<div class="fb-al-top">${img(pic, n)}<div><em>${F(short)}</em><b>${F(`{S’s} had ${low}`)}</b></div></div>` : ''}${steps}`
+    const card = (had ? '' : h2('How to start ' + low)) + `<section class="fb-al-card${had ? '' : ' is-steps'}">${had ? `<div class="fb-al-top">${img(pic, n)}<div><b>${F(`Maya has had ${low}`)}</b><em>${F(short)}</em></div></div>` : ''}${steps}`
       + (had ? '' : `<button class="fb-al-had" aria-pressed="false" onclick="fbAlHad('${n}')">${CIRCLE_TICK + F('Mark as tried')}</button>`)
       + `<div class="fb-al-links"><button class="fb-inlink" onclick="${go('serve-' + food)}">${F('See how to serve ' + (food === 'nutbutter' ? 'nut butter' : FOODS.find(x => x.id === food).n.toLowerCase()))} ›</button>${had ? `<button class="fb-al-undo" onclick="fbAlHad('${n}')">${F('Mark as not tried')}</button>` : ''}</div></section>`;
     return `<div id="fb-al">${h2('Choose an allergen')}${progress}${strip}${card}</div>`;

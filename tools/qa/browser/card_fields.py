@@ -9,7 +9,7 @@ FIELDS = {
  'naps': ('2', ['2']), 'napTimes': (['09:30','13:30'], ['9:30']), 'bedtime': ('19:00', ['7']),
  'dress': (['Sleep sack','Footed pajamas'], ['Sleep sack','Footed pajamas']), 'asleep': (['Rocking','White noise'], ['rocking','white noise']),
  'calm': (['Singing','Pacifier'], ['inging','acifier']), 'other': ('Loves the dog', ['oves the dog']),
- 'allergy': ('None known', ['No known allergies']), 'pName': ('Yarden', ['Yarden']), 'pPhone': ('650-555-0101', ['650-555-0101']),
+ 'allergy': ('None known', ['None known']), 'pName': ('Yarden', ['Yarden']), 'pPhone': ('650-555-0101', ['650-555-0101']),
  'c1Name': ('Grandma', ['Grandma']), 'c1Phone': ('650-555-0122', ['650-555-0122']), 'docName': ('Lee', ['Dr. Lee']),
  'day': ([{'t':'07:00','what':'Bottle'}], ['Bottle']),
 }

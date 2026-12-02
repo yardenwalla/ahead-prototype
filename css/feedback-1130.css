@@ -839,3 +839,16 @@
 #main .fb-ck-chips b{overflow:hidden;text-overflow:ellipsis}
 #main .fd-callout.fb-keepbox{margin-top:20px}
 #main .fb-has-keep .fb-al-then{display:none}
+/* Dec 2: tried allergen reads "Ari has had sesame", with how it was served under it */
+#main .fb-al-top b{margin-top:0}
+#main .fb-al-top em{text-transform:none;letter-spacing:0;font-weight:500;font-size:14.5px;color:#6b6573;margin-top:2px}
+/* Dec 2 (Yarden): Cook with me ingredients in one row (swipe for more); a smaller Next button */
+#main .fb-ck-chips{flex-wrap:nowrap!important;overflow-x:auto;margin-right:-20px!important;padding-right:20px!important;-webkit-overflow-scrolling:touch}
+#main .fb-ck-chips span{padding:4px 12px 4px 4px}
+#main .fb-ck-chips img{width:26px;height:26px}
+#main .fb-ck-chips b{font-size:14px}
+#main .fb-ck-next{height:54px;padding:0 18px 0 20px;gap:10px}
+#main .fb-ck-n2 small{font-size:12px}
+#main .fb-ck-n2 b{font-size:15.5px}
+#main .fb-ck-back{height:54px;width:54px;border-radius:14px}
+#main .fb-ck-next svg,#main .fb-ck-back svg{width:20px;height:20px}
