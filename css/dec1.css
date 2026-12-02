@@ -77,7 +77,6 @@
 
 /* ---- Feeding: the row under the glance tiles ---- */
 #main .dz-milkrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:13px 2px 2px;border-top:1px solid var(--line,#ebe5e0)}
-#main .dz-milkrow>span:first-child{width:24px;height:24px;flex:none}#main .dz-milkrow svg{width:24px;height:24px}
 #main .dz-milkrow b{flex:1;font-size:15.5px;font-weight:600;color:#884866}
 
 /* ---- Feeding: milk check ---- */
@@ -130,8 +129,6 @@
 #main .dz-ex-key .is-awake{background:#f3e5c6}#main .dz-ex-key .is-nap{background:#a99bd6}#main .dz-ex-key .is-night{background:#6b5e98}
 #main .dz-ex-rows{margin-top:8px}
 #main .dz-ex-rows>div,#main .dz-rest-row{display:flex;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line,#eee8e3)}
-#main .dz-ex-rows span:first-child,#main .dz-rest-row>span:first-child{width:28px;height:28px;flex:none}
-#main .dz-ex-rows svg,#main .dz-rest-row svg{width:28px;height:28px}
 #main .dz-ex-rows b,#main .dz-rest-row b{display:block;font-size:16px;font-weight:650}
 #main .dz-ex-rows small,#main .dz-rest-row small{display:block;font-size:14px;color:var(--ink-2,#5c5866);margin-top:1px}
 #main .dz-diff{background:#e9ecfa;border-radius:22px;padding:18px 16px 16px;margin:16px 0 6px}
@@ -143,7 +140,6 @@
 #main .dz-rest{background:#e9ecfa}
 #main .dz-where h3,#main .dz-rest h3{margin:0 0 10px;font-size:17px}
 #main .dz-where-now{display:flex;align-items:center;gap:12px;background:#e9ecfa;border-radius:16px;padding:12px 14px}
-#main .dz-where-now>span:first-child{width:28px;height:28px;flex:none}#main .dz-where-now svg{width:28px;height:28px}
 #main .dz-where-now>span:nth-child(2){flex:1}
 #main .dz-where-now b{display:block;font-size:16px}#main .dz-where-now small{display:block;font-size:14px;color:var(--ink-2,#55505c)}
 #main .dz-where-now button,#main .dz-where-edit button{all:unset;cursor:pointer;color:#52618f;font-weight:650;font-size:15px;padding:6px 4px}
@@ -172,3 +168,29 @@
 #main .dz-tip b{color:#5b4e8f}
 #main .dvy-connect{margin:22px 0 18px}
 #main .dvy-connect .hub-h2{margin:0 2px 12px}
+
+/* Dec 1, design-system pass: item icons are 42px rounded squares (13px corners) on the guide's pale, outline icon in its ink;
+   cards and tiles 20px corners (14 inside a card); row/tile titles 15.5px; labels 12.5px sentence case. */
+#main .dz-ic{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center}
+#main .dz-ic svg{width:23px;height:23px}
+#main .dz-mq-row{gap:13px;align-items:center}
+#main .dz-mq-copy b{font-size:15.5px;margin:0 0 6px}
+#main .dz-mq,#main .dz-verdict,#main .dz-glance,#main .dz-today,#main .dz-ex,#main .dz-where,#main .dz-rest,#main .dz-change,#main .dz-diff,#main .dz-sign,#main .dz-book,#main .dvy-area,#main .dvy-idea{border-radius:20px}
+#main .dz-start{border-radius:20px}
+#main .dz-start .dz-sign{border-radius:14px}
+#main .dz-start h2{font-size:17px}
+#main .dz-sign b,#main .dz-book b,#main .dvy-area-copy b,#main .dvy-idea-copy b,#main .dz-today b,#main .dz-ex-rows b,#main .dz-rest-row b,#main .dz-where-now b,#main .dz-glance b{font-size:15.5px}
+#main .dz-diff>b,#main .dz-where h3,#main .dz-rest h3{font-size:17px}
+#main .dvy-idea-pic{border-radius:14px}
+#main .dvy-idea-copy small{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
+#main .dz-glance>div{display:flex;gap:13px;align-items:center;padding:11px 14px}
+#main .dz-g-copy{flex:1;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#main .dz-g-copy small{text-align:right}
+#main .dz-ex-rows>div,#main .dz-rest-row{gap:13px;padding:9px 0}
+#main .dz-where-now{gap:13px}
+#main .dz-milkrow{gap:13px}
+#main .dz-milkrow b{font-size:15.5px}
+#main .dz-where-now .dz-ic,#main .dz-rest .dz-ic{background:#fff!important}
+#main .dz-page .hub-note{margin:12px 2px 0}
+#main .dvy-area .hub-chev{display:none}
+#main .dvy-area-copy{padding-right:10px}

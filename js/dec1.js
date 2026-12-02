@@ -6,7 +6,7 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const frame = (cat, ctx, title, lead, inner, art) => `<div class="quiet-category hub-page hub-detail dz-page" data-overview="${cat}" data-ss="1" style="${yearTheme(cat)};--ss-bg:${pal(cat).pale};--ss-ink:${pal(cat).ink}">${detailPageTop(cat)}`
     + `<div class="hub-detail-head dev-area-head ss-head" style="--area:${pal(cat).pale};--area-ink:${pal(cat).ink}">${art || `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('book', cat)}</span>`}${ctx ? `<p class="hub-context">${F(ctx)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>${inner}</div>`;
-  const tip = (t, lead) => `<div class="dz-tip"><span aria-hidden="true">${hubArt('idea', 'Development')}</span><p>${lead ? `<b>${F(lead)}</b> ` : ''}${F(t)}</p></div>`;
+  const ic = (name, cat) => `<span class="dz-ic" style="background:${pal(cat).pale}" aria-hidden="true">${hubArt(name, cat)}</span>`;
 
   /* ---------------- Baby signs ---------------- */
   // ASL signs, each with an everyday picture of the word and a real person signing it (Sign 'n Grow, an ASL interpreter's
@@ -59,8 +59,8 @@
       + `<section class="dz-signs" data-g="all"><h2 class="hub-h2">${F('More signs')}</h2><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
       + `<div class="dz-chips" role="group" aria-label="${F('Sign groups')}">${GROUPS.map(([g, l]) => `<button data-g="${g}" aria-pressed="${g === 'all'}" onclick="dzSignFilter(this,'${g}')">${F(l)}</button>`).join('')}</div>`
       + `<div class="dz-grid">${Object.keys(SIGNS).map(k => signTile(k, true)).join('')}</div><p class="dz-none" hidden>${F('No sign with that name yet.')}</p></section>`
-      + H().qa([['When will {s} sign back?', 'Around 8–12 months', (typeof earlyBday === 'function' && earlyBday() ? 'Babies born early often sign back a bit later. ' : '') + 'Signing won’t slow down {p} talking.']])
-      + `<h2 class="hub-h2">${F('What helps')}</h2>` + hubIconSteps([['chat', 'Say it as you sign', '“More?”'], ['clock', 'Use it daily', 'At the same moments'], ['heart', 'Cheer {p} version', 'Even if it looks different']], 'Development', F('Say the word as you sign it, use the same moments every day, and cheer the baby’s version.'), false)
+      + H().list('What to expect', [H().row({ icon: 'calendar', cat: 'Development', title: 'Signing back: around 8–12 months', sub: (typeof earlyBday === 'function' && earlyBday() ? 'Often a little later for babies born early. ' : '') + 'Signing won’t slow down {p} talking' })])
+      + H().list('What helps', [H().row({ icon: 'chat', cat: 'Development', title: 'Say the word as you sign', sub: '“More?” while you sign more' }), H().row({ icon: 'clock', cat: 'Development', title: 'Use it at the same moments', sub: 'Every meal, every bath' }), H().row({ icon: 'heart', cat: 'Development', title: 'Cheer {p} version', sub: 'Even if it looks different from yours' })])
       + `<p class="hub-embed-credit">${F('Sign videos from Sign ’n Grow, by an ASL interpreter.')}</p>`;
     return frame('Development', 'Baby signs', 'Give little hands a way to talk', 'Simple signs let {o} tell you what {s} {want|wants}, before the words come.', inner, `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span>`);
   }
@@ -71,7 +71,7 @@
     const inner = `<figure class="dz-video"><button class="hub-embed-poster dz-poster" data-yt="${s.yt}" onclick="dzPlaySign(this,'${s.yt}')" aria-label="${esc(F('Play video: the sign for ' + s.w.toLowerCase()))}" style="--thumb:url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)"><span class="hub-embed-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></span><b>${F('Watch the sign')}</b></button></figure>`
       + `<p class="dz-how"><b>${F('How to sign it:')}</b> ${F(s.how)}</p>`
       + `<h2 class="hub-h2">${F('Try it today')}</h2><div class="dz-today">${s.today.map(([img, t, sub]) => `<div class="dz-today-row"><span class="dz-today-pic"><img src="${IMG(img)}" alt=""></span><span><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div>`
-      + tip('Say the word as you sign. No need for {o} to copy you yet.')
+      + H().note('Say the word as you sign. No need for {o} to copy you yet.')
       + `<p class="hub-embed-credit">${F('Video: Sign ’n Grow.')} <a href="https://www.youtube.com/watch?v=${s.yt}" target="_blank" rel="noopener">${F('Open on YouTube ↗')}</a></p>`;
     return frame('Development', 'Baby signs', s.w, s.means, inner, art);
   }
@@ -81,25 +81,25 @@
   const BOOKS = {
     2: { t: 'Your voice is the best part of any book', lead: '{S} can’t follow a story yet. Bold pictures and your voice hold {p} attention.',
       k: [['toy-cards', 'High-contrast', 'Bold, simple pictures'], ['book-rhymes', 'Rhymes and lullabies', 'Words you can sing'], ['toy-crinkle', 'Soft cloth books', 'Easy to hold close']],
-      try: 'Hold the book about 8–12 inches from {p} face, in a cuddle or at tummy time.' },
+      try: ['Hold it close', 'About 8–12 inches from {p} face, in a cuddle or at tummy time'] },
     4: { t: 'Books are for touching, too', lead: '{S} may grab, pat and mouth a book. That’s how {s} {explore|explores} it.',
       k: [['toy-crinkle', 'Cloth and crinkle', 'Safe to grab and chew'], ['book-faces', 'Little faces', 'Photos {s} loves to look at'], ['toy-cards', 'High-contrast', 'Still a favorite']],
-      try: 'Let {o} hold and pat the book while you talk about the pictures. A few minutes is plenty.' },
+      try: ['Let {o} hold it', 'Talk about the pictures while {s} {pat|pats} and {mouth|mouths} it'] },
     6: { t: 'Name what {s} {look|looks} at', lead: 'Point to a picture and say its name. Simple words build {p} language.',
       k: [['toy-books', 'Sturdy board books', 'Made for little hands'], ['book-faces', 'Little faces', 'Photos of other babies'], ['toy-crinkle', 'Touch and feel', 'Textures to explore']],
-      try: 'Point to a picture, say its name, and help {o} turn the page.' },
+      try: ['Point and name', 'Say what’s in the picture, then help {o} turn the page'] },
     9: { t: 'Ask, then let {o} point', lead: '“Where’s the dog?” {S} may start to look for it, and soon point.',
       k: [['toy-flap', 'Lift-the-flap', 'A surprise behind each flap'], ['book-words', 'First words', 'One picture per page'], ['book-rhymes', 'Rhymes', 'The same words, again and again']],
-      try: 'Ask “Where’s the ball?” and wait a moment. Point together if {s} {doesn’t|doesn’t} yet.' },
+      try: ['Ask, then wait', '“Where’s the ball?” Point together if {s} {doesn’t|doesn’t} yet'] },
     12: { t: 'Read the same book again and again', lead: 'Repeats help {o} learn words. Let {o} pick the book and turn the pages.',
       k: [['toy-flap', 'Lift-the-flap', 'Flaps {s} can open'], ['book-stories', 'Simple stories', 'Short, with repeats'], ['book-words', 'Point and name', 'Things {s} {know|knows}']],
-      try: 'Let {o} choose the book, and read it as many times as {s} {ask|asks}.' }
+      try: ['Read it again', 'Let {o} pick the book, as many times as {s} {ask|asks}'] }
   };
   function booksPage(ref) {
     const r = BOOKS[ref] ? ref : 6, b = BOOKS[r];
     const inner = `<figure class="dz-hero-photo"><img src="assets/dev/books-hero.jpg?v=1" alt="A parent reading a board book with a smiling baby on her lap"></figure>`
       + `<h2 class="hub-h2">${F('Great books for this age')}</h2><div class="dz-books">${b.k.map(([img, t, sub]) => `<div class="dz-book"><span class="dz-book-pic"><img src="assets/dev/${img}.jpg?v=1" alt=""></span><b>${F(t)}</b><small>${F(sub)}</small></div>`).join('')}</div>`
-      + tip(b.try, 'Try this:')
+      + H().list('Try this', [H().row({ icon: 'book', cat: 'Development', title: b.try[0], sub: b.try[1] })])
       + H().note('Looking away or fussing means “enough for now.” Short and often works best.');
     return frame('Development', 'Books to read together', b.t, b.lead, inner);
   }
@@ -140,17 +140,17 @@
     return yes(2) || ['no', 'No, toss it.', 'Once warmed or at room temperature, breast milk is good for 2 hours.'];
   }
   const GLANCE = {
-    breast: [['clock', 'Counter', 'Up to 4 hours'], ['fridge', 'Fridge', 'Up to 4 days'], ['snow', 'Freezer', 'Best within 6 months, up to 12'], ['drop', 'Thawed', '24 hours in the fridge. Don’t refreeze'], ['bottle', 'Left after a feed', 'Within 2 hours']],
-    formula: [['clock', 'Counter', '2 hours after making it'], ['fridge', 'Fridge', 'Up to 24 hours'], ['bottle', 'Left after a feed', 'Within 1 hour of starting, then toss it']] };
+    breast: [['home', 'Counter', 'Up to 4 hours'], ['fridge', 'Fridge', 'Up to 4 days'], ['snow', 'Freezer', 'Best within 6 months, up to 12'], ['drop', 'Thawed', '24 hours in the fridge. Don’t refreeze'], ['cup', 'Left after a feed', 'Within 2 hours']],
+    formula: [['home', 'Counter', '2 hours after making it'], ['fridge', 'Fridge', 'Up to 24 hours'], ['cup', 'Left after a feed', 'Within 1 hour of starting, then toss it']] };
   function milkBody() {
     const kind = MK.kind, opts = WHERE[kind], cur = opts.find(o => o[0] === MK.where) || opts[0], v = milkVerdict();
     const icon = v[0] === 'ok' ? '<path d="M6 12.5l4 4 8-9"/>' : v[0] === 'no' ? '<path d="M7 7l10 10M17 7 7 17"/>' : '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/>';
-    return `<div class="dz-mq"><label class="dz-mq-row"><span class="dz-mq-ic" aria-hidden="true">${hubArt('fridge', 'Feeding')}</span><span class="dz-mq-copy"><b>${F('Where has it been?')}</b><select onchange="dzMilk('where',this.value)">${opts.map(([k, l]) => `<option value="${k}"${k === cur[0] ? ' selected' : ''}>${F(l)}</option>`).join('')}</select></span></label>`
-      + `<label class="dz-mq-row"><span class="dz-mq-ic" aria-hidden="true">${hubArt('calendar', 'Feeding')}</span><span class="dz-mq-copy"><b>${F(cur[2])}</b><input type="datetime-local" value="${MK.when}" max="${localISO(new Date())}" onchange="dzMilk('when',this.value)"></span></label>`
-      + `<div class="dz-mq-row"><span class="dz-mq-ic" aria-hidden="true">${hubArt('bottle', 'Feeding')}</span><span class="dz-mq-copy"><b>${F('Has {s} already started this bottle?')}</b><span class="dz-yn" role="group">${[['No', false], ['Yes', true]].map(([l, on]) => `<button aria-pressed="${MK.started === on}" onclick="dzMilk('started',${on})">${F(l)}</button>`).join('')}</span></span></div></div>`
+    return `<div class="dz-mq"><label class="dz-mq-row">${ic('thermo', 'Feeding')}<span class="dz-mq-copy"><b>${F('Where has it been?')}</b><select onchange="dzMilk('where',this.value)">${opts.map(([k, l]) => `<option value="${k}"${k === cur[0] ? ' selected' : ''}>${F(l)}</option>`).join('')}</select></span></label>`
+      + `<label class="dz-mq-row">${ic('calendar', 'Feeding')}<span class="dz-mq-copy"><b>${F(cur[2])}</b><input type="datetime-local" value="${MK.when}" max="${localISO(new Date())}" onchange="dzMilk('when',this.value)"></span></label>`
+      + `<div class="dz-mq-row">${ic('clock', 'Feeding')}<span class="dz-mq-copy"><b>${F('Has {s} already started this bottle?')}</b><span class="dz-yn" role="group">${[['No', false], ['Yes', true]].map(([l, on]) => `<button aria-pressed="${MK.started === on}" onclick="dzMilk('started',${on})">${F(l)}</button>`).join('')}</span></span></div></div>`
       + `<div class="dz-verdict is-${v[0]}" role="status"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><p><b>${F(v[1])}</b>${F(v[2])}</p></div>`
-      + `<h2 class="hub-h2">${F('Storage at a glance')}</h2><div class="dz-glance">${GLANCE[kind].map(([i, l, t]) => `<div><span aria-hidden="true">${hubArt(i, 'Feeding')}</span><b>${F(l)}</b><small>${F(t)}</small></div>`).join('')}</div>`
-      + (kind === 'breast' ? `<div class="dz-notes">${famFm() ? `<p><b>${F('Mixed bottle?')}</b> ${F('Treat it like formula: within 1 hour once {s} {start|starts}.')}</p>` : ''}<p><b>${F('Adding to stored milk?')}</b> ${F('Cool the fresh milk in the fridge first.')}</p></div>` : '');
+      + `<h2 class="hub-h2">${F('Storage at a glance')}</h2><div class="dz-glance">${GLANCE[kind].map(([i, l, t]) => `<div>${ic(i, 'Feeding')}<span class="dz-g-copy"><b>${F(l)}</b><small>${F(t)}</small></span></div>`).join('')}</div>`
+      + (kind === 'breast' ? (famFm() ? H().note('Mixed bottle? Treat it like formula: within 1 hour once {s} {start|starts}.') : '') + H().note('Adding to stored milk? Cool the fresh milk in the fridge first.') : '');
   }
   window.dzMilk = (k, val) => {
     if (k === 'kind') { MK.kind = val; MK.where = WHERE[val][1][0]; }
@@ -164,9 +164,9 @@
     if (!MK.when) { const d = new Date(Date.now() - 2 * 36e5); MK.when = localISO(d); }
     const inner = (both ? `<div class="dz-kind" role="group" aria-label="${F('Which milk?')}">${[['breast', 'Breast milk'], ['formula', 'Formula']].map(([k, l]) => `<button data-k="${k}" aria-pressed="${MK.kind === k}" onclick="dzMilk('kind','${k}')">${F(l)}</button>`).join('')}</div>` : '')
       + `<div id="dz-milk">${milkBody()}</div>`
-      + `<h2 class="hub-h2">${F('Warming a bottle')}</h2>` + hubIconSteps([['drop', 'Set it in warm water', br ? 'Or a bottle warmer. Frozen? Thaw it in the fridge first' : 'Or a bottle warmer'], ['bottle', 'Swirl', br ? 'To mix the fat back in' : 'To mix it'], ['hand', 'Test it on your wrist', 'Warm, not hot']], 'Feeding', F('Set it in warm water, swirl, and test it on your wrist.'), true)
-      + `<div class="dz-notes"><p><b>${F('Skip the microwave.')}</b> ${F('It heats unevenly. Cold or room temperature is fine too.')}</p></div>`;
-    return frame('Feeding', 'Bottles', 'Can I still use this milk?', 'Tell us how it was kept for a quick, clear answer.', inner, `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('fridge', 'Feeding')}</span>`);
+      + H().list('Warming a bottle', [H().row({ icon: 'pot', cat: 'Feeding', title: 'Set it in warm water', sub: br ? 'Or a bottle warmer. Frozen? Thaw it in the fridge first' : 'Or a bottle warmer' }), H().row({ icon: 'ring', cat: 'Feeding', title: 'Swirl it', sub: br ? 'To mix the fat back in' : 'To mix it' }), H().row({ icon: 'hand', cat: 'Feeding', title: 'Test it on your wrist', sub: 'Warm, not hot' })])
+      + H().note('Skip the microwave: it heats unevenly. Cold or room-temperature milk is fine too.');
+    return frame('Feeding', 'Bottles', 'Can I still use this milk?', 'Tell us how it was kept for a quick, clear answer.', inner, `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('bottle', 'Feeding')}</span>`);
   }
 
   /* ---------------- Sleep: Example day / Plan today ---------------- */
@@ -189,9 +189,9 @@
     let t = P.t;
     for (let i = P.ev; i < D.naps.length; i++) {
       const [lo, hi] = D.wins[i], start = t + (lo + hi) / 2, end = start + D.len[i];
-      if (i === P.ev) rows.push(['crib', i === D.naps.length - 1 && v === 2 ? 'Catnap' : 'Next nap', `Around ${rng(q(t + lo), q(t + hi))}`]);
-      else if (D.naps[i][0] === 'Catnap') rows.push(['crib', 'Catnap', start > 17.25 ? 'Running late? Skip it, and move bedtime earlier' : `Around ${one(q(start))}, for 30–45 minutes`]);
-      else rows.push(['crib', D.naps[i][0], `Around ${one(q(start))}, if the last one goes as usual`]);
+      if (i === P.ev) rows.push([['crib', 'sack', 'alarm'][i], i === D.naps.length - 1 && v === 2 ? 'Catnap' : 'Next nap', `Around ${rng(q(t + lo), q(t + hi))}`]);
+      else if (D.naps[i][0] === 'Catnap') rows.push(['alarm', 'Catnap', start > 17.25 ? 'Running late? Skip it, and move bedtime earlier' : `Around ${one(q(start))}, for 30–45 minutes`]);
+      else rows.push([['crib', 'sack', 'alarm'][i], D.naps[i][0], `Around ${one(q(start))}, if the last one goes as usual`]);
       if (D.naps[i][0] === 'Catnap' && start > 17.25 && i !== P.ev) { t = t; break; }
       t = end;
     }
@@ -200,8 +200,8 @@
     const evOpts = [0, ...D.naps.map((_, i) => i + 1)].map(i => `<option value="${i}"${i === P.ev ? ' selected' : ''}>${F(evName(v, i))}</option>`).join('');
     return `<section class="dz-where"><h3>${F('Where are you in the day?')}</h3>`
       + (P.edit ? `<div class="dz-where-edit"><select aria-label="${F('What just happened')}" onchange="dzPlan(${v},'ev',this.value)">${evOpts}</select><input type="time" aria-label="${F('At what time')}" value="${toInput(P.t)}" onchange="dzPlan(${v},'t',this.value)"><button onclick="dzPlan(${v},'edit',false)">${F('Done')}</button></div>`
-        : `<div class="dz-where-now"><span aria-hidden="true">${hubArt('sun', 'Sleep')}</span><span><b>${F(evName(v, P.ev))}</b><small>${one(P.t)}</small></span><button onclick="dzPlan(${v},'edit',true)">${F('Edit')}</button></div>`)
-      + `</section><section class="dz-rest"><h3>${F('The rest of today')}</h3>${rows.map(([i, t, s]) => `<div class="dz-rest-row"><span aria-hidden="true">${hubArt(i, 'Sleep')}</span><span><b>${F(t)}</b><small>${F(s)}</small></span></div>`).join('')}</section>`
+        : `<div class="dz-where-now">${ic('clock', 'Sleep')}<span><b>${F(evName(v, P.ev))}</b><small>${one(P.t)}</small></span><button onclick="dzPlan(${v},'edit',true)">${F('Edit')}</button></div>`)
+      + `</section><section class="dz-rest"><h3>${F('The rest of today')}</h3>${rows.map(([i, t, s]) => `<div class="dz-rest-row">${ic(i, 'Sleep')}<span><b>${F(t)}</b><small>${F(s)}</small></span></div>`).join('')}</section>`
       + `<div class="dz-change"><b>${F('Plans change. That’s okay.')}</b><p>${F('Follow {p} sleepy cues rather than the clock.')}</p></div>`;
   }
   window.dzPlan = (v, k, val) => { const P = planFor(v);
@@ -219,12 +219,12 @@
     for (let i = 0; i < pts.length - 1; i++) segs.push([pts[i], pts[i + 1], i % 2 ? (D.naps[(i - 1) / 2][0] === 'Catnap' ? 'cat' : 'nap') : 'awake']);
     segs.push([D.bed, E, 'night']);
     const bar = segs.map(([a, b, k]) => `<s class="is-${k}" style="left:${pct(a)}%;width:calc(${pct(b) - pct(a)}% - 3px)"></s>`).join('');
-    const rows = [['sun', 'Wake up', '7:00 am'], ...D.naps.map(n => ['crib', n[0], rng(n[1], n[2])]), ['moon', 'Bedtime', hm(D.bed).full]];
+    const NAPIC = ['crib', 'sack', 'alarm'], rows = [['sunrise', 'Wake up', '7:00 am'], ...D.naps.map((n, i) => [NAPIC[i], n[0], rng(n[1], n[2])]), ['moon', 'Bedtime', hm(D.bed).full]];
     return `<section class="dz-ex"><div class="dz-ex-top"><span style="left:${pct((D.naps[0][1] + D.naps[D.naps.length - 1][2]) / 2)}%">${F('Naps')}</span><span style="left:${pct((D.bed + E) / 2)}%">${F('Night sleep')}</span></div>`
       + `<div class="dz-ex-bar" role="img" aria-label="${F('An example day and night: awake time, naps, then night sleep until morning.')}">${bar}</div>`
       + `<div class="dz-ex-axis"><span>7 am</span><span style="left:${pct(12)}%">${F('Noon')}</span><span style="left:${pct(19)}%">7 pm</span><span class="is-end">7 am</span></div>`
       + `<div class="dz-ex-key"><span><i class="is-awake"></i>${F('Awake')}</span><span><i class="is-nap"></i>${F('Nap')}</span><span><i class="is-night"></i>${F('Night')}</span></div>`
-      + `<div class="dz-ex-rows">${rows.map(([i, t, s]) => `<div><span aria-hidden="true">${hubArt(i, 'Sleep')}</span><span><b>${F(t)}</b><small>${s}</small></span></div>`).join('')}</div></section>`;
+      + `<div class="dz-ex-rows">${rows.map(([i, t, s]) => `<div>${ic(i, 'Sleep')}<span><b>${F(t)}</b><small>${s}</small></span></div>`).join('')}</div></section>`;
   }
   function dayTabs(v, html) {
     const i = html.indexOf('<div class="sv2">'); if (i < 0) return html;
@@ -256,6 +256,6 @@
   if (P && P.dirD) { const prev = P.dirD; P.dirD = function (...a) { const h = prev.apply(this, a);
     if (typeof h !== 'string' || !(famBr() || famFm()) || h.includes('dz-milkrow')) return h;
     const k = h.indexOf('hub-glance'); if (k < 0) return h; const end = h.indexOf('</section>', k); if (end < 0) return h;
-    const row = `<button class="dz-milkrow" onclick="openPage('chg:Feeding:mock:basics')"><span aria-hidden="true">${hubArt('bottle', 'Feeding')}</span><b>${F('Can I still use this milk?')}</b><span class="hub-chev" aria-hidden="true">›</span></button>`;
+    const row = `<button class="dz-milkrow" onclick="openPage('chg:Feeding:mock:basics')">${ic('bottle', 'Feeding')}<b>${F('Can I still use this milk?')}</b><span class="hub-chev" aria-hidden="true">›</span></button>`;
     return h.slice(0, end) + row + h.slice(end); }; }
 })();
