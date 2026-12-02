@@ -79,23 +79,17 @@ window.aheadCareCard = function (d, inApp) {
   if (alg) h += `<section class="algp"><span class="al-ic">!</span><p>${/^Yes, please ask/i.test(d.allergy) ? `<b>Has an allergy</b> · Ask ${parName || 'us'} before giving anything new.` : `<b>${alg}</b> · Check with ${parName || 'us'} before new foods.`}</p></section>`;
   else if (d.allergy) h += `<p class="algnone">${svg('shield')}No known allergies or medicines</p>`;
 
-  // Each section picks its own form: a small illustrated tile when it says a line or two, a card when it holds more.
-  const feedTile = !sol && !likes && feedLines.length <= 2, sleepTile = !times.length && !asleep.length && sleepLines.length <= 2;
-  if (feedLines.length && feedTile) h += `<div class="mts n1"><section class="mt is-feed"><img src="${A}bottle.png?v=3" alt=""><b>Feeding</b><span>${feedLines.join('<br>')}</span></section></div>`;
-  else {
-    const fx = [milkName && col('Milk', milkName, [oftenTxt && cap(oftenTxt), d.oz && `${esc(d.oz)} per bottle`].filter(Boolean).join(' · ')), sol && col('Solids', esc(cap(String(sol).toLowerCase())))];
-    if (fx.some(Boolean) || likes) h += `<section class="cd2 is-feed">${sol ? `<img class="acc-art" src="${A}bowl.png?v=3" alt="">` : ''}<header>${svg('bottle')}<b>Feeding</b></header>${facts(fx)}${line('heart', 'Likes', likes)}</section>`;
-  }
-  if (sleepLines.length && sleepTile) h += `<div class="mts n1"><section class="mt is-sleep"><img src="${A}moon.png?v=3" alt=""><b>Sleep</b><span>${sleepLines.join('<br>')}</span></section></div>`;
-  else {
-    const sx = [d.naps && col('Naps', noNaps ? 'No set times' : `${esc(d.naps)} a day`), bedTxt && col('Bedtime', bedTxt), dress.length && col('Sleeps in', dress[0], dress.slice(1).join(', '))];
-    const sr = line('bed', 'Nap times', times.join(', ')) + line('moon', 'Settles with', sentence(asleep));
-    if (sx.some(Boolean) || sr) h += `<section class="cd2 is-sleep"><span class="stars" aria-hidden="true">✦ ✦</span><header>${svg('moon')}<b>Sleep</b></header>${facts(sx)}${sr}</section>`;
-  }
-  if (comf.length) h += `<section class="cd2 is-comf"><img class="acc-art" src="${A}rainbow.png?v=3" alt=""><header>${svg('heart')}<b>What helps</b></header><p class="cd-p">${esc(cap(sentence(comf)))}.</p></section>`;
+  // Dec 2 (Yarden: "the preview still doesn't look good"): every section is the same card. A small photo (the same ones
+  // as the form rows) and the title, then label and value rows. No tiles, big stats, stars or rainbows mixed in.
+  const sec = (cls, pic, title, rows) => rows.length ? `<section class="sx ${cls}"><header><img src="${A}row-${pic}.jpg?v=1" alt=""><b>${title}</b></header><div class="sx-rows">${rows.join('')}</div></section>` : '';
+  const r2 = (label, v) => v ? `<div class="sx-r"><small>${label}</small><span>${v}</span></div>` : '';
+  const one = v => v ? `<div class="sx-r is-one"><span>${v}</span></div>` : '';
+  h += sec('is-feed', 'bottle', 'Feeding', [r2(nursing ? 'Feeds' : 'Milk', milkName && cap(milkName)), r2('How often', oftenTxt && cap(oftenTxt)), r2('Per bottle', d.oz && esc(d.oz)), r2('Solids', sol && esc(cap(String(sol).toLowerCase()))), r2('Likes', likes && cap(likes))].filter(Boolean));
+  h += sec('is-sleep', 'blanket', 'Sleep', [r2('Naps', !d.naps ? '' : noNaps ? 'No set times yet' : `${esc(d.naps)} a day`), r2('Nap times', times.join(', ')), r2('Bedtime', bedTxt), r2('Settles with', asleep.length && cap(sentence(asleep))), r2('Sleeps in', dress.length && cap(dress.join(' and ').toLowerCase()))].filter(Boolean));
+  if (comf.length) h += sec('is-comf', 'bunny', 'What helps', [one(esc(cap(sentence(comf))) + '.')]);
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
-  if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
-  if (backups.length) h += `<section class="cd2 is-call"><header>${svg('nurse')}<b>${parPh ? 'Other people to call' : 'Who to call'}</b></header>${backups.map(([nm, ph, role]) => `<div class="ct"><span><b>${esc(nm)}</b>${role ? ` (${role})` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
+  if ((d.day || []).length) h += sec('is-day', 'rings', 'Daily routine', d.day.map(([t, w]) => `<div class="sx-r is-time"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`));
+  if (backups.length) h += sec('is-call', 'phone', parPh ? 'Other people to call' : 'Who to call', backups.map(([nm, ph, role]) => `<div class="sx-r is-ct"><span><b>${esc(nm)}</b>${role ? ` · ${role}` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`));
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
@@ -369,4 +363,24 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .mts .mt span{line-height:1.35}
 :is(#main,body) .acc2 .acc-art{top:10px!important;right:14px!important;bottom:auto!important;width:50px!important;height:auto}
 :is(#main,body) .acc2 .cd2.is-feed:has(.acc-art) .ln2 p,:is(#main,body) .acc2 .cd2.is-comf .cd-p{padding-right:0!important;min-height:0!important}
+/* Dec 2: one section style */
+:is(#main,body) .acc2 .sx{margin-top:10px;padding:12px 14px 6px;border-radius:18px;background:var(--sx)}
+:is(#main,body) .acc2 .sx.is-feed{--sx:#fbe7e4;--sxi:#b4534a}
+:is(#main,body) .acc2 .sx.is-sleep{--sx:#ece8fb;--sxi:#5b4bb0}
+:is(#main,body) .acc2 .sx.is-comf{--sx:#fdf3e3;--sxi:#9a6a12}
+:is(#main,body) .acc2 .sx.is-day{--sx:#fbf6e6;--sxi:#8a6d14}
+:is(#main,body) .acc2 .sx.is-call{--sx:#f3f3e4;--sxi:#4b5d22}
+:is(#main,body) .acc2 .sx header{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+:is(#main,body) .acc2 .sx header img{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none;mix-blend-mode:multiply}
+:is(#main,body) .acc2 .sx header b{font-size:17px;font-weight:750;color:var(--ink)}
+:is(#main,body) .acc2 .sx-r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(40,30,60,.07)}
+:is(#main,body) .acc2 .sx-r:first-child{border-top:0}
+:is(#main,body) .acc2 .sx-r small{font-size:13.5px;color:var(--mut)}
+:is(#main,body) .acc2 .sx-r span{font-size:15.5px;color:var(--ink);min-width:0}
+:is(#main,body) .acc2 .sx-r.is-one{grid-template-columns:1fr}
+:is(#main,body) .acc2 .sx-r.is-time em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--sxi)}
+:is(#main,body) .acc2 .sx-r.is-ct{grid-template-columns:1fr auto}
+:is(#main,body) .acc2 .sx-r.is-ct a{font-weight:700;color:var(--sxi);text-decoration:none;white-space:nowrap}
+:is(#main,body) .acc2 .algnone{margin:10px 0 0!important;padding:11px 14px;border-radius:16px;background:#f3f3e4;font-size:14.5px!important}
+:is(#main,body) .acc2 .deco{display:block;width:70%!important;margin:14px auto -2px!important;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent 100%)!important;mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent 100%)!important}
 </style>`;

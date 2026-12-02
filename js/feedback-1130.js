@@ -413,9 +413,9 @@
     const now = String(bucket());
     const tabs = `<div class="fb-tabs" role="tablist">${AGE_TABS.map(([v, label]) => `<button role="tab" aria-selected="${v === now}" class="${v === now ? 'is-on' : ''}" onclick="fbTab(this,'${v}')">${F(label)}</button>`).join('')}</div>`;
     const PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
-    const waitBox = (isNow, title, line, eyebrow) => `<section class="fb-waitbar"><span>${PAUSE}</span><div><em>${F(eyebrow || (isNow ? 'For Maya right now' : 'At this age'))}</em><b>${F(title || ((f.wait.what ? f.wait.what + ': not' : 'Not') + ' until ' + f.wait.label))}</b><p>${F(line || f.wait.why)}</p></div></section>`;
+    const waitBox = (isNow, title, line, eyebrow) => `<section class="fb-waitbar"><span>${PAUSE}</span><div><b>${F(title || ((f.wait.what ? f.wait.what + ': not' : 'Not') + ' until ' + f.wait.label))}</b><p>${F(line || f.wait.why)}</p></div></section>`;
     const instInner = f.inst ? `<span class="fb-way-img">${img(f.inst[0], f.inst[1])}</span><div><b>${F(f.inst[1])}</b><p>${F(f.inst[2])}</p></div>` : '';
-    const instCard = f.inst ? h2('Try this instead') + `<section class="fb-ways">${f.inst[3] ? `<button class="fb-way fb-way-go" onclick="${go(f.inst[3])}">${instInner}<svg class="fb-way-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : `<div class="fb-way">${instInner}</div>`}</section>` : '';
+    const instCard = f.inst ? h2('Try this instead') + `<section class="fb-ways fb-inst">${f.inst[3] ? `<button class="fb-way fb-way-go" onclick="${go(f.inst[3])}">${instInner}<svg class="fb-way-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : `<div class="fb-way">${instInner}</div>`}</section>` : '';
     const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || []; const none = (f.no || {})[v];
       const body = opts.length
         ? h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
@@ -666,7 +666,7 @@
     tahinibites: [[6, 'Whole, for {o} to hold.', 'Broken into small pieces'], [9, 'Broken into small pieces.']]
   };
   const serveFor = (r, m) => { const b = SV[r.id]; if (!b) return r.serve;
-    if (m < b[0][0]) return `Save this one for later. At ${b[0][0]} months: ${b[0][1].charAt(0).toLowerCase() + b[0][1].slice(1)}`;
+    if (m < b[0][0]) return b[0][1]; // the heading already says 'From N months'
     let i = 0; b.forEach((x, j) => { if (m >= x[0]) i = j; });
     const next = b[i + 1]; return b[i][1] + (next ? ` ${b[i][2]} from ${next[0]} months.` : ''); };
   // The recipe: photo, name, time and how many it makes; how it fits this baby; what's in it; the steps; Cook with me.
@@ -699,7 +699,7 @@
     const chips = (x.use[n] || []).map(i => ing[i]).filter(Boolean);
     const fx = facts(r.how[n]);
     const up = last
-      ? `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pic, '')}</span><div><em>${F('Then serve')}</em><b>${F(serveFor(r, ageMo()))}</b><small>${F(r.keep)}</small></div></div>`
+      ? ''
       : '';
     return `<div class="fb-cook" data-id="${r.id}" data-n="${n}">
       <div class="fb-ck-top"><button class="fb-ck-x" onclick="back()" aria-label="${esc(F('Close'))}">${I.x}</button><p>${F(`Step ${n + 1} of ${N}`)}</p><span></span></div>
@@ -707,7 +707,7 @@
       <figure class="fb-ck-ph">${img(r.pics[n] || r.pic, title(n))}</figure>
       <h1>${F(title(n))}</h1>
       ${fx.length ? `<p class="fb-ck-facts">${fx.map(([ic, t]) => `<span>${ic}${F(t)}</span>`).join('')}</p>` : ''}
-      ${chips.length ? `<p class="fb-ck-chips">${chips.map(c => `<span>${ingImg(c.k)}<b>${F(c.q)}</b></span>`).join('<em aria-hidden="true">+</em>')}</p>` : ''}
+      ${chips.length ? `<p class="fb-ck-chips">${chips.map(c => `<span>${ingImg(c.k)}<b>${F(c.q)}</b></span>`).join('')}</p>` : ''}
       <p class="fb-ck-text">${F(r.how[n])}</p>
       <div class="fb-ck-nav"><button class="fb-ck-back" ${n ? '' : 'disabled'} onclick="fbCookGo(-1)" aria-label="${esc(F('Previous step'))}">${I.left}</button>
       <button class="fb-ck-next" onclick="${last ? 'back()' : 'fbCookGo(1)'}">${last ? `<span>${F('Done')}</span>` : `<span class="fb-ck-n2"><small>${F(`Next · Step ${n + 2}`)}</small><b>${F(title(n + 1))}</b></span>`}${I.right}</button></div>
@@ -763,8 +763,11 @@
     const first = hs.find(h => /safe way|How to introduce|Keep track|The 9 common/i.test(h.textContent));
     if (!first) return html;
     // Remove everything from that heading until "When to call".
+    // Keep the "Keep them coming" box (with room above it) after the picker.
+    const keepBox = [...box.querySelectorAll('.fd-callout')].find(x => /Keep them coming/i.test(x.textContent));
     let n = first; const ins = document.createElement('div'); ins.innerHTML = alSection(); first.before(...ins.childNodes);
-    while (n && !(n.matches && n.matches('h2') && /When to call/i.test(n.textContent))) { const nx = n.nextElementSibling; n.remove(); n = nx; }
+    while (n && !(n.matches && n.matches('h2') && /When to call/i.test(n.textContent))) { const nx = n.nextElementSibling; if (n !== keepBox) n.remove(); n = nx; }
+    if (keepBox) { keepBox.classList.add('fb-keepbox'); box.querySelector('#fb-al').after(keepBox); keepBox.parentElement.classList.add('fb-has-keep'); }
     return box.innerHTML;
   }
 
@@ -779,7 +782,7 @@
     const rows = row('z_ready', 'sign-sits.jpg', 'Ready for solids?', 'The signs to look for') + row('z_start', 'tray.jpg', 'Get set up for the first bite', 'High chair, first foods and first aid') + row('z_plan', 'al-peanut.jpg', 'Allergens', 'What to ask at the checkup');
     h = h.replace(/(<div class="hub-list fd-plist">)[\s\S]*?(<\/div>)(?=<h2 class="hub-h2" data-fb-doors>|<button class="hub-rough-card)/, `$1${rows}$2`);
     h = h.replace(/<div class="fb-doors">[\s\S]*?<\/div>/, `<div class="hub-list fd-plist fb-door1">${row('serve', 'tx-avo-3.jpg', 'How to serve foods', 'Get ready for those first bites.')}</div>`);
-    return h.replace('<button class="hub-rough-card', `${`<section class="fb-tipbox"><b>${F('No need to rush')}</b><p>${F('Start around 6 months, when {s} {show|shows} the signs of readiness.')}</p></section>`}<button class="hub-rough-card`);
+    return h; // Dec 2 (Yarden): no 'No need to rush' card here.
   }
 
   /* ---------- the Feeding stage page: two doors once solids are close ---------- */
@@ -815,7 +818,7 @@
     }
     let h = base.call(this, r, ...a);
     if (typeof h !== 'string') return h;
-    if (/^chg:Feeding:mock:z_allergens$/.test(String(r))) { alPick = null; h = allergensPage(h); }
+    if (/^chg:Feeding:mock:(z_allergens|g_all)$/.test(String(r))) { alPick = null; h = allergensPage(h); }
     if (/^chg:Feeding:mock:dirD(:\d)?$/.test(String(r))) { h = ironLine(h); if (window.__fdx && window.__fdx.stg && window.__fdx.stg() >= 2) h = addDoors(h); }
     if (/^chg:Feeding:mock:dirD(:\d)?$/.test(String(r)) && window.__fdx && window.__fdx.stg && window.__fdx.stg() === 2) h = readyStage(h);
     if (/^chg:Feeding:mock:z_start$/.test(String(r)) && !/data-fd-choke/.test(h)) h = h.replace(/(<p class="[^"]*">[^<]*Milk is still (?:his|her|their) main food[^<]*<\/p>)/, `<div class="hub-list fd-plist" style="margin:4px 0 14px"><button class="hub-row fd-prow" data-fd-choke onclick="${go('z_gag')}"><span class="fd-thumb"><img src="assets/feeding/choke-chest.jpg?v=3" alt="" loading="lazy"></span><span class="hub-row-copy"><b>${F('Choking first aid, step by step')}</b><small>${F('Learn it before the first bite')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button></div>$1`);

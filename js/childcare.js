@@ -747,7 +747,7 @@
   window.ccNapTime = (i, v) => { const c = card(); c.napTimes = c.napTimes || []; c.napTimes[i] = v; save('ahead-carecard', c); };
   const clock = v => { if (!v) return ''; const [h, m] = v.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
   // Dec 1 (Yarden): a card can't be made until it has the four things a caregiver can't do without.
-  const CC_MUST = [['phone', 'Phone', c => !!String(c.pPhone || '').trim()], ['milk', 'Milk type', c => !!c.milk], ['naps', 'Naps', c => !!c.naps], ['allergy', 'Allergies', c => !!c.allergy && (c.allergy !== 'Yes' || !!String(c.allergyText || '').trim())]];
+  const CC_MUST = [['phone', 'Phone', c => (String(c.pPhone || '').match(/\d/g) || []).length >= 7], ['milk', 'Milk type', c => !!c.milk], ['naps', 'Naps', c => !!c.naps], ['allergy', 'Allergies', c => !!c.allergy && (c.allergy !== 'Yes' || !!String(c.allergyText || '').trim())]];
   const mustMissing = c => CC_MUST.filter(([, , ok]) => !ok(c)).map(([k, t]) => [k, t]);
   window.ccMustRefresh = function () { const c = card(), miss = mustMissing(c);
     CC_MUST.forEach(([k, , ok]) => { const r = document.querySelector(`[data-ess="${k}"]`); if (r) r.classList.toggle('is-done', ok(c)); });
@@ -806,9 +806,9 @@
         .map(([i, t, d]) => `<div><dt>${hubArt(i, CAT)}${F(t)}</dt><dd>${F(d)}</dd></div>`).join('') + `</dl></section>`;
   function secSummary(k, c) {
     const P = babyPronouns();
-    if (k === 'feed') return [c.milk, c.often && c.often.toLowerCase(), c.milk && c.milk !== 'Breast milk' || c.oz ? c.oz && `about ${c.oz} a bottle` : null, c.solids && c.solids !== 'Not yet' && `solids: ${c.solids.toLowerCase()}`].filter(Boolean).join(', ');
+    if (k === 'feed') return [c.often, c.milk && c.milk !== 'Breast milk' || c.oz ? c.oz && `about ${c.oz} a bottle` : null, c.solids && c.solids !== 'Not yet' && `solids: ${c.solids.toLowerCase()}`].filter(Boolean).join(', ');
     if (k === 'sleep') { const n = c.naps === '4 or more' ? 4 : Number(c.naps) || 0, t = (c.napTimes || []).slice(0, n).filter(Boolean).map(clock);
-      return [c.naps === 'No set naps yet' ? 'No set nap times yet' : t.length ? `naps at ${t.join(', ')}` : c.naps ? `${c.naps} nap${c.naps === '1' ? '' : 's'} a day` : '', c.bedtime && `bedtime ${clock(c.bedtime)}`, (c.asleep || []).length && `falls asleep with ${(c.asleep || []).map(x => x === 'On their own' ? `nothing, on ${P.p} own` : x.toLowerCase()).join(', ')}`, (c.dress || []).length && `sleeps in ${c.dress.map(x => x.toLowerCase()).join(' or ')}`].filter(Boolean).join(', '); }
+      return [t.length ? `naps at ${t.join(', ')}` : '', c.bedtime && `bedtime ${clock(c.bedtime)}`, (c.asleep || []).length && `falls asleep with ${(c.asleep || []).map(x => x === 'On their own' ? `nothing, on ${P.p} own` : x.toLowerCase()).join(', ')}`, (c.dress || []).length && `sleeps in ${c.dress.map(x => x.toLowerCase()).join(' or ')}`].filter(Boolean).join(', '); }
     if (k === 'day') { const dl = dayList(c).slice().sort((a, b) => String(a.t).localeCompare(String(b.t))).map(x => [clock(x.t), x.what].filter(Boolean).join(' '));
       const ts = dayList(c).map(x => x.t).filter(Boolean).sort();
       return dl.length ? `${dl.length} ${dl.length === 1 ? 'time' : 'times'}${ts.length > 1 ? `, ${clock(ts[0])} to ${clock(ts[ts.length - 1])}` : ''}` : ''; }
