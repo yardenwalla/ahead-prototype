@@ -118,12 +118,16 @@
     // Dec 1, later (Yarden's mockup): one card for today's idea with "More play ideas & toys" under it, then
     // "Little ways to connect": books and baby signs (from 6 months) as two photo cards side by side.
     const ideaImg = A ? (PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`) : '';
-    const conn = [[F('Books'), F('What to read at this age'), 'assets/dev/books-hero.jpg?v=1', `openPage('chg:Development:d:books:${ref}')`, '']]
-      .concat(ref >= 6 ? [[F('Baby signs'), F('First signs to try'), 'assets/dev/play-signs.jpg?v=1', `openPage('chg:Development:d:signs')`, ' is-signs']] : []);
+    // Dec 1, night (Yarden): today's idea stays one big card (it's content); the ways in to more (play ideas, toys,
+    // books, signs) are one set of equal small tiles, like the inspiration's, in the design guide's icon squares.
+    const toysGo = `openPage('chg:Development:d:more:${ref}');setTimeout(function(){var t=document.querySelector('#main .dev-toys');if(t)t.scrollIntoView({block:'start'})},80)`;
+    const ways = [['toy', 'Toys', 'What fits now', toysGo], ['book', 'Books', 'What to read', `openPage('chg:Development:d:books:${ref}')`]]
+      .concat(ref >= 6 ? [['signs', 'Baby signs', 'First signs', `openPage('chg:Development:d:signs')`]] : []);
+    const WTINT = ['#e6f5ec', '#e7effc', '#fff3dc', '#fdeee6'];
     tryHtml = `<section class="dvy-trysec"><h2 class="hub-h2">${F('Try this together')}</h2><div class="dvy-idea">`
       + (A ? `<button class="dvy-idea-main" onclick="openPage('chg:Development:d:idea:${ref}:${A.id}')"><span class="dvy-idea-pic"><img src="${ideaImg}" alt=""></span><span class="dvy-idea-copy"><small>${F('An idea for today')}</small><b>${T(A.title)}</b><span>${IN.w ? T(IN.w) + '.' : playLine(A)}</span></span><span class="hub-chev" aria-hidden="true">›</span></button>` : '')
-      + `<button class="dvy-idea-more" onclick="openPage('chg:Development:d:more:${ref}')"><span>${F('More play ideas & toys')}</span><span class="hub-chev" aria-hidden="true">›</span></button></div></section>`
-      + `<section class="dvy-connect"><h2 class="hub-h2">${F('Little ways to connect')}</h2><div class="dvy-areas${conn.length === 1 ? ' is-one' : ''}">${conn.map(([t, sub, img, go]) => `<button class="dvy-area" onclick="${go}"><span class="dvy-area-pic"><img src="${img}" alt=""></span><span class="dvy-area-copy"><b>${t}</b><small>${sub}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div></section>`;
+      + `<button class="dvy-idea-more" onclick="openPage('chg:Development:d:more:${ref}')"><span>${F('See all play ideas')}</span><span class="hub-chev" aria-hidden="true">›</span></button></div></section>`
+      + `<section class="dvy-ways"><h2 class="hub-h2">${F('More ways to connect')}</h2><div class="dvy-ways-grid is-${ways.length}">${ways.map(([ic, t, sub, go], i) => `<button class="dvy-way" onclick="${go}"><span class="dvy-way-ic" style="background:${WTINT[i]}" aria-hidden="true">${hubArt(ic, 'Development')}</span><b>${F(t)}</b><small>${F(sub)}</small></button>`).join('')}</div></section>`;
     // The big question of the age, answered once, here.
     const Q = DEV_BIG[ref], W = DEV_BIG_BAR[ref];
     if (Q) { const nowMo = live() && !other ? (NOW - parse(profile.early && profile.due && developmentMonth(actualMonth()) !== actualMonth() ? profile.due : profile.dob)) / 2629746e3 : null;

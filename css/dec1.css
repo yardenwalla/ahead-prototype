@@ -266,3 +266,21 @@
 #main .dvc .dvc-nav .dvc-prev{border-color:#e5e0fc}
 #main .dvc .dvc-nav .dvc-next{background:#625084}
 #main .dvc .dvc-dots i{background:#ddd7f3}#main .dvc .dvc-dots i.is-on{background:#625084}
+/* Dec 1 night: More ways to play, one set of small tiles */
+#main .dvy-ways{margin:22px 0 18px}
+#main .dvy-ways-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#main .dvy-ways-grid.is-3{grid-template-columns:repeat(3,1fr)}
+#main .dvy-way{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;min-height:118px}
+#main .dvy-ways-grid.is-3 .dvy-way{align-items:center;text-align:center;padding:14px 8px}
+#main .dvy-way-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px}
+#main .dvy-way-ic svg{width:23px;height:23px}
+#main .dvy-way-ic svg,#main .dvy-way-ic svg [stroke]:not([stroke="none"]){stroke:#625084}
+#main .dvy-way b{font-size:15.5px;font-weight:650;line-height:1.25;color:var(--ink,#2b2840)}
+#main .dvy-way small{font-size:13.5px;line-height:1.3;color:var(--ink-2,#5e5a75);margin-top:2px}
+#main .dvy-ways-grid.is-4 .dvy-way{display:grid;grid-template-columns:42px 1fr;column-gap:11px;align-items:center;min-height:0;padding:13px 12px}
+#main .dvy-ways-grid.is-4 .dvy-way-ic{grid-row:1/3;margin:0}
+#main .dvy-ways-grid.is-4 .dvy-way b{align-self:end}
+#main .dvy-ways-grid.is-4 .dvy-way small{align-self:start}
+#main .dvy-ways-grid.is-3 .dvy-way{min-height:0}
+#main .dvy-ways-grid.is-2 .dvy-way,#main .dvy-ways-grid.is-3 .dvy-way{align-items:center;text-align:center;padding:14px 8px}
+#main .dvy-ways-grid.is-2{grid-template-columns:1fr 1fr}
