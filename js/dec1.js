@@ -55,7 +55,7 @@
     const none = root.querySelector('.dz-none'); if (none) none.hidden = n > 0;
   };
   const START = ['milk', 'more', 'done'];
-  const signTile = (k, inGrid) => { const s = SIGNS[k]; return `<button class="dz-sign"${inGrid && START.includes(k) ? ' data-start="1" hidden' : ''} data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}')"><span class="dz-sign-pic"><img src="${IMG(s.img)}" alt=""></span><b>${F(s.w)}</b></button>`; };
+  const signTile = (k, inGrid) => { const s = SIGNS[k]; return `<button class="dz-sign"${inGrid && START.includes(k) ? ' data-start="1" hidden' : ''} data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}:'+(${inGrid ? "(this.closest('.dz-signs')||{dataset:{}}).dataset.g||'all'" : "'start'"}))"><span class="dz-sign-pic"><img src="${IMG(s.img)}" alt=""></span><b>${F(s.w)}</b></button>`; };
   function signsPage() {
         const inner = `<section class="dz-start"><h2>${F('Start with three')}</h2><p>${F('Use them every day. Tap one to watch the sign.')}</p><div class="dz-start-row">${START.map(k => signTile(k)).join('')}</div></section>`
       + `<section class="dz-signs" data-g="all"><h2 class="hub-h2">${F('More signs')}</h2><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
@@ -66,13 +66,27 @@
 ;
     return frame('Development', 'Baby signs', 'Give little hands a way to talk', 'Simple signs let {o} tell you what {s} {want|wants}, before the words come.', inner, `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span>`);
   }
-  function signPage(k) {
-    const s = SIGNS[k]; if (!s) return null;
-    const art = `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span>`;
-    const inner = hubEmbed(s.yt, 'The sign for ' + s.w.toLowerCase(), 'Sign ’n Grow')
+  // Each sign page as it was (header, video, how to sign it, try it today); Dec 1: swipe between the signs in the set
+  // the parent tapped from (the three starters, a group like Mealtime, or all of them), like play ideas.
+  const signCard = k => { const s = SIGNS[k];
+    return `<article class="dvc-card" aria-label="${F(s.w)}"><div class="hub-detail-head dev-area-head ss-head" style="--area:${pal('Development').pale};--area-ink:${pal('Development').ink}"><span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span><p class="hub-context">${F('Baby signs')}</p><h1>${F(s.w)}</h1><p class="hub-lead">${F(s.means)}</p></div>`
+      + hubEmbed(s.yt, 'The sign for ' + s.w.toLowerCase(), 'Sign ’n Grow')
       + H().list('', [H().row({ icon: 'hand', cat: 'Development', title: 'How to sign it', sub: s.how })])
-      + `<h2 class="hub-h2">${F('Try it today')}</h2><div class="dz-today">${s.today.map(([img, t, sub]) => `<div class="dz-today-row"><span class="dz-today-pic"><img src="${IMG(img)}" alt=""></span><span><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div>`;
-    return frame('Development', 'Baby signs', s.w, s.means, inner, art);
+      + `<h2 class="hub-h2">${F('Try it today')}</h2><div class="dz-today">${s.today.map(([img, t, sub]) => `<div class="dz-today-row"><span class="dz-today-pic"><img src="${IMG(img)}" alt=""></span><span><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div></article>`; };
+  const signSet = set => { const keys = Object.keys(SIGNS); if (set === 'start') return START.slice();
+    if (set && set !== 'all') { const g = keys.filter(k => SIGNS[k].g === set); if (g.length) return g; }
+    return START.concat(keys.filter(k => !START.includes(k))); };
+  function signPage(k, set) {
+    if (!SIGNS[k]) return null;
+    const list = signSet(set); if (!list.includes(k)) list.unshift(k);
+    const idx = list.indexOf(k), n = list.length, back = `chg:Development:d:signs`;
+    const all = `(typeof historyStack!=='undefined'&&historyStack[historyStack.length-1]==='${back}')?back():openPage('${back}')`;
+    setTimeout(() => { const t = document.querySelector('#main .dvc-track'); if (t && window.dvcSync) { t.scrollLeft = idx * t.children[0].offsetWidth; dvcSync(t); } }, 0);
+    return `<div class="quiet-category hub-page hub-detail dz-page dvc-page" data-overview="Development" data-ss="1" style="${yearTheme('Development')};--ss-bg:${pal('Development').pale};--ss-ink:${pal('Development').ink}">${detailPageTop('Development')}`
+      + `<div class="dvc" data-i="-1"><div class="dvc-top"><p class="dvc-count">${F('Sign')} <b>${idx + 1}</b> ${F('of')} ${n}</p><button class="dvc-all" onclick="${all}">${F('All signs')} <span aria-hidden="true">×</span></button></div>`
+      + `<div class="dvc-track" onscroll="dvcSync(this)">${list.map(signCard).join('')}</div>`
+      + `<div class="dvc-nav"><button class="dvc-prev" onclick="dvcGo(this,-1)" aria-label="${F('Previous sign')}"><span aria-hidden="true">‹</span> ${F('Previous')}</button><span class="dvc-dots" aria-hidden="true">${list.map((_, j) => `<i${j === idx ? ' class="is-on"' : ''}></i>`).join('')}</span><button class="dvc-next" onclick="dvcGo(this,1)">${F('Next sign')} <span aria-hidden="true">›</span></button></div>`
+      + `<p class="dvc-hint">${F('Swipe or tap to see another sign')}</p></div></div>`;
   }
 
   /* ---------------- Books to read together ---------------- */
@@ -245,12 +259,17 @@
   }
 
   /* ---------------- Routes ---------------- */
+  // Swipe decks hold one page per card: icons only need to differ within a card, not across the whole deck.
+  if (window.hubDistinctIcons && !window.hubDistinctIcons.__dvc) { const orig = window.hubDistinctIcons;
+    window.hubDistinctIcons = function (root = document.getElementById('main')) { const cards = root && root.querySelectorAll('.dvc-card');
+      if (cards && cards.length) { cards.forEach(c => orig(c)); return; } return orig(root); };
+    window.hubDistinctIcons.__dvc = 1; }
   const base = window.changesRoute;
   window.changesRoute = function (p, ...a) {
     const [, cat, screen, x, y] = String(p).split(':');
     if (cat === 'Development' && screen === 'd') {
       if (x === 'signs') return signsPage();
-      if (x === 'sign') { const pg = signPage(y); if (pg) return pg; }
+      if (x === 'sign') { const pg = signPage(y, String(p).split(':')[5]); if (pg) return pg; }
       if (x === 'books') return booksPage(Number(y) || (typeof devRef === 'function' ? devRef() : 6));
     }
     if (cat === 'Feeding' && screen === 'mock' && x === 'basics') return milkPage();

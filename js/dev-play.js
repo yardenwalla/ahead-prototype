@@ -155,7 +155,9 @@
     root.querySelector('.dvc-count b').textContent = i + 1;
     root.querySelectorAll('.dvc-dots i').forEach((d, k) => d.classList.toggle('is-on', k === i));
     root.querySelector('.dvc-prev').disabled = i === 0; root.querySelector('.dvc-next').disabled = i === n - 1;
-    [...t.children].forEach((c, k) => c.setAttribute('aria-hidden', String(k !== i))); };
+    [...t.children].forEach((c, k) => { c.setAttribute('aria-hidden', String(k !== i));
+      // A video left playing on a card you swiped away from goes back to its poster.
+      if (k !== i) c.querySelectorAll('.hub-embed iframe').forEach(f => { const m = /embed\/([^?]+)/.exec(f.src), fig = f.closest('.hub-embed'); if (!m || !fig || !window.hubEmbed) return; const d = document.createElement('div'); d.innerHTML = hubEmbed(m[1], (f.title || '').replace(/^Play video: /, ''), 'Sign ’n Grow'); fig.replaceWith(d.firstElementChild); }); }); };
   function ideaPage(ref, id) {
     const list = deckList(ref); let idx = list.findIndex(a => a.id === id);
     if (idx < 0) { const a = find(id); if (!a) return ideasPage(ref); list.unshift(a); idx = 0; }
