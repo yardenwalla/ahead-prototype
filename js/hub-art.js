@@ -39,6 +39,9 @@
     hand: (c) => `<path d="M8.5 13V6.2a1.4 1.4 0 0 1 2.8 0V11m0-6.3a1.4 1.4 0 0 1 2.8 0V11m0-4.8a1.4 1.4 0 0 1 2.8 0v8.3A5.5 5.5 0 0 1 11.4 20h-.6a5 5 0 0 1-3.9-1.9L4.3 14.8a1.5 1.5 0 0 1 2.2-2l2 1.7" fill="${c.bg}"/>`,
     cup: (c) => `<path d="M6 4h12l-1.6 16H7.6Z" fill="${c.bg}"/><path d="M6.6 9.5h10.8"/>`,
     clock: (c) => `<circle cx="12" cy="12" r="8.5" fill="${c.bg}"/><path d="M12 7.5V12l3 2"/>`,
+    // Dec 1: an alarm clock (wake from a nap) and a clock turning back (the day moves earlier).
+    alarmclock: (c) => `<circle cx="12" cy="13" r="7" fill="${c.bg}"/><path d="M12 9.5V13l2.5 1.5M4.5 6.5 7 4.5M19.5 6.5 17 4.5M8 19.5l-1.5 2M16 19.5l1.5 2"/>`,
+    earlier: (c) => `<path d="M5.2 9.5A7.5 7.5 0 1 1 4.5 13" fill="none"/><path d="M4 6v3.8h3.8"/><circle cx="12" cy="12.5" r="4.6" fill="${c.bg}" stroke="none"/><path d="M12 9.5v3.2l2 1.3"/>`,
     diaper: (c) => `<path d="M3.5 7h17v3c0 5-3.8 8.5-8.5 8.5S3.5 15 3.5 10Z" fill="${c.bg}"/><path d="M3.5 10.5h17"/>`,
     drop: (c) => `<path d="M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11Z" fill="${c.bg}"/>`,
     plate: (c) => `<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5" fill="${c.bg}"/>`,

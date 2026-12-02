@@ -1,0 +1,338 @@
+/* Dec 1 (Yarden): Development main page from her mockup, Baby signs, Books, milk check, Sleep example day / plan today. */
+
+
+/* ---- Development: area tiles, photo left and words right ---- */
+#main .dvy-look{margin:0 0 6px}
+#main .dvy-look .hub-h2{margin:0 2px 12px}
+#main .dvy-areas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .dvy-area{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:stretch;min-height:92px;border-radius:18px;overflow:hidden;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);box-shadow:0 1px 2px rgba(43,40,64,.05)}
+#main .dvy-area:active{transform:scale(.98)}
+#main .dvy-area-pic{width:37%;flex:none;background:var(--dt-bg)}
+#main .dvy-area-pic img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dvy-area-copy{flex:1;min-width:0;padding:11px 4px 11px 10px;display:flex;flex-direction:column;justify-content:center}
+#main .dvy-area-copy b{font-size:15px;font-weight:700;color:var(--ink,#2b2732);line-height:1.2}
+#main .dvy-area-copy small{font-size:13px;line-height:1.3;color:var(--ink-2,#625f6d);margin-top:3px}
+#main .dvy-area .hub-chev{align-self:center;padding:0 6px 0 0;margin-left:-2px;color:#9a8fb3}
+#main .dvy-all{margin-top:10px}
+
+/* ---- Development: Try this together ---- */
+#main .dvy-trysec{margin:22px 0 14px}
+#main .dvy-trysec .hub-h2{margin:0 2px 12px}
+
+/* ---- Shared detail bits ---- */
+#main .dz-page .hub-h2{margin-top:22px}
+#main .dz-tip{display:flex;gap:12px;align-items:center;background:#efedff;border-radius:16px;padding:13px 16px;margin:14px 0}
+#main .dz-tip span{width:26px;height:26px;flex:none}#main .dz-tip svg{width:26px;height:26px}
+#main .dz-tip p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink,#2b2732)}
+
+/* ---- Baby signs ---- */
+#main .dz-start{background:#e9f2e9;border-radius:22px;padding:16px 14px 12px;margin:0 0 18px}
+#main .dz-start h2{margin:0 2px;font-size:20px;color:var(--ink,#2b2732)}
+#main .dz-start>p{margin:3px 2px 12px;font-size:14px;color:var(--ink-2,#55606b)}
+#main .dz-start-row,#main .dz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#main .dz-sign{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1)}
+#main .dz-sign[hidden]{display:none}
+#main .dz-sign:active{transform:scale(.97)}
+#main .dz-sign-pic{aspect-ratio:1/.82;overflow:hidden;background:#f3efe8}
+#main .dz-sign-pic img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dz-sign b{text-align:center;padding:8px 4px 9px;font-size:14.5px;font-weight:700;color:var(--ink,#2b2732)}
+#main .dz-find{display:flex;align-items:center;gap:9px;border:1px solid var(--line,#e4ded8);background:var(--card,#fffdf9);border-radius:999px;padding:0 16px;height:46px;margin:0 0 10px}
+#main .dz-find span{width:20px;height:20px;color:#857d86}#main .dz-find svg{width:20px;height:20px}
+#main .dz-find input{all:unset;flex:1;font-size:15px;color:var(--ink,#2b2732)}
+#main .dz-chips{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
+#main .dz-chips::-webkit-scrollbar{display:none}
+#main .dz-chips button{all:unset;cursor:pointer;flex:none;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:#f1ece6;color:#4b4552}
+#main .dz-chips button[aria-pressed="true"]{background:#625084;color:#fff}
+#main .dz-none{text-align:center;color:var(--ink-2,#857d86);font-size:14px}
+#main .dz-today{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:18px;overflow:hidden}
+#main .dz-today-row{display:flex;gap:14px;align-items:center;padding:10px 14px 10px 10px}
+#main .dz-today-row+.dz-today-row{border-top:1px solid var(--line,#eee8e3)}
+#main .dz-today-pic{width:84px;height:68px;border-radius:12px;overflow:hidden;flex:none;background:#f3efe8}
+#main .dz-today-pic img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dz-today b{display:block;font-size:16px;font-weight:700}
+#main .dz-today small{display:block;font-size:14px;line-height:1.38;color:var(--ink-2,#625f6d);margin-top:2px}
+
+/* ---- Books ---- */
+#main .dz-hero-photo{margin:0 0 4px;border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+#main .dz-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dz-books{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#main .dz-book{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:10px}
+#main .dz-book-pic{aspect-ratio:1/.9;overflow:hidden;background:#f3efe8}
+#main .dz-book-pic img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dz-book b{padding:8px 10px 0;font-size:14px;font-weight:700;line-height:1.25}
+#main .dz-book small{padding:2px 10px 0;font-size:12.5px;line-height:1.3;color:var(--ink-2,#625f6d)}
+
+/* ---- Feeding: the row under the glance tiles ---- */
+#main .dz-milkrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:13px 2px 2px;border-top:1px solid var(--line,#ebe5e0)}
+#main .dz-milkrow b{flex:1;font-size:15.5px;font-weight:600;color:#884866}
+
+/* ---- Feeding: milk check ---- */
+#main .dz-kind,#main .dz-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:999px;padding:4px;margin:0 0 12px}
+#main .dz-kind button,#main .dz-seg button{all:unset;cursor:pointer;text-align:center;padding:10px 6px;border-radius:999px;font-size:15px;font-weight:600;color:#884866}
+#main .dz-kind button[aria-pressed="true"]{background:#a45778;color:#fff}
+#main .dz-mq select,#main .dz-mq input{font:inherit;font-size:15px;width:100%;box-sizing:border-box;border:1px solid var(--line,#e4ded8);border-radius:12px;padding:9px 11px;background:#fff;color:var(--ink,#2b2732)}
+#main .dz-verdict.is-soon,#main .dz-verdict.is-wait{background:#fff3dc}#main .dz-verdict.is-soon>span,#main .dz-verdict.is-wait>span{background:#b88a2e}
+#main .dz-notes{background:#fceef3;border-radius:16px;padding:12px 15px;margin:12px 0}
+#main .dz-notes p{margin:0;font-size:14px;line-height:1.45}#main .dz-notes p+p{margin-top:6px}
+
+/* ---- Sleep: Example day / Plan today ---- */
+#main .dz-seg{margin:0 0 14px;background:#e6edfb;border-color:#e6edfb}
+#main .dz-seg button{color:#5b6f97;background:#fbfcff}
+#main .dz-seg button[aria-pressed="true"]{background:#6f7fae;color:#fff}
+#main .dz-panel[hidden]{display:none}
+#main .dz-ex{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:22px;padding:16px 16px 6px;margin:0 0 6px}
+#main .dz-ex-top,#main .dz-ex-axis{position:relative;height:18px;font-size:12.5px;color:#5d72a0}
+#main .dz-ex-top span,#main .dz-ex-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#main .dz-ex-axis span:first-child{left:0;transform:none}#main .dz-ex-axis .is-end{right:0;left:auto;transform:none}
+#main .dz-ex-axis{color:var(--ink-2,#6a6575);margin-top:6px}
+#main .dz-ex-bar{position:relative;height:22px;margin:6px 0 0}
+#main .dz-ex-bar s{position:absolute;top:0;height:22px;border-radius:7px;text-decoration:none}
+#main .dz-ex-bar .is-awake{background:#f3e5c6}#main .dz-ex-bar .is-nap{background:#a99bd6;top:2px;height:18px}#main .dz-ex-bar .is-cat{background:#c4bbe6;top:4px;height:14px}#main .dz-ex-bar .is-night{background:#6b5e98}
+#main .dz-ex-key{display:flex;justify-content:center;gap:16px;margin:12px 0 4px;font-size:13px;color:var(--ink-2,#55505c)}
+#main .dz-ex-key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+#main .dz-ex-key .is-awake{background:#f3e5c6}#main .dz-ex-key .is-nap{background:#a99bd6}#main .dz-ex-key .is-night{background:#6b5e98}
+#main .dz-ex-rows>div,#main .dz-rest-row{display:flex;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line,#eee8e3)}
+#main .dz-ex-rows b,#main .dz-rest-row b{display:block;font-size:16px;font-weight:650}
+#main .dz-ex-rows small,#main .dz-rest-row small{display:block;font-size:14px;color:var(--ink-2,#5c5866);margin-top:1px}
+#main .dz-where,#main .dz-rest{border-radius:22px;padding:16px;margin:0 0 12px}
+#main .dz-where h3,#main .dz-rest h3{margin:0 0 10px;font-size:17px}
+#main .dz-where-now button,#main .dz-where-edit button{all:unset;cursor:pointer;color:#52618f;font-weight:650;font-size:15px;padding:6px 4px}
+#main .dz-where-edit select,#main .dz-where-edit input{font:inherit;font-size:15px;border:1px solid #cfd6ee;border-radius:12px;padding:9px 10px;background:#fff;min-width:0}
+/* Dec 1, later: Try this together as one idea card, then "Little ways to connect" as two photo cards */
+#main .dvy-idea{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(43,40,64,.05)}
+#main .dvy-idea-main{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px 14px 12px}
+#main .dvy-idea-pic{width:84px;height:84px;flex:none;border-radius:16px;overflow:hidden;background:#efedff}
+#main .dvy-idea-pic img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dvy-idea-copy{flex:1;min-width:0}
+#main .dvy-idea-copy small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#625084}
+#main .dvy-idea-copy b{display:block;font-size:16px;line-height:1.25;margin:4px 0 3px;color:var(--ink,#2b2732)}
+#main .dvy-idea-copy span{display:block;font-size:14px;line-height:1.38;color:var(--ink-2,#625f6d)}
+#main .dvy-idea-more{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;border-top:1px solid var(--line,#eee8e3);font-size:15.5px;font-weight:650;color:#5b4e8f}
+#main .dvy-idea-more span:first-child{color:#5b4e8f!important;font-weight:650}
+
+/* One tile on its own (books, before signs start at 6 months): same size photo as the paired tiles, full width */
+#main .dvy-areas.is-one{grid-template-columns:1fr}
+#main .dvy-areas.is-one .dvy-area-pic{width:64px}
+#main .dvy-connect .dvy-area-pic img{object-position:60% 40%}
+#main .dz-tip b{color:#5b4e8f}
+#main .dvy-connect{margin:22px 0 18px}
+#main .dvy-connect .hub-h2{margin:0 2px 12px}
+
+/* Dec 1, design-system pass: item icons are 42px rounded squares (13px corners) on the guide's pale, outline icon in its ink;
+   cards and tiles 20px corners (14 inside a card); row/tile titles 15.5px; labels 12.5px sentence case. */
+#main .dz-ic{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center}
+#main .dz-ic svg{width:23px;height:23px}
+#main .dz-mq,#main .dz-verdict,#main .dz-glance,#main .dz-today,#main .dz-ex,#main .dz-where,#main .dz-rest,#main .dz-change,#main .dz-diff,#main .dz-sign,#main .dz-book,#main .dvy-area,#main .dvy-idea{border-radius:20px}
+#main .dz-start{border-radius:20px}
+#main .dz-start .dz-sign{border-radius:14px}
+#main .dz-start h2{font-size:17px}
+#main .dz-sign b,#main .dz-book b,#main .dvy-area-copy b,#main .dvy-idea-copy b,#main .dz-today b,#main .dz-ex-rows b,#main .dz-rest-row b,#main .dz-where-now b,#main .dz-glance b{font-size:15.5px}
+#main .dz-diff>b,#main .dz-where h3,#main .dz-rest h3{font-size:17px}
+#main .dvy-idea-pic{border-radius:14px}
+#main .dvy-idea-copy small{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
+#main .dz-g-copy{flex:1;display:flex;justify-content:space-between;gap:10px;align-items:center}
+#main .dz-g-copy small{text-align:right}
+#main .dz-ex-rows>div,#main .dz-rest-row{gap:13px;padding:9px 0}
+#main .dz-milkrow{gap:13px}
+#main .dz-milkrow b{font-size:15.5px}
+#main .dz-where-now .dz-ic,#main .dz-rest .dz-ic{background:#fff!important}
+#main .dz-page .hub-note{margin:12px 2px 0}
+#main .dvy-area .hub-chev{display:none}
+#main .dvy-area-copy{padding-right:10px}
+
+#main .dz-expect .hub-qa{margin:0 0 6px}
+#main .dz-expect .hub-qa>div{border-radius:20px}
+#main .dz-expect .hub-qa b{font-size:17px;margin:3px 0 2px}
+#main .dz-page .hub-embed{margin-bottom:14px}
+/* What helps (Baby signs): item icons follow the design system: rounded squares, a soft background per item
+   (as Health's rows do), the icon always in Development's ink. */
+#main .dz-page .hub-iconstep-art{width:42px!important;height:42px!important;border-radius:13px!important;margin-bottom:10px}
+#main .dz-page .hub-iconstep-art svg{width:23px!important;height:23px!important}
+#main .dz-page .hub-iconstep:nth-child(3n+1) .hub-iconstep-art{background:#e6f5ec!important}
+#main .dz-page .hub-iconstep:nth-child(3n+2) .hub-iconstep-art{background:#e7effc!important}
+#main .dz-page .hub-iconstep:nth-child(3n+3) .hub-iconstep-art{background:#fff3dc!important}
+#main .dz-page .hub-iconstep-art svg,#main .dz-page .hub-iconstep-art svg [stroke]:not([stroke="none"]){stroke:#625084!important}
+
+/* ---- Dec 1 round 2: toggle, timeline, plan today, milk check ---- */
+#main .dz-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9ecf6;border:0;border-radius:16px;padding:4px;margin:0 0 14px}
+#main .dz-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;font-size:14.5px;font-weight:650;color:#5b6f97;background:transparent}
+#main .dz-seg button svg{width:17px;height:17px}
+#main .dz-seg button[aria-pressed="true"]{background:#6f7fae;color:#fff;box-shadow:0 1px 3px rgba(60,70,110,.18)}
+#main .dz-ex{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:16px 16px 8px;margin:0 0 12px}
+#main .dz-ex-bar{margin:2px 0 0}
+#main .dz-ex-bar .is-cat{background:#c4bbe6}
+#main .dz-ex-key{margin:12px 0 6px}
+/* timeline */
+#main .dz-tl{list-style:none;margin:6px 0 0;padding:0}
+#main .dz-tl li{position:relative;display:grid;grid-template-columns:62px 22px 1fr;align-items:start;gap:0 8px;padding:9px 0 13px}
+#main .dz-tl li:not(:last-child)::after{content:"";position:absolute;left:80px;top:30px;bottom:-6px;width:2px;background:#e6e2ee;border-radius:2px}
+#main .dz-tl-time{font-size:13px;font-weight:600;color:var(--ink-2,#5c5866);padding-top:2px;white-space:nowrap}
+#main .dz-tl i{width:16px;height:16px;border-radius:50%;margin:2px 0 0 3px;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 3px var(--card,#fffdf9)}
+#main .dz-tl .dz-k-awake i{background:#f3e5c6}#main .dz-tl .dz-k-nap i{background:#a99bd6}#main .dz-tl .dz-k-cat i{background:#c4bbe6}#main .dz-tl .dz-k-night i{background:#6b5e98}
+#main .dz-tl .dz-k-done i{background:#6f7fae;color:#fff;width:20px;height:20px;margin:0 0 0 1px}
+#main .dz-tl .dz-k-done i svg{width:12px;height:12px}
+#main .dz-tl .dz-k-done .dz-tl-copy b{color:var(--ink-2,#5c5866)}
+#main .dz-tl b{display:block;font-size:15.5px;font-weight:650;line-height:1.3}
+#main .dz-tl small{display:block;font-size:14px;line-height:1.4;color:var(--ink-2,#5c5866);margin-top:2px}
+#main .dz-tlcard{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:10px 16px 4px;margin:0 0 12px}
+#main .dz-tlcard .dz-tl{margin:0}
+/* "Today looks different?" link row */
+#main .dz-diff{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:13px;width:100%;background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:13px 14px;margin:0 0 18px}
+#main .dz-diff>span:nth-child(2){flex:1}
+#main .dz-diff b{display:block;font-size:15.5px;font-weight:650}
+#main .dz-diff small{display:block;font-size:14px;color:var(--ink-2,#5c5866);margin-top:1px}
+/* plan inputs */
+#main .dz-pin .hub-h2:first-child{margin-top:4px}
+#main .dz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+#main .dz-chips button{all:unset;cursor:pointer;padding:10px 15px;border-radius:999px;background:var(--card,#fffdf9);border:1px solid var(--line,#e2e4ee);font-size:14.5px;font-weight:600;color:#4e5a7c}
+#main .dz-chips button[aria-pressed="true"]{background:#6f7fae;border-color:#6f7fae;color:#fff}
+#main .dz-sseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9ecf6;border-radius:16px;padding:4px;margin:0 0 6px}
+#main .dz-sseg button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:14px;font-weight:600;color:#5b6f97}
+#main .dz-sseg button[aria-pressed="true"]{background:#6f7fae;color:#fff}
+#main .dz-tip{background:#e9ecfa;border-radius:16px;padding:13px 15px;margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--ink-2,#4e4a58)}
+#main .dz-tip b{color:var(--ink,#2b2732)}
+/* shared time pill */
+#main .dz-when{position:relative;display:flex;align-items:center;gap:13px;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;padding:11px 14px;margin:0 0 6px;cursor:pointer}
+#main .dz-when-v{flex:1;font-size:15.5px;font-weight:650}
+#main .dz-when-chev{font-size:22px;color:#a39daa}
+#main .dz-when input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0}
+/* milk check */
+#main .fd-group .dz-fdseg.is-2{grid-template-columns:1fr 1fr}
+#main .fd-group .dz-fdseg button[aria-pressed="true"]{background:#9b4766;color:#fff}
+#main .dz-opts{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;overflow:hidden;margin:0 0 6px}
+#main .dz-opts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;font-size:15.5px;font-weight:600;border-top:1px solid var(--line,#f0eae5)}
+#main .dz-opts button:first-child{border-top:0}
+#main .dz-opts button span{flex:1}
+#main .dz-opts i{width:20px;height:20px;border-radius:50%;border:2px solid #d8ccd2;box-sizing:border-box}
+#main .dz-opts button[aria-checked="true"] i{border:6px solid #9b4766}
+#main .dz-ans{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:16px;margin:16px 0 4px}
+#main .dz-ans-mark{flex:0 0 42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff}
+#main .dz-ans-mark svg{width:23px;height:23px}
+#main .dz-ans small{display:block;font-size:12.5px;font-weight:650}
+#main .dz-ans b{display:block;font-size:20px;line-height:1.25;margin:2px 0 4px;color:var(--ink,#2b2732)}
+#main .dz-ans p{margin:0;font-size:14px;line-height:1.45;color:var(--ink-2,#4e4a58)}
+#main .dz-ans.is-ok{background:#e6f5ec}#main .dz-ans.is-ok .dz-ans-mark,#main .dz-ans.is-ok small{color:#2f7a52}
+#main .dz-ans.is-no{background:#fdeee6}#main .dz-ans.is-no .dz-ans-mark,#main .dz-ans.is-no small{color:#b0552c}
+#main .dz-ans.is-soon,#main .dz-ans.is-wait{background:#fff3dc}#main .dz-ans.is-soon .dz-ans-mark,#main .dz-ans.is-soon small,#main .dz-ans.is-wait .dz-ans-mark,#main .dz-ans.is-wait small{color:#9a6a12}
+#main .dz-page .fd-pnote{margin-top:10px}
+
+#main .dz-sseg.is-3{grid-template-columns:repeat(3,1fr)}#main .dz-sseg.is-4{grid-template-columns:repeat(4,1fr)}
+#main .dz-sseg button{padding:6px 4px;line-height:1.2}
+#main .dz-tl li{background:none!important;color:inherit!important}
+#main .dz-tip{display:block}
+
+/* Dec 1 round 3 */
+#main .dz-opts button{padding:12px 16px}
+#main .dz-opts button span b{display:block;font-size:15.5px;font-weight:650;line-height:1.3}
+#main .dz-opts button span small{display:block;font-size:14px;font-weight:400;color:var(--ink-2,#6a6575);margin-top:1px}
+#main .dz-ans{display:grid;grid-template-columns:42px 1fr;gap:12px 13px;align-items:center;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;padding:16px;margin:20px 0 10px}
+#main .dz-ans-mark{width:42px;height:42px;border-radius:13px}
+#main .dz-ans small{font-size:12.5px;font-weight:600}
+#main .dz-ans b{font-size:17px;margin:1px 0 0}
+#main .dz-ans p{grid-column:1/-1;border-top:1px solid var(--line,#f0eae5);padding-top:12px;font-size:14px}
+#main .dz-ans.is-ok,#main .dz-ans.is-no,#main .dz-ans.is-soon,#main .dz-ans.is-wait{background:var(--card,#fffdf9)}
+#main .dz-ans.is-ok .dz-ans-mark{background:#e6f5ec}#main .dz-ans.is-no .dz-ans-mark{background:#fdeee6}#main .dz-ans.is-soon .dz-ans-mark,#main .dz-ans.is-wait .dz-ans-mark{background:#fff3dc}
+#main .dz-milkfoot{margin:0 2px 8px}
+#main .dz-dayroot .sv2-note{margin:0 0 12px}
+#main .dz-dayroot .sv2-note>i svg{width:23px;height:23px}
+#main .dz-tl .dz-k-done i svg,#main .dz-tl .dz-k-done i svg *{stroke:#fff!important}
+#main .dz-dayroot .dz-ic svg,#main .dz-dayroot .dz-ic svg *:not([stroke="none"]){stroke:#5677a6!important}
+/* Dec 1: play idea deck (swipe between ideas) */
+#main .dvc{margin:0 0 8px}
+#main .dvc-top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 10px}
+#main .dvc-count{margin:0;font-size:15px;font-weight:650;color:#4f6b3a}
+#main .dvc-all{all:unset;cursor:pointer;font-size:15px;font-weight:650;color:#4f6b3a;padding:6px 0 6px 10px}
+#main .dvc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;margin:0 -2px;padding:0 2px 4px}
+#main .dvc-track::-webkit-scrollbar{display:none}
+#main .dvc-card{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box;padding:0 2px}
+#main .dvc-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+#main .dvc-nav button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:650;display:flex;align-items:center;gap:6px;white-space:nowrap}
+#main .dvc-prev{background:var(--card,#fffdf9);border:1px solid var(--line,#e2e5da)!important;color:#4f6b3a}
+#main .dvc-next{background:#55703f;color:#fff}
+#main .dvc-nav button:disabled{opacity:.4;cursor:default}
+#main .dvc-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#main .dvc-dots i{width:6px;height:6px;border-radius:50%;background:#cdd6c3}
+#main .dvc-dots i.is-on{background:#55703f;width:16px;border-radius:3px}
+#main .dvc-hint{text-align:center;margin:6px 0 0;font-size:13px;color:var(--ink-2,#6a6575)}
+#main .dvc .dvc-top .dvc-all{color:#4f6b3a}
+#main .dvc .dvc-nav .dvc-prev{background:var(--card,#fffdf9);border:1px solid #dfe5d6;color:#4f6b3a;padding:0 14px}
+#main .dvc .dvc-nav .dvc-next{background:#55703f;color:#fff;padding:0 16px}
+#main .dvc .dvc-dots{flex-wrap:nowrap;gap:4px;min-width:0}
+#main .dvc .dvc-dots i{width:5px;height:5px;flex:none}
+#main .dvc .dvc-dots i.is-on{width:12px}
+#main .dvc .dvc-track{margin:0;padding:0 0 4px}#main .dvc .dvc-card{padding:0}
+#main .dvc .dvc-track{align-items:flex-start}#main .dvc .dvc-card{padding:0 1px}
+#main .dvc .dvc-count,#main .dvc .dvc-top .dvc-all,#main .dvc .dvc-nav .dvc-prev{color:#625084}
+#main .dvc .dvc-nav .dvc-prev{border-color:#e5e0fc}
+#main .dvc .dvc-nav .dvc-next{background:#625084}
+#main .dvc .dvc-dots i{background:#ddd7f3}#main .dvc .dvc-dots i.is-on{background:#625084}
+/* Dec 1 night: More ways to play, one set of small tiles */
+#main .dvy-ways{margin:22px 0 18px}
+#main .dvy-ways-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#main .dvy-ways-grid.is-3{grid-template-columns:repeat(3,1fr)}
+#main .dvy-way{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;min-height:118px}
+#main .dvy-ways-grid.is-3 .dvy-way{align-items:center;text-align:center;padding:14px 8px}
+#main .dvy-way-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px}
+#main .dvy-way-ic svg{width:23px;height:23px}
+#main .dvy-way-ic svg,#main .dvy-way-ic svg [stroke]:not([stroke="none"]){stroke:#625084}
+#main .dvy-way b{font-size:15.5px;font-weight:650;line-height:1.25;color:var(--ink,#2b2840)}
+#main .dvy-way small{font-size:13.5px;line-height:1.3;color:var(--ink-2,#5e5a75);margin-top:2px}
+#main .dvy-ways-grid.is-4 .dvy-way{display:grid;grid-template-columns:42px 1fr;column-gap:11px;align-items:center;min-height:0;padding:13px 12px}
+#main .dvy-ways-grid.is-4 .dvy-way-ic{grid-row:1/3;margin:0}
+#main .dvy-ways-grid.is-4 .dvy-way b{align-self:end}
+#main .dvy-ways-grid.is-4 .dvy-way small{align-self:start}
+#main .dvy-ways-grid.is-3 .dvy-way{min-height:0}
+#main .dvy-ways-grid.is-2 .dvy-way,#main .dvy-ways-grid.is-3 .dvy-way{align-items:center;text-align:center;padding:14px 8px}
+#main .dvy-ways-grid.is-2{grid-template-columns:1fr 1fr}
+/* Dec 1 night: "Try this together" as the one soft green feature card (design system: Try this together is green) */
+#main .dvy-idea.is-feature{background:linear-gradient(135deg,#eef4e6 0%,#f5f7ee 100%);border:0;box-shadow:none;border-radius:24px}
+#main .dvy-idea.is-feature .dvy-idea-main{display:grid;grid-template-columns:1fr 42%;gap:0;align-items:stretch;padding:0;min-height:176px}
+#main .dvy-idea.is-feature .dvy-idea-copy{padding:18px 12px 16px 18px;display:flex;flex-direction:column}
+#main .dvy-idea.is-feature .dvy-idea-copy small{color:#4f6b3a}
+#main .dvy-idea.is-feature .dvy-idea-copy b{font-size:19px;line-height:1.2;margin:4px 0 5px}
+#main .dvy-idea.is-feature .dvy-idea-copy span{font-size:14px}
+#main .dvy-idea.is-feature .dvy-idea-go{font-style:normal;align-self:flex-start;margin-top:auto;background:#625084;color:#fff;font-size:14px;font-weight:650;border-radius:999px;padding:8px 14px 8px 15px}
+#main .dvy-idea.is-feature .dvy-idea-go i{font-style:normal;margin-left:2px}
+#main .dvy-idea.is-feature .dvy-idea-copy span.dvy-idea-go{display:inline}
+#main .dvy-idea.is-feature .dvy-idea-pic{width:auto;height:auto;border-radius:0 24px 0 0;background:#e3ead8}
+#main .dvy-idea.is-feature .dvy-idea-more{border-top:1px solid rgba(79,107,58,.14);padding:13px 18px}
+#main .dvy-idea.is-feature .dvy-idea-more,#main .dvy-idea.is-feature .dvy-idea-more span:first-child{color:#4f6b3a!important}
+/* tighter, even spacing at the bottom of the page */
+#main .dvy-trysec{margin-top:20px}
+#main .dvy-ways{margin:20px 0 16px}
+#main .dvy-ways .hub-h2{margin-bottom:10px}
+#main .dvy-ways-grid.is-2 .dvy-way,#main .dvy-ways-grid.is-3 .dvy-way{padding:12px 8px 12px}
+#main .dvy-ways .dvy-way-ic{margin-bottom:8px}
+#main .dvy-idea.is-feature .dvy-idea-go{margin-top:12px}
+/* Dec 1 night, round 2: closer to Yarden's Development mockup */
+#main .dvy-look .dvy-area{flex-direction:column;min-height:0}
+#main .dvy-look .dvy-area-pic{width:100%;height:118px;position:relative;overflow:visible}
+#main .dvy-look .dvy-area-pic img{object-position:50% 22%;border-radius:20px 20px 0 0}
+#main .dvy-look .dvy-area-badge{position:absolute;left:10px;bottom:-17px;width:34px;height:34px;border-radius:11px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(43,40,64,.12)}
+#main .dvy-look .dvy-area-badge svg{width:20px;height:20px}
+#main .dvy-look .dvy-area-badge svg,#main .dvy-look .dvy-area-badge svg [stroke]:not([stroke="none"]){stroke:#625084}
+#main .dvy-look .dvy-area-copy{padding:22px 12px 13px;justify-content:flex-start}
+#main .dvy-idea.is-feature .dvy-idea-h{font-family:var(--display,'Fredoka',inherit);font-size:23px!important;line-height:1.15;margin:0 0 6px;color:var(--ink,#2b2840)}
+#main .dvy-idea.is-feature .dvy-idea-copy{padding:20px 10px 18px 18px}
+#main .dvy-idea.is-feature .dvy-idea-go{display:inline-flex!important;align-items:center;gap:7px;line-height:1.2;padding:9px 14px 9px 12px;max-width:100%}
+#main .dvy-idea.is-feature .dvy-idea-go i{display:grid;place-items:center;width:18px;height:18px;flex:none}
+#main .dvy-idea.is-feature .dvy-idea-go svg{width:16px;height:16px}
+#main .dvy-idea.is-feature .dvy-idea-main{min-height:190px}
+#main .dvy-idea.is-feature{background:linear-gradient(120deg,#e9f1e0 0%,#f3f6ea 60%,#f6f4e8 100%)}
+#main .dvy-trysec{margin-top:22px}
+#main .dvy-idea.is-feature .dvy-idea-main{grid-template-columns:1fr 37%}
+#main .dvy-idea.is-feature .dvy-idea-h{font-size:22px!important}
+#main .dvy-idea.is-feature .dvy-idea-go{white-space:nowrap;font-size:13.5px}
+#main .dvy-look .dvy-area-pic{height:104px}
+#main .dvy-idea.is-feature .dvy-idea-go{white-space:normal;border-radius:18px;text-align:left}
+/* Try this together: compact */
+#main .dvy-idea.is-feature .dvy-idea-main{min-height:0;grid-template-columns:1fr 34%}
+#main .dvy-idea.is-feature .dvy-idea-copy{padding:14px 10px 14px 16px}
+#main .dvy-idea.is-feature .dvy-idea-h{font-size:18px!important;margin:0 0 3px}
+#main .dvy-idea.is-feature .dvy-idea-copy span{font-size:13.5px;line-height:1.35}
+#main .dvy-idea.is-feature .dvy-idea-go{margin-top:9px;font-size:13px;padding:6px 12px 6px 10px;gap:5px}
+#main .dvy-idea.is-feature .dvy-idea-go svg{width:13px;height:13px}
+#main .dvy-idea.is-feature .dvy-idea-go i{width:14px;height:14px}
+#main .dvy-idea.is-feature .dvy-idea-pic{border-radius:0 20px 0 0}
+#main .dvy-idea.is-feature{border-radius:20px}
+#main .dvy-idea.is-feature .dvy-idea-more{padding:10px 16px;font-size:14.5px}
