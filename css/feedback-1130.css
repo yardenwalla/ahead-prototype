@@ -800,3 +800,12 @@
 #main .fb-rp-meta{display:block;overflow:hidden}
 #main .fb-rp-mrow{display:flex;flex-wrap:wrap;row-gap:6px;margin-left:-12px}
 #main .fb-rp-mi,#main .fb-rp-mi:first-child{padding:0 11px;border-left:1px solid #ddd3cb}
+#main .fb-rp-serve{align-items:center}#main .fb-rp-serve p{font-size:15.5px}
+/* Dec 1 (Yarden): steps easier on the eyes: one sentence per line, more air, time and heat as small labels */
+#main .fb-rp-steps li{padding:15px 0;gap:14px;line-height:1.5}
+#main .fb-rp-steps li>span{display:flex;flex-direction:column;gap:6px;min-width:0}
+#main .fb-rp-l{display:block;font-size:16px;color:#2b2733}
+#main .fb-rp-fx{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+#main .fb-rp-fx em{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:13px;font-weight:600;color:#6b4256;background:#fbeef3;border-radius:999px;padding:4px 10px}
+#main .fb-rp-fx svg{width:14px;height:14px;color:#9b4766}
+#main .fb-rp-steps i{margin-top:0}

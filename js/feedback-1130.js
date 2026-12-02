@@ -642,22 +642,52 @@
     const none = pg.querySelector('.fb-lm-none'); if (none) none.hidden = !q || any > 0;
   };
   const alText = r => { const al = r.al && r.al.length ? r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') : ''; return al ? `Contains ${al} · Try ${r.al.length > 1 ? 'each' : al} on its own first` : ''; };
+  // Dec 1 (Yarden): how to serve each recipe at this baby's age, with the next change. [from month, how, short name for the next step]
+  const SV = {
+    pancakes: [[6, 'Finger-size strips {s} can hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
+    lentil: [[6, 'Smooth, on a preloaded spoon.', 'A little lumpier'], [7, 'A little lumpy, mashed with a fork.']],
+    omelet: [[6, 'Finger-size strips {s} can hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
+    oats: [[6, 'Runny, on a preloaded spoon.', 'Thicker'], [8, 'Thicker, for {o} to scoop.']],
+    yogurt: [[6, 'Smooth, on a preloaded spoon.', 'With little bits of fruit'], [9, 'With little bits of soft fruit stirred in.']],
+    beans: [[6, 'Finger-wide toast strips {s} can hold.', 'Small squares'], [9, 'Small squares {s} can pick up.']],
+    salmon: [[6, 'Finger-size strips {s} can hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
+    meatballs: [[9, 'Squashed flat or cut into quarters, so nothing round is left.']],
+    pasta: [[9, 'Small, soft shapes. Cut long pasta short.']],
+    oatfingers: [[6, 'Soft fingers {s} can hold.', 'Small squares'], [9, 'Small squares {s} can pick up.']],
+    eggybread: [[6, 'Finger-wide strips {s} can hold.', 'Small squares'], [9, 'Small squares {s} can pick up.']],
+    tofuscramble: [[6, 'Soft clumps {s} can grab.', 'Crumbles'], [9, 'Crumbles {s} can pick up.']],
+    eggbites: [[6, 'Halved, for {o} to hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
+    fritters: [[6, 'Finger-size strips {s} can hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
+    shrimprice: [[9, 'Small, soft clumps {s} can pick up.']],
+    chili: [[9, 'Mashed, with the beans squashed flat until {s} {chew|chews} well.']],
+    stew: [[9, 'Shredded and mashed.', 'Small, soft pieces'], [12, 'Small, soft pieces {s} can pick up.']],
+    cottagepie: [[9, 'By the spoonful, or let {o} scoop with {p} hands.']],
+    muffins: [[6, 'Halved, for {o} to hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
+    tahinibites: [[6, 'Whole, for {o} to hold.', 'Broken into small pieces'], [9, 'Broken into small pieces.']]
+  };
+  const serveFor = (r, m) => { const b = SV[r.id]; if (!b) return r.serve;
+    if (m < b[0][0]) return `Save this one for later. At ${b[0][0]} months: ${b[0][1].charAt(0).toLowerCase() + b[0][1].slice(1)}`;
+    let i = 0; b.forEach((x, j) => { if (m >= x[0]) i = j; });
+    const next = b[i + 1]; return b[i][1] + (next ? ` ${b[i][2]} from ${next[0]} months.` : ''); };
   // The recipe: photo, name, time and how many it makes; how it fits this baby; what's in it; the steps; Cook with me.
   function recipePage(id) {
     const r = RECIPES.find(x => x.id === id); if (!r) return null;
     const m = ageMo(), ing = ingOf(r), al = alText(r);
     const forLine = r.from > m ? `From ${r.from} months` : babyLine();
-    const serveTxt = r.why;
     const keep = r.keep.replace(/\.$/, '').split(/, /).map((s, i) => i ? s.charAt(0).toUpperCase() + s.slice(1) : s);
     return page(`<header class="fb-rp-head"><figure>${img(r.pic, r.n)}</figure><h1>${F(r.n)}</h1><p class="fb-rp-meta"><span class="fb-rp-mrow"><span class="fb-rp-mi">${I.clock}${F(r.time)}</span><span class="fb-rp-mi">${I.fork}${F(r.makes)}</span>${/freezer/i.test(r.keep) ? `<span class="fb-rp-mi">${I.snow}${F('Freezes well')}</span>` : ''}</span></p></header>`,
-      `<section class="fb-rp-serve"><span class="fb-rp-sph"><img src="assets/feeding/rv-${r.id}.jpg?v=1" alt="" loading="lazy"></span><div><b>${F(forLine)}</b><p>${F(serveTxt)}</p><p class="fb-rp-band">${F(r.serve)}</p></div></section>`
+      `<section class="fb-rp-serve"><span class="fb-rp-sph"><img src="assets/feeding/rv-${r.id}.jpg?v=1" alt="" loading="lazy"></span><div><b>${F(forLine)}</b><p>${F(serveFor(r, m))}</p></div></section>`
       + (al ? `<p class="fb-rp-al">${I.drop}<span>${F(al)}</span></p>` : '')
       + h2('Ingredients') + `<div class="fb-rp-ing" style="--n:${ing.length === 4 || ing.length < 3 ? 2 : 3}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
       // Dec 1 (Yarden): the full instruction for every step, so the page works without Cook with me.
       + `<div class="fb-rp-sh">${h2('Steps')}<button class="fb-rp-cookpill" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button></div>`
-      + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${F(t)}</span></li>`).join('')}</ol>`
+      + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${String(t).split(/(?<=\.)\s+(?=[A-Z])/).map(x => `<span class="fb-rp-l">${F(x)}</span>`).join('')}</span></li>`).join('')}</ol>`
       + `<p class="fb-rp-store">${I.box}<span><b>${F('Store:')}</b> ${keep.map(F).join(' · ')}</span></p>`, 'fb-recipe fb-rp');
   }
+  // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
+  const facts = t => { const out = []; const tm = String(t).match(/(\d+(?:–\d+)?)\s*(minutes?|hours?)( a side)?/); if (tm) out.push([I.clock, `${tm[1]} ${tm[2].startsWith('h') ? (tm[1] === '1' ? 'hour' : 'hours') : 'min'}${tm[3] || ''}`]);
+    const deg = String(t).match(/(\d{3})°F/); if (deg) out.push([I.oven, `Oven ${deg[1]}°F`]); else { const h = String(t).match(/on (medium-low|medium|low)(?! for)/); if (h) out.push([I.heat, `${h[1].charAt(0).toUpperCase() + h[1].slice(1)} heat`]); }
+    return out; };
   // Cook with me: one step at a time, with its photo, what goes in, and what's next.
   const cookAt = {};
   window.fbCookOpen = id => { cookAt[id] = 0; openPage(`chg:${FCAT}:mock:cook-${id}`); };
@@ -665,13 +695,9 @@
     const x = RX[r.id] || { t: [], use: [] }, N = r.how.length, ing = ingOf(r), last = n === N - 1;
     const title = i => x.t[i] || `Step ${i + 1}`;
     const chips = (x.use[n] || []).map(i => ing[i]).filter(Boolean);
-    // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
-    const facts = t => { const out = []; const tm = String(t).match(/(\d+(?:–\d+)?)\s*(minutes?|hours?)( a side)?/); if (tm) out.push([I.clock, `${tm[1]} ${tm[2].startsWith('h') ? (tm[1] === '1' ? 'hour' : 'hours') : 'min'}${tm[3] || ''}`]);
-      const deg = String(t).match(/(\d{3})°F/); if (deg) out.push([I.oven, `Oven ${deg[1]}°F`]); else { const h = String(t).match(/on (medium-low|medium|low)(?! for)/); if (h) out.push([I.heat, `${h[1].charAt(0).toUpperCase() + h[1].slice(1)} heat`]); }
-      return out; };
     const fx = facts(r.how[n]);
     const up = last
-      ? `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pic, '')}</span><div><em>${F('Then serve')}</em><b>${F(r.serve)}</b><small>${F(r.keep)}</small></div></div>`
+      ? `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pic, '')}</span><div><em>${F('Then serve')}</em><b>${F(serveFor(r, ageMo()))}</b><small>${F(r.keep)}</small></div></div>`
       : '';
     return `<div class="fb-cook" data-id="${r.id}" data-n="${n}">
       <div class="fb-ck-top"><button class="fb-ck-x" onclick="back()" aria-label="${esc(F('Close'))}">${I.x}</button><p>${F(`Step ${n + 1} of ${N}`)}</p><span></span></div>
