@@ -30,7 +30,7 @@ check(!clean(a.html()).includes('Try a stroller ride, car ride'), 'Catnap troubl
 a.run("chgAnswer('Sleep:rhythm:2',0)");
 check(clean(a.html()).includes('rolls both ways'), 'Rolling FAQ retains the both-directions condition');
 a.run("openPage('chg:Feeding:s:3')");
-check(clean(a.html()).includes('Learn infant choking first aid') || clean(a.html()).includes('Choking first aid'), 'Possible choking is an action, not a casual experiment');
+check(/choking first aid|Gagging or choking\? How to tell, and first aid/i.test(clean(a.html())), 'Possible choking is an action, not a casual experiment');
 
 const ids = new Set();
 for (let age=0; age<=12; age++) {

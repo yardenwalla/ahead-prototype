@@ -71,7 +71,8 @@
       let ok = savePhotos(all);
       if (!ok) { all[m] = shrink(image, 360, 0.8); ok = savePhotos(all); }
       if (ok && typeof storyResetPosition === 'function') storyResetPosition(m);
-      const y = scrollY; render(); scrollTo(0, y);
+      // Nov 30 (tester: "it jumped to 7 months"): stay on the month the photo was added to, after the page redraws.
+      const y = scrollY; render(); if (typeof memPick === 'function' && document.querySelector(`.mem-card[data-m="${m}"]`)) memPick(m); scrollTo(0, y);
       if (!ok) return hubToast('Couldn’t keep that photo', 'This viewer can’t store photos. Open Ahead in your phone’s browser to keep them.');
       // Saved first, calmly. Sharing is one tap away, never automatic.
       hubToast('Photo saved', `${m === 0 ? 'Newborn' : m === 12 ? '1 year' : m + ' month' + (m === 1 ? '' : 's')} · in Memories`, typeof storyShare === 'function' ? ['Share', `storyShare(${m}, { saved: true })`] : null);
@@ -430,7 +431,7 @@
   function saveFirstPage() {
     const a = developmentMonth(actualMonth()), ideas = a < 2 ? ['First smile', 'First bath', 'First outing', 'Lifted head on tummy'] : a < 5 ? ['First laugh', 'Held head up', 'Rolled over', 'Grabbed a toy'] : a < 8 ? ['Sat up', 'First taste of food', 'First tooth', 'Rolled over'] : a < 11 ? ['Crawled', 'Pulled up', 'First tooth', 'Waved bye-bye'] : ['First word', 'First steps', 'Waved bye-bye', 'Clapped'];
     return detailPage('Development', 'Firsts', 'Save a first', 'What did Maya do? It goes in Memories.',
-      `<section class="hub-card hub-own-first"><label for="firstTitle">${F('What happened')}</label><input id="firstTitle" class="search" maxlength="80" placeholder="${F('For example, ' + ideas[0].charAt(0).toLowerCase() + ideas[0].slice(1))}"><p class="hub-own-ideas">${F('Ideas')}</p><div class="hub-choice-chips">${ideas.map(t => `<button onclick="hubFirstFill('${t}')">${t}</button>`).join('')}</div><p class="hub-own-ideas">${F('Which month?')}</p>${memMonthChips(window.__firstMonth != null ? window.__firstMonth : actualMonth(), 'hubFirstMonth')}<button class="hub-button" onclick="hubSaveFirst()">${F('Save to Memories')}</button></section>`, 'star');
+      `<section class="hub-card hub-own-first"><label for="firstTitle">${F('What happened')}</label><input id="firstTitle" class="search" maxlength="80" placeholder="${F('For example, ' + ideas[0].charAt(0).toLowerCase() + ideas[0].slice(1))}"><p class="hub-own-ideas">${F('Ideas')}</p><div class="hub-choice-chips">${ideas.map(t => `<button onclick="hubFirstFill('${t}')">${t}</button>`).join('')}</div><label class="hub-own-ideas" for="firstDate">${F('When?')}</label>${(() => { const d0 = window.__firstMonth != null ? memMonthDate(window.__firstMonth) : iso(NOW); return `<input id="firstDate" class="search hub-first-date" type="date" value="${d0}" min="${profile.dob}" max="${iso(NOW)}">`; })()}<button class="hub-button" onclick="hubSaveFirst()">${F('Save to Memories')}</button></section>`, 'star');
   }
   function detailPage(cat, context, title, lead, inner, artName) { return H().detail(cat, context, title, lead, inner, artName); }
 
@@ -555,7 +556,8 @@
       ['Out and about', 'plane', 'Flying with a baby', 'chg:Out and about:d:fly', 'flying fly plane flight flights airport travel traveling trip vacation holiday ears passport abroad tsa security jetlag timezone'],
       ['Out and about', 'road', 'Road trips', 'chg:Out and about:d:road', 'road trip drive driving long car ride travel vacation holiday'],
       ['Out and about', 'crib', 'Staying with family or in a hotel', 'chg:Out and about:d:away', 'babyproof relatives in-laws old crib drop side hotel airbnb grandparents travel crib portable crib pack and play play yard vacation holiday'],
-      ['Out and about', 'bag', 'What to pack', 'chg:Out and about:d:bag', 'diaper bag pack packing packing list outing out leave the house checklist'],
+      ['Out and about', 'bag', 'Trip packing list', 'chg:Out and about:d:tripbag', 'trip packing list pack suitcase vacation holiday travel nights away hotel abroad passport'],
+      ['Out and about', 'bag', 'Diaper bag', 'chg:Out and about:d:bag', 'diaper bag pack outing out leave the house checklist'],
       ['Out and about', 'home', 'Errands and first outings', 'chg:Out and about:d:errands', 'outing outings errand errands store grocery shopping cart stroll park cafe restaurant eating out highchair crowds germs first outing leave the house doctor waiting room nursing in public'],
       ['Out and about', 'sun', 'Hot and cold days out', 'chg:Out and about:d:weather', 'hot heat summer cold winter snow weather temperature bug spray insect repellent mosquito deet overheating stroller cover car seat coat'],
       ['Out and about', 'plane', 'Going abroad with a baby', 'chg:Out and about:d:abroad', 'abroad international passport vaccine vaccines shots measles travel clinic water mosquito jet lag mexico europe overseas'],
@@ -800,7 +802,7 @@
 
   /* ---------- Your own firsts, with a date ---------- */
   window.hubSaveFirst = function () {
-    const t = (document.getElementById('firstTitle') || {}).value || '', d = memMonthDate(window.__firstMonth != null ? window.__firstMonth : actualMonth());
+    const t = (document.getElementById('firstTitle') || {}).value || '', dv = (document.getElementById('firstDate') || {}).value, d = dv && dv >= profile.dob && dv <= iso(NOW) ? dv : memMonthDate(window.__firstMonth != null ? window.__firstMonth : actualMonth());
     if (!t.trim()) return hubToast('Add what happened', 'For example: Crawled.');
     const data = journeyData();
     data.records.push({ id: 'milestone-own-' + Date.now(), type: 'milestone', title: t.trim().slice(0, 80), date: d, notes: '', status: 'attended', own: true });
@@ -808,6 +810,9 @@
     const rec = data.records[data.records.length - 1];
     window.__firstMonth = null; memShowMonth(memMonthOf(d)); hubToast('A first, saved', `“${t.trim()}” is in Memories`, ['See it in Memories', `document.querySelectorAll('.hub-toast').forEach(t=>t.remove());memShowMonth(memMonthOf('${d}'))`]);
   };
+  // Nov 30 (tester feedback): a first is added by its date, and Memories puts it in the right month.
+  window.hubFirstWhen = d => { if (!d) return ''; const m = memMonthOf(d); return `In Memories, it goes under ${m === 0 ? 'Newborn' : m === 12 ? '1 year' : m === 1 ? '1 month' : m + ' months'}`; };
+  window.hubFirstDateHint = d => { const el = document.getElementById('firstWhen'); if (el) el.textContent = hubFirstWhen(d); };
   window.hubFirstFill = t => { const el = document.getElementById('firstTitle'); if (el) { el.value = t; el.focus(); } };
 
   /* ---------- Saves are plain taps: some in-app viewers block form submits ---------- */
@@ -966,6 +971,14 @@ window.hubCenterStages = function () {
     memShowMonth(m);
     hubToast('Moved', `“${r.title}” is now in ${m === 0 ? 'the newborn month' : WORDS[m]}.`, ['Undo', `document.querySelectorAll('.hub-toast').forEach(t=>t.remove());memUndoMove('${id}','${before}')`]);
   };
+  // Nov 30 (Yarden): a moment moves by its date, like Save a first. Changing the date moves it; Undo puts it back.
+  window.memMoveDate = function (id, d) {
+    if (!d) return; const data = journeyData(), r = data.records.find(x => x.id === id); if (!r || r.date === d) return;
+    const before = r.date; r.date = d;
+    if (!saveJourneyData(data)) return hubToast('Couldn’t save that', 'This viewer can’t store entries.');
+    const m = memMonthOf(d); memShowMonth(m);
+    hubToast('Moved', `“${r.title}” is now in ${m === 0 ? 'the newborn month' : WORDS[m]}.`, ['Undo', `document.querySelectorAll('.hub-toast').forEach(t=>t.remove());memUndoMove('${id}','${before}')`]);
+  };
   window.memUndoMove = (id, d) => { const data = journeyData(), r = data.records.find(x => x.id === id); if (r) { r.date = d; saveJourneyData(data); render(); } };
   if (typeof journeyEventEdit !== 'function') return;
   const base = journeyEventEdit;
@@ -973,6 +986,6 @@ window.hubCenterStages = function () {
     const r = journeyData().records.find(x => x.id === id);
     if (!r || r.type !== 'milestone') return base(id);
     const m = memMonthOf(r.date);
-    return `<div class="quiet-category hub-page hub-detail mem-move" style="${yearTheme('Memories')}">${typeof detailPageTop === 'function' ? detailPageTop('Memories') : ''}<div class="hub-detail-head"><p class="hub-context">In ${esc(name())}’s memory book</p><h1>${esc(r.title)}</h1><p class="hub-lead">${esc('In the wrong month? Tap the right one and it moves.')}</p></div><section class="hub-card mem-move-card">${memMonthChips(m, 'memMoveTo', id)}</section><button class="journey-remove mem-move-remove" type="button" onclick="if(removeJourneyRecord('${id}'))memShowMonth(${m})">Remove from Memories</button></div>`;
+    return `<div class="quiet-category hub-page hub-detail mem-move" style="${yearTheme('Memories')}">${typeof detailPageTop === 'function' ? detailPageTop('Memories') : ''}<div class="hub-detail-head"><p class="hub-context">In ${esc(name())}’s memory book</p><h1>${esc(r.title)}</h1><p class="hub-lead">${esc('Wrong date? Change it here.')}</p></div><section class="hub-card mem-move-card hub-own-first"><label class="hub-own-ideas" for="memDate">When?</label><input id="memDate" class="search hub-first-date" type="date" value="${esc(r.date)}" min="${profile.dob}" max="${iso(NOW)}" onchange="memMoveDate('${id}', this.value)"></section><button class="journey-remove mem-move-remove" type="button" onclick="if(removeJourneyRecord('${id}'))memShowMonth(${m})">Remove from Memories</button></div>`;
   };
 })();

@@ -513,15 +513,43 @@
     // Safe sleep: a labeled crib, then a quick yes/skip check (Yarden's mockup).
     'chg:Sleep:safe': () => {
       const fig = $('.hub-detail > figure.hub-figure.is-wide, figure.hub-figure.is-wide'), tiles = $('.hub-ess3'); if (!fig) return;
+      // Dec 1 (Yarden): back to the labeled photo and checklist, minus the rows the photo already shows (on the back, a
+      // sleep sack, a bare crib). The list keeps what a photo can't: where, the room, a pacifier. Rolling moves to the lead.
+      const lead = [...document.querySelectorAll('.hub-detail-head p')].find(e => /naps and nights/.test(e.textContent)); if (lead) lead.textContent = F('The same rules for naps and nights, even once {s} can roll.');
+      // Dec 1 (Yarden): this page is Safe sleep at every stage, so it leads with what's new at the stage the parent came
+      // from (a previewed stage counts), matching that stage's Safe sleep row.
+      { const from = (typeof historyStack !== 'undefined' && historyStack[historyStack.length - 1]) || '', mm = /^chg:Sleep:s:(\d)$/.exec(from);
+        const v = mm ? +mm[1] : stageNow(), live = !mm || +mm[1] === stageNow(), a = live ? m() : [0.5, 2, 5, 9][v] ?? m();
+        const low = live ? (answers.mattressLowered === 'Yes' || answers.mattressLowest === 'Yes') : a >= 8, lowest = live && answers.mattressLowest === 'Yes';
+        const N = v <= 0 ? ['Swaddle until the first try to roll', 'How to swaddle, and when to stop', 'swaddle']
+          : v === 1 ? (live && answers.swaddleStopped === 'Yes' ? ['Rolling onto {p} tummy?', 'What to do before and after {s} can roll back', 'rolling'] : ['Stop swaddling at the first try to roll', 'Then a sleep sack, arms free', 'swaddleoff'])
+          : a >= 12 ? ['A lovey is fine after 12 months', 'Small and soft. No bottle in the crib', 'lovey']
+          : !low ? ['Lower the crib mattress', 'Before {s} can sit on {p} own', 'mattress']
+          : a >= 8 && !lowest ? ['Set the mattress to its lowest', 'Before {s} can pull up to stand', 'mattress']
+          : ['Rolling onto {p} tummy?', 'Let {o} stay there once {s} can roll both ways', 'rolling'];
+        fig.insertAdjacentHTML('beforebegin', `<button class="ssw-newbox" onclick="${go('chg:Sleep:d:' + N[2])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span><small>${F(live ? 'New at this stage' : 'At this stage')}</small><b>${F(N[0])}</b><em>${F(N[1])}</em></span><i aria-hidden="true">›</i></button>`); }
       fig.outerHTML = pinPhoto('crib.jpg', 'A baby asleep on their back in a sleep sack, arms out, in a bare crib with a fitted sheet', [['On {p} back', 56, 31, 'r'], ['Sleep sack, no blanket', 24, 40, 'b'], ['Bare crib, firm mattress', 80, 76, 'l']], 'ssw-crib');
       const [sh, sb] = sec('Setting up the crib'); if (sh) { sb.remove(); sh.remove(); }
       const check = (t, sub) => `<li><i aria-hidden="true">✓</i><span><b>${F(t)}</b><small>${F(sub)}</small></span></li>`;
-      // Nov 28: Yarden prefers the original checklist; the annotated photo already teaches it. The pacifier tip lives here now, with its how-to one tap away.
       const paci = `<li><i aria-hidden="true">✓</i><span><b>${F('A pacifier, if you like')}</b><small>${F('Once feeding is going well')}</small><button class="ssw-ess-link" onclick="openPage('chg:Daily rhythm:d:p:pacifier')">${F('How to offer one')} ›</button></span></li>`;
-      if (tiles) tiles.outerHTML = card('Check every sleep', `<ul class="ssw-checks">${check('Back to sleep, every time', 'Even once {s} can roll')}${check('Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat')}${check('Nothing else in the crib', 'A firm, flat mattress and a fitted sheet. No pillows, blankets, bumpers or toys')}${check('A cool, smoke-free room', 'Too warm is less safe')}${m() < 3 && answers.swaddleStopped !== 'Yes' ? check('A swaddle or a sleep sack', 'No swaddle once rolling starts') : ''}${paci}</ul>`, 'ssw-check');
+      if (tiles) tiles.outerHTML = card('Check every sleep', `<ul class="ssw-checks">${check('Own sleep space', 'Crib, bassinet or play yard. Not a sofa, bed, swing or car seat')}${m() < 3 && answers.swaddleStopped !== 'Yes' ? check('A swaddle until rolling starts', 'Then a sleep sack, arms out') : ''}${check('A smoke-free room', 'No smoking or vaping in the home or car')}${paci}</ul>`, 'ssw-check')
+        // Dec 1 (Yarden): what to wear depends on the room, and plenty of homes have no AC or heat. Pick the room you have.
+        // AAP: dress baby in no more than one layer more than an adult would wear; avoid overheating; no hats indoors for sleep.
+        + card('Dress for the room', (() => { const mo = new Date().getMonth(), def = mo >= 5 && mo <= 8 ? 'hot' : (mo >= 10 || mo <= 2) ? 'cold' : 'mild';
+          let k = def; try { k = localStorage.getItem('ahead-ssw-room') || def; } catch (e) {}
+          // Dec 1 (Yarden's mockup): cool to warm, the layers as a picture with labels, then the room's own safety tips.
+          const R = [['cold', 'Cool', 'Under 68°F', ['Footed pajamas', 'Thick sleep sack', 'about 2.5 TOG'], ['Still no blankets or hats in the crib', 'Keep space heaters well away from the crib']],
+            ['mild', 'Comfortable', '68–72°F', ['Light pajamas', 'Sleep sack', 'about 1.0 TOG'], ['One layer more than you’d wear to sleep']],
+            ['hot', 'Warm', 'Over 72°F', ['Bodysuit|short sleeves', 'Light sleep sack', 'about 0.5 TOG'], ['Very warm? The bodysuit alone is fine', 'A fan to move the air, not pointed at {o}', 'No hat, and nothing heavy']]];
+          return `<p class="ssw-room-q">${F('How warm is {p} room at night?')}</p><div class="ssw-room" role="group" aria-label="${F('How warm is the room?')}">${R.map(([id, t, sub]) => `<button class="${id === k ? 'is-on' : ''}" aria-pressed="${id === k}" onclick="sswRoom('${id}', this)"><b>${F(t)}</b><small>${F(sub)}</small></button>`).join('')}</div>`
+            + R.map(([id, , , [l1, l2, tog], L]) => `<div class="ssw-room-what" data-room="${id}"${id === k ? '' : ' hidden'}><figure class="ssw-layers"><img src="assets/sleep/dress-${id}.jpg?v=5" alt="${F(`${l1.split('|')[0]} and a ${l2.toLowerCase()}`)}" loading="lazy"><span class="ssw-plus" aria-hidden="true">+</span><figcaption><span>${F(l1.split('|')[0])}${l1.includes('|') ? `<small>(${F(l1.split('|')[1])})</small>` : ''}</span><span>${F(l2)}<small>(${F(tog)})</small></span></figcaption></figure></div>`).join('')
+            + `<p class="ssw-layers-note">${F('Your sleep sack’s label shows the room temperatures it’s made for. If {p} neck feels sweaty, take a layer off.')}</p>`; })(), 'ssw-roomcard');
       const acc = $('.hub-accs'); if (acc) acc.outerHTML = card('As ' + nm() + ' grows', `<button class="hub-row" onclick="${go('chg:Sleep:d:safegrow')}"><span class="hub-row-copy"><b>${F('What changes, and when')}</b><small>${F('Swaddle, crib, mattress and more, by age')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`, 'ssw-rowcard');
     }
   };
+  window.sswRoom = (k, btn) => { try { localStorage.setItem('ahead-ssw-room', k); } catch (e) {} const c = btn.closest('.ssw-roomcard') || document;
+    c.querySelectorAll('.ssw-room button').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    c.querySelectorAll('.ssw-room-what').forEach(u => { u.hidden = u.dataset.room !== k; }); };
   // Rough day or night: the two helpers lead, because they answer what parents ask most (Yarden, Nov 21).
   // How to swaddle: a photo for each step.
   PAGES['chg:Sleep:d:swaddle'] = () => {
@@ -775,7 +803,8 @@
       A < 8 ? [['Night sleep', 'd:nightfeeds', 'Dropping night feeds', nurse ? 'feed-nurse.jpg' : 'feed.jpg'], ['Bedtime', 'd:earlybed', 'An earlier bedtime', 'book.jpg'], ['Safe sleep', 'd:mattress', 'Lower the mattress', 'mattress.jpg', 1]]
         : [['Night sleep', 'd:nightwake', 'Night waking comes back', 'nightwake.jpg'], ['Bedtime', 'd:goodbye', 'Short, steady goodbyes', 'goodbye.jpg'], A >= 12 ? ['Safe sleep', 'd:lovey', 'A small lovey, after 1', 'mattress.jpg', 1] : ['Safe sleep', 'd:mattress', 'Mattress at its lowest', 'mattress.jpg', 1]]][v];
     // Nov 23 cohesion pass: no red "Safety step" tag on one row of the set (rows in a set share one shape, and Ahead tags no guide on a row).
-    const rows = ROWS.map(([t, r, g, img]) => `<button class="hub-row fd-prow" onclick="${go('chg:Sleep:' + r)}"><span class="fd-thumb"><img src="${IMG + img}" alt="" loading="lazy"></span><span class="hub-row-copy"><b>${F(t)}</b><small>${F(g)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('');
+    // Dec 1 (Yarden): at every stage the Safe sleep row opens the one Safe sleep page, which leads with this row's step.
+    const rows = ROWS.map(([t, r, g, img]) => `<button class="hub-row fd-prow" onclick="${go('chg:Sleep:' + (t === 'Safe sleep' ? 'safe' : r))}"><span class="fd-thumb"><img src="${IMG + img}" alt="" loading="lazy"></span><span class="hub-row-copy"><b>${F(t)}</b><small>${F(g)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('');
     const grid = main.querySelector('.ssw-now-tiles');
     if (grid) grid.outerHTML = `<div class="hub-list fd-plist ssv-rows">${rows}</div>`;
     main.querySelectorAll('.ssw-simple-rows, .ssw-now-extra').forEach(e => e.remove());

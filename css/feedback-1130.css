@@ -1,0 +1,768 @@
+/* Tester feedback round (Nov 30). Built from the Feeding and Everyday care styles already in the app. */
+
+/* Age tabs inside a page (food by food) */
+#main .fb-tabs{display:flex;gap:6px;margin:2px 0 12px;overflow-x:auto;scrollbar-width:none}
+#main .fb-tabs::-webkit-scrollbar{display:none}
+#main .fb-tabs button{flex:none;min-height:36px;padding:7px 14px;border-radius:999px;border:1px solid #efd5df;background:#fff;color:#9b4766;font-size:14px;font-weight:650}
+#main .fb-tabs button.is-on{background:#9b4766;border-color:#9b4766;color:#fff}
+#main .fb-opt-label{display:block;font-style:normal;font-size:11px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#9b4766;margin-bottom:2px}
+#main .fb-opts .ct-th img{object-fit:cover}
+#main .fb-safe{margin-top:14px;padding:14px 16px;border-radius:16px;background:#f6f2ee}
+#main .fb-safe b{display:block;font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:#4d443b;margin-bottom:4px}
+#main .fb-safe p{margin:0;font-size:14.5px;line-height:1.45;color:#3a3540}
+
+/* The food grid */
+#main .fb-foods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#main .fb-food{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #efe9e2 inset;overflow:hidden;text-align:center;padding-bottom:9px}
+#main .fb-food span{display:block;aspect-ratio:1;overflow:hidden}
+#main .fb-food img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-food b{display:block;font-size:13.5px;font-weight:650;color:#2b2733;margin-top:7px;padding:0 4px;line-height:1.25}
+
+/* Two doors on the Feeding stage page */
+#main .fb-doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .fb-doors button{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe9e2 inset;overflow:hidden;padding-bottom:12px}
+#main .fb-doors span{display:block;height:96px;overflow:hidden}
+#main .fb-doors img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-doors b{display:block;font-size:15px;font-weight:700;color:#2b2733;margin:10px 12px 2px}
+#main .fb-doors small{display:block;font-size:12.5px;line-height:1.35;color:#6b6573;margin:0 12px}
+
+/* Recipes */
+#main .fb-facts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+#main .fb-facts span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#fbe9ef;color:#87496a;font-size:13px;font-weight:600}
+#main .fb-facts svg{width:15px;height:15px}
+#main .fb-need{list-style:none;margin:0;padding:6px 16px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #efe9e2 inset}
+#main .fb-need li{padding:10px 0 10px 18px;position:relative;font-size:15px;color:#2b2733;border-bottom:1px solid #f1ece6}
+#main .fb-need li:last-child{border-bottom:0}
+#main .fb-need li:before{content:'';position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:#d98aa9}
+#main .fb-steps{list-style:none;margin:0;padding:4px 16px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #efe9e2 inset}
+#main .fb-steps li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #f1ece6;font-size:15px;line-height:1.45;color:#2b2733}
+#main .fb-steps li:last-child{border-bottom:0}
+#main .fb-steps i{flex:none;width:24px;height:24px;border-radius:50%;background:#fbe4ec;color:#9b4766;font-style:normal;font-weight:750;font-size:13px;display:grid;place-items:center;margin-top:1px}
+#main .fb-recipe .fd-list{margin-top:14px}
+
+/* Allergens: a strip to pick from, and the chosen one's how-to */
+#main .fb-al-strip{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;margin:4px -20px 12px;padding:2px 20px 4px;scroll-snap-type:x proximity}
+#main .fb-al-strip::-webkit-scrollbar{display:none}
+#main .fb-al-t{all:unset;flex:none;width:78px;cursor:pointer;text-align:center;scroll-snap-align:center}
+#main .fb-al-t span{display:block;position:relative;width:78px;height:78px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #efe9e2 inset}
+#main .fb-al-t img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-al-t.is-on span{box-shadow:0 0 0 3px #9b4766}
+#main .fb-al-t i{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:#3f7350;color:#fff;display:grid;place-items:center}
+#main .fb-al-t b{display:block;font-size:12.5px;font-weight:650;color:#2b2733;margin-top:6px}
+#main .fb-al-t.is-on b{color:#9b4766}
+#main .fb-al-card{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe9e2 inset;padding:14px 14px 14px}
+#main .fb-al-top{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+#main .fb-al-top img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+#main .fb-al-top em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#9b4766}
+#main .fb-al-top b{display:block;font-size:18px;font-weight:700;color:#2b2733;margin-top:2px}
+#main .fb-al-card .fb-steps{box-shadow:none;padding:0}
+#main .fb-al-had{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin-top:10px;border-radius:999px;border:1.5px solid #9b4766;color:#9b4766;font-weight:700;font-size:15px}
+#main .fb-al-had.is-on{background:#e5f0e7;border-color:#e5f0e7;color:#3f7350}
+
+/* Everyday care: the rash grid is three across, like "Is this normal?" */
+#main .care-see.fb-rashes{grid-template-columns:repeat(3,minmax(0,1fr))}
+#main .care-see.fb-rashes img{object-fit:cover}
+#main .fb-opts .ct-tx small{padding-left:0!important;margin-left:0!important;display:block}
+#main .fb-opts .ct-tx b{display:block}
+#main .fb-steps b{font-weight:700;color:#2b2733}
+#main .fb-al-card .fb-steps span{color:#5f5966}
+#main .fb-al-had{font-family:inherit}
+/* Development: toys are tappable */
+#main button.dev-toy{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card,#fffdf9);border:1px solid var(--line,#eee8e3);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#main button.dev-toy b{display:block;padding:9px 8px 11px;font-size:13px;font-weight:600;line-height:1.3;text-align:center;color:var(--ink,#2b2732)}
+#main .fb-toy-hero img{max-height:240px;width:100%;object-fit:cover}
+/* Memories: a first by its date */
+#main .hub-first-date{margin:4px 0 6px;font-size:16px}
+#main .hub-first-when{margin:0 2px 14px;font-size:13.5px;color:#6d666d}
+#main label.hub-own-ideas{display:block;font-weight:inherit}
+/* Timeline: "now" is the first stop on the path, in the same design as the months after it */
+#main .tl-around .tl-pill.is-now{background:var(--tl-plum,#5b4a8a)!important;color:#fff!important}
+#main .tl-around>li.tl-ent.tl-nowstop>.tl-dot{background:var(--tl-plum,#5b4a8a)!important;border-color:var(--tl-plum,#5b4a8a)!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--tl-plum,#5b4a8a) 18%,transparent)}
+#main .tl-around>li.tl-nowstop:first-child::before{top:18px!important}
+/* Home story: hold to pause works on iPhone (no text callout or selection while holding) */
+.st-player{-webkit-touch-callout:none;touch-action:none}
+.st-player.is-paused .st-bars{opacity:.45;transition:opacity .2s}
+/* Childcare care card: a typical day */
+#main .care-see.care-rashgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#main .care-see.care-rashgrid img{object-fit:cover}
+/* Nov 30, round 2 (Yarden's inspiration): the food guide with a plain header, search, and bigger serving photos */
+#main .fb-plain{margin:6px 2px 16px}
+#main .fb-plain .fb-eb{margin:0 0 6px;font-size:12.5px;font-weight:750;letter-spacing:.9px;text-transform:uppercase;color:#9b4766}
+#main .fb-plain h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.5px;color:#2b2733}
+#main .fb-plain>p:last-child{margin:8px 0 0;font-size:16px;line-height:1.45;color:#6b6573}
+#main .fb-search{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:0 14px;min-height:48px;border-radius:16px;background:#fffdf9;box-shadow:0 0 0 1px #e9e2da inset}
+#main .fb-search svg{width:20px;height:20px;flex:none;fill:none;stroke:#6b6573;stroke-width:1.8;stroke-linecap:round}
+#main .fb-search input{all:unset;flex:1;font-size:16px;color:#2b2733;min-height:44px}
+#main .fb-search input::placeholder{color:#8a838b}
+#main .fb-food[hidden]{display:none}
+#main .fb-food b{text-align:left;padding:0 10px;font-size:14.5px}
+#main .fb-none{margin:4px 2px 0;font-size:14px;color:#6b6573}
+#main .fb-now{margin:-2px 2px 14px;font-size:14px;font-weight:700;color:#9b4766}
+#main .fb-ways{background:#fffdf9;border-radius:18px;box-shadow:0 0 0 1px #ece6df inset;padding:4px 12px}
+#main .fb-way{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #efe9e2}
+#main .fb-way:first-child{border-top:0}
+#main .fb-way-img{display:block;aspect-ratio:1/0.98;border-radius:14px;overflow:hidden;background:#f3ece3}
+#main .fb-way-img img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-way em{display:block;font-style:normal;font-size:11.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:#9b4766;margin-bottom:4px}
+#main .fb-way b{display:block;font-size:18px;line-height:1.25;color:#2b2733}
+#main .fb-way p{margin:6px 0 0;font-size:15px;line-height:1.45;color:#6b6573}
+#main .fb-before{margin-top:16px}
+#main .fb-before>span{color:#9b4766}
+#main .fb-before>span svg{width:20px;height:20px}
+#main .fb-foot{margin:14px 2px 0;font-size:13.5px;color:#6b6573}
+#main .fb-food-page .fb-tabs{margin-bottom:8px}
+#main .fb-doors span{height:120px}
+#main .fb-steps2 b{display:block;font-size:15px}
+#main .fb-steps2 small{display:block;font-size:13.5px;line-height:1.4;color:#6b6573;margin-top:2px}
+#main .fb-al-had svg{flex:none}
+/* Timeline · First foods read-ahead (Yarden's mockup) */
+#main .fb-has-img{position:relative;padding-right:40%!important;overflow:hidden}
+#main .fb-head-img{position:absolute;right:0;top:0;bottom:0;width:38%;height:100%;object-fit:cover;border-radius:0 20px 20px 0}
+#main .fb-signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#fffdf9;border-radius:18px;box-shadow:0 0 0 1px #ece6df inset;padding:12px}
+#main .fb-sign{text-align:center}
+#main .fb-sign span{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden}
+#main .fb-sign img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-sign b{display:block;margin-top:8px;font-size:14px;line-height:1.25;color:#2b2733}
+#main .fb-icrows .hub-dot{background:#fbe4ec!important}
+#main .fb-tip-sprout{display:flex;gap:14px;align-items:flex-start}
+#main .fb-tip-sprout .fb-sprout{flex:none;width:34px;height:34px;display:grid;place-items:center}
+#main .fb-tip-sprout .fb-sprout svg{width:28px;height:28px}
+#main .fb-tip-sprout b{display:block}
+/* Outings: the packing list card on Staying away */
+#main .oa-tripcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:12px 16px 12px 12px;border-radius:20px;background:linear-gradient(90deg,#fbe3e2,#fdf0ee)}
+#main .oa-tripcard img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
+#main .oa-tripcard span{flex:1;min-width:0}
+#main .oa-tripcard small{display:block;font-size:11.5px;font-weight:750;letter-spacing:.7px;text-transform:uppercase;color:#a24d4d}
+#main .oa-tripcard b{display:block;font-size:18px;color:#2b2733;margin-top:2px}
+#main .oa-tripcard em{display:block;font-style:normal;font-size:14px;color:#6b6573;margin-top:2px}
+#main .oa-tripcard i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #a24d4d;color:#a24d4d;display:grid;place-items:center;font-style:normal;font-size:16px}
+#main .fb-dishcard{display:flex;gap:14px;align-items:center;background:#fffdf9;border-radius:18px;box-shadow:0 0 0 1px #ece6df inset;padding:12px;margin-bottom:6px}
+#main .fb-dishcard>span{flex:none;width:120px;height:120px;border-radius:14px;overflow:hidden}
+#main .fb-dishcard>span img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-dishcard .fb-facts{flex-direction:column;align-items:flex-start;margin:0}
+#main .fb-more{background:#fffdf9;border-radius:18px;box-shadow:0 0 0 1px #ece6df inset;padding:14px 16px;margin-bottom:10px}
+#main .fb-more>b{display:block;font-size:18px;color:#2b2733;margin-bottom:6px}
+#main .fb-more-r{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 0;border-top:1px solid #efe9e2;font-size:14.5px;line-height:1.4;color:#3a3540}
+#main .fb-more-r em{font-style:normal;font-weight:700;color:#8a838b;font-size:13px}
+#main .fb-more-r.is-now em{color:#9b4766}
+#main .fb-more>p{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#fbe4ec;font-size:14px;line-height:1.4;color:#5e3247}
+#main .fb-dish{margin:0 0 12px;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#f3ece3}
+#main .fb-dish img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-recipe .fb-facts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+/* Rash page: chips by where the rash is, six tiles at a time */
+#main .care-rashchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -20px 12px;padding:0 20px}
+#main .care-rashchips::-webkit-scrollbar{display:none}
+#main .care-rashchips button{flex:none;min-height:36px;padding:7px 14px!important;border-radius:999px;background:#fffdf9!important;border:1px solid #e3ecef;font-size:14px;font-weight:600;color:#2a6078!important}
+#main .care-rashchips button.is-on{background:#2a6078!important;border-color:#2a6078!important;color:#fff!important}
+#main .care-rashgrid button[hidden]{display:none}
+#main .fb-group[hidden]{display:none}#main .fb-group .hub-h2{margin-top:18px}#main .fb-group:first-of-type .hub-h2{margin-top:4px}
+#main .fb-group:not(.is-open) .fb-extra{display:none}
+#main .fb-group.is-search .fb-extra:not([hidden]){display:block}
+#main .fb-group.is-search .fb-showall{display:none}
+#main .fb-group button.fb-showall{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:9px;padding:11px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #efd5df inset;color:#9b4766 !important;font-size:14.5px;font-weight:650;text-align:center !important}
+#main .fb-more-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#main .fb-more-chip{flex:none;padding:4px 10px;border-radius:999px;background:#fbe3ea;color:#9b4766;font-size:12.5px;font-weight:700}
+#main .fb-serve-tip[hidden]{display:none}
+#main .fb-wait{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;box-shadow:0 0 0 1.5px #efd5df inset;padding:16px;margin:2px 0 16px}
+#main .fb-wait>span{flex:none;width:38px;height:38px;border-radius:50%;background:#fbe3ea;color:#9b4766;display:grid;place-items:center}
+#main .fb-wait>span svg{width:21px;height:21px}
+#main .fb-wait em{display:block;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9b4766}
+#main .fb-wait b{display:block;font-size:20px;font-weight:700;color:#2b2733;margin:3px 0 6px}
+#main .fb-wait p{margin:0;color:#57505f;font-size:15px;line-height:1.45}
+#main .fb-wait .fb-wait-instead{margin-top:8px}
+#main .fb-wait .fb-wait-instead strong{color:#2b2733}
+#main .fb-notnow{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe9e2 inset;padding:16px}
+#main .fb-notnow b{display:block;font-size:17px;font-weight:700;color:#2b2733;margin-bottom:4px}
+#main .fb-notnow p{margin:0;color:#57505f;font-size:15px;line-height:1.45}
+#main button.fb-linkrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #efe9e2 inset}
+#main button.fb-linkrow b{font-size:15.5px;font-weight:650;color:#2b2733}
+#main button.fb-linkrow svg{width:18px;height:18px;color:#9b4766}
+#main .fb-waitbar{display:flex;gap:12px;align-items:center;background:#fbe9ef;border-radius:18px;padding:14px 16px;margin:4px 0 6px}
+#main .fb-waitbar>span{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#9b4766;display:grid;place-items:center}
+#main .fb-waitbar>span svg{width:22px;height:22px}
+#main .fb-waitbar em{display:block;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9b4766}
+#main .fb-waitbar b{display:block;font-size:18px;font-weight:700;color:#2b2733;margin:2px 0 2px}
+#main .fb-waitbar p{margin:0;color:#57505f;font-size:14.5px;line-height:1.4}
+#main .fb-group-lead{margin:-4px 0 8px;color:#6b6472;font-size:14.5px}#main .fb-group-wait:not(.is-open) .fb-foods{display:none}#main .fb-group-wait.is-search .fb-foods{display:grid}
+#main button.fb-inlink{all:unset;cursor:pointer;display:inline-block;margin-top:6px;color:#9b4766;font-weight:700;font-size:14.5px}
+#main button.fb-way-go{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;width:100%;position:relative;padding:12px 30px 12px 0}
+#main .fb-way-chev{position:absolute;right:12px;top:50%;width:18px;height:18px;margin-top:-9px;color:#9b4766}
+#main .fb-al-prog{margin:-2px 0 12px}
+#main .fb-al-prog b{display:block;font-size:16px;font-weight:700;color:#2b2733}
+#main .fb-al-bar{display:block;height:8px;border-radius:99px;background:#f1e6ea;margin:8px 0 8px;overflow:hidden}
+#main .fb-al-bar i{display:block;height:100%;border-radius:99px;background:#9b4766}
+#main .fb-al-prog p{margin:0;color:#6b6472;font-size:14.5px;line-height:1.4}
+#main .fb-al-keep{display:flex;gap:12px;align-items:flex-start;padding:12px 0 4px}
+#main .fb-al-keep>span{flex:none;width:34px;height:34px;border-radius:50%;background:#fbe3ea;color:#9b4766;display:grid;place-items:center}
+#main .fb-al-keep b{display:block;font-size:15.5px;color:#2b2733}
+#main .fb-al-keep small{display:block;color:#6b6472;font-size:14px;line-height:1.4;margin-top:2px}
+#main .fb-al-card button.fb-al-had.is-on{background:#fff;color:#6b6472;border-color:#e6dde2}
+#main .fb-al-card .fb-al-food{display:block;margin:12px auto 2px;text-align:center}
+#main .fb-al-row{display:flex;align-items:center;gap:12px}
+#main .fb-al-row .fb-al-bar{flex:1;margin:0}
+#main .fb-al-row b{flex:none;font-size:14px;font-weight:700;color:#9b4766}
+#main .fb-al-prog p{margin-top:8px}
+#main .fb-al-links{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+#main .fb-al-card .fb-al-links .fb-inlink{margin:0}
+#main button.fb-al-undo{all:unset;cursor:pointer;color:#8a8290;font-size:13.5px;text-decoration:underline}
+#main ol.fb-steps3{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:12px}
+#main ol.fb-steps3 li{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center}
+#main .fb-s3-img{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f4eee8}
+#main .fb-s3-img img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-s3-img i{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff;color:#9b4766;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#main ol.fb-steps3 b{display:block;font-size:16px;font-weight:700;color:#2b2733;line-height:1.3}
+#main ol.fb-steps3 small{display:block;color:#6b6472;font-size:14.5px;line-height:1.4;margin-top:4px}
+#main .fb-al-top.no-img{grid-template-columns:1fr}
+#main .fb-al-then{margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:#f7f2ee;color:#57505f;font-size:14.5px;font-weight:600}
+#main .fb-rc-al{display:flex;gap:10px;align-items:center;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #efe9e2 inset}#main .fb-rc-al>span{flex:none;width:32px;height:32px;border-radius:50%;background:#fbe3ea;color:#9b4766;display:grid;place-items:center}#main .fb-rc-al>span svg{width:18px;height:18px}#main .fb-rc-al p{margin:0;color:#57505f;font-size:14.5px;line-height:1.4}#main .fb-rc-al b{color:#2b2733}
+#main .fb-rc-steps b{font-weight:550;font-size:15.5px;line-height:1.4}#main ol.fb-rc-steps li{grid-template-columns:38% 1fr}
+#main ol.fb-steps3.fb-rc-steps b{font-weight:500;font-size:15.5px;line-height:1.45;color:#2b2733}
+/* Care card: A typical day on its own page (Nov 30, from Yarden's mockup, in Childcare's own look) */
+/* Trip packing list: each group folds, with its count under the name */
+#main .oa-tripg summary b small{display:block;font-size:13px;font-weight:500;color:#8a7a70;margin-top:1px}
+#main .oa-tripg{margin:0 0 10px}
+#main .oa-tripg .oa3-fold-body .oa-chk{margin:0;border:0;box-shadow:none}
+/* Group icons sit outside the page's one-icon-each rule: a group and its first item may share a picture. */
+#main .oa-tripg .oa-gdot{width:42px;height:42px;border-radius:13px;background:var(--year-pale);padding:4px;flex:none;box-sizing:border-box}
+#main .oa-tripg .oa-gdot svg{width:100%;height:100%}
+/* Trip packing list, from Yarden's mockup (Nov 30) */
+#main .oa-thead{position:relative;overflow:hidden;min-height:132px;background:#fce7e2!important}
+#main .oa-thead > div{position:relative;z-index:1;max-width:62%}
+#main .oa-thead-img{position:absolute;right:0;top:0;height:100%;width:56%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
+#main .oa-tprog{display:flex;align-items:center;gap:14px;margin:14px 0 12px;padding:16px 18px;border-radius:20px;background:#fffdf9;border:1px solid #efe7de}
+#main .oa-tprog > div{flex:1;min-width:0}
+#main .oa-tprog b{display:block;font-size:17px;font-weight:700;color:#2b2733}
+#main .oa-tbar{display:block;height:8px;margin-top:10px;border-radius:99px;background:#efe9e4;overflow:hidden}
+#main .oa-tbar i{display:block;height:100%;border-radius:99px;background:#a34869}
+#main .oa-tprog .hub-link{margin:8px 0 0;padding:0;font-size:13.5px}
+#main .oa-tcheck{flex:none;width:44px;height:44px;border-radius:50%;background:#fbe4ec;color:#d79ab1;display:grid;place-items:center}
+#main .oa-tcheck svg{width:22px;height:22px}
+#main .oa-tcheck.is-on{background:#a34869;color:#fff}
+#main .oa-tg{margin:0 0 10px;border-radius:20px;background:#fffdf9;border:1px solid #efe7de;overflow:hidden}
+#main .oa-tg summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer}
+#main .oa-tg summary::-webkit-details-marker{display:none}
+#main .oa-tg-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--tg-bg);color:var(--tg-ink);padding:9px;box-sizing:border-box}
+#main .oa-tg-ic svg{width:100%;height:100%}
+#main .oa-tg-ic svg *{stroke:var(--tg-ink)}
+#main .oa-tg-t{flex:1;min-width:0}
+#main .oa-tg-t b{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:18px;font-weight:700;color:#2b2733}
+#main .oa-tg-t em{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--tg-bg);color:var(--tg-ink)}
+#main .oa-tg-t small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:#5c5664}
+#main .oa-tg summary > i{flex:none;width:10px;height:10px;border-right:2px solid #3f3a4d;border-bottom:2px solid #3f3a4d;transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .15s}
+#main .oa-tg[open] summary > i{transform:rotate(-135deg);margin-top:4px}
+#main .oa-tg-body{border-top:1px solid #f1ebe4}
+#main .oa-tg-body .oa-chk{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#main .oa-tnext{display:block;width:100%;margin:6px 0 16px;background:#a34869!important;color:#fff!important;border:0}
+#main .hub-detail .hub-button.oa-tnext,#main .hub-detail .hub-button.oa-tnext *{color:#fff!important}
+#main .oa-thead > div{max-width:58%}
+#main .oa-thead h1{font-size:25px!important;line-height:1.1!important}
+#main .oa-thead-img{width:44%!important}
+#main .oa-thead .oa3-head-ic{display:none!important}
+#main .oa-thead > div{max-width:none!important;padding-right:128px;box-sizing:border-box}
+#main .oa-thead h1{font-size:23px!important;white-space:nowrap}
+#main .oa-thead-img{width:150px!important;max-width:none}
+/* Trip packing list, second mockup: compact group rows, plain checklist inside */
+#main .oa-tprog{display:block;margin:14px 0 14px;padding:16px 18px 18px}
+#main .oa-tprog-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#main .oa-tprog-top b{font-size:17px}
+#main .oa-tprog-top .hub-link{margin:0;padding:0;font-size:13.5px}
+#main .oa-tbar{height:9px;margin-top:10px;background:#e9e6e0}
+#main .oa-tbar i{background:#6d6a14}
+#main .oa-tg{margin:0 0 10px;border-radius:18px;box-shadow:0 1px 3px rgba(60,40,30,.05)}
+#main .oa-tg summary{gap:14px;padding:12px 16px}
+#main .oa-tg-ic{width:40px;height:40px;border-radius:12px;padding:8px}
+#main .oa-tg summary > b{font-size:18px;font-weight:700;color:#2b2733}
+#main .oa-tg summary > em{font-style:normal;font-size:13.5px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--tg-bg);color:var(--tg-ink)}
+#main .oa-tg summary > i{margin-left:auto}
+#main .oa-tg[open] summary{background:var(--tg-bg)}
+#main .oa-tg[open] summary .oa-tg-ic{background:#fff}
+#main .oa-tg-list{padding:4px 18px 10px}
+#main .oa-tg-item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;padding:11px 0;cursor:pointer;font-size:15.5px;color:#2b2733;line-height:1.3}
+#main .oa-tg-item + .oa-tg-item > span:last-child{position:relative}
+#main .oa-tg-item > span:last-child{flex:1;padding-bottom:0}
+#main .oa-tg-item{border-top:1px solid #efe8e0}
+#main .oa-tg-item:first-child{border-top:0}
+#main .oa-tg-box{flex:none;width:24px;height:24px;border-radius:6px;border:1.5px solid #c9c2b8;background:#fff;display:grid;place-items:center;color:transparent}
+#main .oa-tg-box svg{width:16px;height:16px}
+#main .oa-tg-item.is-on .oa-tg-box{background:#6d6a14;border-color:#6d6a14;color:#fff}
+/* Trip list: the app's own round checks on the right, in Outings brown (Nov 30); nights picker */
+#main .oa-tg-item{gap:12px}
+#main .oa-tg-item.is-on > span{color:#8a7f78}
+#main .oa-tg-chk{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #e2b9a2;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:transparent}
+#main .oa-tg-item.is-on .oa-tg-chk{background:#8a4b2c;border-color:#8a4b2c;color:#fff}
+#main .oa-tbar i{background:#8a4b2c!important}
+#main .oa-tnights{margin:14px 0 0;padding:14px 16px;border-radius:20px;background:#fffdf9;border:1px solid #efe7de}
+#main .oa-tnights b{display:block;font-size:15.5px;color:#2b2733;margin-bottom:10px}
+#main .oa-tnights div{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#main .oa-tnights button{all:unset;box-sizing:border-box;text-align:center;padding:8px 0;border-radius:12px;border:1.5px solid #ece4da;background:#fff;font-weight:600;font-size:15px;color:#3f3a4d;cursor:pointer}
+#main .oa-tnights button.is-on{background:#8a4b2c;border-color:#8a4b2c;color:#fff}
+#main .oa-tnights + .oa-tprog{margin-top:10px}
+#main .oa-tg-item > span{flex:1;min-width:0}
+/* Nov 30: labels sit right on their fields (the global .search margin left a 23px gap) */
+#main .hub-own-first .search{margin:0 0 4px}
+#main .hub-own-first .hub-first-date{margin:0 0 6px}
+/* Nov 30 (Yarden: recipe pictures blurry and huge): the dish as a small photo beside its facts; step photos smaller */
+#main .fb-rc-dish>span{width:112px;height:112px}
+#main ol.fb-steps3.fb-rc-steps li{grid-template-columns:96px 1fr;align-items:center}
+#main ol.fb-rc-steps .fb-s3-img{width:96px}
+/* Nov 30: trip list, where to (abroad adds travel documents) */
+#main .oa-tnights b.oa-twhere{margin:14px 0 10px}
+#main .oa-tnights div.oa-twhere-row{grid-template-columns:1fr 1fr}
+#main .oa-tnights .oa-twhere-row button{padding:10px 6px;font-size:14.5px}
+/* Dec 1 (Yarden's iPhone): Safari centres a button's content, so short-named tiles got a gap above the photo. Stack from the top. */
+#main .fb-food{display:flex;flex-direction:column;justify-content:flex-start}
+#main .fb-food span{flex:none;width:100%}
+/* Not yet: one row like the other "open a list" rows, then air before the tip */
+#main .fb-group-wait button.fb-showall{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;background:#fff;box-shadow:0 0 0 1px #efe9e2 inset;color:#2b2733 !important}
+#main .fb-group-wait button.fb-showall::after{content:'›';margin-left:auto;font-size:22px;color:#9b4766;line-height:1}
+#main .fb-group-wait.is-open button.fb-showall::after{content:''}
+#main .fb-serve-tip{margin-top:22px}
+#main .oa3-tripcard{margin:6px 0 16px}
+/* Dec 1: Is this normal? common tiles (Feeding's food tile structure, Everyday care's blue) */
+#main .care-ctiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+#main .care-ctile .care-thumb-dots{display:flex;width:100%;height:100%;align-items:center;justify-content:center;gap:6px;background:#eaf3f8}
+#main .care-ctile .care-thumb-dots i{flex:none;width:22%;height:auto;aspect-ratio:1;border-radius:50%}
+/* Dec 1: safe sleep, dress for the room */
+#main .ssw-room{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#main .ssw-room button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;padding:10px 8px;text-align:center;background:#f3f5fb;box-shadow:0 0 0 1px #e1e7f3 inset}
+#main .ssw-room button b{display:block;font-size:14.5px;font-weight:700;color:#2b2733}
+#main .ssw-room button small{display:block;font-size:12px;color:#6b6472;margin-top:2px;line-height:1.3}
+#main .ssw-room button.is-on{background:#e7edfb;box-shadow:0 0 0 2px #4a63a8 inset}
+#main .ssw-room button.is-on b{color:#3a4f8f}
+#main .ssw-room-what{display:block}
+#main .ssw-layers{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#f3efe9}
+#main .ssw-layers img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#main .ssw-plus{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;color:#4a63a8;display:grid;place-items:center;font-size:22px;font-weight:600;box-shadow:0 2px 8px rgba(40,40,80,.15)}
+#main .ssw-layers figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-end}
+#main .ssw-layers figcaption span{max-width:48%;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.94);font-size:13px;font-weight:700;color:#2b2733;text-align:center;line-height:1.2;box-shadow:0 1px 4px rgba(40,40,60,.08)}
+#main .ssw-layers figcaption small{display:block;font-size:11.5px;font-weight:500;color:#57505f}
+#main .ssw-layers-note{margin:8px 0 0;text-align:center;font-size:12.5px;color:#6b6472}
+#main .ssw-room-what ul{margin:12px 0 0;padding:0 0 0 18px;display:grid;gap:6px;font-size:14.5px;line-height:1.4;color:#2b2733}
+#main .ssw-room-what[hidden]{display:none}
+#main .ssw-room-check{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#eaf0fb;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;color:#2f3d66}
+#main .ssw-room-check i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #4a63a8;color:#4a63a8;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;margin-top:1px}
+#main .ssw-room button{display:flex;flex-direction:column;justify-content:flex-start}
+/* Dec 1 (Yarden's mockups): recipes */
+#main .fb-chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 14px;padding:2px 16px;scrollbar-width:none}
+#main .fb-chips::-webkit-scrollbar{display:none}
+#main .fb-chips button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;padding:8px 15px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #efd5df inset;color:#9b4766;font-weight:650;font-size:14.5px}
+#main .fb-chips button.is-on{background:#9b4766;color:#fff;box-shadow:none}
+#main .fb-rgroup[hidden]{display:none}
+#main .fb-rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#main .fb-rhead .hub-h2{margin-bottom:10px}
+#main .fb-seeall{all:unset;cursor:pointer;color:#9b4766;font-weight:650;font-size:14.5px;flex:none}
+#main .fb-rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+#main .fb-rgroup:not(.is-open) .fb-rcard.fb-extra{display:none}
+#main .fb-rcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #efe9e2 inset;overflow:hidden;padding-bottom:12px}
+#main .fb-rcard>span{display:block;aspect-ratio:4/3;overflow:hidden}
+#main .fb-rcard img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rcard b{display:block;padding:10px 12px 0;font-size:15px;font-weight:700;color:#2b2733;line-height:1.25}
+#main .fb-rcard small{display:block;padding:4px 12px 0;font-size:13px;color:#6b6472}
+#main .fb-tipbox{background:#fbe4ec;border-radius:18px;padding:16px 18px;margin:6px 0 10px}
+#main .fb-tipbox b{display:block;color:#9b4766;font-size:16px;font-weight:700}
+#main .fb-tipbox p{margin:4px 0 0;color:#57505f;font-size:15px;line-height:1.45}
+#main .fb-rhero{background:#fbe4ec;border-radius:22px;overflow:hidden;margin:6px 0 14px}
+#main .fb-rhero figure{margin:0;aspect-ratio:16/9;overflow:hidden}
+#main .fb-rhero figure img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rhero>div{padding:16px 18px 18px}
+#main .fb-rhero .fb-eb{margin:0;color:#9b4766;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#main .fb-rhero h1{margin:6px 0 6px;font-size:26px;line-height:1.15;color:#2b2733}
+#main .fb-rhero>div>p{margin:0;color:#57505f;font-size:15.5px;line-height:1.45}
+#main .fb-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#main .fb-pills span{background:#fff;color:#9b4766;font-weight:650;font-size:13.5px;padding:6px 12px;border-radius:999px}
+#main .fb-servecard,#main .fb-keepcard{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe9e2 inset;padding:15px 18px;margin:0 0 12px}
+#main .fb-servecard .fb-eb{margin:0 0 4px;color:#9b4766;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#main .fb-servecard p:not(.fb-eb){margin:0;font-size:16px;font-weight:650;color:#2b2733;line-height:1.4}
+#main .fb-contains{background:#fdf1ec;border-radius:14px;padding:11px 16px;margin:0 0 6px;font-size:14.5px;color:#57505f}
+#main .fb-contains b{color:#9a5a3c}
+#main .fb-numsteps{list-style:none;margin:0 0 14px;padding:4px 16px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe9e2 inset}
+#main .fb-numsteps li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f1ece6;font-size:15.5px;line-height:1.45;color:#2b2733}
+#main .fb-numsteps li:last-child{border-bottom:0}
+#main .fb-numsteps i{flex:none;width:26px;height:26px;border-radius:50%;background:#fbe4ec;color:#9b4766;font-style:normal;font-weight:700;font-size:13.5px;display:grid;place-items:center;margin-top:-1px}
+#main .fb-keepcard b{display:block;font-size:16px;color:#2b2733}
+#main .fb-keepcard p{margin:3px 0 0;color:#6b6472;font-size:14.5px}
+#main button.fb-seeall{color:#9b4766 !important}
+/* Dec 1: food library, one grid with chips; names centred under the photo (Yarden's mockup) */
+#main .fb-serve .fb-food b{text-align:center}
+#main .fb-count{color:#6b6472;font-size:14px;flex:none}
+#main .fb-allfoods .fb-foods{margin-bottom:18px}
+/* Dec 1 (Yarden's mockup): allergens as a 3 × 3 grid of photo tiles, then How to start as photo rows */
+#main .fb-al-strip.fb-al-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible;margin:4px 0 18px;padding:0}
+#main .fb-al-grid .fb-al-t{width:auto;display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #efe9e2 inset;overflow:hidden;padding-bottom:9px}
+#main .fb-al-grid .fb-al-t span{width:100%;height:auto;aspect-ratio:3/2;border-radius:0;box-shadow:none}
+#main .fb-al-grid .fb-al-t b{margin-top:8px;font-size:14.5px;font-weight:650;color:#2b2733}
+#main .fb-al-grid .fb-al-t.is-on{box-shadow:0 0 0 2.5px #9b4766 inset}
+#main .fb-al-grid .fb-al-t.is-on b{color:#9b4766}
+#main .fb-al-grid .fb-al-t span i{top:6px;right:6px}
+#main .fb-al-card.is-steps{padding:6px 16px 16px}
+#main .fb-al-steps{list-style:none;margin:0;padding:0}
+#main .fb-al-steps li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #f1ece6}
+#main .fb-al-ph{flex:none;width:92px;height:80px;border-radius:12px;overflow:hidden}
+#main .fb-al-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-al-steps b{display:block;font-size:16px;font-weight:700;color:#2b2733;line-height:1.3}
+#main .fb-al-steps small{display:block;margin-top:3px;font-size:14px;color:#6b6472;line-height:1.4}
+#main .fb-al-grid .fb-al-t{text-align:center}
+#main .fb-al-grid .fb-al-t.is-on span{box-shadow:none}
+#main .fb-al-card.is-steps .fb-al-then{background:none;padding:12px 0 2px;margin:0;color:#6b6472;font-size:14.5px}
+#main .fb-al-grid .fb-al-t.is-on{outline:2.5px solid #9b4766;outline-offset:-1px}
+#main .fb-door1 .fd-thumb{width:96px}
+#main .fb-door1+.fb-tipbox,#main .fb-tipbox+.hub-rough-card{margin-top:12px}
+/* Dec 1 (Yarden's mockup): trip list set-up and one list card */
+#main .oa-tnights hr{border:0;border-top:1px solid #efe7de;margin:16px 0 14px}
+#main .oa-tnights small{display:block;margin:-6px 0 10px;color:#6b6472;font-size:14px}
+#main .oa-tnights div.oa-tmode{grid-template-columns:1fr 1fr;gap:10px}
+#main .oa-tmode button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;background:#f6f1ea;border:1.5px solid #ece3d8;font-weight:650;font-size:15.5px;color:#2b2733}
+#main .oa-tmode button svg{width:30px;height:30px}
+#main .oa-tmode button.is-on{background:#fde9dd;border-color:#c98a62;color:#8a4b2c}
+#main .oa-tnights div.oa-tchecks{display:grid;grid-template-columns:1fr;gap:4px}
+#main .oa-tnights .oa-tchecks button.oa-tcheck{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#2b2733}
+#main .oa-tnights .oa-tcheck i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #e2b9a2;background:#fff;color:transparent;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}
+#main .oa-tnights .oa-tcheck.is-on i{background:#8a4b2c;border-color:#8a4b2c;color:#fff}
+#main .oa-tlist{margin:16px 0 0;border-radius:20px;background:#fffdf9;border:1px solid #efe7de;overflow:hidden}
+#main .oa-tlist>header{padding:16px 16px 8px}
+#main .oa-tlist>header b{display:block;font-size:19px;color:#2b2733}
+#main .oa-tlist>header small{display:block;margin-top:3px;color:#6b6472;font-size:14px}
+#main .oa-tlist .oa-tprog{margin:0 16px 8px;padding:0;background:none;border:0;box-shadow:none}
+#main .oa-tlist .oa-tg{margin:0;border-radius:0;border:0;border-top:1px solid #efe7de;background:none}
+#main .oa-tlist .oa-tg-ic{background:#fde9dd;color:#a5532f}
+#main .oa-thead.is-plain{background:#fde9dd}
+/* Dec 1: Outings home per Yarden's mockup — words left, photo right; trip list leads "Get ready to go" */
+#main .oa4-hero.has-photo{display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:14px;align-items:center}
+#main .oa4-hero.has-photo .oa4-hero-txt h1{font-size:24px;line-height:1.18}
+#main .oa4-hero.has-photo .hub-lead{font-size:15px}
+#main .oa4-hero.has-photo .oa4-hero-photo{margin:0;aspect-ratio:auto;width:100%;height:100%;min-height:170px;max-height:240px;align-self:center}
+#main .oa4-hero.has-photo .oa4-hero-photo img{width:100%;height:100%;object-fit:cover}
+#main .oa4-hero.has-photo .oa3-hero-cta{grid-column:1/-1;justify-self:start;margin-top:16px}
+#main .oa4-ready{overflow:hidden}
+#main .oa4-trip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;margin:0 0 12px;padding:12px 16px 12px 12px;border-radius:20px;background:#fbe3d6}
+#main .oa4-trip img{width:92px;height:92px;border-radius:14px;object-fit:cover;flex:none}
+#main .oa4-trip span{flex:1;min-width:0}
+#main .oa4-trip b{display:block;font-size:18px;color:#2b2733}
+#main .oa4-trip small{display:block;font-size:14.5px;color:#57505f;margin-top:4px;line-height:1.35}
+#main .oa4-trip i{flex:none;font-style:normal;font-size:28px;line-height:1;color:#8a4b2c}
+/* Dec 1 (Yarden: "why don't these look as good as the inspiration?"): Dress for the room as one soft lavender panel,
+   light buttons, cut-out clothes floating on a tinted stage, small label pills. */
+#main .ssw-card.ssw-roomcard{background:#f5f2fc;border-color:#e8e3f6;padding:12px}
+#main .ssw-roomcard .ssw-room{gap:8px;margin-bottom:10px}
+#main .ssw-roomcard .ssw-room button{background:#fff;box-shadow:0 0 0 1px #e6e1f4 inset;padding:9px 6px;border-radius:14px}
+#main .ssw-roomcard .ssw-room button b{font-size:15px;font-weight:650}
+#main .ssw-roomcard .ssw-room button small{font-size:12.5px}
+#main .ssw-roomcard .ssw-room button.is-on{background:#ece7fb;box-shadow:0 0 0 1.5px #8d82cf inset}
+#main .ssw-roomcard .ssw-room button.is-on b{color:#3f3585}
+#main .ssw-roomcard .ssw-layers{background:linear-gradient(180deg,#ece7f9,#e6e0f6);border-radius:16px}
+#main .ssw-roomcard .ssw-layers img{object-fit:contain;padding:14px 18px 34px;box-sizing:border-box}
+#main .ssw-roomcard .ssw-plus{width:26px;height:26px;font-size:19px;color:#6b5fbf;top:43%}
+#main .ssw-roomcard .ssw-layers figcaption{left:12px;right:12px;bottom:10px}
+#main .ssw-roomcard .ssw-layers figcaption span{padding:4px 11px;font-size:12.5px;font-weight:650}
+#main .ssw-roomcard .ssw-layers figcaption small{font-size:11px}
+#main .ssw-roomcard .ssw-layers-note{font-size:12.5px;color:#6f6880;margin-top:8px}
+#main .ssw-roomcard .ssw-room-what ul{margin:10px 2px 0;font-size:14px;color:#3d3750;gap:4px}
+#main .ssw-roomcard .ssw-room-check{background:#fff;color:#3d3750;margin-top:10px}
+#main .ssw-roomcard .ssw-room-check i{border-color:#8d82cf;color:#6b5fbf}
+#main .oa4-trip{padding:14px 16px 14px 14px;background:linear-gradient(100deg,#fbe1d4,#fdeee6)}
+#main .oa4-trip img{width:100px;height:84px;border-radius:0;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(140,80,50,.18))}
+#main .ssw-roomcard .ssw-layers{background:#ece8fa}
+#main .ssw-roomcard .ssw-layers img{object-fit:cover;padding:0}
+#main .ssw-roomcard .ssw-plus{top:46%}
+#main .sv2-page .care-tpl-card.ssw-roomcard{background:#f6f3fd!important;border-color:#e8e3f6!important;padding:12px}
+#main .ssw-roomcard .ssw-layers{padding-bottom:12px}
+#main .ssw-roomcard .ssw-layers figcaption{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 22px;margin-top:-6px}
+#main .ssw-roomcard .ssw-layers figcaption span{max-width:none;justify-self:center;align-self:start}
+#main .ssw-roomcard .ssw-layers figcaption span:first-child{justify-self:end;margin-right:6%}
+#main .ssw-roomcard .ssw-layers figcaption span:last-child{justify-self:start;margin-left:6%}
+/* Dec 1 (Yarden's simplified Safe sleep mockup) */
+#main .ssw-safetop{margin:4px 0 12px;border-radius:20px;overflow:hidden}
+#main .ssw-safetop img{display:block;width:100%;aspect-ratio:12/5;object-fit:cover}
+#main .ssw-in > h2{margin:2px 4px 6px;font-size:19px;font-weight:750;color:#2b2733;letter-spacing:-.01em}
+#main .ssw-in + .ssw-in{margin-top:12px}
+#main .ssw-checks1 li{grid-template-columns:24px 1fr;gap:12px;padding:8px 2px}
+#main .ssw-checks1 i{width:22px;height:22px;font-size:12px}
+#main .ssw-checks1 b{display:inline;font-size:15px;font-weight:600}
+#main .ssw-checks1 small{display:inline;font-size:14px;margin:0}
+#main .ssw-roomcard .ssw-layers-note{margin-top:8px}
+#main .ssw-roomcard .ssw-neck{margin-top:2px}
+#main .ssw-roomcard .ssw-room-q{margin:-2px 4px 10px;font-size:14.5px;color:#57505f}
+#main .ssw-roomcard .ssw-layers-note{margin:10px 4px 2px;text-align:left;font-size:13.5px;line-height:1.45;color:#57505f}
+/* Dec 1 (Yarden): Dress for the room in Sleep's blue, not lavender */
+#main .sv2-page .care-tpl-card.ssw-roomcard{background:#f1f5fc!important;border-color:#dfe7f5!important}
+#main .ssw-roomcard .ssw-room button{box-shadow:0 0 0 1px #dfe6f3 inset}
+#main .ssw-roomcard .ssw-room button.is-on{background:#e3ebfb;box-shadow:0 0 0 1.5px #4a63a8 inset}
+#main .ssw-roomcard .ssw-room button.is-on b{color:#34508f}
+#main .ssw-roomcard .ssw-layers{background:#e2eaf8}
+#main .ssw-roomcard .ssw-plus{color:#4a63a8}
+#main .ssw-newbox{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid #dfe7f5}
+#main .ssw-newbox svg{flex:none;width:24px;height:24px;fill:none;stroke:#4a63a8;stroke-width:1.8;stroke-linecap:round}
+#main .ssw-newbox span{flex:1;min-width:0}
+#main .ssw-newbox small{display:block;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#4a63a8}
+#main .ssw-newbox b{display:block;font-size:16px;color:#2b2733;margin-top:2px}
+#main .ssw-newbox em{display:block;font-style:normal;font-size:14px;color:#6b6472;margin-top:1px}
+#main .ssw-newbox i{flex:none;font-style:normal;font-size:24px;color:#9aa3b8}
+#main .fb-al-door{margin-top:10px}
+/* Dec 1: Trip packing list header, matching its card on the Outings page */
+#main .oa-thead2{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:20px 16px 20px 20px;border-radius:24px;background:linear-gradient(100deg,#fbe1d4,#fdeee6)}
+#main .oa-thead2 > div{flex:1;min-width:0}
+#main .oa-thead2 small{display:block;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#a24d2c}
+#main .oa-thead2 h1{margin:6px 0 6px;font-size:27px;line-height:1.12;font-weight:800;color:#2b2733;letter-spacing:-.02em}
+#main .oa-thead2 p{margin:0;font-size:15px;line-height:1.4;color:#5e5560}
+#main .oa-thead2 img{flex:none;width:118px;height:auto;filter:drop-shadow(0 8px 12px rgba(140,80,50,.2))}
+/* Dec 1: questions first, then the list with Edit */
+#main .oa-tnights .oa-tmake{display:block;width:100%;margin-top:18px}
+#main .oa-tlist header.has-edit{display:flex;align-items:flex-start;gap:10px}
+#main .oa-tlist header.has-edit > span{flex:1;min-width:0}
+#main .oa-tlist header.has-edit > span b,#main .oa-tlist header.has-edit > span small{display:block}
+#main .oa-tlist button.oa-tedit{all:unset;cursor:pointer;flex:none;padding:7px 14px;border-radius:999px;background:#fbe7dc;color:#8a4b2c;font-size:14px;font-weight:700}
+#main .oa-tnights button.oa-tmake{background:#8a4b2c!important;color:#fff!important;border:0!important;min-height:50px;border-radius:16px;font-weight:700;font-size:16px}
+/* Dec 1 (Yarden: make the packing list card nicer) */
+#main .oa-tlist{border:0;box-shadow:0 1px 2px rgba(60,40,30,.05),0 6px 18px rgba(60,40,30,.06)}
+#main .oa-tlist>header.has-edit{align-items:center;gap:12px;padding:16px;background:linear-gradient(100deg,#fbe1d4,#fdeee6)}
+#main .oa-tlist .oa-tl-ic{flex:none!important;width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;color:#a5532f}
+#main .oa-tlist .oa-tl-ic svg{width:26px;height:26px}
+#main .oa-tlist>header.has-edit b{font-size:18px}
+#main .oa-tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#main .oa-tchips i{font-style:normal;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.75);font-size:12.5px;font-weight:600;color:#8a4b2c}
+#main .oa-tlist button.oa-tedit{display:inline-flex;align-items:center;gap:5px;background:#fff;padding:8px 12px;font-size:13.5px}
+#main .oa-tlist button.oa-tedit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#main .oa-tlist .oa-tprog{margin:0;padding:16px 16px 14px!important;border-bottom:1px solid #efe7de;border-radius:0}
+#main .oa-tlist .oa-tprog-top{align-items:baseline}
+#main .oa-tlist .oa-tprog-top b{font-size:26px;font-weight:800;color:#2b2733;letter-spacing:-.02em}
+#main .oa-tlist .oa-tprog-top b small{font-size:15px;font-weight:600;color:#6b6472;letter-spacing:0;margin-left:2px}
+#main .oa-tlist .oa-tprog-top em{font-style:normal;font-size:15px;font-weight:700;color:#8a4b2c}
+#main .oa-tlist .oa-tbar{height:10px;margin-top:10px;background:#f3ebe4}
+#main .oa-tlist button.oa-tuncheck{all:unset;cursor:pointer;display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;color:#8a4b2c}
+#main .oa-tlist .oa-tg:first-of-type{border-top:0}
+#main .oa-tlist>header.has-edit{background:#fffdf9;border-bottom:1px solid #f1e9e0}
+#main .oa-tlist .oa-tl-ic{background:#fde9dd}
+#main .oa-tchips i{background:#f8efe8}
+#main .oa-tlist button.oa-tedit{background:#fbe7dc}
+#main .oa-tlist .oa-tg[open] > summary{background:#fdf3ec!important}
+/* Dec 1 (Yarden): trip chips on one row under the title; Edit as a quiet link at the top right */
+#main .oa-tlist>header.oa-th2{display:grid!important;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:10px;align-items:center}
+#main .oa-th2 .oa-tl-ic{grid-row:1;grid-column:1}
+#main .oa-th2 > b{grid-row:1;grid-column:2;font-size:18px;line-height:1.2}
+#main .oa-th2 .oa-tchips{grid-row:2;grid-column:1/-1;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#main .oa-th2 .oa-tchips i{flex:none;white-space:nowrap;padding:5px 11px;font-size:13px}
+#main .oa-tlist .oa-th2 button.oa-tedit{grid-row:1;grid-column:3;align-self:center;background:none;padding:6px 2px;font-size:14px;color:#8a4b2c;text-decoration:underline;text-underline-offset:3px}
+#main .oa-tlist .oa-th2 button.oa-tedit svg{display:none}
+/* Dec 1 (Yarden): care card must-haves first; preview only once they're in */
+
+/* ===== Dec 1 · Little meals, the recipe page and Cook with me (Yarden's 3-screen mockup) ===== */
+#main .fb-lm-head{margin:6px 2px 14px}
+#main .fb-lm-head h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.6px;color:#2b2733;display:flex;align-items:flex-start;gap:6px}
+#main .fb-lm-spark{color:#c04f78;width:34px;height:26px;margin:-4px 0 0 auto;flex:none}
+#main .fb-lm-spark svg{width:100%;height:100%}
+#main .fb-lm-head .fb-lm-for{margin:6px 0 0;font-size:16px;color:#3d3744;font-weight:500}
+#main .fb-lm-head p:last-child{margin:8px 0 0;font-size:16px;line-height:1.45;color:#57505f}
+#main .fb-lm-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;margin:0 0 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;color:#7a7280}
+#main .fb-lm-search svg{width:19px;height:19px;flex:none}
+#main .fb-lm-search input{all:unset;flex:1;min-width:0;font-size:16px;color:#2b2733}
+#main .fb-lm-search input::placeholder{color:#8b8390}
+#main .fb-lm .fb-chips{margin-bottom:16px}
+#main .fb-lm .fb-chips button{background:#fffaf6;box-shadow:0 0 0 1px #e9dfd8 inset;color:#3d3744;font-weight:550}
+#main .fb-lm .fb-chips button.is-on{background:#9b4766;color:#fff;box-shadow:none;font-weight:650}
+#main .fb-lm .hub-h2{font-size:21px;margin:4px 2px 10px}
+#main .fb-lm-fav{margin-bottom:12px}
+#main .fb-lm-feat,#main .fb-lm-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe7e0 inset,0 1px 2px rgba(60,40,40,.04);overflow:hidden}
+#main .fb-lm-feat{width:100%;margin-bottom:10px}
+#main .fb-lm-ph{display:block;overflow:hidden;background:#f3ece5}
+#main .fb-lm-feat .fb-lm-ph{aspect-ratio:2.35/1}
+#main .fb-lm-card .fb-lm-ph{aspect-ratio:16/10}
+#main .fb-lm-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-lm-tx{display:flex;flex-direction:column;gap:6px;padding:11px 12px 12px;flex:1}
+#main .fb-lm-feat .fb-lm-tx{padding:13px 16px 14px}
+#main .fb-lm-tx>b{font-size:15.5px;font-weight:700;line-height:1.25;color:#2b2733}
+#main .fb-lm-feat .fb-lm-tx>b{font-size:20px;letter-spacing:-.2px}
+#main .fb-lm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+#main .fb-lm-row small{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:13.5px;color:#57505f;min-width:0}
+#main .fb-lm-feat .fb-lm-row small{font-size:15px}
+#main .fb-lm-row small svg{width:15px;height:15px;flex:none}
+#main .fb-lm-feat .fb-lm-row small svg{width:17px;height:17px}
+#main .fb-lm-row small em{font-style:normal;color:#9b4766;font-weight:650;font-size:12.5px;flex-basis:100%}
+#main .fb-lm-dot{width:1px;height:16px;background:#e2d8d0;margin:0 6px}
+#main .fb-lm-row i{flex:none;width:28px;height:28px;border-radius:50%;background:#fbe9ef;color:#9b4766;display:grid;place-items:center}
+#main .fb-lm-feat .fb-lm-row i{width:34px;height:34px}
+#main .fb-lm-row i svg{width:15px;height:15px}
+#main .fb-lm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#main .fb-lm .fb-rgroup:not(.is-open) .fb-lm-card.fb-extra{display:none}
+#main .fb-lm.is-searching .fb-rgroup .fb-lm-card.fb-extra:not([hidden]){display:flex}
+#main .fb-lm.is-searching .fb-seeall{display:none}
+#main .fb-lm-card[hidden]{display:none!important}
+#main .fb-lm-none{margin:4px 2px 18px;color:#6b6573;font-size:15.5px}
+
+/* Recipe page */
+#main .fb-rp-head{margin:4px 0 14px}
+#main .fb-rp-head figure{margin:0 0 14px;border-radius:20px;overflow:hidden;aspect-ratio:2.2/1;background:#f3ece5}
+#main .fb-rp-head figure img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rp-head h1{margin:0 2px;font-size:29px;line-height:1.15;letter-spacing:-.5px;color:#2b2733}
+#main .fb-rp-meta{display:flex;align-items:center;gap:7px;margin:8px 2px 0;font-size:16px;color:#3d3744}
+#main .fb-rp-meta svg{width:19px;height:19px;flex:none;color:#3d3744}
+#main .fb-rp-bar{width:1px;height:18px;background:#ddd3cb;margin:0 8px}
+#main .fb-rp-serve{display:flex;gap:14px;align-items:flex-start;background:#fbe4ec;border-radius:18px;padding:12px;margin:0 0 10px}
+#main .fb-rp-sph{flex:none;width:104px;aspect-ratio:1/1;border-radius:13px;overflow:hidden;background:#f3ece5}
+#main .fb-rp-sph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rp-serve>div{min-width:0;padding-top:2px}
+#main .fb-rp-serve b{display:block;color:#9b4766;font-size:16px;font-weight:700;margin-bottom:4px}
+#main .fb-rp-serve p{margin:0;font-size:15px;line-height:1.42;color:#2b2733}
+#main .fb-rp-serve .fb-rp-band{margin-top:6px;color:#57505f;font-size:14.5px}
+#main .fb-rp-serve .fb-rp-band em{font-style:normal;font-weight:650;color:#3d3744}
+#main .fb-rp-al{display:flex;align-items:center;gap:9px;margin:0 0 16px;padding:9px 14px;border-radius:999px;background:#f4ece4;font-size:14.5px;color:#3d3744;line-height:1.3}
+#main .fb-rp-al svg{width:18px;height:18px;flex:none;color:#57505f}
+#main .fb-rp .hub-h2{font-size:21px;margin:6px 2px 10px}
+#main .fb-rp-ing{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin:0 0 16px}
+#main .fb-rp-ing>div{background:#f6f0e8;border-radius:14px;padding:8px 6px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#main .fb-rp-ing img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px}
+#main .fb-rp-ing b{font-size:13.5px;font-weight:600;line-height:1.25;color:#2b2733}
+#main .fb-rp-ing small{margin-top:3px;font-size:12px;line-height:1.25;color:#6b6573}
+#main .fb-rp-steps{list-style:none;margin:0 0 18px;padding:0}
+#main .fb-rp-steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid #ece4dd;font-size:15.5px;line-height:1.42;color:#2b2733}
+#main .fb-rp-steps li:last-child{border-bottom:0}
+#main .fb-rp-steps i{flex:none;width:26px;height:26px;border-radius:50%;background:#fbe4ec;color:#9b4766;font-style:normal;font-weight:700;font-size:13.5px;display:grid;place-items:center;margin-top:-1px}
+#main .fb-rp-cta{display:flex;gap:10px;align-items:stretch;margin:0 0 12px}
+#main .fb-rp-cook{all:unset;box-sizing:border-box;cursor:pointer;flex:1.15;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;background:#9b4766;color:#fff;font-size:17px;font-weight:700}
+#main .fb-rp-cook svg{width:22px;height:22px}
+#main .fb-rp-keep{flex:1;display:flex;align-items:center;gap:9px;margin:0;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;font-size:13px;line-height:1.3;color:#3d3744}
+#main .fb-rp-keep svg{width:20px;height:20px;flex:none;color:#57505f}
+
+/* Cook with me */
+#main .fb-cookpage{padding-top:2px}
+#main .fb-ck-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:0 0 10px}
+#main .fb-ck-top p{margin:0;text-align:center;font-size:18px;font-weight:700;color:#2b2733}
+#main .fb-ck-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;color:#2b2733}
+#main .fb-ck-x svg{width:24px;height:24px}
+#main .fb-ck-prog{display:flex;gap:6px;margin:0 6px 16px}
+#main .fb-ck-prog i{flex:1;height:6px;border-radius:99px;background:#e9e1da}
+#main .fb-ck-prog i.on{background:#9b4766}
+#main .fb-ck-ph{margin:0 0 16px;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:#f3ece5}
+#main .fb-ck-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-cook h1{margin:0 2px 10px;font-size:30px;line-height:1.12;letter-spacing:-.5px;color:#2b2733}
+#main .fb-ck-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 14px;border-radius:18px;background:#fbe4ec}
+#main .fb-ck-chips span{display:inline-flex;align-items:center;gap:7px}
+#main .fb-ck-chips img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+#main .fb-ck-chips b{color:#9b4766;font-size:15px;font-weight:700}
+#main .fb-ck-chips em{font-style:normal;color:#9b4766;font-weight:700;font-size:18px}
+#main .fb-ck-text{margin:0 2px 18px;font-size:17px;line-height:1.5;color:#2b2733}
+#main .fb-ck-nav{display:flex;gap:10px;margin:0 0 14px}
+#main .fb-ck-back{all:unset;box-sizing:border-box;cursor:pointer;width:58px;height:58px;flex:none;border-radius:16px;background:#f1eae3;color:#2b2733;display:grid;place-items:center}
+#main .fb-ck-back[disabled]{opacity:.4;cursor:default}
+#main .fb-ck-back svg,#main .fb-ck-next svg{width:22px;height:22px;flex:none}
+#main .fb-ck-next{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;height:58px;border-radius:999px;background:#9b4766;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px;font-size:17px;font-weight:700}
+#main .fb-ck-next>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .fb-ck-dot{margin:0 7px;opacity:.85}
+#main .fb-ck-nt{font-weight:600}
+#main .fb-ck-up{display:flex;gap:14px;align-items:center;background:#f4ece4;border-radius:18px;padding:12px;margin:0 0 16px}
+#main .fb-ck-uph{flex:none;width:104px;aspect-ratio:1.2/1;border-radius:12px;overflow:hidden}
+#main .fb-ck-uph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-ck-up em{display:block;font-style:normal;font-size:12px;font-weight:750;letter-spacing:.9px;text-transform:uppercase;color:#9b4766}
+#main .fb-ck-up b{display:block;margin-top:3px;font-size:16px;font-weight:700;color:#2b2733;line-height:1.25}
+#main .fb-ck-up small{display:block;margin-top:3px;font-size:14px;color:#57505f;line-height:1.35}
+#main .fb-rp-cook,#main .fb-rp-cook *,#main .fb-ck-next,#main .fb-ck-next *{color:#fff!important}
+#main .fb-lm-spark{margin:-6px 0 0 12px}
+#main .fb-rp-serve .fb-rp-band{color:#57505f}
+#main .fb-rp-ing img{mix-blend-mode:multiply}
+/* Dec 1 (Yarden): the steps sit in a white card again; Cook with me shows time and heat, and Next no longer repeats Up next. */
+#main .fb-rp-steps{background:#fff;border-radius:18px;padding:4px 16px;box-shadow:0 0 0 1px #efe7e0 inset}
+#main .fb-rp-steps li{padding:12px 0;border-bottom:1px solid #f1ebe5}
+#main .fb-ck-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#main .fb-ck-facts span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;font-size:14.5px;font-weight:600;color:#3d3744}
+#main .fb-ck-facts svg{width:17px;height:17px;color:#9b4766}
+#main button.fb-ck-up{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;background:#f4ece4;border-radius:18px;padding:12px;margin:0 0 16px;width:100%}
+#main button.fb-ck-up .fb-ck-uph{width:76px}
+
+/* ===== Dec 1 · Care card form (Yarden's mockup): the essentials card, helpful rows with photos, Preview ===== */
+/* Dec 1 (Yarden): titled steps, Cook with me beside Steps, tags and a Store line; a two-line Next */
+#main .fb-rp-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:2px 0 16px;font-size:14.5px;color:#3d3744}
+#main .fb-rp-tags span{display:inline-flex;align-items:center;gap:7px}
+#main .fb-rp-tags svg{width:18px;height:18px;flex:none;color:#9b4766}
+#main .fb-rp-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 10px}
+#main .fb-rp-sh .hub-h2{margin:0!important}
+#main .fb-rp-cookpill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:#fbe4ec;color:#9b4766;font-size:15px;font-weight:700}
+#main .fb-rp-cookpill svg{width:19px;height:19px}
+#main .fb-rp-steps li>span b{display:block;font-size:15.5px;font-weight:700;color:#2b2733;margin-bottom:2px}
+#main .fb-rp-steps li>span{color:#3d3744}
+#main .fb-rp-store{display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;box-sizing:border-box;margin:4px auto 12px;padding:9px 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;font-size:14.5px;color:#3d3744}
+#main .fb-rp-store svg{width:19px;height:19px;flex:none;color:#57505f}
+#main .fb-ck-next{height:66px;justify-content:space-between;padding:0 22px 0 24px}
+#main .fb-ck-n2{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.2}
+#main .fb-ck-n2 small{font-size:13.5px;font-weight:500;opacity:.9}
+#main .fb-ck-n2 b{font-size:17.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#main .fb-ck-back{height:66px;width:62px}
+#main .fb-rp-cookpill,#main .fb-rp-cookpill *{color:#9b4766!important;font-weight:700!important}
+#main .fb-rp-meta{flex-wrap:wrap;row-gap:4px}
+#main .fb-rp-meta svg{width:18px;height:18px}
+#main .fb-rp-al svg{color:#9b4766}
+#main .fb-rp-steps li>span{color:#2b2733}
+#main .fb-rp-meta{gap:6px 0}
+#main .fb-rp-mi{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:0 14px;border-left:1px solid #ddd3cb}
+#main .fb-rp-mi:first-child{padding-left:0;border-left:0}
+#main .fb-rp-meta{font-size:15px}
+#main .fb-rp-mi{padding:0 11px;gap:6px}
+#main .fb-rp-meta svg{width:17px;height:17px}
+/* Meta items wrap cleanly: the divider before an item that starts a new line is clipped away. */
+#main .fb-rp-meta{display:block;overflow:hidden}
+#main .fb-rp-mrow{display:flex;flex-wrap:wrap;row-gap:6px;margin-left:-12px}
+#main .fb-rp-mi,#main .fb-rp-mi:first-child{padding:0 11px;border-left:1px solid #ddd3cb}
+#main .fb-rp-serve{align-items:center}#main .fb-rp-serve p{font-size:15.5px}
+/* Dec 1 (Yarden): steps easier on the eyes: one sentence per line, more air, time and heat as small labels */
+#main .fb-rp-steps li{padding:15px 0;gap:14px;line-height:1.5}
+#main .fb-rp-steps li>span{display:flex;flex-direction:column;gap:6px;min-width:0}
+#main .fb-rp-l{display:block;font-size:16px;color:#2b2733}
+#main .fb-rp-fx{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+#main .fb-rp-fx em{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:13px;font-weight:600;color:#6b4256;background:#fbeef3;border-radius:999px;padding:4px 10px}
+#main .fb-rp-fx svg{width:14px;height:14px;color:#9b4766}
+#main .fb-rp-steps i{margin-top:0}
+/* Every recipe's ingredients sit in one row of the same tiles as the pancakes; a fourth scrolls into view. */
+#main .fb-rp-ing{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 16px) / 3);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px}
+#main .fb-rp-ing::-webkit-scrollbar{display:none}
+#main .fb-rp-ing>div{scroll-snap-align:start}
+#main li.fb-rp-pre{align-items:center;gap:10px;padding:12px 0;font-size:15px;font-weight:600;color:#6b4256}
+#main li.fb-rp-pre svg{width:22px;height:22px;flex:none;color:#9b4766;margin:0 2px}
+#main .fb-rp-ing{grid-auto-columns:calc((100% - 16px) / var(--c,3))}
+/* The time, servings and freezer line fits on one row on phones down to 360px. */
+#main .fb-rp-meta{font-size:14.5px}
+#main .fb-rp-mrow{margin-left:-10px}
+#main .fb-rp-mi,#main .fb-rp-mi:first-child{padding:0 9px;gap:5px}
+#main .fb-rp-meta svg{width:16px;height:16px}
+/* Dec 2 (Yarden): Not yet pages: a smaller Try this instead row; no eyebrow on the wait box; space before Before you serve */
+#main .fb-inst .fb-way{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:10px 14px 10px 10px}
+#main .fb-inst .fb-way-img{width:76px;height:76px;border-radius:12px;overflow:hidden}
+#main .fb-inst .fb-way-img img{width:100%;height:100%;object-fit:cover}
+#main .fb-inst .fb-way b{font-size:16px}
+#main .fb-inst .fb-way p{font-size:14.5px;margin-top:2px}
+#main .fb-waitbar{align-items:center}
+#main .fb-tabwrap+.fb-before,#main .fb-inst+.fb-before,#main .fb-before{margin-top:14px}
+/* Dec 2 (Yarden): Cook with me ingredients on one line, each its own chip; more scroll in from the side */
+#main .fb-ck-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:none;padding:0;border-radius:0;gap:8px;margin-right:-20px;padding-right:20px}
+#main .fb-ck-chips::-webkit-scrollbar{display:none}
+#main .fb-ck-chips span{flex:none;white-space:nowrap;background:#fbe4ec;border-radius:999px;padding:5px 14px 5px 5px}
+#main .fb-ck-chips b{font-size:14.5px}
+#main .fb-ck-chips{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;gap:8px 8px}
+#main .fb-ck-chips span{max-width:100%}
+#main .fb-ck-chips b{overflow:hidden;text-overflow:ellipsis}
+#main .fd-callout.fb-keepbox{margin-top:20px}
+#main .fb-has-keep .fb-al-then{display:none}
+/* Dec 2: tried allergen reads "Ari has had sesame", with how it was served under it */
+#main .fb-al-top b{margin-top:0}
+#main .fb-al-top em{text-transform:none;letter-spacing:0;font-weight:500;font-size:14.5px;color:#6b6573;margin-top:2px}
+/* Dec 2 (Yarden): Cook with me ingredients in one row (swipe for more); a smaller Next button */
+#main .fb-ck-chips{flex-wrap:nowrap!important;overflow-x:auto;margin-right:-20px!important;padding-right:20px!important;-webkit-overflow-scrolling:touch}
+#main .fb-ck-chips span{padding:4px 12px 4px 4px}
+#main .fb-ck-chips img{width:26px;height:26px}
+#main .fb-ck-chips b{font-size:14px}
+#main .fb-ck-next{height:54px;padding:0 18px 0 20px;gap:10px}
+#main .fb-ck-n2 small{font-size:12px}
+#main .fb-ck-n2 b{font-size:15.5px}
+#main .fb-ck-back{height:54px;width:54px;border-radius:14px}
+#main .fb-ck-next svg,#main .fb-ck-back svg{width:20px;height:20px}
+/* Dec 2 (Yarden): ingredients as a list, so every one shows at any count; Cook with me chips wrap as whole chips */
+#main .fb-rp-ingl{list-style:none;margin:0 0 18px;padding:4px 14px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe7e0 inset}
+#main .fb-rp-ingl li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f1ebe5}
+#main .fb-rp-ingl li:last-child{border-bottom:0}
+#main .fb-rp-ingl img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none;background:#f6f0e8}
+#main .fb-rp-ingl span{display:flex;flex-direction:column;min-width:0}
+#main .fb-rp-ingl b{font-size:15.5px;font-weight:600;color:#2b2733}
+#main .fb-rp-ingl small{font-size:13.5px;color:#6b6573;margin-top:1px}
+#main .fb-ck-chips{flex-wrap:wrap!important;overflow:visible!important;margin-right:0!important;padding-right:0!important}
+/* Dec 2 (Yarden): ingredient tiles in one row again, all showing (no swipe): three or four across */
+#main .fb-rp-ing.fb-rp-ing2{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible;margin-right:0;padding-right:0;gap:8px}
+#main .fb-rp-ing2>div{padding:8px 4px 10px}
+#main .fb-rp-ing2 img{width:56px;height:56px}
+#main .fb-rp-ing2 b{font-size:13px;line-height:1.25}
+#main .fb-rp-ing2 small{font-size:11.5px}

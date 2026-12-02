@@ -495,18 +495,23 @@
   function home3() {
     const m = ageNow(), h = H(), n = nowFor(m), nx = nextFor(m);
     Object.keys(phaseView).forEach(k => delete phaseView[k]); Object.keys(view3).forEach(k => delete view3[k]);
-    let b = `<header class="hub-hero oa-hero oa3-hero"><p class="hub-eyebrow">${F(m < 1 ? 'In the first weeks' : `At ${m} ${m === 1 ? 'month' : 'months'}`)}</p><h1>${F(n[1])}</h1><p class="hub-lead">${F(n[2])}</p>${HERO_PH[n[0]] ? `<figure class="oa3-hero-photo"><img src="${PH(HERO_PH[n[0]])}" alt=""></figure>` : ''}<button class="cc-hero-go oa-hero-go oa3-hero-cta" onclick="${open(n[3])}">${F(HERO_CTA[n[0]] || 'See the guide')} →</button></header>`;
+    // Dec 1 (Yarden's mockup): the words on the left and the photo on the right, so the top card is shorter.
+    const hp = HERO_PH[n[0]];
+    let b = `<header class="hub-hero oa-hero oa3-hero oa4-hero${hp ? ' has-photo' : ''}"><div class="oa4-hero-txt"><p class="hub-eyebrow">${F(m < 1 ? 'In the first weeks' : `At ${m} ${m === 1 ? 'month' : 'months'}`)}</p><h1>${F(n[1])}</h1><p class="hub-lead">${F(n[2])}</p></div>${hp ? `<figure class="oa3-hero-photo oa4-hero-photo"><img src="${PH(hp)}" alt=""></figure>` : ''}<button class="cc-hero-go oa-hero-go oa3-hero-cta" onclick="${open(n[3])}">${F(HERO_CTA[n[0]] || 'See the guide')} →</button></header>`;
     // Nov 22 (Yarden's inspiration): with a photo in the top card, the places are icon tiles, so the page has one photo.
     const GLOBE = '<svg viewBox="-2 -2 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.3 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.3-3.6-8.5s1-6.1 3.6-8.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
     const WAVES = '<svg viewBox="-2 -2 28 28" aria-hidden="true"><path d="M3 10c1.5 0 1.5-1.5 3-1.5S7.5 10 9 10s1.5-1.5 3-1.5S13.5 10 15 10s1.5-1.5 3-1.5S19.5 10 21 10M3 15c1.5 0 1.5-1.5 3-1.5S7.5 15 9 15s1.5-1.5 3-1.5S13.5 15 15 15s1.5-1.5 3-1.5S19.5 15 21 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
     const ICON3 = { errands: hubArt('stroller', CAT), road: hubArt('car', CAT), fly: hubArt('plane', CAT), away: hubArt('crib', CAT), abroad: GLOBE, water: WAVES };
     const SUB3 = { errands: 'Walks and stores', road: 'Stops and naps', fly: 'Airport and plane', away: 'Sleep and setup', abroad: 'Passport and shots', water: 'Sun and water' };
-    b += `<h2 class="hub-h2">${F('Where are you headed?')}</h2><div class="oa3-places is-icons">${PLACES.map(([id, label]) => `<button class="oa3-place" onclick="${open(id)}"><span class="oa3-place-ic" style="background:${PAL[id][0]}">${ICON3[id]}</span><b>${F(label)}</b><small>${F(SUB3[id])}</small></button>`).join('')}</div>`;
+    b += `<h2 class="hub-h2">${F('Tips for wherever you’re going')}</h2><div class="oa3-places is-icons">${PLACES.map(([id, label]) => `<button class="oa3-place" onclick="${open(id)}"><span class="oa3-place-ic" style="background:${PAL[id][0]}">${ICON3[id]}</span><b>${F(label)}</b><small>${F(SUB3[id])}</small></button>`).join('')}</div>`;
     const k = season();
-    b += `<div class="hub-list oa3-more">`
+    // Dec 1 (Yarden's mockup): the trip list, gear and weather together under "Get ready to go", the trip list first with its photo.
+    b += `<h2 class="hub-h2">${F('Get ready to go')}</h2>`
+      + `<button class="oa4-trip" onclick="oaTripOpen()"><img src="assets/outings/trip-bag-cut.png?v=1" alt=""><span><b>${F('Trip packing list')}</b><small>${F('One checklist, tailored to your trip.')}</small></span><i aria-hidden="true">›</i></button>`
+      + `<div class="hub-list oa3-more oa4-ready">`
       // Nov 22: like the place tiles (and Health's rows), Outings orange icons on the background of the page each row opens.
       + h.row({ icon: 'bag', cat: CAT, title: 'Your gear', sub: 'Car seat, stroller, carrier and diaper bag', onclick: open('gear') }).replace('<span class="hub-dot">', `<span class="hub-dot" style="background:${PAL.gear[0]}">`)
-      + h.row({ icon: k === 'hot' ? 'sun' : 'snow', cat: CAT, title: 'Hot and cold days', sub: k === 'hot' ? 'Shade, sunscreen and the car on hot days' : 'Layers and the car seat on cold days', onclick: open('weather') }).replace('<span class="hub-dot">', `<span class="hub-dot" style="background:${PAL[k][0]}">`)
+      + h.row({ icon: k === 'hot' ? 'sun' : 'snow', cat: CAT, title: 'Hot and cold days', sub: 'What to wear and what to watch for', onclick: open('weather') }).replace('<span class="hub-dot">', `<span class="hub-dot" style="background:${PAL[k][0]}">`)
       + `</div>`;
     if (nx) b += h.next(`Next · around ${nx[0]} months`, nx[1], open(nx[3]), '', { 2: 'Plan a first long drive or flight around feeds.', 4: 'Check your carrier’s limits before facing out.', 6: 'Once {s} {sit|sits} steadily, strapped into the cart’s own seat.', 9: 'Check the height and weight sticker on the car seat.', 12: 'Check the seat’s rear-facing limits on its label.' }[nx[0]] || '');
     return `<div class="quiet-category hub-page" data-overview="${CAT}" style="${yearTheme(CAT)}">${monthlyPageHeader(CAT)}${b}</div>`;
@@ -521,11 +526,136 @@
       + gs.map(([label, g]) => `<p class="oa3-group">${F(label)}</p>` + chkCard(g.map(([icon, , t, sub]) => [icon, t, sub || '']), i => have.includes(g[i][1]), i => `oaBagToggle('${g[i][1]}')`)).join('');
   }
 
+  // Nov 30 (tester: "more comprehensive packing lists for travel would be helpful"): one full packing list for any trip
+  // away overnight, grouped the way you'd pack, and fitted to the baby's age and how {s’s} fed. Ticks stay on this phone.
+  const TRIP_KEY = 'ahead-oa-trippack';
+  // Nov 30 (Yarden): how many nights decides how many outfits, pajamas and diapers to pack.
+  const tripNights = () => { try { return Math.max(1, Math.min(7, Number(localStorage.getItem('ahead-oa-tripnights')) || 3)); } catch (e) { return 3; } };
+  window.oaTripNights = n => { try { localStorage.setItem('ahead-oa-tripnights', String(n)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  // Nov 30 (Yarden: "going abroad and staying away, how does the packing list work?"): one list, with an Abroad switch
+  // that adds travel documents and the few things that are hard to find abroad. Going abroad opens it switched on.
+  const tripAbroad = () => { try { return localStorage.getItem('ahead-oa-tripabroad') === '1'; } catch (e) { return false; } };
+  window.oaTripAbroad = v => { try { localStorage.setItem('ahead-oa-tripabroad', v ? '1' : '0'); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  window.oaTripOpen = abroad => { if (abroad != null) try { localStorage.setItem('ahead-oa-tripabroad', abroad ? '1' : '0'); } catch (e) {} openPage('chg:' + CAT + ':d:tripbag'); };
+  // Dec 1 (Yarden's mockup): how you're getting there, and anything else (abroad, pool or beach), shape the list.
+  const tripLS = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  const tripMode = () => tripLS('ahead-oa-tripmode', 'drive'), tripBeach = () => tripLS('ahead-oa-tripbeach', '0') === '1';
+  window.oaTripSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  const tripOn = () => { try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch (e) { return []; } };
+  window.oaTripTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  // Dec 1 (Yarden): "Uncheck all", with Undo so a slip doesn't lose the packing.
+  window.oaTripReset = () => { let prev = null; try { prev = localStorage.getItem(TRIP_KEY); localStorage.removeItem(TRIP_KEY); } catch (e) {} window.__oaTripPrev = prev; const y = scrollY; render(); scrollTo(0, y);
+    if (prev && typeof hubToast === 'function') hubToast('Everything unchecked', 'Your list is ready to pack again.', ['Undo', 'oaTripUndo()']); };
+  window.oaTripUndo = () => { try { if (window.__oaTripPrev) localStorage.setItem(TRIP_KEY, window.__oaTripPrev); } catch (e) {} document.querySelectorAll('.hub-toast').forEach(t => t.remove()); const y = scrollY; render(); scrollTo(0, y); };
+  // Dec 1 (Yarden): the questions first; the list appears once they're answered, with Edit to change them.
+  let tripEditing = false;
+  const tripMade = () => { try { return localStorage.getItem('ahead-oa-tripmade') === '1'; } catch (e) { return false; } };
+  window.oaTripMake = () => { try { localStorage.setItem('ahead-oa-tripmade', '1'); } catch (e) {} tripEditing = false; render(); const l = document.querySelector('#main .oa-tlist'); if (l) scrollTo(0, Math.max(0, l.getBoundingClientRect().top + scrollY - 70)); };
+  window.oaTripEdit = () => { tripEditing = true; render(); const q = document.querySelector('#main .oa-tnights'); if (q) scrollTo(0, Math.max(0, q.getBoundingClientRect().top + scrollY - 70)); };
+  const tripFold = {};
+  window.oaTripFold = (label, open) => { tripFold[label] = open; };
+  function tripGroups() {
+    const m = ageNow(), bf = nursing(), fm = formula(), nurses = bf && how() !== 'Pumping' && how() !== 'Stored', bottles = fm || pumps();
+    const perDay = m < 1 ? '10–12' : m < 6 ? '8–10' : '6–8';
+    return [
+      ['Sleep', [['crib', 'pyard', 'A play yard or travel crib', 'Unless the place has a safe crib. Ask ahead'], ['home', 'sheet', 'Its own fitted sheet', 'Only the one made for it'], ['sack', 'sacks', m < 3 ? 'Two sleep sacks or swaddles' : 'Two sleep sacks', 'One to wear, one spare'], ['music', 'noise', 'White noise', 'A small machine, or an app'], ['idea', 'light', 'A night light', 'For feeds in a dark, new room'], ['pacifier', 'paci', 'Pacifiers, if {s} {use|uses} one', 'A spare or two']]],
+      ['Feeding', [nurses ? ['heart', 'nurse', 'Anything that makes nursing easier', 'A cover or pillow, if you use one'] : null,
+        bottles ? ['bottle', 'bottles', 'Bottles', 'One for each feed in a day, plus two'] : null,
+        fm ? ['bowl', 'formula', 'Formula, measured out', 'More than you think, in case of delays'] : null,
+        bf && pumping() ? ['plug', 'pump', 'Your pump, parts and charger', 'Plus milk storage bags'] : null,
+        pumps() && bf ? ['snow', 'cooler', 'A cooler bag and ice packs', 'For pumped milk on the way'] : null,
+        bottles ? ['soap', 'wash', 'Bottle brush and dish soap', 'A small travel size'] : null,
+        ['towel', 'burp', 'Burp cloths and bibs', 'A few of each'],
+        eats() ? ['avocado', 'snacks', 'Food and snacks {s} already {eat|eats}', 'Pouches, crackers, soft fruit'] : null,
+        eats() ? ['cup', 'cup', 'A cup, spoon and bowl', '{P} own, for water and meals'] : null,
+        eats() ? ['highchair', 'seat', 'A travel high chair or booster', 'If there won’t be one'] : null]],
+      ['Diapers and bath', [['diaper', 'diapers', `Diapers: about ${perDay} a day`, 'Plus a day’s worth extra'], ['hand', 'wipes', 'Wipes, diaper cream and a changing pad', 'Plus bags for dirty diapers and wet clothes'], ['bath', 'bathwash', 'A gentle wash and a soft towel', 'Hotel towels can be rough']]],
+      ['Clothes', [['folded', 'outfits', 'An outfit a day, plus two', 'Blowouts happen'], ['moon', 'pjs', 'Pajamas', 'One for each night, plus one'], ['shirt', 'hat', season() === 'cold' ? 'A warm hat, socks and a jacket' : 'A sun hat and light layers', 'For the weather where you’re going'], ['person', 'spare', 'A spare top for you', 'In your carry-on or car bag']]],
+      ['Health', [['thermo', 'thermo', 'A thermometer', 'One you know how to use'], ['drop', 'meds', m >= 3 ? 'Fever medicine your pediatrician OK’d' : 'Your pediatrician’s number', m >= 3 ? 'With its own syringe or dropper' : 'Any fever under 3 months means calling right away'], ['nose', 'saline', 'Saline drops and a nasal bulb', 'For a stuffy nose'], tripAbroad() ? ['drop', 'ors', 'Rehydration salts', 'Ask your pediatrician which kind'] : null, ['nail', 'nails', 'Nail file or clippers', ''], m >= 6 && !tripBeach() ? ['sun', 'sunscreen', 'Baby sunscreen', 'SPF 30 or more'] : null, ['notepad', 'docs', 'Insurance card and any prescriptions', 'And proof of age, if you’re flying']]],
+      tripAbroad() ? ['Travel documents', [['notepad', 'passport', '{P} passport', 'And yours, valid for 6 months past the trip'], ['notepad', 'birthcert', 'A copy of {p} birth certificate', 'Some borders ask for it'],
+        ['person', 'consent', 'A consent letter, if one parent is traveling', 'Signed by the other parent, often notarized'], ['shield', 'travelins', 'Travel insurance that covers {o}', 'And your insurance cards'],
+        ['plug', 'adapter', 'A plug adapter', 'For the white noise machine' + (pumping() && nursing() ? ' and pump' : '')]]] : null,
+      tripMode() === 'fly' ? ['Flight essentials', [['notepad', 'ids', 'Boarding passes, and ID for you', tripAbroad() ? '{P} passport is in Travel documents' : 'Some airlines ask for a birth certificate for a lap baby'],
+        ['bottle', 'takeoff', nursing() && !formula() ? 'Nurse at takeoff and landing' : 'A bottle or pacifier for takeoff and landing', 'Sucking helps {p} ears'],
+        ['folded', 'carryon', 'A change of clothes for both of you', 'In your carry-on'], ['diaper', 'delays', 'Extra diapers and feeds for delays', 'Enough for the trip plus a few hours'],
+        ['car', 'faa', 'Car seat with an FAA label, or a gate-check bag', 'The safest place is {p} own seat'], ['stroller', 'gatecheck', 'A gate-check bag for the stroller', '']]] : null,
+      tripMode() === 'drive' ? ['Driving essentials', [['car', 'seatcheck', 'Car seat installed and checked', 'Snug harness, chest clip at armpit level'], ['sun', 'shades', 'Window sun shades', ''],
+        ['clock', 'stops', 'Plan a stop every 2 hours', 'Out of the seat for feeds and changes'], ['snow', 'coolerd', 'A cooler for bottles and food', ''], ['toy', 'reach', 'Toys you can hand back', 'Soft ones only in the car']]] : null,
+      tripBeach() ? ['Pool or beach', [['duck', 'swim', 'Swim diapers', 'A few, they’re single use'], ['shirt', 'sunhat', 'A sun hat and a light long-sleeve layer', ''],
+        ['sun', 'shade', 'A beach tent or umbrella', 'Shade is best under 6 months'], ageNow() >= 6 ? ['drop', 'sunscreen', 'Baby sunscreen, SPF 30+', 'Reapply every 2 hours'] : ['drop', 'sunscreen', 'Sunscreen only on small spots, if no shade', 'Under 6 months, shade and clothing first'],
+        ['towel', 'towels', 'Two towels and a dry outfit', '']]] : null,
+      ['Out and about', [['car', 'carseat', '{P} car seat', 'Or a confirmed rental seat'], ['stroller', 'stroller', 'Stroller or carrier', 'Or both'], ['toy', 'toys', 'A few favorite toys and books', 'Something new helps on travel days'], m >= 4 ? ['ring', 'teether', 'A teether', ''] : null, ['bag', 'diaperbag', 'The everyday diaper bag', 'Packed for the trip there']]]
+    ].filter(Boolean).map(([t, g]) => [t, g.filter(Boolean), { Sleep: 'crib', Feeding: 'bottle', 'Diapers and bath': 'diaper', Clothes: 'folded', Health: 'thermo', 'Out and about': 'stroller' }[t] || 'bag']);
+  }
+  // Nov 30 (Yarden's mockup): a progress card, then one card per group (colored icon, count, what's in it), all folded.
+  // "Mark items as packed" opens the next group with things left. Extras holds the nice-to-haves.
+  const TRIP_META = {
+    Sleep: ['crib', '#fbe4ec', '#9b4766', 'A safe, familiar setup for good sleep.'],
+    Feeding: ['bottle', '#fdf0d6', '#a87516', 'Bottles, food and feeding supplies.'],
+    'Diapers and bath': ['diaper', '#e3f2e6', '#356651', 'Diapers, wipes and the basics for cleanup.'],
+    Clothes: ['folded', '#efeafb', '#6a5cc0', 'Comfortable, weather-ready outfits.'],
+    Health: ['thermo', '#fbe4ec', '#9b4766', 'A few essentials, just in case.'],
+    'Out and about': ['car', '#e3edfb', '#46638c', 'For travel days and getting around.'],
+    'Travel documents': ['notepad', '#fde9dd', '#8a4b2c', 'Papers and plugs for crossing a border.'],
+    'Flight essentials': ['plane', '#fde9dd', '#8a4b2c', ''], 'Driving essentials': ['car', '#fde9dd', '#8a4b2c', ''], 'Pool or beach': ['sun', '#fde9dd', '#8a4b2c', ''],
+    Extras: ['star', '#fdf3d6', '#a87516', 'Nice to have, depending on your trip.']
+  };
+  const EXTRA_KEYS = ['saline', 'nails', 'teether'];
+  window.oaTripNext = function () {
+    const gs = tripGroups2(), on = tripOn(), next = gs.find(([, g]) => g.some(x => !on.includes(x[1])));
+    if (!next) return; Object.keys(tripFold).forEach(k => { tripFold[k] = false; }); tripFold[next[0]] = true;
+    render(); const el = document.querySelector(`.oa-tg[data-g="${next[0]}"]`); if (el) { el.open = true; el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  };
+  function tripGroups2() {
+    const gs = tripGroups().map(([t, g]) => [t, g.filter(x => !EXTRA_KEYS.includes(x[1]))]);
+    const extras = tripGroups().flatMap(([, g]) => g).filter(x => EXTRA_KEYS.includes(x[1]));
+    // Abroad, the papers come first: forgetting them is the one thing that can't be fixed there.
+    return gs.concat(extras.length ? [['Extras', extras]] : []).filter(([, g]) => g.length).sort((x, y) => (y[0] === 'Travel documents') - (x[0] === 'Travel documents'));
+  }
+  // Nov 30 (Yarden's second mockup): one compact row per group (icon, name, count), folded; open, a plain checklist.
+  const tripCount = () => { const n = tripNights(), m = typeof actualMonth === 'function' ? actualMonth() : 6, per = m < 1 ? 11 : m < 6 ? 9 : 7;
+    const ab = tripAbroad(), long = n >= 7;
+    return { diapers: long ? `Diapers for 3 days (about ${per * 3}), then buy more there` : `Diapers (about ${per * (n + 2)}: ${n + 1} days, plus a spare day)`,
+      wipes: long ? 'Wipes and cream for 3 days, plus a changing pad' : undefined, outfits: long ? 'A week of outfits, and plan a laundry day' : `${n + 3} outfits (one a day, plus two)`, pjs: long ? 'Four pajamas, and plan a laundry day' : `${n + 1} pajamas (one a night, plus one)`,
+      formula: ab ? 'Formula for the whole trip: {p} brand may be hard to find there' : long ? 'Formula for 3 days, then buy {p} brand there' : `Formula for ${n + 1} days, plus extra`, sacks: m < 3 ? 'Two sleep sacks or swaddles (one to wear, one spare)' : 'Two sleep sacks (one to wear, one spare)' }; };
+  const TRIP_SHORT = { pyard: 'Travel crib or play yard', sheet: 'Fitted sheet (only the one made for it)', noise: 'White noise (machine or app)', light: 'Night light', paci: 'Pacifier (if {s} {use|uses} one)',
+    nurse: 'Nursing cover or pillow (if you use one)', bottles: 'Bottles (one per feed, plus two)', formula: 'Formula, measured out, plus extra', pump: 'Pump, parts and charger', cooler: 'Cooler bag and ice packs',
+    wash: 'Bottle brush and dish soap', burp: 'Burp cloths and bibs', cup: 'Cup, spoon and bowl', seat: 'Travel high chair or booster', wipes: 'Wipes, cream and a changing pad',
+    bathwash: 'Gentle wash and a soft towel', pjs: 'Pajamas, one per night plus one', saline: 'Saline drops and a nasal bulb', docs: 'Insurance card and prescriptions',
+    carseat: 'Car seat (or a confirmed rental)', passport: 'Passports (valid 6+ months past the trip)', birthcert: 'Copy of {p} birth certificate', consent: 'Consent letter, if one parent is traveling', travelins: 'Travel insurance and insurance cards', adapter: 'Plug adapter', ors: 'Rehydration salts (ask which kind)', ids: 'Boarding passes and your ID', takeoff: nursing() && !formula() ? 'Nurse at takeoff and landing' : 'Bottle or pacifier for takeoff and landing', carryon: 'A change of clothes for both of you, in your carry-on', delays: 'Extra diapers and feeds for delays', faa: 'Car seat with an FAA label, or a gate-check bag', gatecheck: 'Gate-check bag for the stroller', seatcheck: 'Car seat installed and checked', shades: 'Window sun shades', stops: 'A stop every 2 hours', coolerd: 'Cooler for bottles and food', reach: 'Soft toys you can hand back', swim: 'Swim diapers', sunhat: 'Sun hat and a light long-sleeve layer', shade: 'Beach tent or umbrella', towels: 'Two towels and a dry outfit', toys: 'Favorite toys and books', diaperbag: 'The everyday diaper bag' };
+  function tripPack() {
+    const gs = tripGroups2(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k));
+    const pct = all.length ? Math.round(100 * on.length / all.length) : 0, cnt = tripCount(), nn = tripNights();
+    const ab = tripAbroad();
+    const mode = tripMode(), beach = tripBeach();
+    const chk = (k, on, t) => `<button class="oa-tcheck${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="oaTripSet('${k}', '${on ? 0 : 1}')"><i aria-hidden="true">✓</i>${F(t)}</button>`;
+    const nights = `<section class="oa-tnights"><b>${F('How many nights?')}</b><div>${[1, 2, 3, 4, 5, 6, 7].map(n => `<button class="${n === nn ? 'is-on' : ''}" aria-pressed="${n === nn}" onclick="oaTripNights(${n})">${n === 7 ? '7+' : n}</button>`).join('')}</div>`
+      + `<hr><b>${F('How are you getting there?')}</b><div class="oa-tmode">${[['drive', 'car', 'Driving'], ['fly', 'plane', 'Flying']].map(([k, ic, t]) => `<button class="${mode === k ? 'is-on' : ''}" aria-pressed="${mode === k}" onclick="oaTripSet('ahead-oa-tripmode', '${k}')">${hubArt(ic, CAT)}<span>${F(t)}</span></button>`).join('')}</div>`
+      + `<hr><b>${F('Anything else?')}</b><small>${F('Select everything that applies.')}</small><div class="oa-tchecks">${chk('ahead-oa-tripabroad', ab, 'Going abroad')}${chk('ahead-oa-tripbeach', beach, 'Pool or beach')}</div></section>`;
+    // Dec 1 (Yarden: make the list card nicer): a big count and percent, a thicker bar, Uncheck all tucked under it.
+    const prog = `<section class="oa-tprog"><div class="oa-tprog-top"><b>${on.length}<small>${F(` of ${all.length} packed`)}</small></b><em>${pct}%</em></div><span class="oa-tbar"><i style="width:${Math.max(pct, on.length ? 3 : 0)}%"></i></span>${on.length ? `<button class="oa-tuncheck" onclick="oaTripReset()">${F('Uncheck all')}</button>` : ''}</section>`;
+    const groups = gs.map(([label, g]) => { const [icon, bg, ink] = TRIP_META[label] || TRIP_META.Extras, n = g.filter(x => on.includes(x[1])).length, open = !!tripFold[label];
+      return `<details class="oa-tg" data-g="${label}"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)" style="--tg-bg:${bg};--tg-ink:${ink}"><summary><span class="oa-tg-ic">${hubArt(icon, CAT)}</span><b>${F(label)}</b><em>${n === g.length ? F('All packed') : F(`${n} of ${g.length}`)}</em><i aria-hidden="true"></i></summary>`
+        + `<div class="oa-tg-list">${g.map(([, k, t]) => { const ok = on.includes(k); return `<button class="oa-tg-item${ok ? ' is-on' : ''}" role="checkbox" aria-checked="${ok}" onclick="oaTripTick('${k}')"><span>${F(cnt[k] || TRIP_SHORT[k] || t)}</span><i class="oa-tg-chk" aria-hidden="true">✓</i></button>`; }).join('')}</div></details>`; }).join('');
+    const sub = [nn === 7 ? '7+ nights' : nn + (nn === 1 ? ' night' : ' nights'), mode === 'fly' ? 'Flying' : 'Driving', ab && 'Going abroad', beach && 'Pool or beach'].filter(Boolean).join(' · ');
+    const made = tripMade(), asking = !made || tripEditing;
+    const chips = [nn === 7 ? '7+ nights' : nn + (nn === 1 ? ' night' : ' nights'), mode === 'fly' ? 'Flying' : 'Driving', ab && 'Abroad', beach && 'Beach'].filter(Boolean);
+    const listCard = `<section class="oa-tlist"><header class="has-edit oa-th2"><span class="oa-tl-ic">${hubArt('bag', CAT)}</span><b>${F('Maya’s packing list')}</b><span class="oa-tchips">${chips.map(c => `<i>${F(c)}</i>`).join('')}</span><button class="oa-tedit" onclick="oaTripEdit()" aria-label="${F('Edit trip details')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>${F('Edit')}</button></header>${prog}${groups}</section>`;
+    const askCard = nights.replace(/<\/section>$/, `<button class="oa-tmake" onclick="oaTripMake()">${F(made ? 'Update my list' : 'Make my list')}</button></section>`);
+    // Dec 1 (Yarden: the header "looks wrong and not designed"): the same peach and packed-bag cut-out as the Trip
+    // packing list card on the Outings page, so tapping the card lands somewhere that looks like it.
+    const head = `<header class="oa-thead2"><div><small>${F('Trip packing list')}</small><h1>${F('Pack for your trip')}</h1><p>${F(asking ? 'Answer three quick questions and get a list made for Maya.' : 'Tick things off as you pack.')}</p></div><img src="assets/outings/trip-bag-cut.png?v=1" alt=""></header>`;
+    return page3('tripbag', 'bag', 'Pack for your trip', 'Let’s get Maya ready for the adventure.', (asking ? askCard : listCard
+      + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.')))
+      .replace(/<header class="oa3-head">[\s\S]*?<\/header>/, head);
+  }
+  const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;
   function detail3(id) {
     const m = ageNow(), bf = nursing(), fm = formula();
     const nurses = bf && how() !== 'Pumping' && how() !== 'Stored';
     const feedLine = nurses && fm ? 'Nurse or give a bottle, wherever you’re comfortable.' : nurses ? 'Nurse wherever you’re comfortable, or give a bottle of pumped milk.' : bf && !fm ? 'Give a bottle of pumped milk where you are. No need to warm it.' : bf ? 'Give a bottle where you are. Neither milk needs warming.' : 'Give a bottle where you are. Formula doesn’t need warming.';
 
+    if (id === 'tripbag') return tripPack();
     if (id === 'gear') return page3('gear', 'bag', 'Your gear', 'What to check on each one, every time you go out.',
       gear(ageNow()).replace(`<h2 class="hub-h2">${F('Your gear')}</h2>`, '')
       + h3note('Car seats, carriers and strollers each have their own height and weight limits. You’ll find them in the manual and on the gear itself.'));
@@ -558,13 +688,14 @@
         ['Book', `<h2 class="hub-h2">${F('Where will Maya sit?')}</h2>` + choicePair([[PH('seat-own'), 'A rear-facing infant car seat installed in a plane window seat with the lap belt', 'Own seat', 'Safest, in a car seat labeled for aircraft', 1], [PH('seat-lap'), 'A parent holding a baby on their lap in a plane seat', 'On your lap', 'Often free under 2, but less safe in turbulence', 0]])
           + plainRows([['notepad', 'When you book', 'Add {o} to the booking either way. If {s}’ll be on your lap, ask for a bassinet seat.'], m < 2 ? ['steth', 'Flying in the first weeks', 'Ask your pediatrician first.'] : null])
           + fold3('shield', 'Check the car seat label', aircraftLabel())
-          + fold3('bag', 'Flight packing extras', plainRows([fm || (bf && pumps()) ? ['bottle', 'One extra bottle', 'In case of delays'] : null, ['diaper', 'Diapers for the trip, plus extra', 'At least one more than you think'], ['shirt', 'A change of clothes', 'For {o}, in your carry-on'], eats() ? ['bowl', 'Snacks {s} already eats', 'Soft and easy, for delays'] : null, m >= 3 ? ['drop', 'Medicine you might need', 'A fever reducer your pediatrician has OK’d, with its syringe'] : ['chat', 'Your pediatrician’s number', 'In case of a fever. Under 3 months, call right away.'], ['book', 'Proof of {p} age', 'Like {p} birth certificate, for a lap seat']]))],
+          + fold3('bag', 'Flight packing extras', plainRows([fm || (bf && pumps()) ? ['bottle', 'One extra bottle', 'In case of delays'] : null, ['diaper', 'Diapers for the trip, plus extra', 'At least one more than you think'], ['shirt', 'A change of clothes', 'For {o}, in your carry-on'], eats() ? ['bowl', 'Snacks {s} already eats', 'Soft and easy, for delays'] : null, m >= 3 ? ['drop', 'Medicine you might need', 'A fever reducer your pediatrician has OK’d, with its syringe'] : ['chat', 'Your pediatrician’s number', 'In case of a fever. Under 3 months, call right away.'], ['book', 'Proof of {p} age', 'Like {p} birth certificate, for a lap seat']])) + tripRow()],
         ['Airport', plainRows([['bag', 'At security', bf && !fm && !pumps() ? 'Nothing extra for nursing. If you bring pumped milk, tell the officer.' : bf && !fm && !pumping() ? 'Breast milk can go through, even more than 3.4 oz. Tell the officer.' : bf && !fm ? 'Pumped milk and your pump can go through. Tell the officer.' : !bf ? 'Formula and water can go through. Tell the officer.' : pumping() ? 'Breast milk, formula and your pump can go through. Tell the officer.' : 'Breast milk and formula can go through. Tell the officer.'], ['stroller', 'At the gate', 'Gate-check the stroller. It waits at the plane door.'], ['car', 'If the car seat can’t go on', 'Not labeled for aircraft, or doesn’t fit? Check it at the gate.']])],
         ['On board', one3('In {p} own seat, keep {o} buckled in the car seat the whole flight. On your lap, take {o} out of the carrier for taxi, takeoff and landing.')
           + plainRows([['mouth', 'Ears on the way up and down', bf && !fm && how() === 'Nursing' ? 'Nursing or a pacifier helps.' : 'A feed or a pacifier helps.'], ['heart', 'Crying on board', 'Walk the aisle or offer a feed. Most people understand.'], ['hand', 'A diaper change', 'Ask the crew which restroom has the fold-down table.']])],
         ['Arrive', plainRows([['clock', 'After you land', 'Short trip? Keep naps on home time. Longer? Shift them a little each day.']])
           + `<button class="hub-link" onclick="openPage('chg:Sleep:d:away')">${F('Sleep in a new time zone')} ›</button>`]]));
 
+    // Nov 30 (Yarden): the page stays as it was; only "What to pack" becomes the packing list card.
     if (id === 'away') return page3('away', 'crib', 'Staying away', 'A play yard or crib for every sleep, with nothing in it.',
       phases('away', [
         ['Before you go', `<h2 class="hub-h2">${F('Where {s} will sleep')}</h2>` + beforeAfter(
@@ -572,7 +703,7 @@
             [PH('hotel-after'), 'The same hotel room with a bare play yard beside the bed', 'Bare play yard', null],
             [['crib', 'A play yard, or a crib made after June 2011', 'Ask the hotel for one, or bring your own'], ['sofa', 'Not a couch either', 'Even for a nap, with you right there']], ['28%', '30%'])
           + plainRows([['home', 'Bringing your own play yard?', 'Use only the mattress and sheet made for it. No extra padding.']])
-          + fold3('bag', 'What to pack', plainRows([['sack', '{P} sleep sack', 'Warm without blankets, and it feels like home'], ['moon', 'A night light', 'For feeds in a dark, new room']]))],
+],
         ['When you arrive', `<h2 class="hub-h2">${F('A room that’s safe for Maya')}</h2>` + fig3('away-room', 'A hotel room with a bare play yard against the wall and a travel bag up on a high closet shelf', AWAY_PINS)
           + checks3(m)
           + `<h2 class="hub-h2">${F('Good to know')}</h2>` + plainRows([['heart', 'Pets', 'Never leave {o} alone with a pet, even a gentle one.'], eats() ? ['bowl', 'Grandparents and treats', 'Share your food rules once, kindly, before the first meal.'] : null])],
@@ -598,7 +729,7 @@
         // Nov 28 (Yarden's inspiration): a tick-off list, What to pack, then one tip. Ticks are kept on this phone.
         ['Before you go', chkHead('Before you go', abroadOn().length, abroadItems(m).length, 'oaAbroadReset()')
           + chkCard(abroadItems(m), i => abroadOn().includes(i), i => `oaAbroadTick(${i})`)
-          + `<details class="oa3-fold oa-packlist"><summary><span class="hub-dot">${hubArt('bag', CAT)}</span><b>${F('What to pack')}<small>${F('A short list for travel abroad')}</small></b><i aria-hidden="true"></i></summary><div class="oa3-fold-body">${plainRows([['car', '{P} own car seat', 'Taxis and rental cars may not have one'], ['thermo', 'A thermometer', 'And the medicines your pediatrician has OK’d'], ['drop', 'Rehydration salts', 'Ask your pediatrician which kind']])}</div></details>`
+
 ],
         ['When you arrive', one3('Use sealed bottled or boiled water ' + [fm ? 'to make formula' : '', eats() ? 'for {p} cup' : '', bf && pumping() ? 'to wash bottles and pump parts' : 'to wash bottles'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.')
           + plainRows([['leaf', 'Mosquito netting', 'Over the crib and stroller, if there’s no air conditioning or screens']])],

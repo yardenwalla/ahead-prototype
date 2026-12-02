@@ -65,8 +65,8 @@ for (let family = 0; family < 100; family++) {
   expect(a.run('homeRulesDebug().next.some(x=>x.startsWith("Health:"))'), 'A checkup in the coming month earns a preparation slot');
   const safe = render(a, 'chg:Sleep:safe');
   expect(!safe.includes('aria-checked="true"') && !safe.includes('hub-done'), 'Fresh checklists do not assume actions done');
-  a.run("hubSleepSetUp()");
-  expect(a.html().includes('hub-done'), 'Explicit setup completion is reflected');
+  expect(!safe.includes('I’ve set this up'), 'Safe sleep has no "I\u2019ve set this up" button (Dec 2: ticked in Safety instead)');
+
   a.run("setAnswer('swaddleStopped','Yes');setAnswer('rollDirection','Not yet');navigate('home')");
   expect(!text(a.html()).includes('You’ve noticed rolling'), 'Not yet is not rolling');
   a.run("saveJourneyVisit(4,{date:'2026-10-20',status:'planned'});navigate('home')");

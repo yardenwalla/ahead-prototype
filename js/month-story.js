@@ -404,13 +404,14 @@
     var pr = (profile && profile.pronouns) || 'she'; if (pr === 'she') return s;
     var he = pr === 'he';
     var map = he ? { she: 'he', She: 'He', Her: 'His', herself: 'himself', 'she’s': 'he’s', 'She’s': 'He’s', 'she’ll': 'he’ll', 'She’ll': 'He’ll' } : { she: 'they', She: 'They', Her: 'Their', herself: 'themself', 'she’s': 'they’re', 'She’s': 'They’re', 'she’ll': 'they’ll', 'She’ll': 'They’ll' };
-    return s.replace(/\b(She’s|she’s|She’ll|she’ll|herself|She|she|Her|her)\b/g, function (w) { if (w === 'her') return he ? 'his' : 'their'; return map[w] || w; });
+    // "her" is "him" when it's the object ("help her feel", "for her."), "his" when it's possessive ("her hands").
+    return s.replace(/\b(She’s|she’s|She’ll|she’ll|herself|She|she|Her|her)\b(?=(\W*)(\w*))/g, function (w, _, gap, nx) { if (w === 'her') { var obj = !nx || /[.,!?;:)]/.test(gap) || /^(look|looks|feel|on|a|an|the|and|up|down|in|out|back|close|know|see|try|reach|explore|grab|move|be|get|go|do|sit|stand|play|learn|settle|sleep|rest|eat|enjoy|start|keep|practice|work|crawl|roll|watch|hear|find|show|take|put|turn|use)$/i.test(nx); return obj ? (he ? 'him' : 'them') : (he ? 'his' : 'their'); } return map[w] || w; });
   }
   function vis(v) { if (!v) return ''; var f = V[v[0]]; return f ? f(v[1]) : ''; }
 
   var FOLLOW = {
     roll: { c: 'peach', yes: 'She rolled over!', kick: 'Rolling, or about to?', no: 'She can end up anywhere.', body: 'Once babies roll, a second is all it takes. Keep a hand on her on the changing table.', tip: 'Stop swaddling once she tries to roll.', vis: 'roll' },
-    sit: { c: 'peach', yes: 'She’s sitting up!', kick: 'Sitting, or getting close?', no: 'A whole new view.', body: 'Steady sitting frees her hands to play, and lets her see the world from up high.', tip: 'Lower the crib mattress now.', vis: 'crib' },
+    sit: { c: 'peach', yes: 'She’s sitting up!', kick: 'Sitting, or getting close?', no: 'A whole new view.', body: 'Steady sitting frees her hands to play, and puts the whole room in view.', tip: 'Lower the crib mattress now.', vis: 'crib' },
     crawl: { c: 'peach', yes: 'She’s crawling!', kick: 'Crawling, or about to?', no: 'Her world just got bigger.', body: 'Scooting, rolling or crawling, she’ll find a way. Get down at her level and look around.', tip: 'Gates and cabinet locks go up now.', vis: 'crawl' },
     pull: { c: 'pink', yes: 'She’s pulling up!', kick: 'Pulling up, or getting there?', no: 'Everything is a handhold.', body: 'Furniture becomes something to climb. Anything she pulls on needs to stay put.', tip: 'Anchor dressers and shelves to the wall.', vis: 'anchor' },
     cruise: { c: 'sage', yes: 'She’s cruising!', kick: 'Cruising, or getting there?', no: 'Shuffling along the furniture.', body: 'Holding on and stepping sideways is how walking starts. Bare feet help her feel the floor and balance.', tip: 'Barefoot is best indoors.', vis: 'steps' }
@@ -516,8 +517,18 @@
     el.querySelector('.st-tap-l').onclick = function () { go(S.i - 1); };
     el.querySelector('.st-tap-r').onclick = function () { go(S.i + 1); };
     // Hold anywhere to pause, like any story.
-    var hold = function (v) { return function (e) { if (e.target.closest('.st-close,.st-btn,.st-opt,[data-peek]')) return; pause(v); }; };
-    el.addEventListener('pointerdown', hold(true)); el.addEventListener('pointerup', hold(false)); el.addEventListener('pointercancel', hold(false));
+    // Nov 30 (tester: holding didn't pause): pause the moment a finger goes down, resume when it lifts, and a hold of more
+    // than a moment never also counts as a tap that skips to the next screen. A browser long-press (pointercancel,
+    // contextmenu) keeps the story paused until the finger lifts.
+    var downAt = 0, held = false;
+    var isCtl = function (e) { return e.target.closest && e.target.closest('.st-close,.st-btn,.st-opt,[data-peek]'); };
+    var down = function (e) { if (isCtl(e)) return; downAt = Date.now(); held = false; pause(true); };
+    var up = function (e) { if (!downAt) return; held = Date.now() - downAt > 250; downAt = 0; pause(false); };
+    el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointerleave', up);
+    el.addEventListener('touchstart', function (e) { if (!downAt) down(e); }, { passive: true });
+    el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    el.addEventListener('click', function (e) { if (held && !isCtl(e)) { e.stopPropagation(); e.preventDefault(); held = false; } }, true);
     el.addEventListener('click', function (e) {
       var o = e.target.closest('.st-opt'); if (o) { answer(o.closest('.st-slide'), +o.dataset.i); return; }
       var pk = e.target.closest('[data-peek]'); if (pk) { pk.classList.add('is-open'); return; }
@@ -550,13 +561,17 @@
     if (cur.querySelector('.st-opts')) S.auto = setTimeout(function () { answer(cur, -1); }, 4600);
     var pk = cur.querySelector('[data-peek]'); if (pk) { pk.classList.remove('is-open'); S.auto = setTimeout(function () { pk.classList.add('is-open'); }, 3800); }
     var dur = S.list[i].dur;
+    // Dec 1 (Yarden: copy Instagram): a photo story shows for about 5–7 seconds, so every screen gets 6, the wordiest 7.
+    // Screens that wait for an answer keep their own time. Hold to pause for more.
+    if (dur) { var words = (cur.innerText || '').split(/\s+/).filter(Boolean).length; dur = dur > 8000 ? dur : words > 22 ? 7000 : 6000; }
+    S.list[i].durNow = dur;
     S.left = dur; S.t0 = performance.now(); S.paused = false;
     if (dur) tick();
     else bars[i].style.width = '100%';
   }
   function tick() {
     if (!S || S.paused) return;
-    var dur = S.list[S.i].dur, el = performance.now() - S.t0, done = dur - S.left + el;
+    var dur = S.list[S.i].durNow || S.list[S.i].dur, el = performance.now() - S.t0, done = dur - S.left + el;
     S.el.querySelectorAll('.st-bars i')[S.i].style.width = Math.min(100, done / dur * 100) + '%';
     if (done >= dur) { go(S.i + 1); return; }
     S.raf = requestAnimationFrame(tick);

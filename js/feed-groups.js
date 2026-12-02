@@ -259,10 +259,13 @@
       if (!br) return withPage('z_iron', root => { asGroup(root); const c = cardAfter(root, 'What to do'); if (!c) return;
         const ps = [...c.querySelectorAll('p, li')].filter(x => !x.querySelector('p, li')), note = ps.find(p => p.querySelector('b')), main = ps.filter(p => p !== note).map(p => p.textContent.trim()).filter(Boolean);
         swapSection(root, 'What to do', doCard([['Offer an iron-rich food most days, even a small amount.', 1]].concat(main.map(t => [t])), note ? [note.querySelector('b').textContent.trim(), note.textContent.replace(note.querySelector('b').textContent, '').replace('normal', 'common').trim()] : null), 'What to do'); });
-      return page(head('drop', 'Iron', 'Iron matters before and after first foods', 'Babies who get mostly breast milk may need iron drops before food gives them enough.'),
-        sect('What changes, and when', '', stageTiles([['vitd-drop', 'Before solids', 'pink', 'Ask about iron drops', 'Often from about 4 months. Timing and amount depend on {p} feeding and birth history.'], ['iron-meat', 'With first foods', 'green', 'Offer iron-rich foods', 'Iron-fortified cereal, soft meat or mashed beans.']]))
-        + callout('Ask about {p} iron needs now', 'Especially if {s} arrived early. {P} pediatrician can tell you whether to give drops, how much, and when to stop.')
-        + sect('Good to know', '', rowsCard([['drop', 'Keep up the drops', 'Even as foods start, until {p} pediatrician says to stop.'], fam && ['bottle', 'Also on formula?', 'Iron-fortified formula may already cover {p} needs. Ask if you’re unsure.'], ['diaper', 'Darker poop?', 'Iron can cause it. That’s common.']].filter(Boolean))), 'expect'); },
+      // Nov 30 (tester: confusing): same layout, plain steps. AAP: breastfed babies get drops from 4 months
+      // (from the first weeks if born early) until iron-rich food is a daily thing. Formula has iron added.
+      const early = typeof profile !== 'undefined' && !!profile.early;
+      return page(head('drop', 'Iron', 'Iron matters before and after first foods', 'Breast milk has very little iron, so breastfed babies get iron drops until food gives them enough.'),
+        sect('What changes, and when', '', stageTiles([['vitd-drop', early ? 'From the first weeks' : 'From 4 months', 'pink', 'Start iron drops', early ? 'Babies born early store less iron. {P} pediatrician will give you the dose.' : 'Ask {p} pediatrician for the dose at the 4-month checkup.'], ['iron-meat', 'With first foods', 'green', 'Add iron-rich foods', 'Meat, beans, lentils or iron-fortified cereal every day. Keep the drops going.']]))
+        + callout('When to stop the drops', 'Once {s} {eat|eats} iron-rich food every day, ask {p} pediatrician if it’s time.')
+        + sect('Good to know', '', rowsCard([fam && ['bottle', 'Mostly formula?', 'Then no drops. Formula already has iron. Drops are for babies who get more breast milk than formula.'], ['diaper', 'Darker poop?', 'Iron can turn it dark green or almost black. That’s common.']].filter(Boolean))), 'expect'); },
     // v3 (Yarden's own mockups): the old photo page with clearer headings; the grape photo gets its own section.
     z_plan: () => withPage('z_plan', root => { asGroup(root); const lead = root.querySelector('.hub-lead'); if (lead) lead.textContent = F('A few foods need to wait. Others are safe once they’re prepared differently.');
       const h = [...root.querySelectorAll('h2')].find(x => /differently/.test(x.textContent)); if (!h) return; h.textContent = F('Change the shape, not the food');

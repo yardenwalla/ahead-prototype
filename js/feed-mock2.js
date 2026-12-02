@@ -3140,7 +3140,7 @@
     if (v === 1 && m < 3) return [1, 'He’s getting good at this', 'Feeds get quicker as he gets stronger. He’s still getting just as much milk.', 'Let him stop when he shows he’s full: slowing down, turning away, relaxed hands.'];
     if (v === 1) return [2, 'The world is interrupting his feeds', 'He notices everything. Distracted isn’t the same as full.', 'Feed somewhere quiet and dim, and offer again after a short pause.'];
     if (v === 2 && m >= 7) return [3, 'A good time to start', 'Iron matters more after 6 months. Bring your feeding questions to the checkup.', 'If he sits with support and swallows well, offer a soft, iron-rich food once a day.'];
-    if (v === 2) return [3, 'Eating starts before the first bite', 'He’s watching, reaching, and learning what food is for.', 'Let him join you at meals and watch you eat.'];
+    if (v === 2) return [3, 'Getting ready for the first bite', 'Look for readiness signs. Milk is still his main food.', 'Let him join you at meals and watch you eat.'];   // Dec 1: Yarden's mockup
     if (v === 3 && m < 7.5) return [4, 'His tongue has a new job', 'Food coming back out is practice, not dislike.', 'Offer small tastes, no pressure, and try the same food again over a few days.'];
     if (v === 3) return [5, 'Lumps are a big leap', 'Gagging on new textures is normal. It happens less with practice.', 'When he gags, stay calm and let him work it out.'];
     return [6, 'The mess is the milestone', 'Squishing and dropping food is how he practices.', 'Eat with him when you can, so he can copy you.']; };

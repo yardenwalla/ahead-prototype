@@ -50,7 +50,7 @@ window.SEARCH_DEEP = [["topic:Development","Development & play","What to look fo
 ["chg:Daily rhythm:d:rash:newborn","","Newborn marks","",8191,1],
 ["chg:Daily rhythm:d:look:0:yellow","","Yellow skin","",8191,1],
 ["chg:Daily rhythm:s:1","","Care settles into a rhythm","Next · after the first few weeks",8191,1],
-["topic:Out and about","Outings and travel","Where are you headed?","",8191,0],
+["topic:Out and about","Outings and travel","Tips for wherever you’re going","",8191,0],
 ["chg:Out and about:d:errands","","Around town","Walks and stores",8191,1],
 ["chg:Out and about:d:road","","Road trips","Stops and naps",8191,1],
 ["chg:Out and about:d:fly","","Flying","Airport and plane",8191,1],

@@ -673,7 +673,8 @@
   const mattressLowestDue = () => (answers.pullUp === 'Yes' || m() >= 8) && answers.mattressLowest !== 'Yes';
   const mattressDue = () => !mattressLowestDue() && (m() >= 5 || answers.sit === 'Yes') && answers.mattressLowered !== 'Yes' && answers.mattressLowest !== 'Yes';
   const safeOn = i => !!(L().safe && L().safe.Sleep && L().safe.Sleep[i]);
-  const safeDone = () => SLEEP_SETUP.filter(x => x.task != null && sleepTaskOn(x.task)).length;
+  const cribDone = () => { try { return ((journeyData().checks || {}).safetyHome || {}).sleep === 'done'; } catch (e) { return false; } };
+  const safeDone = () => cribDone() ? SLEEP_TASKS : SLEEP_SETUP.filter(x => x.task != null && sleepTaskOn(x.task)).length;
   function sleepGlance(key) {
     return {
       clock: [['Naps', 'No pattern', 'Sleep comes and goes all day'], ['Wake window', '45–60 min', 'Between sleeps'], ['Bedtime', 'Not yet', 'Day and night are mixed up'], ['Longest sleep', '2–4 hours', 'Day or night']],
@@ -1144,7 +1145,7 @@
       return detail(cat, 'Safe sleep', 'Alone, on {p} back, in a bare sleep space', 'The same rules for naps and nights.',
         figure('crib', cat, 'A baby asleep on their back in a sleep sack, in a bare crib with a firm mattress and fitted sheet.').replace(/<div class="hub-fig-chips"[\s\S]*?<\/div><\/figure>/, '</figure>')
         + `<div class="hub-ess3">${[['back', 'On {p} back', 'Every sleep, naps too'], ['crib', 'Own sleep space', 'Not a sofa, bed, car seat or swing'], ['shield', 'Firm, flat mattress', 'A fitted sheet, nothing else'], (m() >= 4 || rolled() ? ['sack', 'Sleep sack, arms free', 'No swaddle once rolling starts'] : ['sack', 'Swaddle or sleep sack', 'A sleep sack is a wearable blanket. No loose blankets']), ['home', 'Cool and smoke-free', 'A too-warm room is less safe'], ['pacifier', 'Pacifier, if you like', m() >= 2 || profile.feed === 'Formula' ? 'At naps and bedtime' : 'Once feeding is going well']].map(([ic, t, sub]) => `<div><span class="hub-ess3-ic">${art(ic, cat)}</span><b>${F(t)}</b><small>${F(sub)}</small></div>`).join('')}</div>`
-        + (m() < 3 || done ? `<div class="hub-actions">${done ? `<p class="hub-done">${F('You’ve set up Maya’s sleep space')} ✓</p>` : `<button class="hub-button" onclick="hubSleepSetUp()">${F('I’ve set this up')}</button>`}</div>` : '')
+        // Dec 2 (Yarden): no 'I've set this up' button. The setup task is ticked where it lives, in Safety (Set up a bare crib).
         + TPLB.sec('Setting up the crib', list('', [row({ icon: 'crib', cat, title: 'Set up a bare crib', sub: 'What to take out, in Safety', onclick: "openPage('chg:Safety:d:step:sleep')" })]))
         + `<div class="hub-accs">`
         // In the order it happens: an age, a short title, one line. Her current step gets a filled dot.

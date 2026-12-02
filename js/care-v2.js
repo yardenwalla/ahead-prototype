@@ -447,6 +447,10 @@
     heat: { normal: 'Bumps that fade once {s’s} cooler.', alt: ['acne', 'eczema'], t: 'Heat rash', look: 'Tiny red bumps where {s} got too warm, like the neck and chest', lead: 'It comes from sweat, and cooling down is all it takes.', steps: ['Move {o} somewhere cooler and take off a layer.', 'Skip creams and ointments on it; they trap heat.', 'It usually fades in a day or two.'] },
     newborn: { normal: 'Marks that fade over weeks or months.', t: 'Newborn marks and skin blotches', look: 'Tiny white bumps on the nose, red blotches with a pale center, pink marks on the eyelids or neck, blue-gray patches on the back', lead: 'Most are there from birth or show up in the first weeks.', steps: ['Nothing to treat. They fade on their own, and the birthmarks aren’t bruises.'] },
     strawberry: { normal: 'It grows for a few months, then slowly fades.', t: 'Strawberry mark', look: 'A raised red patch that grows for a while, then slowly fades', lead: 'A common birthmark (hemangioma). It often shows up at 2–4 weeks, grows for several months, then slowly fades over years.', steps: ['Nothing to do at home. Your pediatrician will keep an eye on it.', 'Mention it at the next checkup, so they can see how fast it grows.'], call: 'It’s near an eye, the nose, mouth or diaper area, bleeds, or grows very fast.' },
+    // Nov 30 (Yarden: do we cover every common first-year rash?): hives, roseola and hand, foot and mouth (AAP HealthyChildren).
+    hives: { normal: 'Welts that come and go within hours.', t: 'Hives', look: 'Raised, itchy pink or red welts that move around', lead: 'Often from a new food, a medicine or a virus. Most fade within a day.', steps: ['Note anything new {s} ate or had in the last two hours.', 'Ask your pediatrician before giving any medicine.'] },
+    roseola: { normal: 'A flat pink rash once the fever is gone.', t: 'Roseola', look: 'A pink rash on the chest and back, after a few days of high fever', lead: 'A common virus from about 6 months to 2 years. The rash shows up just as the fever ends.', steps: ['The rash itself needs nothing. It fades in 1–3 days.', 'Offer feeds often while {s} {has|has} a fever.'] },
+    hfm: { normal: 'Spots and sores that clear in about a week.', t: 'Hand, foot and mouth', look: 'Small red spots or blisters on the hands, feet and diaper area, and sores in the mouth', lead: 'A common virus, often passed around daycare. It usually clears in 7–10 days.', steps: ['Offer feeds often. Cool milk or soft, cool foods are easiest on a sore mouth.', 'Wash hands well, especially after diaper changes.'] },
     drool: { normal: 'Redness that clears when the skin stays dry.', alt: ['eczema'], t: 'Drool rash', look: 'Red, chapped skin on the chin, cheeks and neck', lead: 'Wet skin gets chapped. It clears once {p} chin stays dry.', steps: ['Pat the chin and neck dry through the day, and keep a soft bib on.', 'A thin layer of petroleum jelly at bedtime protects the skin.'] }
   };
   // Nov 14: each rash says what's normal for that rash, and its own call signs sit in the same box, not in a second one.
@@ -465,7 +469,7 @@
     if (window.careMini) { window.__carePhotoOff = true; const m = careMini(mini); window.__carePhotoOff = false; if (m) b = b.replace(/<span class="dev-area-head-art">[\s\S]*?<\/svg><\/span>/, `<span class="dev-area-head-art care-rash-art">${m}</span>`); photo = careMini(mini); if (!/<img/.test(photo)) photo = ''; }
     b += (photo ? rashMap(id).replace(/<svg viewBox="0 0 160 190"[\s\S]*?<\/svg>/, photo.replace('care-see-photo', 'care-map-photo')) : rashMap(id)) + h2('What helps') + h.steps(r.steps);
     if (id === 'diaper') b += `<div class="hub-list care-link">${rowK('diapers', 'Diapers', 'How to change one, and what’s normal', go('diapers'))}</div>`;
-    if (r.alt) b += `<div class="hub-list care-link">${r.alt.map(a => `<button class="hub-row care-rash" onclick="openPage('chg:${CAT}:d:rash:${a}')"><span class="hub-row-copy"><b>${F('Not quite it? ' + RASH[a].t)}</b><small>${F(RASH[a].look)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
+    if (r.alt && (id === 'diaper' || id === 'yeast')) b += `<div class="hub-list care-link">${r.alt.map(a => `<button class="hub-row care-rash" onclick="openPage('chg:${CAT}:d:rash:${a}')"><span class="hub-row-copy"><b>${F('Not quite it? ' + RASH[a].t)}</b><small>${F(RASH[a].look)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
     b += rashCall(r);
     return page('skin', b);
   }
@@ -870,6 +874,27 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   // Older links: a topic at a stage opens that stage's main question for it.
   const T2Q = { diapers: ['firstweek', 'fewer', 'solids', 'wriggly'], bath: ['sponge', 'tub', 'bedbath', 'bigtub'], skin: ['newskin', 'acne', 'drool', 'rashes'], clothes: ['dress', 'dress', 'dress', 'feet'], sun: ['shade', 'shade', 'six', 'six'], teeth: ['gums', 'gums', 'teething', 'brush'], nails: ['nailsnose', 'nailsnose', 'nailsnose', 'nailsnose'] };
 
+  // Nov 30 (Yarden: no rabbit holes): every common rash sits on this one page, as photo tiles, most common at this age
+  // first. No "Other rashes" page and no separate diaper row; each tile opens that rash, and nothing past it.
+  const GRID_NAME = { hives: 'Hives', roseola: 'Roseola', hfm: 'Hand, foot and mouth', diaper: 'Diaper rash', drool: 'Drool rash', eczema: 'Eczema', heat: 'Heat rash', acne: 'Baby acne', cradle: 'Cradle cap', newborn: 'Newborn rash', peeling: 'Peeling skin', strawberry: 'Strawberry mark' };
+  const GRID_PIC = { hives: 'rash-hives', roseola: 'rash-roseola', hfm: 'rash-hfm', diaper: 'th-skin', drool: 'rash-drool', eczema: 'rash-eczema', heat: 'rash-heat', acne: 'rash-acne', cradle: 'rash-cradle', newborn: 'rash-newborn', peeling: 'rash-peeling', strawberry: 'rash-strawberry' };
+  const GRID_ORDER = [['diaper', 'newborn', 'acne', 'peeling', 'cradle', 'heat', 'eczema', 'strawberry', 'drool', 'hives', 'roseola', 'hfm'],
+    ['diaper', 'acne', 'cradle', 'eczema', 'drool', 'heat', 'strawberry', 'hives', 'newborn', 'peeling', 'roseola', 'hfm'],
+    ['drool', 'diaper', 'eczema', 'heat', 'cradle', 'hives', 'roseola', 'hfm', 'acne', 'strawberry', 'newborn', 'peeling'],
+    ['diaper', 'drool', 'eczema', 'hives', 'roseola', 'hfm', 'heat', 'cradle', 'strawberry', 'acne', 'newborn', 'peeling']];
+  // Nov 30 (Yarden: too much to look at once): six tiles at a time. A worried parent knows where the rash is, so chips
+  // filter by place, starting on the six most common at this age (a filter row, like Popular then categories). Switching chips stays on the page.
+  // Nov 30 (Yarden: heat rash and hand, foot and mouth aren't diaper rashes): each chip holds only where that rash starts
+  // or mostly shows. Diaper area is the diaper rash page, which also tells it apart from yeast.
+  const GRID_WHERE = [['now', 'Most common'], ['face', 'Face'], ['body', 'Body'], ['diaper', 'Diaper area'], ['scalp', 'Scalp'], ['hands', 'Hands and feet']];
+  const GRID_AT = { face: ['acne', 'drool', 'eczema', 'hives', 'newborn', 'strawberry'], body: ['heat', 'eczema', 'roseola', 'hives', 'newborn', 'strawberry'],
+    diaper: ['diaper'], scalp: ['cradle'], hands: ['hfm', 'peeling'] };
+  const rashGrid = v => { const all = GRID_ORDER[v] || GRID_ORDER[0], sets = Object.assign({ now: all.slice(0, 6) }, GRID_AT);
+    const tile = id => `<button data-in="${Object.keys(sets).filter(k => sets[k].includes(id)).join(' ')}"${sets.now.includes(id) ? '' : ' hidden'} onclick="openPage('chg:${CAT}:d:rash:${id}')"><span class="care-see-art"><img class="care-see-photo" src="assets/care/${GRID_PIC[id]}.jpg?v=1" alt="" loading="lazy"></span><b>${F(GRID_NAME[id])}</b></button>`;
+    return `<div class="care-rashwrap"><div class="hub-seg oa-seg care-rashchips" role="tablist">${GRID_WHERE.map(([k, t], i) => `<button role="tab" aria-selected="${!i}" class="${i ? '' : 'is-on'}" onclick="careRashWhere(this,'${k}')">${F(t)}</button>`).join('')}</div><div class="care-see care-rashgrid">${all.map(tile).join('')}</div></div>`; };
+  window.careRashWhere = function (btn, k) { const w = btn.closest('.care-rashwrap'); if (!w) return;
+    w.querySelectorAll('[role=tab]').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+    w.querySelectorAll('.care-rashgrid button').forEach(t => { t.hidden = !t.dataset.in.split(' ').includes(k); }); };
   /* ---------- "Something look off?" ----------
      The in-the-moment door, like Sleep's "Rough night?": pick what you're seeing, and the answer opens right there
      (what's normal, what to do, when to call), with anything urgent first. Ordered for the baby's stage. */
@@ -894,7 +919,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
           ['diaper', 'Straining, going red', 'Even when it comes out soft'],
           solidsOn || now >= 3 ? ['bowl', 'Thicker with solids', 'Hard? Pears, prunes, peaches'] : ['drop', '6+ wet diapers', 'Every day']], CAT, 'Also normal.', false)
         + block('', '', 'Fewer than 6 wet diapers a day, or hard, pebble-like poop.', (now <= 1 ? 'White, gray or chalky poop, or watery poop many times a day.' : 'White, gray or chalky poop.') + ' Call your pediatrician right away.')],
-      rash: ['Spots, bumps or patches of dry skin', now >= 2 ? 'Heat rash, cradle cap and other skin spots' : 'Rashes, acne, cradle cap', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Which one looks like it?')}</h2>` + rashPick(rashOrder) + diaperRow + otherRashes
+      rash: ['Rashes and skin spots', 'All the common ones in the first year', 'Most are harmless and clear on their own. Find the one that looks like it.', `<h2 class="hub-h2">${F('Which one looks like it?')}</h2>` + rashGrid(now)
         // One call line: the glass test above already holds the 911 sign.
         + `<h2 class="hub-h2">${F('Worried? Press a glass on the spots')}</h2>` + glassTest() + rashCalls],
       // The less common rashes for this age, on their own page, each with what it looks like and what to do.
@@ -935,8 +960,12 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     const lookGo = k => `openPage('chg:${CAT}:d:${k === 'gums' ? 'p:teething' : `look:${now}:${k}`}')`;
     const prow = (thumb, t, sub, go) => `<button class="care-prow" onclick="${go}"><span class="care-thumb">${thumb}</span><span><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">›</i></button>`;
     const dots = `<span class="care-thumb-dots" aria-hidden="true"><i style="background:#d9b13b"></i><i style="background:#7f9a46"></i><i style="background:#8a5a35"></i></span>`;
-    b += h2('Common ' + WHEN) + `<div class="hub-card care-prows">${COMMON.map(([id, t, sub]) => prow(`<img src="assets/care/rash-${id}.jpg?v=1" alt="" loading="lazy">`, t, sub, cgo('rash:' + id))).join('')}${prow(dots, 'Different poop?', 'What the colors mean, and which need a call', lookGo('poop'))}</div>`;
-    b += h2('Something else?') + `<div class="hub-card care-folds care-lookoff">${order.filter(k => k !== 'poop').map(k => { const [t, sub] = items[k]; const lc = COL[{ rash: 'skin', cord: 'cord', yellow: 'sun', breathing: 'diapers', quirks: 'clothes', swelling: 'nails', eyes: 'teeth', nose: 'bath', hearing: 'clothes', head: 'sun', belly: 'skin', crossing: 'teeth', gums: 'teeth', hot: 'sun' }[k] || 'bath']; return `<button class="care-pick" onclick="${lookGo(k)}"><span class="care-ico" style="background:${lc[0]}">${hubArt(LI[k], CAT)}</span><span><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">›</i></button>`; }).join('')}</div>`;
+    // Dec 1 (Yarden): the three common ones as photo tiles, the same structure as Feeding's food tiles.
+    const ctile = (thumb, name, go) => `<button class="fb-food care-ctile" onclick="${go}"><span>${thumb}</span><b>${F(name)}</b></button>`;
+    b += h2('Common ' + WHEN) + `<div class="fb-foods care-ctiles">${COMMON.map(([id]) => ctile(`<img src="assets/care/rash-${id}.jpg?v=1" alt="" loading="lazy">`, RASH[id].t, cgo('rash:' + id))).join('')}${ctile('<img src="assets/care/poop-tile.jpg?v=1" alt="" loading="lazy">', 'Poop colors', lookGo('poop'))}</div>`;
+    // Nov 30 (Yarden): poop changes are common at every age, so they stay in this card, with a plain name. Rashes have
+    // their own row on the Everyday care page, right beside the door to this one, so they aren't repeated here.
+    b += h2('Something else?') + `<div class="hub-card care-folds care-lookoff">${order.filter(k => k !== 'poop' && k !== 'rash').map(k => { const [t, sub] = items[k]; const lc = COL[{ rash: 'skin', cord: 'cord', yellow: 'sun', breathing: 'diapers', quirks: 'clothes', swelling: 'nails', eyes: 'teeth', nose: 'bath', hearing: 'clothes', head: 'sun', belly: 'skin', crossing: 'teeth', gums: 'teeth', hot: 'sun' }[k] || 'bath']; return `<button class="care-pick" onclick="${lookGo(k)}"><span class="care-ico" style="background:${lc[0]}">${hubArt(LI[k], CAT)}</span><span><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">›</i></button>`; }).join('')}</div>`;
     return page('lookhub', b);
   }
 
@@ -1476,7 +1505,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     signs: [['sun', 'Yellow on the face', 'Shows in the first days, then fades'], ['eye', 'On darker skin', 'Check the whites of the eyes and gums'], ['hand', 'Try the press test', 'Press the nose in daylight. Yellow as you lift? Call']],
     helps: [['bottle', 'Feed often', 'It helps clear the yellow'], ['steth', 'Your pediatrician checks it', 'Sunlight doesn’t treat it']],
     calls: { ped: ['Yellow spreading to the belly or legs', 'Yellow in the whites of the eyes', 'Fewer wet diapers', 'Any yellow in the first 24 hours. Call right away', 'Yellow and hard to wake, or not feeding well. Call right away'] } };
-  const RASH_VERDICT = { acne: ['ok', 'Usually normal'], cradle: ['ok', 'Usually normal'], peeling: ['ok', 'Usually normal'], diaper: ['ok', 'Common'], yeast: ['watch', 'Needs a different cream'], eczema: ['watch', 'Common, and treatable'], heat: ['ok', 'Usually normal'], newborn: ['ok', 'Usually harmless'], strawberry: ['ok', 'Usually harmless'], drool: ['ok', 'Usually normal'] };
+  const RASH_VERDICT = { acne: ['ok', 'Usually normal'], cradle: ['ok', 'Usually normal'], peeling: ['ok', 'Usually normal'], diaper: ['ok', 'Common'], yeast: ['watch', 'Needs a different cream'], eczema: ['watch', 'Common, and treatable'], heat: ['ok', 'Usually normal'], newborn: ['ok', 'Usually harmless'], strawberry: ['ok', 'Usually harmless'], drool: ['ok', 'Usually normal'], hives: ['watch', 'Watch for a reaction'], roseola: ['ok', 'Usually mild'], hfm: ['watch', 'Common virus'] };
   const rashCheck = (id, helps, more) => Object.assign({ type: 'check', k: 'skin', eyebrow: 'Is this normal?', title: RASH[id].t, verdict: RASH_VERDICT[id], where: id, why: RASH[id].lead, helps, calls: RASH_CALLS }, more || {});
   TPL['rash:cradle'] = rashCheck('cradle', [['drop', 'Wash with water or a little mild shampoo', 'A few times a week is plenty.'], ['hand', 'Leave the flakes alone', 'They lift on their own. Picking can make the scalp sore.']],
     { calls: rc(['It spreads past the scalp', 'It looks red and weepy, or seems to itch']).calls, helpsNotes: [['', 'Stubborn flakes?', 'Rub in a little baby oil, wait a few minutes, brush gently with a soft brush, then wash the oil out']] });
@@ -1490,6 +1519,12 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   TPL['rash:newborn'] = rashCheck('newborn', [['smile', 'Nothing to treat', 'They fade on their own.'], ['heart', 'Blue-gray patches aren’t bruises', 'Many fade by school age.']], rc(['A mark that’s raised, bleeds or grows fast', 'A bruise you can’t explain']));
   TPL['rash:strawberry'] = rashCheck('strawberry', [['eye', 'Nothing to do at home', 'Your pediatrician will keep an eye on it.'], ['steth', 'Mention it at the next checkup', 'So they can see how fast it grows.']],
     { where: null, lookImg: 'rash-strawberry', lookCap: 'Most often on the face, scalp, chest or back', why: 'Also called a hemangioma, it’s the most common birthmark in babies.', signs: [['heart', 'A raised red patch', 'Often from 2–4 weeks'], ['clock', 'Grows, then fades', 'Over months, then years']], calls: { ped: ['Near an eye, the nose, mouth or diaper area', 'Bleeding, or growing very fast'] } });
+  TPL['rash:hives'] = rashCheck('hives', [['notepad', 'Think back two hours', 'A new food, medicine or soap is a common cause.'], ['steth', 'Ask before any medicine', 'Your pediatrician can tell you what’s safe.']],
+    { where: null, lookImg: 'rash-hives', lookCap: 'Raised welts that can move around within hours', signs: [['eye', 'Raised and blotchy', 'Pink or red, often with a pale center'], ['clock', 'Come and go', 'Spots move or fade within hours']], calls: { ped: ['Hives after a new food', 'Hives that last more than a day'], now: 'trouble breathing, swelling of the lips, face or tongue, vomiting, or {s} {seem|seems} floppy', nowLabel: 'Call 911' } });
+  TPL['rash:roseola'] = rashCheck('roseola', [['bottle', 'Keep feeds going', 'Fluids matter most while {s} {has|has} a fever.'], ['smile', 'The rash needs nothing', 'It isn’t itchy and fades in a few days.']],
+    { where: null, lookImg: 'rash-roseola', lookCap: 'Flat pink spots on the chest, back and tummy', signs: [['thermo', 'First, a high fever', 'For 3–5 days'], ['drop', 'Then the rash', 'As the fever goes away']], calls: { ped: ['A fever that lasts more than 3 days', 'Fewer wet diapers, or refusing feeds', 'FEVER'], now: 'a seizure, or {s’s} hard to wake', nowLabel: 'Call 911' } });
+  TPL['rash:hfm'] = rashCheck('hfm', [['bottle', 'Offer feeds often', 'Cool milk and soft, cool foods are easiest on a sore mouth.'], ['hand', 'Wash hands well', 'It spreads easily, especially after diaper changes.']],
+    { where: null, lookImg: 'rash-hfm', lookCap: 'Small spots or blisters on the palms and soles', signs: [['hand', 'Hands and feet', 'Small red spots or blisters'], ['mouth', 'Mouth sores', 'Can make feeding painful']], calls: { ped: ['Refusing to drink, or fewer wet diapers', 'A fever that lasts more than 3 days', '{S’s} younger than 6 months', 'FEVER'] } });
   TPL['rash:drool'] = rashCheck('drool', [['towel', 'Pat {p} chin dry often', 'A soft cotton bib helps. Take it off for sleep.'], ['moon', 'A thin layer of petroleum jelly at bedtime', 'It protects the sore skin overnight.']], rc(['Cracked, bleeding or oozing skin', 'No better after a week']));
 
   let tplNow = 0;   // the stage a look:<stage>:<topic> page was opened for
@@ -1863,7 +1898,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     calls: { ped: ['It keeps getting bigger', 'It’s hard, swollen or tender, won’t go back in, or comes with vomiting. Call right away'] } };
   Object.assign(TPL['look-yellow'], { lookCap: 'Press the nose. Yellow shows as it pales', notice: ['It starts on the face, then moves down', 'On darker skin, check the eyes and gums'], helpsShort: ['Feed often. It helps clear the yellow', 'Go to every checkup, even if {s} looks fine'],
     calls: { ped: ['Yellow spreading to the belly or legs', 'Still yellow after 2 weeks', 'Any yellow in the first 24 hours. Call right away', 'Yellow and very sleepy or not feeding. Call right away', 'Pale, chalky poop. Call right away'] } });
-  Object.assign(TPL['p:teething'], { why: 'It comes and goes, a few days at a time, before each new tooth.', notice: ['More drooling and chewing', 'A few fussy days'], helpsShort: ['Rub sore gums with a clean finger', 'A chilled, not frozen, teething ring', 'Skip numbing gels and teething necklaces'],
+  Object.assign(TPL['p:teething'], { why: 'It comes and goes, a few days at a time, before each new tooth.', notice: ['More drooling and chewing', 'Shorter, fussier feeds'], helpsShort: ['Rub sore gums with a clean finger', 'A chilled, not frozen, teething ring', 'Skip numbing gels and teething necklaces'],
+    // Nov 30: poop changes aren't caused by teething (AAP), so the page doesn't cover them (Yarden: nothing unrelated).
     calls: { ped: ['FEVER', 'Diarrhea', 'Very fussy or not feeding'] } });
   Object.assign(skinCare, { notice: () => stageNow() === 0 ? ['Peeling in the first weeks', 'Spots and blotches that come and go'] : ['Dry patches after baths or in cold weather', 'Redness on the chin from drool'], helpsShort: ['Short baths in plain warm water', 'Pat dry, into the creases', 'Thick, fragrance-free cream on dry patches'],
     calls: { ped: ['A rash that cracks, oozes or spreads', 'FEVER'] } });
@@ -1996,7 +2032,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
         + `<div class="hub-list">${rowK('need', 'Show me how', 'Step-by-step photos for every care task', cgo('how:' + v))}</div>`; }
     // Is this normal? The three things parents most often see at this stage, as pictures, and one way into everything else.
     b += `<h2 class="hub-h2">${F('Is this normal?')}</h2><div class="care-see">${SEE.map(([id, t, r]) => `<button onclick="${cgo(r)}">${/:poop$/.test(r) ? `<span class="care-see-art"><img class="care-see-photo" src="assets/care/${id === 'diaper' ? 'show-diaper' : 'see-' + id}.jpg?v=3" alt="" loading="lazy"></span>` : `<span class="care-see-art">${window.careMini ? careMini(id) : ''}</span>`}<b>${F(t)}</b></button>`).join('')}</div>`;
-    b += `<div class="hub-list" style="margin-top:10px">${rowK('look', 'Something else look off?', 'Find the one that matches', cgo('look:' + v))}</div>`;
+    // Nov 30 (Yarden): the rash page is one tap from here, since rashes are what parents look up most.
+    b += `<div class="hub-list" style="margin-top:10px">${rowK('skin', 'Rashes and skin spots', 'All the common ones, with photos', cgo('look:' + v + ':rash'))}${rowK('look', 'Something else look off?', 'Find the one that matches', cgo('look:' + v))}</div>`;
     const NEXT_SUB = ['Tub baths and a weekly routine.', 'Most babies start drooling a lot. A bib saves outfits.', 'Get sunscreen and a soft toothbrush ready.', 'Twice-a-day brushing and a first dentist visit.'][v];
     b += nx ? h.next(v === 0 ? 'Next · after the first few weeks' : `Next · usually from ${STAGE[v + 1].split('–')[0]} months`, nx.title, `openPage('chg:${CAT}:s:${v + 1}')`, '', NEXT_SUB)
       : h.next('Next · after the first birthday', 'Brushing and baths after 1', `openPage('chg:${CAT}:d:after1')`, '', NEXT_SUB);

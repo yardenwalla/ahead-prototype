@@ -235,7 +235,7 @@
       return { type: 'expect', label: 'Is {s} ready?', art: 'highchair', title: 'Most babies start solids around 6 months',
         why: 'Three signs usually show up around then. Milk is all {s} {need|needs} until they do.',
         normalTitle: 'Signs to look for first', normal: () => h.TPLB.photoRows([0, 1, 2].map(i => [['feeding/sign-head', 'feeding/sign-sits', 'feeding/sign-interest2'][i], h.READY[i][3], ['Holds it up on {p} own', 'In a high chair, or on your lap', 'Reaches for your food, or watches every bite'][i]]), { title: 'Tap each one once you’ve seen it', isOn: h.signsOn, onclick: i => `hubToggleReady(${i})` }) + (n === 3 ? (m >= 6 ? h.TPLB.result('{S’s} ready to start!', 'All three signs, right on time.') : h.TPLB.result('All three signs!', 'Most babies still start around 6 months.', 'next')) : ''),
-        moreTitle: 'In the first tastes', more: () => '<section class="ph-rowcard">' + h.TPLB.rows([['mouth', 'Swallows more than {s} {push|pushes} out', 'Pushing food out with the tongue is common at first. It fades with practice'], ['eye', 'Opens up as the spoon comes', 'And turns away when {s’ve} had enough']], 'Feeding') + '</section>',
+        // Nov 30 (tester): no 4th sign here. Swallowing can only be seen once food is offered, so it lives in First tastes.
         doTitle: n === 3 ? 'Next step' : 'What to do',
         do: n === 3 && m < 6 ? 'Ask {p} pediatrician whether to start now or at 6 months.'
           : n === 3 ? 'Pick a calm morning when {s’s} not too hungry, and offer a few soft tastes.'
