@@ -180,7 +180,7 @@
       vis('One possible day', 'Not a fixed schedule', ends('Wake up 7:00 am', 'Bedtime 7:15 pm')
         + dayBar([[9, 10.25, 'Nap 1<br><small>9:00–10:15</small>'], [12.5, 13.75, 'Nap 2<br><small>12:30–1:45</small>'], [16.25, 16.75, 'Catnap<br><small>4:15–4:45</small>', 'cat']], 19.25)
         + legend([['awake', 'Awake'], ['nap', 'Nap'], ['cat', 'Catnap'], ['night', 'Bedtime']]))
-      + rows('What matters more than the clock', [['moon', 'The first two naps', 'Often 1–2 hours each.'], ['clock', 'Cap the catnap', 'Wake {o} after about 45 minutes, so bedtime stays on time.'], ['sun', 'A flexible afternoon', 'If a nap runs short, the rest of the day shifts.']])
+      + rows('What matters more than the clock', [['clock', 'The first two naps', 'Often 1–2 hours each.'], ['alarmclock', 'Cap the catnap', 'Wake {o} after about 45 minutes, so bedtime stays on time.'], ['earlier', 'A flexible afternoon', 'If a nap runs short, the rest of the day shifts.']])
       + foot('Times are an example, not a schedule.')),
     'd:day:3': () => page('Naps', 'Two naps, with longer stretches awake', 'The late catnap drops, so {s’s} awake longer before bed.',
       vis('One possible day', 'Longer awake times', ends('Wake up 7:00 am', 'Bedtime 7:15 pm')
