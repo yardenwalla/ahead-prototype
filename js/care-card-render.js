@@ -292,8 +292,8 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .cd.is-call .cr-who b{display:block;font-size:16px;color:var(--ink)}
 :is(#main,body) .acc2 .cr-ph{flex:none;display:inline-flex;align-items:center;gap:6px;margin:0!important;min-height:0!important;padding:7px 12px;border-radius:999px;background:#fff;color:#3f5a1f;font-weight:700;font-size:14.5px;text-decoration:none}
 :is(#main,body) .acc2 .cr-ph svg{width:16px;height:16px}
-:is(#main,body) .acc2 .welcome.w-min{padding:0;background:none;margin:14px 6px 12px;font:600 28px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
-:is(#main,body) .acc2 .welcome.w-typ{padding:0;background:none;margin:14px 6px 10px;font:500 19px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
+:is(#main,body) .acc2 .welcome.w-min{padding:0;background:none;text-align:left;margin:14px 6px 12px;font:600 28px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em}
+:is(#main,body) .acc2 .welcome.w-typ{padding:0;background:none;text-align:left;margin:14px 6px 10px;font:500 19px/1.4 Figtree,system-ui,sans-serif;color:var(--ink)}
 :is(#main,body) .acc2 .callp{display:flex;align-items:center;gap:10px;margin:12px 0 0!important;min-height:0!important;padding:10px 12px 10px 16px;border-radius:18px;background:#f6f4e3;color:#4b5d22;text-decoration:none}
 :is(#main,body) .acc2 .callp svg{width:22px;height:22px}
 :is(#main,body) .acc2 .callp span{flex:1;font-size:15px;color:var(--ink)}
@@ -362,7 +362,7 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .solo .col{text-align:left;padding:0}
 :is(#main,body) .acc2 .solo .col small{font-size:13px}
 :is(#main,body) .acc2 .solo .col b{font-size:20px}
-:is(#main,body) .acc2 .welcome .sig{display:block;margin-top:6px;font:500 15px/1.3 Figtree,system-ui,sans-serif;color:var(--soft)}
+:is(#main,body) .acc2 .welcome .sig{display:block;text-align:left;margin-top:6px;font:500 15px/1.3 Figtree,system-ui,sans-serif;color:var(--soft)}
 :is(#main,body) .acc2 .cd2.is-comf .cd-p{padding-right:72px;min-height:40px}
 :is(#main,body) .acc2 .mts .mt span{line-height:1.35}
 :is(#main,body) .acc2 .acc-art{top:10px!important;right:14px!important;bottom:auto!important;width:50px!important;height:auto}
