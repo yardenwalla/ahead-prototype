@@ -736,7 +736,8 @@
   window.ccPick = function (k, v, multi) {
     const c = card();
     if (multi) { const a = c[k] || []; c[k] = a.includes(v) ? a.filter(x => x !== v) : a.concat(v); } else c[k] = c[k] === v ? null : v;
-    save('ahead-carecard', c); rerender();
+    save('ahead-carecard', c); if (k === 'allergy') essEdit = c.allergy === 'Yes' ? 'allergy' : null; rerender();
+    if (k === 'allergy' && c.allergy === 'Yes') setTimeout(() => { const el = document.querySelector('[data-ess="allergy"] input'); if (el) el.focus(); }, 0);
   };
   const dayList = c => (c.day || []).filter(x => x && (x.t || x.what));
   window.ccDayAdd = function (kind) { const c = card(); c.day = (c.day || []).concat({ t: '', what: kind || '' }); save('ahead-carecard', c); rerender();
@@ -746,12 +747,19 @@
   window.ccNapTime = (i, v) => { const c = card(); c.napTimes = c.napTimes || []; c.napTimes[i] = v; save('ahead-carecard', c); };
   const clock = v => { if (!v) return ''; const [h, m] = v.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
   // Dec 1 (Yarden): a card can't be made until it has the four things a caregiver can't do without.
-  const CC_MUST = [['phone', 'Your phone', c => !!String(c.pPhone || '').trim()], ['milk', 'Milk type', c => !!c.milk], ['naps', 'Naps', c => !!c.naps], ['allergy', 'Allergies', c => !!c.allergy && (c.allergy !== 'Yes' || !!String(c.allergyText || '').trim())]];
+  const CC_MUST = [['phone', 'Phone', c => !!String(c.pPhone || '').trim()], ['milk', 'Milk type', c => !!c.milk], ['naps', 'Naps', c => !!c.naps], ['allergy', 'Allergies', c => !!c.allergy && (c.allergy !== 'Yes' || !!String(c.allergyText || '').trim())]];
   const mustMissing = c => CC_MUST.filter(([, , ok]) => !ok(c)).map(([k, t]) => [k, t]);
-  window.ccMustRefresh = function () { const c = card(), miss = mustMissing(c), n = CC_MUST.length - miss.length;
-    const cnt = document.getElementById('ccMustCount'); if (cnt) { cnt.textContent = miss.length ? `${n} of ${CC_MUST.length}` : 'Done'; cnt.classList.toggle('is-done', !miss.length); }
+  window.ccMustRefresh = function () { const c = card(), miss = mustMissing(c);
+    CC_MUST.forEach(([k, , ok]) => { const r = document.querySelector(`[data-ess="${k}"]`); if (r) r.classList.toggle('is-done', ok(c)); });
     const b = document.getElementById('ccPrevBtn'); if (b) { b.disabled = !!miss.length; b.classList.toggle('is-off', !!miss.length); }
-    const m = document.getElementById('ccMustLeft'); if (m) { m.textContent = miss.length ? `Still needed: ${miss.map(x => x[1].toLowerCase()).join(', ')}.` : 'See exactly what they’ll get before you send it.'; } };
+    const m = document.getElementById('ccMustLeft'); if (m) { m.classList.toggle('is-ready', !miss.length); m.innerHTML = miss.length ? esc3(`Still needed: ${miss.map(x => x[1].toLowerCase()).join(', ')}.`) : `${CC_CHECK}${esc3('The essentials are ready!')}`; } };
+  const CC_CHECK = '<svg class="cc-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg>';
+  const CC_CHEV = '<svg class="cc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>';
+  // Which essential is open for typing (phone, allergies); the others are taps.
+  let essEdit = null;
+  window.ccEss = k => { essEdit = k; rerender(); setTimeout(() => { const el = document.querySelector(`[data-ess="${k}"] input`); if (el) el.focus(); }, 0); };
+  window.ccEssDone = k => setTimeout(() => { const a = document.activeElement; if (a && a.closest && a.closest(`[data-ess="${k}"]`)) return; const c = card();
+    if (k === 'phone' ? String(c.pPhone || '').trim() : (c.allergy && (c.allergy !== 'Yes' || String(c.allergyText || '').trim()))) { if (essEdit === k) { essEdit = null; rerender(); } } }, 150);
   window.ccText = (k, v) => { const c = card(); c[k] = v; save('ahead-carecard', c); if (k === 'pPhone' || k === 'allergyText') ccMustRefresh(); };
   window.ccCardMode = function (mode) { const c = card(); c.saved = mode === 'view'; save('ahead-carecard', c); scrollTo(0, 0); render(); };
   const chips = (k, multi, c) => `<div class="cc-chips">${OPT[k].map(v => { const on = multi ? (c[k] || []).includes(v) : c[k] === v; return `<button class="cc-chip${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="ccPick('${k}','${v.replace(/'/g, '\\\'')}',${multi})">${F(v === 'On their own' ? 'On {p} own' : v)}</button>`; }).join('')}</div>`;
@@ -798,9 +806,9 @@
         .map(([i, t, d]) => `<div><dt>${hubArt(i, CAT)}${F(t)}</dt><dd>${F(d)}</dd></div>`).join('') + `</dl></section>`;
   function secSummary(k, c) {
     const P = babyPronouns();
-    if (k === 'feed') return [c.often, c.milk && c.milk !== 'Breast milk' || c.oz ? c.oz && `about ${c.oz} a bottle` : null, c.solids && c.solids !== 'Not yet' && `solids: ${c.solids.toLowerCase()}`].filter(Boolean).join(', ');
+    if (k === 'feed') return [c.milk, c.often && c.often.toLowerCase(), c.milk && c.milk !== 'Breast milk' || c.oz ? c.oz && `about ${c.oz} a bottle` : null, c.solids && c.solids !== 'Not yet' && `solids: ${c.solids.toLowerCase()}`].filter(Boolean).join(', ');
     if (k === 'sleep') { const n = c.naps === '4 or more' ? 4 : Number(c.naps) || 0, t = (c.napTimes || []).slice(0, n).filter(Boolean).map(clock);
-      return [t.length ? `naps at ${t.join(', ')}` : '', c.bedtime && `bedtime ${clock(c.bedtime)}`, (c.asleep || []).length && `falls asleep with ${(c.asleep || []).map(x => x === 'On their own' ? `nothing, on ${P.p} own` : x.toLowerCase()).join(', ')}`, (c.dress || []).length && `sleeps in ${c.dress.map(x => x.toLowerCase()).join(' or ')}`].filter(Boolean).join(', '); }
+      return [c.naps === 'No set naps yet' ? 'No set nap times yet' : t.length ? `naps at ${t.join(', ')}` : c.naps ? `${c.naps} nap${c.naps === '1' ? '' : 's'} a day` : '', c.bedtime && `bedtime ${clock(c.bedtime)}`, (c.asleep || []).length && `falls asleep with ${(c.asleep || []).map(x => x === 'On their own' ? `nothing, on ${P.p} own` : x.toLowerCase()).join(', ')}`, (c.dress || []).length && `sleeps in ${c.dress.map(x => x.toLowerCase()).join(' or ')}`].filter(Boolean).join(', '); }
     if (k === 'day') { const dl = dayList(c).slice().sort((a, b) => String(a.t).localeCompare(String(b.t))).map(x => [clock(x.t), x.what].filter(Boolean).join(' '));
       const ts = dayList(c).map(x => x.t).filter(Boolean).sort();
       return dl.length ? `${dl.length} ${dl.length === 1 ? 'time' : 'times'}${ts.length > 1 ? `, ${clock(ts[0])} to ${clock(ts[ts.length - 1])}` : ''}` : ''; }
@@ -833,30 +841,48 @@
     const miss = mustMissing(c);
     if (c.saved && !miss.length) {
       // Preview: exactly what the caregiver gets.
-      return sub('card', 'Care card', 'Preview for a caregiver', 'This is exactly what they’ll get.',
-        `<div class="cc-preview">${window.aheadCareCard ? aheadCareCard(cardData(), true) : ''}</div>`
-        + `<button class="hub-button cc-next2" onclick="ccShare()">${F('Send the card')}</button>` + `<p class="cc-done" id="ccDone" hidden></p>`
+      // Dec 1 (Yarden's mockup): a plain heading, so the card itself is the first thing that stands out.
+      return `<div class="quiet-category hub-page hub-detail" data-overview="${CAT}" data-ss="1" data-cc-page="card" style="${yearTheme(CAT)}">${detailPageTop(CAT)}<header class="cc-pvhead"><h1>${F('Preview for a caregiver')}</h1><p>${F('This is exactly what they’ll get.')}</p></header>`
+        + `<div class="cc-preview">${window.aheadCareCard ? aheadCareCard(cardData(), true) : ''}</div>`
+        + `<button class="hub-button cc-next2 cc-send" onclick="ccShare()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>${F('Send the card')}</button>` + `<p class="cc-done" id="ccDone" hidden></p>`
         + `<button class="hub-link cc-quizlink" onclick="ccCardMode('edit')">${F('Back to editing')}</button>`
-        + `<p class="cc-privacy">${F('It sends as a link that opens this card. Anyone with the link can open it, so send it only to people caring for {o}.')}</p>`, 'notepad');
+        + `<p class="cc-privacy">${F('It sends as a link that opens this card. Anyone with the link can open it, so send it only to people caring for {o}.')}</p></div>`;
     }
-    const secs = CARD_SECS.map(([k, icon, t, d]) => { const sum = secSummary(k, c), open = cardEdit === k;
-      // Nov 30 (Yarden's mockup): A typical day is optional and gets its own page, so the card stays short.
-      if (k === 'day') return `<section class="hub-card cc-csec"><button class="cc-csec-head" onclick="openPage('chg:${CAT}:d:carday')"><span>${hubArt(icon, CAT)}</span><div><b>${F(t)}</b><small class="${sum ? 'is-set' : ''}">${sum ? esc3(sum) : F(d)}</small></div><em>${F(sum ? 'Edit' : 'Add')}</em></button></section>`;
-      return `<section class="hub-card cc-csec${open ? ' is-open' : ''}"><button class="cc-csec-head" onclick="ccCardEdit('${k}')" aria-expanded="${open}"><span>${hubArt(icon, CAT)}</span><div><b>${F(t)}</b><small class="${sum ? 'is-set' : ''}">${sum ? esc3(sum) : F(d)}</small></div><em>${F(open ? 'Done' : sum ? 'Edit' : 'Add')}</em></button>${open ? `<div class="cc-csec-body">${secEdit(k, c)}</div>` : ''}</section>`; }).join('');
-    // Dec 1 (Yarden): the must-haves first, always open, marked Required. The card can only be previewed and sent once
-    // all four are answered; everything after them is optional.
-    const q = (icon, label, body, cols) => `<div class="cc-q" style="--cols:${cols || 2}"><p class="cc-q-label"><span class="cc-q-ic">${hubArt(icon, CAT)}</span>${F(label)}</p>${body}</div>`;
-    const must = `<section class="hub-card cc-csec is-open cc-req"><div class="cc-req-head"><span>${hubArt('star', CAT)}</span><div><b>${F('The must-haves')}</b><small>${F('What every caregiver needs. The card is ready once these are in.')}</small></div><em id="ccMustCount" class="${miss.length ? '' : 'is-done'}">${miss.length ? `${CC_MUST.length - miss.length} of ${CC_MUST.length}` : F('Done')}</em></div><div class="cc-csec-body">`
-      + q('chat', 'Your phone', input('pPhone', 'So they can reach you', c, 'tel') + input('pName', 'Your name (optional)', c), 1)
-      + q('bottle', 'Milk type', chips('milk', false, c), 3)
-      + q('moon', 'Naps a day', chips('naps', false, c), 3)
-      + q('steth', 'Allergies or medicines', chips('allergy', false, c) + (c.allergy === 'Yes' ? input('allergyText', 'Which ones', c) : ''))
-      + `</div></section>`;
+    // Dec 1 (Yarden's mockup): the essentials in one card, each a row with its icon, its answer and a check once it's in.
+    // Then the helpful extras as rows with a photo, each opening its own page. Preview turns on once the essentials are in.
+    const ok = k => CC_MUST.find(x => x[0] === k)[2](c);
+    const ICO = { phone: '<svg viewBox="0 0 24 24" fill="none" stroke="#6b5a0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>', med: '<svg viewBox="0 0 24 24" fill="none" stroke="#6b5a0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="7" width="15" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M12 10.5v6M9 13.5h6"/></svg>' };
+    const row = (k, icon, label, body, tap) => `<div class="cc-er${ok(k) ? ' is-done' : ''}" data-ess="${k}"${tap ? ` role="button" tabindex="0" onclick="${tap}"` : ''}><span class="cc-er-ic">${ICO[icon] || hubArt(icon, CAT)}</span><div class="cc-er-main"><b>${F(label)}</b>${body}</div><span class="cc-er-end">${CC_CHECK}${tap ? CC_CHEV : ''}</span></div>`;
+    const pill = (k, v, label) => { const on = c[k] === v; return `<button class="cc-pill${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="event.stopPropagation();ccPick('${k}','${v}',false)">${F(label || v)}</button>`; };
+    const phoneOpen = essEdit === 'phone' || !String(c.pPhone || '').trim() && essEdit === 'phone';
+    const phone = phoneOpen
+      ? row('phone', 'phone', 'Your phone', `<input class="cc-er-in" type="tel" inputmode="tel" placeholder="${esc3('Add a number')}" value="${esc3(c.pPhone)}" oninput="ccText('pPhone', this.value)" onblur="ccPhoneCheck2(this);ccEssDone('phone')" autocomplete="tel"><small class="cc-field-warn" hidden>${F('That doesn’t look like a phone number.')}</small><input class="cc-er-in cc-er-in2" type="text" placeholder="${esc3('Your name (optional)')}" value="${esc3(c.pName)}" oninput="ccText('pName', this.value)" onblur="ccEssDone('phone')" autocomplete="name">`)
+      : row('phone', 'phone', 'Your phone', `<small class="${c.pPhone ? 'is-set' : ''}">${esc3([c.pPhone, c.pName].filter(Boolean).join(' · ') || 'Add a number')}</small>`, "ccEss('phone')");
+    const alOpen = c.allergy === 'Yes' && (essEdit === 'allergy' || !String(c.allergyText || '').trim());
+    const allergy = !c.allergy || alOpen
+      ? row('allergy', 'med', 'Allergies or medicines', `<div class="cc-pills cc-pills-2">${pill('allergy', 'None known')}${pill('allergy', 'Yes')}</div>${alOpen ? `<input class="cc-er-in" type="text" placeholder="${esc3('Which ones? For example, peanuts')}" value="${esc3(c.allergyText)}" oninput="ccText('allergyText', this.value)" onblur="ccEssDone('allergy')" autocomplete="off">` : ''}`)
+      : row('allergy', 'med', 'Allergies or medicines', `<small class="is-set">${esc3(c.allergy === 'Yes' ? c.allergyText : 'None known')}</small>`, "ccEss('allergy')");
+    const ess = `<h2 class="hub-h2 cc-h2b">${F('The essentials')}</h2><p class="cc-h2sub">${F('A few quick details that help right away.')}</p>`
+      + `<section class="hub-card cc-ess">${phone}`
+      + row('milk', 'bottle', 'Milk type', `<div class="cc-pills cc-pills-3">${OPT.milk.map(v => pill('milk', v)).join('')}</div>`)
+      + row('naps', 'moon', 'Naps a day', `<div class="cc-pills cc-pills-n">${['1', '2', '3', '4 or more'].map(v => pill('naps', v, v === '4 or more' ? '4+' : v)).join('')}${pill('naps', 'No set naps yet', 'No set naps yet')}</div>`)
+      + allergy + `</section>`;
+    const PH = { feed: 'cc-row-bottle', sleep: 'cc-row-blanket', day: 'cc-row-rings', calm: 'cc-row-bunny', who: 'cc-row-phone' };
+    const helpful = CARD_SECS.map(([k, , t, d]) => { const sum = secSummary(k, c), go = k === 'day' ? 'carday' : 'carsec-' + k;
+      return `<button class="hub-card cc-hr${sum ? ' is-done' : ''}" onclick="openPage('chg:${CAT}:d:${go}')"><span class="cc-hr-ph"><img src="assets/childcare/${PH[k]}.jpg?v=1" alt="" loading="lazy"></span><span class="cc-hr-tx"><b>${F(t)}</b><small>${sum ? esc3(sum.charAt(0).toUpperCase() + sum.slice(1)) : F(d)}</small></span><span class="cc-er-end">${CC_CHECK}${CC_CHEV}</span></button>`; }).join('');
     return sub('card', 'Care card', `${nm}’s care card`, 'Everything a caregiver needs, in one place.',
-      must + `<h2 class="hub-h2">${F('Add more, if you like')}</h2>` + secs
-      + `<p class="cc-always"><b>${F('Always included')}</b>${F(ALWAYS())}</p>`
+      ess + `<h2 class="hub-h2 cc-h2b">${F('Add what’s helpful')}</h2><p class="cc-h2sub">${F('Share more based on what you’d like them to know.')}</p>` + helpful
+      + `<p class="cc-always2">${F('Safe sleep is always on the card.')}</p>`
       + `<button id="ccPrevBtn" class="hub-button cc-next2${miss.length ? ' is-off' : ''}" onclick="ccCardMode('view')"${miss.length ? ' disabled' : ''}>${F('Preview for a caregiver')} →</button>`
-      + `<p id="ccMustLeft" class="cc-h2sub cc-center">${miss.length ? F(`Still needed: ${miss.map(x => x[1].toLowerCase()).join(', ')}.`) : F('See exactly what they’ll get before you send it.')}</p>`, 'notepad');
+      + `<p id="ccMustLeft" class="cc-ready${miss.length ? '' : ' is-ready'}">${miss.length ? F(`Still needed: ${miss.map(x => x[1].toLowerCase()).join(', ')}.`) : CC_CHECK + F('The essentials are ready!')}</p>`, 'notepad');
+  }
+  window.ccPhoneCheck2 = el => { const w = el.parentElement.querySelector('.cc-field-warn'); if (w) w.hidden = !el.value || /^[\d\s()+.\-]{7,}$/.test(el.value.trim()); };
+  // Each helpful extra on its own page, with Done to go back to the card.
+  function secPage(k) {
+    const s0 = CARD_SECS.find(x => x[0] === k); if (!s0 || k === 'day') return null;
+    const c = card();
+    return sub('card', 'Care card', s0[2], s0[3], `<section class="hub-card cc-csec is-open cc-secpage"><div class="cc-csec-body">${secEdit(k, c)}</div></section>`
+      + `<button class="hub-button cc-next2" onclick="back()">${F('Done')}</button>`, s0[1]);
   }
   /* ---------- A typical day: its own page, a routine list, one Add button ---------- */
   const DAY_IC = { Bottle: 'bottle', Nursing: 'heart', Meal: 'bowl', Snack: 'bowl', Nap: 'moon', Bath: 'bath', Bedtime: 'sunrise' };
@@ -956,6 +982,7 @@
     if (cat === CAT && screen === 'd') {
       if (a === 'card') return cardPage();
       if (a === 'carday') return dayPage();
+      if (/^carsec-/.test(a || '')) { const sp = secPage(a.slice(7)); if (sp) return sp; }
       const j = journey(a); if (j) return j;
       if (TYPES[a]) return typePage(a);
       const hp = /^hire-(\w+)$/.exec(a || ''); if (hp && PLAN_T[hp[1]]) return planPage(hp[1]);

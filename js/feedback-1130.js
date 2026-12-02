@@ -593,6 +593,7 @@
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5-3.2z" fill="currentColor"/></svg>',
     box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 10h14M9 6.5v1M9 13.5v2"/></svg>',
+    heat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-2 1-3 1.5-4 .5 1.5 1.5 2 2.5 2-.5-3 0-5 0-7z"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
     right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -659,19 +660,24 @@
     const x = RX[r.id] || { t: [], use: [] }, N = r.how.length, ing = ingOf(r), last = n === N - 1;
     const title = i => x.t[i] || `Step ${i + 1}`;
     const chips = (x.use[n] || []).map(i => ing[i]).filter(Boolean);
-    const firstSentence = s => (String(s).match(/^[^.]*\./) || [s])[0];
+    // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
+    const facts = t => { const out = []; const tm = String(t).match(/(\d+(?:–\d+)?)\s*(minutes?|hours?)( a side)?/); if (tm) out.push([I.clock, `${tm[1]} ${tm[2].startsWith('h') ? (tm[1] === '1' ? 'hour' : 'hours') : 'min'}${tm[3] || ''}`]);
+      const deg = String(t).match(/(\d{3})°F/); if (deg) out.push([I.heat, `Oven ${deg[1]}°F`]); else { const h = String(t).match(/on (medium-low|medium|low)(?! for)/); if (h) out.push([I.heat, `${h[1].charAt(0).toUpperCase() + h[1].slice(1)} heat`]); }
+      return out; };
+    const fx = facts(r.how[n]);
     const up = last
       ? `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pic, '')}</span><div><em>${F('Then serve')}</em><b>${F(r.serve)}</b><small>${F(r.keep)}</small></div></div>`
-      : `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pics[n + 1] || r.pic, '')}</span><div><em>${F('Up next')}</em><b>${F(title(n + 1))}</b><small>${F(firstSentence(r.how[n + 1]))}</small></div></div>`;
+      : `<button class="fb-ck-up" onclick="fbCookGo(1)"><span class="fb-ck-uph">${img(r.pics[n + 1] || r.pic, '')}</span><div><em>${F(`Up next · Step ${n + 2}`)}</em><b>${F(title(n + 1))}</b></div></button>`;
     return `<div class="fb-cook" data-id="${r.id}" data-n="${n}">
       <div class="fb-ck-top"><button class="fb-ck-x" onclick="back()" aria-label="${esc(F('Close'))}">${I.x}</button><p>${F(`Step ${n + 1} of ${N}`)}</p><span></span></div>
       <div class="fb-ck-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${n + 1}">${r.how.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
       <figure class="fb-ck-ph">${img(r.pics[n] || r.pic, title(n))}</figure>
       <h1>${F(title(n))}</h1>
+      ${fx.length ? `<p class="fb-ck-facts">${fx.map(([ic, t]) => `<span>${ic}${F(t)}</span>`).join('')}</p>` : ''}
       ${chips.length ? `<p class="fb-ck-chips">${chips.map(c => `<span>${ingImg(c.k)}<b>${F(c.q)}</b></span>`).join('<em aria-hidden="true">+</em>')}</p>` : ''}
       <p class="fb-ck-text">${F(r.how[n])}</p>
       <div class="fb-ck-nav"><button class="fb-ck-back" ${n ? '' : 'disabled'} onclick="fbCookGo(-1)" aria-label="${esc(F('Previous step'))}">${I.left}</button>
-      <button class="fb-ck-next" onclick="${last ? 'back()' : 'fbCookGo(1)'}"><span>${last ? F('Done') : `${F('Next')}<span class="fb-ck-dot">·</span><span class="fb-ck-nt">${F(title(n + 1))}</span>`}</span>${I.right}</button></div>
+      <button class="fb-ck-next" onclick="${last ? 'back()' : 'fbCookGo(1)'}"><span>${F(last ? 'Done' : 'Next step')}</span>${I.right}</button></div>
       ${up}</div>`;
   }
   function cookPage(id) {

@@ -695,3 +695,76 @@
 #main .fb-lm-spark{margin:-6px 0 0 12px}
 #main .fb-rp-serve .fb-rp-band{color:#57505f}
 #main .fb-rp-ing img{mix-blend-mode:multiply}
+/* Dec 1 (Yarden): the steps sit in a white card again; Cook with me shows time and heat, and Next no longer repeats Up next. */
+#main .fb-rp-steps{background:#fff;border-radius:18px;padding:4px 16px;box-shadow:0 0 0 1px #efe7e0 inset}
+#main .fb-rp-steps li{padding:12px 0;border-bottom:1px solid #f1ebe5}
+#main .fb-ck-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#main .fb-ck-facts span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;font-size:14.5px;font-weight:600;color:#3d3744}
+#main .fb-ck-facts svg{width:17px;height:17px;color:#9b4766}
+#main button.fb-ck-up{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;background:#f4ece4;border-radius:18px;padding:12px;margin:0 0 16px;width:100%}
+#main button.fb-ck-up .fb-ck-uph{width:76px}
+
+/* ===== Dec 1 · Care card form (Yarden's mockup): the essentials card, helpful rows with photos, Preview ===== */
+#main .cc-h2b{font-size:23px!important;margin:22px 2px 2px!important}
+#main [data-cc-page="card"] .cc-h2sub{margin:0 2px 12px;font-size:14.5px;color:#6d6650}
+#main .cc-ess{padding:2px 14px!important;margin:0 0 6px}
+#main .cc-er{display:grid;grid-template-columns:34px 1fr 24px;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(60,50,20,.08)}
+#main .cc-er:last-child{border-bottom:0}
+#main .cc-er[role=button]{cursor:pointer}
+#main .cc-er-ic{width:34px;height:34px;display:grid;place-items:center;margin-top:1px}
+#main .cc-er-ic svg{width:28px;height:28px}
+#main .cc-er-main{min-width:0}
+#main .cc-er-main>b{display:block;font-size:16px;font-weight:700;color:#2f2b1c;margin:5px 0 8px}
+#main .cc-er[role=button] .cc-er-main>b{margin-bottom:3px}
+#main .cc-er-main>small{display:block;font-size:15px;color:#7a7158}
+#main .cc-er-main>small.is-set{color:#2f2b1c}
+#main .cc-er-end{display:grid;place-items:center;width:24px;height:24px;margin-top:6px;color:#2f2b1c}
+#main .cc-er[role=button] .cc-er-end{margin-top:14px}
+#main .cc-er-end .cc-chev{width:20px;height:20px}
+#main .cc-ok{width:22px;height:22px;display:none}
+#main .cc-ok circle{fill:#e3efd9}
+#main .cc-ok path{fill:none;stroke:#3f6b2a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#main .is-done>.cc-er-end .cc-ok{display:block}
+#main .is-done>.cc-er-end .cc-chev{display:none}
+#main .cc-pills{display:grid;gap:8px}
+#main .cc-pills-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#main .cc-pills-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#main .cc-pills-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#main .cc-pills-1{grid-template-columns:auto;justify-content:start;margin-top:8px}
+#main .cc-pill{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #ddd3bd inset;font-size:14.5px;color:#2f2b1c;white-space:nowrap}
+#main .cc-pill.is-on{background:#6b5a0e;color:#fff;box-shadow:none;font-weight:650}
+#main .cc-er-in{box-sizing:border-box;width:100%;margin:2px 0 0;padding:11px 14px;border-radius:12px;border:1px solid #ddd3bd;background:#fff;font:inherit;font-size:16px;color:#2f2b1c}
+#main .cc-er-in2{margin-top:8px}
+#main .cc-er .cc-pills+.cc-er-in{margin-top:10px}
+#main .cc-hr{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:60px 1fr 24px;gap:14px;align-items:center;padding:10px 14px 10px 10px;margin:0 0 10px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(60,50,20,.08) inset}
+#main .cc-hr-ph{width:60px;height:60px;border-radius:14px;overflow:hidden;background:#f7f1e8}
+#main .cc-hr-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .cc-hr-tx b{display:block;font-size:16px;font-weight:700;color:#2f2b1c}
+#main .cc-hr-tx small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:#7a7158}
+#main .cc-hr.is-done .cc-hr-tx small{color:#2f2b1c}
+#main .cc-hr .cc-er-end{margin:0}
+#main .cc-always2{margin:4px 2px 0;font-size:14px;color:#7a7158}
+#main [data-cc-page="card"] .hub-button.cc-next2{border-radius:999px!important;min-height:54px;font-size:17px}
+#main [data-cc-page="card"] .hub-button.cc-next2.is-off{background:#c9bf98!important;opacity:1}
+#main .cc-ready{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 4px;font-size:14.5px;color:#6d6650;text-align:center}
+#main .cc-ready.is-ready{color:#2f2b1c;font-size:15.5px}
+#main .cc-ready .cc-ok{display:block;width:24px;height:24px}
+#main .cc-pills{display:flex!important;flex-wrap:wrap;gap:8px}
+#main .cc-pill{padding:8px 15px;flex:none}
+#main .cc-pills-n .cc-pill{min-width:48px}
+#main .cc-pills-2 .cc-pill{min-width:96px}
+#main .cc-ess{padding:2px 12px!important}
+#main .cc-er{grid-template-columns:28px 1fr 22px;gap:10px}
+#main .cc-er-ic{width:28px}
+#main .cc-er-ic svg{width:26px;height:26px}
+#main .cc-pill{padding:7px 13px!important;font-size:14px!important;font-weight:500!important;color:#2f2b1c!important;line-height:1.2!important;min-height:0!important}
+#main .cc-pill.is-on{color:#fff!important;font-weight:650!important}
+#main .cc-pvhead{margin:8px 2px 16px}
+#main .cc-pvhead h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.4px;color:#2f2b1c}
+#main .cc-pvhead p{margin:6px 0 0;font-size:16px;color:#6d6650}
+#main .cc-send{display:flex!important;align-items:center;justify-content:center;gap:12px}
+#main .cc-send svg{width:22px;height:22px}
+#main .cc-er{grid-template-columns:28px 1fr;position:relative}
+#main .cc-er>.cc-er-end{position:absolute;right:0;top:15px;margin:0}
+#main .cc-er[role=button]>.cc-er-end{top:50%;transform:translateY(-50%);margin:0}
+#main .cc-er-main>b,#main .cc-er-main>small{padding-right:30px}

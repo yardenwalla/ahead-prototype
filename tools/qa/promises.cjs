@@ -189,7 +189,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   a.run(`localStorage.setItem('ahead-carecard', JSON.stringify({ milk: 'Formula', saved: true }))`);
   const h = open(a, 'chg:Childcare:d:card');
   check(/id="ccPrevBtn"[^>]*disabled/.test(h) && !/Send the card/.test(h), 'A care card missing the must-haves stays in editing, with Preview turned off');
-  check(/Still needed: your phone, naps, allergies/.test(text(h)), 'The care card says which must-haves are still needed');
+  check(/Still needed: phone, naps, allergies/.test(text(h)), 'The care card says which must-haves are still needed');
 }
 
 console.log(`Promise checks: ${checks} passed`);
