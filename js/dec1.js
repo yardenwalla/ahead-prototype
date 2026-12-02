@@ -6,7 +6,7 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const frame = (cat, ctx, title, lead, inner, art) => `<div class="quiet-category hub-page hub-detail dz-page" data-overview="${cat}" data-ss="1" style="${yearTheme(cat)};--ss-bg:${pal(cat).pale};--ss-ink:${pal(cat).ink}">${detailPageTop(cat)}`
     + `<div class="hub-detail-head dev-area-head ss-head" style="--area:${pal(cat).pale};--area-ink:${pal(cat).ink}">${art || `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('book', cat)}</span>`}${ctx ? `<p class="hub-context">${F(ctx)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>${inner}</div>`;
-  const tip = t => `<div class="dz-tip"><span aria-hidden="true">${hubArt('idea', 'Development')}</span><p>${F(t)}</p></div>`;
+  const tip = (t, lead) => `<div class="dz-tip"><span aria-hidden="true">${hubArt('idea', 'Development')}</span><p>${lead ? `<b>${F(lead)}</b> ` : ''}${F(t)}</p></div>`;
 
   /* ---------------- Baby signs ---------------- */
   // ASL signs, each with an everyday picture of the word and a real person signing it (Sign 'n Grow, an ASL interpreter's
@@ -38,6 +38,8 @@
       today: [['books-hero', 'Story time', 'Sign it before you open a book together.'], ['toy-books', 'Picking one', 'Hold up two books, and sign as {s} {choose|chooses}.']] },
     ball: { w: 'Ball', g: 'play', img: 'toy-ball', means: 'For a ball, or to play with one.', how: 'Curve both hands, and tap the fingertips together like holding a ball.', yt: 'hzDbSf_5J7Q',
       today: [['play-roll-ball', 'Rolling', 'Sign it, then roll the ball to {o}.'], ['toy-ball', 'Tidying up', 'Sign it as you put the ball away.']] },
+    play: { w: 'Play', g: 'play', img: 'toy-cups', means: 'When {s} {want|wants} to play.', how: 'Make a “Y” with both hands (thumb and pinky out) and shake them gently.', yt: 'i97PA_UGApo',
+      today: [['toy-cups', 'Before a game', 'Sign “play?” as you bring out a toy.'], ['play-knock-stack', 'Mid-game', 'Pause, sign it, and wait for {o} to ask for more.']] },
     dog: { w: 'Dog', g: 'play', img: 'sign-dog', means: 'When {s} {spot|spots} a dog.', how: 'Pat your thigh, then snap your fingers.', yt: 'bPJ5odCM20g',
       today: [['sign-dog', 'Out and about', 'Sign it when a dog walks by.'], ['toy-flap', 'In a book', 'Sign it when you find a dog in a book.']] }
   };
@@ -47,31 +49,31 @@
     const root = el.closest('.dz-signs'); if (!root) return;
     if (g != null) { root.dataset.g = g; root.querySelectorAll('.dz-chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g))); }
     const q = (root.querySelector('.dz-find input').value || '').trim().toLowerCase(), cur = root.dataset.g || 'all';
-    let n = 0; root.querySelectorAll('.dz-sign').forEach(t => { const on = (cur === 'all' || t.dataset.g === cur) && (!q || t.dataset.w.includes(q)); t.hidden = !on; if (on) n++; });
+    let n = 0; root.querySelectorAll('.dz-sign').forEach(t => { const on = (cur === 'all' ? (q ? true : !t.dataset.start) : t.dataset.g === cur) && (!q || t.dataset.w.includes(q)); t.hidden = !on; if (on) n++; });
     const none = root.querySelector('.dz-none'); if (none) none.hidden = n > 0;
   };
-  const signTile = k => { const s = SIGNS[k]; return `<button class="dz-sign" data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}')"><span class="dz-sign-pic"><img src="${IMG(s.img)}" alt=""></span><b>${F(s.w)}</b></button>`; };
+  const START = ['milk', 'more', 'done'];
+  const signTile = (k, inGrid) => { const s = SIGNS[k]; return `<button class="dz-sign"${inGrid && START.includes(k) ? ' data-start="1" hidden' : ''} data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}')"><span class="dz-sign-pic"><img src="${IMG(s.img)}" alt=""></span><b>${F(s.w)}</b></button>`; };
   function signsPage() {
-    const start = ['milk', 'more', 'done'];
-    const inner = `<section class="dz-start"><h2>${F('Start with three')}</h2><p>${F('Use them every day, at the same moments.')}</p><div class="dz-start-row">${start.map(signTile).join('')}</div><small>${F('Pictures show the word, not the sign. Tap one to watch it.')}</small></section>`
-      + `<section class="dz-signs" data-g="all"><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
+        const inner = `<section class="dz-start"><h2>${F('Start with three')}</h2><p>${F('Use them every day, at the same moments.')}</p><div class="dz-start-row">${START.map(k => signTile(k)).join('')}</div><small>${F('Pictures show the word, not the sign. Tap one to watch it.')}</small></section>`
+      + `<section class="dz-signs" data-g="all"><h2 class="hub-h2">${F('More signs')}</h2><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
       + `<div class="dz-chips" role="group" aria-label="${F('Sign groups')}">${GROUPS.map(([g, l]) => `<button data-g="${g}" aria-pressed="${g === 'all'}" onclick="dzSignFilter(this,'${g}')">${F(l)}</button>`).join('')}</div>`
-      + `<div class="dz-grid">${Object.keys(SIGNS).map(signTile).join('')}</div><p class="dz-none" hidden>${F('No sign with that name yet.')}</p></section>`
+      + `<div class="dz-grid">${Object.keys(SIGNS).map(k => signTile(k, true)).join('')}</div><p class="dz-none" hidden>${F('No sign with that name yet.')}</p></section>`
       + H().qa([['When will {s} sign back?', 'Around 8–12 months', (typeof earlyBday === 'function' && earlyBday() ? 'Babies born early often sign back a bit later. ' : '') + 'Signing won’t slow down {p} talking.']])
-      + `<h2 class="hub-h2">${F('What helps')}</h2>` + hubIconSteps([['chat', 'Say it as you sign', '“More?”'], ['clock', 'Same moment, every day', 'So the sign has a meaning'], ['heart', 'Cheer {p} version', 'Even if it looks different']], 'Development', F('Say the word as you sign it, use the same moments every day, and cheer the baby’s version.'), false)
+      + `<h2 class="hub-h2">${F('What helps')}</h2>` + hubIconSteps([['chat', 'Say it as you sign', '“More?”'], ['clock', 'Use it daily', 'At the same moments'], ['heart', 'Cheer {p} version', 'Even if it looks different']], 'Development', F('Say the word as you sign it, use the same moments every day, and cheer the baby’s version.'), false)
       + `<p class="hub-embed-credit">${F('Sign videos from Sign ’n Grow, by an ASL interpreter.')}</p>`;
     return frame('Development', 'Baby signs', 'Give little hands a way to talk', 'Simple signs let {o} tell you what {s} {want|wants}, before the words come.', inner, `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span>`);
   }
   window.dzPlaySign = (btn, id) => { const box = btn.closest('.dz-video'); if (box) box.classList.add('is-playing'); hubPlay(btn, id, 0); };
   function signPage(k) {
     const s = SIGNS[k]; if (!s) return null;
-    const art = `<span class="dz-sign-head" aria-hidden="true"><img src="${IMG(s.img)}" alt=""></span>`;
+    const art = `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span>`;
     const inner = `<figure class="dz-video"><button class="hub-embed-poster dz-poster" data-yt="${s.yt}" onclick="dzPlaySign(this,'${s.yt}')" aria-label="${esc(F('Play video: the sign for ' + s.w.toLowerCase()))}" style="--thumb:url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)"><span class="hub-embed-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></span><b>${F('Watch the sign')}</b></button></figure>`
       + `<p class="dz-how"><b>${F('How to sign it:')}</b> ${F(s.how)}</p>`
       + `<h2 class="hub-h2">${F('Try it today')}</h2><div class="dz-today">${s.today.map(([img, t, sub]) => `<div class="dz-today-row"><span class="dz-today-pic"><img src="${IMG(img)}" alt=""></span><span><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div>`
       + tip('Say the word as you sign. No need for {o} to copy you yet.')
       + `<p class="hub-embed-credit">${F('Video: Sign ’n Grow.')} <a href="https://www.youtube.com/watch?v=${s.yt}" target="_blank" rel="noopener">${F('Open on YouTube ↗')}</a></p>`;
-    return frame('Development', '', s.w, s.means, inner, art);
+    return frame('Development', 'Baby signs', s.w, s.means, inner, art);
   }
 
   /* ---------------- Books to read together ---------------- */
@@ -97,7 +99,7 @@
     const r = BOOKS[ref] ? ref : 6, b = BOOKS[r];
     const inner = `<figure class="dz-hero-photo"><img src="assets/dev/books-hero.jpg?v=1" alt="A parent reading a board book with a smiling baby on her lap"></figure>`
       + `<h2 class="hub-h2">${F('Great books for this age')}</h2><div class="dz-books">${b.k.map(([img, t, sub]) => `<div class="dz-book"><span class="dz-book-pic"><img src="assets/dev/${img}.jpg?v=1" alt=""></span><b>${F(t)}</b><small>${F(sub)}</small></div>`).join('')}</div>`
-      + `<div class="dz-try"><span aria-hidden="true">${hubArt('star', 'Development')}</span><p><b>${F('Try this')}</b>${F(b.try)}</p></div>`
+      + tip(b.try, 'Try this:')
       + H().note('Looking away or fussing means “enough for now.” Short and often works best.');
     return frame('Development', 'Books to read together', b.t, b.lead, inner);
   }

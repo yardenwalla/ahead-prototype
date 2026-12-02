@@ -99,14 +99,13 @@
     // Nov 18 preview: a real photo of the age's story, labeled with the story's own steps (the labels replace the lead line, so it lives in one place).
     // Nov 18 (Safety's pattern: show, don't tell): a photo set in the card, with pins on what she's doing. Each pin opens its milestone.
     const PHOTO = {
-      2: { src: 'assets/dev/hero-2.jpg?v=3', pos: '78% 50%', alt: 'A baby gazing up at her mom' },
-      4: { src: 'assets/dev/hero-4.jpg?v=3', pos: '92% 50%', alt: 'A baby cooing up at his dad' },
-      6: { src: 'assets/dev/reaching-6h.jpg?v=2', pos: '62% 50%', alt: 'A baby on her tummy reaching for a soft ball' },
-      9: { src: 'assets/dev/hero-9.jpg?v=5', pos: '34% 50%', alt: 'A baby lifting a cloth to find her hidden bunny, her mom smiling beside her' },
-      12: { src: 'assets/dev/hero-12.jpg?v=2', pos: '80% 50%', alt: 'A toddler putting a block in a cup' } }[ref];
+      2: { src: 'assets/dev/hero-2.jpg?v=3', alt: 'A baby gazing up at her mom' },
+      4: { src: 'assets/dev/hero-4.jpg?v=3', alt: 'A baby cooing up at his dad' },
+      6: { src: 'assets/dev/reaching-6h.jpg?v=2', alt: 'A baby on her tummy reaching for a soft ball' },
+      9: { src: 'assets/dev/hero-9.jpg?v=5', alt: 'A baby lifting a cloth to find her hidden bunny, her mom smiling beside her' },
+      12: { src: 'assets/dev/hero-12.jpg?v=2', alt: 'A toddler putting a block in a cup' } }[ref];
     const photoHtml = PHOTO ? `<div class="dvx-photo sf-photo"><img src="${PHOTO.src}" alt="${PHOTO.alt}"></div>` : '';
-    // Dec 1 (Yarden's mockup): words on the left, the photo on the right, bleeding off the card's edge.
-    let b = css + (PHOTO ? `<section class="dev-hero dvy-hero"><div class="dvy-hero-copy"><p class="dev-hero-eyebrow">${F(STAGE_TABLE.Development.stages[devKeys.indexOf(ref)].label)}</p><h1>${T(IN.t)}</h1><p class="dev-hero-lead">${T(IN.lead)}</p></div><div class="dvy-hero-pic" style="--pos:${PHOTO.pos || '50% 50%'}"><img src="${PHOTO.src}" alt="${PHOTO.alt}"></div></section>`
+    let b = css + (PHOTO ? `<section class="dev-hero dvx-hero has-photo"><p class="dev-hero-eyebrow">${F(STAGE_TABLE.Development.stages[devKeys.indexOf(ref)].label)}</p><h1>${T(IN.t)}</h1><p class="dev-hero-lead">${T(IN.lead)}</p>${photoHtml}</section>`
       : `<section class="dev-hero dvx-hero"><p class="dev-hero-eyebrow">${F(STAGE_TABLE.Development.stages[devKeys.indexOf(ref)].label)}</p><h1>${T(IN.t)}</h1><p class="dev-hero-lead">${T(IN.lead)}</p><div class="dvx-art" aria-hidden="true">${window.devScene ? devScene(ref) : (window.devHeroArt ? devHeroArt(ref) : '')}</div></section>`);
     // Three little things to notice. Each opens its area at that milestone, where "Seen it" is one deliberate tap (Nov 12). The area tiles below are the one way into each area (Nov 12).
     const tint = d => { const c = window.devTileColors ? devTileColors(d) : null; return c ? `--dt-bg:${c[0]};--dt-ink:${c[1]}` : ''; };
@@ -119,12 +118,12 @@
     // Dec 1, later (Yarden's mockup): one card for today's idea with "More play ideas & toys" under it, then
     // "Little ways to connect": books and baby signs (from 6 months) as two photo cards side by side.
     const ideaImg = A ? (PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`) : '';
-    const conn = [[F('Books to read together'), F('What to read, and how to make it fun.'), 'assets/dev/books-hero.jpg?v=1', `openPage('chg:Development:d:books:${ref}')`, '']]
-      .concat(ref >= 6 ? [[F('Baby signs'), F('Give little hands a way to talk.'), 'assets/dev/play-signs.jpg?v=1', `openPage('chg:Development:d:signs')`, ' is-signs']] : []);
+    const conn = [[F('Books'), F('What to read at this age'), 'assets/dev/books-hero.jpg?v=1', `openPage('chg:Development:d:books:${ref}')`, '']]
+      .concat(ref >= 6 ? [[F('Baby signs'), F('First signs to try'), 'assets/dev/play-signs.jpg?v=1', `openPage('chg:Development:d:signs')`, ' is-signs']] : []);
     tryHtml = `<section class="dvy-trysec"><h2 class="hub-h2">${F('Try this together')}</h2><div class="dvy-idea">`
       + (A ? `<button class="dvy-idea-main" onclick="openPage('chg:Development:d:idea:${ref}:${A.id}')"><span class="dvy-idea-pic"><img src="${ideaImg}" alt=""></span><span class="dvy-idea-copy"><small>${F('An idea for today')}</small><b>${T(A.title)}</b><span>${IN.w ? T(IN.w) + '.' : playLine(A)}</span></span><span class="hub-chev" aria-hidden="true">›</span></button>` : '')
       + `<button class="dvy-idea-more" onclick="openPage('chg:Development:d:more:${ref}')"><span>${F('More play ideas & toys')}</span><span class="hub-chev" aria-hidden="true">›</span></button></div></section>`
-      + `<section class="dvy-connect"><h2 class="hub-h2">${F('Little ways to connect')}</h2><div class="dvy-conn-grid${conn.length === 1 ? ' is-one' : ''}">${conn.map(([t, sub, img, go, cls]) => `<button class="dvy-conn${cls}" onclick="${go}"><span class="dvy-conn-pic"><img src="${img}" alt=""></span><span class="dvy-conn-copy"><b>${t}</b><small>${sub}</small></span></button>`).join('')}</div></section>`;
+      + `<section class="dvy-connect"><h2 class="hub-h2">${F('Little ways to connect')}</h2><div class="dvy-areas${conn.length === 1 ? ' is-one' : ''}">${conn.map(([t, sub, img, go]) => `<button class="dvy-area" onclick="${go}"><span class="dvy-area-pic"><img src="${img}" alt=""></span><span class="dvy-area-copy"><b>${t}</b><small>${sub}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div></section>`;
     // The big question of the age, answered once, here.
     const Q = DEV_BIG[ref], W = DEV_BIG_BAR[ref];
     if (Q) { const nowMo = live() && !other ? (NOW - parse(profile.early && profile.due && developmentMonth(actualMonth()) !== actualMonth() ? profile.due : profile.dob)) / 2629746e3 : null;
