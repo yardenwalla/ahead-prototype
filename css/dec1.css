@@ -70,31 +70,8 @@
 #main .dz-kind,#main .dz-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:999px;padding:4px;margin:0 0 12px}
 #main .dz-kind button,#main .dz-seg button{all:unset;cursor:pointer;text-align:center;padding:10px 6px;border-radius:999px;font-size:15px;font-weight:600;color:#884866}
 #main .dz-kind button[aria-pressed="true"]{background:#a45778;color:#fff}
-#main .dz-mq{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:18px;overflow:hidden}
-#main .dz-mq-row{display:flex;gap:12px;align-items:flex-start;padding:13px 14px}
-#main .dz-mq-row+.dz-mq-row{border-top:1px solid var(--line,#eee8e3)}
-#main .dz-mq-ic{width:34px;height:34px;flex:none;border-radius:11px;background:#fceef3;display:grid;place-items:center}
-#main .dz-mq-ic svg{width:22px;height:22px}
-#main .dz-mq-copy{flex:1;min-width:0}
-#main .dz-mq-copy b{display:block;font-size:15px;font-weight:650;margin:5px 0 6px}
 #main .dz-mq select,#main .dz-mq input{font:inherit;font-size:15px;width:100%;box-sizing:border-box;border:1px solid var(--line,#e4ded8);border-radius:12px;padding:9px 11px;background:#fff;color:var(--ink,#2b2732)}
-#main .dz-yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#main .dz-yn button{all:unset;cursor:pointer;text-align:center;padding:9px;border-radius:12px;border:1px solid var(--line,#e4ded8);font-weight:600;font-size:15px;background:#fff}
-#main .dz-yn button[aria-pressed="true"]{background:#a45778;border-color:#a45778;color:#fff}
-#main .dz-verdict{display:flex;gap:13px;align-items:center;border-radius:18px;padding:16px;margin:12px 0 4px}
-#main .dz-verdict>span{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff}
-#main .dz-verdict>span svg{width:24px;height:24px}
-#main .dz-verdict p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2,#4e4a55)}
-#main .dz-verdict b{display:block;font-size:19px;color:var(--ink,#2b2732);margin-bottom:2px}
-#main .dz-verdict.is-ok{background:#e6f2e7}#main .dz-verdict.is-ok>span{background:#4f8a5f}
-#main .dz-verdict.is-no{background:#fbe6e3}#main .dz-verdict.is-no>span{background:#c2564a}
 #main .dz-verdict.is-soon,#main .dz-verdict.is-wait{background:#fff3dc}#main .dz-verdict.is-soon>span,#main .dz-verdict.is-wait>span{background:#b88a2e}
-#main .dz-glance{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:18px;overflow:hidden}
-#main .dz-glance>div{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;padding:12px 14px}
-#main .dz-glance>div+div{border-top:1px solid var(--line,#eee8e3)}
-#main .dz-glance svg{width:24px;height:24px}
-#main .dz-glance b{font-size:15px;font-weight:600}
-#main .dz-glance small{font-size:14px;color:var(--ink-2,#55505c);text-align:right;max-width:170px}
 #main .dz-notes{background:#fceef3;border-radius:16px;padding:12px 15px;margin:12px 0}
 #main .dz-notes p{margin:0;font-size:14px;line-height:1.45}#main .dz-notes p+p{margin-top:6px}
 
@@ -114,27 +91,13 @@
 #main .dz-ex-key{display:flex;justify-content:center;gap:16px;margin:12px 0 4px;font-size:13px;color:var(--ink-2,#55505c)}
 #main .dz-ex-key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 #main .dz-ex-key .is-awake{background:#f3e5c6}#main .dz-ex-key .is-nap{background:#a99bd6}#main .dz-ex-key .is-night{background:#6b5e98}
-#main .dz-ex-rows{margin-top:8px}
 #main .dz-ex-rows>div,#main .dz-rest-row{display:flex;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line,#eee8e3)}
 #main .dz-ex-rows b,#main .dz-rest-row b{display:block;font-size:16px;font-weight:650}
 #main .dz-ex-rows small,#main .dz-rest-row small{display:block;font-size:14px;color:var(--ink-2,#5c5866);margin-top:1px}
-#main .dz-diff{background:#e9ecfa;border-radius:22px;padding:18px 16px 16px;margin:16px 0 6px}
-#main .dz-diff>b{display:block;font-size:17px;color:var(--ink,#2b2732)}
-#main .dz-diff p{margin:5px 0 12px;font-size:14.5px;line-height:1.42;color:var(--ink-2,#55505c)}
-#main .dz-diff button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:12px;border-radius:14px;background:#fbfcff;border:1px solid #b9c2e6;font-weight:650;color:#52618f}
 #main .dz-where,#main .dz-rest{border-radius:22px;padding:16px;margin:0 0 12px}
-#main .dz-where{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2)}
-#main .dz-rest{background:#e9ecfa}
 #main .dz-where h3,#main .dz-rest h3{margin:0 0 10px;font-size:17px}
-#main .dz-where-now{display:flex;align-items:center;gap:12px;background:#e9ecfa;border-radius:16px;padding:12px 14px}
-#main .dz-where-now>span:nth-child(2){flex:1}
-#main .dz-where-now b{display:block;font-size:16px}#main .dz-where-now small{display:block;font-size:14px;color:var(--ink-2,#55505c)}
 #main .dz-where-now button,#main .dz-where-edit button{all:unset;cursor:pointer;color:#52618f;font-weight:650;font-size:15px;padding:6px 4px}
-#main .dz-where-edit{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}#main .dz-where-edit select{grid-column:1/-1}
 #main .dz-where-edit select,#main .dz-where-edit input{font:inherit;font-size:15px;border:1px solid #cfd6ee;border-radius:12px;padding:9px 10px;background:#fff;min-width:0}
-#main .dz-rest-row:first-of-type{border-top:0}
-#main .dz-change{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:15px 16px;margin:0 0 6px}
-#main .dz-change b{color:#5b4e8f;font-size:16px}#main .dz-change p{margin:4px 0 0;font-size:14.5px;color:var(--ink-2,#55505c)}
 /* Dec 1, later: Try this together as one idea card, then "Little ways to connect" as two photo cards */
 #main .dvy-idea{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(43,40,64,.05)}
 #main .dvy-idea-main{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px 14px 12px}
@@ -159,8 +122,6 @@
    cards and tiles 20px corners (14 inside a card); row/tile titles 15.5px; labels 12.5px sentence case. */
 #main .dz-ic{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center}
 #main .dz-ic svg{width:23px;height:23px}
-#main .dz-mq-row{gap:13px;align-items:center}
-#main .dz-mq-copy b{font-size:15.5px;margin:0 0 6px}
 #main .dz-mq,#main .dz-verdict,#main .dz-glance,#main .dz-today,#main .dz-ex,#main .dz-where,#main .dz-rest,#main .dz-change,#main .dz-diff,#main .dz-sign,#main .dz-book,#main .dvy-area,#main .dvy-idea{border-radius:20px}
 #main .dz-start{border-radius:20px}
 #main .dz-start .dz-sign{border-radius:14px}
@@ -169,11 +130,9 @@
 #main .dz-diff>b,#main .dz-where h3,#main .dz-rest h3{font-size:17px}
 #main .dvy-idea-pic{border-radius:14px}
 #main .dvy-idea-copy small{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
-#main .dz-glance>div{display:flex;gap:13px;align-items:center;padding:11px 14px}
 #main .dz-g-copy{flex:1;display:flex;justify-content:space-between;gap:10px;align-items:center}
 #main .dz-g-copy small{text-align:right}
 #main .dz-ex-rows>div,#main .dz-rest-row{gap:13px;padding:9px 0}
-#main .dz-where-now{gap:13px}
 #main .dz-milkrow{gap:13px}
 #main .dz-milkrow b{font-size:15.5px}
 #main .dz-where-now .dz-ic,#main .dz-rest .dz-ic{background:#fff!important}
@@ -193,3 +152,71 @@
 #main .dz-page .hub-iconstep:nth-child(3n+2) .hub-iconstep-art{background:#e7effc!important}
 #main .dz-page .hub-iconstep:nth-child(3n+3) .hub-iconstep-art{background:#fff3dc!important}
 #main .dz-page .hub-iconstep-art svg,#main .dz-page .hub-iconstep-art svg [stroke]:not([stroke="none"]){stroke:#625084!important}
+
+/* ---- Dec 1 round 2: toggle, timeline, plan today, milk check ---- */
+#main .dz-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9ecf6;border:0;border-radius:16px;padding:4px;margin:0 0 14px}
+#main .dz-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;font-size:14.5px;font-weight:650;color:#5b6f97;background:transparent}
+#main .dz-seg button svg{width:17px;height:17px}
+#main .dz-seg button[aria-pressed="true"]{background:#6f7fae;color:#fff;box-shadow:0 1px 3px rgba(60,70,110,.18)}
+#main .dz-ex{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:16px 16px 8px;margin:0 0 12px}
+#main .dz-ex-bar{margin:2px 0 0}
+#main .dz-ex-bar .is-cat{background:#c4bbe6}
+#main .dz-ex-key{margin:12px 0 6px}
+/* timeline */
+#main .dz-tl{list-style:none;margin:6px 0 0;padding:0}
+#main .dz-tl li{position:relative;display:grid;grid-template-columns:62px 22px 1fr;align-items:start;gap:0 8px;padding:9px 0 13px}
+#main .dz-tl li:not(:last-child)::after{content:"";position:absolute;left:80px;top:30px;bottom:-6px;width:2px;background:#e6e2ee;border-radius:2px}
+#main .dz-tl-time{font-size:13px;font-weight:600;color:var(--ink-2,#5c5866);padding-top:2px;white-space:nowrap}
+#main .dz-tl i{width:16px;height:16px;border-radius:50%;margin:2px 0 0 3px;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 3px var(--card,#fffdf9)}
+#main .dz-tl .dz-k-awake i{background:#f3e5c6}#main .dz-tl .dz-k-nap i{background:#a99bd6}#main .dz-tl .dz-k-cat i{background:#c4bbe6}#main .dz-tl .dz-k-night i{background:#6b5e98}
+#main .dz-tl .dz-k-done i{background:#6f7fae;color:#fff;width:20px;height:20px;margin:0 0 0 1px}
+#main .dz-tl .dz-k-done i svg{width:12px;height:12px}
+#main .dz-tl .dz-k-done .dz-tl-copy b{color:var(--ink-2,#5c5866)}
+#main .dz-tl b{display:block;font-size:15.5px;font-weight:650;line-height:1.3}
+#main .dz-tl small{display:block;font-size:14px;line-height:1.4;color:var(--ink-2,#5c5866);margin-top:2px}
+#main .dz-tlcard{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:10px 16px 4px;margin:0 0 12px}
+#main .dz-tlcard .dz-tl{margin:0}
+/* "Today looks different?" link row */
+#main .dz-diff{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:13px;width:100%;background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:13px 14px;margin:0 0 18px}
+#main .dz-diff>span:nth-child(2){flex:1}
+#main .dz-diff b{display:block;font-size:15.5px;font-weight:650}
+#main .dz-diff small{display:block;font-size:14px;color:var(--ink-2,#5c5866);margin-top:1px}
+/* plan inputs */
+#main .dz-pin .hub-h2:first-child{margin-top:4px}
+#main .dz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+#main .dz-chips button{all:unset;cursor:pointer;padding:10px 15px;border-radius:999px;background:var(--card,#fffdf9);border:1px solid var(--line,#e2e4ee);font-size:14.5px;font-weight:600;color:#4e5a7c}
+#main .dz-chips button[aria-pressed="true"]{background:#6f7fae;border-color:#6f7fae;color:#fff}
+#main .dz-sseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e9ecf6;border-radius:16px;padding:4px;margin:0 0 6px}
+#main .dz-sseg button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:14px;font-weight:600;color:#5b6f97}
+#main .dz-sseg button[aria-pressed="true"]{background:#6f7fae;color:#fff}
+#main .dz-tip{background:#e9ecfa;border-radius:16px;padding:13px 15px;margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--ink-2,#4e4a58)}
+#main .dz-tip b{color:var(--ink,#2b2732)}
+/* shared time pill */
+#main .dz-when{position:relative;display:flex;align-items:center;gap:13px;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;padding:11px 14px;margin:0 0 6px;cursor:pointer}
+#main .dz-when-v{flex:1;font-size:15.5px;font-weight:650}
+#main .dz-when-chev{font-size:22px;color:#a39daa}
+#main .dz-when input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0}
+/* milk check */
+#main .fd-group .dz-fdseg.is-2{grid-template-columns:1fr 1fr}
+#main .fd-group .dz-fdseg button[aria-pressed="true"]{background:#9b4766;color:#fff}
+#main .dz-opts{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;overflow:hidden;margin:0 0 6px}
+#main .dz-opts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;font-size:15.5px;font-weight:600;border-top:1px solid var(--line,#f0eae5)}
+#main .dz-opts button:first-child{border-top:0}
+#main .dz-opts button span{flex:1}
+#main .dz-opts i{width:20px;height:20px;border-radius:50%;border:2px solid #d8ccd2;box-sizing:border-box}
+#main .dz-opts button[aria-checked="true"] i{border:6px solid #9b4766}
+#main .dz-ans{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:16px;margin:16px 0 4px}
+#main .dz-ans-mark{flex:0 0 42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff}
+#main .dz-ans-mark svg{width:23px;height:23px}
+#main .dz-ans small{display:block;font-size:12.5px;font-weight:650}
+#main .dz-ans b{display:block;font-size:20px;line-height:1.25;margin:2px 0 4px;color:var(--ink,#2b2732)}
+#main .dz-ans p{margin:0;font-size:14px;line-height:1.45;color:var(--ink-2,#4e4a58)}
+#main .dz-ans.is-ok{background:#e6f5ec}#main .dz-ans.is-ok .dz-ans-mark,#main .dz-ans.is-ok small{color:#2f7a52}
+#main .dz-ans.is-no{background:#fdeee6}#main .dz-ans.is-no .dz-ans-mark,#main .dz-ans.is-no small{color:#b0552c}
+#main .dz-ans.is-soon,#main .dz-ans.is-wait{background:#fff3dc}#main .dz-ans.is-soon .dz-ans-mark,#main .dz-ans.is-soon small,#main .dz-ans.is-wait .dz-ans-mark,#main .dz-ans.is-wait small{color:#9a6a12}
+#main .dz-page .fd-pnote{margin-top:10px}
+
+#main .dz-sseg.is-3{grid-template-columns:repeat(3,1fr)}#main .dz-sseg.is-4{grid-template-columns:repeat(4,1fr)}
+#main .dz-sseg button{padding:6px 4px;line-height:1.2}
+#main .dz-tl li{background:none!important;color:inherit!important}
+#main .dz-tip{display:block}
