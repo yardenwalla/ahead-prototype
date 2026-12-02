@@ -220,6 +220,8 @@
     let b0 = q(t + last[0]), b1 = q(t + last[1]);
     if (late) { b0 = 18.5; b1 = 19; }
     b0 = Math.min(b0, cap - 0.5); b1 = Math.min(Math.max(b1, b0), cap);
+    // Never earlier than 6 pm: an early bedtime after short naps is fine (AAP), but not the late afternoon.
+    if (b0 < 18) { b0 = 18; b1 = Math.max(b1, 18.5); }
     const early = b0 < D.bed - 0.2;
     at.push(['Bedtime', b0, b1]); items.push(['night', one(b0), 'Bedtime', `Between ${rng(b0, b1)}` + (early ? '. An earlier night is fine after short naps' : '')]);
     return { items, at, P };

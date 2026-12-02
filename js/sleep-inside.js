@@ -96,41 +96,54 @@
         on why, with the sleep-cycles picture behind it. AAP / HealthyChildren.org. */
   const hNow = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
   const isNight = () => { const h = hNow(); return h >= 19.5 || h < 5.5; };
-  const openPlan = v => `openPage('chg:Sleep:d:day:${v}');setTimeout(function(){var b=document.querySelector('#main .dz-seg [data-t=plan]');if(b)b.click()},60)`;
-  const HAP = { soon: ['sunrise', 'Woke too soon', 'chg:Sleep:d:awake'], fall: ['crib', 'Won’t fall asleep', 'chg:Sleep:d:naphelp:fight'], skip: ['sun', 'Skipped a nap', 'chg:Sleep:d:naphelp:skip'], night: ['moon', 'Waking at night', 'chg:Sleep:d:wakes'] };
+    const HAP = { soon: ['sunrise', 'Woke too soon', 'chg:Sleep:d:awake'], fall: ['crib', 'Won’t fall asleep', 'chg:Sleep:d:naphelp:fight'], skip: ['sun', 'Skipped a nap', 'chg:Sleep:d:naphelp:skip'], night: ['moon', 'Waking at night', 'chg:Sleep:d:wakes'] };
   const HTINT = ['#e6f5ec', '#e7effc', '#fff3dc', '#fdeee6'];
   window.sliHappening = () => { const order = isNight() ? ['night', 'fall', 'soon', 'skip'] : ['soon', 'fall', 'skip', 'night'];
     return `<section class="sli-hap"><h2 class="hub-h2">${F('What’s happening?')}</h2><div class="sli-hap-grid">${order.map((k, i) => { const [ic, t, r] = HAP[k]; return `<button class="sli-hap-tile" onclick="openPage('${r}')"><span class="sli-hap-ic" style="background:${HTINT[i]}" aria-hidden="true">${H().art(ic, 'Sleep')}</span><b>${F(t)}</b><span class="hub-chev" aria-hidden="true">›</span></button>`; }).join('')}</div><button class="sli-more" onclick="openPage('chg:Sleep:d:rough')">${F('Other sleep challenges')} <span aria-hidden="true">›</span></button></section>`; };
 
 
   const STATES = [['sleep/sleepy', 'Calm and drowsy', 'Give {o} a few minutes. {S} may drift back off.'], ['sleep/overtired', 'Crying or upset', 'Go to {o}. Check the diaper, a feed or comfort, and help {o} settle.'], ['sleep/alert', 'Alert and happy', 'It’s okay to end the nap. {S’s} likely done for now.']];
-  // "If the nap is over": a compact planner inside the card (Yarden's mockup), on today's remembered plan.
-  const adjBody = () => { const v = 2, P = dzPlanState(v), D = dzDay[v], { one, rng } = dzFmt, at = dzPlanAt(v);
-    const toIn = h => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
-    const chips = D.naps.map((n, i) => `<button aria-pressed="${P.ev === i + 1}" onclick="sliAdj('ev',${i + 1})">${F(n[0])}</button>`).join('');
-    const nx = at.find(x => x[0] !== 'Bedtime'), bed = at[at.length - 1], early = bed[1] < D.bed - 0.2;
-    const tlItems = at.map(([n, a, b]) => [n === 'Bedtime' ? 'night' : n === 'Catnap' ? 'cat' : 'nap', one(a), n === 'Bedtime' ? 'Bedtime' : n === nx[0] ? 'Next nap' : n, n === 'Bedtime' ? (early ? `May be earlier, around ${rng(a, b)}` : `Around ${rng(a, b)}`) : `Around ${rng(a, b)}`]);
-    return `<div class="sli-adj-in"><div class="sli-adj-row"><span>${F('Which nap ended?')}</span><div class="dz-sseg is-${D.naps.length}">${chips}</div></div>`
-      + `<div class="sli-adj-row"><span>${F('Woke at')}</span><label class="dz-when">${H().art('clock', 'Sleep')}<span class="dz-when-v">${one(P.t)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="time" value="${toIn(P.t)}" aria-label="${F('Woke at')}" onchange="sliAdj('t',this.value)"></label></div>`
-      + (nx ? `<div class="sli-adj-next"><b>${F(`Next nap around ${one(nx[1])}`)}</b></div>` : '')
-      + `<div class="dz-tlcard">${tlList(tlItems)}</div><p class="sli-adj-foot">${F('A flexible example. Follow {p} cues.')}</p></div>`; };
-  const tlList = items => `<ol class="dz-tl">${items.map(([k, time, title, sub]) => `<li class="dz-k-${k}"><span class="dz-tl-time">${time.replace(/^(\d+) (am|pm)$/, '$1:00 $2')}</span><i aria-hidden="true"></i><span class="dz-tl-copy"><b>${F(title)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
-  window.sliAdj = (k, val) => { const P = dzPlanState(2), D = dzDay[2];
-    if (k === 'ev') { P.ev = +val; P.t = Math.max(D.naps[P.ev - 1][1] + 0.5, Math.min(D.naps[P.ev - 1][2], hNow())); }
-    else if (k === 't') { const [a, b] = String(val).split(':').map(Number); if (!isNaN(a)) P.t = a + (b || 0) / 60; }
-    P.short = true; P.edited = 1; dzPlanSave();
-    const box = document.getElementById('sli-adj'); if (box) box.innerHTML = adjBody(); };
-  window.sliAdjOpen = btn => { const P = dzPlanState(2), D = dzDay[2];
-    if (!P.edited) { let ev = 1; D.naps.forEach((n, i) => { if (hNow() >= n[1]) ev = i + 1; }); P.ev = ev; P.t = Math.max(D.naps[ev - 1][1] + 0.5, Math.min(D.naps[ev - 1][2], hNow())); P.short = true; }
-    const box = document.getElementById('sli-adj'); box.innerHTML = adjBody(); box.hidden = false; btn.hidden = true; };
+  /* ---- Dec 2, round 3 (Yarden's second mockup, in Ahead's look) ---- */
+  const openPlan = () => `openPage('chg:Sleep:d:day:2');setTimeout(function(){var b=document.querySelector('#main .dz-seg [data-t=plan]');if(b)b.click()},60)`;
+  const skyArt = night => `<svg class="sli-tsky" viewBox="0 0 150 120" aria-hidden="true">${defs('tk')}<path d="M0 120V84C26 70 48 80 74 68S120 44 150 50V120Z" fill="${night ? C.night : C.mid}" opacity=".75"/><path d="M0 120V100C40 90 80 100 150 86V120Z" fill="${night ? C.deep : C.sky}"/>`
+    + (night ? `${moon(96, 40, 18)}${stars([[60, 26], [128, 22], [118, 60, 1], [70, 52, 1]])}` : `${sun(92, 42, 17)}<path d="M74 76a12 12 0 0 1 10-18 15 15 0 0 1 28 2 11 11 0 0 1 4 18Z" fill="#fff" opacity=".9"/>`) + `</svg>`;
+  // 1. Top card: today, in a sentence (bedtime tonight), and Plan today. After dark: tonight.
+  window.sliToday = v => { const D = dzDay[v], { one, rng } = dzFmt, P = dzPlanState(v), night = isNight();
+    const at = P && P.edited ? dzPlanAt(v) : null, bed = at ? at[at.length - 1] : ['Bedtime', D.bed - 0.25, D.bed + 0.25];
+    const nx = at && at.find(x => x[0] !== 'Bedtime');
+    const lead = night ? 'Stirring between sleep cycles is normal. Most of the time {s} settles again in a few minutes.'
+      : at ? (nx ? `From what you told us: next nap around ${one(nx[1])}, bedtime around ${rng(bed[1], bed[2])}.` : `From what you told us: bedtime around ${rng(bed[1], bed[2])} tonight.`)
+      : `Bedtime around ${rng(bed[1], bed[2])} tonight. Naps can shift, and that’s okay.`;
+    return `<section class="sli-today${night ? ' is-night' : ''}"><div class="sli-today-copy"><p class="hub-eyebrow">${F('Right now')}</p><h1>${F(night ? 'What to expect tonight' : 'What to expect today')}</h1><p class="sli-today-lead">${F(lead)}</p>`
+      + `<button class="sli-today-btn" onclick="${night ? `openPage('chg:Sleep:d:wakes')` : openPlan()}">${F(night ? 'Up at night?' : 'Plan today')} <span aria-hidden="true">›</span></button></div>${skyArt(night)}</section>`; };
+  // 3. The overview, compact: the stage photo, one line, opens the example day.
+  window.sliDayCard = img => `<button class="sli-daycard" onclick="openPage('chg:Sleep:d:day:2')"><span class="sli-daycard-copy"><b>${F('{P} day in three naps')}</b><small>${F('A typical rhythm at this age')}</small></span><span class="hub-chev" aria-hidden="true">›</span>${img ? `<span class="sli-daycard-pic"><img src="${img}" alt=""></span>` : ''}</button>`;
+
+  // The short-nap page: pick how he seems, see one answer, see what it means for today.
+  const SEEM = {
+    calm: ['sleep/sleepy', 'Still drowsy or calm', 'Give {o} a few minutes.', 'If {s’s} calm or drowsy, {s} may still resettle and keep sleeping.', 'If {s} drifts back off, keep the day as planned. If not, the next nap may come a bit sooner.'],
+    upset: ['sleep/overtired', 'Upset or crying', 'Go to {o} and help {o} settle.', 'Check the diaper, a feed or comfort. Then try a few more minutes of quiet rest, or end the nap.', 'Short and fussy often means the next nap comes sooner.'],
+    happy: ['sleep/alert', 'Alert and happy', 'It’s okay to end the nap.', '{S’s} likely done for now. Get {o} up and enjoy the awake time.', 'The next nap may come sooner than usual.'] };
+  const impact = k => { const D = dzDay[2], { one, rng } = dzFmt, P = dzPlanState(2);
+    const st = Object.assign({}, P); let ev = 1; D.naps.forEach((n, i) => { if (hNow() >= n[1]) ev = i + 1; });
+    if (!P.edited) { P.ev = ev; P.t = Math.max(D.naps[ev - 1][1] + 0.5, Math.min(D.naps[ev - 1][2], hNow())); }
+    P.short = k !== 'calm'; const at = dzPlanAt(2); Object.assign(P, st); // a preview; nothing is saved until they open the plan
+    const bed = at[at.length - 1], early = bed[1] < D.bed - 0.2;
+    return `<button class="sli-imp" onclick="sliPlanFrom('${k}')"><span class="sli-imp-step"><i aria-hidden="true">${H().art('sun', 'Sleep')}</i><span><b>${F('Next nap')}</b><small>${F(k === 'calm' ? 'As planned, or a bit sooner' : 'A bit sooner than usual')}</small></span></span><span class="sli-imp-arrow" aria-hidden="true">→</span>`
+      + `<span class="sli-imp-step"><i aria-hidden="true">${H().art('moon', 'Sleep')}</i><span><b>${F('Bedtime')}</b><small>${F(k !== 'calm' && early ? `May be a little earlier, around ${rng(bed[1], bed[2])}` : `Around ${rng(D.bed - 0.25, D.bed + 0.25)}`)}</small></span></span><em>${F('See exact times ›')}</em></button>`; };
+  window.sliPlanFrom = k => { const D = dzDay[2], P = dzPlanState(2);
+    if (!P.edited) { let ev = 1; D.naps.forEach((n, i) => { if (hNow() >= n[1]) ev = i + 1; }); P.ev = ev; P.t = Math.max(D.naps[ev - 1][1] + 0.5, Math.min(D.naps[ev - 1][2], hNow())); }
+    P.short = k !== 'calm'; P.edited = 1; dzPlanSave(); eval(openPlan()); };
+  const seemBody = k => { const s = SEEM[k];
+    return `<div class="sli-do"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i><span><b>${F(s[2])}</b><small>${F(s[3])}</small></span></div>`
+      + `<h2 class="hub-h2 sli-num"><i>3</i>${F('How this can change today')}</h2><p class="sli-sub">${F(s[4])}</p>${impact(k)}`; };
+  window.sliSeem = (btn, k) => { const root = btn.closest('.sli-seem-root'); root.querySelectorAll('.sli-seem button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); root.querySelector('.sli-seem-out').innerHTML = seemBody(k); };
   function awakePage() {
-    const rows = H().TPLB && H().TPLB.photoRows ? H().TPLB.photoRows(STATES) : '';
-    return shell(head('sunrise', 'Naps', 'Awake already?', 'A short nap is common at this age. What to do depends on how {s} seems right now.')
-      + `<h2 class="hub-h2">${F('How does {s} seem?')}</h2>${rows}`
-      + `<section class="sli-over"><div class="sli-over-top"><span class="sli-over-ic" aria-hidden="true">${H().art('sunrise', 'Sleep')}</span><span><b>${F('If the nap is over')}</b><small>${F('{S} may be ready for {p} next nap sooner.')}</small></span></div>`
-      + `<button class="sli-over-btn" onclick="sliAdjOpen(this)">${H().art('calendar', 'Sleep')}<span>${F('Adjust the rest of today')}</span><span aria-hidden="true">›</span></button><div id="sli-adj" hidden></div></section>`
-      + `<h2 class="hub-h2">${F('Why it happens')}</h2>`
-      + `<button class="sli-why" onclick="openPage('chg:Sleep:d:cycles')"><span class="sli-why-pic">${TILE.cycles()}</span><span class="sli-why-copy"><b>${F('Naps often end between sleep cycles')}</b><small>${F('See how a cycle works')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`
+    const k0 = 'calm';
+    return shell(head('sunrise', 'Naps', 'A short nap?', 'It happens. Here’s what to do next.')
+      + `<div class="sli-seem-root"><h2 class="hub-h2 sli-num"><i>1</i>${F('How does {s} seem now?')}</h2><div class="sli-seem" role="group">${Object.entries(SEEM).map(([k, [img, l]]) => `<button data-k="${k}" aria-pressed="${k === k0}" onclick="sliSeem(this,'${k}')"><span class="sli-seem-pic"><img src="assets/${img}.jpg" alt=""></span><b>${F(l)}</b></button>`).join('')}</div>`
+      + `<h2 class="hub-h2 sli-num"><i>2</i>${F('What to do')}</h2><div class="sli-seem-out">${seemBody(k0)}</div></div>`
+      + `<button class="sli-why" onclick="openPage('chg:Sleep:d:cycles')"><span class="sli-why-pic">${TILE.cycles()}</span><span class="sli-why-copy"><b>${F('Why it happens')}</b><small>${F('Naps often end between sleep cycles at this age')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`
       + H().list('', [H().row({ icon: 'earlier', cat: 'Sleep', title: 'If short naps keep happening', sub: 'What to try, and when to adjust', onclick: `openPage('chg:Sleep:d:shortnap')` })]));
   }
 
