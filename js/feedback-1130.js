@@ -19,7 +19,7 @@
   const plainHead = (eyebrow, title, lead) => `<header class="fb-plain">${eyebrow ? `<p class="fb-eb">${F(eyebrow)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</header>`;
   const page = (top, body, cls) => `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page ${cls || ''}" data-overview="${FCAT}" data-ss="1" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}${top}<div class="care-tpl is-howto">${body}</div></div>`;
   const h2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
-  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=8" alt="${esc(alt || '')}" loading="lazy">`;
+  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=9" alt="${esc(alt || '')}" loading="lazy">`;
   const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></svg>';
   const callout = (t, x) => `<section class="fd-callout"><span>${SPARK}</span><div><b>${F(t)}</b><p>${F(x)}</p></div></section>`;
   // Photo on the left, words on the right: the same card as "Peanut, the safe way".
@@ -558,37 +558,129 @@
       how: ['Heat the oven to 350°F. Mash the banana with the tahini and applesauce, then stir in the oats.', 'Press into small, flat rounds on a lined tray. Bake at 350°F for 15 minutes, until set.', 'Cool, then serve whole or broken into pieces.'],
       serve: 'Whole at 6 months, broken into pieces from 9.', keep: 'Fridge 4 days, freezer 2 months.' }
   ];
-  // Dec 1 (Yarden's mockups): the recipe library as photo cards, two to a row, with chips to filter by meal.
-  // Each meal shows two to start, and "See all" opens the rest in place.
+  // Dec 1 (Yarden's 3-screen mockup): the recipe library ("Little meals"), the recipe page, and Cook with me.
+  // For each recipe: its ingredients as picture tiles (key|amount and name|how it's prepped), a short title for
+  // each step (used in Cook with me), and which ingredients each step uses.
+  const RX = {
+    pancakes: { ing: ['banana|1 ripe banana', 'egg|1 egg', 'oats|¼ cup quick oats'], t: ['Mash, then add egg and oats', 'Whisk it together', 'Cook the pancakes', 'Cool and cut'], use: [[0, 1, 2], [], [], []] },
+    lentil: { ing: ['lentils|¼ cup red lentils|rinsed', 'sweetpotato|1 small sweet potato|peeled and diced', 'water|1½ cups water'], t: ['Simmer until soft', 'Blend or mash', 'Cool and serve'], use: [[0, 1, 2], [], []] },
+    omelet: { ing: ['egg|1 egg', 'spinach|A small handful of spinach|finely chopped', 'oil|A little oil or butter'], t: ['Whisk egg and spinach', 'Cook it through', 'Cool and cut'], use: [[0, 1], [2], []] },
+    oats: { ing: ['oats|2 tablespoons quick oats', 'water|¼ cup water|or the milk {s} already drinks', 'peanutbutter|1 teaspoon smooth peanut butter'], t: ['Cook the oats', 'Stir in the peanut butter', 'Cool and thin'], use: [[0, 1], [2], []] },
+    yogurt: { ing: ['yogurt|3 tablespoons plain whole-milk yogurt', 'berries|A few ripe strawberries or raspberries'], t: ['Mash the berries', 'Swirl into the yogurt', 'Preload a spoon'], use: [[1], [0], []] },
+    beans: { ing: ['beans|2 tablespoons black beans|low-sodium canned, rinsed', 'avocado|¼ ripe avocado', 'bread|1 slice of bread|lightly toasted'], t: ['Mash beans and avocado', 'Spread on the toast', 'Cut into strips'], use: [[0, 1], [2], []] },
+    salmon: { ing: ['salmon|1 small salmon fillet|skinless, cooked and flaked, bones out (leftovers work)', 'potato|1 medium potato|boiled and mashed', 'egg|1 egg'], t: ['Mix it together', 'Shape and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
+    meatballs: { ing: ['beef|½ lb ground beef', 'zucchini|½ cup grated zucchini|squeezed dry', 'egg|1 egg', 'oats|2 tablespoons quick oats'], t: ['Mix with your hands', 'Roll and bake', 'Cool and squash'], use: [[0, 1, 2, 3], [], []] },
+    pasta: { ing: ['pasta|½ cup small pasta shapes', 'carrot|¼ cup steamed carrot or squash', 'tomatosauce|2 tablespoons plain tomato sauce|no added salt'], t: ['Cook the pasta soft', 'Blend the sauce', 'Stir it together'], use: [[0], [1, 2], []] },
+    oatfingers: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'milk|¾ cup milk|breast milk, formula, or whole milk for baking'], t: ['Mix the batter', 'Press and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
+    eggybread: { ing: ['egg|1 egg', 'milk|2 tablespoons milk', 'bread|1 slice of bread'], t: ['Whisk egg and milk', 'Soak and cook', 'Cool and cut'], use: [[0, 1], [2], []] },
+    tofuscramble: { ing: ['tofu|¼ block firm tofu', 'spinach|A handful of spinach|finely chopped', 'oil|1 teaspoon olive oil'], t: ['Crumble the tofu', 'Cook with the spinach', 'Cool and serve'], use: [[0], [1, 2], []] },
+    eggbites: { ing: ['egg|4 eggs', 'broccoli|½ cup steamed broccoli|finely chopped', 'cheese|¼ cup shredded cheese|low-salt, like Swiss or mozzarella'], t: ['Mix the eggs', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2], [], []] },
+    fritters: { ing: ['zucchini|1 small zucchini|grated and squeezed dry', 'peas|½ cup peas|cooked and mashed', 'egg|1 egg', 'flour|¼ cup flour'], t: ['Mix the batter', 'Cook the fritters', 'Cool and cut'], use: [[0, 1, 2, 3], [], []] },
+    shrimprice: { ing: ['rice|1 cup cooked rice', 'shrimp|4 cooked shrimp|minced finely', 'peas|¼ cup peas and diced carrot|cooked soft', 'egg|1 egg'], t: ['Warm the rice, scramble the egg', 'Stir in the shrimp', 'Cool and clump'], use: [[0, 2, 3], [1], []] },
+    chili: { ing: ['beans|1 can black or kidney beans|low-sodium, rinsed', 'tomatoes|1 can diced tomatoes|no salt added', 'sweetpotato|1 small sweet potato|diced', 'paprika|½ teaspoon mild paprika or cumin'], t: ['Simmer it all', 'Take out {p} portion', 'Mash {p} portion'], use: [[0, 1, 2, 3], [], []] },
+    stew: { ing: ['chicken|1 lb boneless chicken thighs', 'carrot|2 carrots|chopped', 'potato|2 potatoes|chopped', 'broth|1 cup water or broth|no salt added'], t: ['Slow-cook it', 'Take out {p} portion', 'Mash or cut small'], use: [[0, 1, 2, 3], [], []] },
+    cottagepie: { ing: ['beef|½ lb ground beef|or 1 cup cooked lentils', 'carrot|1 carrot|finely diced', 'potato|2 potatoes|boiled and mashed with a little milk', 'tomatosauce|2 tablespoons tomato sauce|no salt added'], t: ['Cook the filling', 'Top and bake', 'Cool and serve'], use: [[0, 1, 3], [2], []] },
+    muffins: { ing: ['banana|2 ripe bananas', 'egg|1 egg', 'almondbutter|2 tablespoons smooth almond butter', 'oats|1 cup quick oats'], t: ['Mix the batter', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2, 3], [], []] },
+    tahinibites: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'tahini|1 tablespoon tahini', 'applesauce|¼ cup applesauce|unsweetened'], t: ['Mix it together', 'Shape and bake', 'Cool and serve'], use: [[0, 1, 2, 3], [], []] }
+  };
+  const ingOf = r => (RX[r.id] ? RX[r.id].ing : []).map(s => { const [k, q, d] = s.split('|'); return { k, q, d: d || '' }; });
+  const ingImg = k => `<img src="assets/feeding/ing-${k}.jpg?v=1" alt="" loading="lazy">`;
+  const I = {
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    fork: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5-3.2z" fill="currentColor"/></svg>',
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 10h14M9 6.5v1M9 13.5v2"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    spark: '<svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 4l3 9M17 2l-4 12M24 20l12-3"/></svg>'
+  };
   const tipBox = (t, x) => `<section class="fb-tipbox"><b>${F(t)}</b><p>${F(x)}</p></section>`;
+  const babyLine = () => { const m = Math.floor(ageMo()), age = typeof topicAge === 'function' ? topicAge(FCAT) : `${m} month${m === 1 ? '' : 's'}`; return 'For Maya · ' + age; };
   function recipesPage() {
     const m = ageMo();
-    const card = r => `<button class="fb-rcard" onclick="${go('recipe-' + r.id)}"><span>${img(r.pic, '')}</span><b>${F(r.n)}</b><small>${F(`${r.time} · ${r.from}+ months`)}</small></button>`;
+    const meta = r => `${I.clock}<span>${F(r.time)}</span>${r.from > m ? `<em>${F('From ' + r.from + ' months')}</em>` : ''}`;
+    const card = (r, extra) => `<button class="fb-lm-card${extra ? ' fb-extra' : ''}" data-q="${esc((r.n + ' ' + r.need.join(' ')).toLowerCase())}" onclick="${go('recipe-' + r.id)}"><span class="fb-lm-ph">${img(r.pic, '')}</span><span class="fb-lm-tx"><b>${F(r.n)}</b><span class="fb-lm-row"><small>${meta(r)}</small><i>${I.chev}</i></span></span></button>`;
     const MEALS = [['b', 'Breakfast'], ['m', 'Lunch & dinner'], ['s', 'Snacks']];
-    const chips = `<div class="fb-chips" role="group" aria-label="${esc(F('Filter recipes'))}">${[['all', 'All']].concat(MEALS).map(([k, t], i) => `<button class="${i ? '' : 'is-on'}" aria-pressed="${!i}" onclick="fbRcFilter('${k}', this)">${F(t)}</button>`).join('')}</div>`;
+    const chips = `<div class="fb-chips fb-lm-chips" role="group" aria-label="${esc(F('Filter recipes'))}">${[['all', 'All']].concat(MEALS).map(([k, t], i) => `<button class="${i ? '' : 'is-on'}" aria-pressed="${!i}" onclick="fbRcFilter('${k}', this)">${F(t)}</button>`).join('')}</div>`;
+    const favIds = (m < 9 ? ['pancakes', 'omelet', 'yogurt'] : ['meatballs', 'eggbites', 'shrimprice']).map(id => RECIPES.find(r => r.id === id)).filter(Boolean);
+    const [f0, ...fRest] = favIds;
+    const fav = f0 ? `<section class="fb-lm-fav" data-fav>${h2('Our favorites right now')}<button class="fb-lm-feat" data-q="${esc((f0.n + ' ' + f0.need.join(' ')).toLowerCase())}" onclick="${go('recipe-' + f0.id)}"><span class="fb-lm-ph">${img(f0.pic, '')}</span><span class="fb-lm-tx"><b>${F(f0.n)}</b><span class="fb-lm-row"><small>${I.clock}<span>${F(f0.time)}</span><span class="fb-lm-dot"></span>${I.fork}<span>${F(f0.need.length + ' ingredients')}</span></small><i>${I.chev}</i></span></span></button>`
+      + `<div class="fb-lm-grid">${fRest.map(r => card(r)).join('')}</div></section>` : '';
     const groups = MEALS.map(([k, label]) => {
-      const list = RECIPES.filter(r => r.m === k).sort((a, b) => (a.from > m) - (b.from > m));
+      const isFav = r => favIds.includes(r);
+      const list = RECIPES.filter(r => r.m === k).sort((a, b) => (a.from > m) - (b.from > m) || isFav(a) - isFav(b));
       return `<section class="fb-group fb-rgroup" data-meal="${k}"><div class="fb-rhead">${h2(label)}${list.length > 2 ? `<button class="fb-seeall" onclick="fbRcAll(this)">${F('See all')} ›</button>` : ''}</div>`
-        + `<div class="fb-rcards">${list.map((r, i) => i < 2 ? card(r) : card(r).replace('class="fb-rcard"', 'class="fb-rcard fb-extra"')).join('')}</div></section>`; }).join('');
-    return page(plainHead('', 'Simple recipes', 'Easy meals with a few ingredients.'),
-      chips + groups + tipBox('Good for every recipe', 'No added salt, sugar or honey. Let food cool before serving.'), 'fb-recipes');
+        + `<div class="fb-lm-grid">${list.map((r, i) => card(r, i >= 2)).join('')}</div></section>`; }).join('');
+    const top = `<header class="fb-lm-head"><h1>${F('Little meals')}<span class="fb-lm-spark">${I.spark}</span></h1><p class="fb-lm-for">${F(babyLine())}</p><p>${F('Simple, nutritious recipes for this stage.')}</p></header>`;
+    const search = `<label class="fb-lm-search">${I.search}<input type="search" placeholder="${esc(F('Search recipes'))}" aria-label="${esc(F('Search recipes'))}" oninput="fbRcSearch(this)"></label>`;
+    return page(top, search + chips + fav + groups + `<p class="fb-lm-none" hidden>${F('No recipes match. Try a food, like banana or egg.')}</p>`
+      + tipBox('Good for every recipe', 'No added salt, sugar or honey. Let food cool before serving.'), 'fb-recipes fb-lm');
   }
   window.fbRcFilter = (k, btn) => { const pg = btn.closest('.fb-page'); btn.parentNode.querySelectorAll('button').forEach(b => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    const fav = pg.querySelector('[data-fav]'); if (fav) fav.hidden = k !== 'all';
     pg.querySelectorAll('.fb-rgroup').forEach(g => { g.hidden = k !== 'all' && g.dataset.meal !== k; if (k !== 'all' && !g.hidden) g.classList.add('is-open'); }); };
   window.fbRcAll = btn => { const g = btn.closest('.fb-rgroup'); const open = g.classList.toggle('is-open'); btn.innerHTML = F(open ? 'Show fewer' : 'See all') + (open ? '' : ' ›'); };
-  // Dec 1 (Yarden's mockup): the dish photo leads the top card; how to serve it at this age comes before the ingredients,
-  // and the steps are plain numbered lines.
+  // Typing searches every recipe by name and ingredient; matches show in their meal, with nothing tucked behind See all.
+  window.fbRcSearch = inp => {
+    const pg = inp.closest('.fb-page'), q = inp.value.trim().toLowerCase();
+    pg.classList.toggle('is-searching', !!q);
+    const chips = pg.querySelector('.fb-lm-chips'), fav = pg.querySelector('[data-fav]');
+    if (chips) chips.hidden = !!q; if (fav) fav.hidden = !!q;
+    let any = 0;
+    pg.querySelectorAll('.fb-rgroup').forEach(g => { let n = 0;
+      g.querySelectorAll('.fb-lm-card').forEach(c => { const hit = !q || c.dataset.q.includes(q); c.hidden = !hit; n += hit; });
+      g.hidden = !n; any += n; });
+    if (!q) { const on = chips && chips.querySelector('.is-on'); pg.querySelectorAll('.fb-rgroup').forEach(g => g.querySelectorAll('.fb-lm-card').forEach(c => c.hidden = false)); if (on) on.click(); }
+    const none = pg.querySelector('.fb-lm-none'); if (none) none.hidden = !q || any > 0;
+  };
+  const alText = r => { const al = r.al && r.al.length ? r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') : ''; return al ? `Contains ${al} · Try ${r.al.length > 1 ? 'each' : al} on its own first` : ''; };
+  // The recipe: photo, name, time and how many it makes; how it fits this baby; what's in it; the steps; Cook with me.
   function recipePage(id) {
     const r = RECIPES.find(x => x.id === id); if (!r) return null;
-    const m = ageMo(), band = m < 9 ? '6–8 months' : m < 12 ? '9–11 months' : '12+ months';
-    const al = r.al && r.al.length ? r.al.join(', ').replace(/, ([^,]*)$/, ' and $1') : '';
-    return page(`<header class="fb-rhero"><figure>${img(r.pic, r.n)}</figure><div><p class="fb-eb">${F('Simple recipe')}</p><h1>${F(r.n)}</h1><p>${F(r.why)}</p><div class="fb-pills">${[r.time, r.makes, r.from + '+ months'].map(t => `<span>${F(t)}</span>`).join('')}</div></div></header>`,
-      `<section class="fb-servecard"><p class="fb-eb">${F('How to serve · ' + band)}</p><p>${F(r.serve)}</p></section>`
-      + (al ? `<p class="fb-contains"><b>${F('Contains ' + al + '.')}</b> ${F('Introduce ' + (r.al.length > 1 ? 'each' : al) + ' on its own first.')}</p>` : '')
-      + h2('Ingredients') + `<ul class="fb-need">${r.need.map(t => `<li>${F(t)}</li>`).join('')}</ul>`
-      + h2('How to make it') + `<ol class="fb-numsteps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${F(t)}</span></li>`).join('')}</ol>`
-      + `<section class="fb-keepcard"><b>${F('How long it keeps')}</b><p>${F(r.keep)}</p></section>`, 'fb-recipe');
+    const m = ageMo(), ing = ingOf(r), al = alText(r);
+    const forLine = r.from > m ? `From ${r.from} months` : babyLine();
+    const serveTxt = r.why;
+    const keep = r.keep.replace(/\.$/, '').split(/, /).map((s, i) => i ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+    return page(`<header class="fb-rp-head"><figure>${img(r.pic, r.n)}</figure><h1>${F(r.n)}</h1><p class="fb-rp-meta">${I.clock}<span>${F(r.time)}</span><span class="fb-rp-bar"></span>${I.fork}<span>${F(r.makes)}</span></p></header>`,
+      `<section class="fb-rp-serve"><span class="fb-rp-sph"><img src="assets/feeding/rv-${r.id}.jpg?v=1" alt="" loading="lazy"></span><div><b>${F(forLine)}</b><p>${F(serveTxt)}</p><p class="fb-rp-band">${F(r.serve)}</p></div></section>`
+      + (al ? `<p class="fb-rp-al">${I.link}<span>${F(al)}</span></p>` : '')
+      + h2('Ingredients') + `<div class="fb-rp-ing" style="--n:${ing.length === 4 || ing.length < 3 ? 2 : 3}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
+      + h2('Steps') + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${F(t)}</span></li>`).join('')}</ol>`
+      + `<div class="fb-rp-cta"><button class="fb-rp-cook" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button><p class="fb-rp-keep">${I.box}<span>${keep.map(F).join(' ·<br>')}</span></p></div>`, 'fb-recipe fb-rp');
   }
+  // Cook with me: one step at a time, with its photo, what goes in, and what's next.
+  const cookAt = {};
+  window.fbCookOpen = id => { cookAt[id] = 0; openPage(`chg:${FCAT}:mock:cook-${id}`); };
+  function cookInner(r, n) {
+    const x = RX[r.id] || { t: [], use: [] }, N = r.how.length, ing = ingOf(r), last = n === N - 1;
+    const title = i => x.t[i] || `Step ${i + 1}`;
+    const chips = (x.use[n] || []).map(i => ing[i]).filter(Boolean);
+    const firstSentence = s => (String(s).match(/^[^.]*\./) || [s])[0];
+    const up = last
+      ? `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pic, '')}</span><div><em>${F('Then serve')}</em><b>${F(r.serve)}</b><small>${F(r.keep)}</small></div></div>`
+      : `<div class="fb-ck-up"><span class="fb-ck-uph">${img(r.pics[n + 1] || r.pic, '')}</span><div><em>${F('Up next')}</em><b>${F(title(n + 1))}</b><small>${F(firstSentence(r.how[n + 1]))}</small></div></div>`;
+    return `<div class="fb-cook" data-id="${r.id}" data-n="${n}">
+      <div class="fb-ck-top"><button class="fb-ck-x" onclick="back()" aria-label="${esc(F('Close'))}">${I.x}</button><p>${F(`Step ${n + 1} of ${N}`)}</p><span></span></div>
+      <div class="fb-ck-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${n + 1}">${r.how.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
+      <figure class="fb-ck-ph">${img(r.pics[n] || r.pic, title(n))}</figure>
+      <h1>${F(title(n))}</h1>
+      ${chips.length ? `<p class="fb-ck-chips">${chips.map(c => `<span>${ingImg(c.k)}<b>${F(c.q)}</b></span>`).join('<em aria-hidden="true">+</em>')}</p>` : ''}
+      <p class="fb-ck-text">${F(r.how[n])}</p>
+      <div class="fb-ck-nav"><button class="fb-ck-back" ${n ? '' : 'disabled'} onclick="fbCookGo(-1)" aria-label="${esc(F('Previous step'))}">${I.left}</button>
+      <button class="fb-ck-next" onclick="${last ? 'back()' : 'fbCookGo(1)'}"><span>${last ? F('Done') : `${F('Next')}<span class="fb-ck-dot">·</span><span class="fb-ck-nt">${F(title(n + 1))}</span>`}</span>${I.right}</button></div>
+      ${up}</div>`;
+  }
+  function cookPage(id) {
+    const r = RECIPES.find(x => x.id === id); if (!r) return null;
+    const n = Math.max(0, Math.min(r.how.length - 1, cookAt[id] || 0));
+    return `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page fb-cookpage" data-overview="${FCAT}" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''}">${cookInner(r, n)}</div>`;
+  }
+  window.fbCookGo = d => { const el = document.querySelector('.fb-cook'); if (!el) return; const r = RECIPES.find(x => x.id === el.dataset.id);
+    const n = Math.max(0, Math.min(r.how.length - 1, Number(el.dataset.n) + d)); cookAt[r.id] = n; el.outerHTML = cookInner(r, n); window.scrollTo(0, 0); };
 
   /* ---------- Allergens: tap one to see how to give it ---------- */
   const thinner = () => { const X = window.__fdx, b = X && X.isBreast ? X.isBreast() : true, f = X && X.formulaFam ? X.formulaFam() : false; return !b ? 'formula' : f ? 'breast milk or formula' : 'breast milk'; };
@@ -680,6 +772,7 @@
       if (/^serve-/.test(id)) { const p = foodPage(id.slice(6)); if (p) return p; }
       if (id === 'recipes') return recipesPage();
       if (/^recipe-/.test(id)) { const p = recipePage(id.slice(7)); if (p) return p; }
+      if (/^cook-/.test(id)) { const p = cookPage(id.slice(5)); if (p) return p; }
     }
     let h = base.call(this, r, ...a);
     if (typeof h !== 'string') return h;

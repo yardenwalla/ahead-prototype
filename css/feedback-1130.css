@@ -581,3 +581,117 @@
 #main .cc-req-head em{flex:none;font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fdf3d6;color:#7a5a12}
 #main .cc-req-head em.is-done{background:#e6f1e1;color:#3f6a2a}
 #main .cc-next2.is-off,#main .cc-next2:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== Dec 1 · Little meals, the recipe page and Cook with me (Yarden's 3-screen mockup) ===== */
+#main .fb-lm-head{margin:6px 2px 14px}
+#main .fb-lm-head h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.6px;color:#2b2733;display:flex;align-items:flex-start;gap:6px}
+#main .fb-lm-spark{color:#c04f78;width:34px;height:26px;margin:-4px 0 0 auto;flex:none}
+#main .fb-lm-spark svg{width:100%;height:100%}
+#main .fb-lm-head .fb-lm-for{margin:6px 0 0;font-size:16px;color:#3d3744;font-weight:500}
+#main .fb-lm-head p:last-child{margin:8px 0 0;font-size:16px;line-height:1.45;color:#57505f}
+#main .fb-lm-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;margin:0 0 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;color:#7a7280}
+#main .fb-lm-search svg{width:19px;height:19px;flex:none}
+#main .fb-lm-search input{all:unset;flex:1;min-width:0;font-size:16px;color:#2b2733}
+#main .fb-lm-search input::placeholder{color:#8b8390}
+#main .fb-lm .fb-chips{margin-bottom:16px}
+#main .fb-lm .fb-chips button{background:#fffaf6;box-shadow:0 0 0 1px #e9dfd8 inset;color:#3d3744;font-weight:550}
+#main .fb-lm .fb-chips button.is-on{background:#9b4766;color:#fff;box-shadow:none;font-weight:650}
+#main .fb-lm .hub-h2{font-size:21px;margin:4px 2px 10px}
+#main .fb-lm-fav{margin-bottom:12px}
+#main .fb-lm-feat,#main .fb-lm-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe7e0 inset,0 1px 2px rgba(60,40,40,.04);overflow:hidden}
+#main .fb-lm-feat{width:100%;margin-bottom:10px}
+#main .fb-lm-ph{display:block;overflow:hidden;background:#f3ece5}
+#main .fb-lm-feat .fb-lm-ph{aspect-ratio:2.35/1}
+#main .fb-lm-card .fb-lm-ph{aspect-ratio:16/10}
+#main .fb-lm-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-lm-tx{display:flex;flex-direction:column;gap:6px;padding:11px 12px 12px;flex:1}
+#main .fb-lm-feat .fb-lm-tx{padding:13px 16px 14px}
+#main .fb-lm-tx>b{font-size:15.5px;font-weight:700;line-height:1.25;color:#2b2733}
+#main .fb-lm-feat .fb-lm-tx>b{font-size:20px;letter-spacing:-.2px}
+#main .fb-lm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+#main .fb-lm-row small{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:13.5px;color:#57505f;min-width:0}
+#main .fb-lm-feat .fb-lm-row small{font-size:15px}
+#main .fb-lm-row small svg{width:15px;height:15px;flex:none}
+#main .fb-lm-feat .fb-lm-row small svg{width:17px;height:17px}
+#main .fb-lm-row small em{font-style:normal;color:#9b4766;font-weight:650;font-size:12.5px;flex-basis:100%}
+#main .fb-lm-dot{width:1px;height:16px;background:#e2d8d0;margin:0 6px}
+#main .fb-lm-row i{flex:none;width:28px;height:28px;border-radius:50%;background:#fbe9ef;color:#9b4766;display:grid;place-items:center}
+#main .fb-lm-feat .fb-lm-row i{width:34px;height:34px}
+#main .fb-lm-row i svg{width:15px;height:15px}
+#main .fb-lm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#main .fb-lm .fb-rgroup:not(.is-open) .fb-lm-card.fb-extra{display:none}
+#main .fb-lm.is-searching .fb-rgroup .fb-lm-card.fb-extra:not([hidden]){display:flex}
+#main .fb-lm.is-searching .fb-seeall{display:none}
+#main .fb-lm-card[hidden]{display:none!important}
+#main .fb-lm-none{margin:4px 2px 18px;color:#6b6573;font-size:15.5px}
+
+/* Recipe page */
+#main .fb-rp-head{margin:4px 0 14px}
+#main .fb-rp-head figure{margin:0 0 14px;border-radius:20px;overflow:hidden;aspect-ratio:2.2/1;background:#f3ece5}
+#main .fb-rp-head figure img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rp-head h1{margin:0 2px;font-size:29px;line-height:1.15;letter-spacing:-.5px;color:#2b2733}
+#main .fb-rp-meta{display:flex;align-items:center;gap:7px;margin:8px 2px 0;font-size:16px;color:#3d3744}
+#main .fb-rp-meta svg{width:19px;height:19px;flex:none;color:#3d3744}
+#main .fb-rp-bar{width:1px;height:18px;background:#ddd3cb;margin:0 8px}
+#main .fb-rp-serve{display:flex;gap:14px;align-items:flex-start;background:#fbe4ec;border-radius:18px;padding:12px;margin:0 0 10px}
+#main .fb-rp-sph{flex:none;width:104px;aspect-ratio:1/1;border-radius:13px;overflow:hidden;background:#f3ece5}
+#main .fb-rp-sph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-rp-serve>div{min-width:0;padding-top:2px}
+#main .fb-rp-serve b{display:block;color:#9b4766;font-size:16px;font-weight:700;margin-bottom:4px}
+#main .fb-rp-serve p{margin:0;font-size:15px;line-height:1.42;color:#2b2733}
+#main .fb-rp-serve .fb-rp-band{margin-top:6px;color:#57505f;font-size:14.5px}
+#main .fb-rp-serve .fb-rp-band em{font-style:normal;font-weight:650;color:#3d3744}
+#main .fb-rp-al{display:flex;align-items:center;gap:9px;margin:0 0 16px;padding:9px 14px;border-radius:999px;background:#f4ece4;font-size:14.5px;color:#3d3744;line-height:1.3}
+#main .fb-rp-al svg{width:18px;height:18px;flex:none;color:#57505f}
+#main .fb-rp .hub-h2{font-size:21px;margin:6px 2px 10px}
+#main .fb-rp-ing{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin:0 0 16px}
+#main .fb-rp-ing>div{background:#f6f0e8;border-radius:14px;padding:8px 6px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#main .fb-rp-ing img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px}
+#main .fb-rp-ing b{font-size:13.5px;font-weight:600;line-height:1.25;color:#2b2733}
+#main .fb-rp-ing small{margin-top:3px;font-size:12px;line-height:1.25;color:#6b6573}
+#main .fb-rp-steps{list-style:none;margin:0 0 18px;padding:0}
+#main .fb-rp-steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid #ece4dd;font-size:15.5px;line-height:1.42;color:#2b2733}
+#main .fb-rp-steps li:last-child{border-bottom:0}
+#main .fb-rp-steps i{flex:none;width:26px;height:26px;border-radius:50%;background:#fbe4ec;color:#9b4766;font-style:normal;font-weight:700;font-size:13.5px;display:grid;place-items:center;margin-top:-1px}
+#main .fb-rp-cta{display:flex;gap:10px;align-items:stretch;margin:0 0 12px}
+#main .fb-rp-cook{all:unset;box-sizing:border-box;cursor:pointer;flex:1.15;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;background:#9b4766;color:#fff;font-size:17px;font-weight:700}
+#main .fb-rp-cook svg{width:22px;height:22px}
+#main .fb-rp-keep{flex:1;display:flex;align-items:center;gap:9px;margin:0;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;font-size:13px;line-height:1.3;color:#3d3744}
+#main .fb-rp-keep svg{width:20px;height:20px;flex:none;color:#57505f}
+
+/* Cook with me */
+#main .fb-cookpage{padding-top:2px}
+#main .fb-ck-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:0 0 10px}
+#main .fb-ck-top p{margin:0;text-align:center;font-size:18px;font-weight:700;color:#2b2733}
+#main .fb-ck-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;color:#2b2733}
+#main .fb-ck-x svg{width:24px;height:24px}
+#main .fb-ck-prog{display:flex;gap:6px;margin:0 6px 16px}
+#main .fb-ck-prog i{flex:1;height:6px;border-radius:99px;background:#e9e1da}
+#main .fb-ck-prog i.on{background:#9b4766}
+#main .fb-ck-ph{margin:0 0 16px;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:#f3ece5}
+#main .fb-ck-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-cook h1{margin:0 2px 10px;font-size:30px;line-height:1.12;letter-spacing:-.5px;color:#2b2733}
+#main .fb-ck-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 14px;border-radius:18px;background:#fbe4ec}
+#main .fb-ck-chips span{display:inline-flex;align-items:center;gap:7px}
+#main .fb-ck-chips img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+#main .fb-ck-chips b{color:#9b4766;font-size:15px;font-weight:700}
+#main .fb-ck-chips em{font-style:normal;color:#9b4766;font-weight:700;font-size:18px}
+#main .fb-ck-text{margin:0 2px 18px;font-size:17px;line-height:1.5;color:#2b2733}
+#main .fb-ck-nav{display:flex;gap:10px;margin:0 0 14px}
+#main .fb-ck-back{all:unset;box-sizing:border-box;cursor:pointer;width:58px;height:58px;flex:none;border-radius:16px;background:#f1eae3;color:#2b2733;display:grid;place-items:center}
+#main .fb-ck-back[disabled]{opacity:.4;cursor:default}
+#main .fb-ck-back svg,#main .fb-ck-next svg{width:22px;height:22px;flex:none}
+#main .fb-ck-next{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;height:58px;border-radius:999px;background:#9b4766;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px;font-size:17px;font-weight:700}
+#main .fb-ck-next>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .fb-ck-dot{margin:0 7px;opacity:.85}
+#main .fb-ck-nt{font-weight:600}
+#main .fb-ck-up{display:flex;gap:14px;align-items:center;background:#f4ece4;border-radius:18px;padding:12px;margin:0 0 16px}
+#main .fb-ck-uph{flex:none;width:104px;aspect-ratio:1.2/1;border-radius:12px;overflow:hidden}
+#main .fb-ck-uph img{width:100%;height:100%;object-fit:cover;display:block}
+#main .fb-ck-up em{display:block;font-style:normal;font-size:12px;font-weight:750;letter-spacing:.9px;text-transform:uppercase;color:#9b4766}
+#main .fb-ck-up b{display:block;margin-top:3px;font-size:16px;font-weight:700;color:#2b2733;line-height:1.25}
+#main .fb-ck-up small{display:block;margin-top:3px;font-size:14px;color:#57505f;line-height:1.35}
+#main .fb-rp-cook,#main .fb-rp-cook *,#main .fb-ck-next,#main .fb-ck-next *{color:#fff!important}
+#main .fb-lm-spark{margin:-6px 0 0 12px}
+#main .fb-rp-serve .fb-rp-band{color:#57505f}
+#main .fb-rp-ing img{mix-blend-mode:multiply}
