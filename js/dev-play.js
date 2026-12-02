@@ -142,12 +142,11 @@
   // Dec 1 (Yarden's mockup): an idea opens in a swipeable deck of every idea for the age, so a parent can browse the
   // next one without going back. Native horizontal scroll-snap, with Previous / Next buttons and dots.
   const deckList = ref => { const pics = stageIdeas(ref), shown = new Set(pics.map(a => a.id)); return pics.concat((MORE[ref] || []).filter(id => !shown.has(id)).map(find).filter(Boolean)); };
+  // Each card is the idea page exactly as it was (header, photo, steps, what to notice); only the swiping is new.
   function deckCard(a, ref) {
-    const ctx = ctxFor(a), learn = B(ctx.explain || a.why || ''), notice = B(ctx.notice || '');
-    const pic = photo(a.id) || devPlayArt(a.id) || '';
-    return `<article class="dvc-card" aria-label="${F(B(a.title))}"><figure class="dvc-pic">${pic}</figure><div class="dvc-body"><p class="dvc-kicker">${F('Try this together' + ahead(ref))}</p><h2>${F(B(a.title))}</h2><p class="dvc-how">${F(B(a.how))}</p>`
-      + (learn ? `<div class="dvc-learn"><b>${F('Little discovery, big learning')}</b><p>${F(learn)}</p></div>` : '')
-      + (notice ? `<p class="dvc-notice"><b>${F('What to notice:')}</b> ${F(notice)}</p>` : '') + `</div></article>`;
+    const h = H(), ctx = ctxFor(a), steps = (typeof playInstructionSteps === 'function' ? playInstructionSteps(a.how) : [a.how]).map(s => B(s)), lead = B(ctx.explain || a.why || '');
+    return `<article class="dvc-card" aria-label="${F(B(a.title))}"><div class="hub-detail-head"><p class="hub-context">${F('Ideas to try together' + ahead(ref))}</p><h1>${F(B(a.title))}</h1>${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>`
+      + (photo(a.id) ? `<figure class="dev-idea-hero is-photo">${photo(a.id)}</figure>` : devPlayArt(a.id) ? `<figure class="dev-idea-hero">${devPlayArt(a.id)}</figure>` : '') + h.steps(steps) + (ctx.notice ? h.tip('What to notice', B(ctx.notice)) : '') + `</article>`;
   }
   window.dvcGo = (btn, d) => { const root = btn.closest('.dvc'), t = root.querySelector('.dvc-track'), n = t.children.length, w = t.children[0].offsetWidth, i = Math.round(t.scrollLeft / w);
     const j = Math.max(0, Math.min(n - 1, i + d)); t.scrollTo({ left: j * w, behavior: 'smooth' }); };

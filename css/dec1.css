@@ -245,18 +245,6 @@
 #main .dvc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;margin:0 -2px;padding:0 2px 4px}
 #main .dvc-track::-webkit-scrollbar{display:none}
 #main .dvc-card{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box;padding:0 2px}
-#main .dvc-card>*{}
-#main .dvc-pic{margin:0;border-radius:20px 20px 0 0;overflow:hidden;background:#eef2e7;aspect-ratio:4/3}
-#main .dvc-pic img,#main .dvc-pic svg{width:100%;height:100%;object-fit:cover;display:block}
-#main .dvc-body{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-top:0;border-radius:0 0 20px 20px;padding:16px 16px 18px;min-height:250px;box-sizing:border-box}
-#main .dvc-kicker{margin:0 0 4px;font-size:12.5px;font-weight:650;color:#4f6b3a}
-#main .dvc-body h2{margin:0 0 6px;font-size:22px;line-height:1.2}
-#main .dvc-how{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--ink-2,#4e4a58)}
-#main .dvc-learn{background:#e8efdf;border-radius:14px;padding:12px 14px}
-#main .dvc-learn b{display:block;font-size:14px;color:#4f6b3a;margin-bottom:2px}
-#main .dvc-learn p{margin:0;font-size:14.5px;line-height:1.45;color:#3d3a45}
-#main .dvc-notice{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--ink-2,#5c5866)}
-#main .dvc-notice b{color:var(--ink,#2b2732)}
 #main .dvc-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
 #main .dvc-nav button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:650;display:flex;align-items:center;gap:6px;white-space:nowrap}
 #main .dvc-prev{background:var(--card,#fffdf9);border:1px solid var(--line,#e2e5da)!important;color:#4f6b3a}
@@ -273,3 +261,8 @@
 #main .dvc .dvc-dots i{width:5px;height:5px;flex:none}
 #main .dvc .dvc-dots i.is-on{width:12px}
 #main .dvc .dvc-track{margin:0;padding:0 0 4px}#main .dvc .dvc-card{padding:0}
+#main .dvc .dvc-track{align-items:flex-start}#main .dvc .dvc-card{padding:0 1px}
+#main .dvc .dvc-count,#main .dvc .dvc-top .dvc-all,#main .dvc .dvc-nav .dvc-prev{color:#625084}
+#main .dvc .dvc-nav .dvc-prev{border-color:#e5e0fc}
+#main .dvc .dvc-nav .dvc-next{background:#625084}
+#main .dvc .dvc-dots i{background:#ddd7f3}#main .dvc .dvc-dots i.is-on{background:#625084}
