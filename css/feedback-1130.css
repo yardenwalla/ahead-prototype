@@ -809,3 +809,10 @@
 #main .fb-rp-fx em{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:13px;font-weight:600;color:#6b4256;background:#fbeef3;border-radius:999px;padding:4px 10px}
 #main .fb-rp-fx svg{width:14px;height:14px;color:#9b4766}
 #main .fb-rp-steps i{margin-top:0}
+/* Every recipe's ingredients sit in one row of the same tiles as the pancakes; a fourth scrolls into view. */
+#main .fb-rp-ing{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 16px) / 3);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px}
+#main .fb-rp-ing::-webkit-scrollbar{display:none}
+#main .fb-rp-ing>div{scroll-snap-align:start}
+#main li.fb-rp-pre{align-items:center;gap:10px;padding:12px 0;font-size:15px;font-weight:600;color:#6b4256}
+#main li.fb-rp-pre svg{width:22px;height:22px;flex:none;color:#9b4766;margin:0 2px}
+#main .fb-rp-ing{grid-auto-columns:calc((100% - 16px) / var(--c,3))}

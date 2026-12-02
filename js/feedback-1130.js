@@ -19,7 +19,7 @@
   const plainHead = (eyebrow, title, lead) => `<header class="fb-plain">${eyebrow ? `<p class="fb-eb">${F(eyebrow)}</p>` : ''}<h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</header>`;
   const page = (top, body, cls) => `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page ${cls || ''}" data-overview="${FCAT}" data-ss="1" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}${top}<div class="care-tpl is-howto">${body}</div></div>`;
   const h2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
-  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=9" alt="${esc(alt || '')}" loading="lazy">`;
+  const img = (src, alt) => `<img src="assets/feeding/${src}.jpg?v=10" alt="${esc(alt || '')}" loading="lazy">`;
   const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></svg>';
   const callout = (t, x) => `<section class="fd-callout"><span>${SPARK}</span><div><b>${F(t)}</b><p>${F(x)}</p></div></section>`;
   // Photo on the left, words on the right: the same card as "Peanut, the safe way".
@@ -542,8 +542,8 @@
     { id: 'cottagepie', m: 'm', al: ['dairy'], uses: ['beef', 'carrot', 'potato', 'lentils'], n: 'Mini cottage pie', pic: 'rc-cottagepie', from: 9, time: '40 min', makes: 'Serves the family',
       why: 'Iron-rich and soft all the way through. Lentils work instead of beef.',
       need: ['½ lb ground beef, or 1 cup cooked lentils', '1 carrot, finely diced', '2 potatoes, boiled and mashed with a little milk', '2 tablespoons no-salt tomato sauce'],
-      pics: ['rs-cottagepie-1', 'rs-cottagepie-2', 'rc-cottagepie'],
-      how: ['Heat the oven to 400°F. Cook the beef in fine crumbles until no pink is left (160°F if you have a thermometer). Add the carrot, tomato sauce and a splash of water, and simmer 10 minutes.', 'Spoon into a dish and top with the mashed potato. Bake at 400°F for 15 minutes.', 'Cool, and serve by the spoonful.'],
+      pics: ['rs-cottagepie-0', 'rs-cottagepie-1', 'rs-cottagepie-2', 'rc-cottagepie'],
+      how: ['Heat the oven to 400°F. Cook the beef in fine crumbles until no pink is left (160°F if you have a thermometer).', 'Add the carrot, tomato sauce and a splash of water. Simmer for 10 minutes.', 'Spoon into a dish and top with the mashed potato. Bake at 400°F for 15 minutes.', 'Cool, and serve by the spoonful.'],
       serve: 'Spoonfuls at 9 months, or let {o} scoop with {p} hands.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'muffins', m: 's', al: ['tree nuts', 'egg'], uses: ['banana', 'nutbutter', 'oatmeal'], n: 'Banana almond muffins', pic: 'rc-muffins', from: 6, time: '30 min', makes: 'Makes 12 mini',
       why: 'Sweet from the banana alone, and a way to keep tree nuts in.',
@@ -568,18 +568,18 @@
     oats: { ing: ['oats|2 tablespoons quick oats', 'water|¼ cup water|or the milk {s} already drinks', 'peanutbutter|1 teaspoon smooth peanut butter'], t: ['Cook the oats', 'Stir in the peanut butter', 'Cool and thin'], use: [[0, 1], [2], []] },
     yogurt: { ing: ['yogurt|3 tablespoons plain whole-milk yogurt', 'berries|A few ripe strawberries or raspberries'], t: ['Mash the berries', 'Swirl into the yogurt', 'Preload a spoon'], use: [[1], [0], []] },
     beans: { ing: ['beans|2 tablespoons black beans|low-sodium canned, rinsed', 'avocado|¼ ripe avocado', 'bread|1 slice of bread|lightly toasted'], t: ['Mash beans and avocado', 'Spread on the toast', 'Cut into strips'], use: [[0, 1], [2], []] },
-    salmon: { ing: ['salmon|1 small salmon fillet|skinless, cooked and flaked, bones out (leftovers work)', 'potato|1 medium potato|boiled and mashed', 'egg|1 egg'], t: ['Mix it together', 'Shape and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
+    salmon: { ing: ['salmon|1 small salmon fillet|cooked, flaked, bones out', 'potato|1 medium potato|boiled and mashed', 'egg|1 egg'], t: ['Mix it together', 'Shape and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
     meatballs: { ing: ['beef|½ lb ground beef', 'zucchini|½ cup grated zucchini|squeezed dry', 'egg|1 egg', 'oats|2 tablespoons quick oats'], t: ['Mix with your hands', 'Roll and bake', 'Cool and squash'], use: [[0, 1, 2, 3], [], []] },
     pasta: { ing: ['pasta|½ cup small pasta shapes', 'carrot|¼ cup steamed carrot or squash', 'tomatosauce|2 tablespoons plain tomato sauce|no added salt'], t: ['Cook the pasta soft', 'Blend the sauce', 'Stir it together'], use: [[0], [1, 2], []] },
-    oatfingers: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'milk|¾ cup milk|breast milk, formula, or whole milk for baking'], t: ['Mix the batter', 'Press and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
+    oatfingers: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'milk|¾ cup milk|breast milk, formula or whole'], t: ['Mix the batter', 'Press and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
     eggybread: { ing: ['egg|1 egg', 'milk|2 tablespoons milk', 'bread|1 slice of bread'], t: ['Whisk egg and milk', 'Soak and cook', 'Cool and cut'], use: [[0, 1], [2], []] },
     tofuscramble: { ing: ['tofu|¼ block firm tofu', 'spinach|A handful of spinach|finely chopped', 'oil|1 teaspoon olive oil'], t: ['Crumble the tofu', 'Cook with the spinach', 'Cool and serve'], use: [[0], [1, 2], []] },
-    eggbites: { ing: ['egg|4 eggs', 'broccoli|½ cup steamed broccoli|finely chopped', 'cheese|¼ cup shredded cheese|low-salt, like Swiss or mozzarella'], t: ['Mix the eggs', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2], [], []] },
+    eggbites: { ing: ['egg|4 eggs', 'broccoli|½ cup steamed broccoli|finely chopped', 'cheese|¼ cup shredded cheese|low-salt, like Swiss'], t: ['Mix the eggs', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2], [], []] },
     fritters: { ing: ['zucchini|1 small zucchini|grated and squeezed dry', 'peas|½ cup peas|cooked and mashed', 'egg|1 egg', 'flour|¼ cup flour'], t: ['Mix the batter', 'Cook the fritters', 'Cool and cut'], use: [[0, 1, 2, 3], [], []] },
     shrimprice: { ing: ['rice|1 cup cooked rice', 'shrimp|4 cooked shrimp|minced finely', 'peas|¼ cup peas and diced carrot|cooked soft', 'egg|1 egg'], t: ['Warm the rice, scramble the egg', 'Stir in the shrimp', 'Cool and clump'], use: [[0, 2, 3], [1], []] },
     chili: { ing: ['beans|1 can black or kidney beans|low-sodium, rinsed', 'tomatoes|1 can diced tomatoes|no salt added', 'sweetpotato|1 small sweet potato|diced', 'paprika|½ teaspoon mild paprika or cumin'], t: ['Simmer it all', 'Take out {p} portion', 'Mash {p} portion'], use: [[0, 1, 2, 3], [], []] },
     stew: { ing: ['chicken|1 lb boneless chicken thighs', 'carrot|2 carrots|chopped', 'potato|2 potatoes|chopped', 'broth|1 cup water or broth|no salt added'], t: ['Slow-cook it', 'Take out {p} portion', 'Mash or cut small'], use: [[0, 1, 2, 3], [], []] },
-    cottagepie: { ing: ['beef|½ lb ground beef|or 1 cup cooked lentils', 'carrot|1 carrot|finely diced', 'potato|2 potatoes|boiled and mashed with a little milk', 'tomatosauce|2 tablespoons tomato sauce|no salt added'], t: ['Cook the filling', 'Top and bake', 'Cool and serve'], use: [[0, 1, 3], [2], []] },
+    cottagepie: { ing: ['beef|½ lb ground beef|or 1 cup cooked lentils', 'carrot|1 carrot|finely diced', 'potato|2 potatoes|mashed with a little milk', 'tomatosauce|2 tablespoons tomato sauce|no salt added'], t: ['Brown the beef', 'Add the veg and simmer', 'Top and bake', 'Cool and serve'], use: [[0], [1, 3], [2], []] },
     muffins: { ing: ['banana|2 ripe bananas', 'egg|1 egg', 'almondbutter|2 tablespoons smooth almond butter', 'oats|1 cup quick oats'], t: ['Mix the batter', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2, 3], [], []] },
     tahinibites: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'tahini|1 tablespoon tahini', 'applesauce|¼ cup applesauce|unsweetened'], t: ['Mix it together', 'Shape and bake', 'Cool and serve'], use: [[0, 1, 2, 3], [], []] }
   };
@@ -678,10 +678,12 @@
     return page(`<header class="fb-rp-head"><figure>${img(r.pic, r.n)}</figure><h1>${F(r.n)}</h1><p class="fb-rp-meta"><span class="fb-rp-mrow"><span class="fb-rp-mi">${I.clock}${F(r.time)}</span><span class="fb-rp-mi">${I.fork}${F(r.makes)}</span>${/freezer/i.test(r.keep) ? `<span class="fb-rp-mi">${I.snow}${F('Freezes well')}</span>` : ''}</span></p></header>`,
       `<section class="fb-rp-serve"><span class="fb-rp-sph"><img src="assets/feeding/rv-${r.id}.jpg?v=1" alt="" loading="lazy"></span><div><b>${F(forLine)}</b><p>${F(serveFor(r, m))}</p></div></section>`
       + (al ? `<p class="fb-rp-al">${I.drop}<span>${F(al)}</span></p>` : '')
-      + h2('Ingredients') + `<div class="fb-rp-ing" style="--n:${ing.length === 4 || ing.length < 3 ? 2 : 3}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
+      + h2('Ingredients') + `<div class="fb-rp-ing" style="--c:${ing.length > 3 ? 3.3 : 3}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
       // Dec 1 (Yarden): the full instruction for every step, so the page works without Cook with me.
       + `<div class="fb-rp-sh">${h2('Steps')}<button class="fb-rp-cookpill" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button></div>`
-      + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${String(t).split(/(?<=\.)\s+(?=[A-Z])/).map(x => `<span class="fb-rp-l">${F(x)}</span>`).join('')}</span></li>`).join('')}</ol>`
+      // Heating the oven is said once, above the steps, so the first step reads as short as the others.
+      + (() => { const pre = /^Heat the oven to (\d+°F)\.\s*/.exec(r.how[0]); const how = pre ? [r.how[0].slice(pre[0].length)].concat(r.how.slice(1)) : r.how;
+          return `<ol class="fb-rp-steps">${pre ? `<li class="fb-rp-pre">${I.oven}<span>${F('Heat the oven to ' + pre[1] + ' first.')}</span></li>` : ''}${how.map((t, i) => `<li><i>${i + 1}</i><span>${String(t).split(/(?<=\.)\s+(?=[A-Z])/).map(x => `<span class="fb-rp-l">${F(x)}</span>`).join('')}</span></li>`).join('')}</ol>`; })()
       + `<p class="fb-rp-store">${I.box}<span><b>${F('Store:')}</b> ${keep.map(F).join(' · ')}</span></p>`, 'fb-recipe fb-rp');
   }
   // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
