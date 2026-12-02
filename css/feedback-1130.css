@@ -83,10 +83,6 @@
 .st-player{-webkit-touch-callout:none;touch-action:none}
 .st-player.is-paused .st-bars{opacity:.45;transition:opacity .2s}
 /* Childcare care card: a typical day */
-#main .cc-day{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
-#main .cc-day-row{display:grid;grid-template-columns:132px 1fr 32px;gap:8px;align-items:center}
-#main .cc-day-row input{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:8px 8px;border:1px solid #e4ddd6;border-radius:12px;background:#fff;font:inherit;font-size:15px}
-#main .cc-day-x{min-height:36px;width:36px;border-radius:50%;color:#8a838b;font-size:20px}
 #main .care-see.care-rashgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#main .care-see.care-rashgrid img{object-fit:cover}
 /* Nov 30, round 2 (Yarden's inspiration): the food guide with a plain header, search, and bigger serving photos */
 #main .fb-plain{margin:6px 2px 16px}
@@ -221,26 +217,6 @@
 #main .fb-rc-steps b{font-weight:550;font-size:15.5px;line-height:1.4}#main ol.fb-rc-steps li{grid-template-columns:38% 1fr}
 #main ol.fb-steps3.fb-rc-steps b{font-weight:500;font-size:15.5px;line-height:1.45;color:#2b2733}
 /* Care card: A typical day on its own page (Nov 30, from Yarden's mockup, in Childcare's own look) */
-#main .cc-opt{font-style:normal;font-size:12px;font-weight:650;color:#6b5a0e;background:#fcf3cf;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
-#main .cc-rt{padding:4px 14px;margin:0 0 12px}
-#main .cc-rt-r{display:flex;align-items:center;gap:6px;border-top:1px solid #efe9da}
-#main .cc-rt-r:first-child{border-top:0}
-#main .cc-rt-main{all:unset;box-sizing:border-box;flex:1;display:grid;grid-template-columns:38px 76px 1fr;gap:10px;align-items:center;padding:11px 0;cursor:pointer}
-#main .cc-rt-ic{width:38px;height:38px;border-radius:12px;background:#fcf3cf;display:grid;place-items:center}
-#main .cc-rt-ic svg{width:22px;height:22px}
-#main .cc-rt-main b{font-size:15.5px;color:#2f2b1c;font-weight:700}
-#main .cc-rt-main span:last-child{font-size:15px;color:#2f2b1c;line-height:1.35}
-#main .cc-rt-add{display:block;margin:4px auto 16px;padding:10px 20px;border-radius:999px;border:1.5px solid #e8dfc2;background:#fffdf6;color:#6b5a0e;font-weight:650;font-size:15px}
-#main .cc-dayform{padding:16px;margin:0 0 14px;border-color:#f0d872}
-#main .cc-dayform-h{display:block;font-size:16px;color:#2f2b1c;margin-bottom:8px}
-#main .cc-dayform .cc-field input{width:100%;box-sizing:border-box}
-#main .cc-dayform .cc-q-label{margin-top:12px}
-#main .cc-dayform-b{display:flex;align-items:center;gap:16px;margin-top:14px}
-#main .cc-dayform-b .hub-button{margin:0;flex:none;min-width:120px}
-#main .cc-csec-head b .cc-opt{display:inline-block;width:auto}
-#main .cc-dayform-b .hub-button{flex:1;min-width:0;margin:0!important}
-#main .cc-dayform-b .hub-link{flex:none;margin:0;padding:10px 6px;color:#6b5a0e;font-weight:650}
-#main .cc-preview{background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
 /* Trip packing list: each group folds, with its count under the name */
 #main .oa-tripg summary b small{display:block;font-size:13px;font-weight:500;color:#8a7a70;margin-top:1px}
 #main .oa-tripg{margin:0 0 10px}
@@ -280,10 +256,6 @@
 #main .oa-thead > div{max-width:58%}
 #main .oa-thead h1{font-size:25px!important;line-height:1.1!important}
 #main .oa-thead-img{width:44%!important}
-#main .cc-csec .cc-q p.cc-q-label{display:flex!important;align-items:center;gap:10px;margin:0 0 10px!important;font-size:15.5px!important;font-weight:700!important;color:#2f2b1c!important;text-transform:none!important;letter-spacing:0!important}
-#main .cc-csec .cc-q .cc-q-ic{display:grid!important;flex:none;width:30px!important;height:30px!important;border-radius:50%;background:#fcf3cf;place-items:center;padding:5px!important;box-sizing:border-box}
-#main .cc-csec .cc-q .cc-chips{display:grid!important;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))!important;gap:8px!important}
-#main .cc-csec .cc-q .cc-chip{display:flex!important;align-items:center;justify-content:center;text-align:center;margin:0!important;min-width:0;padding:9px 6px!important;white-space:normal;line-height:1.2;font-size:14.5px}
 #main .oa-thead .oa3-head-ic{display:none!important}
 #main .oa-thead > div{max-width:none!important;padding-right:128px;box-sizing:border-box}
 #main .oa-thead h1{font-size:23px!important;white-space:nowrap}
@@ -571,16 +543,6 @@
 #main .oa-tlist .oa-th2 button.oa-tedit{grid-row:1;grid-column:3;align-self:center;background:none;padding:6px 2px;font-size:14px;color:#8a4b2c;text-decoration:underline;text-underline-offset:3px}
 #main .oa-tlist .oa-th2 button.oa-tedit svg{display:none}
 /* Dec 1 (Yarden): care card must-haves first; preview only once they're in */
-#main .cc-req{border:1.5px solid #e8d7a8}
-#main .cc-req-head{display:flex;align-items:center;gap:12px;padding:16px 16px 4px}
-#main .cc-req-head > span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fdf3d6}
-#main .cc-req-head > span svg{width:24px;height:24px}
-#main .cc-req-head > div{flex:1;min-width:0}
-#main .cc-req-head b{display:block;font-size:17px;color:#2b2733}
-#main .cc-req-head small{display:block;font-size:13.5px;color:#6b6472;margin-top:2px;line-height:1.35}
-#main .cc-req-head em{flex:none;font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fdf3d6;color:#7a5a12}
-#main .cc-req-head em.is-done{background:#e6f1e1;color:#3f6a2a}
-#main .cc-next2.is-off,#main .cc-next2:disabled{opacity:.45;cursor:not-allowed}
 
 /* ===== Dec 1 · Little meals, the recipe page and Cook with me (Yarden's 3-screen mockup) ===== */
 #main .fb-lm-head{margin:6px 2px 14px}
@@ -705,69 +667,6 @@
 #main button.fb-ck-up .fb-ck-uph{width:76px}
 
 /* ===== Dec 1 · Care card form (Yarden's mockup): the essentials card, helpful rows with photos, Preview ===== */
-#main .cc-h2b{font-size:23px!important;margin:22px 2px 2px!important}
-#main [data-cc-page="card"] .cc-h2sub{margin:0 2px 12px;font-size:14.5px;color:#6d6650}
-#main .cc-ess{padding:2px 14px!important;margin:0 0 6px}
-#main .cc-er{display:grid;grid-template-columns:34px 1fr 24px;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(60,50,20,.08)}
-#main .cc-er:last-child{border-bottom:0}
-#main .cc-er[role=button]{cursor:pointer}
-#main .cc-er-ic{width:34px;height:34px;display:grid;place-items:center;margin-top:1px}
-#main .cc-er-ic svg{width:28px;height:28px}
-#main .cc-er-main{min-width:0}
-#main .cc-er-main>b{display:block;font-size:16px;font-weight:700;color:#2f2b1c;margin:5px 0 8px}
-#main .cc-er[role=button] .cc-er-main>b{margin-bottom:3px}
-#main .cc-er-main>small{display:block;font-size:15px;color:#7a7158}
-#main .cc-er-main>small.is-set{color:#2f2b1c}
-#main .cc-er-end{display:grid;place-items:center;width:24px;height:24px;margin-top:6px;color:#2f2b1c}
-#main .cc-er[role=button] .cc-er-end{margin-top:14px}
-#main .cc-er-end .cc-chev{width:20px;height:20px}
-#main .cc-ok{width:22px;height:22px;display:none}
-#main .cc-ok circle{fill:#e3efd9}
-#main .cc-ok path{fill:none;stroke:#3f6b2a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#main .is-done>.cc-er-end .cc-ok{display:block}
-#main .is-done>.cc-er-end .cc-chev{display:none}
-#main .cc-pills{display:grid;gap:8px}
-#main .cc-pills-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-#main .cc-pills-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#main .cc-pills-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-#main .cc-pills-1{grid-template-columns:auto;justify-content:start;margin-top:8px}
-#main .cc-pill{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #ddd3bd inset;font-size:14.5px;color:#2f2b1c;white-space:nowrap}
-#main .cc-pill.is-on{background:#6b5a0e;color:#fff;box-shadow:none;font-weight:650}
-#main .cc-er-in{box-sizing:border-box;width:100%;margin:2px 0 0;padding:11px 14px;border-radius:12px;border:1px solid #ddd3bd;background:#fff;font:inherit;font-size:16px;color:#2f2b1c}
-#main .cc-er-in2{margin-top:8px}
-#main .cc-er .cc-pills+.cc-er-in{margin-top:10px}
-#main .cc-hr{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:60px 1fr 24px;gap:14px;align-items:center;padding:10px 14px 10px 10px;margin:0 0 10px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(60,50,20,.08) inset}
-#main .cc-hr-ph{width:60px;height:60px;border-radius:14px;overflow:hidden;background:#f7f1e8}
-#main .cc-hr-ph img{width:100%;height:100%;object-fit:cover;display:block}
-#main .cc-hr-tx b{display:block;font-size:16px;font-weight:700;color:#2f2b1c}
-#main .cc-hr-tx small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:#7a7158}
-#main .cc-hr.is-done .cc-hr-tx small{color:#2f2b1c}
-#main .cc-hr .cc-er-end{margin:0}
-#main .cc-always2{margin:4px 2px 0;font-size:14px;color:#7a7158}
-#main [data-cc-page="card"] .hub-button.cc-next2{border-radius:999px!important;min-height:54px;font-size:17px}
-#main [data-cc-page="card"] .hub-button.cc-next2.is-off{background:#c9bf98!important;opacity:1}
-#main .cc-ready{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 4px;font-size:14.5px;color:#6d6650;text-align:center}
-#main .cc-ready.is-ready{color:#2f2b1c;font-size:15.5px}
-#main .cc-ready .cc-ok{display:block;width:24px;height:24px}
-#main .cc-pills{display:flex!important;flex-wrap:wrap;gap:8px}
-#main .cc-pill{padding:8px 15px;flex:none}
-#main .cc-pills-n .cc-pill{min-width:48px}
-#main .cc-pills-2 .cc-pill{min-width:96px}
-#main .cc-ess{padding:2px 12px!important}
-#main .cc-er{grid-template-columns:28px 1fr 22px;gap:10px}
-#main .cc-er-ic{width:28px}
-#main .cc-er-ic svg{width:26px;height:26px}
-#main .cc-pill{padding:7px 13px!important;font-size:14px!important;font-weight:500!important;color:#2f2b1c!important;line-height:1.2!important;min-height:0!important}
-#main .cc-pill.is-on{color:#fff!important;font-weight:650!important}
-#main .cc-pvhead{margin:8px 2px 16px}
-#main .cc-pvhead h1{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.4px;color:#2f2b1c}
-#main .cc-pvhead p{margin:6px 0 0;font-size:16px;color:#6d6650}
-#main .cc-send{display:flex!important;align-items:center;justify-content:center;gap:12px}
-#main .cc-send svg{width:22px;height:22px}
-#main .cc-er{grid-template-columns:28px 1fr;position:relative}
-#main .cc-er>.cc-er-end{position:absolute;right:0;top:15px;margin:0}
-#main .cc-er[role=button]>.cc-er-end{top:50%;transform:translateY(-50%);margin:0}
-#main .cc-er-main>b,#main .cc-er-main>small{padding-right:30px}
 /* Dec 1 (Yarden): titled steps, Cook with me beside Steps, tags and a Store line; a two-line Next */
 #main .fb-rp-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:2px 0 16px;font-size:14.5px;color:#3d3744}
 #main .fb-rp-tags span{display:inline-flex;align-items:center;gap:7px}
