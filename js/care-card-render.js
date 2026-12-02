@@ -54,8 +54,14 @@ window.aheadCareCard = function (d, inApp) {
   if (d.doc && (d.doc[0] || d.doc[1])) backups.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1], d.doc[0] ? 'Pediatrician' : '']);
   const parName = d.par && d.par[0] ? esc(d.par[0]) : '', parPh = d.par && d.par[1];
   const alg = d.allergy && !/^none/i.test(d.allergy) ? esc(d.allergy) : '';
-  const score = [d.milk, hrs || d.often || d.oz, sol, d.likes, d.naps, (d.times || []).length, d.bed, (d.dress || []).length, (d.asleep || []).length, comf.length, alg, backups.length, (d.day || []).length].filter(Boolean).length;
-  const tier = score <= 3 ? 'min' : score <= 7 ? 'typ' : 'det';
+  if (parName && !parPh) backups.unshift([d.par[0], '', 'Parent']);
+  // Dec 1 (Yarden: "not all the information I added is showing"): the shape is picked from WHICH things were filled
+  // in, so a smaller shape is only used when it can show every one of them. Anything more goes to Detailed.
+  const has = { milk: !!d.milk, hrs: !!(hrs || d.often), oz: !!d.oz, sol: !!sol, likes: !!(sol && d.likes), naps: !!d.naps, times: !!(d.times || []).length, bed: !!d.bed, dress: !!(d.dress || []).length, asleep: !!(d.asleep || []).length, comf: !!comf.length };
+  const core = Object.keys(has).filter(k => has[k]);
+  const fits = ok => core.every(k => ok.includes(k));
+  const tier = fits(['milk', 'hrs', 'naps', 'comf']) && core.length <= 3 && !backups.length && !(d.day || []).length ? 'min'
+    : fits(['milk', 'hrs', 'oz', 'naps', 'bed', 'comf']) && !(has.hrs && has.oz) ? 'typ' : 'det';
   const napsTxt = d.naps ? `${esc(d.naps)} a day` : '';
   const bedTxt = d.bed ? esc(nb(String(d.bed).replace(/:00 /, ' '))) : '';
   const col = (label, big, sub) => `<div class="col"><small>${label}</small><b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
@@ -65,6 +71,7 @@ window.aheadCareCard = function (d, inApp) {
   if (tier !== 'det') h += `<p class="welcome w-${tier}">${tier === 'min' ? `Thanks for taking care of <span style="white-space:nowrap">${n}! <span aria-hidden="true">💛</span></span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}</p>`;
   if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'my parent'}</span><em>${esc(parPh)}</em></a>`;
   if (parPh || backups.some(x => x[1])) h += `<p class="e911s">In an emergency, call 911 first.</p>`;
+  if (!alg && d.allergy) h += `<p class="algnone">${svg('shield')}No known allergies or medicines</p>`;
   if (alg) h += `<section class="algp"><span class="al-ic">!</span><p><b>${alg}</b> · Check with ${parName || 'us'} before new foods.</p></section>`;
 
   if (tier === 'min') {
@@ -81,7 +88,7 @@ window.aheadCareCard = function (d, inApp) {
     const frows = tier === 'det' ? line('heart', 'Likes', sol && d.likes ? esc(d.likes) : '') : '';
     if (fcols.some(Boolean) || frows) h += `<section class="cd2 is-feed">${tier === 'det' && sol ? `<img class="acc-art" src="${A}bowl.png?v=3" alt="">` : ''}<header>${svg(d.milk === 'Breast milk' ? 'nurse' : 'bottle')}<b>Feeding</b></header>${cols(fcols)}${frows}</section>`;
     // Sleep
-    const scols = [napsTxt && col('Naps', napsTxt), bedTxt && col('Bedtime', bedTxt), tier === 'det' && (d.dress || []).length && col('Sleeps in', esc(d.dress[0]))];
+    const scols = [napsTxt && col('Naps', napsTxt), bedTxt && col('Bedtime', bedTxt), tier === 'det' && (d.dress || []).length && col('Sleeps in', esc(d.dress[0]), d.dress.length > 1 ? esc(d.dress.slice(1).join(', ')) : '')];
     const srows = tier === 'det' ? line('bed', 'Nap times', (d.times || []).length ? d.times.map(t => esc(nb(t))).join(', ') : '') + line('moon', 'Settles with', (d.asleep || []).length ? esc(d.asleep.join(' and ').toLowerCase()) : '') + line('heart', 'Calms with', comf.length ? esc(sentence(comf)) : '') : '';
     if (scols.some(Boolean) || srows) h += `<section class="cd2 is-sleep"><span class="stars" aria-hidden="true">✦ ✦</span><header>${svg('moon')}<b>Sleep</b></header>${cols(scols)}${srows}</section>`;
     if (tier === 'typ' && comf.length) h += `<section class="cd2 is-comf"><img class="acc-art" src="${A}rainbow.png?v=3" alt=""><header>${svg('heart')}<b>Comforts</b></header><p class="cd-p">${esc(cap(comf.join(', ')))}</p></section>`;
@@ -349,4 +356,7 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .mts.n1 .mt{grid-template-columns:56px 1fr;padding:12px 16px}
 :is(#main,body) .acc2 .mts.n1 .mt img{height:58px;max-width:56px}
 :is(#main,body) .acc2 .welcome.w-min{font-size:24px!important}
+:is(#main,body) .acc2 .algnone{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:14px;color:var(--soft)}
+:is(#main,body) .acc2 .algnone svg{width:18px;height:18px;color:#5f7330}
+:is(#main,body) .acc2 .deco{width:64%!important;height:auto!important;object-fit:contain!important;margin:6px 0 -2px 0!important;border-radius:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);mask-composite:intersect}
 </style>`;
