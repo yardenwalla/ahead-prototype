@@ -38,7 +38,7 @@ window.aheadCareCard = function (d, inApp) {
   // and how old the baby is. Big facts with small labels, one-line rows for comfort and contacts, and allergies up top.
   // Two soft peach leaves side by side, both tilted up to the right (Yarden's mockup).
   const leaves = '<svg class="leaves" viewBox="0 0 66 58" aria-hidden="true"><path d="M3 37C5 19 21 6 41 5C39 24 23 35 3 37Z" fill="#f8c4a7"/><path d="M21 56C24 36 41 19 64 13C61 36 44 52 21 56Z" fill="#f8c4a7"/></svg>';
-  let h = `<header class="hero">${leaves}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
+  let h = `<header class="hero"><div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
 
   // Dec 1 (Yarden: "make sure each one ends up with a nice looking card"): one layout that adapts to what was filled in,
   // instead of three fixed shapes that jumped around. Each section picks the form that suits how much it holds:
@@ -73,28 +73,40 @@ window.aheadCareCard = function (d, inApp) {
   const facts = xs => { xs = xs.filter(Boolean); return !xs.length ? '' : xs.length === 1 ? `<div class="solo">${xs[0]}</div>` : `<div class="cols n${xs.length}">${xs.join('')}</div>`; };
   const line = (k, label, v) => v ? `<div class="ln2">${svg(k)}<p><b>${label}:</b> ${v}</p></div>` : '';
 
-  h += `<p class="welcome w-min">Thanks for taking care of <span style="white-space:nowrap">${n}! <span aria-hidden="true">💛</span></span>${parName && !parPh ? `<small class="sig">From ${parName}</small>` : ''}</p>`;
-  if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'us'}</span><em>${esc(parPh)}</em></a>`;
-  if (parPh || backups.some(x => x[1])) h += `<p class="e911s">In an emergency, call 911 first.</p>`;
-  if (alg) h += `<section class="algp"><span class="al-ic">!</span><p>${/^Yes, please ask/i.test(d.allergy) ? `<b>Has an allergy</b> · Ask ${parName || 'us'} before giving anything new.` : `<b>${alg}</b> · Check with ${parName || 'us'} before new foods.`}</p></section>`;
-  else if (d.allergy) h += `<section class="tx is-alg0"><span class="tx-ic">${svg('shield')}</span><div><b>Allergies or medicines</b><p>None known</p></div></section>`;
-
-  // Dec 2 (Yarden's care card mockup): every section is the same soft tile. A colored icon, the title, then what to know,
-  // one short line each. Nothing is filled in for the family; empty sections don't show.
-  const tx = (cls, icon, title, lines) => { lines = lines.filter(Boolean); return lines.length ? `<section class="tx ${cls}"><span class="tx-ic">${svg(icon)}</span><div><b>${title}</b>${lines.map(l => `<p>${l}</p>`).join('')}</div></section>` : ''; };
-  h += tx('is-feed', 'bottle', 'Feeding', [milkName && cap(milkName), [oftenTxt && cap(oftenTxt), d.oz && `${esc(d.oz)} a bottle`].filter(Boolean).join(' · '), sol && `Solids: ${esc(String(sol).toLowerCase())}`, likes && `Likes ${likes}`]);
-  h += tx('is-sleep', 'moon', 'Sleep', [napsTxt, times.length && `Naps at ${times.join(', ')}`, bedTxt && `Bedtime ${bedTxt}`, asleep.length && `Settles with ${sentence(asleep)}`, dress.length && `Sleeps in ${dress.join(' and ').toLowerCase().replace(/^sleep sack/, 'a sleep sack')}`]);
-  if (comf.length) h += tx('is-comf', 'heart', 'What helps', [`${esc(cap(sentence(comf)))}.`]);
-  const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
-  if ((d.day || []).length) h += tx('is-day', 'clock', 'Daily routine', d.day.map(([t, w]) => `<em>${big(t)}</em> ${esc(w || '')}`));
-  if (backups.length) h += tx('is-call', 'nurse', parPh ? 'Other people to call' : 'Who to call', backups.map(([nm, ph, role]) => `${esc(nm)}${role ? ` (${role})` : ''}${ph ? ` · <a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}`));
-
-  // Safe sleep, every time: short, the two things a caregiver must not miss.
-  h += `<section class="safe safe2"><div class="safe-t">${svg('bed')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></div><img class="safe-bun" src="${A}bunny.jpg?v=1" alt=""></section>`;
-  // Dec 1 (Yarden): the bunny is the bookend on every card, after safe sleep.
-  // Dec 1 (Yarden): nothing under safe sleep but one small line. 911 moves up, under the parent's number.
+  // Dec 2 (Yarden's "one adaptive design system" mockup): each part has its own weight.
+  // Contact is white with a big tappable number; allergies turn red only when there is one; Feeding (pink) and Sleep
+  // (lavender) show their key facts large; the routine is a clean list; comforts and backups are small neutral cards;
+  // safe sleep is a small lavender reminder. With only the essentials, Feeding and Sleep sit side by side with their art.
+  h += `<p class="cc3-thanks">Thanks for taking care of ${n}!</p>${parName && !parPh ? `<p class="cc3-sig">From ${parName}</p>` : ''}`;
+  if (parPh) h += `<a class="cc3-call" href="tel:${tel(parPh)}"><span class="cc3-callic">${svg('phone')}</span><span class="cc3-callt"><b>${parName ? esc(parName) : 'Parent'} · Call or text</b><em>${esc(parPh)}</em><small>In an emergency, call 911.</small></span></a>`;
+  else if (backups.some(x => x[1])) h += `<p class="cc3-911">In an emergency, call 911.</p>`;
+  if (alg) h += `<section class="cc3-alg"><span class="cc3-algic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5M12 17.3h.01"/></svg></span><span><b>${/^Yes, please ask/i.test(d.allergy) ? 'Has an allergy' : `Allergy: ${alg}`}</b><small>${/^Yes, please ask/i.test(d.allergy) ? `Ask ${parName || 'us'} before giving anything new.` : `Check with ${parName || 'us'} before new foods.`}</small></span></section>`;
+  else if (d.allergy) h += `<p class="cc3-alg0"><b>Allergies:</b> None known</p>`;
+  const DASH = c => `<svg class="cc3-dash" viewBox="0 0 30 26" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 9 3 3M13 10l2-7M18 17l8-3"/></svg>`;
+  const ART = { feed: `<span class="cc3-art"><img src="${A}bottle2.png?v=1" alt="">${DASH('#e98a5f')}</span>`, sleep: `<span class="cc3-art"><img src="${A}moon2.png?v=1" alt="">${DASH('#8a5fd6')}</span>` };
+  // Key facts (big) and the rest (label rows) for each.
+  const fStats = [d.oz && [esc(d.oz), 'per bottle'], oftenTxt && [cap(oftenTxt).replace(/(\d[^ ]* (hours?|minutes?))/, '<i class="nw">$1</i>'), '']].filter(Boolean);
+  const fRows = [fStats.length && milkName && ['Milk', cap(milkName)], sol && ['Solids', esc(cap(String(sol).toLowerCase()))], likes && ['Likes', cap(likes)]].filter(Boolean);
+  const napBig = !d.naps ? '' : noNaps ? 'No set naps' : `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}`;
+  const sStats = [napBig && [napBig, ''], bedTxt && [bedTxt, 'bedtime']].filter(Boolean);
+  const sRows = [times.length && ['Naps at', times.join(', ')], asleep.length && ['Settles with', cap(sentence(asleep))], dress.length && ['Wears', cap(dress.join(' and ').toLowerCase())]].filter(Boolean);
+  const feedSimple = !fStats.length && !fRows.length, sleepSimple = sStats.length <= 1 && !sRows.length;
+  const tile = (cls, eb, big, art) => `<section class="cc3-tile ${cls}"><small>${eb}</small><b>${big}</b>${art}</section>`;
+  const block = (cls, eb, art, stats, rows) => `<section class="cc3-blk ${cls}"><small class="cc3-eb">${eb}</small><div class="cc3-top">${art}${stats.filter(x => x[0]).map(([b, s2]) => `<div class="cc3-st"><b>${b}</b>${s2 ? `<span>${s2}</span>` : ''}</div>`).join('')}</div>${rows.length ? `<div class="cc3-rows">${rows.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>` : ''}</section>`;
+  const hasFeed = !!(milkName || fStats.length || fRows.length), hasSleep = !!(sStats.length || sRows.length);
+  if ((hasFeed ? feedSimple : true) && (hasSleep ? sleepSimple : true) && (hasFeed || hasSleep)) {
+    h += `<div class="cc3-tiles${hasFeed && hasSleep ? '' : ' one'}">${hasFeed ? tile('is-feed', 'Feeding', cap(milkName), ART.feed) : ''}${hasSleep ? tile('is-sleep', 'Sleep', napBig || (bedTxt ? `${bedTxt} bedtime` : ''), ART.sleep) : ''}</div>`;
+  } else {
+    if (hasFeed) h += block('is-feed', 'Feeding', ART.feed, fStats.length ? fStats : [[cap(milkName), '']], fRows);
+    if (hasSleep) h += block('is-sleep', 'Sleep', ART.sleep, sStats, sRows);
+  }
+  const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}${m[2] && m[2] !== '00' ? ':' + m[2] : ''} ${m[3]}` : esc(t || ''); };
+  if ((d.day || []).length) h += `<section class="cc3-card cc3-day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="cc3-dr"><b>${big(t)}</b><span>${esc(w || '')}</span></div>`).join('')}</section>`;
+  if (comf.length) h += `<section class="cc3-card cc3-mini">${svg('heart')}<div><b>Comforts</b><p>${esc(cap(sentence(comf)))}</p></div></section>`;
+  if (backups.length) h += `<section class="cc3-card cc3-mini">${svg('nurse')}<div><b>${parPh ? 'Other people to call' : 'Who to call'}</b>${backups.map(([nm, ph, role]) => `<p>${esc(nm)}${role ? ` (${role})` : ''}${ph ? ` · <a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</p>`).join('')}</div></section>`;
+  h += `<section class="cc3-safe">${svg('shield')}<div><b>Safe sleep, every time</b><p>On ${esc(P)} back, in a firm, flat, empty ${nbn ? 'crib or bassinet' : 'crib'}. No blankets, pillows or bumpers.</p></div></section>`;
   if (!inApp) h += `<p class="made">Made with <a href="https://yardenwalla.github.io/ahead-prototype/">ahead<span>.</span></a></p>`;
-  return `<div class="acc2">${h}</div>` + window.aheadCareCard.css;
+  return `<div class="acc2 cc3">${h}</div>` + window.aheadCareCard.css;
 };
 window.aheadCareCard.css = `<style>
 @font-face{font-family:'Ahead Hand';src:url('assets/fonts/caveat-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -399,4 +411,64 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .safe2 .safe-t{display:flex;gap:14px;align-items:flex-start;padding:14px 16px 0}
 :is(#main,body) .acc2 .safe2 .safe-t svg{width:28px;height:28px;color:#5d50b8}
 :is(#main,body) .acc2 .safe2 .safe-bun{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 40%;margin-top:6px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)}
+/* Dec 2: adaptive design system (Yarden's mockup) */
+:is(#main,body) .acc2.cc3{background:#fbf8f4;border-radius:28px;overflow:hidden;padding:0 14px 16px;box-shadow:0 1px 3px rgba(60,40,30,.06),0 0 0 1px rgba(60,40,30,.04)}
+:is(#main,body) .acc2.cc3 .hero{margin:0 -14px;border-radius:0;min-height:150px}
+:is(#main,body) .acc2.cc3 .hero-copy{padding:18px 0 18px 22px}
+:is(#main,body) .acc2.cc3 .acc-h1{font-size:36px}
+:is(#main,body) .acc2 .cc3-thanks{margin:16px 0 12px;text-align:center;font-size:17.5px;font-weight:750;font-style:italic;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-sig{margin:-8px 0 12px;text-align:center;font-size:13.5px;color:var(--mut)}
+:is(#main,body) .acc2 .cc3-call{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 1px 3px rgba(60,40,30,.07);text-decoration:none;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-callic{flex:none;width:44px;height:44px;border-radius:12px;background:#a7a86a;color:#fff;display:grid;place-items:center;margin-right:2px}
+:is(#main,body) .acc2 .cc3-callic svg{width:24px;height:24px;fill:#fff;stroke:#fff}
+:is(#main,body) .acc2 .cc3-callt{display:flex;flex-direction:column;padding-left:14px;border-left:1px solid #ece6dd;min-width:0}
+:is(#main,body) .acc2 .cc3-callt b{font-size:15px;font-weight:750}
+:is(#main,body) .acc2 .cc3-callt em{font-style:normal;font-size:19px;color:var(--ink);margin-top:1px}
+:is(#main,body) .acc2 .cc3-callt small{font-size:13px;color:var(--mut);margin-top:2px}
+:is(#main,body) .acc2 .cc3-911{margin:0 4px;font-size:13px;color:var(--mut)}
+:is(#main,body) .acc2 .cc3-alg{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 16px;border-radius:18px;background:#fde4e4}
+:is(#main,body) .acc2 .cc3-algic{flex:none;color:#c0302f;padding-right:14px;border-right:1px solid #f2c4c4}
+:is(#main,body) .acc2 .cc3-algic svg{width:30px;height:30px}
+:is(#main,body) .acc2 .cc3-alg b{display:block;font-size:17px;font-weight:800;color:#b3261e}
+:is(#main,body) .acc2 .cc3-alg small{display:block;font-size:13.5px;color:var(--soft);margin-top:1px}
+:is(#main,body) .acc2 .cc3-alg0{margin:12px 0 0;padding:11px 16px;border-radius:999px;background:#f3eee6;font-size:15px;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+:is(#main,body) .acc2 .cc3-tiles.one{grid-template-columns:1fr}
+:is(#main,body) .acc2 .cc3-tile{position:relative;min-height:190px;padding:14px 16px;border-radius:20px;background:var(--c3);overflow:hidden}
+:is(#main,body) .acc2 .cc3-tile small,:is(#main,body) .acc2 .cc3-eb{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c3i)}
+:is(#main,body) .acc2 .cc3-tile b{display:block;margin-top:2px;font-size:24px;font-weight:800;line-height:1.15;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-tile .cc3-art{position:absolute;right:20px;bottom:14px}
+:is(#main,body) .acc2 .cc3-tile .cc3-art img{height:96px;width:auto;display:block}
+:is(#main,body) .acc2 .cc3-dash{position:absolute;width:24px;height:22px;right:-16px;top:-8px}
+:is(#main,body) .acc2 .is-feed{--c3:#fbe6e3;--c3i:#c0504a}
+:is(#main,body) .acc2 .is-sleep{--c3:#ede8fb;--c3i:#7349c9}
+:is(#main,body) .acc2 .cc3-blk{margin-top:12px;padding:12px 16px 6px;border-radius:20px;background:var(--c3)}
+:is(#main,body) .acc2 .cc3-top{display:flex;align-items:center;padding:4px 0 10px;border-bottom:1px solid rgba(60,40,60,.08)}
+:is(#main,body) .acc2 .cc3-top .cc3-art{position:relative;flex:none;width:56px;margin-right:6px}
+:is(#main,body) .acc2 .cc3-top .cc3-art img{height:56px;width:auto;display:block;margin:0 auto}
+:is(#main,body) .acc2 .cc3-top .cc3-dash{width:18px;height:16px;right:-4px;top:-6px}
+:is(#main,body) .acc2 .cc3-st{flex:1;min-width:0;padding:0 12px;border-left:1px solid rgba(60,40,60,.1)}
+:is(#main,body) .acc2 .cc3-st b{display:block;font-size:20px;font-weight:800;line-height:1.15;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-st span{display:block;font-size:13px;color:var(--soft)}
+:is(#main,body) .acc2 .cc3-rows div{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:7px 0;border-top:1px solid rgba(60,40,60,.07);font-size:14.5px}
+:is(#main,body) .acc2 .cc3-rows div:first-child{border-top:0}
+:is(#main,body) .acc2 .cc3-rows b{font-weight:700;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-rows span{color:var(--soft)}
+:is(#main,body) .acc2 .cc3-card{margin-top:12px;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 1px 3px rgba(60,40,30,.06)}
+:is(#main,body) .acc2 .cc3-card svg{width:24px;height:24px;color:#8b8a4e}
+:is(#main,body) .acc2 .cc3-day header{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+:is(#main,body) .acc2 .cc3-card header b,:is(#main,body) .acc2 .cc3-mini div>b{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-dr{display:grid;grid-template-columns:100px 1fr;gap:8px;padding:7px 0;border-top:1px solid #f0ebe3;font-size:15px}
+:is(#main,body) .acc2 .cc3-dr:nth-of-type(1){border-top:0}
+:is(#main,body) .acc2 .cc3-dr b{font-weight:750}
+:is(#main,body) .acc2 .cc3-mini{display:flex;gap:16px;align-items:center}
+:is(#main,body) .acc2 .cc3-mini svg{flex:none;width:28px;height:28px}
+:is(#main,body) .acc2 .cc3-mini p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+:is(#main,body) .acc2 .cc3-mini a{color:var(--soft);text-decoration:none}
+:is(#main,body) .acc2 .cc3-safe{display:flex;gap:14px;align-items:center;margin-top:12px;padding:14px 16px;border-radius:18px;background:#efeafb}
+:is(#main,body) .acc2 .cc3-safe svg{flex:none;width:30px;height:30px;color:#7a62c2;padding-right:14px;border-right:1px solid #ddd4f4;box-sizing:content-box}
+:is(#main,body) .acc2 .cc3-safe b{display:block;font-size:16.5px;font-weight:800;color:var(--ink)}
+:is(#main,body) .acc2 .cc3-safe p{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--soft)}
+:is(#main,body) .acc2.cc3 .made{margin-top:16px;text-align:center}
+:is(#main,body) .acc2 .cc3-st i.nw{font-style:normal;white-space:nowrap}
 </style>`;
