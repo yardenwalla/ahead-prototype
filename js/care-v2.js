@@ -1139,14 +1139,27 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const CT_GUIDE = ['#e3f1f7', '#2a6078'];
   const ctNotes2 = n => { n = (n || []).filter(Boolean); return n.length ? `<div class="ct-notes">${n.map(([b, t]) => `<p><b>${ctSent(b)}</b> ${ctSent(t)}</p>`).join('')}</div>` : ''; };
   const ctTop = (k, ctx, t, lead, verdict) => head(k, ctx, t, lead, verdict).replace(/--area:[^;]+;--area-ink:[^"]+/, `--area:${CT_GUIDE[0]};--area-ink:${CT_GUIDE[1]}`);
-  const howtoPage = q => { const sh = val(q.show), mv = val(q.moves) || [], near = val(q.nearby) || [];
-    return `<div class="ct-page is-howto">` + ctTop(q.k, (val(q.topic) || LABEL[q.k]) + ' · How to', val(q.title), val(q.why)) + (sh ? ctPhoto2(sh) : '') + (q.routine ? ctRoutine(val(q.routine)) : '')
-      + (near.length ? ctH2('Have nearby') + ctNear(near) : '')
-      + (mv.length ? ctH2(q.movesT || 'Do it in a few steps') + `<div class="ct-stepcard">${ctSteps2(mv)}${ctNotes2((val(q.notes) || []).slice(q.safeN || 0))}</div>` : '')
+  /* Dec 1 (Yarden's "Show me how" inspiration): the how-to reads like a little lesson card. The video, where there is one,
+     waits behind a play button on the big photo (collapsed, never an open embed). What you'll need is one card with each
+     item's icon in the guide's ink on its own soft color, and the steps get bigger photos with a filled number. */
+  const SOFT = ['#e5efe2', '#fbf0d4', '#e3ecf7', '#f6e5ec', '#ece6f6', '#fde8da'];
+  const ctNeed = items => `<section class="ct-need"><h2>${F('What you’ll need')}</h2><div>${items.map((t, i) => `<span><i style="background:${SOFT[i % SOFT.length]}">${hubArt(NEAR_ICON[t] || 'heart', CAT)}</i><small>${F(t)}</small></span>`).join('')}</div></section>`;
+  const ctSteps3 = mv => `<ol class="ct-steps3">${mv.map(([th, t, sub], i) => `<li><span class="ct-th3">${/^photo:/.test(th) ? `<img src="assets/${th.slice(6)}.jpg?v=5" alt="" loading="lazy">` : `<i style="background:${SOFT[(i + 2) % SOFT.length]}">${hubArt(th, CAT)}</i>`}</span><span class="ct-tx3"><em>${i + 1}</em><b>${F(val(t))}</b>${sub ? `<small>${ctSent(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
+  const ctHero = (sh, video) => { const calls = val(sh.call) || [];
+    return `<figure class="ct-hero${video ? ' has-video' : ''}">${ctImg(sh.img, sh.alt)}${calls.length ? ctArrows(calls) : ''}${calls.map(([l, at]) => `<span class="ct-callout is-${at}">${F(l)}</span>`).join('')}`
+      + (video ? `<button class="ct-play" onclick="ctPlayHero(this,'${video[0]}')" aria-label="${F('Play video: ' + video[1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></button>`
+        + `<button class="ct-seehow" onclick="ctPlayHero(this,'${video[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.3v7.4l6-3.7Z" fill="currentColor"/></svg>${F('See how it’s done')}</button>` : '')
+      + `</figure>`; };
+  window.ctPlayHero = function (btn, id) { const fig = btn.closest('.ct-hero'); if (!fig) return;
+    fig.classList.add('is-playing'); fig.innerHTML = `<iframe class="ct-hero-frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
+  const howtoPage = q => { const sh = val(q.show), mv = val(q.moves) || [], near = val(q.nearby) || [], vid = sh && q.video ? val(q.video) : null;
+    return `<div class="ct-page is-howto">` + ctTop(q.k, (val(q.topic) || LABEL[q.k]) + ' · How to', val(q.title), val(q.why)) + (sh ? ctHero(sh, vid) : '') + (q.routine ? ctRoutine(val(q.routine)) : '')
+      + (near.length ? ctNeed(near) : '')
+      + (mv.length ? ctH2(q.movesT || 'Do it in a few steps') + `<div class="ct-stepcard is-v3">${ctSteps3(mv)}${ctNotes2((val(q.notes) || []).slice(q.safeN || 0))}</div>` : '')
       + lastsCard(val(q.lasts))
       + (q.full ? ctFull : '') + (q.link && !q.full ? `<div class="hub-list ct-rowlink">${rowK('diapers', 'Red skin under the diaper?', 'Diaper rash or yeast: see the difference', `openPage('chg:${CAT}:d:${val(q.link)[2]}')`)}</div>` : '')
       + ((val(q.notes) || []).slice(0, q.safeN || 0).length ? ctH2('Keep {o} safe') + `<div class="ct-safecard">${ctNotes2(val(q.notes).slice(0, q.safeN))}</div>` : '')
-      + (q.video ? ctH2('Watch how') + TB.video(q.video) : '') + `</div>`; };
+      + (q.video && !vid ? ctH2('Watch how') + TB.video(q.video) : '') + `</div>`; };
   const ctLook = (img, cap, alt) => `<figure class="ct-look" id="ct-look">${ctImg(img, alt || cap)}<figcaption>${ctSent(cap)}</figcaption></figure>`;
   // The photo caption says where and what; these two tiles add when and how it behaves, so nothing repeats.
   const NOTICE = { acne: [['Red or white bumps, no itch'], ['Worse when {s’s} warm or fussy']], cradle: [['Sometimes on the brows and behind the ears'], ['No itch, and no fuss']],
@@ -2016,7 +2029,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       const THUMB = { paci: 'look-paci', diapers: v >= 2 ? 'th-wriggle' : 'th-diaper', cord: 'th-cord', nails: 'th-nails', clothes: 'th-dress', skin: 'th-skin', sun: 'th-sun', bath: v >= 3 ? 'th-bigtub' : v === 2 ? 'th-bath5' : 'th-tub', feet: 'th-feet', teeth: 'th-brush' };
       const prow = (k, t, sub, on) => THUMB[k] ? `<button class="hub-row fd-prow" onclick="${on}"><span class="fd-thumb"><img src="assets/care/${THUMB[k]}.jpg?v=3" alt="" loading="lazy"></span><span class="hub-row-copy"><b>${F(t)}</b><small>${F(sub)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>` : rowK(k, t, sub, on);
       b += h2(v === now || !live() ? 'Right now for Maya' : 'At this stage') + `<div class="hub-list fd-plist">${rows.map(([k, t, sub, r]) => prow(r === 'p:feet' ? 'feet' : k, t, HINT[r] || nail(r) || sub, cgo(r))).join('')}</div>`
-        + `<div class="hub-list">${rowK('need', 'All how-tos', 'Every step-by-step for this age', cgo('how:' + v))}</div>`; }
+        + `<div class="hub-list">${rowK('need', 'Show me how', 'Step-by-step photos for every care task', cgo('how:' + v))}</div>`; }
     // Is this normal? The three things parents most often see at this stage, as pictures, and one way into everything else.
     b += `<h2 class="hub-h2">${F('Is this normal?')}</h2><div class="care-see">${SEE.map(([id, t, r]) => `<button onclick="${cgo(r)}">${/:poop$/.test(r) ? `<span class="care-see-art"><img class="care-see-photo" src="assets/care/${id === 'diaper' ? 'show-diaper' : 'see-' + id}.jpg?v=3" alt="" loading="lazy"></span>` : `<span class="care-see-art">${window.careMini ? careMini(id) : ''}</span>`}<b>${F(t)}</b></button>`).join('')}</div>`;
     // Nov 30 (Yarden): the rash page is one tap from here, since rashes are what parents look up most.
@@ -2080,7 +2093,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   window.careHow = function (v) {
     v = Number.isInteger(v) && v >= 0 && v <= 3 ? v : stageNow();
     const list = HOWTO[v], GC = [['#e3f1f7', '#2a6078'], ['#e7effc', '#46638c'], ['#f8e9f0', '#8a4a67']];
-    let b = head('bath', 'Everyday care · ' + STAGE[v], 'How do I…?', 'Steps for the care you do again and again.');
+    let b = head('bath', 'Everyday care · ' + STAGE[v], 'Show me how', 'Each takes a few minutes, and gets easier every time.');
     // How often lives on each task's own line (one home per fact), not in a separate set of tiles.
     // One list: this age's how-tos first, then any other topic, so there's no second heading for a card or two.
     const listed = new Set(list.map(x => ({ cord: 'skin' }[x[0]] || x[0])));
@@ -2090,9 +2103,10 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       : /p:tub|bath:1/.test(r) ? 'tub' : /bath:3|bigtub/.test(r) ? 'bigtub' : /bath/.test(r) ? 'bathbed' : /skin/.test(r) ? 'cream' : /teething/.test(r) ? 'teether' : /gums/.test(r) ? 'cloth' : /brush/.test(r) ? 'brush'
       : /six|sunscreen/.test(r) ? 'sunscreen' : /sun|shade/.test(r) ? 'hat' : /paci/.test(r) ? 'paci' : 'diaper';
     const all = [...list.map(([k, t, sub, r]) => [k, t, val(sub), r]), ...more.map(([k]) => k === 'teeth' && v < 3 ? [k, 'Wipe {p} gums', 'A soft cloth, twice a day', 'h:gums:' + v] : k === 'skin' ? [k, TASK[k], 'Plain water, and cream for dry patches', 'h:skin:' + v] : [k, TASK[k], TASK_SUB[k], 't:' + k + ':' + v])];
-    const top = all.slice(0, v === 3 ? 3 : 4), rest = all.slice(top.length);
-    b += h2('Most useful now') + `<div class="hub-card care-prows">${top.map(([k, t, sub, r]) => `<button class="care-prow" onclick="${cgo(r)}"><span class="care-thumb"><img src="assets/care/obj-${PIC(r)}.jpg?v=1" alt="" loading="lazy"></span><span><b>${F(t)}</b><small>${F(sub)}</small></span><i aria-hidden="true">›</i></button>`).join('')}</div>`;
-    if (rest.length) b += h2('More care guides') + `<div class="hub-list">${rest.map(([k, t, sub, r]) => rowK(k, t, sub, cgo(r))).join('')}</div>`;
+    // Dec 1 (Yarden's "Show me how" inspiration): every how-to for this age as a photo tile, two across, this age's first.
+    // Each tile is its object photo over a soft color band with the task; the bands take turns through soft colors.
+    const BAND = ['#e5efe2', '#fbf0d4', '#e3ecf7', '#f6e5ec', '#ece6f6', '#fde8da'];
+    b += `<div class="care-howgrid">${all.map(([k, t, sub, r], i) => `<button onclick="${cgo(r)}" style="--band:${BAND[i % BAND.length]}"><span class="care-howgrid-ph"><img src="assets/care/tile-${PIC(r)}.jpg?v=1" alt="" loading="lazy"></span><span class="care-howgrid-t"><b>${F(t)}</b><i aria-hidden="true">›</i></span></button>`).join('')}</div>`;
     return page('bath', b);
   };
   window.careRoutine = v => careHow(v);   // the routine is the "How often" glance now

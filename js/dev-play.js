@@ -110,12 +110,12 @@
   function frame(title, context, lead, inner) {
     return `<div class="quiet-category hub-page hub-detail" data-overview="Development" style="${yearTheme('Development')}">${detailPageTop('Development')}<div class="hub-detail-head"><p class="hub-context">${F(context)}</p><h1>${F(title)}</h1>${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>${inner}</div>`;
   }
+  const MORE = { 2: ['smile-pause', 'change-chat', 'book-voices', 'outside-pause', 'slow-song', 'floor-company'], 4: ['sock-puppet', 'page-pat', 'barefoot-kicks', 'lap-sway', 'follow-toy', 'touch-rhyme'], 6: ['mirror-faces', 'roll-interest', 'rhyming-page', 'leaf-watch', 'sound-side', 'feet-discovery'], 9: ['lift-flap', 'knock-stack', 'peek-corner', 'roll-ball', 'song-pause', 'spoon-bowl'], 12: ['feed-teddy', 'open-close', 'body-song', 'put-in', 'follow-point', 'stir-bowl'] };
   function ideasPage(ref) {
     const live = typeof isCurrent !== 'function' || isCurrent(), m = live ? developmentMonth(actualMonth()) : ref, h = H();
     const lead = live && devRef(m) === ref ? `Maya is usually awake for ${WAKE(m)} at a time. Pick one idea that suits the moment.` : 'Pick one idea that suits the moment.';
     const pics = stageIdeas(ref), shown = new Set(pics.map(a => a.id));
     // Six more ideas per stage, picked for variety (a book, a song, outside, moving, everyday things), in one collapsed list.
-    const MORE = { 2: ['smile-pause', 'change-chat', 'book-voices', 'outside-pause', 'slow-song', 'floor-company'], 4: ['sock-puppet', 'page-pat', 'barefoot-kicks', 'lap-sway', 'follow-toy', 'touch-rhyme'], 6: ['mirror-faces', 'roll-interest', 'rhyming-page', 'leaf-watch', 'sound-side', 'feet-discovery'], 9: ['lift-flap', 'knock-stack', 'peek-corner', 'roll-ball', 'song-pause', 'spoon-bowl'], 12: ['feed-teddy', 'open-close', 'body-song', 'put-in', 'follow-point', 'stir-bowl'] };
     const extra = (MORE[ref] || []).filter(id => !shown.has(id)).map(find).filter(Boolean);
     const more = extra.filter(Boolean).length ? `<details class="dev-more-ideas"><summary><span>${F(`${extra.length} more ideas`)}</span><span class="faq-plus" aria-hidden="true">＋</span></summary><ul class="dev-more-list">${extra.filter(Boolean).map(a => `<li><button onclick="openPage('chg:Development:d:idea:${ref}:${a.id}')"><span>${F(B(a.title))}</span><span class="hub-chev" aria-hidden="true">›</span></button></li>`).join('')}</ul></details>` : '';
     const signs = false && ref >= 6 ? h.list('', [h.row({ icon: 'signs', cat: 'Development', title: 'Try a few baby signs', sub: 'More, eat, milk and all done', onclick: `openPage('chg:Development:d:signs')` })]) : '';
@@ -148,12 +148,36 @@
     if (!mv) return ideasPage(ref);
     return frame(mv.title, 'Try this together' + ahead(ref), mv.why, (photo(mv.id) ? `<figure class="dev-idea-hero is-photo">${photo(mv.id)}</figure>` : `<figure class="dev-idea-hero">${mv.art}</figure>`) + h.steps(mv.steps));
   }
+  // Dec 1 (Yarden's mockup): an idea opens in a swipeable deck of every idea for the age, so a parent can browse the
+  // next one without going back. Native horizontal scroll-snap, with Previous / Next buttons and dots.
+  const deckList = ref => { const pics = stageIdeas(ref), shown = new Set(pics.map(a => a.id)); return pics.concat((MORE[ref] || []).filter(id => !shown.has(id)).map(find).filter(Boolean)); };
+  // Each card is the idea page exactly as it was (header, photo, steps, what to notice); only the swiping is new.
+  function deckCard(a, ref) {
+    const h = H(), ctx = ctxFor(a), steps = (typeof playInstructionSteps === 'function' ? playInstructionSteps(a.how) : [a.how]).map(s => B(s)), lead = B(ctx.explain || a.why || '');
+    return `<article class="dvc-card" aria-label="${F(B(a.title))}"><div class="hub-detail-head"><p class="hub-context">${F('Ideas to try together' + ahead(ref))}</p><h1>${F(B(a.title))}</h1>${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>`
+      + (photo(a.id) ? `<figure class="dev-idea-hero is-photo">${photo(a.id)}</figure>` : devPlayArt(a.id) ? `<figure class="dev-idea-hero">${devPlayArt(a.id)}</figure>` : '') + h.steps(steps) + (ctx.notice ? h.tip('What to notice', B(ctx.notice)) : '') + `</article>`;
+  }
+  window.dvcGo = (btn, d) => { const root = btn.closest('.dvc'), t = root.querySelector('.dvc-track'), n = t.children.length, w = t.children[0].offsetWidth, i = Math.round(t.scrollLeft / w);
+    const j = Math.max(0, Math.min(n - 1, i + d)); t.scrollTo({ left: j * w, behavior: 'smooth' }); };
+  window.dvcSync = t => { const root = t.closest('.dvc'), n = t.children.length, i = Math.max(0, Math.min(n - 1, Math.round(t.scrollLeft / t.children[0].offsetWidth)));
+    if (root.dataset.i === String(i)) return; root.dataset.i = i;
+    root.querySelector('.dvc-count b').textContent = i + 1;
+    root.querySelectorAll('.dvc-dots i').forEach((d, k) => d.classList.toggle('is-on', k === i));
+    root.querySelector('.dvc-prev').disabled = i === 0; root.querySelector('.dvc-next').disabled = i === n - 1;
+    [...t.children].forEach((c, k) => { c.setAttribute('aria-hidden', String(k !== i));
+      // A video left playing on a card you swiped away from goes back to its poster.
+      if (k !== i) c.querySelectorAll('.hub-embed iframe').forEach(f => { const m = /embed\/([^?]+)/.exec(f.src), fig = f.closest('.hub-embed'); if (!m || !fig || !window.hubEmbed) return; const d = document.createElement('div'); d.innerHTML = hubEmbed(m[1], (f.title || '').replace(/^Play video: /, ''), 'Sign ’n Grow'); fig.replaceWith(d.firstElementChild); }); }); };
   function ideaPage(ref, id) {
-    const a = find(id), h = H();
-    if (!a) return ideasPage(ref);
-    const ctx = ctxFor(a), steps = (typeof playInstructionSteps === 'function' ? playInstructionSteps(a.how) : [a.how]).map(s => B(s));
-    return frame(B(a.title), 'Ideas to try together' + ahead(ref), B(ctx.explain || a.why || ''),
-      (photo(a.id) ? `<figure class="dev-idea-hero is-photo">${photo(a.id)}</figure>` : devPlayArt(a.id) ? `<figure class="dev-idea-hero">${devPlayArt(a.id)}</figure>` : '') + h.steps(steps) + (ctx.notice ? h.tip('What to notice', B(ctx.notice)) : ''));
+    const list = deckList(ref); let idx = list.findIndex(a => a.id === id);
+    if (idx < 0) { const a = find(id); if (!a) return ideasPage(ref); list.unshift(a); idx = 0; }
+    const n = list.length, more = `chg:Development:d:more:${ref}`;
+    const all = `(typeof historyStack!=='undefined'&&historyStack[historyStack.length-1]==='${more}')?back():openPage('${more}')`;
+    setTimeout(() => { const t = document.querySelector('#main .dvc-track'); if (t) { t.scrollLeft = idx * t.children[0].offsetWidth; dvcSync(t); } }, 0);
+    return `<div class="quiet-category hub-page hub-detail dvc-page" data-overview="Development" style="${yearTheme('Development')}">${detailPageTop('Development')}`
+      + `<div class="dvc" data-i="-1"><div class="dvc-top"><p class="dvc-count">${F('Play idea')} <b>${idx + 1}</b> ${F('of')} ${n}</p><button class="dvc-all" onclick="${all}">${F('All ideas')} <span aria-hidden="true">×</span></button></div>`
+      + `<div class="dvc-track" onscroll="dvcSync(this)">${list.map(a => deckCard(a, ref)).join('')}</div>`
+      + `<div class="dvc-nav"><button class="dvc-prev" onclick="dvcGo(this,-1)" aria-label="${F('Previous idea')}"><span aria-hidden="true">‹</span> ${F('Previous')}</button><span class="dvc-dots" aria-hidden="true">${list.map((_, k) => `<i${k === idx ? ' class="is-on"' : ''}></i>`).join('')}</span><button class="dvc-next" onclick="dvcGo(this,1)">${F('Next idea')} <span aria-hidden="true">›</span></button></div>`
+      + `<p class="dvc-hint">${F('Swipe or tap to see another idea')}</p></div></div>`;
   }
   // Nov 30 (tester feedback: "I thought I'd be able to click the toys"): each toy opens a short page. Why it fits now,
   // how to play with it, and what to look for when you buy one (AAP toys report; CPSC small-parts rule).

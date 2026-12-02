@@ -115,8 +115,19 @@
     const PLAY_PHOTO = { 'close-face': 'play-close-face', 'sound-answer': 'play-sound-answer', 'floor-drum': 'play-floor-drum', 'hidden-toy': 'play-hidden-toy', 'put-in': 'play-put-in' };
     const A = all[IN.idea];
     let tryHtml = '', qHtml = '';
-    if (A) tryHtml = `<section class="dvx-trycard"><button class="dvx-try" onclick="openPage('chg:Development:d:idea:${ref}:${A.id}')"><span class="dvx-try-art${PLAY_PHOTO[A.id] ? ' is-photo' : ''}" aria-hidden="true">${PLAY_PHOTO[A.id] ? `<img src="assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3" alt="">` : (window.devPlayArt ? devPlayArt(A.id) : '')}</span><span><small>${F('Try this together')}</small><b>${T(A.title)}</b><span class="dvx-sub">${IN.w ? T(IN.w) : playLine(A)}</span></span><span class="hub-chev" aria-hidden="true">›</span></button>`
-      + `<button class="dvx-trymore" onclick="openPage('chg:Development:d:more:${ref}')">${F('More ways to play')}<span aria-hidden="true">›</span></button></section>`;
+    // Dec 1, later (Yarden's mockup): one card for today's idea with "More play ideas & toys" under it, then
+    // "Little ways to connect": books and baby signs (from 6 months) as two photo cards side by side.
+    const ideaImg = A ? (PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`) : '';
+    // Dec 1, night (Yarden): today's idea stays one big card (it's content); the ways in to more (play ideas, toys,
+    // books, signs) are one set of equal small tiles, like the inspiration's, in the design guide's icon squares.
+    const toysGo = `openPage('chg:Development:d:more:${ref}');setTimeout(function(){var t=document.querySelector('#main .dev-toys');if(t)t.scrollIntoView({block:'start'})},80)`;
+    const ways = [['toy', 'Toys', 'What fits now', toysGo], ['book', 'Books', 'What to read', `openPage('chg:Development:d:books:${ref}')`]]
+      .concat(ref >= 6 ? [['signs', 'Baby signs', 'First signs', `openPage('chg:Development:d:signs')`]] : []);
+    const WTINT = ['#e6f5ec', '#e7effc', '#fff3dc', '#fdeee6'];
+    tryHtml = `<section class="dvy-trysec"><div class="dvy-idea is-feature">`
+      + (A ? `<button class="dvy-idea-main" onclick="openPage('chg:Development:d:idea:${ref}:${A.id}')"><span class="dvy-idea-copy"><b class="dvy-idea-h">${F('Try this together')}</b><span>${IN.w ? T(IN.w) + '.' : playLine(A)}</span><em class="dvy-idea-go"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></i>${T(A.title)}</em></span><span class="dvy-idea-pic"><img src="${ideaImg}" alt=""></span></button>` : '')
+      + `<button class="dvy-idea-more" onclick="openPage('chg:Development:d:more:${ref}')"><span>${F('See all play ideas')}</span><span class="hub-chev" aria-hidden="true">›</span></button></div></section>`
+      + `<section class="dvy-ways"><h2 class="hub-h2">${F('More ways to connect')}</h2><div class="dvy-ways-grid is-${ways.length}">${ways.map(([ic, t, sub, go], i) => `<button class="dvy-way" onclick="${go}"><span class="dvy-way-ic" style="background:${WTINT[i]}" aria-hidden="true">${hubArt(ic, 'Development')}</span><b>${F(t)}</b><small>${F(sub)}</small></button>`).join('')}</div></section>`;
     // The big question of the age, answered once, here.
     const Q = DEV_BIG[ref], W = DEV_BIG_BAR[ref];
     if (Q) { const nowMo = live() && !other ? (NOW - parse(profile.early && profile.due && developmentMonth(actualMonth()) !== actualMonth() ? profile.due : profile.dob)) / 2629746e3 : null;
@@ -129,14 +140,13 @@
     // Nov 18: each area tile shows a photo of its skill; a badge marks a sound clip or a video inside.
     const TILE_PHOTO = { 2: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 4: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 6: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 9: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' }, 12: { Social: 'photo', Talking: 'photo', Thinking: 'photo', Movement: 'photo' } };   // no sound/video badges: a tile opens its area page, not a clip
     const noticed = Object.fromEntries((IN.n || []).map(([d, t, sub]) => [d, words(t + ' ' + sub)])), noticedL = new Set((IN.n || []).map(x => x[3]));
-    b += `<section class="dvx-look"><h2 class="hub-h2">${F('What to look for')}</h2><div class="dvx-areas">${Object.keys(DEV_DOMAINS).map(d => { const labels = DEVELOPMENT_DOMAINS[ref][d] || [], seen = labels.filter(devSkillSeen).length, n = labels.length;
+    // Dec 1 (Yarden's mockup): four side-by-side tiles, photo on the left and the words on the right, straight on the page.
+    b += `<section class="dvy-look"><h2 class="hub-h2">${F('What to look for now')}</h2><div class="dvy-areas">${Object.keys(DEV_DOMAINS).map(d => { const labels = DEVELOPMENT_DOMAINS[ref][d] || [];
       const name = l => { const c = clearMilestone(l); return TILE_WORDS[c] || (c === 'Closes lips to show they don’t want more food' ? 'Shows when they’re full' : c); };
       const fresh = l => { if (noticedL.has(l)) return false; const w = words(name(l)), seenW = noticed[d]; return !seenW || ![...w].some(x => seenW.has(x)); };
       const ex = labels.find(l => !devSkillSeen(l) && fresh(l)) || labels.find(l => !devSkillSeen(l)) || labels[0], look = (IN.n || []).find(x => x[0] === d);
-      const foot = F(n === 1 ? '1 milestone' : `${n} milestones`);   // the same line on every tile; marking happens on the area page
-      const tp = TILE_PHOTO[ref] && TILE_PHOTO[ref][d];
-      return `<button class="dvx-area${tp ? ' has-photo' : ''}" style="${tint(d)}" onclick="${look ? `devFocusSkill('${journeySkillKey(look[3])}');` : ''}openPage('development-domain:${ref}:${d}')">${tp ? `<span class="dvx-area-pic"><img src="assets/dev/tile-${ref}-${d.toLowerCase()}.jpg?v=10" alt="">${tp === 'sound' ? '<i class="dvx-badge" aria-label="Has a sound clip"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></i>' : tp === 'video' ? '<i class="dvx-badge" aria-label="Has a video"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" fill="currentColor" stroke="none"/></svg></i>' : ''}</span>` : ''}<small>${tp ? `<i class="dvx-area-ico" aria-hidden="true">${H().art(DOMAIN_ICONS[d], 'Development')}</i>` : ''}${DOMAIN_TITLES[d]}${tp ? '<em class="dvx-area-go" aria-hidden="true">›</em>' : ''}</small><b>${T(look ? look[1] : name(ex))}</b><span>${foot} ›</span></button>`; }).join('')}</div>`
-      + `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'star', cat: 'Development', title: `See all ${Object.values(DEVELOPMENT_DOMAINS[ref]).flat().length} milestones`, sub: 'In one list, by area', onclick: `openPage('chg:Development:d:all:${ref}')` })}</div></section>` + tryHtml;
+      return `<button class="dvy-area" style="${tint(d)}" onclick="${look ? `devFocusSkill('${journeySkillKey(look[3])}');` : ''}openPage('development-domain:${ref}:${d}')"><span class="dvy-area-pic"><img src="assets/dev/tile-${ref}-${d.toLowerCase()}.jpg?v=10" alt=""><i class="dvy-area-badge" aria-hidden="true">${hubArt({ Social: 'heart', Talking: 'chat', Movement: 'hand', Thinking: 'idea' }[d] || 'star', 'Development')}</i></span><span class="dvy-area-copy"><b>${DOMAIN_TITLES[d]}</b><small>${T(look ? look[1] : name(ex))}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`; }).join('')}</div>`
+      + `<div class="hub-list dvy-all">${H().row({ icon: 'star', cat: 'Development', title: `See all ${Object.values(DEVELOPMENT_DOMAINS[ref]).flat().length} milestones`, sub: 'In one list, by area', onclick: `openPage('chg:Development:d:all:${ref}')` })}</div></section>` + tryHtml;
     // Coming into view: the next checkpoint, in a line.
     // Next (design system, Nov 13): "Next · " and when, the next stage's name, and one line on what to watch for or get ready for.
     // Nov 19: Next shows the next page's own headline, so the tap lands on the same words.
