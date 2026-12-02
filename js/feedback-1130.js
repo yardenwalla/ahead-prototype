@@ -649,13 +649,13 @@
     const forLine = r.from > m ? `From ${r.from} months` : babyLine();
     const serveTxt = r.why;
     const keep = r.keep.replace(/\.$/, '').split(/, /).map((s, i) => i ? s.charAt(0).toUpperCase() + s.slice(1) : s);
-    return page(`<header class="fb-rp-head"><figure>${img(r.pic, r.n)}</figure><h1>${F(r.n)}</h1><p class="fb-rp-meta">${I.clock}<span>${F(r.time)}</span><span class="fb-rp-bar"></span>${I.fork}<span>${F(r.makes)}</span></p></header>`,
+    return page(`<header class="fb-rp-head"><figure>${img(r.pic, r.n)}</figure><h1>${F(r.n)}</h1><p class="fb-rp-meta"><span class="fb-rp-mrow"><span class="fb-rp-mi">${I.clock}${F(r.time)}</span><span class="fb-rp-mi">${I.fork}${F(r.makes)}</span>${/freezer/i.test(r.keep) ? `<span class="fb-rp-mi">${I.snow}${F('Freezes well')}</span>` : ''}</span></p></header>`,
       `<section class="fb-rp-serve"><span class="fb-rp-sph"><img src="assets/feeding/rv-${r.id}.jpg?v=1" alt="" loading="lazy"></span><div><b>${F(forLine)}</b><p>${F(serveTxt)}</p><p class="fb-rp-band">${F(r.serve)}</p></div></section>`
-      + ((al || /freezer/i.test(r.keep)) ? `<p class="fb-rp-tags">${al ? `<span>${I.drop}${F(al)}</span>` : ''}${/freezer/i.test(r.keep) ? `<span>${I.snow}${F('Freezer friendly')}</span>` : ''}</p>` : '')
+      + (al ? `<p class="fb-rp-al">${I.drop}<span>${F(al)}</span></p>` : '')
       + h2('Ingredients') + `<div class="fb-rp-ing" style="--n:${ing.length === 4 || ing.length < 3 ? 2 : 3}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
-      // Dec 1 (Yarden): each step has its short title to skim and the full instruction under it, so the page works without Cook with me.
+      // Dec 1 (Yarden): the full instruction for every step, so the page works without Cook with me.
       + `<div class="fb-rp-sh">${h2('Steps')}<button class="fb-rp-cookpill" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button></div>`
-      + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span><b>${F((RX[r.id] && RX[r.id].t[i]) || '')}</b>${F(t)}</span></li>`).join('')}</ol>`
+      + `<ol class="fb-rp-steps">${r.how.map((t, i) => `<li><i>${i + 1}</i><span>${F(t)}</span></li>`).join('')}</ol>`
       + `<p class="fb-rp-store">${I.box}<span><b>${F('Store:')}</b> ${keep.map(F).join(' · ')}</span></p>`, 'fb-recipe fb-rp');
   }
   // Cook with me: one step at a time, with its photo, what goes in, and what's next.

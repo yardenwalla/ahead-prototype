@@ -786,3 +786,17 @@
 #main .fb-ck-n2 b{font-size:17.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #main .fb-ck-back{height:66px;width:62px}
 #main .fb-rp-cookpill,#main .fb-rp-cookpill *{color:#9b4766!important;font-weight:700!important}
+#main .fb-rp-meta{flex-wrap:wrap;row-gap:4px}
+#main .fb-rp-meta svg{width:18px;height:18px}
+#main .fb-rp-al svg{color:#9b4766}
+#main .fb-rp-steps li>span{color:#2b2733}
+#main .fb-rp-meta{gap:6px 0}
+#main .fb-rp-mi{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:0 14px;border-left:1px solid #ddd3cb}
+#main .fb-rp-mi:first-child{padding-left:0;border-left:0}
+#main .fb-rp-meta{font-size:15px}
+#main .fb-rp-mi{padding:0 11px;gap:6px}
+#main .fb-rp-meta svg{width:17px;height:17px}
+/* Meta items wrap cleanly: the divider before an item that starts a new line is clipped away. */
+#main .fb-rp-meta{display:block;overflow:hidden}
+#main .fb-rp-mrow{display:flex;flex-wrap:wrap;row-gap:6px;margin-left:-12px}
+#main .fb-rp-mi,#main .fb-rp-mi:first-child{padding:0 11px;border-left:1px solid #ddd3cb}
