@@ -636,7 +636,18 @@
       glanceEl.insertAdjacentHTML('afterbegin', `<div class="ssw-dc"><div class="ssw-dc-sky${DAY.loop ? ' is-loop' : ''}"><i class="ssw-dc-sun" aria-hidden="true">${H().art('sun', 'Sleep')}</i><div class="ssw-dc-row">${tiles}</div><i class="ssw-dc-moon" aria-hidden="true">${H().art('moon', 'Sleep')}</i></div><div class="ssw-dc-stats">${stats}</div></div>`);
       glanceEl.classList.add('ssw-dc-card');
       // See how it all works together (nap stages): one short nap shifts the rest of the day.
-      if (v >= 2 && !main.querySelector('.ssw-works')) glanceEl.insertAdjacentHTML('afterend', `<h2 class="hub-h2">${F('How it fits together')}</h2><button class="ssw-works" onclick="${go('chg:Sleep:d:shortnap')}"><span class="ssw-works-pic"><img src="${IMG + (v === 2 ? 'mattress.jpg' : 'standing.jpg')}" alt="" loading="lazy"><em>${F('If a nap is shorter')}</em></span><span class="ssw-works-r"><em>${F('Then the rest of the day shifts')}</em><span class="ssw-works-strip"><i></i><b></b><i></i><b></b><i class="is-short"></i><b class="is-moved"></b><i></i></span><small>${F('Move the next nap earlier, or plan for an earlier bedtime.')}</small></span></button>`);
+      // Dec 1: Three naps gets "Inside {p} sleep" (illustrated explainers) in this slot; the short-nap strip is one of its tiles.
+      // Dec 2 (app-first): for the baby's own Three naps stage, the page opens on now: the right-now card and "What's
+      // happening?" sit above the day overview, which becomes the reference.
+      // Dec 2 (Yarden's mockup, in Ahead's own look): for the baby's own Three naps stage, the day overview stays the top
+      // card, then "What's happening?" (situations, ordered by time of day), then this stage's rows as "What's changing now".
+      if (v === 2 && live && stageNow() === 2 && window.sliHappening && !main.querySelector('.sli-hap')) {
+        const hp = hero.querySelector('.ssw-hero-photo img');
+        hero.insertAdjacentHTML('beforebegin', sliToday(2) + sliHappening() + sliDayCard(hp ? hp.getAttribute('src') : ''));
+        hero.classList.add('sli-hidden'); hero.style.setProperty('display', 'none', 'important'); hero.setAttribute('aria-hidden', 'true');
+      }
+      if (v === 2 && live && stageNow() === 2) { /* the overview's own short-nap strip is now "Woke too soon" */ }
+      else if (v >= 2 && !main.querySelector('.ssw-works')) glanceEl.insertAdjacentHTML('afterend', `<h2 class="hub-h2">${F('How it fits together')}</h2><button class="ssw-works" onclick="${go('chg:Sleep:d:shortnap')}"><span class="ssw-works-pic"><img src="${IMG + (v === 2 ? 'mattress.jpg' : 'standing.jpg')}" alt="" loading="lazy"><em>${F('If a nap is shorter')}</em></span><span class="ssw-works-r"><em>${F('Then the rest of the day shifts')}</em><span class="ssw-works-strip"><i></i><b></b><i></i><b></b><i class="is-short"></i><b class="is-moved"></b><i></i></span><small>${F('Move the next nap earlier, or plan for an earlier bedtime.')}</small></span></button>`);
     }
     if (hero && hero.__sswBand && glanceEl && !glanceEl.querySelector('.ssw-glance-band')) glanceEl.insertAdjacentElement('afterbegin', hero.__sswBand);
     // v4 "Right now for <name>" (Development's pattern): four photo tiles, each a topic plus this stage's guide, opening the
@@ -786,7 +797,12 @@
   function ensureTabs() {
     const hr = document.querySelector('#main .ssw-hero'); if (!hr || hr.dataset.sswView == null) return;
     const chip = hr.querySelector('.st-chip'); if (chip) chip.remove();
-    if (!document.querySelector('#main .ssw-tabs')) hr.insertAdjacentHTML('beforebegin', tabs(+hr.dataset.sswView));
+    if (!document.querySelector('#main .ssw-tabs')) (document.querySelector('#main .sli-today') || hr).insertAdjacentHTML('beforebegin', tabs(+hr.dataset.sswView));
+    // With "What's happening?" on the page, its "Other sleep challenges" replaces the Rough day card, and this stage's rows
+    // are "What's changing now".
+    if (document.querySelector('#main .sli-today')) { const h = document.querySelector('#main .ssw-hero'); if (h) h.style.setProperty('display', 'none', 'important'); }
+    if (document.querySelector('#main .sli-hap')) { const rc = document.querySelector('#main .hub-rough-card'); if (rc) rc.remove();
+      document.querySelectorAll('#main .hub-h2').forEach(h => { if (/^Right now for|^At this stage/.test(h.textContent.trim())) h.textContent = F('What’s changing now'); }); }
   }
   let queued = false;
   const watch = () => { const mn = document.querySelector('#main'); if (!mn || mn.__sswObs) return; mn.__sswObs = new MutationObserver(() => { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; try { ensureTabs(); } catch (e) { console.error(e); } }); }); mn.__sswObs.observe(mn, { childList: true, subtree: true }); };
