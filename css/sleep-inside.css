@@ -1,0 +1,44 @@
+/* Inside {p} sleep (Dec 1): illustrated explainer tiles and pages, in Sleep's blues */
+#main .sli{margin:22px 0 6px}
+#main .sli-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .sli-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(43,40,64,.05)}
+#main .sli-tile:active{transform:scale(.98)}
+#main .sli-tile b{display:block;padding:12px 12px 6px 14px;font-size:15.5px;font-weight:650;line-height:1.25;color:var(--ink,#2b2840);min-height:40px}
+#main .sli-tile b span{color:#5677a6;margin-left:2px}
+#main .sli-pic{display:block;margin-top:auto}
+#main .sli-pic svg{display:block;width:100%;height:auto}
+/* pages */
+#main .sli-page .sli-fig{margin:14px 0 6px}
+#main .sli-page .sli-fig svg{display:block;width:100%;height:auto;border-radius:20px}
+#main .sli-page .sli-fig figcaption{display:flex;justify-content:space-between;padding:8px 6px 0;font-size:13px;font-weight:600;color:#46638c}
+#main .sli-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e9ecf6;border-radius:18px;padding:4px}
+#main .sli-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;font-size:14px;font-weight:650;color:#5677a6}
+#main .sli-seg button svg{width:22px;height:22px}
+#main .sli-seg button[aria-pressed="true"]{background:#6f7fae;color:#fff}
+#main .sli-seg button[aria-pressed="true"] svg,#main .sli-seg button[aria-pressed="true"] svg *{stroke:#fff!important}
+#main .sli-cy-cap{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:14px 16px;margin:10px 0 4px}
+#main .sli-cy-cap b{display:block;font-size:15.5px;font-weight:650;color:#46638c}
+#main .sli-cy-cap p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-2,#5e5a75)}
+#main .sli-cy[data-k="stir"] .sli-stir{animation:sli-pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#main .sli-cy:not([data-k="stir"]) .sli-stir{opacity:.55}
+@keyframes sli-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){#main .sli-stir{animation:none!important}#main .sli-page animateMotion{display:none}}
+/* icon tiles on these pages: Sleep blue on different soft backgrounds */
+#main .sli-page .hub-iconstep-art{width:42px!important;height:42px!important;border-radius:13px!important;margin-bottom:10px}
+#main .sli-page .hub-iconstep-art svg{width:23px!important;height:23px!important}
+#main .sli-page .hub-iconstep:nth-child(3n+1) .hub-iconstep-art{background:#e6f5ec!important}
+#main .sli-page .hub-iconstep:nth-child(3n+2) .hub-iconstep-art{background:#e7effc!important}
+#main .sli-page .hub-iconstep:nth-child(3n+3) .hub-iconstep-art{background:#fff3dc!important}
+#main .sli-page .hub-iconstep-art svg,#main .sli-page .hub-iconstep-art svg [stroke]:not([stroke="none"]){stroke:#5677a6!important}
+#main .sli-page .sv2-note{margin:14px 0 8px}
+#main .sli-tile{position:relative}
+#main .sli-tile b{padding-right:30px}
+#main .sli-tile b span{position:absolute;right:13px;top:11px;font-size:18px}
+#main .sli-page .sli-cap3{position:relative;height:22px;display:block}
+#main .sli-page .sli-cap3 span{position:absolute;top:8px}
+#main .sli-cy .sli-deep,#main .sli-cy .sli-wake{opacity:0;transition:opacity .3s}
+#main .sli-cy[data-k="asleep"] .sli-deep{opacity:1}
+#main .sli-cy[data-k="awake"] .sli-wake{opacity:1}
+#main .sli-cy[data-k="awake"] .sli-stir{opacity:.35}
+#main .sli-grow{margin:4px 0 14px}
+#main .sli-grow svg{border:1px solid var(--line,#e5e9f2)}
