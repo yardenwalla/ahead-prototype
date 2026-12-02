@@ -543,7 +543,15 @@
   window.oaTripSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
   const tripOn = () => { try { return JSON.parse(localStorage.getItem(TRIP_KEY)) || []; } catch (e) { return []; } };
   window.oaTripTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
-  window.oaTripReset = () => { try { localStorage.removeItem(TRIP_KEY); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  // Dec 1 (Yarden): "Uncheck all", with Undo so a slip doesn't lose the packing.
+  window.oaTripReset = () => { let prev = null; try { prev = localStorage.getItem(TRIP_KEY); localStorage.removeItem(TRIP_KEY); } catch (e) {} window.__oaTripPrev = prev; const y = scrollY; render(); scrollTo(0, y);
+    if (prev && typeof hubToast === 'function') hubToast('Everything unchecked', 'Your list is ready to pack again.', ['Undo', 'oaTripUndo()']); };
+  window.oaTripUndo = () => { try { if (window.__oaTripPrev) localStorage.setItem(TRIP_KEY, window.__oaTripPrev); } catch (e) {} document.querySelectorAll('.hub-toast').forEach(t => t.remove()); const y = scrollY; render(); scrollTo(0, y); };
+  // Dec 1 (Yarden): the questions first; the list appears once they're answered, with Edit to change them.
+  let tripEditing = false;
+  const tripMade = () => { try { return localStorage.getItem('ahead-oa-tripmade') === '1'; } catch (e) { return false; } };
+  window.oaTripMake = () => { try { localStorage.setItem('ahead-oa-tripmade', '1'); } catch (e) {} tripEditing = false; render(); const l = document.querySelector('#main .oa-tlist'); if (l) scrollTo(0, Math.max(0, l.getBoundingClientRect().top + scrollY - 70)); };
+  window.oaTripEdit = () => { tripEditing = true; render(); const q = document.querySelector('#main .oa-tnights'); if (q) scrollTo(0, Math.max(0, q.getBoundingClientRect().top + scrollY - 70)); };
   const tripFold = {};
   window.oaTripFold = (label, open) => { tripFold[label] = open; };
   function tripGroups() {
@@ -624,17 +632,19 @@
     const nights = `<section class="oa-tnights"><b>${F('How many nights?')}</b><div>${[1, 2, 3, 4, 5, 6, 7].map(n => `<button class="${n === nn ? 'is-on' : ''}" aria-pressed="${n === nn}" onclick="oaTripNights(${n})">${n === 7 ? '7+' : n}</button>`).join('')}</div>`
       + `<hr><b>${F('How are you getting there?')}</b><div class="oa-tmode">${[['drive', 'car', 'Driving'], ['fly', 'plane', 'Flying']].map(([k, ic, t]) => `<button class="${mode === k ? 'is-on' : ''}" aria-pressed="${mode === k}" onclick="oaTripSet('ahead-oa-tripmode', '${k}')">${hubArt(ic, CAT)}<span>${F(t)}</span></button>`).join('')}</div>`
       + `<hr><b>${F('Anything else?')}</b><small>${F('Select everything that applies.')}</small><div class="oa-tchecks">${chk('ahead-oa-tripabroad', ab, 'Going abroad')}${chk('ahead-oa-tripbeach', beach, 'Pool or beach')}</div></section>`;
-    const prog = `<section class="oa-tprog"><div class="oa-tprog-top"><b>${F(`${on.length} of ${all.length} packed`)}</b>${on.length ? `<button class="hub-link" onclick="oaTripReset()">${F('Start over')}</button>` : ''}</div><span class="oa-tbar"><i style="width:${pct}%"></i></span></section>`;
+    const prog = `<section class="oa-tprog"><div class="oa-tprog-top"><b>${F(`${on.length} of ${all.length} packed`)}</b>${on.length ? `<button class="hub-link" onclick="oaTripReset()">${F('Uncheck all')}</button>` : ''}</div><span class="oa-tbar"><i style="width:${pct}%"></i></span></section>`;
     const groups = gs.map(([label, g]) => { const [icon, bg, ink] = TRIP_META[label] || TRIP_META.Extras, n = g.filter(x => on.includes(x[1])).length, open = !!tripFold[label];
       return `<details class="oa-tg" data-g="${label}"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)" style="--tg-bg:${bg};--tg-ink:${ink}"><summary><span class="oa-tg-ic">${hubArt(icon, CAT)}</span><b>${F(label)}</b><em>${n === g.length ? F('All packed') : F(`${n} of ${g.length}`)}</em><i aria-hidden="true"></i></summary>`
         + `<div class="oa-tg-list">${g.map(([, k, t]) => { const ok = on.includes(k); return `<button class="oa-tg-item${ok ? ' is-on' : ''}" role="checkbox" aria-checked="${ok}" onclick="oaTripTick('${k}')"><span>${F(cnt[k] || TRIP_SHORT[k] || t)}</span><i class="oa-tg-chk" aria-hidden="true">✓</i></button>`; }).join('')}</div></details>`; }).join('');
     const sub = [nn === 7 ? '7+ nights' : nn + (nn === 1 ? ' night' : ' nights'), mode === 'fly' ? 'Flying' : 'Driving', ab && 'Going abroad', beach && 'Pool or beach'].filter(Boolean).join(' · ');
-    const listCard = `<section class="oa-tlist"><header><b>${F('Your personalized packing list')}</b><small>${F(sub)}</small></header>${prog}${groups}</section>`;
+    const made = tripMade(), asking = !made || tripEditing;
+    const listCard = `<section class="oa-tlist"><header class="has-edit"><span><b>${F('Your personalized packing list')}</b><small>${F(sub)}</small></span><button class="oa-tedit" onclick="oaTripEdit()">${F('Edit')}</button></header>${prog}${groups}</section>`;
+    const askCard = nights.replace(/<\/section>$/, `<button class="oa-tmake" onclick="oaTripMake()">${F(made ? 'Update my list' : 'Make my list')}</button></section>`);
     // Dec 1 (Yarden: the header "looks wrong and not designed"): the same peach and packed-bag cut-out as the Trip
     // packing list card on the Outings page, so tapping the card lands somewhere that looks like it.
-    const head = `<header class="oa-thead2"><div><small>${F('Trip packing list')}</small><h1>${F('Pack for your trip')}</h1><p>${F('Answer three quick questions and get a list made for Maya.')}</p></div><img src="assets/outings/trip-bag-cut.png?v=1" alt=""></header>`;
-    return page3('tripbag', 'bag', 'Pack for your trip', 'Let’s get Maya ready for the adventure.', nights + listCard
-      + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.'))
+    const head = `<header class="oa-thead2"><div><small>${F('Trip packing list')}</small><h1>${F('Pack for your trip')}</h1><p>${F(asking ? 'Answer three quick questions and get a list made for Maya.' : 'Tick things off as you pack.')}</p></div><img src="assets/outings/trip-bag-cut.png?v=1" alt=""></header>`;
+    return page3('tripbag', 'bag', 'Pack for your trip', 'Let’s get Maya ready for the adventure.', (asking ? askCard : listCard
+      + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.')))
       .replace(/<header class="oa3-head">[\s\S]*?<\/header>/, head);
   }
   const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;

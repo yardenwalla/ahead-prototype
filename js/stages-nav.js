@@ -100,9 +100,7 @@
     const backTxt = cat === 'Health' ? 'your next checkup' : `where ${nm()} is now`;
     const changeable = on.change && CHANGEABLE.includes(cat);
     const icon = typeof catIcon === 'function' ? catIcon(cat) : '';
-    // Dec 1 (Yarden): a slim line instead of a big card, so previewing doesn't make the page longer. What you're
-    // reading on the left, the way back on the right; where the stage can be changed, a small link under the name.
-    const html = `<section class="hub-preview st-banner st-slim" aria-label="${what}"><div class="st-slim-copy"><span><small>${what}</small> <b>${esc(stage)}</b>${when ? ` <i>· ${esc(when)}</i>` : ''}</span>${changeable ? `<button class="st-slim-make" onclick="${on.change}">This fits ${nm()} better</button>` : ''}</div><button class="st-slim-back" onclick="${topicGo(cat)}" aria-label="Back to ${backTxt}">${cat === 'Health' ? 'Next checkup' : 'Back to now'}</button></section>`;
+    const html = `<section class="hub-preview st-banner${changeable ? ' has-make' : ''}" aria-label="${what}"><div class="st-banner-top"><span class="st-banner-icon" aria-hidden="true">${icon}</span><div class="st-banner-copy"><small>${what}</small><b>${esc(stage)}${when ? ` <i>· ${esc(when)}</i>` : ''}</b></div></div><div class="st-banner-actions${changeable ? '' : ' is-one'}"><button class="st-btn st-btn-back" onclick="${topicGo(cat)}">Back to ${backTxt}</button>${changeable ? `<button class="st-btn st-btn-make" onclick="${on.change}">This fits ${nm()}</button>` : ''}</div></section>`;
     if (old) old.outerHTML = html; else if (hero) hero.insertAdjacentHTML('beforebegin', html);
   };
   if (typeof activeNavigationTab === 'function') {

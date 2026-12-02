@@ -62,7 +62,7 @@ window.aheadCareCard = function (d, inApp) {
   const cols = xs => { xs = xs.filter(Boolean); return xs.length ? `<div class="cols n${xs.length}">${xs.join('')}</div>` : ''; };
   const line = (k, label, v) => v ? `<div class="ln2">${svg(k)}<p><b>${label}:</b> ${v}</p></div>` : '';
 
-  if (tier !== 'det') h += `<p class="welcome w-${tier}">${tier === 'min' ? `Thanks for taking care of ${n}! <span aria-hidden="true">💛</span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}</p>`;
+  if (tier !== 'det') h += `<p class="welcome w-${tier}">${tier === 'min' ? `Thanks for taking care of <span style="white-space:nowrap">${n}! <span aria-hidden="true">💛</span></span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}</p>`;
   if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'my parent'}</span><em>${esc(parPh)}</em></a>`;
   if (parPh || backups.some(x => x[1])) h += `<p class="e911s">In an emergency, call 911 first.</p>`;
   if (alg) h += `<section class="algp"><span class="al-ic">!</span><p><b>${alg}</b> · Check with ${parName || 'us'} before new foods.</p></section>`;
@@ -70,7 +70,7 @@ window.aheadCareCard = function (d, inApp) {
   if (tier === 'min') {
     const t = [];
     if (milkName) t.push(`<section class="mt is-feed"><img src="${A}bottle.png?v=3" alt=""><b>Feeding</b><span>${milkName}${hrs ? `, every ${esc(hrs)}` : ''}</span></section>`);
-    if (napsTxt || bedTxt) t.push(`<section class="mt is-sleep"><img src="${A}moon.png?v=3" alt=""><b>Sleep</b><span>${napsTxt ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'}<br>a day` : `Bedtime ${bedTxt}`}</span></section>`);
+    if (napsTxt || bedTxt) t.push(`<section class="mt is-sleep"><img src="${A}moon.png?v=3" alt=""><b>Sleep</b><span>${napsTxt ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'} a day` : `Bedtime ${bedTxt}`}</span></section>`);
     if (t.length) h += `<div class="mts n${t.length}">${t.join('')}</div>`;
     if (comf.length) h += `<section class="cd is-help"><header>${svg('heart')}<b>What helps</b></header><p class="cd-p">${esc(cap(sentence(comf)))}.</p></section>`;
   } else {
@@ -342,4 +342,11 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .made{margin:18px 0 4px;text-align:center;font-size:13px;color:var(--mut)}
 :is(#main,body) .acc2 .made a{margin:0!important;min-height:0!important;display:inline;font:800 14px/1 Nunito,Figtree,sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 :is(#main,body) .acc2 .made a span{color:#b7a48d}
+:is(#main,body) .acc2 .mts .mt{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:20px}
+:is(#main,body) .acc2 .mts .mt img{grid-row:1/3;justify-self:center;width:auto;max-width:48px;height:52px;margin:0}
+:is(#main,body) .acc2 .mts .mt b{align-self:end;font-size:17px}
+:is(#main,body) .acc2 .mts .mt span{align-self:start;font-size:14px;margin-top:1px}
+:is(#main,body) .acc2 .mts.n1 .mt{grid-template-columns:56px 1fr;padding:12px 16px}
+:is(#main,body) .acc2 .mts.n1 .mt img{height:58px;max-width:56px}
+:is(#main,body) .acc2 .welcome.w-min{font-size:24px!important}
 </style>`;
