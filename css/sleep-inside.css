@@ -42,3 +42,34 @@
 #main .sli-cy[data-k="awake"] .sli-stir{opacity:.35}
 #main .sli-grow{margin:4px 0 14px}
 #main .sli-grow svg{border:1px solid var(--line,#e5e9f2)}
+/* Dec 2: right now, What's happening?, Awake already? */
+#main .sli-now{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:42px 1fr auto;gap:13px;align-items:center;width:100%;background:linear-gradient(135deg,#e9f0fd,#f4f6fe);border:1px solid #dbe5f8;border-radius:24px;padding:16px;margin:4px 0 6px}
+#main .sli-now.is-night{background:linear-gradient(135deg,#566fa8,#6f86bd);border-color:transparent;color:#fff}
+#main .sli-now-ic{width:42px;height:42px;border-radius:13px;background:#fff;display:grid;place-items:center}
+#main .sli-now-ic svg{width:23px;height:23px}
+#main .sli-now-copy small{display:block;font-size:12.5px;font-weight:650;color:#46638c}
+#main .sli-now.is-night .sli-now-copy small,#main .sli-now.is-night .sli-now-copy span{color:#e7edfb}
+#main .sli-now-copy b{display:block;font-size:19px;line-height:1.2;margin:2px 0;color:inherit}
+#main .sli-now:not(.is-night) .sli-now-copy b{color:var(--ink,#2b2840)}
+#main .sli-now-copy span{display:block;font-size:13.5px;color:var(--ink-2,#5e5a75)}
+#main .sli-now-go{font-style:normal;font-size:13.5px;font-weight:650;color:#fff;background:#6f7fae;border-radius:999px;padding:8px 12px;white-space:nowrap}
+#main .sli-now.is-night .hub-chev{color:#fff}
+#main .sli-hap{margin:16px 0 20px}
+#main .sli-hap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .sli-hap-tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:42px 1fr auto;gap:11px;align-items:center;background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:12px}
+#main .sli-hap-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+#main .sli-hap-ic svg{width:23px;height:23px}
+#main .sli-hap-ic svg,#main .sli-hap-ic svg [stroke]:not([stroke="none"]){stroke:#5677a6}
+#main .sli-hap-tile b{font-size:15px;font-weight:650;line-height:1.25}
+#main .sli-hap-tile .hub-chev{color:#9aa6c2}
+#main .sli-more{all:unset;cursor:pointer;display:block;text-align:center;margin:12px auto 0;font-size:14.5px;font-weight:650;color:#46638c}
+#main .sli-sub{margin:-4px 2px 10px;font-size:14.5px;color:var(--ink-2,#5e5a75)}
+#main .sli-plan .dz-pin .hub-h2{font-size:15.5px;margin-top:10px}
+#main .sli-why{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;width:100%;background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;overflow:hidden;padding-right:12px;margin-bottom:12px}
+#main .sli-why-pic svg{display:block;width:96px;height:auto}
+#main .sli-why-copy b{display:block;font-size:15.5px;font-weight:650}
+#main .sli-why-copy small{display:block;font-size:13.5px;color:var(--ink-2,#5e5a75);margin-top:2px}
+#main .sli-now{grid-template-columns:42px 1fr;align-items:start}
+#main .sli-now.is-night{grid-template-columns:42px 1fr auto;align-items:center}
+#main .sli-now-go{display:inline-block;background:none;color:#46638c;padding:0;margin-top:8px;font-size:14px;white-space:normal}
+#main .sli-now-copy b{font-size:20px}

@@ -637,7 +637,10 @@
       glanceEl.classList.add('ssw-dc-card');
       // See how it all works together (nap stages): one short nap shifts the rest of the day.
       // Dec 1: Three naps gets "Inside {p} sleep" (illustrated explainers) in this slot; the short-nap strip is one of its tiles.
-      if (v === 2 && window.sleepInsideHtml && !main.querySelector('.sli')) glanceEl.insertAdjacentHTML('afterend', sleepInsideHtml(go));
+      // Dec 2 (app-first): for the baby's own Three naps stage, the page opens on now: the right-now card and "What's
+      // happening?" sit above the day overview, which becomes the reference.
+      if (v === 2 && live && stageNow() === 2 && window.sliRightNow && !main.querySelector('.sli-now')) { { const tb = main.querySelector('.ssw-tabs'); (tb || hero).insertAdjacentHTML(tb ? 'afterend' : 'beforebegin', sliRightNow(2) + sliHappening()); } const rc = main.querySelector('.hub-rough-card'); if (rc) rc.remove(); }
+      if (v === 2 && live && stageNow() === 2) { /* the overview's own short-nap strip is now "Woke too soon" */ }
       else if (v >= 2 && !main.querySelector('.ssw-works')) glanceEl.insertAdjacentHTML('afterend', `<h2 class="hub-h2">${F('How it fits together')}</h2><button class="ssw-works" onclick="${go('chg:Sleep:d:shortnap')}"><span class="ssw-works-pic"><img src="${IMG + (v === 2 ? 'mattress.jpg' : 'standing.jpg')}" alt="" loading="lazy"><em>${F('If a nap is shorter')}</em></span><span class="ssw-works-r"><em>${F('Then the rest of the day shifts')}</em><span class="ssw-works-strip"><i></i><b></b><i></i><b></b><i class="is-short"></i><b class="is-moved"></b><i></i></span><small>${F('Move the next nap earlier, or plan for an earlier bedtime.')}</small></span></button>`);
     }
     if (hero && hero.__sswBand && glanceEl && !glanceEl.querySelector('.ssw-glance-band')) glanceEl.insertAdjacentElement('afterbegin', hero.__sswBand);
@@ -788,7 +791,7 @@
   function ensureTabs() {
     const hr = document.querySelector('#main .ssw-hero'); if (!hr || hr.dataset.sswView == null) return;
     const chip = hr.querySelector('.st-chip'); if (chip) chip.remove();
-    if (!document.querySelector('#main .ssw-tabs')) hr.insertAdjacentHTML('beforebegin', tabs(+hr.dataset.sswView));
+    if (!document.querySelector('#main .ssw-tabs')) (document.querySelector('#main .sli-now') || hr).insertAdjacentHTML('beforebegin', tabs(+hr.dataset.sswView));
   }
   let queued = false;
   const watch = () => { const mn = document.querySelector('#main'); if (!mn || mn.__sswObs) return; mn.__sswObs = new MutationObserver(() => { if (queued) return; queued = true; Promise.resolve().then(() => { queued = false; try { ensureTabs(); } catch (e) { console.error(e); } }); }); mn.__sswObs.observe(mn, { childList: true, subtree: true }); };
