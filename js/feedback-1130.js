@@ -678,7 +678,7 @@
     return page(`<header class="fb-rp-head"><figure>${img(r.pic, r.n)}</figure><h1>${F(r.n)}</h1><p class="fb-rp-meta"><span class="fb-rp-mrow"><span class="fb-rp-mi">${I.clock}${F(r.time)}</span><span class="fb-rp-mi">${I.fork}${F(r.makes)}</span>${/freezer/i.test(r.keep) ? `<span class="fb-rp-mi">${I.snow}${F('Freezes well')}</span>` : ''}</span></p></header>`,
       `<section class="fb-rp-serve"><span class="fb-rp-sph"><img src="assets/feeding/rv-${r.id}.jpg?v=1" alt="" loading="lazy"></span><div><b>${F(forLine)}</b><p>${F(serveFor(r, m))}</p></div></section>`
       + (al ? `<p class="fb-rp-al">${I.drop}<span>${F(al)}</span></p>` : '')
-      + h2('Ingredients') + `<ul class="fb-rp-ingl">${ing.map(x => `<li>${ingImg(x.k)}<span><b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</span></li>`).join('')}</ul>`
+      + h2('Ingredients') + `<div class="fb-rp-ing fb-rp-ing2" style="--n:${Math.min(ing.length, 4)}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
       // Dec 1 (Yarden): the full instruction for every step, so the page works without Cook with me.
       + `<div class="fb-rp-sh">${h2('Steps')}<button class="fb-rp-cookpill" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button></div>`
       // Heating the oven is said once, above the steps, so the first step reads as short as the others.
