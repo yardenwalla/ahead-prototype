@@ -463,15 +463,21 @@
     let b = `<nav class="cc-pills" aria-label="${F('Childcare stages')}">${PILL.map((n, i) => `<button class="${i === view ? 'is-on' : ''}${i === cur ? ' is-now' : ''}" aria-current="${i === view ? 'page' : 'false'}" onclick="openPage('chg:${CAT}:s:${i}')">${i === cur ? '<i aria-hidden="true"></i>' : ''}${F(n)}${i === cur ? `<span class="cc-sr">${F(', where you are now')}</span>` : ''}</button>`).join('')}</nav>`
       + (view !== cur ? `<div class="cc-pill-note"><span>${F(view > cur ? 'Just a preview.' : 'A look back.')}</span><button onclick="ccSetStage(${view})">${F(MOVE[view])} →</button></div>` : '');
     // Nov 23 cohesion pass: the same top card as every other guide (label, headline, lead, then the photo in the 16:10 frame).
-    b += `<header class="hub-hero cc-hero cc-std-hero"><p class="cc-std-eyebrow">${F(S.eyebrow)}</p><h1>${F(S.t)}</h1><p class="hub-lead">${F(S.lead)}</p><div class="cc-std-photo"><img src="assets/childcare/stage${view}.jpg" alt=""></div></header>`
+    // Dec 1 (Yarden's inspiration): once a family has chosen care, Get ready speaks to that caregiver by name.
+    const chT = view === 1 ? chosenNow() : null, chName = chT && chT.c.name && chT.c.name !== 'Unnamed' ? esc3(chT.c.name) : '';
+    b += `<header class="hub-hero cc-hero cc-std-hero"><p class="cc-std-eyebrow">${F(S.eyebrow)}</p><h1>${chName ? F('Get ready for ') + chName : F(S.t)}</h1><p class="hub-lead">${F(S.lead)}</p><div class="cc-std-photo"><img src="assets/childcare/stage${view}.jpg" alt=""></div></header>`
       ;   // Nov 22: Get ready's tip now lives in the easing-in steps below
     if (view === 0) {
       // Nov 19: the signature visual. Four kinds of regular care side by side, facts not scores; a chip highlights a row
       // and ticks the cell that's strongest on it, but nothing picks a winner for the family (design guide).
       // Round 6: four big photo cards, one line each, then the comparison one tap away.
-      b += `<div class="cc-grid2">${COLS.map(([k]) => { const m = (list[k] || []).length; return `<button class="cc-card2" onclick="openPage('chg:${CAT}:d:${k}')"><img src="assets/childcare/card-${k}.jpg" alt="" loading="lazy"><b>${F(CMP_NAME[k])}&nbsp;›</b><small>${F(m ? `${m} on your shortlist` : ONE[k])}</small></button>`; }).join('')}</div>`
+      b += `<div class="cc-grid2">${COLS.map(([k]) => { const m = (list[k] || []).length; return `<button class="cc-card2" onclick="openPage('chg:${CAT}:d:${k}')"><img src="assets/childcare/card-${k}.jpg" alt="" loading="lazy"><b>${F(CMP_NAME[k])}&nbsp;›</b><small>${F(ONE[k])}</small></button>`; }).join('')}</div>`
         + `<div class="hub-list cc-cmp-link">` + homeRow('fit', 'blocks', 'Compare your options', 'Hours, group size, sick days and cost', 'compare')
         + homeRow('plan', 'notepad', 'Plan your care', 'When to start, and what comes next', 'plan') + `</div>`;
+      // Dec 1 (Yarden's inspiration): the places and people a family already added, on the page itself, not three taps
+      // down inside each kind of care. Nothing new to fill in; with an empty shortlist the page stays as it was.
+      { const sl = []; COLS.forEach(([k]) => (list[k] || []).forEach(c => sl.push([k, c])));
+        if (sl.length) b = b.replace(`<div class="hub-list cc-cmp-link">`, `<h2 class="hub-h2">${F('Your shortlist')}</h2><div class="cc-slist">${sl.map(([k, c]) => `<button onclick="openPage('chg:${CAT}:d:cand-${k}-${c.id}')"><span class="cc-slist-ph"><img src="assets/childcare/card-${k}.jpg" alt="" loading="lazy"></span><span class="cc-slist-tx"><b>${esc3(c.name || 'Unnamed')}</b><small>${F(CMP_NAME[k])}</small>${(c.liked || c.confirm) ? `<em>${c.confirm ? `${hubArt('info', CAT)}${F('To confirm: ')}${esc3(c.confirm)}` : `${hubArt('heart', CAT)}${esc3(c.liked)}`}</em>` : ''}</span><i aria-hidden="true">›</i></button>`).join('')}</div><div class="hub-list cc-cmp-link">`); }
       // Round 12 (Yarden): the rest is one tap away, so the page is the four options and two next steps.
       b += `<details class="hub-card cc-more cc-more-links"><summary><span>${hubArt('star', CAT)}</span><div><b>${F('More help and planning')}</b><small>${F('Babysitters, extra help, paying, a quick quiz')}</small></div></summary><div class="hub-list">`
         + homeRow('sitter', 'moon', 'Babysitter', 'For a night out, or a break', 'sitter')
@@ -484,7 +490,7 @@
       const ease = home1 ? [['Meet at home together', 'Let Maya get to know {p} nanny with you there.'], ['A paid trial day', 'You stay home, a room away.'], ['A quick, warm goodbye', 'The same short goodbye each time.']]
         : fam1 ? [['Spend time together first', 'Let Maya get used to their place and their way.'], ['A practice day', 'A few hours, then a full day.'], ['A quick, warm goodbye', 'The same short goodbye each time.']]
         : [['Visit together', 'Let Maya explore and meet {p} caregiver.'], ['A short practice day', 'A few hours first, then build up.'], ['A quick, warm goodbye', 'The same short goodbye each time.']];
-      b += `<h2 class="hub-h2">${F('Easing in, step by step')}</h2><ol class="cc-route cc-ease">${ease.map(([t, d], i) => `<li><i>${i + 1}</i><div><b>${F(t)}</b><span>${F(d)}</span></div></li>`).join('')}</ol>`;
+      b += `<h2 class="hub-h2">${F('Easing in, step by step')}</h2><ol class="cc-ease2">${ease.map(([t, d], i) => `<li><i>${i + 1}</i><div><b>${F(t)}</b><span>${F(d)}</span></div></li>`).join('')}</ol>`;
       b += careCardButton(card);
       b += `<h2 class="hub-h2">${F('Before day one')}</h2><div class="hub-list">`
         + homeRow('ready', 'bag', 'Get ready for day one', `Your countdown, and packing ${bm0 && fm0 ? 'milk and formula' : bm0 ? 'pumped milk' : 'formula'}`, 'ready')
