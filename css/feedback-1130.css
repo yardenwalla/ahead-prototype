@@ -816,3 +816,8 @@
 #main li.fb-rp-pre{align-items:center;gap:10px;padding:12px 0;font-size:15px;font-weight:600;color:#6b4256}
 #main li.fb-rp-pre svg{width:22px;height:22px;flex:none;color:#9b4766;margin:0 2px}
 #main .fb-rp-ing{grid-auto-columns:calc((100% - 16px) / var(--c,3))}
+/* The time, servings and freezer line fits on one row on phones down to 360px. */
+#main .fb-rp-meta{font-size:14.5px}
+#main .fb-rp-mrow{margin-left:-10px}
+#main .fb-rp-mi,#main .fb-rp-mi:first-child{padding:0 9px;gap:5px}
+#main .fb-rp-meta svg{width:16px;height:16px}
