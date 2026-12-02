@@ -97,33 +97,43 @@
   const hNow = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
   const isNight = () => { const h = hNow(); return h >= 19.5 || h < 5.5; };
   const openPlan = v => `openPage('chg:Sleep:d:day:${v}');setTimeout(function(){var b=document.querySelector('#main .dz-seg [data-t=plan]');if(b)b.click()},60)`;
-  window.sliRightNow = v => {
-    if (!window.dzPlanAt) return '';
-    if (isNight()) return `<button class="sli-now is-night" onclick="openPage('chg:Sleep:d:wakes')"><span class="sli-now-ic" aria-hidden="true">${H().art('moon', 'Sleep')}</span><span class="sli-now-copy"><small>${F('Right now')}</small><b>${F('Up at night?')}</b><span>${F('What to do, and why it happens')}</span></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
-    const { one, rng } = window.dzFmt, h = hNow(), ed0 = (dzPlanState(v) || {}).edited, D = window.dzDay && dzDay[v];
-    // Until the parent tells us otherwise, "right now" reads straight off the example day, so it matches the overview.
-    const at = !ed0 && D ? D.naps.map(n => [n[0], n[1], n[1] + 0.5]).concat([['Bedtime', D.bed, D.bed + 0.5]]) : dzPlanAt(v);
-    const next = at.find(([, a, b]) => b >= h - 0.1) || at[at.length - 1], bed = at[at.length - 1];
-    const isBed = next === bed, ed = (dzPlanState(v) || {}).edited;
-    return `<button class="sli-now" onclick="${openPlan(v)}"><span class="sli-now-ic" aria-hidden="true">${H().art(isBed ? 'moon' : 'crib', 'Sleep')}</span><span class="sli-now-copy"><small>${F(ed ? 'Today, from what you told us' : 'Right now')}</small><b>${F(isBed ? `Bedtime around ${one(bed[1])}` : `${next[0] === 'Catnap' ? 'Catnap' : 'Next nap'} around ${one(next[1])}`)}</b><span>${F(isBed ? `Between ${rng(bed[1], bed[2])}` : `Bedtime around ${one(bed[1])}`)}</span><em class="sli-now-go">${F(ed ? 'See or change today’s plan' : 'Nap ran short or long? Adjust today')} ›</em></span></button>`;
-  };
   const HAP = { soon: ['sunrise', 'Woke too soon', 'chg:Sleep:d:awake'], fall: ['crib', 'Won’t fall asleep', 'chg:Sleep:d:naphelp:fight'], skip: ['sun', 'Skipped a nap', 'chg:Sleep:d:naphelp:skip'], night: ['moon', 'Waking at night', 'chg:Sleep:d:wakes'] };
   const HTINT = ['#e6f5ec', '#e7effc', '#fff3dc', '#fdeee6'];
   window.sliHappening = () => { const order = isNight() ? ['night', 'fall', 'soon', 'skip'] : ['soon', 'fall', 'skip', 'night'];
     return `<section class="sli-hap"><h2 class="hub-h2">${F('What’s happening?')}</h2><div class="sli-hap-grid">${order.map((k, i) => { const [ic, t, r] = HAP[k]; return `<button class="sli-hap-tile" onclick="openPage('${r}')"><span class="sli-hap-ic" style="background:${HTINT[i]}" aria-hidden="true">${H().art(ic, 'Sleep')}</span><b>${F(t)}</b><span class="hub-chev" aria-hidden="true">›</span></button>`; }).join('')}</div><button class="sli-more" onclick="openPage('chg:Sleep:d:rough')">${F('Other sleep challenges')} <span aria-hidden="true">›</span></button></section>`; };
 
+
   const STATES = [['sleep/sleepy', 'Calm and drowsy', 'Give {o} a few minutes. {S} may drift back off.'], ['sleep/overtired', 'Crying or upset', 'Go to {o}. Check the diaper, a feed or comfort, and help {o} settle.'], ['sleep/alert', 'Alert and happy', 'It’s okay to end the nap. {S’s} likely done for now.']];
+  // "If the nap is over": a compact planner inside the card (Yarden's mockup), on today's remembered plan.
+  const adjBody = () => { const v = 2, P = dzPlanState(v), D = dzDay[v], { one, rng } = dzFmt, at = dzPlanAt(v);
+    const toIn = h => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+    const chips = D.naps.map((n, i) => `<button aria-pressed="${P.ev === i + 1}" onclick="sliAdj('ev',${i + 1})">${F(n[0])}</button>`).join('');
+    const nx = at.find(x => x[0] !== 'Bedtime'), bed = at[at.length - 1], early = bed[1] < D.bed - 0.2;
+    const tlItems = at.map(([n, a, b]) => [n === 'Bedtime' ? 'night' : n === 'Catnap' ? 'cat' : 'nap', one(a), n === 'Bedtime' ? 'Bedtime' : n === nx[0] ? 'Next nap' : n, n === 'Bedtime' ? (early ? `May be earlier, around ${rng(a, b)}` : `Around ${rng(a, b)}`) : `Around ${rng(a, b)}`]);
+    return `<div class="sli-adj-in"><div class="sli-adj-row"><span>${F('Which nap ended?')}</span><div class="dz-sseg is-${D.naps.length}">${chips}</div></div>`
+      + `<div class="sli-adj-row"><span>${F('Woke at')}</span><label class="dz-when">${H().art('clock', 'Sleep')}<span class="dz-when-v">${one(P.t)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="time" value="${toIn(P.t)}" aria-label="${F('Woke at')}" onchange="sliAdj('t',this.value)"></label></div>`
+      + (nx ? `<div class="sli-adj-next"><b>${F(`Next nap around ${one(nx[1])}`)}</b></div>` : '')
+      + `<div class="dz-tlcard">${tlList(tlItems)}</div><p class="sli-adj-foot">${F('A flexible example. Follow {p} cues.')}</p></div>`; };
+  const tlList = items => `<ol class="dz-tl">${items.map(([k, time, title, sub]) => `<li class="dz-k-${k}"><span class="dz-tl-time">${time.replace(/^(\d+) (am|pm)$/, '$1:00 $2')}</span><i aria-hidden="true"></i><span class="dz-tl-copy"><b>${F(title)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
+  window.sliAdj = (k, val) => { const P = dzPlanState(2), D = dzDay[2];
+    if (k === 'ev') { P.ev = +val; P.t = Math.max(D.naps[P.ev - 1][1] + 0.5, Math.min(D.naps[P.ev - 1][2], hNow())); }
+    else if (k === 't') { const [a, b] = String(val).split(':').map(Number); if (!isNaN(a)) P.t = a + (b || 0) / 60; }
+    P.short = true; P.edited = 1; dzPlanSave();
+    const box = document.getElementById('sli-adj'); if (box) box.innerHTML = adjBody(); };
+  window.sliAdjOpen = btn => { const P = dzPlanState(2), D = dzDay[2];
+    if (!P.edited) { let ev = 1; D.naps.forEach((n, i) => { if (hNow() >= n[1]) ev = i + 1; }); P.ev = ev; P.t = Math.max(D.naps[ev - 1][1] + 0.5, Math.min(D.naps[ev - 1][2], hNow())); P.short = true; }
+    const box = document.getElementById('sli-adj'); box.innerHTML = adjBody(); box.hidden = false; btn.hidden = true; };
   function awakePage() {
-    const v = 2, P = window.dzPlanState ? dzPlanState(v) : null;
-    if (P && !P.edited && P.ev > 0) P.short = true; // they came here because a nap was short
     const rows = H().TPLB && H().TPLB.photoRows ? H().TPLB.photoRows(STATES) : '';
     return shell(head('sunrise', 'Naps', 'Awake already?', 'A short nap is common at this age. What to do depends on how {s} seems right now.')
       + `<h2 class="hub-h2">${F('How does {s} seem?')}</h2>${rows}`
-      + `<h2 class="hub-h2">${F('If the nap is over')}</h2><p class="sli-sub">${F('The next nap may come sooner. Here’s the rest of today.')}</p>`
-      + (window.dzPlanBody ? `<div id="dz-plan-${v}" class="sli-plan">${dzPlanBody(v)}</div>` : '')
+      + `<section class="sli-over"><div class="sli-over-top"><span class="sli-over-ic" aria-hidden="true">${H().art('sunrise', 'Sleep')}</span><span><b>${F('If the nap is over')}</b><small>${F('{S} may be ready for {p} next nap sooner.')}</small></span></div>`
+      + `<button class="sli-over-btn" onclick="sliAdjOpen(this)">${H().art('calendar', 'Sleep')}<span>${F('Adjust the rest of today')}</span><span aria-hidden="true">›</span></button><div id="sli-adj" hidden></div></section>`
       + `<h2 class="hub-h2">${F('Why it happens')}</h2>`
-      + `<button class="sli-why" onclick="openPage('chg:Sleep:d:cycles')"><span class="sli-why-pic">${TILE.cycles()}</span><span class="sli-why-copy"><b>${F('Naps often end between sleep cycles')}</b><small>${F('See how a cycle works')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`);
+      + `<button class="sli-why" onclick="openPage('chg:Sleep:d:cycles')"><span class="sli-why-pic">${TILE.cycles()}</span><span class="sli-why-copy"><b>${F('Naps often end between sleep cycles')}</b><small>${F('See how a cycle works')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`
+      + H().list('', [H().row({ icon: 'earlier', cat: 'Sleep', title: 'If short naps keep happening', sub: 'What to try, and when to adjust', onclick: `openPage('chg:Sleep:d:shortnap')` })]));
   }
+
   const base = window.changesRoute;
   window.changesRoute = function (p, ...a) {
     if (p === 'chg:Sleep:d:pressure') return pressurePage();
