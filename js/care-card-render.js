@@ -40,63 +40,62 @@ window.aheadCareCard = function (d, inApp) {
   const leaves = '<svg class="leaves" viewBox="0 0 66 58" aria-hidden="true"><path d="M3 37C5 19 21 6 41 5C39 24 23 35 3 37Z" fill="#f8c4a7"/><path d="M21 56C24 36 41 19 64 13C61 36 44 52 21 56Z" fill="#f8c4a7"/></svg>';
   let h = `<header class="hero">${leaves}<div class="hero-copy"><p class="hello">${n}’s care card</p><h1 class="acc-h1">${n}</h1>${age ? `<p class="age">${age}</p>` : ''}${d.d ? `<p class="upd">Updated ${esc(d.d)}</p>` : ''}</div><img class="hero-art" src="assets/childcare/care-card-hands.jpg" alt=""></header>`;
 
-  // Dec 1 (Yarden's Minimal / Typical / Detailed mockup): the card changes shape with how much the family filled in.
-  // Minimal: a big thank-you and two illustrated tiles. Typical: a card per topic with two big facts. Detailed: who to
-  // call first, then everything, in rows. Nothing is ever filled in for the family.
+  // Dec 1 (Yarden: "make sure each one ends up with a nice looking card"): one layout that adapts to what was filled in,
+  // instead of three fixed shapes that jumped around. Each section picks the form that suits how much it holds:
+  //  - Feeding and Sleep become two small illustrated tiles when each says only a line or two;
+  //  - otherwise each is a card: two or three facts side by side, or one fact on its own, then any extra rows.
+  // Everything entered shows somewhere; nothing is filled in for the family.
   const A = 'assets/childcare/cc-';
   const sentence = xs => xs.length < 2 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
   const nursing = d.milk === 'Breast milk' && !d.oz, hrs = d.often && /hour/.test(d.often) ? String(d.often).replace(/^Every /i, '') : '';
+  const oftenTxt = hrs ? `every ${esc(hrs)}` : d.often ? esc(String(d.often).toLowerCase()) : '';
   const SOL = { 'A few foods': 'Mashed and soft pieces', 'Most foods': 'Finger foods, cut small' }, sol = d.solids && d.solids !== 'Not yet' ? (SOL[d.solids] || d.solids) : '';
   const milkName = nursing ? 'Breast milk' : d.milk === 'Both' ? 'Breast milk and formula' : d.milk ? esc(d.milk) : '';
   const comf = [...(d.calm || []), d.other].filter(Boolean).map(x => String(x).toLowerCase());
+  const parName = d.par && d.par[0] ? esc(d.par[0]) : '', parPh = d.par && d.par[1];
   const backups = [];
   (d.c || []).filter(c => c[0] || c[1]).forEach(([nm, ph]) => backups.push([nm || 'Backup', ph, '']));
   if (d.doc && (d.doc[0] || d.doc[1])) backups.push([d.doc[0] ? `Dr. ${String(d.doc[0]).replace(/^Dr\.?\s*/i, '')}` : 'Pediatrician', d.doc[1], d.doc[0] ? 'Pediatrician' : '']);
-  const parName = d.par && d.par[0] ? esc(d.par[0]) : '', parPh = d.par && d.par[1];
   const alg = d.allergy && !/^none/i.test(d.allergy) ? esc(d.allergy) : '';
-  if (parName && !parPh) backups.unshift([d.par[0], '', 'Parent']);
-  // Dec 1 (Yarden: "not all the information I added is showing"): the shape is picked from WHICH things were filled
-  // in, so a smaller shape is only used when it can show every one of them. Anything more goes to Detailed.
-  const has = { milk: !!d.milk, hrs: !!(hrs || d.often), oz: !!d.oz, sol: !!sol, likes: !!(sol && d.likes), naps: !!d.naps, times: !!(d.times || []).length, bed: !!d.bed, dress: !!(d.dress || []).length, asleep: !!(d.asleep || []).length, comf: !!comf.length };
-  const core = Object.keys(has).filter(k => has[k]);
-  const fits = ok => core.every(k => ok.includes(k));
-  const tier = fits(['milk', 'hrs', 'naps', 'comf']) && core.length <= 3 && !backups.length && !(d.day || []).length ? 'min'
-    : fits(['milk', 'hrs', 'oz', 'naps', 'bed', 'comf']) && !(has.hrs && has.oz) ? 'typ' : 'det';
-  const napsTxt = d.naps ? `${esc(d.naps)} a day` : '';
+  const napsTxt = d.naps ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'} a day` : '';
   const bedTxt = d.bed ? esc(nb(String(d.bed).replace(/:00 /, ' '))) : '';
+  const dress = (d.dress || []).map(x => esc(x)), times = (d.times || []).map(t => esc(nb(t))), asleep = (d.asleep || []).map(x => esc(String(x).toLowerCase()));
+  const likes = sol && d.likes ? esc(d.likes) : '';
+
+  // Tiles when Feeding and Sleep each fit in a line or two.
+  const feedLines = [milkName && cap(milkName), [oftenTxt, d.oz && `${esc(d.oz)} a bottle`].filter(Boolean).join(', ')].filter(Boolean);
+  const sleepLines = [napsTxt, bedTxt && `Bedtime ${bedTxt}`, dress.length && `Sleeps in ${dress.join(' and ').toLowerCase().replace(/^sleep sack/, 'a sleep sack')}`].filter(Boolean);
+  const tiles = !sol && !likes && !times.length && !asleep.length && feedLines.length <= 2 && sleepLines.length <= 2 && (feedLines.length || sleepLines.length);
+  const short = tiles && !backups.length && !(d.day || []).length;
+
   const col = (label, big, sub) => `<div class="col"><small>${label}</small><b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
-  const cols = xs => { xs = xs.filter(Boolean); return xs.length ? `<div class="cols n${xs.length}">${xs.join('')}</div>` : ''; };
+  const facts = xs => { xs = xs.filter(Boolean); return !xs.length ? '' : xs.length === 1 ? `<div class="solo">${xs[0]}</div>` : `<div class="cols n${xs.length}">${xs.join('')}</div>`; };
   const line = (k, label, v) => v ? `<div class="ln2">${svg(k)}<p><b>${label}:</b> ${v}</p></div>` : '';
 
-  if (tier !== 'det') h += `<p class="welcome w-${tier}">${tier === 'min' ? `Thanks for taking care of <span style="white-space:nowrap">${n}! <span aria-hidden="true">💛</span></span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}</p>`;
-  if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'my parent'}</span><em>${esc(parPh)}</em></a>`;
+  h += `<p class="welcome w-${short ? 'min' : 'typ'}">${short ? `Thanks for taking care of <span style="white-space:nowrap">${n}! <span aria-hidden="true">💛</span></span>` : `Thanks for helping care for ${n}! Here’s what’s helpful to know.`}${parName && !parPh ? `<small class="sig">From ${parName}</small>` : ''}</p>`;
+  if (parPh) h += `<a class="callp" href="tel:${tel(parPh)}">${svg('phone')}<span>Call or text ${parName || 'us'}</span><em>${esc(parPh)}</em></a>`;
   if (parPh || backups.some(x => x[1])) h += `<p class="e911s">In an emergency, call 911 first.</p>`;
-  if (!alg && d.allergy) h += `<p class="algnone">${svg('shield')}No known allergies or medicines</p>`;
-  if (alg) h += `<section class="algp"><span class="al-ic">!</span><p><b>${alg}</b> · Check with ${parName || 'us'} before new foods.</p></section>`;
+  if (alg) h += `<section class="algp"><span class="al-ic">!</span><p>${/^Yes, please ask/i.test(d.allergy) ? `<b>Has an allergy</b> · Ask ${parName || 'us'} before giving anything new.` : `<b>${alg}</b> · Check with ${parName || 'us'} before new foods.`}</p></section>`;
+  else if (d.allergy) h += `<p class="algnone">${svg('shield')}No known allergies or medicines</p>`;
 
-  if (tier === 'min') {
-    const t = [];
-    if (milkName) t.push(`<section class="mt is-feed"><img src="${A}bottle.png?v=3" alt=""><b>Feeding</b><span>${milkName}${hrs ? `, every ${esc(hrs)}` : ''}</span></section>`);
-    if (napsTxt || bedTxt) t.push(`<section class="mt is-sleep"><img src="${A}moon.png?v=3" alt=""><b>Sleep</b><span>${napsTxt ? `${esc(d.naps)} nap${d.naps === '1' ? '' : 's'} a day` : `Bedtime ${bedTxt}`}</span></section>`);
-    if (t.length) h += `<div class="mts n${t.length}">${t.join('')}</div>`;
-    if (comf.length) h += `<section class="cd is-help"><header>${svg('heart')}<b>What helps</b></header><p class="cd-p">${esc(cap(sentence(comf)))}.</p></section>`;
-  } else {
-    // Feeding
-    const fcols = tier === 'typ'
-      ? [milkName && col('Milk', milkName), hrs ? col('Every', esc(hrs)) : d.oz ? col('Per bottle', esc(d.oz)) : sol ? col('Solids', esc(cap(sol.toLowerCase()))) : '']
-      : [milkName && col('Milk', milkName, [hrs && `Every ${esc(hrs)}`, d.oz && `${esc(d.oz)} per bottle`].filter(Boolean).join(' · ')), sol && col('Solids', esc(cap(sol.toLowerCase())))];
-    const frows = tier === 'det' ? line('heart', 'Likes', sol && d.likes ? esc(d.likes) : '') : '';
-    if (fcols.some(Boolean) || frows) h += `<section class="cd2 is-feed">${tier === 'det' && sol ? `<img class="acc-art" src="${A}bowl.png?v=3" alt="">` : ''}<header>${svg(d.milk === 'Breast milk' ? 'nurse' : 'bottle')}<b>Feeding</b></header>${cols(fcols)}${frows}</section>`;
-    // Sleep
-    const scols = [napsTxt && col('Naps', napsTxt), bedTxt && col('Bedtime', bedTxt), tier === 'det' && (d.dress || []).length && col('Sleeps in', esc(d.dress[0]), d.dress.length > 1 ? esc(d.dress.slice(1).join(', ')) : '')];
-    const srows = tier === 'det' ? line('bed', 'Nap times', (d.times || []).length ? d.times.map(t => esc(nb(t))).join(', ') : '') + line('moon', 'Settles with', (d.asleep || []).length ? esc(d.asleep.join(' and ').toLowerCase()) : '') + line('heart', 'Calms with', comf.length ? esc(sentence(comf)) : '') : '';
-    if (scols.some(Boolean) || srows) h += `<section class="cd2 is-sleep"><span class="stars" aria-hidden="true">✦ ✦</span><header>${svg('moon')}<b>Sleep</b></header>${cols(scols)}${srows}</section>`;
-    if (tier === 'typ' && comf.length) h += `<section class="cd2 is-comf"><img class="acc-art" src="${A}rainbow.png?v=3" alt=""><header>${svg('heart')}<b>Comforts</b></header><p class="cd-p">${esc(cap(comf.join(', ')))}</p></section>`;
+  // Each section picks its own form: a small illustrated tile when it says a line or two, a card when it holds more.
+  const feedTile = !sol && !likes && feedLines.length <= 2, sleepTile = !times.length && !asleep.length && sleepLines.length <= 2;
+  if (feedLines.length && feedTile) h += `<div class="mts n1"><section class="mt is-feed"><img src="${A}bottle.png?v=3" alt=""><b>Feeding</b><span>${feedLines.join('<br>')}</span></section></div>`;
+  else {
+    const fx = [milkName && col('Milk', milkName, [oftenTxt && cap(oftenTxt), d.oz && `${esc(d.oz)} per bottle`].filter(Boolean).join(' · ')), sol && col('Solids', esc(cap(String(sol).toLowerCase())))];
+    if (fx.some(Boolean) || likes) h += `<section class="cd2 is-feed">${sol ? `<img class="acc-art" src="${A}bowl.png?v=3" alt="">` : ''}<header>${svg('bottle')}<b>Feeding</b></header>${facts(fx)}${line('heart', 'Likes', likes)}</section>`;
   }
+  if (sleepLines.length && sleepTile) h += `<div class="mts n1"><section class="mt is-sleep"><img src="${A}moon.png?v=3" alt=""><b>Sleep</b><span>${sleepLines.join('<br>')}</span></section></div>`;
+  else {
+    const sx = [d.naps && col('Naps', `${esc(d.naps)} a day`), bedTxt && col('Bedtime', bedTxt), dress.length && col('Sleeps in', dress[0], dress.slice(1).join(', '))];
+    const sr = line('bed', 'Nap times', times.join(', ')) + line('moon', 'Settles with', sentence(asleep));
+    if (sx.some(Boolean) || sr) h += `<section class="cd2 is-sleep"><span class="stars" aria-hidden="true">✦ ✦</span><header>${svg('moon')}<b>Sleep</b></header>${facts(sx)}${sr}</section>`;
+  }
+  if (comf.length) h += `<section class="cd2 is-comf"><img class="acc-art" src="${A}rainbow.png?v=3" alt=""><header>${svg('heart')}<b>What helps</b></header><p class="cd-p">${esc(cap(sentence(comf)))}.</p></section>`;
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
-  if (backups.length) h += `<section class="cd2 is-call"><header>${svg('nurse')}<b>${parPh ? 'Additional contacts' : 'Contacts'}</b></header>${backups.map(([nm, ph, role]) => `<div class="ct"><span><b>${esc(nm)}</b>${role ? ` (${role})` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
-  if (tier !== 'det') h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
+  if (backups.length) h += `<section class="cd2 is-call"><header>${svg('nurse')}<b>${parPh ? 'Other people to call' : 'Who to call'}</b></header>${backups.map(([nm, ph, role]) => `<div class="ct"><span><b>${esc(nm)}</b>${role ? ` (${role})` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
+  if (short) h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
@@ -359,4 +358,13 @@ window.aheadCareCard.css = `<style>
 :is(#main,body) .acc2 .algnone{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:14px;color:var(--soft)}
 :is(#main,body) .acc2 .algnone svg{width:18px;height:18px;color:#5f7330}
 :is(#main,body) .acc2 .deco{width:64%!important;height:auto!important;object-fit:contain!important;margin:6px 0 -2px 0!important;border-radius:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 55%,transparent 97%),linear-gradient(to top,transparent 0,#000 18%);mask-composite:intersect}
+:is(#main,body) .acc2 .solo{position:relative;margin-top:8px;padding:0 2px}
+:is(#main,body) .acc2 .solo .col{text-align:left;padding:0}
+:is(#main,body) .acc2 .solo .col small{font-size:13px}
+:is(#main,body) .acc2 .solo .col b{font-size:20px}
+:is(#main,body) .acc2 .welcome .sig{display:block;margin-top:6px;font:500 15px/1.3 Figtree,system-ui,sans-serif;color:var(--soft)}
+:is(#main,body) .acc2 .cd2.is-comf .cd-p{padding-right:72px;min-height:40px}
+:is(#main,body) .acc2 .mts .mt span{line-height:1.35}
+:is(#main,body) .acc2 .acc-art{top:10px!important;right:14px!important;bottom:auto!important;width:50px!important;height:auto}
+:is(#main,body) .acc2 .cd2.is-feed:has(.acc-art) .ln2 p,:is(#main,body) .acc2 .cd2.is-comf .cd-p{padding-right:0!important;min-height:0!important}
 </style>`;

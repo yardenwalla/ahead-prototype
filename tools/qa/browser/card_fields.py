@@ -32,7 +32,7 @@ async def main():
       await pg.evaluate("([p,c])=>{localStorage.clear();localStorage.setItem('ahead-v2-profile',JSON.stringify(p));localStorage.setItem('ahead-carecard',JSON.stringify(c))}",[profile(8,'Formula','','he','Finley',0),c])
       await pg.reload(); await pg.wait_for_timeout(250); await pg.evaluate(opener('chg:Childcare:d:card')); await pg.wait_for_timeout(250)
       txt=await pg.evaluate("(document.querySelector('.acc2')||{}).innerText||''")
-      miss=[k for k in ks if not all(w in txt for w in FIELDS[k][1])]
+      miss=[k for k in ks if not all(w.lower() in txt.lower() for w in FIELDS[k][1])]
       if miss: bad+=1; print('MISSING', miss, 'for', sorted(ks))
     print('combos', len(combos), 'with missing', bad)
     await b.close()
