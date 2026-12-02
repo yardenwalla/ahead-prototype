@@ -29,7 +29,6 @@
 #main .dz-start{background:#e9f2e9;border-radius:22px;padding:16px 14px 12px;margin:0 0 18px}
 #main .dz-start h2{margin:0 2px;font-size:20px;color:var(--ink,#2b2732)}
 #main .dz-start>p{margin:3px 2px 12px;font-size:14px;color:var(--ink-2,#55606b)}
-#main .dz-start>small{display:block;text-align:center;font-size:12.5px;color:#5d6b60;margin-top:10px}
 #main .dz-start-row,#main .dz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 #main .dz-sign{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1)}
 #main .dz-sign[hidden]{display:none}
@@ -45,18 +44,6 @@
 #main .dz-chips button{all:unset;cursor:pointer;flex:none;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:#f1ece6;color:#4b4552}
 #main .dz-chips button[aria-pressed="true"]{background:#625084;color:#fff}
 #main .dz-none{text-align:center;color:var(--ink-2,#857d86);font-size:14px}
-#main .dz-sign-head{width:64px;height:64px;border-radius:18px;overflow:hidden;display:block;margin:0 0 12px;background:#fff}
-#main .dz-sign-head img{width:100%;height:100%;object-fit:cover;display:block}
-#main .dz-video{margin:0 0 12px}
-#main .dz-poster{all:unset;cursor:pointer;position:relative;display:grid;place-items:center;align-content:center;gap:10px;width:100%;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#cdbfae}
-#main .dz-poster::before{content:"";position:absolute;inset:-20px;background:var(--thumb) center/cover;filter:blur(14px) saturate(.8);opacity:.85}
-#main .dz-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(120,100,80,.15),rgba(90,70,50,.35))}
-#main .dz-poster .hub-embed-play{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;background:#fff;color:#2b2732;display:grid;place-items:center}
-#main .dz-poster .hub-embed-play svg{width:26px;height:26px}
-#main .dz-poster b{position:relative;z-index:1;color:#fff;font-size:15px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.25)}
-#main .dz-video iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:20px;display:block}
-#main .dz-how{margin:0 2px 4px;font-size:14.5px;line-height:1.45;color:var(--ink-2,#55505c)}
-#main .dz-how b{color:var(--ink,#2b2732)}
 #main .dz-today{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:18px;overflow:hidden}
 #main .dz-today-row{display:flex;gap:14px;align-items:center;padding:10px 14px 10px 10px}
 #main .dz-today-row+.dz-today-row{border-top:1px solid var(--line,#eee8e3)}
@@ -148,7 +135,6 @@
 #main .dz-rest-row:first-of-type{border-top:0}
 #main .dz-change{background:var(--card,#fffdf9);border:1px solid var(--line,#e5e9f2);border-radius:20px;padding:15px 16px;margin:0 0 6px}
 #main .dz-change b{color:#5b4e8f;font-size:16px}#main .dz-change p{margin:4px 0 0;font-size:14.5px;color:var(--ink-2,#55505c)}
-#main .dz-poster .hub-embed-play{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;transform:none!important;margin:0 auto}
 /* Dec 1, later: Try this together as one idea card, then "Little ways to connect" as two photo cards */
 #main .dvy-idea{background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(43,40,64,.05)}
 #main .dvy-idea-main{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px 14px 12px}
@@ -194,3 +180,8 @@
 #main .dz-page .hub-note{margin:12px 2px 0}
 #main .dvy-area .hub-chev{display:none}
 #main .dvy-area-copy{padding-right:10px}
+
+#main .dz-expect .hub-qa{margin:0 0 6px}
+#main .dz-expect .hub-qa>div{border-radius:20px}
+#main .dz-expect .hub-qa b{font-size:17px;margin:3px 0 2px}
+#main .dz-page .hub-embed{margin-bottom:14px}

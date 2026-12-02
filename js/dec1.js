@@ -55,24 +55,21 @@
   const START = ['milk', 'more', 'done'];
   const signTile = (k, inGrid) => { const s = SIGNS[k]; return `<button class="dz-sign"${inGrid && START.includes(k) ? ' data-start="1" hidden' : ''} data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}')"><span class="dz-sign-pic"><img src="${IMG(s.img)}" alt=""></span><b>${F(s.w)}</b></button>`; };
   function signsPage() {
-        const inner = `<section class="dz-start"><h2>${F('Start with three')}</h2><p>${F('Use them every day, at the same moments.')}</p><div class="dz-start-row">${START.map(k => signTile(k)).join('')}</div><small>${F('Pictures show the word, not the sign. Tap one to watch it.')}</small></section>`
+        const inner = `<section class="dz-start"><h2>${F('Start with three')}</h2><p>${F('Use them every day. Tap one to watch the sign.')}</p><div class="dz-start-row">${START.map(k => signTile(k)).join('')}</div></section>`
       + `<section class="dz-signs" data-g="all"><h2 class="hub-h2">${F('More signs')}</h2><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
       + `<div class="dz-chips" role="group" aria-label="${F('Sign groups')}">${GROUPS.map(([g, l]) => `<button data-g="${g}" aria-pressed="${g === 'all'}" onclick="dzSignFilter(this,'${g}')">${F(l)}</button>`).join('')}</div>`
       + `<div class="dz-grid">${Object.keys(SIGNS).map(k => signTile(k, true)).join('')}</div><p class="dz-none" hidden>${F('No sign with that name yet.')}</p></section>`
-      + H().list('What to expect', [H().row({ icon: 'calendar', cat: 'Development', title: 'Signing back: around 8–12 months', sub: (typeof earlyBday === 'function' && earlyBday() ? 'Often a little later for babies born early. ' : '') + 'Signing won’t slow down {p} talking' })])
-      + H().list('What helps', [H().row({ icon: 'chat', cat: 'Development', title: 'Say the word as you sign', sub: '“More?” while you sign more' }), H().row({ icon: 'clock', cat: 'Development', title: 'Use it at the same moments', sub: 'Every meal, every bath' }), H().row({ icon: 'heart', cat: 'Development', title: 'Cheer {p} version', sub: 'Even if it looks different from yours' })])
-      + `<p class="hub-embed-credit">${F('Sign videos from Sign ’n Grow, by an ASL interpreter.')}</p>`;
+      + `<h2 class="hub-h2">${F('What to expect')}</h2><div class="dz-expect">` + H().qa([['When will {s} sign back?', 'Around 8–12 months', (typeof earlyBday === 'function' && earlyBday() ? 'Often a little later for babies born early. ' : '') + 'Signing won’t slow down {p} talking.']]) + `</div>`
+      + `<h2 class="hub-h2">${F('What helps')}</h2>` + hubIconSteps([['chat', 'Say it as you sign', '“More?”'], ['clock', 'Use it daily', 'At the same moments'], ['heart', 'Cheer {p} version', 'Even if it looks different']], 'Development', F('Say the word as you sign it, use it at the same moments every day, and cheer the baby’s version.'), false)
+;
     return frame('Development', 'Baby signs', 'Give little hands a way to talk', 'Simple signs let {o} tell you what {s} {want|wants}, before the words come.', inner, `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span>`);
   }
-  window.dzPlaySign = (btn, id) => { const box = btn.closest('.dz-video'); if (box) box.classList.add('is-playing'); hubPlay(btn, id, 0); };
   function signPage(k) {
     const s = SIGNS[k]; if (!s) return null;
     const art = `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span>`;
-    const inner = `<figure class="dz-video"><button class="hub-embed-poster dz-poster" data-yt="${s.yt}" onclick="dzPlaySign(this,'${s.yt}')" aria-label="${esc(F('Play video: the sign for ' + s.w.toLowerCase()))}" style="--thumb:url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)"><span class="hub-embed-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></span><b>${F('Watch the sign')}</b></button></figure>`
-      + `<p class="dz-how"><b>${F('How to sign it:')}</b> ${F(s.how)}</p>`
-      + `<h2 class="hub-h2">${F('Try it today')}</h2><div class="dz-today">${s.today.map(([img, t, sub]) => `<div class="dz-today-row"><span class="dz-today-pic"><img src="${IMG(img)}" alt=""></span><span><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div>`
-      + H().note('Say the word as you sign. No need for {o} to copy you yet.')
-      + `<p class="hub-embed-credit">${F('Video: Sign ’n Grow.')} <a href="https://www.youtube.com/watch?v=${s.yt}" target="_blank" rel="noopener">${F('Open on YouTube ↗')}</a></p>`;
+    const inner = hubEmbed(s.yt, 'The sign for ' + s.w.toLowerCase(), 'Sign ’n Grow')
+      + H().list('', [H().row({ icon: 'hand', cat: 'Development', title: 'How to sign it', sub: s.how })])
+      + `<h2 class="hub-h2">${F('Try it today')}</h2><div class="dz-today">${s.today.map(([img, t, sub]) => `<div class="dz-today-row"><span class="dz-today-pic"><img src="${IMG(img)}" alt=""></span><span><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div>`;
     return frame('Development', 'Baby signs', s.w, s.means, inner, art);
   }
 
