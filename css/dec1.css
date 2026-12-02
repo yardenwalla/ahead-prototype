@@ -220,3 +220,19 @@
 #main .dz-sseg button{padding:6px 4px;line-height:1.2}
 #main .dz-tl li{background:none!important;color:inherit!important}
 #main .dz-tip{display:block}
+
+/* Dec 1 round 3 */
+#main .dz-opts button{padding:12px 16px}
+#main .dz-opts button span b{display:block;font-size:15.5px;font-weight:650;line-height:1.3}
+#main .dz-opts button span small{display:block;font-size:14px;font-weight:400;color:var(--ink-2,#6a6575);margin-top:1px}
+#main .dz-ans{display:grid;grid-template-columns:42px 1fr;gap:12px 13px;align-items:center;background:var(--card,#fffdf9);border:1px solid var(--line,#ece6e1);border-radius:20px;padding:16px;margin:20px 0 10px}
+#main .dz-ans-mark{width:42px;height:42px;border-radius:13px}
+#main .dz-ans small{font-size:12.5px;font-weight:600}
+#main .dz-ans b{font-size:17px;margin:1px 0 0}
+#main .dz-ans p{grid-column:1/-1;border-top:1px solid var(--line,#f0eae5);padding-top:12px;font-size:14px}
+#main .dz-ans.is-ok,#main .dz-ans.is-no,#main .dz-ans.is-soon,#main .dz-ans.is-wait{background:var(--card,#fffdf9)}
+#main .dz-ans.is-ok .dz-ans-mark{background:#e6f5ec}#main .dz-ans.is-no .dz-ans-mark{background:#fdeee6}#main .dz-ans.is-soon .dz-ans-mark,#main .dz-ans.is-wait .dz-ans-mark{background:#fff3dc}
+#main .dz-milkfoot{margin:0 2px 8px}
+#main .dz-dayroot .sv2-note{margin:0 0 12px}
+#main .dz-dayroot .sv2-note>i svg{width:23px;height:23px}
+#main .dz-tl .dz-k-done i svg,#main .dz-tl .dz-k-done i svg *{stroke:#fff!important}

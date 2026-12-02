@@ -114,8 +114,8 @@
   const famBr = () => { const x = X(); try { return x.isBreast() && (x.pumps() || x.stored() || x.formulaFam()); } catch (e) { return true; } };
   const famFm = () => { try { return X().formulaFam(); } catch (e) { return false; } };
   const WHERE = {
-    breast: [['counter', 'On the counter', 'When was it pumped?'], ['fridge', 'In the fridge', 'When was it pumped?'], ['freezer', 'In the freezer', 'When was it pumped?'], ['thawed', 'Thawed in the fridge', 'When was it fully thawed?'], ['warm', 'Warmed, or out of the fridge', 'When did you warm it or take it out?']],
-    formula: [['out', 'Out since it was made', 'When was it made?'], ['fridge', 'In the fridge since it was made', 'When was it made?']] };
+    breast: [['counter', 'On the counter', 'When was it pumped?', 'Keeps 4 hours'], ['fridge', 'In the fridge', 'When was it pumped?', 'Keeps 4 days'], ['freezer', 'In the freezer', 'When was it pumped?', 'Best within 6 months, OK up to 12'], ['thawed', 'Thawed in the fridge', 'When was it fully thawed?', 'Keeps 24 hours. Never refreeze'], ['warm', 'Warmed, or out of the fridge', 'When did you warm it or take it out?', 'Keeps 2 hours']],
+    formula: [['out', 'Out since it was made', 'When was it made?', 'Keeps 2 hours'], ['fridge', 'In the fridge since it was made', 'When was it made?', 'Keeps 24 hours']] };
   const pad = n => String(n).padStart(2, '0');
   const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   const tFmt = d => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(' AM', ' am').replace(' PM', ' pm');
@@ -131,7 +131,8 @@
     if (MK.started) return kind === 'formula' ? ['soon', 'Already started', 'Finish within 1 hour', 'From when the feed started. Then toss what’s left.']
       : ['soon', 'Already started', 'Use within 2 hours', 'After {s} {finish|finishes} this feed. Then toss what’s left.'];
     const add = h => new Date(at.getTime() + h * 36e5);
-    const ok = (lim, rule) => hrs <= lim ? ['ok', 'Yes, it’s good to use', `Until ${whenFmt(add(lim)).replace(/^(Today|Tomorrow)/, m => m.toLowerCase())}`, rule] : ['no', 'Time to toss it', 'Past its time', rule];
+    const left = lim => { const h = lim - hrs; return h >= 48 ? `About ${Math.round(h / 24)} days left` : h >= 1.5 ? `About ${Math.round(h)} hours left` : h >= 1 ? 'About 1 hour left' : `About ${Math.max(5, Math.round(h * 60 / 5) * 5)} minutes left`; };
+    const ok = (lim, rule) => hrs <= lim ? ['ok', 'Yes, it’s good to use', `Until ${whenFmt(add(lim)).replace(/^(Today|Tomorrow)/, m => m.toLowerCase())}`, `${left(lim)}. Once {s} {start|starts} it, ${kind === 'formula' ? 'finish within 1 hour' : 'use it within 2 hours'}.`] : ['no', 'Time to toss it', 'Past its time', rule];
     if (kind === 'formula') return w === 'out' ? ok(2, 'Formula keeps 2 hours after it’s made. Once a feed starts, use it within 1 hour.') : ok(24, 'Formula keeps 24 hours in the fridge. Once a feed starts, use it within 1 hour.');
     if (w === 'counter') return ok(4, 'Fresh breast milk keeps 4 hours on the counter.');
     if (w === 'fridge') return ok(96, 'Breast milk keeps 4 days in the fridge.');
@@ -147,12 +148,11 @@
   function milkBody() {
     const kind = MK.kind, opts = WHERE[kind], cur = opts.find(o => o[0] === MK.where) || opts[0], v = milkVerdict(), when = new Date(MK.when);
     const mark = v[0] === 'ok' ? '<path d="M6 12.5l4 4 8-9"/>' : v[0] === 'no' ? '<path d="M7 7l10 10M17 7 7 17"/>' : '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>';
-    return `<h2 class="hub-h2">${F('Where has it been?')}</h2><div class="dz-opts" role="radiogroup">${opts.map(([k, l]) => `<button role="radio" aria-checked="${k === cur[0]}" onclick="dzMilk('where','${k}')"><span>${F(l)}</span><i aria-hidden="true"></i></button>`).join('')}</div>`
+    return `<h2 class="hub-h2">${F('Where has it been?')}</h2><div class="dz-opts" role="radiogroup">${opts.map(([k, l, , keep]) => `<button role="radio" aria-checked="${k === cur[0]}" onclick="dzMilk('where','${k}')"><span><b>${F(l)}</b><small>${F(keep)}</small></span><i aria-hidden="true"></i></button>`).join('')}</div>`
       + `<h2 class="hub-h2">${F(cur[2])}</h2><label class="dz-when">${ic('calendar', 'Feeding', 1)}<span class="dz-when-v">${isNaN(when) ? F('Pick a time') : whenFmt(when)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="datetime-local" value="${MK.when}" max="${localISO(new Date())}" aria-label="${F(cur[2])}" onchange="dzMilk('when',this.value)"></label>`
       + `<h2 class="hub-h2">${F('Has {s} already started this bottle?')}</h2><div class="fd-seg dz-fdseg is-2">${[['No', false], ['Yes', true]].map(([l, on]) => `<button aria-pressed="${MK.started === on}" onclick="dzMilk('started',${on})">${F(l)}</button>`).join('')}</div>`
-      + `<section class="dz-ans is-${v[0]}" role="status"><span class="dz-ans-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${mark}</svg></span><div><small>${F(v[1])}</small><b>${F(v[2])}</b><p>${F(v[3])}</p></div></section>`
-      + `<h2 class="hub-h2">${F('How long it keeps')}</h2><div class="fd-keep">${KEEP[kind].map(([c, n, l, x]) => `<section class="${c}"><b>${F(n)}</b><span>${F(l)}</span><small>${F(x)}</small></section>`).join('')}</div>`
-      + (kind === 'breast' ? pnote('Thawed?', 'Use it within 24 hours, and never refreeze it.') + (famFm() ? pnote('Mixed with formula?', 'Treat it like formula: within 1 hour once {s} {start|starts}.') : '') : pnote('Remember:', 'Don’t save leftovers from a feed for later.'));
+      + `<section class="dz-ans is-${v[0]}" role="status"><span class="dz-ans-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${mark}</svg></span><div><small>${F(v[1])}</small><b>${F(v[2])}</b></div><p>${F(v[3])}</p></section>`
+      + (kind === 'breast' && famFm() ? `<p class="fd-pnote dz-milkfoot"><b>${F('Mixed with formula?')}</b> ${F('Treat it like formula: finish within 1 hour once {s} {start|starts}.')}</p>` : `<p class="fd-pnote dz-milkfoot"><b>${F('Leftovers:')}</b> ${F('toss what’s left after a feed. Don’t save it for later.')}</p>`);
   }
   window.dzMilk = (k, val) => {
     if (k === 'kind') { MK.kind = val; MK.where = WHERE[val][1][0]; } else MK[k] = val;
@@ -162,7 +162,7 @@
   function milkPage() {
     const br = famBr(), fm = famFm(), both = br && fm;
     if (!MK.kind || (MK.kind === 'breast' && !br) || (MK.kind === 'formula' && !fm)) { MK.kind = br ? 'breast' : 'formula'; MK.where = WHERE[MK.kind][1][0]; }
-    if (!MK.when) MK.when = localISO(new Date(Date.now() - 2 * 36e5));
+    if (!MK.when) MK.when = localISO(new Date(Date.now() - 36e5));
     const head = `<div class="dev-area-head ss-head" style="--area:#fbe4ec;--area-ink:#9b4766"><span class="dev-area-head-art sf-head-art">${hubArt('bottle', 'Feeding')}</span><p class="hub-context">${F('Bottles · Quick check')}</p><h1>${F('Can I still use this milk?')}</h1><p class="hub-lead">${F('Tell us how it was kept. The answer updates as you go.')}</p></div>`;
     const body = (both ? `<h2 class="hub-h2">${F('Which milk?')}</h2><div class="fd-seg dz-fdseg is-2 dz-kind">${[['breast', 'Breast milk'], ['formula', 'Formula']].map(([k, l]) => `<button data-k="${k}" aria-pressed="${MK.kind === k}" onclick="dzMilk('kind','${k}')">${F(l)}</button>`).join('')}</div>` : '') + `<div id="dz-milk">${milkBody()}</div>`;
     return `<div class="quiet-category hub-page hub-detail care-v2 fd-group dz-page" data-overview="Feeding" data-ss="1" style="${yearTheme('Feeding')};--ss-bg:#fbe4ec;--ss-ink:#9b4766">${detailPageTop('Feeding')}${head}<div class="care-tpl is-howto">${body}</div></div>`;
@@ -210,7 +210,7 @@
       + `<h2 class="hub-h2">${F('At what time?')}</h2><label class="dz-when">${ic('clock', 'Sleep', 1)}<span class="dz-when-v">${one(P.t)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="time" value="${toInput(P.t)}" aria-label="${F('At what time?')}" onchange="dzPlan(${v},'t',this.value)"></label>`
       + (P.ev > 0 ? `<h2 class="hub-h2">${F('How long was it?')}</h2><div class="dz-sseg">${[['Under 45 minutes', true], ['About usual', false]].map(([l, on]) => `<button aria-pressed="${P.short === on}" onclick="dzPlan(${v},'short',${on})">${F(l)}</button>`).join('')}</div>` : '')
       + `</section><h2 class="hub-h2">${F('The rest of today')}</h2><section class="dz-tlcard">${tl(items)}</section>`
-      + `<div class="dz-tip">${F('Watch {o}, not the clock. Yawning, rubbing eyes or looking away means it’s time, even a little early.')}</div>`;
+      + `<div class="sv2-note"><i>${hubArt('eye', 'Sleep')}</i><p><b>${F('Watch {o}, not the clock.')}</b> ${F('Yawning, rubbing eyes or looking away means it’s time, even a little early.')}</p></div>`;
   }
   window.dzPlan = (v, k, val) => { const P = planFor(v);
     if (k === 'ev') { P.ev = +val; P.t = P.ev === 0 ? 7 : DAY[v].naps[P.ev - 1][2]; P.short = false; }
