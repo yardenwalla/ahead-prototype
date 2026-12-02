@@ -325,3 +325,14 @@
 #main .dvy-idea.is-feature .dvy-idea-go{white-space:nowrap;font-size:13.5px}
 #main .dvy-look .dvy-area-pic{height:104px}
 #main .dvy-idea.is-feature .dvy-idea-go{white-space:normal;border-radius:18px;text-align:left}
+/* Try this together: compact */
+#main .dvy-idea.is-feature .dvy-idea-main{min-height:0;grid-template-columns:1fr 34%}
+#main .dvy-idea.is-feature .dvy-idea-copy{padding:14px 10px 14px 16px}
+#main .dvy-idea.is-feature .dvy-idea-h{font-size:18px!important;margin:0 0 3px}
+#main .dvy-idea.is-feature .dvy-idea-copy span{font-size:13.5px;line-height:1.35}
+#main .dvy-idea.is-feature .dvy-idea-go{margin-top:9px;font-size:13px;padding:6px 12px 6px 10px;gap:5px}
+#main .dvy-idea.is-feature .dvy-idea-go svg{width:13px;height:13px}
+#main .dvy-idea.is-feature .dvy-idea-go i{width:14px;height:14px}
+#main .dvy-idea.is-feature .dvy-idea-pic{border-radius:0 20px 0 0}
+#main .dvy-idea.is-feature{border-radius:20px}
+#main .dvy-idea.is-feature .dvy-idea-more{padding:10px 16px;font-size:14.5px}
