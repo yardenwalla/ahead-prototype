@@ -95,7 +95,8 @@ window.aheadCareCard = function (d, inApp) {
   const big = t => { const m = String(t || '').match(/^(\d+)(?::(\d+))?\s*(am|pm)$/); return m ? `${m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}` : esc(t || ''); };
   if ((d.day || []).length) h += `<section class="day"><header>${svg('clock')}<b>Daily routine</b></header>${d.day.map(([t, w]) => `<div class="day-r"><em>${big(t)}</em><span>${esc(w || '')}</span></div>`).join('')}</section>`;
   if (backups.length) h += `<section class="cd2 is-call"><header>${svg('nurse')}<b>${parPh ? 'Other people to call' : 'Who to call'}</b></header>${backups.map(([nm, ph, role]) => `<div class="ct"><span><b>${esc(nm)}</b>${role ? ` (${role})` : ''}</span>${ph ? `<a href="tel:${tel(ph)}">${esc(ph)}</a>` : ''}</div>`).join('')}</section>`;
-  if (short) h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
+  // Dec 1 (Yarden): the bunny is the bookend on every card, just above safe sleep.
+  h += `<img class="deco" src="${A}bunny.jpg?v=1" alt="">`;
 
   // Safe sleep, every time: short, the two things a caregiver must not miss.
   h += `<section class="safe">${svg('moon')}<div><small>Safe sleep, every time</small><p>On ${esc(P)} back, in a ${nbn ? 'crib or bassinet' : 'crib'} with nothing else in it. No blankets, pillows or bumpers.</p></div></section>`;
