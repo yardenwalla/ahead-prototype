@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newborn feeding preview</title>
+<style>
+/* VOICE: calm review tool. IDEA: a phone you tap through. PICTURE: the screen itself. COLOUR: Ahead blush + plum. TYPE: system sans. LAYOUT: list left, phone right; stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f6efeb,#1c1719);--ink:light-dark(#2a2430,#f1e9ec);--mut:light-dark(#7d6f76,#b3a6ad);--card:light-dark(#fff,#2a2326);--pl:#8f3d63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:960px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 16px;font-size:14px}
+nav a{display:block;padding:9px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}nav a.on{background:var(--card);color:var(--pl);box-shadow:0 1px 4px #0000001a}
+nav small{display:block;margin:14px 12px 4px;color:var(--mut);font-size:12px;font-weight:700}
+.ph{width:390px;max-width:100%;margin:0 auto;background:var(--card);border-radius:34px;padding:10px;box-shadow:0 10px 40px #3c1f2e22}
+.scr{position:relative;border-radius:26px;overflow-y:auto;overflow-x:hidden;height:min(780px,82vh);background:#f6efeb}
+.cv{position:relative}.scr img{display:block;width:100%}.hs{position:absolute;border-radius:12px;cursor:pointer;outline:2px solid transparent;transition:outline-color .2s,background .2s}.hs:hover,.hs:focus-visible,.hint .hs{outline-color:#c0628ecc;background:#c0628e14}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px auto 0;width:390px;max-width:100%}
+.bar button{font:inherit;font-size:13.5px;font-weight:600;border:1.5px solid #e2c9d4;background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer}.bar button.on{border-color:var(--pl);color:var(--pl)}
+.back{font:inherit;font-weight:700;color:var(--pl);background:none;border:0;cursor:pointer;padding:8px 0;min-height:40px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;gap:4px}nav small{display:none}nav a{flex:none}}
+</style></head><body>
+<div class="wrap"><div><h1>Newborn feeding</h1><p class="s">Birth to 6 weeks · Leo, 3 days. Tap the highlighted parts of the main page (Evening and Night open their pages), or pick a screen.</p><nav id="nav"></nav></div>
+<div><div class="bar" id="top"></div><div class="ph"><div class="scr" id="scr"></div></div><div class="bar" id="vars"></div><p class="note" id="note"></p></div></div>
+<script>
+{
+const HS=[{"to": "cluster", "x": 36.237980769230774, "y": 20.023103581055064, "w": 27.52003205128205, "h": 3.0034655371582595}, {"to": "wake", "x": 65.29647435897435, "y": 20.023103581055064, "w": 27.524038461538463, "h": 3.0034655371582595}, {"to": "exday", "x": 9.230769230769232, "y": 28.57142857142857, "w": 81.53846153846153, "h": 1.386214863303812}, {"to": "enough2", "x": 5.128205128205128, "y": 31.959953792837894, "w": 89.74358974358975, "h": 13.332691567192914}, {"to": "feedwalk", "x": 5.128205128205128, "y": 46.21678860223334, "w": 89.74358974358975, "h": 20.36003080477474}, {"to": "hub3_nb", "x": 8.717948717948717, "y": 60.87793608009241, "w": 82.56410256410255, "h": 4.620716211012707}, {"to": "milk_nurse", "x": 5.128205128205128, "y": 71.04351174432037, "w": 89.74358974358975, "h": 7.855217558721601}, {"to": "bhub4_pump", "x": 8.717948717948717, "y": 80.28494416634578, "w": 82.56410256410255, "h": 4.31266846361186}, {"to": "vitd", "x": 8.717948717948717, "y": 84.59761262995764, "w": 82.56410256410255, "h": 4.389680400462072}];const HH=[{"to": "spitup", "x": 8.974358974358974, "y": 19.518532393923646, "w": 82.05128205128204, "h": 4.717995818579525}, {"to": "tq0", "x": 8.974358974358974, "y": 24.236528212503174, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq5", "x": 8.974358974358974, "y": 33.82720823715664, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq1", "x": 8.974358974358974, "y": 43.26319987431568, "w": 82.05128205128204, "h": 4.717995818579525}, {"to": "tq3", "x": 8.974358974358974, "y": 47.98119569289521, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq4", "x": 8.974358974358974, "y": 52.77653570522194, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq2", "x": 8.974358974358974, "y": 62.212527342380994, "w": 82.05128205128204, "h": 4.717995818579525}, {"to": "tq6", "x": 8.974358974358974, "y": 76.52120318561398, "w": 82.05128205128204, "h": 4.79534001232673}];
+const P=[
+ {id:'main',t:'Main page',g:'Main',v:[['base15','Day']]},
+ {id:'feed',t:'A feed, start to finish',g:'Feeds',v:[['fw_n0','Nursing · Hungry'],['fw_n1','Latch'],['fw_n2','Drinking'],['fw_n3','Full'],['fw_b0','Bottle · Hungry'],['fw_b1','Bottle'],['fw_b2','Drinking'],['fw_b3','Full']]},
+ {id:'enough',t:'Is he getting enough?',g:'Feeds',v:[['enough2','Day 3']]},
+ {id:'day',t:'A day of feeds',g:'Feeds',v:[['exday','Newborn']]},
+ {id:'cluster',t:'Evening: cluster feeding',g:'Feeds',v:[['cluster','All']]},
+ {id:'wake',t:'Night: waking to feed',g:'Feeds',v:[['wake','All']]},
+ {id:'hub',t:'Not every feed goes to plan',g:'Feeding challenges',v:[['hub3_nb','Grouped by topic']]},
+ {id:'spit',t:'Spitting up',g:'Feeding challenges',v:[['spitup','All']]},
+ {id:'gas',t:'Gassy or fussy',g:'Feeding challenges',v:[['tq0','All']]},
+ {id:'pull',t:'Pulling away or refusing',g:'Feeding challenges',v:[['tq1','All']]},
+ {id:'hurt',t:'Feeding hurts',g:'Feeding challenges',v:[['tq2','Nursing'],['tq8','Pumping']]},
+ {id:'refuse',t:'Won\u2019t take a bottle',g:'Feeding challenges',v:[['tq3','All']]},
+ {id:'weight',t:'Worried about weight gain',g:'Feeding challenges',v:[['tq4','All']]},
+ {id:'allergy',t:'Could it be a milk allergy?',g:'Feeding challenges',v:[['tq5','All']]},
+ {id:'toomuch',t:'Making too much milk?',g:'Feeding challenges',v:[['tq6','Nursing'],['tq7','Pumping']]},
+ {id:'milk',t:'Your milk (heads up)',g:'For you',v:[['stage_n0','First days'],['milk_nurse','Days 2\u20135'],['milk_pump','Days 2\u20135, pumping'],['stage_n2','Week 2'],['stage_n3','Weeks 6\u201312'],['milk_formula','Formula: days 2\u20135'],['stage_f1','Formula: next week'],['stage_f2','Formula: later']]},
+ {id:'vitd',t:'Vitamin D drops',g:'For you',v:[['vitd','Breastfed']]},
+ {id:'bhub',t:'Pumping & bottles',g:'Bottles and pumping',v:[['bhub4_pump','Pumping family'],['bhub4_formula','Formula family']]},
+ {id:'pump',t:'Pumping',g:'Bottles and pumping',v:[['pump5n_s0','Find your fit'],['pump5n_s1','Start pumping'],['pump5n_s2','Finishing up'],['pump5e_s0','Exclusive version']]},
+ {id:'size',t:'Flange size',g:'Bottles and pumping',v:[['size','All']]},
+ {id:'ep',t:'Exclusive pumping',g:'Bottles and pumping',v:[['ep','All']]},
+ {id:'store',t:'Can I still use this milk?',g:'Bottles and pumping',v:[['store','All']]},
+ {id:'ready',t:'Getting pumped milk ready',g:'Bottles and pumping',v:[['ready2','All']]},
+ {id:'clean',t:'Cleaning',g:'Bottles and pumping',v:[['clean','All']]},
+ {id:'formula',t:'Making formula',g:'Bottles and pumping',v:[['formula_s0','Powder · Prep'],['formula_s1','Water'],['formula_s2','Pour'],['formula_s3','Scoop'],['formula_s4','Check'],['formula_c1','Concentrate · Shake'],['formula_c2','Mix'],['formula_c3','Check'],['formula_r1','Ready-to-feed · Shake'],['formula_r2','Pour'],['formula_r3','Check']]}];
+const byImg={};P.forEach(p=>p.v.forEach(v=>byImg[v[0]]=p.id));
+const nav=document.getElementById('nav'),scr=document.getElementById('scr'),vars=document.getElementById('vars'),top=document.getElementById('top'),note=document.getElementById('note');
+let g='';nav.innerHTML=P.map(p=>{let s='';if(p.g!==g){g=p.g;s='<small>'+g+'</small>'}return s+'<a href="#'+p.id+'" data-id="'+p.id+'">'+p.t+'</a>'}).join('');
+function show(id,img){const p=P.find(x=>x.id===id)||P[0];img=img||p.v[0][0];
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===p.id));
+ let h='<div class="cv"><img src="'+img+'.jpg" alt="'+p.t+'">';
+ const L=p.id==='main'?HS:p.id==='hub'?HH:[];h+=L.map(s=>'<a class="hs" tabindex="0" role="link" aria-label="Open" data-to="'+s.to+'" style="left:'+s.x+'%;top:'+s.y+'%;width:'+s.w+'%;height:'+s.h+'%"></a>').join('');
+ scr.innerHTML=h+'</div>';scr.scrollTop=0;
+ top.innerHTML=p.id==='main'?'':'<button class="back" id="bk">‹ Back to main page</button>';
+ vars.innerHTML=p.v.length>1?p.v.map(v=>'<button data-img="'+v[0]+'" class="'+(v[0]===img?'on':'')+'">'+v[1]+'</button>').join(''):'';
+ note.textContent=(p.id==='main'||p.id==='hub')?'Highlighted areas open their page.':'';
+ if(p.id==='main'||p.id==='hub'){scr.classList.add('hint');setTimeout(()=>scr.classList.remove('hint'),1400)}}
+scr.addEventListener('click',e=>{const a=e.target.closest('.hs');if(a){const id=byImg[a.dataset.to];location.hash=id;show(id,a.dataset.to)}});
+scr.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=e.target.closest('.hs');if(a)a.click()}});
+vars.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(location.hash.slice(1)||'main',b.dataset.img)});
+top.addEventListener('click',e=>{if(e.target.id==='bk'){location.hash='main'}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'main');
+}
+</script></body></html>

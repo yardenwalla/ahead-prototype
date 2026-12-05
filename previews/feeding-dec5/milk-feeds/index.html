@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Milk feeds preview</title>
+<style>
+/* VOICE: calm review tool. IDEA: a phone you tap through. PICTURE: the screen itself. COLOUR: Ahead blush + plum. TYPE: system sans. LAYOUT: list left, phone right; stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f6efeb,#1c1719);--ink:light-dark(#2a2430,#f1e9ec);--mut:light-dark(#7d6f76,#b3a6ad);--card:light-dark(#fff,#2a2326);--pl:#8f3d63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;max-width:960px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 16px;font-size:14px}
+nav a{display:block;padding:9px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}nav a.on{background:var(--card);color:var(--pl);box-shadow:0 1px 4px #0000001a}
+nav small{display:block;margin:14px 12px 4px;color:var(--mut);font-size:12px;font-weight:700}
+.ph{width:390px;max-width:100%;margin:0 auto;background:var(--card);border-radius:34px;padding:10px;box-shadow:0 10px 40px #3c1f2e22}
+.scr{position:relative;border-radius:26px;overflow-y:auto;overflow-x:hidden;height:min(780px,82vh);background:#f6efeb}
+.cv{position:relative}.scr img{display:block;width:100%}.hs{position:absolute;border-radius:12px;cursor:pointer;outline:2px solid transparent;transition:outline-color .2s,background .2s}.hs:hover,.hs:focus-visible,.hint .hs{outline-color:#c0628ecc;background:#c0628e14}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px auto 0;width:390px;max-width:100%}
+.bar button{font:inherit;font-size:13.5px;font-weight:600;border:1.5px solid #e2c9d4;background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer}.bar button.on{border-color:var(--pl);color:var(--pl)}
+.back{font:inherit;font-weight:700;color:var(--pl);background:none;border:0;cursor:pointer;padding:8px 0;min-height:40px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;gap:4px}nav small{display:none}nav a{flex:none}}
+</style></head><body>
+<div class="wrap"><div><h1>Milk feeds</h1><p class="s">6 weeks to 4 months · Leo, 2 months. Tap the highlighted parts of the main page, or pick a screen.</p><nav id="nav"></nav></div>
+<div><div class="bar" id="top"></div><div class="ph"><div class="scr" id="scr"></div></div><div class="bar" id="vars"></div><p class="note" id="note"></p></div></div>
+<script>
+{
+const HS=[{"to": "day-n", "x": 9.230769230769232, "y": 37.3157092018302, "w": 40.76923076923077, "h": 1.5078056220318177}, {"to": "nt", "x": 50.0, "y": 37.3157092018302, "w": 40.76923076923077, "h": 1.5078056220318177}, {"to": "day-n", "x": 5.128205128205128, "y": 41.045544161593114, "w": 89.74358974358975, "h": 12.52991431795355}, {"to": "ryb-1", "x": 8.717948717948717, "y": 58.65438268007489, "w": 82.56410256410255, "h": 4.920207819261721}, {"to": "hd-n", "x": 8.717948717948717, "y": 63.574590499336615, "w": 82.56410256410255, "h": 4.999566009894974}, {"to": "hub", "x": 8.717948717948717, "y": 69.0503056530311, "w": 82.56410256410255, "h": 4.920207819261721}, {"to": "bhub", "x": 9.230769230769232, "y": 80.0017359604201, "w": 81.53846153846153, "h": 3.650476769129664}, {"to": "pk-b", "x": 9.230769230769232, "y": 83.65221272954977, "w": 81.53846153846153, "h": 3.7298349597629175}, {"to": "cg-w", "x": 9.230769230769232, "y": 87.38204768931269, "w": 81.53846153846153, "h": 3.7298349597629175}];
+const P=[
+ {id:'main',t:'Main page',g:'Main',v:[['main','Nursing']]},
+ {id:'day',t:'A day of feeds',g:'Subpages',v:[['day-n','Nursing'],['day-b','Bottle']]},
+ {id:'ryb',t:'Was that a whole feed?',g:'Subpages',v:[['ryb-1','Looks away'],['ryb-2','Finishes quickly'],['ryb-3','Slows down']]},
+ {id:'hd',t:'Hungry again?!',g:'Subpages',v:[['hd-n','Nursing'],['hd-b','Bottle']]},
+ {id:'nt',t:'Feeding at night',g:'Subpages',v:[['nt','All']]},
+ {id:'bhub',t:'Getting started with bottles',g:'Subpages',v:[['bhub','Pumping family']]},
+ {id:'fb',t:'A first bottle',g:'Subpages',v:[['fb','Nursing family']]},
+ {id:'pk',t:'How much milk to leave',g:'Subpages',v:[['pk-b','Breast milk'],['pk-f','Formula']]},
+ {id:'cg',t:'Caregiver cheat sheet',g:'Subpages',v:[['cg-w','Breast milk, warm'],['cg-r','Breast milk, room temp'],['cg-f','Formula']]},
+ {id:'hub',t:'Not every feed goes to plan',g:'Subpages',v:[['hub','Feeding challenges']]}];
+const byImg={};P.forEach(p=>p.v.forEach(v=>byImg[v[0]]=p.id));
+const nav=document.getElementById('nav'),scr=document.getElementById('scr'),vars=document.getElementById('vars'),top=document.getElementById('top'),note=document.getElementById('note');
+let g='';nav.innerHTML=P.map(p=>{let s='';if(p.g!==g){g=p.g;s='<small>'+g+'</small>'}return s+'<a href="#'+p.id+'" data-id="'+p.id+'">'+p.t+'</a>'}).join('');
+function show(id,img){const p=P.find(x=>x.id===id)||P[0];img=img||p.v[0][0];
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===p.id));
+ let h='<div class="cv"><img src="'+img+'.jpg" alt="'+p.t+'">';
+ if(p.id==='main')h+=HS.map(s=>'<a class="hs" tabindex="0" role="link" aria-label="Open" data-to="'+s.to+'" style="left:'+s.x+'%;top:'+s.y+'%;width:'+s.w+'%;height:'+s.h+'%"></a>').join('');
+ scr.innerHTML=h+'</div>';scr.scrollTop=0;
+ top.innerHTML=p.id==='main'?'':'<button class="back" id="bk">‹ Back to main page</button>';
+ vars.innerHTML=p.v.length>1?p.v.map(v=>'<button data-img="'+v[0]+'" class="'+(v[0]===img?'on':'')+'">'+v[1]+'</button>').join(''):'';
+ note.textContent=p.id==='main'?'Highlighted areas open their page.':'';
+ if(p.id==='main'){scr.classList.add('hint');setTimeout(()=>scr.classList.remove('hint'),1400)}}
+scr.addEventListener('click',e=>{const a=e.target.closest('.hs');if(a){const id=byImg[a.dataset.to];location.hash=id;show(id,a.dataset.to)}});
+scr.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=e.target.closest('.hs');if(a)a.click()}});
+vars.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(location.hash.slice(1)||'main',b.dataset.img)});
+top.addEventListener('click',e=>{if(e.target.id==='bk'){location.hash='main'}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'main');
+}
+</script></body></html>
