@@ -25,15 +25,16 @@ nav small{display:block;margin:14px 12px 4px;color:var(--mut);font-size:12px;fon
 const HS=[{"to": "cluster", "x": 36.237980769230774, "y": 20.023103581055064, "w": 27.52003205128205, "h": 3.0034655371582595}, {"to": "wake", "x": 65.29647435897435, "y": 20.023103581055064, "w": 27.524038461538463, "h": 3.0034655371582595}, {"to": "exday", "x": 9.230769230769232, "y": 28.57142857142857, "w": 81.53846153846153, "h": 1.386214863303812}, {"to": "enough2", "x": 5.128205128205128, "y": 31.959953792837894, "w": 89.74358974358975, "h": 13.332691567192914}, {"to": "feedwalk", "x": 5.128205128205128, "y": 46.21678860223334, "w": 89.74358974358975, "h": 20.36003080477474}, {"to": "hub3_nb", "x": 8.717948717948717, "y": 60.87793608009241, "w": 82.56410256410255, "h": 4.620716211012707}, {"to": "milk_nurse", "x": 5.128205128205128, "y": 71.04351174432037, "w": 89.74358974358975, "h": 7.855217558721601}, {"to": "bhub4_pump", "x": 8.717948717948717, "y": 80.28494416634578, "w": 82.56410256410255, "h": 4.31266846361186}, {"to": "vitd", "x": 8.717948717948717, "y": 84.59761262995764, "w": 82.56410256410255, "h": 4.389680400462072}];const HH=[{"to": "spitup", "x": 8.974358974358974, "y": 19.518532393923646, "w": 82.05128205128204, "h": 4.717995818579525}, {"to": "tq0", "x": 8.974358974358974, "y": 24.236528212503174, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq5", "x": 8.974358974358974, "y": 33.82720823715664, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq1", "x": 8.974358974358974, "y": 43.26319987431568, "w": 82.05128205128204, "h": 4.717995818579525}, {"to": "tq3", "x": 8.974358974358974, "y": 47.98119569289521, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq4", "x": 8.974358974358974, "y": 52.77653570522194, "w": 82.05128205128204, "h": 4.79534001232673}, {"to": "tq2", "x": 8.974358974358974, "y": 62.212527342380994, "w": 82.05128205128204, "h": 4.717995818579525}, {"to": "tq6", "x": 8.974358974358974, "y": 76.52120318561398, "w": 82.05128205128204, "h": 4.79534001232673}];
 const P=[
  {id:'main',t:'Main page',g:'Main',v:[['base15','Day']]},
- {id:'feed',t:'A feed, start to finish',g:'Feeds',v:[['fw_n0','Nursing · Hungry'],['fw_n1','Latch'],['latch_0','Latch up close'],['latch_1','Open wide'],['latch_2','Chin first'],['latch_3','Check'],['fw_n2','Drinking'],['fw_n3','Full'],['fw_b0','Bottle · Hungry'],['fw_b1','Bottle'],['fw_b2','Drinking'],['fw_b3','Full']]},
+ {id:'feed',t:'A feed, start to finish',g:'Feeds',v:[['fw_n0','Nursing · Hungry'],['fw_n1','Latch'],['latch_0','Latch up close'],['latch_1','Open wide'],['latch_2','Chin first'],['latch_3','Check'],['fw_n2','Drinking'],['fw_n3','Full'],['fw_b0','Bottle · Hungry'],['fw_b1','Bottle'],['fw_b2','Drinking'],['fw_b3','Full'],['fw_b3m','Full · breast milk']]},
  {id:'enough',t:'Is he getting enough?',g:'Feeds',v:[['enough2','Day 3']]},
+ {id:'amount',t:'How much milk? (new)',g:'Feeds',v:[['amount_f','Formula'],['amount_b','Breast milk']]},
  {id:'day',t:'A day of feeds',g:'Feeds',v:[['exday','Newborn']]},
  {id:'cluster',t:'Evening: cluster feeding',g:'Feeds',v:[['cluster','All']]},
  {id:'wake',t:'Night: waking to feed',g:'Feeds',v:[['wake','All']]},
  {id:'hub',t:'Not every feed goes to plan',g:'Feeding challenges',v:[['hub3_nb','Grouped by topic']]},
  {id:'spit',t:'Spitting up',g:'Feeding challenges',v:[['spitup','All']]},
  {id:'gas',t:'Gassy or fussy',g:'Feeding challenges',v:[['tq0','All']]},
- {id:'pull',t:'Pulling away or refusing',g:'Feeding challenges',v:[['tq1','All']]},
+ {id:'pull',t:'Pulling away or refusing',g:'Feeding challenges',v:[['tq1','Nursing'],['tq1_b','Bottle']]},
  {id:'hurt',t:'Feeding hurts',g:'Feeding challenges',v:[['tq2','Nursing'],['tq8','Pumping']]},
  {id:'refuse',t:'Won\u2019t take a bottle',g:'Feeding challenges',v:[['tq3','All']]},
  {id:'weight',t:'Worried about weight gain',g:'Feeding challenges',v:[['tq4','All']]},
@@ -41,6 +42,9 @@ const P=[
  {id:'toomuch',t:'Making too much milk?',g:'Feeding challenges',v:[['tq6','Nursing'],['tq7','Pumping']]},
  {id:'milk',t:'Your milk (heads up)',g:'For you',v:[['stage_n0','First days'],['milk_nurse','Days 2\u20135'],['milk_pump','Days 2\u20135, pumping'],['stage_n2','Week 2'],['stage_n3','Weeks 6\u201312'],['milk_formula','Formula: days 2\u20135'],['stage_f1','Formula: next week'],['stage_f2','Formula: later']]},
  {id:'vitd',t:'Vitamin D drops',g:'For you',v:[['vitd','Breastfed']]},
+ {id:'food',t:'Food and drinks (new)',g:'For you',v:[['food','Nursing']]},
+ {id:'hand',t:'Hand-expressing (new)',g:'For you',v:[['hand_0','Warm up'],['hand_1','Make a C'],['hand_2','Press'],['hand_3','Move around']]},
+ {id:'combo',t:'Breast milk and formula (new)',g:'For you',v:[['combo','All']]},
  {id:'bhub',t:'Pumping & bottles',g:'Bottles and pumping',v:[['bhub4_pump','Pumping family'],['bhub4_formula','Formula family']]},
  {id:'pump',t:'Pumping',g:'Bottles and pumping',v:[['pump5n_s0','Find your fit'],['pump5n_s1','Start pumping'],['pump5n_s2','Finishing up'],['pump5e_s0','Exclusive version']]},
  {id:'size',t:'Flange size',g:'Bottles and pumping',v:[['size','All']]},
@@ -48,7 +52,7 @@ const P=[
  {id:'store',t:'Can I still use this milk?',g:'Bottles and pumping',v:[['store','All']]},
  {id:'ready',t:'Getting pumped milk ready',g:'Bottles and pumping',v:[['ready2','All']]},
  {id:'clean',t:'Cleaning',g:'Bottles and pumping',v:[['clean','All']]},
- {id:'formula',t:'Making formula',g:'Bottles and pumping',v:[['formula_s0','Powder · Prep'],['formula_s1','Water'],['formula_s2','Pour'],['formula_s3','Scoop'],['formula_s4','Check'],['formula_c1','Concentrate · Shake'],['formula_c2','Mix'],['formula_c3','Check'],['formula_r1','Ready-to-feed · Shake'],['formula_r2','Pour'],['formula_r3','Check']]}];
+ {id:'formula',t:'Making formula',g:'Bottles and pumping',v:[['formula_s0','Powder · Prep'],['formula_s1','Water'],['formula_s1b','Water · 2 months+'],['formula_s2','Pour'],['formula_s3','Scoop'],['formula_s4','Check'],['formula_c1','Concentrate · Shake'],['formula_c2','Mix'],['formula_c3','Check'],['formula_r1','Ready-to-feed · Shake'],['formula_r2','Pour'],['formula_r3','Check']]}];
 const byImg={};P.forEach(p=>p.v.forEach(v=>byImg[v[0]]=p.id));
 const nav=document.getElementById('nav'),scr=document.getElementById('scr'),vars=document.getElementById('vars'),top=document.getElementById('top'),note=document.getElementById('note');
 let g='';nav.innerHTML=P.map(p=>{let s='';if(p.g!==g){g=p.g;s='<small>'+g+'</small>'}return s+'<a href="#'+p.id+'" data-id="'+p.id+'">'+p.t+'</a>'}).join('');
