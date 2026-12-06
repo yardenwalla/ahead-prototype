@@ -4,19 +4,26 @@
    The app keeps its own page header and stage pills; everything under the pills is the new page. */
 (function () {
   const X = () => window.__fdx || {};
-  const F = s => (window.__hub && window.__hub.F ? window.__hub.F(s) : String(s));
+  // {O} and {R}: capitalized object and reflexive pronouns, which the app's F doesn't have.
+  const capPron = s => { const p = typeof babyPronouns === 'function' ? babyPronouns() : { o: 'them', r: 'themselves' }, c = w => w.charAt(0).toUpperCase() + w.slice(1);
+    return String(s).replace(/\{O\}/g, c(p.o)).replace(/\{R\}/g, c(p.r)); };
+  const F = s => (window.__hub && window.__hub.F ? window.__hub.F(capPron(s)) : String(s));
   const unesc = s => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, '’').replace(/&amp;/g, '&');
   const days = () => { try { return Math.max(0, Math.floor(X().ageMo() * 30.44)); } catch (e) { return 3; } };
-  const feed = () => (typeof profile !== 'undefined' && profile.feed) || 'Both';
   const route = id => `chg:Feeding:mock:${id}`;
+  const feed = () => (typeof profile !== 'undefined' && profile.feed) || 'Both';
 
-  // Where each tappable part goes. Subpages still open today's pages until they're ported (build plan, step 2).
+  // Where each tappable part goes. "v3:" pages are the new ones; the rest still open today's pages until they're
+  // ported (walkthrough decks, getting enough, storage, how much milk: build plan step 2).
   const GO = {
-    day: 'fd_day', cluster: 'nb_eve', wake: 'nb_eve', enough: 'nb_enough', feedwalk: 'xa:feed', challenges: 'x_tough',
-    milk: 'milkin', bottles: 'xa:prep', vitd: 'nb_vitd', next: 'dirD:1'
+    day: 'v3:exday', cluster: 'v3:cluster', wake: 'v3:wake', challenges: 'v3:challenges', milk: 'v3:milk', bottles: 'v3:bottles',
+    vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
+    weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
+    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep',
+    enough: 'nb_enough', feedwalk: 'xa:feed', poop: 'x_poop', latch: 'latch', help: 'help', store: 'nb_store', bottlekeep: 'nb_store',
+    pumpdeck: 'nb_express', bottledeck: 'x_bottle', formuladeck: 'x_formula', next: 'dirD:1'
   };
   const goAttr = key => GO[key] ? ` onclick="event.stopPropagation();openPage('${route(GO[key])}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"` : '';
-
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
   function render(id, slots, onReady) {
     const tpl = (window.FV3_TPL || {})[id]; if (!tpl) return '';
@@ -32,11 +39,46 @@
     return html;
   }
 
+  /* ---------------- Newborn subpages ---------------- */
+  const nurse = () => (X().nurses ? X().nurses() : true), breast = () => (X().isBreast ? X().isBreast() : true);
+  const pumpOnly = () => breast() && !nurse();
+  // Which template a page id opens, by how the family feeds.
+  const PICK = {
+    exday: 'exday', cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
+    pullaway: () => nurse() ? 'tq1' : 'tq1_b', bottlerefuse: 'tq3', weight: 'tq4', topup: 'bhub9_combo', clog: 'clog',
+    hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
+    vitd: 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
+    bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
+    milk: () => MILK()[milkStage()]
+  };
+  // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
+  const MILK = () => !breast() ? ['milk_formula', 'stage_f1', 'stage_f2'] : ['stage_n0', nurse() ? 'milk_nurse' : 'milk_pump', 'stage_n2', 'stage_n3'];
+  let stageOverride = null;
+  const milkStage = () => { if (stageOverride != null) return stageOverride; const d = days();
+    return !breast() ? (d <= 6 ? 0 : d <= 13 ? 1 : 2) : (d <= 1 ? 0 : d <= 5 ? 1 : d <= 41 ? 2 : 3); };
+  // Rows shown only to some families (the challenges hub).
+  const ONLY = { nurse: () => nurse(), breast: () => breast(), breastonly: () => feed() === 'Breast milk' };
+
+  function subBody(id) {
+    const pick = PICK[id]; const tpl = typeof pick === 'function' ? pick() : pick;
+    return `<div class="fv3 fv3-${tpl}" data-v3="${id}">${render(tpl, {}, root => {
+      root.querySelectorAll('[data-only]').forEach(el => { const ok = ONLY[el.dataset.only]; if (ok && !ok()) el.remove(); });
+      root.querySelectorAll('[data-stage-btn]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+        el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', "if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"); });
+    })}</div>`;
+  }
+  window.__fv3Stage = (el, i) => { const w = el.closest('.fv3'); if (!w) return; stageOverride = i; w.outerHTML = subBody(w.dataset.v3); };
+  function subPage(id) {
+    if (!PICK[id]) return null;
+    if (id === 'milk') stageOverride = null;
+    return `<div class="quiet-category hub-page hub-detail fv3-page" data-overview="Feeding" style="${typeof yearTheme === 'function' ? yearTheme('Feeding') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Feeding') : ''}${subBody(id)}</div>`;
+  }
+
   /* ---------------- Newborn main page ---------------- */
   // Time of day: the top card opens on what fits right now.
   const todNow = () => { const h = new Date().getHours(); return h >= 6 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'eve' : 'night'; };
   window.__fv3Tod = (el, st) => { const w = el.closest('.fv3-nbhome'); if (!w) return; w.dataset.tod = st;
-    w.querySelectorAll('[data-tod-btn]').forEach(b => { b.classList.toggle('on', b.dataset.todBtn === st); b.setAttribute('aria-pressed', b.dataset.todBtn === st); }); };
+    w.querySelectorAll('[data-tod-btn]').forEach(b => { b.classList.toggle('x-on', b.dataset.todBtn === st); b.setAttribute('aria-pressed', b.dataset.todBtn === st); }); };
 
   // What to look for today. Wet diapers: about one per day of life, then 6+ from day 6.
   // Poops: about one per day of life up to 3+. Formula-fed babies often go less once the first days are over.
@@ -59,15 +101,17 @@
       'drink-img': bottleOnly ? { src: 'assets/feeding_new/bottle-paced.png', style: 'object-position:50% 45%' } : null
     });
     const html = render('nbhome', slots, root => root.querySelectorAll('[data-tod-btn]').forEach(b => { const t = b.dataset.todBtn;
-      b.classList.toggle('on', t === st); b.setAttribute('aria-pressed', t === st); b.setAttribute('onclick', `__fv3Tod(this,'${t}')`);
+      b.classList.toggle('x-on', t === st); b.setAttribute('aria-pressed', t === st); b.setAttribute('onclick', `__fv3Tod(this,'${t}')`);
       b.setAttribute('onkeydown', "if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"); }));
     return `<div class="fv3 fv3-nbhome" data-tod="${st}">${html}</div>`;
   }
-  window.FV3 = { nbHome, render, GO };
+  window.FV3 = { nbHome, render, GO, subPage, PICK };
 
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
   const base = window.changesRoute;
   window.changesRoute = function (r, ...a) {
+    const m = String(r).match(/^chg:Feeding:mock:v3:([a-z0-9_]+)$/);
+    if (m && window.FV3_TPL) { const page = subPage(m[1]); if (page) return page; }
     let h = base.call(this, r, ...a);
     if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:0)?$/.test(String(r)) && window.__fdStage === 0 && window.FV3_TPL) {
       // The app adds its stage pills later, just above the first card, so the new page starts where the old top card did.

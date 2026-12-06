@@ -1,7 +1,8 @@
-/* Feeding v3: hand-written glue for the generated css/feed-v3.css (state switching, app fit). */
-#main .fv3-nbhome .sn g,#main .fv3-nbhome .an6{display:none}
-#main .fv3-nbhome[data-tod=day] .sn g[data-s=day],#main .fv3-nbhome[data-tod=eve] .sn g[data-s=eve],#main .fv3-nbhome[data-tod=night] .sn g[data-s=night]{display:inline}
-#main .fv3-nbhome[data-tod=day] .an6[data-s=day],#main .fv3-nbhome[data-tod=eve] .an6[data-s=eve],#main .fv3-nbhome[data-tod=night] .an6[data-s=night]{display:block}
-#main .fv3-nbhome .tp6{transition:background .3s}
-#main .fv3-nbhome .tp6:first-child{margin-top:4px}
-#main .fv3-nbhome .hu5>div{min-width:0}
+/* Feeding v3: hand-written glue for the generated css/feed-v3.css (state switching, app fit).
+   Mock classes carry an "x-" prefix (see tools/feeding-v3/gen.py). */
+#main .fv3-nbhome .x-sn g,#main .fv3-nbhome .x-an6{display:none}
+#main .fv3-nbhome[data-tod=day] .x-sn g[data-s=day],#main .fv3-nbhome[data-tod=eve] .x-sn g[data-s=eve],#main .fv3-nbhome[data-tod=night] .x-sn g[data-s=night]{display:inline}
+#main .fv3-nbhome[data-tod=day] .x-an6[data-s=day],#main .fv3-nbhome[data-tod=eve] .x-an6[data-s=eve],#main .fv3-nbhome[data-tod=night] .x-an6[data-s=night]{display:block}
+#main .fv3-nbhome .x-tp6{transition:background .3s}
+#main .fv3-nbhome .x-tp6:first-child{margin-top:4px}
+#main .fv3-nbhome .x-hu5>div{min-width:0}

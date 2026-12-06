@@ -52,14 +52,35 @@ def used(sel, classes, tags):
             return True
     return False
 
+# Every mock class gets an "x-" prefix, so it can't collide with the app's own classes (.chip, .row, .card…).
+PFX = 'x-'
+def pfx_sel(part):
+    return re.sub(r'\.([A-Za-z_][\w-]*)', lambda m: '.' + PFX + m.group(1), part)
+
 def scope(sel, prefix):
-    return ','.join(f'{prefix} {p.strip()}' for p in sel.split(',') if not DROP_SEL.match(p.strip()))
+    return ','.join(f'{prefix} {pfx_sel(p.strip())}' for p in sel.split(',') if not DROP_SEL.match(p.strip()))
 
 # ---------------------------------------------------------------- copy
-PRON = [(r'\bhe’s\b', '{s’s}'), (r'\bHe’s\b', '{S’s}'), (r'\bhimself\b', '{r}'), (r'\bhim\b', '{o}'),
-        (r'\bhis\b', '{p}'), (r'\bHis\b', '{P}'), (r'\bis he\b', '{is} {s}'), (r'\bIs he\b', 'Is {s}'),
+PRON = [(r'\bhe’ll\b', '{s’ll}'), (r'\bHe’ll\b', '{S’ll}'), (r'\bhe’s\b', '{s’s}'), (r'\bHe’s\b', '{S’s}'), (r'\bhimself\b', '{r}'), (r'\bhim\b', '{o}'), (r'\bHim\b', '{O}'), (r'\bHimself\b', '{R}'),
+        (r'\bhis\b', '{p}'), (r'\bHis\b', '{P}'), (r'\bis he\b', '{is} {s}'), (r'\bIs he\b', '{Are|Is} {s}'), (r'\bdoes he\b', '{does} {s}'), (r'\bDoes he\b', '{Do|Does} {s}'), (r'\bhas he\b', '{has} {s}'), (r'\bHas he\b', '{Have|Has} {s}'), (r'\bwas he\b', '{were|was} {s}'),
         (r'\bhe\b', '{s}'), (r'\bHe\b', '{S}'), (r'\bLeo\b', 'Maya')]
 VERB_AFTER_HE = re.compile(r'\{[sS]\} ([a-z]+s)\b')
+VERB_ISSUES = []
+IRREG = {'doesn’t': '{don’t|doesn’t}', 'isn’t': '{aren’t|isn’t}', 'hasn’t': '{haven’t|hasn’t}', 'is': '{is}', 'has': '{has}',
+         'does': '{does}', 'was': '{were|was}', 'wasn’t': '{weren’t|wasn’t}'}
+NOT_VERBS = {'this', 'his', 'is', 'has', 'was', 'does', 'less', 'yes', 'always', 'sometimes', 'perhaps'}
+
+def agree(t):
+    """Verb after {s}/{S}: "{s} wakes" -> "{s} {wake|wakes}", "{s} doesn’t" -> "{s} {don’t|doesn’t}"."""
+    def fix(m):
+        pro, verb = m.group(1), m.group(2)
+        if verb in IRREG: return f'{pro} {IRREG[verb]}'
+        if verb in NOT_VERBS or not verb.endswith('s'): return m.group(0)
+        base = verb[:-2] if re.search(r'(ch|sh|ss|x|z)es$', verb) else verb[:-1]
+        return f'{pro} {{{base}|{verb}}}'
+    t = re.sub(r'(\{[sS]\}) ((?:just|still|always|often|also|never|only|usually|even|really) )([a-z’]+)\b',
+               lambda m: fix(re.match(r'(.*) (.*)', m.group(1) + ' ' + m.group(3))).replace(m.group(1) + ' ', m.group(1) + ' ' + m.group(2), 1), t)
+    return re.sub(r'(\{[sS]\}) ([a-z’]+)\b', fix, t)
 
 def personalize(soup, page_id, fixes):
     for node in list(soup.find_all(string=True)):
@@ -67,9 +88,10 @@ def personalize(soup, page_id, fixes):
             t = str(node)
             for a, b in fixes.get('before', []): t = t.replace(a, b)
             for pat, rep in PRON: t = re.sub(pat, rep, t)
+            t = agree(t)
             for m in VERB_AFTER_HE.finditer(t):  # "he wakes" -> needs {wake|wakes}; must be listed by hand
                 if m.group(1) not in fixes.get('verbs_ok', []):
-                    sys.exit(f'{page_id}: verb after a pronoun needs a hand fix: "{m.group(0)}" in "{t.strip()}"')
+                    VERB_ISSUES.append(f'{page_id}: "{m.group(0)}" in "{t.strip()}"')
             node.replace_with(t)
 
 # ---------------------------------------------------------------- pages
@@ -129,7 +151,71 @@ def build_nbhome():
     personalize(sec, 'nbhome', {})
     return 'nbhome', sec, css
 
-PAGES = [build_nbhome]
+# ---------------------------------------------------------------- subpages
+TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
+
+def tap_target(sec, text):
+    """The smallest tappable element (a, or a row class) whose text contains `text`."""
+    best = None
+    for el in sec.find_all(True):
+        if el.name == 'a' or set(el.get('class', [])) & set(TAPPABLE):
+            if text in el.get_text(' ', strip=True) and (best is None or len(el.get_text()) < len(best.get_text())):
+                best = el
+    if best is None: sys.exit(f'no tappable element with text: {text}')
+    return best
+
+def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=()):
+    """A subpage: the mock's section minus its own back bar (the app adds its header).
+    links: {text in a row: go-key}. only: {text in a row: condition} rows shown only to some families.
+    Every help card opens 'help' and every coffee strip opens 'food', unless links says otherwise."""
+    def build():
+        soup = BeautifulSoup((SRC / file).read_text(), 'lxml')
+        sec = soup.select_one('section.wph') or soup.select_one('section')
+        for sel in ('.nv', '.lab') + tuple(drop):
+            for el in sec.select(sel): el.decompose()
+        for el in sec.select('.call'): el['data-go'] = 'help'
+        for el in sec.select('.cof'): el['data-go'] = 'food'
+        for text, key in (links or {}).items(): tap_target(sec, text)['data-go'] = key
+        for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
+        for i, el in enumerate(sec.select('.drops .dr')): el['data-stage-btn'] = str(i)
+        for sel in raw:
+            for el in sec.select(sel): el['data-raw'] = '1'
+        personalize(sec, pid, fixes or {})
+        return pid, sec, [('', styles(soup))]
+    build.__name__ = f'build_{pid}'
+    return build
+
+MILK_ROWS = {'cof': 'food'}
+SUBPAGES = [
+    subpage('exday', 'exday.html', {'Wake him or let him sleep?': 'wake', 'Cluster feeding': 'cluster'},
+            fixes={'before': [('Sometimes he’ll want', 'Sometimes {s’ll} want')]}),
+    subpage('cluster', 'cluster.html'),
+    subpage('wake', 'wake.html'),
+    subpage('hub3_nb', 'hub3_nb.html', {
+        'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
+        'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
+        'Need to top up with formula?': 'topup', 'Feeding hurts': 'hurts', 'Clogged duct?': 'clog',
+        'Worried about your supply?': 'enough', 'Making too much milk?': 'toomuch'},
+        only={'Won’t take a bottle': 'nurse', 'Need to top up with formula?': 'breastonly', 'Feeding hurts': 'breast',
+              'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'}),
+    subpage('spitup', 'spitup.html'), subpage('tq0', 'tq0.html'), subpage('tq1', 'tq1.html'), subpage('tq1_b', 'tq1_b.html'),
+    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html'),
+    subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}), subpage('tq5', 'tq5.html'),
+    subpage('tq6', 'tq6.html'), subpage('tq7', 'tq7.html'),
+    subpage('stage_n0', 'stage_n0.html'), subpage('milk_nurse', 'milk_nurse.html'), subpage('milk_pump', 'milk_pump.html'),
+    subpage('stage_n2', 'stage_n2.html'), subpage('stage_n3', 'stage_n3.html'),
+    subpage('milk_formula', 'milk_formula.html'), subpage('stage_f1', 'stage_f1.html'), subpage('stage_f2', 'stage_f2.html'),
+    subpage('vitd', 'vitd.html'), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
+    subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
+    subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
+        'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
+    subpage('bhub5_formula', 'bhub5_formula.html', {'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
+        'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
+    subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Store it, warm it': 'store',
+        'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),
+]
+
+PAGES = [build_nbhome] + SUBPAGES
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
@@ -137,15 +223,20 @@ def main():
     built = []
     for fn in PAGES:
         pid, sec, css_blocks = fn()
-        html = sec.decode_contents().strip()
-        html = re.sub(r'(src=")assets/', r'\1assets/', html)
         classes = set(c for el in sec.find_all(True) for c in el.get('class', [])) | RUNTIME_CLASSES
         tags = set(el.name for el in sec.find_all(True))
+        for el in sec.find_all(True):
+            if el.get('class'): el['class'] = [PFX + c for c in el['class']]
+            # data-raw: the app's hubNameEverywhere leaves "baby" alone here (it skips .eyebrow-raw).
+            if el.has_attr('data-raw'): el['class'] = el.get('class', []) + ['eyebrow-raw']; del el['data-raw']
+        html = sec.decode_contents().strip()
+        html = re.sub(r'(src=")assets/', r'\1assets/', html)
         rules = []
         for state, text in css_blocks:
             for sel, body in css_rules(text):
                 if used(sel, classes, tags): rules.append((state, sel, body))
         built.append((pid, html, rules))
+    if VERB_ISSUES: sys.exit('Verbs after a pronoun need a hand fix (add them to the page fixes):\n  ' + '\n  '.join(VERB_ISSUES))
     # A rule is shared when two or more pages use the same selector and body.
     count = {}
     for pid, _, rules in built:
@@ -156,6 +247,9 @@ def main():
                '#main .fv3{line-height:normal;font-size:16px}#main .fv3 *{box-sizing:border-box}',
                '#main .fv3 h1,#main .fv3 h2,#main .fv3 h3,#main .fv3 p,#main .fv3 small,#main .fv3 span,#main .fv3 a{font-family:inherit;letter-spacing:normal;line-height:inherit;text-transform:none}',
                '#main .fv3 h1,#main .fv3 h2,#main .fv3 h3,#main .fv3 b{font-weight:700}#main .fv3 img{max-width:none}#main .fv3 a{text-decoration:none}',
+               # The app sizes every svg at 21px (layout.css). Undo that with the lowest specificity that still beats it,
+               # so the mocks' own svg rules decide. "auto" lets an svg's width/height attributes set its size again.
+               '#main :where(.fv3) svg{width:auto;height:auto}',
                '#main .fv3 [data-go],#main .fv3 [data-tod-btn]{cursor:pointer}',
                '#main .fv3 [data-go]:focus-visible,#main .fv3 [data-tod-btn]:focus-visible{outline:2px solid var(--fi);outline-offset:2px}']
     shared_done = set()
