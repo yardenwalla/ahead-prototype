@@ -190,4 +190,15 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   check(!bad.length, `New feeding pages use “they’ve” where “he’s” means “he has”: ${bad.join(' | ')}`);
 }
 
+// 16. Dec 6 (feeding QA): lines that change by how a family feeds (pumping-only clog advice, formula cluster feeding...)
+//     are swapped by their exact words. If a template's words change, the swap silently stops: check every one still matches.
+{
+  const fs = require('node:fs'), path = require('node:path');
+  const W = {}; new Function('window', fs.readFileSync(path.join(__dirname, '../../js/feed-v3-tpl.js'), 'utf8'))(W);
+  const js = fs.readFileSync(path.join(__dirname, '../../js/feed-v3.js'), 'utf8');
+  const swaps = [...js.matchAll(/\['([a-z0-9_]+)', \(\) => [^,]+, '([^']+)'/g)];
+  check(swaps.length >= 8, 'Feeding family swaps are found');
+  for (const [, id, from] of swaps) check((W.FV3_TPL[id] || '').replace(/\u00a0/g, ' ').includes(from), `Feeding swap still matches its page (${id}): ${from.slice(0, 50)}`);
+}
+
 console.log(`Promise checks: ${checks} passed`);

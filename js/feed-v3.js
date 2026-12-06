@@ -28,14 +28,35 @@
   };
   const goAttr = key => GO[key] ? ` onclick="event.stopPropagation();openPage('${route(GO[key])}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"` : '';
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
+  // Lines that change with how a family feeds, on pages they share (QA Dec 6). [template, when, from, to]; '' removes the row.
+  const SWAP = [
+    ['clog', () => pumpOnly(), '<b>Keep nursing on both sides.</b><span>Feed as often as usual. No need to pump extra to drain it.</span>',
+      '<b>Keep pumping on both sides.</b><span>Pump as often as usual. No need to add extra sessions.</span>'],
+    ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',
+      '<b>Keep pumping 8–12 times a day.</b><span>Your supply follows how often you pump.</span>'],
+    ['stage_n2', () => pumpOnly(), 'Pain all feed long', 'Pain all session long'],
+    ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
+    ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
+      'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
+    ['tq5', () => feed() === 'Formula', 'Before changing formula or cutting out dairy.', 'Before changing formula.'],
+    ['tq5', () => feed() === 'Breast milk', 'Before changing formula or cutting out dairy.', 'Before cutting out dairy.'],
+  ];
+  // Rows a family doesn't need, found by their words: [template, when, words in the row, row selector]
+  const DROP = [['enough2', () => !nurse(), 'Listen for those little swallows.', '.x-si']];
   function render(id, slots, onReady) {
-    const tpl = (window.FV3_TPL || {})[id]; if (!tpl) return '';
+    let tpl = (window.FV3_TPL || {})[id]; if (!tpl) return '';
+    // Matched loosely on spaces: the generator keeps the last two words of a line together with a no-break space.
+    const loose = x => new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \u00a0]'), 'g');
+    SWAP.forEach(([t, when, a, b]) => { if (t === id && when()) tpl = tpl.replace(loose(a), () => b); });
     const t = document.createElement('template');
-    t.innerHTML = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<');
+    // No lone word on a last line (copy guide): the last two words of each line of text stay together.
+    const keep = x => x.split(/\s+/).filter(Boolean).length >= 3 ? x.replace(/ (\S+\s*)$/, '\u00a0$1') : x;
+    t.innerHTML = tpl.replace(/>([^<]+)</g, (m, s) => '>' + keep(F(unesc(s))) + '<');
     Object.entries(slots || {}).forEach(([k, v]) => t.content.querySelectorAll(`[data-slot="${k}"]`).forEach(el => {
       if (v == null) return;
       if (typeof v === 'object') Object.entries(v).forEach(([a, b]) => el.setAttribute(a, b)); else el.textContent = unesc(F(v));
     }));
+    DROP.forEach(([d, when, words, sel]) => { if (d === id && when()) t.content.querySelectorAll(sel).forEach(el => { if (el.textContent.replace(/\u00a0/g, ' ').includes(words)) el.remove(); }); });
     if (typeof onReady === 'function') onReady(t.content);
     let html = t.innerHTML;
     html = html.replace(/data-go="([a-z0-9-]+)"/g, (m, k) => m + goAttr(k));
@@ -120,7 +141,7 @@
       apply: (w, st) => {
         const WHAT = ['freshly mixed', 'left from a feed'], WHERE = ['counter', 'fridge'];
         const A = st.what === 1 ? ['Within 1 hour', 'From the first sip. Then toss the rest.']
-          : st.where === 0 ? ['Within 2 hours', 'From when you mixed it. Not using it by then? Pop it in the fridge.']
+          : st.where === 0 ? ['Within 2 hours', 'From when you mixed it. Won’t use it soon? Put it in the fridge right away.']
           : ['Up to 24 hours', 'If it went in within 2 hours of mixing. Back of the fridge, not the door.'];
         const chips = w.querySelectorAll('[data-pick]'), placed = st.what === 0;
         chipText(chips[0], WHAT[st.what]); setSel(chips[0], WHAT, st.what, "__fv3Set(this,'what',+this.value)");
@@ -140,9 +161,9 @@
     amount: { init: () => {},
       apply: (w) => { const f = w.classList.contains('fv3-amount_f'), d = days();
         const band = d <= 4 ? 0 : d < 30 ? 1 : f && d >= 183 ? 3 : 2;
-        const B = f ? [['1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
+        const B = f ? [['1–2 oz a feed', 'Every 2–3 hours. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
             ['About 4 oz a feed', 'Every 3–4 hours or so, following {p} cues.'], ['6–8 oz a feed', 'About 4–5 times a day.']]
-          : [['1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
+          : [['1–2 oz a feed', 'Every 2–3 hours. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
             ['3–4 oz a feed', 'This amount holds steady for months.']];
         const res = w.querySelector('[data-slot="res"]'); let lab = res.querySelector('.fv3-who');
         if (!lab) { lab = document.createElement('div'); lab.className = 'fv3-who'; res.prepend(lab); }
@@ -191,6 +212,8 @@
     const p = PICK[id]; const tpl = typeof p === 'function' ? p() : p;
     return `<div class="fv3 fv3-${tpl}" data-v3="${id}" data-tpl="${tpl}">${render(tpl, {}, root => {
       root.querySelectorAll('[data-only]').forEach(el => { const ok = ONLY[el.dataset.only]; if (ok && !ok()) el.remove(); });
+      // A section whose rows were all for other families goes too, heading and all (formula: "Your body").
+      root.querySelectorAll('.x-gh').forEach(h => { const n = h.nextElementSibling; if (n && n.classList.contains('x-hub') && !n.children.length) { n.remove(); h.remove(); } });
       root.querySelectorAll('[data-stage-btn]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
         el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-jump]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Jump(this,${el.dataset.jump})`); el.setAttribute('onkeydown', kb); });

@@ -76,17 +76,27 @@ def agree(t):
         pro, verb = m.group(1), m.group(2)
         if verb in IRREG: return f'{pro} {IRREG[verb]}'
         if verb in NOT_VERBS or not verb.endswith('s'): return m.group(0)
-        base = verb[:-2] if re.search(r'(ch|sh|ss|x|z)es$', verb) else verb[:-1]
+        base = verb[:-3] + 'y' if re.search(r'[^aeiou]ies$', verb) else verb[:-2] if re.search(r'(ch|sh|ss|x|z)es$', verb) else verb[:-1]
         return f'{pro} {{{base}|{verb}}}'
     t = re.sub(r'(\{[sS]\}) ((?:just|still|always|often|also|never|only|usually|even|really) )([a-z’]+)\b',
                lambda m: fix(re.match(r'(.*) (.*)', m.group(1) + ' ' + m.group(3))).replace(m.group(1) + ' ', m.group(1) + ' ' + m.group(2), 1), t)
-    return re.sub(r'(\{[sS]\}) ([a-z’]+)\b', fix, t)
+    t = re.sub(r'(\{[sS]\}) ([a-z’]+)\b', fix, t)
+    # A second verb joined by or/and: "{s} {pause|pauses} or squirms" -> "or {squirm|squirms}" (QA Dec 6)
+    def second(m):
+        v = m.group(2)
+        if v in NOT_VERBS or not v.endswith('s') or v in IRREG: return m.group(0)
+        base = v[:-3] + 'y' if re.search(r'[^aeiou]ies$', v) else v[:-2] if re.search(r'(ch|sh|ss|x|z)es$', v) else v[:-1]
+        return f'{m.group(1)}{{{base}|{v}}}'
+    return re.sub(r'(\{[sS]\} \{[a-z’]+\|[a-z’]+\} (?:or|and) )([a-z]+)\b', second, t)
 
+FIX_USED = set()
 def personalize(soup, page_id, fixes):
     for node in list(soup.find_all(string=True)):
         if isinstance(node, NavigableString) and node.parent.name not in ('style', 'script') and node.strip():
             t = str(node)
-            for a, b in fixes.get('before', []): t = t.replace(a, b)
+            for a, b in fixes.get('before', []):
+                if a in t: FIX_USED.add((page_id, a))
+                t = t.replace(a, b)
             for pat, rep in PRON: t = re.sub(pat, rep, t)
             t = agree(t)
             for m in VERB_AFTER_HE.finditer(t):  # "he wakes" -> needs {wake|wakes}; must be listed by hand
@@ -207,6 +217,8 @@ def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=(), chev=
             for i, el in enumerate(hits):
                 for k, v in attrs.items(): el[k] = v.replace('{i}', str(i))
         personalize(sec, pid, fixes or {})
+        missed = [a for a, _ in (fixes or {}).get('before', []) if (pid, a) not in FIX_USED]
+        if missed: sys.exit(f'{pid}: copy fix found nothing: {missed}')
         return pid, sec, [('', styles(soup))]
     build.__name__ = f'build_{pid}'
     return build
@@ -230,6 +242,8 @@ def deck(pid, file, links=None, only=None, fixes=None):
         for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
         strip_dead_chevrons(sec)
         personalize(sec, pid, fixes or {})
+        missed = [a for a, _ in (fixes or {}).get('before', []) if (pid, a) not in FIX_USED]
+        if missed: sys.exit(f'{pid}: copy fix found nothing: {missed}')
         return pid, sec, [('', styles(soup))]
     build.__name__ = f'build_{pid}'
     return build
@@ -243,7 +257,8 @@ DECKS = [
     deck('deck_bottle_bm', 'deck_bottle_bm.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges'}),
     deck('deck_hand', 'deck_hand.html', {'Not getting much yet?': 'hurtshelp'}),
     deck('deck_pump', 'deck_pump.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles'}),
-    deck('deck_pumpe', 'deck_pumpe.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles', 'How often should you pump?': 'ep'}),
+    deck('deck_pumpe', 'deck_pumpe.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles', 'How often should you pump?': 'ep'},
+         fixes={'before': [('Especially after nursing, that’s normal.', 'Some sessions are smaller. That’s normal.')]}),
     deck('deck_formula', 'deck_formula.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
     deck('deck_formula_b', 'deck_formula_b.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
     deck('deck_formula_c', 'deck_formula_c.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
@@ -251,6 +266,7 @@ DECKS = [
 ]
 
 ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight', 'How much milk should he have?': 'amount'},
+    fixes={'before': [('How much milk should he have?', 'How much per feed?')]},
     marks=[('.who2', {'data-slot': 'who'}), ('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
            ('.duo2 .tl:nth-of-type(2) b', {'data-slot': 'poops'}), ('.duo2 .tl:nth-of-type(2) .pc', {'data-slot': 'poopc'}),
            ('.scale .fill', {'data-slot': 'fill'}), ('.scale .kn', {'data-slot': 'knob'}), ('.sl > span', {'data-day': '{i}'})])
@@ -286,28 +302,33 @@ SUBPAGES = [
     subpage('exday', 'exday.html', {'Wake him or let him sleep?': 'wake', 'Cluster feeding': 'cluster'},
             fixes={'before': [('Sometimes he’ll want', 'Sometimes {s’ll} want')]}),
     subpage('cluster', 'cluster.html'),
-    subpage('wake', 'wake.html'),
+    subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask his pediatrician about letting him wake on his\u00a0own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {
         'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
         'Need to top up with formula?': 'topup', 'Feeding hurts': 'hurts', 'Clogged duct?': 'clog',
         'Worried about your supply?': 'enough', 'Making too much milk?': 'toomuch'},
         only={'Won’t take a bottle': 'nurse', 'Need to top up with formula?': 'breastonly', 'Feeding hurts': 'breast',
-              'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'}),
-    subpage('spitup', 'spitup.html'), subpage('tq0', 'tq0.html'), subpage('tq1', 'tq1.html'), subpage('tq1_b', 'tq1_b.html'),
-    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html'),
-    subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}), subpage('tq5', 'tq5.html'),
+              'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
+        # QA Dec 6: "if they: Is very hard to wake" didn't read for they; trouble breathing is a 911 call (AAP).
+        fixes={'before': [('Get help right away if he:', 'Get help right away if you see:'),
+                          ('Is very hard to wake, or too sleepy to feed', 'Very hard to wake, or too sleepy to feed'),
+                          ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
+                          ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
+    subpage('spitup', 'spitup.html', fixes={'before': [('Worth a call.', 'Call his doctor.')]}), subpage('tq0', 'tq0.html'), subpage('tq1', 'tq1.html'), subpage('tq1_b', 'tq1_b.html', fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
+    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples between feeds.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html'),
+    subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html'), subpage('tq7', 'tq7.html'),
     subpage('stage_n0', 'stage_n0.html', {'Hand-express a few drops.': 'handdeck'}, chev=('Hand-express a few drops.',)), subpage('milk_nurse', 'milk_nurse.html', {'Soften before he latches.': 'handdeck'}, chev=('Soften before he latches.',)), subpage('milk_pump', 'milk_pump.html'),
     subpage('stage_n2', 'stage_n2.html', fixes={'before': [  # Yarden, Dec 5: "Settling into a rhythm." is the Milk feeds line
         ('Settling into a rhythm.', 'From golden to creamy white.'),
         ('Your milk is changing color, and that very full feeling may be easing.', 'And that very full feeling may be easing.')]}), subpage('stage_n3', 'stage_n3.html'),
     subpage('milk_formula', 'milk_formula.html'), subpage('stage_f1', 'stage_f1.html'), subpage('stage_f2', 'stage_f2.html'),
-    subpage('vitd', 'vitd.html'),
+    subpage('vitd', 'vitd.html', fixes={'before': [('Check your bottle.', 'Check the label.')]}),
     # Formula families: AAP says babies drinking less than about 32 oz of formula a day need 400 IU too (every newborn).
     subpage('vitd_f', 'vitd.html', fixes={'before': [
         ('Breast milk does a lot, but it needs a little help with vitamin D. That’s what these drops are for.',
-         'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'),
+         'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'), ('Check your bottle.', 'Check the label.'),
         ('Give it in a little milk first.', 'Give it in a little formula first.'),
         ('Add the drops to about 1 oz of milk in its own bottle.', 'Add the drops to about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
