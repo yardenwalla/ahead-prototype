@@ -167,13 +167,14 @@ def tap_target(sec, text):
 def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=()):
     """A subpage: the mock's section minus its own back bar (the app adds its header).
     links: {text in a row: go-key}. only: {text in a row: condition} rows shown only to some families.
-    Every help card opens 'help' and every coffee strip opens 'food', unless links says otherwise."""
+    Help cards aren't tappable; every coffee strip opens 'food', unless links says otherwise."""
     def build():
         soup = BeautifulSoup((SRC / file).read_text(), 'lxml')
         sec = soup.select_one('section.wph') or soup.select_one('section')
         for sel in ('.nv', '.lab') + tuple(drop):
             for el in sec.select(sel): el.decompose()
-        for el in sec.select('.call'): el['data-go'] = 'help'
+        # Help cards aren't tappable (Yarden, Dec 5): the guidance one tap in was never designed. No chevron either.
+        for el in sec.select('.call svg.chev'): el.decompose()
         for el in sec.select('.cof'): el['data-go'] = 'food'
         for text, key in (links or {}).items(): tap_target(sec, text)['data-go'] = key
         for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
@@ -205,7 +206,13 @@ SUBPAGES = [
     subpage('stage_n0', 'stage_n0.html'), subpage('milk_nurse', 'milk_nurse.html'), subpage('milk_pump', 'milk_pump.html'),
     subpage('stage_n2', 'stage_n2.html'), subpage('stage_n3', 'stage_n3.html'),
     subpage('milk_formula', 'milk_formula.html'), subpage('stage_f1', 'stage_f1.html'), subpage('stage_f2', 'stage_f2.html'),
-    subpage('vitd', 'vitd.html'), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
+    subpage('vitd', 'vitd.html'),
+    # Formula families: AAP says babies drinking less than about 32 oz of formula a day need 400 IU too (every newborn).
+    subpage('vitd_f', 'vitd.html', fixes={'before': [
+        ('Breast milk does a lot, but it needs a little help with vitamin D. That’s what these drops are for.',
+         'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'),
+        ('Give it in a little milk first.', 'Give it in a little formula first.'),
+        ('Add the drops to about 1 oz of milk in its own bottle.', 'Add the drops to about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),

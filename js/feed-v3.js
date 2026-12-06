@@ -20,7 +20,7 @@
     vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
     weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
     ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep',
-    enough: 'nb_enough', feedwalk: 'xa:feed', poop: 'x_poop', latch: 'latch', help: 'help', store: 'nb_store', bottlekeep: 'nb_store',
+    enough: 'nb_enough', feedwalk: 'xa:feed', poop: 'x_poop', latch: 'latch', store: 'nb_store', bottlekeep: 'nb_store',
     pumpdeck: 'nb_express', bottledeck: 'x_bottle', formuladeck: 'x_formula', next: 'dirD:1'
   };
   const goAttr = key => GO[key] ? ` onclick="event.stopPropagation();openPage('${route(GO[key])}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"` : '';
@@ -47,7 +47,7 @@
     exday: 'exday', cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => nurse() ? 'tq1' : 'tq1_b', bottlerefuse: 'tq3', weight: 'tq4', topup: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
-    vitd: 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
+    vitd: () => feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
     milk: () => MILK()[milkStage()]
   };
