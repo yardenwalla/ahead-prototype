@@ -254,11 +254,12 @@ ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'Ho
     marks=[('.who2', {'data-slot': 'who'}), ('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
            ('.duo2 .tl:nth-of-type(2) b', {'data-slot': 'poops'}), ('.duo2 .tl:nth-of-type(2) .pc', {'data-slot': 'poopc'}),
            ('.scale .fill', {'data-slot': 'fill'}), ('.scale .kn', {'data-slot': 'knob'}), ('.sl > span', {'data-day': '{i}'})])
-STORE = subpage('store', 'store.html', {'That creamy layer? Totally normal.': 'ready'},
+# The time tiles are gone from both storage pages (Yarden, Dec 6): they read as a second answer and looked tappable.
+STORE = subpage('store', 'store.html', {'That creamy layer? Totally normal.': 'ready'}, drop=('.tri',),
     marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
-           ('.tri', {'data-slot': 'tri'}), ('.tri > div', {'data-tile': '{i}'})])
+])
 # Formula: "Can I still use this bottle?" was only ever a row; built on the breast milk checker's pattern (CDC formula storage).
-STORE_F = subpage('store_f', 'store.html', drop=('.rows2',), fixes={'before': [
+STORE_F = subpage('store_f', 'store.html', drop=('.rows2', '.tri'), fixes={'before': [
         ('Storing breast milk', 'Storing formula'), ('Can I still use this milk?', 'Can I still use this bottle?'),
         ('You worked hard for those ounces. Let’s see how long they’ll keep.', 'Mixed formula doesn’t keep for long. Here’s how long you’ve got.'),
         ('My milk is ', 'This bottle is '), ('freshly pumped', 'freshly mixed'),
@@ -269,7 +270,7 @@ STORE_F = subpage('store_f', 'store.html', drop=('.rows2',), fixes={'before': [
     # "Make smaller bottles." gets the bottle icon (the snowflake was for freezing breast milk)
     src_fixes=[('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>', '<path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8"/>')],
     marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
-           ('.tri', {'data-slot': 'tri'}), ('.tri > div', {'data-tile': '{i}'})])
+])
 SIZE = subpage('size', 'size.html', marks=[('.mad .ch', {'data-pick': '0'}), ('.ans .big2 em', {'data-slot': 'flange'}), ('svg.ring text', {'data-slot': 'ringtext'})])
 AMOUNT_MARKS = [('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}), ('.tri > div', {'data-tile': '{i}'})]
 AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS), subpage('amount_b', 'amount_b.html', marks=AMOUNT_MARKS),

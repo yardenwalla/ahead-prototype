@@ -100,8 +100,8 @@
       apply: (w, st) => {
         const WHAT = ['freshly pumped', 'thawed', 'warmed', 'left from a feed'], WHERE = ['counter', 'fridge', 'freezer'];
         const T = {
-          0: [['Up to 4 hours', 'At room temperature, 77°F or cooler, from when you pumped it.'], ['Up to 4 days', 'From when you pumped it, at 40°F or colder. Back of the fridge, not the door.'], ['Best within 6 months', 'Up to 12 months is okay. Back of the freezer, not the door.'], ['4 hrs', '4 days', '6–12 mo']],
-          1: [['1–2 hours', 'Once it’s at room temperature. Then toss what’s left.'], ['Up to 1 day', 'From when it’s fully thawed. Keep it in the fridge until the feed.'], ['Don’t refreeze it', 'Once it’s thawed, keep it in the fridge and use it within a day.'], ['1–2 hrs', '1 day', 'Never']],
+          0: [['Up to 4 hours', 'At room temperature, 77°F or cooler, from when you pumped it.'], ['Up to 4 days', 'From when you pumped it, at 40°F or colder. Back of the fridge, not the door.'], ['Best within 6 months', 'Up to 12 months is okay. Back of the freezer, not the door.']],
+          1: [['1–2 hours', 'Once it’s at room temperature. Then toss what’s left.'], ['Up to 1 day', 'From when it’s fully thawed. Keep it in the fridge until the feed.'], ['Don’t refreeze it', 'Once it’s thawed, keep it in the fridge and use it within a day.']],
           2: [['Within 2 hours', 'From when you warmed it. Then toss what’s left.']], 3: [['Within 2 hours', 'From when {s} finished that feed. Then toss what’s left.']] }[st.what];
         const chips = w.querySelectorAll('[data-pick]'), placed = st.what < 2, ans = placed ? T[st.where] : T[0];
         chipText(chips[0], WHAT[st.what]); setSel(chips[0], WHAT, st.what, "__fv3Set(this,'what',+this.value)");
@@ -112,8 +112,7 @@
         if (placed) { chipText(chips[1], WHERE[st.where]); setSel(chips[1], WHERE, st.where, "__fv3Set(this,'where',+this.value)");
           const lead = [...line2.childNodes].find(x => x.nodeType === 3); if (lead) lead.nodeValue = st.where === 0 ? 'It’s been on the ' : 'It’s been in the '; }
         w.querySelector('[data-slot="big"]').textContent = ans[0]; w.querySelector('[data-slot="line"]').textContent = unesc(F(ans[1]));
-        const tri = w.querySelector('[data-slot="tri"]'); tri.style.display = placed ? '' : 'none';
-        if (placed) w.querySelectorAll('[data-tile]').forEach((t, i) => { t.classList.toggle('x-on', i === st.where); t.querySelector('b').textContent = T[3][i]; });
+
       } },
     // Can I still use this bottle (formula, CDC): mixed formula within 2 hours, or in the fridge within 24;
     // once a feed has started, within 1 hour, then leftovers go.
@@ -131,8 +130,6 @@
         if (placed) { chipText(chips[1], WHERE[st.where]); setSel(chips[1], WHERE, st.where, "__fv3Set(this,'where',+this.value)");
           const lead = [...line2.childNodes].find(x => x.nodeType === 3); if (lead) lead.nodeValue = st.where === 0 ? 'It’s been on the ' : 'It’s been in the '; }
         w.querySelector('[data-slot="big"]').textContent = A[0]; w.querySelector('[data-slot="line"]').textContent = A[1];
-        const T = [['2 hrs', 'Counter'], ['24 hrs', 'Fridge'], ['1 hr', 'After a sip']], on = st.what === 1 ? 2 : st.where;
-        w.querySelectorAll('[data-tile]').forEach((t, i) => { t.classList.toggle('x-on', i === on); t.querySelector('b').textContent = T[i][0]; t.querySelector('span').textContent = T[i][1]; });
       } },
     // Flange size: start about 2 mm bigger than the nipple.
     size: { init: (w, st) => { st.mm = st.mm || 17; },
