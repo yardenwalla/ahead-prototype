@@ -1,0 +1,30 @@
+.path{position:relative;margin-top:6px}
+.path:before{content:"";position:absolute;left:11px;top:16px;bottom:40px;border-left:2px dashed #e3bccb;z-index:0}.mom .mo{position:relative;z-index:1}
+.mom{position:relative;margin-bottom:18px}
+.mom .dot{position:relative;z-index:1;flex:none;width:24px;height:24px;border-radius:50%;background:#8f2f5a;color:#fff;font-weight:800;font-size:12.5px;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg)}
+.mhd{display:flex;align-items:center;gap:10px;margin:0 0 10px}.mlab{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8f2f5a}
+.mom .pic{height:180px!important}
+.mom h2{font-size:20px!important;margin-bottom:10px!important}
+.mom .mi{padding:16px 16px 16px!important}
+.mom .mi>*:last-child{margin-bottom:0!important}
+.mom .tipin{margin-bottom:0}
+.mom .pin{margin-bottom:0}
+.mom.end{margin-bottom:0}.mom.end .dot{background:#fff;color:#8f2f5a;box-shadow:0 0 0 2px #8f2f5a inset,0 0 0 4px var(--bg)}
+.mom.end p{margin:0 0 0 34px;font-size:15px;color:#4a4350;line-height:1.45}
+.jump{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin-top:4px}
+.jump span{flex:1;text-align:center;padding:8px 2px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:700;color:#6d6570;white-space:nowrap}
+.jump span.on{background:#8f2f5a;color:#fff;border-color:#8f2f5a}
+.help2{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:18px}
+.help2>div{flex:1}.help2 b{display:block;font-size:15.5px}.help2 small{display:block;font-size:13.5px;color:#6d6570;margin-top:1px}
+.help2 svg{width:18px;height:18px;flex:none;stroke:#a8a1a6;fill:none;stroke-width:2}
+.endrows{margin-top:18px;padding:2px 16px}.endrows .foot{margin:0;padding:14px 0;border-top:1px solid var(--line)}.endrows .foot:first-child{border-top:0}
+.call{margin-top:16px!important}
+.mini figcaption{white-space:nowrap}
+.mom .vis{min-height:0!important}
+.sinl2{background:#fff6e2;border-radius:14px;padding:12px 14px;margin:14px 0}.sinl2 b{display:block;font-size:15.5px}.sinl2 span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
+.dk .steps3{display:flex!important;flex-direction:column;gap:0!important}
+.dk .st3{display:grid!important;grid-template-columns:28px 1fr;column-gap:12px;background:none!important;padding:8px 0!important;border:0!important;text-align:left!important;min-height:0!important}
+.dk .st3 em{grid-row:span 2;width:28px!important;height:28px!important;border-radius:50%;background:#fbe4ec!important;color:#8f2f5a;font-style:normal;font-weight:800;font-size:13.5px!important;display:grid;place-items:center;margin:0!important}
+.dk .st3 b{font-size:15.5px!important;display:block;margin:0!important}
+.dk .st3 span{font-size:14px!important;color:#6d6570!important;line-height:1.35;display:block;margin:0!important}
+.dk .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.dk .foot b{display:block;font-size:15px}.dk .foot small{display:block;font-size:13.5px;color:#6d6570}.dk .foot svg{width:18px;height:18px;flex:none;stroke:#a8a1a6;fill:none;stroke-width:2}
