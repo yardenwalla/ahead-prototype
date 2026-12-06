@@ -261,7 +261,7 @@ STORE = subpage('store', 'store.html', {'That creamy layer? Totally normal.': 'r
 STORE_F = subpage('store_f', 'store.html', drop=('.rows2',), fixes={'before': [
         ('Storing breast milk', 'Storing formula'), ('Can I still use this milk?', 'Can I still use this bottle?'),
         ('You worked hard for those ounces. Let’s see how long they’ll keep.', 'Mixed formula doesn’t keep for long. Here’s how long you’ve got.'),
-        ('My milk is ', 'This bottle is '), ('freshly pumped', 'freshly made'),
+        ('My milk is ', 'This bottle is '), ('freshly pumped', 'freshly mixed'),
         ('Let’s save every little drop.', 'Less formula down the drain.'),
         ('Date every bag.', 'Date the tin.'), ('Use the oldest first. Future you will thank\xa0you.', 'Most are good for a month once opened. Check the\xa0label.'),
         ('Freeze small bags.', 'Make smaller bottles.'), ('2–4 oz at a time. You can always thaw\xa0more.', 'He can always have more. Leftovers can’t be\xa0saved.'),

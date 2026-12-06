@@ -119,7 +119,7 @@
     // once a feed has started, within 1 hour, then leftovers go.
     store_f: { init: (w, st) => { st.what = st.what || 0; st.where = st.where || 0; },
       apply: (w, st) => {
-        const WHAT = ['freshly made', 'left from a feed'], WHERE = ['counter', 'fridge'];
+        const WHAT = ['freshly mixed', 'left from a feed'], WHERE = ['counter', 'fridge'];
         const A = st.what === 1 ? ['Within 1 hour', 'From the first sip. Then toss the rest.']
           : st.where === 0 ? ['Within 2 hours', 'From when you mixed it. Not using it by then? Pop it in the fridge.']
           : ['Up to 24 hours', 'If it went in within 2 hours of mixing. Back of the fridge, not the door.'];
