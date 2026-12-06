@@ -57,7 +57,7 @@
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
     milk: () => MILK()[pick.milk != null ? pick.milk : milkStage()],
     enough: 'enough2', store: 'store', bottlekeep: 'store_f', size: 'size',
-    amount: () => (pick.amount != null ? pick.amount : feed() === 'Formula') ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
+    amount: () => feed() === 'Formula' ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
     // Walkthroughs. Bottle families get the bottle feed; breast milk bottles keep for 2 hours, formula for 1.
     feeddeck: () => nurse() ? 'deck_feed' : PICK.bottledeck(), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
     latchdeck: 'deck_latch', handdeck: 'deck_hand', pumpdeck: () => pumpOnly() ? 'deck_pumpe' : 'deck_pump',
@@ -136,26 +136,31 @@
       apply: (w, st) => { const MM = []; for (let m = 12; m <= 26; m++) MM.push(m); const chip = w.querySelector('[data-pick]');
         chipText(chip, `${st.mm} mm`); setSel(chip, MM.map(m => `${m} mm`), MM.indexOf(st.mm), "__fv3Set(this,'mm',12+(+this.value))");
         w.querySelector('[data-slot="flange"]').textContent = `${st.mm + 2} mm`; w.querySelector('[data-slot="ringtext"]').textContent = st.mm; } },
-    // How much milk: by age band and milk.
-    amount: { init: (w, st) => { const d = days(), f = w.classList.contains('fv3-amount_f');
-        if (st.band == null) st.band = d <= 4 ? 0 : d < 30 ? 1 : f && d >= 183 ? 3 : 2; if (!f && st.band > 2) st.band = 2; st.age = ageLabel(d); },
-      apply: (w, st) => { const f = w.classList.contains('fv3-amount_f');
-        const B = f ? [['a few days old', '1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['a few weeks old', '2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
-            ['1 month old', 'About 4 oz a feed', 'Every 3–4 hours or so, following {p} cues.'], ['6 months old', '6–8 oz a feed', 'About 4–5 times a day.']]
-          : [['a few days old', '1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['a few weeks old', '2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
-            ['1 to 6 months old', '3–4 oz a feed', 'This amount holds steady for months, even as {s} {grow|grows}.']];
-        const chips = w.querySelectorAll('[data-pick]'), real = CTRL.amount.realBand(f);
-        chipText(chips[0], st.band === real ? st.age : B[st.band][0]); setSel(chips[0], B.map(b => b[0]), st.band, "__fv3Set(this,'band',+this.value)");
-        setSel(chips[1], ['formula', 'breast milk'], f ? 0 : 1, "__fv3Milk(this,+this.value===0)");
-        w.querySelector('[data-slot="big"]').textContent = B[st.band][1]; w.querySelector('[data-slot="line"]').textContent = unesc(F(B[st.band][2]));
-        w.querySelectorAll('[data-tile]').forEach((t, i) => t.classList.toggle('x-on', i === st.band)); },
-      realBand: f => { const d = days(); return d <= 4 ? 0 : d < 30 ? 1 : f && d >= 183 ? 3 : 2; } }
+    // How much milk: for his age and milk, both known from onboarding (no pickers).
+    amount: { init: () => {},
+      apply: (w) => { const f = w.classList.contains('fv3-amount_f'), d = days();
+        const band = d <= 4 ? 0 : d < 30 ? 1 : f && d >= 183 ? 3 : 2;
+        const B = f ? [['1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
+            ['About 4 oz a feed', 'Every 3–4 hours or so, following {p} cues.'], ['6–8 oz a feed', 'About 4–5 times a day.']]
+          : [['1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
+            ['3–4 oz a feed', 'This amount holds steady for months.']];
+        const res = w.querySelector('[data-slot="res"]'); let lab = res.querySelector('.fv3-who');
+        if (!lab) { lab = document.createElement('div'); lab.className = 'fv3-who'; res.prepend(lab); }
+        lab.textContent = `${nm()} · ${ageLabel(d)}`;
+        w.querySelector('[data-slot="big"]').textContent = B[band][0]; w.querySelector('[data-slot="line"]').textContent = unesc(F(B[band][1]));
+        // How it changes as he grows: a small bar chart (not buttons), today's bar in plum.
+        // Formula keeps climbing; breast milk levels off from about 1 month (KellyMom, AAP).
+        const C = f ? [['First days', '1–2', 1.5], ['First weeks', '2–3', 2.5], ['1 month', '4', 4], ['6 months', '6–8', 7]]
+          : [['First days', '1–2', 1.5], ['First weeks', '2–3', 2.5], ['1 month', '3–4', 3.5], ['6 months', '3–4', 3.5]];
+        const now = d <= 4 ? 0 : d < 30 ? 1 : d < 183 ? 2 : 3;
+        let ch = res.querySelector('.fv3-grow'); if (!ch) { ch = document.createElement('div'); ch.className = 'fv3-grow'; res.appendChild(ch); }
+        ch.innerHTML = `<div class="fv3-grow-t">${unesc(F('Ounces per feed, as {s} {grow|grows}'))}</div><div class="fv3-grow-b">` + C.map((c, i) =>
+          `<div class="${i === now ? 'on' : ''}"><b>${c[1]}</b><i style="height:${Math.round(c[2] / 7 * 54) + 6}px"></i><span>${i === now ? 'Now' : c[0]}</span></div>`).join('') + '</div>'; } }
   };
   CTRL.amount_f = CTRL.amount_b = CTRL.amount_b_combo = CTRL.amount;
   const states = {};
   const ctl = w => CTRL[w.dataset.tpl];
   window.__fv3Set = (el, k, v) => { const w = el.closest('.fv3'), c = w && ctl(w); if (!c) return; const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); st[k] = v; c.apply(w, st); };
-  window.__fv3Milk = (el, formula) => { const w = el.closest('.fv3'); if (!w) return; pick.amount = formula; w.outerHTML = subBody(w.dataset.v3); wake(); };
 
   /* Walkthroughs: pills jump to a step; the cards swipe; the pill follows the card in view. */
   window.__fv3Jump = (el, i) => { const w = el.closest('.fv3'), t = w && w.querySelector('[data-deck]'); if (!t) return; const c = t.children[i]; if (c) { t.scrollLeft = c.offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true); } };

@@ -272,9 +272,14 @@ STORE_F = subpage('store_f', 'store.html', drop=('.rows2', '.tri'), fixes={'befo
     marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
 ])
 SIZE = subpage('size', 'size.html', marks=[('.mad .ch', {'data-pick': '0'}), ('.ans .big2 em', {'data-slot': 'flange'}), ('svg.ring text', {'data-slot': 'ringtext'})])
-AMOUNT_MARKS = [('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}), ('.tri > div', {'data-tile': '{i}'})]
-AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS), subpage('amount_b', 'amount_b.html', marks=AMOUNT_MARKS),
-           subpage('amount_b_combo', 'amount_b_combo.html', {'Topping up with formula?': 'topup'}, marks=AMOUNT_MARKS)]
+# How much milk (Yarden, Dec 6): no pickers and no tiles. Ahead already knows his age and milk from onboarding,
+# so the card just answers for him, under a small "Maya · 3 days old" label.
+AMOUNT_MARKS = [('.res2', {'data-slot': 'res'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'})]
+AMOUNT_DROP = ('.mad', '.tri')
+# "How much should she drink?" leaves "drink?" alone on line 2 for she/they; "How much per feed?" fits for everyone.
+AMOUNT_FIX = {'before': [('How much should he drink?', 'How much per feed?')]}
+AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX), subpage('amount_b', 'amount_b.html', marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX),
+           subpage('amount_b_combo', 'amount_b_combo.html', {'Topping up with formula?': 'topup'}, marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX)]
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
