@@ -182,4 +182,12 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   check(/Anyone with the link can open it/.test(t), 'The care card says plainly who can open the link');
 }
 
+// 15. Dec 6 (feeding QA): "he’s had a sip" was turned into "{s’s} had", which reads "they’re had" for a they family.
+//     When "he’s" means "he has", the new feeding pages must use the have/has form ("they’ve had", "he’s had").
+{
+  const tpl = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/feed-v3-tpl.js'), 'utf8');
+  const bad = tpl.match(/\{[sS]’s\} (had|been|got)\b[^<]{0,30}/g) || [];
+  check(!bad.length, `New feeding pages use “they’ve” where “he’s” means “he has”: ${bad.join(' | ')}`);
+}
+
 console.log(`Promise checks: ${checks} passed`);

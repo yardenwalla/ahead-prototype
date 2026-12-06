@@ -29,3 +29,11 @@
 #main .fv3 .fv3-grow-b .on b,#main .fv3 .fv3-grow-b .on span{color:#8f2f5a}
 #main .fv3 .fv3-grow-b .on i{background:#8f2f5a}
 #main .fv3 .fv3-grow-b .on span{font-weight:700}
+/* Narrow phones (320–374px): rows with a photo let their chip wrap, and walkthrough pills scroll sideways */
+#main .fv3 .x-si>div{min-width:0}
+#main .fv3 .x-si .x-chip{white-space:normal}
+@media (max-width:374px){
+  #main .fv3 .x-jump{overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  #main .fv3 .x-jump::-webkit-scrollbar{display:none}
+  #main .fv3 .x-jump span{flex:1 0 auto;padding:8px 12px}
+}

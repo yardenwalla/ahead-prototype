@@ -172,7 +172,10 @@
     const step = cs[1] ? cs[1].offsetLeft - cs[0].offsetLeft : 0; if (!w || !step) return; // not laid out (page left)
     const i = Math.max(0, Math.min(cs.length - 1, Math.round(t.scrollLeft / step)));
     t.style.height = cs[i].offsetHeight + 'px';
-    w.querySelectorAll('[data-jump]').forEach(p => p.classList.toggle('x-on', +p.dataset.jump === i)); };
+    w.querySelectorAll('[data-jump]').forEach(p => p.classList.toggle('x-on', +p.dataset.jump === i));
+    // On narrow phones the pill row scrolls sideways: keep the current step's pill in view.
+    const on = w.querySelector('[data-jump].x-on'), row = on && on.parentElement;
+    if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2); };
   window.__fv3Seg = (el, i) => { const w = el.closest('.fv3'); if (!w) return; pick.formula = i; w.outerHTML = subBody(w.dataset.v3); wake(); };
 
   // After the page is in the document: draw the interactive parts, jump to a step if the link asked for one.

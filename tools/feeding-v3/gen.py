@@ -61,7 +61,7 @@ def scope(sel, prefix):
     return ','.join(f'{prefix} {pfx_sel(p.strip())}' for p in sel.split(',') if not DROP_SEL.match(p.strip()))
 
 # ---------------------------------------------------------------- copy
-PRON = [(r'\bhe’ll\b', '{s’ll}'), (r'\bHe’ll\b', '{S’ll}'), (r'\bhe’s\b', '{s’s}'), (r'\bHe’s\b', '{S’s}'), (r'\bhimself\b', '{r}'), (r'\bhim\b', '{o}'), (r'\bHim\b', '{O}'), (r'\bHimself\b', '{R}'),
+PRON = [(r'\bhe’s (had|been|got)\b', r'{s}{’ve|’s} \1'), (r'\bHe’s (had|been|got)\b', r'{S}{’ve|’s} \1'), (r'\bhe’ll\b', '{s’ll}'), (r'\bHe’ll\b', '{S’ll}'), (r'\bhe’s\b', '{s’s}'), (r'\bHe’s\b', '{S’s}'), (r'\bhimself\b', '{r}'), (r'\bhim\b', '{o}'), (r'\bHim\b', '{O}'), (r'\bHimself\b', '{R}'),
         (r'\bhis\b', '{p}'), (r'\bHis\b', '{P}'), (r'\bis he\b', '{is} {s}'), (r'\bIs he\b', '{Are|Is} {s}'), (r'\bdoes he\b', '{does} {s}'), (r'\bDoes he\b', '{Do|Does} {s}'), (r'\bhas he\b', '{has} {s}'), (r'\bHas he\b', '{Have|Has} {s}'), (r'\bwas he\b', '{were|was} {s}'),
         (r'\bhe\b', '{s}'), (r'\bHe\b', '{S}'), (r'\bLeo\b', 'Maya')]
 VERB_AFTER_HE = re.compile(r'\{[sS]\} ([a-z]+s)\b')
