@@ -1,0 +1,178 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="merged.css">
+<style>
+.ls{display:none;width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;flex-direction:column}
+.ls.on{display:flex}
+.lbar{display:flex;align-items:center;gap:12px;padding:20px 20px 12px}
+.lbar .x{width:22px;height:22px;stroke:#2e2a38;fill:none;stroke-width:2}
+.segs{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.segs i{height:5px;border-radius:3px;background:#ead8df}.segs i.d{background:var(--fi)}.segs i.c{background:#c98aa3}
+.lcount{font-size:13px;color:var(--muted);font-weight:600}
+.lpic{margin:4px 20px 0;border-radius:24px;overflow:hidden;position:relative;flex:none}
+.lpic img{width:100%;height:100%;object-fit:cover;display:block}
+.lbody{padding:18px 22px 0;flex:1;display:flex;flex-direction:column}
+.lk{font-size:12.5px;font-weight:700;letter-spacing:.8px;color:var(--fi);text-transform:uppercase}
+.lbody h1{font-size:26px;line-height:1.18;margin:6px 0 6px;font-weight:700;text-wrap:balance}
+.lbody p.l{font-size:15.5px;line-height:1.45;color:#5d5560;margin:0}
+.lfoot{padding:14px 20px 30px;display:flex;gap:10px}
+.lfoot span{flex:1;text-align:center;padding:15px;border-radius:99px;font-weight:600;font-size:16px}
+.lfoot .pri{background:var(--fi);color:#fff}.lfoot .sec{background:#fff;color:var(--fi);border:1.5px solid #ecd3dc;flex:.5}
+/* readiness */
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sg2{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative}
+.sg2 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.sg2 div{padding:8px 10px 10px}.sg2 b{display:block;font-size:13.5px;line-height:1.3}
+.sg2 small{font-size:12px;color:#2f7a55;font-weight:600}
+.sg2.no small{color:#8a6420}
+.sg2 .tk{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#2f7a55;display:grid;place-items:center;border:2px solid #fff}
+.sg2 .tk svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3}
+.sg2.no .tk{background:#fff3dc;border-color:#fff}.sg2.no .tk svg{stroke:#8a6420}
+/* seat */
+.dot{position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;color:var(--fi);font-size:14px;box-shadow:0 0 0 5px #ffffff70,0 3px 10px #0003}
+.dot.on{background:var(--fi);color:#fff;box-shadow:0 0 0 5px #88486655,0 3px 10px #0003}
+.dot.seen{background:#e6f5ec;color:#2f7a55}
+.reveal{background:#fff;border-radius:20px;padding:14px 16px;margin-top:14px;border:1px solid var(--line);box-shadow:0 4px 14px #a679821a}
+.reveal small{font-size:12px;font-weight:700;color:var(--fi)}.reveal b{display:block;font-size:17px;margin:3px 0 4px}.reveal p{margin:0;font-size:14.5px;line-height:1.45;color:#4f4a55}
+.hint2{font-size:13px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:6px}
+/* quiz */
+.qbox{background:#fff;border-radius:22px;border:1px solid var(--line);padding:16px;margin-top:14px}
+.qbox .q{font-size:17px;font-weight:600;line-height:1.35}
+.ans2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ans2 span{text-align:center;padding:14px 6px;border-radius:16px;border:2px solid #ecd9e0;font-weight:700;font-size:16px}
+.ans2 .right{background:#e6f5ec;border-color:#2f7a55;color:#22583d}
+.ans2 .dim{color:#b5aeb8}
+.fb{margin-top:12px;background:#e6f5ec;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:#22583d}
+.fb b{display:block;font-size:15px}
+.qn{display:flex;gap:6px;margin-top:12px;font-size:12.5px;color:var(--muted);align-items:center}
+.qn i{width:8px;height:8px;border-radius:50%;background:#ead8df}.qn i.on{background:var(--fi)}
+/* done */
+.done-top{text-align:center;padding:26px 24px 8px}
+.done-top .badge2{width:72px;height:72px;border-radius:50%;background:var(--fpale);display:grid;place-items:center;margin:0 auto 12px}
+.done-top .badge2 svg{width:36px;height:36px;stroke:var(--fi);fill:none;stroke-width:2}
+.done-top h1{font-size:26px;margin:0 0 6px}
+.done-top p{margin:0;font-size:15px;color:#5d5560}
+.cheat{margin:16px 20px 0;background:#fff;border-radius:22px;border:1px solid var(--line);overflow:hidden;box-shadow:0 6px 20px #a6798220}
+.cheat-h{background:linear-gradient(160deg,#f9dae5,#fdeef3);padding:14px 16px}
+.cheat-h small{font-size:12px;font-weight:700;letter-spacing:.7px;color:var(--fi)}.cheat-h b{display:block;font-size:18px;margin-top:2px}
+.cr{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:11px 16px;border-top:1px solid var(--line);align-items:center}
+.cr:first-of-type{border-top:0}
+.cr b{display:block;font-size:14.5px}.cr small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+/* stage home extras */
+.lesson{background:#fff;border-radius:22px;border:1px solid var(--line);overflow:hidden;margin-top:14px;box-shadow:0 4px 16px #a679821a}
+.lesson .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;height:76px}
+.lesson .strip img{width:100%;height:100%;object-fit:cover}
+.lesson .strip .lk2{position:relative}.lesson .strip .lk2:after{content:"";position:absolute;inset:0;background:#fff;opacity:.55}
+.lesson .lb{padding:14px 16px 16px}
+.lesson .lb small{font-size:12px;font-weight:700;color:var(--fi);letter-spacing:.5px}
+.lesson .lb b{display:block;font-size:18px;margin:3px 0 2px}
+.lesson .lb span{font-size:14px;color:var(--muted)}
+.prog2{display:flex;align-items:center;gap:10px;margin-top:12px}
+.prog2 .tr{flex:1;height:6px;border-radius:3px;background:#f0dfe5;overflow:hidden}.prog2 .tr i{display:block;height:100%;width:40%;background:var(--fi);border-radius:3px}
+.prog2 em{font-style:normal;font-size:13px;font-weight:600;color:var(--fi)}
+.cards-row{display:flex;gap:10px;overflow:hidden;margin:0 -20px;padding:0 20px}
+.cc{flex:none;width:158px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
+.cc .ic{width:36px;height:36px;border-radius:11px}.cc .ic svg{width:20px;height:20px}
+.cc b{display:block;font-size:14.5px;margin-top:8px;line-height:1.3}.cc small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.big{display:flex;align-items:center;justify-content:center;background:var(--fi);color:#fff;font-weight:600;font-size:16px;border-radius:99px;padding:14px;position:relative}
+.hero .prog2{position:relative}.hero .prog2 .tr{background:#ffffffb0}
+.hero .inc{position:relative;margin-top:12px;font-size:13.5px;color:#7a6270}
+</style></head><body>
+
+<!-- 0 · STAGE HOME -->
+<section class="scr" id="L0">
+ <div class="top"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2a38" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 5 months</small></div><span></span></div>
+ <div class="pills" style="margin-left:-110px"><span class="pill">Newborn</span><span class="pill">Milk feeds</span><span class="pill on">Ready for solids</span><span class="pill">First foods</span></div>
+ <div class="hero">
+  <div class="cap">Ready for solids · 4–6 months</div>
+  <h1>Get ready for the first bite</h1>
+  <p class="lead">Five short cards, about 3 minutes. Do it before solids start.</p>
+  <div class="media"><img src="assets/feeding/fl-ready.jpg"></div>
+  <div class="inc">Is he ready · His seat · First food · Gagging or choking · The first meal</div>
+  <div class="prog2"><div class="tr"><i></i></div><em>2 of 5</em></div>
+  <div class="big" style="margin-top:14px">Continue</div>
+ </div>
+ <h2>Your cheat cards</h2>
+ <div class="cards-row">
+  <div class="cc"><span class="ic" style="background:var(--t1);display:grid"><svg viewBox="0 0 24 24"><path d="M4 12c2.5-3.5 5.5-5 8-5s5.5 1.5 8 5c-2.5 3.5-5.5 5-8 5s-5.5-1.5-8-5z"/></svg></span><b>A good feed</b><small>Learned at 2 weeks</small></div>
+  <div class="cc"><span class="ic" style="background:var(--t2);display:grid"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><b>Is he getting enough?</b><small>Learned at 2 weeks</small></div>
+  <div class="cc"><span class="ic" style="background:var(--t3);display:grid"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></span><b>Milk feeds change</b><small>Learned at 2 months</small></div>
+ </div>
+ <h2>Look something up</h2>
+ <div class="card">
+  <div class="irow"><span class="ic" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 15c1-1.2 2-1.5 3-1.5s2 .3 3 1.5"/></svg></span><div><b>Gagging or choking?</b><small>How to tell, and first aid</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M12 4l1.8 4.6L18 10l-4.2 1.4L12 16l-1.8-4.6L6 10l4.2-1.4z"/></svg></span><div><b>Allergens</b><small>Which, when, and how</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>Tough feed?</b><small>Spit-up, refusing, and more</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ </div>
+ <div class="next"><div><small>Next · once he's had a first taste</small><b>First foods</b><span>Its lesson unlocks a few weeks ahead.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- 1 · IS HE READY -->
+<section class="ls" id="L1">
+ <div class="lbar"><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><div class="segs"><i class="c"></i><i></i><i></i><i></i><i></i></div><span class="lcount">1 of 5</span></div>
+ <div class="lbody" style="padding-top:8px">
+  <div class="lk">The first bite</div>
+  <h1>Is he ready?</h1>
+  <p class="l">His body decides, not the calendar. Here's what you've already seen.</p>
+  <div class="sig">
+   <div class="sg2"><img src="assets/feeding/sign-head.jpg"><span class="tk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Holds his head steady</b><small>Seen at 4 months</small></div></div>
+   <div class="sg2"><img src="assets/feeding/sign-sits.jpg" style="object-position:50% 20%"><span class="tk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Sits with support</b><small>Seen last week</small></div></div>
+   <div class="sg2"><img src="assets/feeding/sign-interest.jpg"><span class="tk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Reaches for your food</b><small>Seen today</small></div></div>
+   <div class="sg2 no"><img src="assets/feeding/sign-spoon.jpg"><span class="tk"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><div><b>Keeps food in his mouth</b><small>You'll see it at the first tries</small></div></div>
+  </div>
+ </div>
+ <div class="lfoot"><span class="pri">Got it</span></div>
+</section>
+
+<!-- 2 · SEAT (tap the dots) -->
+<section class="ls" id="L2">
+ <div class="lbar"><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><div class="segs"><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div><span class="lcount">2 of 5</span></div>
+ <div class="lpic" style="height:330px"><img src="assets/feeding/meal-1.jpg" style="object-position:50% 40%">
+  <span class="dot seen" style="left:40%;top:52%">✓</span>
+  <span class="dot on" style="left:18%;top:80%">2</span>
+  <span class="dot" style="left:62%;top:22%">3</span>
+ </div>
+ <div class="lbody">
+  <div class="lk">The first bite</div>
+  <h1>Set up his seat</h1>
+  <div class="reveal"><small>2 OF 3</small><b>Tray at his belly</b><p>Close enough to reach, low enough that his arms rest on it. Feet flat on a footrest help him sit steady.</p></div>
+  <div class="hint2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#884866" stroke-width="2"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a5 5 0 0 1-5-5v-2a2 2 0 0 1 4 0"/></svg>Tap each spot on the photo</div>
+ </div>
+ <div class="lfoot"><span class="sec">Back</span><span class="pri">Next spot</span></div>
+</section>
+
+<!-- 3 · QUIZ -->
+<section class="ls" id="L3">
+ <div class="lbar"><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><div class="segs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div><span class="lcount">4 of 5</span></div>
+ <div class="lpic" style="height:250px"><img src="assets/feeding/first-foods.jpg" style="object-position:50% 35%"></div>
+ <div class="lbody">
+  <div class="lk">The first bite · Quick check</div>
+  <h1>Gagging or choking?</h1>
+  <div class="qbox">
+   <div class="q">He's coughing loudly, his face is red and his tongue is pushing out.</div>
+   <div class="ans2"><span class="right">✓ Gagging</span><span class="dim">Choking</span></div>
+   <div class="fb"><b>Right. That's gagging.</b>It's noisy and normal. Stay calm, and let him work it out. Choking is silent: he can't cry or cough.</div>
+  </div>
+  <div class="qn"><i class="on"></i><i></i><i></i>Question 1 of 3</div>
+ </div>
+ <div class="lfoot"><span class="pri">Next question</span></div>
+</section>
+
+<!-- 4 · DONE + CHEAT CARD -->
+<section class="ls" id="L4">
+ <div class="lbar"><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><div class="segs"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div><span class="lcount">Done</span></div>
+ <div class="done-top"><div class="badge2"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>You're ready for the first bite</h1><p>Here's everything on one card. It's saved in Feeding.</p></div>
+ <div class="cheat">
+  <div class="cheat-h"><small>CHEAT CARD</small><b>The first bite</b></div>
+  <div class="cr"><span class="ic sm" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>Ready when</b><small>Head steady, sits with support, wants your food</small></div></div>
+  <div class="cr"><span class="ic sm" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18M7 10h10M5 14h14"/></svg></span><div><b>His seat</b><small>Upright, harness on, tray at his belly, feet on a rest</small></div></div>
+  <div class="cr"><span class="ic sm" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M6 20l7-7M14 4c2 0 5 3 5 5s-2 4-4 4-5-3-5-5 2-4 4-4z"/></svg></span><div><b>First food</b><small>Iron oats, 1–2 teaspoons, in the morning</small></div></div>
+  <div class="cr"><span class="ic sm" style="background:var(--t4)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Gagging: let him work it out</b><small>Noisy, coughing, red face</small></div></div>
+  <div class="cr"><span class="ic sm" style="background:var(--t5)"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Choking: act now</b><small>Silent, can't cry or cough. First aid, then 911 ›</small></div></div>
+ </div>
+ <div class="lfoot" style="margin-top:auto"><span class="pri">Back to Feeding</span></div>
+</section>
+
+<script>const id=location.hash.slice(1)||'L0';document.getElementById(id).classList.add('on');</script>
+</body></html>

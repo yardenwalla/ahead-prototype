@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="merged.css"><link rel="stylesheet" href="explore.css">
+<style>
+.moments{display:flex;gap:6px;margin:14px -18px 0;padding:0 18px;overflow:hidden;position:relative}
+.mo{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 8px;border-radius:99px;background:#ffffffb8;font-size:13.5px;font-weight:600;color:#7a6270}
+.mo i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:#f3e3ea;color:var(--fi)}
+.mo.done i{background:var(--fi);color:#fff}
+.mo.now{background:var(--fi);color:#fff}.mo.now i{background:#fff;color:var(--fi)}
+.mo.now:after{content:"Now";font-size:10.5px;font-weight:700;background:#ffffff30;padding:1px 6px;border-radius:99px;margin-left:2px}
+.when2{position:relative;font-size:12.5px;font-weight:700;letter-spacing:.8px;color:var(--fi);text-transform:uppercase;margin-top:16px}
+.hero h1{margin-top:4px}
+.ph2{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;margin-top:14px;box-shadow:0 6px 18px #a6798226}
+.ph2 img{width:100%;height:100%;object-fit:cover}
+.spot{position:absolute;display:flex;align-items:center;gap:6px}
+.spot i{width:14px;height:14px;border-radius:50%;background:#fff;border:3.5px solid var(--fi);box-shadow:0 0 0 4px #ffffff90}
+.spot b{background:#fff;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;box-shadow:0 2px 8px #0002}
+.spot.on i{background:var(--fi);border-color:#fff;box-shadow:0 0 0 5px #88486655}
+.spot.on b{background:var(--fi);color:#fff}
+.tip{position:relative;background:#fff;border-radius:18px;margin-top:10px;padding:12px 14px}
+.tip b{display:block;font-size:16px}.tip span{display:block;font-size:14px;color:#5d5560;line-height:1.45;margin-top:2px}
+.tip .lk{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.tip .lk span{font-size:13px;font-weight:600;color:var(--fi);background:#fbf1f5;border-radius:99px;padding:6px 11px;margin:0}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px 4px;margin-top:14px}
+.glance div{text-align:center;border-left:1px solid var(--line)}.glance div:first-child{border-left:0}
+.glance b{display:block;font-size:17px;font-weight:700}.glance small{font-size:12px;color:var(--muted)}
+.heads{border:1.5px solid #f0dcb6;background:#fffaf0;border-radius:20px;padding:13px 16px;display:flex;align-items:center;gap:12px;margin-top:14px}
+.heads .bell{flex:none;width:40px;height:40px;border-radius:12px;background:#fff3dc;display:grid;place-items:center}
+.heads .bell svg{width:21px;height:21px;stroke:#8a6420;fill:none;stroke-width:1.8}
+.heads div{flex:1}.heads small{font-size:12px;font-weight:700;color:#8a6420}.heads b{display:block;font-size:15.5px;margin-top:1px}.heads span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.card .irow{padding:13px 16px}
+</style></head><body>
+<section class="scr on">
+ <div class="top"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2a38" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 4 days</small></div><span></span></div>
+ <div class="pills"><span class="pill on">Newborn</span><span class="pill">Milk feeds</span><span class="pill">Ready for solids</span><span class="pill">First</span></div>
+ <div class="hero">
+  <div class="cap">Newborn · 0–6 weeks</div>
+  <div class="moments">
+   <span class="mo done"><i>✓</i>Tiny tummy</span>
+   <span class="mo now"><i>2</i>The latch</span>
+   <span class="mo"><i>3</i>Enough?</span>
+   <span class="mo"><i>4</i>Hungry days</span>
+  </div>
+  <div class="when2">This week · days 2–5</div>
+  <h1>Find a good latch</h1>
+  <p class="lead">Your milk is coming in. A deep latch makes feeds easier for both of you.</p>
+  <div class="ph2"><img src="assets/feeding/fl-newborn.jpg">
+   <div class="spot on" style="left:39%;top:62%"><i></i><b>His mouth</b></div>
+   <div class="spot" style="left:12%;top:84%"><i></i><b>Tummy to you</b></div>
+  </div>
+  <div class="tip"><b>Mouth wide, lips curled out</b><span>Wait for a big yawn, then bring him to you, chin first. It should tug, not pinch.</span>
+   <div class="lk"><span>Four holds to try ›</span><span>Burping ›</span><span>When he's full ›</span></div></div>
+ </div>
+ <div class="glance"><div><b>8–12</b><small>feeds a day</small></div><div><b>10–20</b><small>min a side</small></div><div><b>6+</b><small>wet diapers</small></div></div>
+ <div class="heads"><span class="bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></span><div><small>Coming up · day 6</small><b>Is he getting enough?</b><span>Count diapers, not ounces. Six wet ones a day is a great sign.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ <h2>Look it up</h2>
+ <div class="card">
+  <div class="irow"><span class="ic" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>An example day</b><small>What 8–12 feeds can look like</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>Tough feed?</b><small>Sore, sleepy, spit-up, gas and more</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ </div>
+</section>
+</body></html>
