@@ -174,12 +174,16 @@ def tap_target(sec, text):
 
 CHEV = '<svg class="chev" style="width:18px;height:18px;stroke:#a8a1a6;fill:none;stroke-width:2.2;align-self:center;flex:none" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>'
 
-def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=(), chev=(), marks=()):
+def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=(), chev=(), marks=(), src_fixes=()):
     """A subpage: the mock's section minus its own back bar (the app adds its header).
     links: {text in a row: go-key}. only: {text in a row: condition} rows shown only to some families.
     Help cards aren't tappable; every coffee strip opens 'food', unless links says otherwise."""
     def build():
-        soup = BeautifulSoup((SRC / file).read_text(), 'lxml')
+        text = (SRC / file).read_text()
+        for a, b in src_fixes:  # markup changes (an icon, say), applied to the mock before parsing
+            assert a in text, f'{pid}: not in {file}: {a[:50]}'
+            text = text.replace(a, b)
+        soup = BeautifulSoup(text, 'lxml')
         sec = soup.select_one('section.wph') or soup.select_one('section')
         for sel in ('.nv', '.lab') + tuple(drop):
             for el in sec.select(sel): el.decompose()
@@ -253,6 +257,19 @@ ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'Ho
 STORE = subpage('store', 'store.html', {'That creamy layer? Totally normal.': 'ready'},
     marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
            ('.tri', {'data-slot': 'tri'}), ('.tri > div', {'data-tile': '{i}'})])
+# Formula: "Can I still use this bottle?" was only ever a row; built on the breast milk checker's pattern (CDC formula storage).
+STORE_F = subpage('store_f', 'store.html', drop=('.rows2',), fixes={'before': [
+        ('Storing breast milk', 'Storing formula'), ('Can I still use this milk?', 'Can I still use this bottle?'),
+        ('You worked hard for those ounces. Let’s see how long they’ll keep.', 'Mixed formula doesn’t keep for long. Here’s how long you’ve got.'),
+        ('My milk is ', 'This bottle is '), ('freshly pumped', 'freshly made'),
+        ('Let’s save every little drop.', 'Less formula down the drain.'),
+        ('Date every bag.', 'Date the tin.'), ('Use the oldest first. Future you will thank\xa0you.', 'Most are good for a month once opened. Check the\xa0label.'),
+        ('Freeze small bags.', 'Make smaller bottles.'), ('2–4 oz at a time. You can always thaw\xa0more.', 'He can always have more. Leftovers can’t be\xa0saved.'),
+        ('Trust the clock, not your nose. Old milk can still smell\xa0fine.', 'Never save leftovers for the next feed. Germs from his mouth grow in the\xa0bottle.')]},
+    # "Make smaller bottles." gets the bottle icon (the snowflake was for freezing breast milk)
+    src_fixes=[('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>', '<path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8"/>')],
+    marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
+           ('.tri', {'data-slot': 'tri'}), ('.tri > div', {'data-tile': '{i}'})])
 SIZE = subpage('size', 'size.html', marks=[('.mad .ch', {'data-pick': '0'}), ('.ans .big2 em', {'data-slot': 'flange'}), ('svg.ring text', {'data-slot': 'ringtext'})])
 AMOUNT_MARKS = [('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}), ('.tri > div', {'data-tile': '{i}'})]
 AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS), subpage('amount_b', 'amount_b.html', marks=AMOUNT_MARKS),
@@ -296,7 +313,7 @@ SUBPAGES = [
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),
 ]
 
-PAGES = [build_nbhome] + SUBPAGES + DECKS + [ENOUGH, STORE, SIZE] + AMOUNTS
+PAGES = [build_nbhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write

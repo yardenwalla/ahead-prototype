@@ -20,11 +20,11 @@
     vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
     weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
     ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep',
-    enough: 'v3:enough', store: 'v3:store', size: 'v3:size', amount: 'v3:amount',
+    enough: 'v3:enough', store: 'v3:store', bottlekeep: 'v3:bottlekeep', size: 'v3:size', amount: 'v3:amount',
     feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:2', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
-    // Still today's pages: the shared poop page, Who can help, which formula, and how long a formula bottle keeps.
-    poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', bottlekeep: 'nb_store', next: 'dirD:1'
+    // Still today's pages: the shared poop page, Who can help and Which formula.
+    poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1'
   };
   const goAttr = key => GO[key] ? ` onclick="event.stopPropagation();openPage('${route(GO[key])}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"` : '';
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
@@ -56,7 +56,7 @@
     vitd: () => feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
     milk: () => MILK()[pick.milk != null ? pick.milk : milkStage()],
-    enough: 'enough2', store: 'store', size: 'size',
+    enough: 'enough2', store: 'store', bottlekeep: 'store_f', size: 'size',
     amount: () => (pick.amount != null ? pick.amount : feed() === 'Formula') ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
     // Walkthroughs. Bottle families get the bottle feed; breast milk bottles keep for 2 hours, formula for 1.
     feeddeck: () => nurse() ? 'deck_feed' : PICK.bottledeck(), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
@@ -114,6 +114,25 @@
         w.querySelector('[data-slot="big"]').textContent = ans[0]; w.querySelector('[data-slot="line"]').textContent = unesc(F(ans[1]));
         const tri = w.querySelector('[data-slot="tri"]'); tri.style.display = placed ? '' : 'none';
         if (placed) w.querySelectorAll('[data-tile]').forEach((t, i) => { t.classList.toggle('x-on', i === st.where); t.querySelector('b').textContent = T[3][i]; });
+      } },
+    // Can I still use this bottle (formula, CDC): mixed formula within 2 hours, or in the fridge within 24;
+    // once a feed has started, within 1 hour, then leftovers go.
+    store_f: { init: (w, st) => { st.what = st.what || 0; st.where = st.where || 0; },
+      apply: (w, st) => {
+        const WHAT = ['freshly made', 'left from a feed'], WHERE = ['counter', 'fridge'];
+        const A = st.what === 1 ? ['Within 1 hour', 'From the first sip. Then toss the rest.']
+          : st.where === 0 ? ['Within 2 hours', 'From when you mixed it. Not using it by then? Pop it in the fridge.']
+          : ['Up to 24 hours', 'If it went in within 2 hours of mixing. Back of the fridge, not the door.'];
+        const chips = w.querySelectorAll('[data-pick]'), placed = st.what === 0;
+        chipText(chips[0], WHAT[st.what]); setSel(chips[0], WHAT, st.what, "__fv3Set(this,'what',+this.value)");
+        const mad = chips[0].closest('.x-mad'); let line2 = mad.querySelector('.fv3-line2');
+        if (!line2) { line2 = document.createElement('span'); line2.className = 'fv3-line2'; const br = mad.querySelector('br'); let n = br.nextSibling; while (n) { const nx = n.nextSibling; line2.appendChild(n); n = nx; } br.after(line2); }
+        line2.style.display = placed ? '' : 'none'; mad.querySelector('br').style.display = placed ? '' : 'none';
+        if (placed) { chipText(chips[1], WHERE[st.where]); setSel(chips[1], WHERE, st.where, "__fv3Set(this,'where',+this.value)");
+          const lead = [...line2.childNodes].find(x => x.nodeType === 3); if (lead) lead.nodeValue = st.where === 0 ? 'It’s been on the ' : 'It’s been in the '; }
+        w.querySelector('[data-slot="big"]').textContent = A[0]; w.querySelector('[data-slot="line"]').textContent = A[1];
+        const T = [['2 hrs', 'Counter'], ['24 hrs', 'Fridge'], ['1 hr', 'After a sip']], on = st.what === 1 ? 2 : st.where;
+        w.querySelectorAll('[data-tile]').forEach((t, i) => { t.classList.toggle('x-on', i === on); t.querySelector('b').textContent = T[i][0]; t.querySelector('span').textContent = T[i][1]; });
       } },
     // Flange size: start about 2 mm bigger than the nipple.
     size: { init: (w, st) => { st.mm = st.mm || 17; },
