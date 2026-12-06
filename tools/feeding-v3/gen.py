@@ -204,7 +204,9 @@ SUBPAGES = [
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html'), subpage('tq7', 'tq7.html'),
     subpage('stage_n0', 'stage_n0.html'), subpage('milk_nurse', 'milk_nurse.html'), subpage('milk_pump', 'milk_pump.html'),
-    subpage('stage_n2', 'stage_n2.html'), subpage('stage_n3', 'stage_n3.html'),
+    subpage('stage_n2', 'stage_n2.html', fixes={'before': [  # Yarden, Dec 5: "Settling into a rhythm." is the Milk feeds line
+        ('Settling into a rhythm.', 'From golden to creamy white.'),
+        ('Your milk is changing color, and that very full feeling may be easing.', 'And that very full feeling may be easing.')]}), subpage('stage_n3', 'stage_n3.html'),
     subpage('milk_formula', 'milk_formula.html'), subpage('stage_f1', 'stage_f1.html'), subpage('stage_f2', 'stage_f2.html'),
     subpage('vitd', 'vitd.html'),
     # Formula families: AAP says babies drinking less than about 32 oz of formula a day need 400 IU too (every newborn).
