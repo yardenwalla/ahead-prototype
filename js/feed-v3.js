@@ -44,14 +44,10 @@
     return { 'day-label': d <= 42 ? `What to look for today · Day ${n}` : 'What to look for each day',
       feeds: '8–12', wet: (n >= 6 ? 6 : n) + '+', poops: fmOnly && n >= 5 ? '1+' : Math.min(n, 3) + '+' }; };
 
-  // The heads up follows his age and whether her milk is being used: milk coming in (days 1–5), then settling.
-  // Past the newborn weeks (looking back at this stage), it shows the first-days note without "happening now".
-  const headsUp = () => { const d = days(), b = X().isBreast ? X().isBreast() : true;
-    if (d > 42) return b ? ['The first days', 'Hello, new bra size.', 'Your milk may be coming in.'] : ['The first days', 'Feeling full and sore?', 'Your milk might still show up.'];
-    if (b) return d <= 5 ? ['Happening now · These first days', 'Hello, new bra size.', 'Your milk may be coming in.']
-      : ['Happening now · Weeks 1–6', 'Settling into a rhythm.', 'That full feeling may be easing.'];
-    return d <= 7 ? ['Happening now · These first days', 'Feeling full and sore?', 'Your milk might still show up.']
-      : ['Happening now · Weeks 1–6', 'A little less full, finally.', 'That pressure eases gradually.']; };
+  // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.
+  // Past the newborn weeks (looking back at this stage), it drops "happening now".
+  const headsUp = () => { const b = X().isBreast ? X().isBreast() : true, k = days() > 42 ? 'The first days' : 'Happening now · These first days';
+    return b ? [k, 'Hello, new bra size.', 'Your milk may be coming in.'] : [k, 'Feeling full and sore?', 'Your milk might still show up.']; };
 
   function nbHome() {
     const x = X(), f = feed(), nurse = x.nurses ? x.nurses() : true, bottleOnly = !nurse;
