@@ -20,8 +20,11 @@
     vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
     weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
     ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep',
-    enough: 'nb_enough', feedwalk: 'xa:feed', poop: 'x_poop', latch: 'latch', store: 'nb_store', bottlekeep: 'nb_store',
-    pumpdeck: 'nb_express', bottledeck: 'x_bottle', formuladeck: 'x_formula', next: 'dirD:1'
+    enough: 'v3:enough', store: 'v3:store', size: 'v3:size', amount: 'v3:amount',
+    feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:2', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
+    pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
+    // Still today's pages: the shared poop page, Who can help, which formula, and how long a formula bottle keeps.
+    poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', bottlekeep: 'nb_store', next: 'dirD:1'
   };
   const goAttr = key => GO[key] ? ` onclick="event.stopPropagation();openPage('${route(GO[key])}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"` : '';
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
@@ -42,6 +45,9 @@
   /* ---------------- Newborn subpages ---------------- */
   const nurse = () => (X().nurses ? X().nurses() : true), breast = () => (X().isBreast ? X().isBreast() : true);
   const pumpOnly = () => breast() && !nurse();
+  const kb = "if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}";
+  // Choices a parent makes on a page (milk stage, formula type, milk type on How much milk), kept while the page is open.
+  const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
     exday: 'exday', cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
@@ -49,28 +55,130 @@
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     vitd: () => feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
-    milk: () => MILK()[milkStage()]
+    milk: () => MILK()[pick.milk != null ? pick.milk : milkStage()],
+    enough: 'enough2', store: 'store', size: 'size',
+    amount: () => (pick.amount != null ? pick.amount : feed() === 'Formula') ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
+    // Walkthroughs. Bottle families get the bottle feed; breast milk bottles keep for 2 hours, formula for 1.
+    feeddeck: () => nurse() ? 'deck_feed' : PICK.bottledeck(), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
+    latchdeck: 'deck_latch', handdeck: 'deck_hand', pumpdeck: () => pumpOnly() ? 'deck_pumpe' : 'deck_pump',
+    // Formula: powder (water step for under 2 months, or from 2 months), concentrate, ready-to-feed.
+    formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0]
   };
   // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
   const MILK = () => !breast() ? ['milk_formula', 'stage_f1', 'stage_f2'] : ['stage_n0', nurse() ? 'milk_nurse' : 'milk_pump', 'stage_n2', 'stage_n3'];
-  let stageOverride = null;
-  const milkStage = () => { if (stageOverride != null) return stageOverride; const d = days();
-    return !breast() ? (d <= 6 ? 0 : d <= 13 ? 1 : 2) : (d <= 1 ? 0 : d <= 5 ? 1 : d <= 41 ? 2 : 3); };
+  const milkStage = () => { const d = days(); return !breast() ? (d <= 6 ? 0 : d <= 13 ? 1 : 2) : (d <= 1 ? 0 : d <= 5 ? 1 : d <= 41 ? 2 : 3); };
   // Rows shown only to some families (the challenges hub).
   const ONLY = { nurse: () => nurse(), breast: () => breast(), breastonly: () => feed() === 'Breast milk' };
 
+  /* Interactive pages: each keeps its state on the page element and redraws its own parts. */
+  const nm = () => (typeof name === 'function' ? name() : 'Your baby');
+  const ageLabel = d => d < 14 ? `${d} day${d === 1 ? '' : 's'} old` : d < 60 ? `${Math.floor(d / 7)} weeks old` : `${Math.floor(d / 30.44)} months old`;
+  const setSel = (chip, opts, val, onchange) => { // a native picker laid over a sentence chip
+    let sel = chip.querySelector('select'); if (!sel) { sel = document.createElement('select'); chip.appendChild(sel); }
+    sel.innerHTML = opts.map((o, i) => `<option value="${i}"${i === val ? ' selected' : ''}>${o}</option>`).join('');
+    sel.setAttribute('onchange', onchange); sel.setAttribute('aria-label', 'Change');
+  };
+  const chipText = (chip, t) => { const n = [...chip.childNodes].find(x => x.nodeType === 3); if (n) n.nodeValue = t; };
+  const CTRL = {
+    // Is he getting enough: wet diapers and poops by day of life (slider: Day 1, 3, 5, 6+).
+    enough2: { init: (w, st) => { const d = days(); st.day = st.day != null ? st.day : d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; st.real = d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; },
+      apply: (w, st) => { const fm = feed() === 'Formula', D = [
+          { l: 'Day 1', n: 1, wet: '1+', poop: '1+', c: ['#3b3430', 'Black, sticky'] }, { l: 'Day 3', n: 3, wet: '3+', poop: '3+', c: ['#6b7335', 'Greenish'] },
+          { l: 'Day 5', n: 5, wet: '5+', poop: fm ? '1+' : '3+', c: fm ? ['#c9a25a', 'Tan to yellow'] : ['#d6a235', 'Yellow'] },
+          { l: 'Day 6+', n: 6, wet: '6+', poop: fm ? '1+' : '3+', c: fm ? ['#b8955a', 'Tan, firmer'] : ['#e2b43c', 'Yellow, seedy'] }][st.day];
+        const q = s => w.querySelector(`[data-slot="${s}"]`);
+        q('who').textContent = st.day === st.real ? `${nm()} · ${D.l.toLowerCase()}` : D.l;
+        q('wet').textContent = D.wet; q('poops').textContent = D.poop;
+        const mini = q('minis'), one = mini.querySelector('svg'); mini.innerHTML = ''; for (let i = 0; i < D.n; i++) mini.appendChild(one.cloneNode(true));
+        const pc = q('poopc'); pc.innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`;
+        q('fill').style.width = (st.day * 100 / 3) + '%'; q('knob').style.left = (st.day * 100 / 3) + '%';
+        w.querySelectorAll('[data-day]').forEach(s => { s.classList.toggle('x-on', +s.dataset.day === st.day); s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0');
+          s.setAttribute('onclick', `__fv3Set(this,'day',${s.dataset.day})`); s.setAttribute('onkeydown', kb); });
+      } },
+    // Can I still use this milk: CDC breast milk storage, by what happened to it and where it's been.
+    store: { init: (w, st) => { st.what = st.what || 0; st.where = st.where != null ? st.where : 1; },
+      apply: (w, st) => {
+        const WHAT = ['freshly pumped', 'thawed', 'warmed', 'left from a feed'], WHERE = ['counter', 'fridge', 'freezer'];
+        const T = {
+          0: [['Up to 4 hours', 'At room temperature, 77°F or cooler, from when you pumped it.'], ['Up to 4 days', 'From when you pumped it, at 40°F or colder. Back of the fridge, not the door.'], ['Best within 6 months', 'Up to 12 months is okay. Back of the freezer, not the door.'], ['4 hrs', '4 days', '6–12 mo']],
+          1: [['1–2 hours', 'Once it’s at room temperature. Then toss what’s left.'], ['Up to 1 day', 'From when it’s fully thawed. Keep it in the fridge until the feed.'], ['Don’t refreeze it', 'Once it’s thawed, keep it in the fridge and use it within a day.'], ['1–2 hrs', '1 day', 'Never']],
+          2: [['Within 2 hours', 'From when you warmed it. Then toss what’s left.']], 3: [['Within 2 hours', 'From when {s} finished that feed. Then toss what’s left.']] }[st.what];
+        const chips = w.querySelectorAll('[data-pick]'), placed = st.what < 2, ans = placed ? T[st.where] : T[0];
+        chipText(chips[0], WHAT[st.what]); setSel(chips[0], WHAT, st.what, "__fv3Set(this,'what',+this.value)");
+        // The second sentence ("It's been in the fridge.") only applies to milk that's been stored.
+        const mad = chips[0].closest('.x-mad'); let line2 = mad.querySelector('.fv3-line2');
+        if (!line2) { line2 = document.createElement('span'); line2.className = 'fv3-line2'; const br = mad.querySelector('br'); let n = br.nextSibling; while (n) { const nx = n.nextSibling; line2.appendChild(n); n = nx; } br.after(line2); }
+        line2.style.display = placed ? '' : 'none'; mad.querySelector('br').style.display = placed ? '' : 'none';
+        if (placed) { chipText(chips[1], WHERE[st.where]); setSel(chips[1], WHERE, st.where, "__fv3Set(this,'where',+this.value)");
+          const lead = [...line2.childNodes].find(x => x.nodeType === 3); if (lead) lead.nodeValue = st.where === 0 ? 'It’s been on the ' : 'It’s been in the '; }
+        w.querySelector('[data-slot="big"]').textContent = ans[0]; w.querySelector('[data-slot="line"]').textContent = unesc(F(ans[1]));
+        const tri = w.querySelector('[data-slot="tri"]'); tri.style.display = placed ? '' : 'none';
+        if (placed) w.querySelectorAll('[data-tile]').forEach((t, i) => { t.classList.toggle('x-on', i === st.where); t.querySelector('b').textContent = T[3][i]; });
+      } },
+    // Flange size: start about 2 mm bigger than the nipple.
+    size: { init: (w, st) => { st.mm = st.mm || 17; },
+      apply: (w, st) => { const MM = []; for (let m = 12; m <= 26; m++) MM.push(m); const chip = w.querySelector('[data-pick]');
+        chipText(chip, `${st.mm} mm`); setSel(chip, MM.map(m => `${m} mm`), MM.indexOf(st.mm), "__fv3Set(this,'mm',12+(+this.value))");
+        w.querySelector('[data-slot="flange"]').textContent = `${st.mm + 2} mm`; w.querySelector('[data-slot="ringtext"]').textContent = st.mm; } },
+    // How much milk: by age band and milk.
+    amount: { init: (w, st) => { const d = days(), f = w.classList.contains('fv3-amount_f');
+        if (st.band == null) st.band = d <= 4 ? 0 : d < 30 ? 1 : f && d >= 183 ? 3 : 2; if (!f && st.band > 2) st.band = 2; st.age = ageLabel(d); },
+      apply: (w, st) => { const f = w.classList.contains('fv3-amount_f');
+        const B = f ? [['a few days old', '1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['a few weeks old', '2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
+            ['1 month old', 'About 4 oz a feed', 'Every 3–4 hours or so, following {p} cues.'], ['6 months old', '6–8 oz a feed', 'About 4–5 times a day.']]
+          : [['a few days old', '1–2 oz a feed', 'Every 2–3 hours for now. Tiny tummy, tiny amounts.'], ['a few weeks old', '2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
+            ['1 to 6 months old', '3–4 oz a feed', 'This amount holds steady for months, even as {s} {grow|grows}.']];
+        const chips = w.querySelectorAll('[data-pick]'), real = CTRL.amount.realBand(f);
+        chipText(chips[0], st.band === real ? st.age : B[st.band][0]); setSel(chips[0], B.map(b => b[0]), st.band, "__fv3Set(this,'band',+this.value)");
+        setSel(chips[1], ['formula', 'breast milk'], f ? 0 : 1, "__fv3Milk(this,+this.value===0)");
+        w.querySelector('[data-slot="big"]').textContent = B[st.band][1]; w.querySelector('[data-slot="line"]').textContent = unesc(F(B[st.band][2]));
+        w.querySelectorAll('[data-tile]').forEach((t, i) => t.classList.toggle('x-on', i === st.band)); },
+      realBand: f => { const d = days(); return d <= 4 ? 0 : d < 30 ? 1 : f && d >= 183 ? 3 : 2; } }
+  };
+  CTRL.amount_f = CTRL.amount_b = CTRL.amount_b_combo = CTRL.amount;
+  const states = {};
+  const ctl = w => CTRL[w.dataset.tpl];
+  window.__fv3Set = (el, k, v) => { const w = el.closest('.fv3'), c = w && ctl(w); if (!c) return; const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); st[k] = v; c.apply(w, st); };
+  window.__fv3Milk = (el, formula) => { const w = el.closest('.fv3'); if (!w) return; pick.amount = formula; w.outerHTML = subBody(w.dataset.v3); wake(); };
+
+  /* Walkthroughs: pills jump to a step; the cards swipe; the pill follows the card in view. */
+  window.__fv3Jump = (el, i) => { const w = el.closest('.fv3'), t = w && w.querySelector('[data-deck]'); if (!t) return; const c = t.children[i]; if (c) { t.scrollLeft = c.offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true); } };
+  // The track is as tall as the card in view (as in the mock), so the footer sits right under it.
+  // Height changes wait until the swipe settles: changing it mid-swipe makes the browser re-snap to the wrong card.
+  let settle = null;
+  window.__fv3Deck = (t, now) => { if (!now) { clearTimeout(settle); settle = setTimeout(() => __fv3Deck(t, true), 120); return; }
+    const w = t.closest('.fv3'), cs = [...t.children]; if (!cs.length) return;
+    const step = cs[1] ? cs[1].offsetLeft - cs[0].offsetLeft : 0; if (!w || !step) return; // not laid out (page left)
+    const i = Math.max(0, Math.min(cs.length - 1, Math.round(t.scrollLeft / step)));
+    t.style.height = cs[i].offsetHeight + 'px';
+    w.querySelectorAll('[data-jump]').forEach(p => p.classList.toggle('x-on', +p.dataset.jump === i)); };
+  window.__fv3Seg = (el, i) => { const w = el.closest('.fv3'); if (!w) return; pick.formula = i; w.outerHTML = subBody(w.dataset.v3); wake(); };
+
+  // After the page is in the document: draw the interactive parts, jump to a step if the link asked for one.
+  let jumpTo = null;
+  function wake() { const w = document.querySelector('#main .fv3[data-tpl]'); if (!w) return; const c = ctl(w);
+    if (c) { const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); c.init(w, st); c.apply(w, st); }
+    const t = w.querySelector('[data-deck]');
+    if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true); }
+    jumpTo = null; }
+  window.__fv3Wake = wake;
+
   function subBody(id) {
-    const pick = PICK[id]; const tpl = typeof pick === 'function' ? pick() : pick;
-    return `<div class="fv3 fv3-${tpl}" data-v3="${id}">${render(tpl, {}, root => {
+    const p = PICK[id]; const tpl = typeof p === 'function' ? p() : p;
+    return `<div class="fv3 fv3-${tpl}" data-v3="${id}" data-tpl="${tpl}">${render(tpl, {}, root => {
       root.querySelectorAll('[data-only]').forEach(el => { const ok = ONLY[el.dataset.only]; if (ok && !ok()) el.remove(); });
       root.querySelectorAll('[data-stage-btn]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
-        el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', "if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"); });
+        el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', kb); });
+      root.querySelectorAll('[data-jump]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Jump(this,${el.dataset.jump})`); el.setAttribute('onkeydown', kb); });
+      root.querySelectorAll('[data-deck]').forEach(el => el.setAttribute('onscroll', '__fv3Deck(this)'));
+      root.querySelectorAll('[data-seg]').forEach(el => { const i = +el.dataset.seg; el.classList.toggle('x-on', i === (pick.formula || 0)); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Seg(this,${i})`); el.setAttribute('onkeydown', kb); });
     })}</div>`;
   }
-  window.__fv3Stage = (el, i) => { const w = el.closest('.fv3'); if (!w) return; stageOverride = i; w.outerHTML = subBody(w.dataset.v3); };
-  function subPage(id) {
+  window.__fv3Stage = (el, i) => { const w = el.closest('.fv3'); if (!w) return; pick.milk = i; w.outerHTML = subBody(w.dataset.v3); };
+  function subPage(id, step) {
     if (!PICK[id]) return null;
-    if (id === 'milk') stageOverride = null;
+    Object.keys(pick).forEach(k => delete pick[k]); Object.keys(states).forEach(k => delete states[k]);
+    jumpTo = step != null ? +step : null; setTimeout(wake, 0);
     return `<div class="quiet-category hub-page hub-detail fv3-page" data-overview="Feeding" style="${typeof yearTheme === 'function' ? yearTheme('Feeding') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Feeding') : ''}${subBody(id)}</div>`;
   }
 
@@ -110,8 +218,8 @@
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
   const base = window.changesRoute;
   window.changesRoute = function (r, ...a) {
-    const m = String(r).match(/^chg:Feeding:mock:v3:([a-z0-9_]+)$/);
-    if (m && window.FV3_TPL) { const page = subPage(m[1]); if (page) return page; }
+    const m = String(r).match(/^chg:Feeding:mock:v3:([a-z0-9_]+)(?::(\d+))?$/);
+    if (m && window.FV3_TPL) { const page = subPage(m[1], m[2]); if (page) return page; }
     let h = base.call(this, r, ...a);
     if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:0)?$/.test(String(r)) && window.__fdStage === 0 && window.FV3_TPL) {
       // The app adds its stage pills later, just above the first card, so the new page starts where the old top card did.

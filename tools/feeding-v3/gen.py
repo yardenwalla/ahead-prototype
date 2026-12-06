@@ -154,6 +154,14 @@ def build_nbhome():
 # ---------------------------------------------------------------- subpages
 TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
 
+CHEV_PATH = re.compile(r'M9 ?6l6 6-6 6|M9 ?5l7 7-7 7|M10 6l6 6-6 6')
+def strip_dead_chevrons(sec):
+    """A chevron promises a page. Rows and cards that don't open one (help cards, rows with no page behind them) lose it."""
+    for svg in sec.find_all('svg'):
+        if not CHEV_PATH.search(' '.join(x.get('d', '') for x in svg.find_all('path'))): continue
+        if svg.find_parent(attrs={'data-go': True}) or svg.find_parent(attrs={'data-stage-btn': True}): continue
+        svg.decompose()
+
 def tap_target(sec, text):
     """The smallest tappable element (a, or a row class) whose text contains `text`."""
     best = None
@@ -164,7 +172,9 @@ def tap_target(sec, text):
     if best is None: sys.exit(f'no tappable element with text: {text}')
     return best
 
-def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=()):
+CHEV = '<svg class="chev" style="width:18px;height:18px;stroke:#a8a1a6;fill:none;stroke-width:2.2;align-self:center;flex:none" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>'
+
+def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=(), chev=(), marks=()):
     """A subpage: the mock's section minus its own back bar (the app adds its header).
     links: {text in a row: go-key}. only: {text in a row: condition} rows shown only to some families.
     Help cards aren't tappable; every coffee strip opens 'food', unless links says otherwise."""
@@ -175,16 +185,78 @@ def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=()):
             for el in sec.select(sel): el.decompose()
         # Help cards aren't tappable (Yarden, Dec 5): the guidance one tap in was never designed. No chevron either.
         for el in sec.select('.call svg.chev'): el.decompose()
-        for el in sec.select('.cof'): el['data-go'] = 'food'
+        for el in sec.select('.cof'):
+            if 'coffee' in el.get_text(): el['data-go'] = 'food'
+        for text in (chev or ()):  # rows the brief links that the mock drew without a chevron: add the standard one
+            row = tap_target(sec, text)
+            if row.div: row.div['style'] = 'flex:1'
+            row.append(BeautifulSoup(CHEV, 'html.parser'))
         for text, key in (links or {}).items(): tap_target(sec, text)['data-go'] = key
         for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
         for i, el in enumerate(sec.select('.drops .dr')): el['data-stage-btn'] = str(i)
+        strip_dead_chevrons(sec)
         for sel in raw:
             for el in sec.select(sel): el['data-raw'] = '1'
+        for sel, attrs in marks:  # runtime hooks for interactive pages: [(css selector, {attr: value})]
+            hits = sec.select(sel)
+            if not hits: sys.exit(f'{pid}: selector found nothing: {sel}')
+            for i, el in enumerate(hits):
+                for k, v in attrs.items(): el[k] = v.replace('{i}', str(i))
         personalize(sec, pid, fixes or {})
         return pid, sec, [('', styles(soup))]
     build.__name__ = f'build_{pid}'
     return build
+
+def deck(pid, file, links=None, only=None, fixes=None):
+    """A swipe walkthrough. The mock file holds one section per step (card i, with card i+1 peeking).
+    Build one page: the header and pills once, every step's card side by side in a swipeable track, the footer once."""
+    def build():
+        soup = BeautifulSoup((SRC / file).read_text(), 'lxml')
+        secs = soup.select('section.wph')
+        sec = secs[0]
+        cards = [str(s2.select('.deck > .dk')[0]) for s2 in secs]
+        track = sec.select_one('.deck'); track.clear(); track['data-deck'] = '1'
+        for c in cards: track.append(BeautifulSoup(c, 'html.parser'))
+        for el in sec.select('.nv'): el.decompose()
+        for el in sec.select('.call svg.chev'): el.decompose()
+        for i, el in enumerate(sec.select('.jump > span')):
+            el['data-jump'] = str(i); el['class'] = [c for c in el.get('class', []) if c] or []
+        for i, el in enumerate(sec.select('.seg > *')): el['data-seg'] = str(i)
+        for text, key in (links or {}).items(): tap_target(sec, text)['data-go'] = key
+        for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
+        strip_dead_chevrons(sec)
+        personalize(sec, pid, fixes or {})
+        return pid, sec, [('', styles(soup))]
+    build.__name__ = f'build_{pid}'
+    return build
+
+TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl'])
+FEED_LINKS = {'Is he getting enough?': 'enough'}
+DECKS = [
+    deck('deck_feed', 'deck_feed.html', {'Is he getting enough?': 'enough', 'See it up close': 'latchdeck', 'Feeding hurts or not going smoothly?': 'challenges'}),
+    deck('deck_latch', 'deck_latch.html', {'Not latching, or still pinching?': 'hurts'}),
+    deck('deck_bottle', 'deck_bottle.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges'}),
+    deck('deck_bottle_bm', 'deck_bottle_bm.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges'}),
+    deck('deck_hand', 'deck_hand.html', {'Not getting much yet?': 'hurtshelp'}),
+    deck('deck_pump', 'deck_pump.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles'}),
+    deck('deck_pumpe', 'deck_pumpe.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles', 'How often should you pump?': 'ep'}),
+    deck('deck_formula', 'deck_formula.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+    deck('deck_formula_b', 'deck_formula_b.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+    deck('deck_formula_c', 'deck_formula_c.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+    deck('deck_formula_r', 'deck_formula_r.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+]
+
+ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight', 'How much milk should he have?': 'amount'},
+    marks=[('.who2', {'data-slot': 'who'}), ('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
+           ('.duo2 .tl:nth-of-type(2) b', {'data-slot': 'poops'}), ('.duo2 .tl:nth-of-type(2) .pc', {'data-slot': 'poopc'}),
+           ('.scale .fill', {'data-slot': 'fill'}), ('.scale .kn', {'data-slot': 'knob'}), ('.sl > span', {'data-day': '{i}'})])
+STORE = subpage('store', 'store.html', {'That creamy layer? Totally normal.': 'ready'},
+    marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
+           ('.tri', {'data-slot': 'tri'}), ('.tri > div', {'data-tile': '{i}'})])
+SIZE = subpage('size', 'size.html', marks=[('.mad .ch', {'data-pick': '0'}), ('.ans .big2 em', {'data-slot': 'flange'}), ('svg.ring text', {'data-slot': 'ringtext'})])
+AMOUNT_MARKS = [('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}), ('.tri > div', {'data-tile': '{i}'})]
+AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS), subpage('amount_b', 'amount_b.html', marks=AMOUNT_MARKS),
+           subpage('amount_b_combo', 'amount_b_combo.html', {'Topping up with formula?': 'topup'}, marks=AMOUNT_MARKS)]
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
@@ -203,7 +275,7 @@ SUBPAGES = [
     subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html'),
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html'), subpage('tq7', 'tq7.html'),
-    subpage('stage_n0', 'stage_n0.html'), subpage('milk_nurse', 'milk_nurse.html'), subpage('milk_pump', 'milk_pump.html'),
+    subpage('stage_n0', 'stage_n0.html', {'Hand-express a few drops.': 'handdeck'}, chev=('Hand-express a few drops.',)), subpage('milk_nurse', 'milk_nurse.html', {'Soften before he latches.': 'handdeck'}, chev=('Soften before he latches.',)), subpage('milk_pump', 'milk_pump.html'),
     subpage('stage_n2', 'stage_n2.html', fixes={'before': [  # Yarden, Dec 5: "Settling into a rhythm." is the Milk feeds line
         ('Settling into a rhythm.', 'From golden to creamy white.'),
         ('Your milk is changing color, and that very full feeling may be easing.', 'And that very full feeling may be easing.')]}), subpage('stage_n3', 'stage_n3.html'),
@@ -224,7 +296,7 @@ SUBPAGES = [
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),
 ]
 
-PAGES = [build_nbhome] + SUBPAGES
+PAGES = [build_nbhome] + SUBPAGES + DECKS + [ENOUGH, STORE, SIZE] + AMOUNTS
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
