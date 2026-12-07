@@ -188,8 +188,8 @@ fpage('ff_rash.html','A rash after a new food','Red around his mouth?','Sometime
   cmp2(('#e0a64a','Irritation?','Flat redness just where food touched.'),('#c0566f','Or an allergy?','Raised hives, swelling or other symptoms.'),
        ['assets/feeding/rash-mouth.jpg','assets/feeding/rash-hives.jpg'])
   +rows('Here’s what to do.',[
-    ('drop','Wipe and watch.','Clean his skin, then watch for other signs.'),
-    ('note','Snap a photo.','Rashes fade, so a photo helps his doctor.'),
-    ('clock','Not sure? Pause the food.','Ask his doctor before offering it again.')])
-  +gtk('GOOD TO KNOW','Just irritation? Keep it on the menu.','A thin layer of petroleum jelly around his mouth before meals can help.')
+    ('drop','Just irritation?','Wipe his skin. That food can stay on the menu.'),
+    ('clock','Hives, swelling, or not sure?','Pause the food. Ask his doctor before offering it again.'),
+    ('note','Either way, snap a photo.','Rashes fade, so a photo helps his doctor.')])
+  +gtk('A LITTLE TRICK','Protect his skin before meals.','A thin layer of petroleum jelly around his mouth can help.',False)
   +CALL.format('A few hives? Call his doctor today. Trouble breathing or a swollen face? Call 911.'))
