@@ -26,7 +26,7 @@ HEAD_S+='''<style>.bld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)
 .bld small{display:block;font-size:12.5px;font-weight:700;color:#8f4a68}.bld b{display:block;font-size:16.5px;white-space:nowrap;color:#8f2f5a;margin-top:6px;line-height:1.1}.bld span{display:block;font-size:13px;color:#5d5560;margin-top:4px}
 .bld i{font-style:normal;display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#fff;background:#8f2f5a;border-radius:99px;padding:1px 8px}</style>'''
 HEAD_S+='<style>.mlk{display:flex;justify-content:space-between;align-items:center;margin:14px 4px 0;font-size:15px;font-weight:650;color:#8f2f5a}.mlk svg{width:18px;height:18px;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>'
-BLD=[('Now','1–2 tsp','Once a day',True),('As he learns','A bit more','More often',False),('At 8 months','Small meals','2–3 a day',False)]
+BLD=[('Now','1–2 tsp','Once a day',True),('As he learns','1–2 tbsp','Twice a day',False),('At 8 months','3–4 tbsp','2–3 meals',False)]
 fpage('ff_amount.html','How much','Wait, that’s all he ate?','A few bites is a great start. Little tastes will turn into little meals.',
   '<div class="cmpc"><div class="bld">'+''.join(f'<div class="{"nw" if n else ""}"><small>{a}</small><b>{b}</b><span>{c}</span></div>' for a,b,c,n in BLD)+'</div>'
   '<div class="cap3" style="margin-top:14px"><b>You offer. He decides.</b><span>Gradually offer more food, more often. Let him decide how much.</span></div></div>'
@@ -96,8 +96,8 @@ def ffal(sel,fn):
       f'<div class="cmpc"><div class="alst"><b>What’s on his menu?</b><span>{n} of 9</span></div><div class="albar"><i style="width:{n/9*100:.0f}%"></i></div><div class="alg">{ffalgrid(sel)}</div>{box}</div>'
       +rows('No need to overthink it.',[
         ('heart','Mix it into something familiar.','Small amounts count. It doesn’t need to be a meal of its own.'),
-        ('clock','New one today?','One at a time, when he’s well and you can watch him for 2 hours.'),
-        ('leaf','Missed a few days? That’s okay.','Just offer it again at his next meal.')])
+        ('clock','Try one new allergen at a time.','Earlier in the day, when he’s well, so you can watch him for 2 hours.'),
+        ('leaf','Pick it back up after a break.','Missed a few days? Just offer it again.')])
       +CALL.format('Swollen lips or face, or trouble breathing? Call 911.'))
 ffal('Peanut','ff_allergens.html')
 ffal('Sesame','ff_allergens_sesame.html')
