@@ -245,12 +245,21 @@ HEAD_S+="""<style>.grl{position:relative;margin-top:10px}
 mtop=('<div class="cmpc"><h2 style="margin:0;font-size:18px">How his menu will grow.</h2><div class="grl">'
       +''.join(f'<div class="grw">{grow_svg(k,k)}<div><small>{a}{"<i>Up next</i>" if nx else ""}</small><b>{t}</b><span>{l}</span></div></div>' for k,a,t,l,nx in GROW)
       +'</div></div>')
+HEAD_S+="""<style>.amt{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:13px 14px 13px 16px;margin-top:18px;border:1px solid #f1e4ea}
+.amt>div{flex:1}.amt small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8f4a68}
+.amt b{display:block;font-size:17px;color:#2a2430}.amt span{display:block;font-size:13.5px;color:#5d5560;margin-top:1px}
+.amt svg{width:18px;height:18px;fill:none;stroke:#9a8f96;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}</style>"""
+def amt(big,line): return f'<div class="amt"><div><b>{big}</b><span>{line}</span></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>'
+AMT_F=amt('About 4–6 oz a bottle for now.','Up to 32 oz a day. He’ll show you when he’s full.')
+AMT_N=amt('Nurse as often as he asks.','Wet diapers and steady growth mean he’s getting enough.')
 spage('milk.html','Milk and solids','Milk isn’t going anywhere.','Same milk feeds, a few new tastes.',
-  mtop
+  AMT_F+mtop
   +rows('Fitting it into his day.',[
      ('clock','Pick a happy, alert moment.','Between feeds works well. Too hungry? Offer a little milk first.'),
      ('leaf','Keep first tastes tiny.','Start with a teaspoon or two. Let his appetite guide you.'),
      ('heart','Add iron early.','His stores run low after 4 months. Try meat, beans, egg or iron-fortified cereal.')])
-  +STRIP.format('No cereal in his bottle. It’s a choking risk.')
   +gtk('GOOD TO KNOW','His first little sips.','From 6 months, offer water with meals in an open or straw cup. Up to 8 oz a day.'))
 
+
+src=open('milk.html').read()
+open('milk_n.html','w').write(src.replace(AMT_F,AMT_N))
