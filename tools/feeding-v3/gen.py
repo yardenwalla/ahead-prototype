@@ -434,6 +434,7 @@ PAGES = [build_nbhome, build_mfhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
+KEEP_TOGETHER = {'nbhome': ('the difference?',)}
 LEGACY_SHARED = set((ROOT / 'tools/feeding-v3/shared-v1.css').read_text().splitlines())
 
 def main():
@@ -450,6 +451,8 @@ def main():
         # No glued words (Yarden, Dec 7): no-break spaces become normal spaces, except between a number and its unit.
         html = re.sub(r'(?<!\d)\u00a0|\u00a0(?!(?:oz|hrs?|mm|°F|IU|ml|months?|weeks?|days?|minutes?|min)\b)', ' ', html)
         html = re.sub(r'(src=")assets/', r'\1assets/', html)
+        # Lines Yarden chose to keep together anyway (Dec 7: only the Newborn main page headline)
+        for t in KEEP_TOGETHER.get(pid, ()): html = html.replace(t, t.replace(' ', '\u00a0'))
         rules = []
         for state, text in css_blocks:
             for sel, body in css_rules(text):
