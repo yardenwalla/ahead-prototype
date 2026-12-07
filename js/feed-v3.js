@@ -26,7 +26,7 @@
     // Still today's pages: the shared poop page, Who can help and Which formula.
     poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1',
     // Milk feeds (6 weeks to about 4 months)
-    mfday: 'v3:mfday', nights: 'v3:nights', ryb: 'v3:ryb', hungry: 'v3:hungry', mfchallenges: 'v3:mfchallenges', supply: 'v3:enough',
+    mfday: 'v3:mfday', nights: 'v3:nights', ryb: 'v3:ryb', hungry: 'v3:hungry', mfchallenges: 'v3:mfchallenges', supply: 'v3:supply',
     firstbottle: 'v3:firstbottle', pack: 'v3:pack', packf: 'v3:packf', cheat: 'v3:cheat', next2: 'dirD:2', sleep: '!topic:Sleep',
     // Rows that depend on how the family feeds (see mfHome)
     mfglance: () => nurse() ? 'v3:weight' : 'v3:amount',
@@ -49,6 +49,16 @@
     ['stage_n3', () => pumpOnly(), '<b>It gets creamier as {s} {drink|drinks}.</b><span>That extra fat helps {o} grow. Let {o} finish one side before switching.</span>',
       '<b>Your milk might look different.</b><span>It starts thin and turns creamy. Both are good.</span>'],
     ['stage_n3', () => pumpOnly(), '<span>Often with extra immune cells.</span>', '<span>It carries antibodies that help protect {o}.</span>'],
+    // Supply, pumping only (Dec 7): her pump, not a nursing baby
+    ['supmf', () => pumpOnly(), '<b>Nurse more often.</b><span>Milk is made on demand, so more feeds mean more milk.</span>',
+      '<b>Pump more often.</b><span>Milk is made on demand, so more sessions mean more milk.</span>'],
+    ['supmf', () => pumpOnly(), '<b>Offer the second side too.</b><span>Once {s} {finish|finishes} the first. {S} {get|gets} more, and your body makes more.</span>',
+      '<b>Pump both sides at once.</b><span>It gets more milk out in less time.</span>'],
+    ['supmf', () => pumpOnly(), '<b>Pump after a feed or two.</b><span>Even 5 minutes signals {s} {want|wants} more.</span>',
+      '<b>Pump a few minutes longer.</b><span>Keep going 2 minutes after it slows, to empty a bit more.</span>'],
+    ['supmf', () => pumpOnly(), '<span>They can weigh {o} before and after a feed to see how much {s} {get|gets}.</span>',
+      '<span>They can check your flange fit and schedule, two common fixes.</span>'],
+    ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, less when you pump.', 'Softer breasts, or a smaller session now and then.'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
@@ -69,9 +79,8 @@
     const loose = x => new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \u00a0]'), 'g');
     SWAP.forEach(([t, when, a, b]) => { if (t === id && when()) tpl = tpl.replace(loose(a), () => (typeof b === 'function' ? b() : b)); });
     const t = document.createElement('template');
-    // No lone word on a last line (copy guide): the last two words of each line of text stay together.
-    const keep = x => x.split(/\s+/).filter(Boolean).length >= 3 ? x.replace(/ (\S+\s*)$/, '\u00a0$1') : x;
-    t.innerHTML = tpl.replace(/>([^<]+)</g, (m, s) => '>' + keep(F(unesc(s))) + '<');
+    // Lines wrap naturally (Yarden, Dec 7: gluing the last two words together made awkward wraps). Fix a bad break by shortening the copy.
+    t.innerHTML = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<');
     Object.entries(slots || {}).forEach(([k, v]) => t.content.querySelectorAll(`[data-slot="${k}"]`).forEach(el => {
       if (v == null) return;
       if (typeof v === 'object') Object.entries(v).forEach(([a, b]) => el.setAttribute(a, b)); else el.textContent = unesc(F(v));
@@ -106,7 +115,7 @@
     formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0],
     // Milk feeds
     mfday: () => nurse() ? 'exmf_nurse' : 'exmf_bottle', nights: 'nt', ryb: 'ryb', hungry: () => nurse() ? 'hd_nurse' : 'hd_bottle',
-    mfchallenges: 'hub3', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
+    mfchallenges: 'hub3', supply: 'supmf', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
   };
   // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
   const MILK = () => !breast() ? ['milk_formula', 'stage_f1', 'stage_f2'] : ['stage_n0', nurse() ? 'milk_nurse' : 'milk_pump', 'stage_n2', 'stage_n3'];
@@ -212,7 +221,7 @@
         ['ryb-fast.png', '{S’s} getting good at this.', 'Shorter feeds can be normal now. {P} diapers and growth tell you more than the clock.'],
         ['ryb-slow.png', 'Taking a little breather?', 'Give {o} a moment. If {s} still {seem|seems} hungry, offer more. If {s’s} done, that’s okay too.']][st.k];
       const q = s => w.querySelector(`[data-slot="${s}"]`);
-      q('ryb-img').setAttribute('src', 'assets/feeding_new/' + R[0]); q('ryb-h').textContent = unesc(F(R[1])); q('ryb-p').textContent = unesc(F(R[2]));
+      q('ryb-img').setAttribute('src', 'assets/feeding_new/' + (nurse() ? R[0].replace('.png', '-n.jpg') : R[0])); /* nursing families see nursing photos (Yarden, Dec 7) */ q('ryb-h').textContent = unesc(F(R[1])); q('ryb-p').textContent = unesc(F(R[2]));
       // Nursing families: done means done with this side, not the bottle (matches the feed walkthrough).
       if (nurse()) q('ryb-done').textContent = unesc(F('If {s’s} done, let {o} be done. {S} {don’t|doesn’t} have to take the other side.'));
       w.querySelectorAll('[data-ryb]').forEach(b => { const i = +b.dataset.ryb; b.classList.toggle('x-on', i === st.k); b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');

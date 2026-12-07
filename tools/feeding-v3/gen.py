@@ -99,10 +99,31 @@ def agree(t):
     return re.sub(r'(\{[sS]\} \{[a-z’]+\|[a-z’]+\} (?:or|and) )([a-z]+)\b', second, t)
 
 FIX_USED = set()
+# Dec 7 (Yarden): no glued words. Headlines and leads that left one word on the last line at 375–390px are shortened instead.
+GLOBAL_FIX = [
+    # Two-column labels that wrapped onto a lone word once the glue went (Dec 7): short enough for one line
+    ('Common on their own', 'Often normal'), ('Could be mastitis', 'Mastitis?'),
+    ('Pinching or burning', 'Pinching'), ('Or pain throughout a feed. Worth fixing.', 'Or burning, or pain all feed. Worth fixing.'),
+    ('Pinching or rubbing', 'Pinching'), ('Or sore after you pump. Worth fixing.', 'Or rubbing or soreness. Worth fixing.'),
+    ('Day, night… what’s the difference?', 'Day or night? It’s all the same.'),  # was ending on a lone "difference?"
+    ('Yes, you can still have coffee.', 'Yes, you can have coffee.'),
+    ('Your milk is getting a makeover.', 'A makeover for your milk.'),
+    ('From the fridge to his little tummy.', 'From fridge to tummy.'),
+    ('Making more milk than he needs?', 'More milk than he needs?'),
+    ('Let’s make pumping more comfortable.', 'Let’s make pumping comfier.'),
+    ('The one in the box might not be yours.', 'The one in the box may not fit.'),
+    ('His digestive system is still getting the hang of things.', 'His tummy is still getting the hang of things.'),
+    ('Good news: getting a bottle ready can be pretty simple.', 'Good news: getting a bottle ready is simple.'),
+    ('A few millimeters can make a surprisingly big difference.', 'A few millimeters make a big difference.'),
+    ('His first bottle can give you a little time to yourself.', 'His first bottle can give you a little time back.'),
+    ('Sometimes your supply runs ahead of what he needs.', 'Sometimes supply runs ahead of what he needs.'),
+]
 def personalize(soup, page_id, fixes):
     for node in list(soup.find_all(string=True)):
         if isinstance(node, NavigableString) and node.parent.name not in ('style', 'script') and node.strip():
             t = str(node)
+            for a, b in GLOBAL_FIX:  # lines that wrapped badly once the word glue went (Dec 7): shortened, on every page
+                if a in t.replace('\u00a0', ' '): t = t.replace('\u00a0', ' ').replace(a, b)
             for a, b in fixes.get('before', []):
                 if a in t: FIX_USED.add((page_id, a))
                 t = t.replace(a, b)
@@ -346,7 +367,7 @@ SUBPAGES = [
                           ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
                           ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
     subpage('spitup', 'spitup.html', fixes={'before': [('Worth a call.', 'Call his doctor.')]}), subpage('tq0', 'tq0.html'), subpage('tq1', 'tq1.html'), subpage('tq1_b', 'tq1_b.html', fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
-    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples between feeds.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
+    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
    
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html', src_fixes=[('<div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>', '<div class="r3"><span class="i" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4" stroke-dasharray="2 2"/></svg></span><div><b>Try one side per feed.</b><span>A side left fuller tells your body to make less. Offer the other next&nbsp;time.</span></div></div><div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>')]),
@@ -409,6 +430,8 @@ MILKFEEDS = [
         marks=[('.snt .ch2', {'data-pick': '{i}'}), ('.ans .tx b', {'data-slot': 'nb'}), ('.ans .tx small', {'data-slot': 'nbs'}), ('.ans .bts', {'data-slot': 'bts'})]),
     # Caregiver cheat sheet: the parent sets amount, interval and temperature; the rows follow (CTRL.cg).
     subpage('cg_bm', 'cg_bm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.sec .lr:nth-of-type(1)', {'data-warm': '1'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
+    # Worried about your supply (6 weeks+, Yarden Dec 7): what feels like low milk vs what tells you more, and what helps.
+    subpage('supmf', 'supply_mf.html'),
     subpage('cg_fm', 'cg_fm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
 ]
 
@@ -416,6 +439,8 @@ PAGES = [build_nbhome, build_mfhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
+LEGACY_SHARED = set((ROOT / 'tools/feeding-v3/shared-v1.css').read_text().splitlines())
+
 def main():
     built = []
     for fn in PAGES:
@@ -427,6 +452,8 @@ def main():
             # data-raw: the app's hubNameEverywhere leaves "baby" alone here (it skips .eyebrow-raw).
             if el.has_attr('data-raw'): el['class'] = el.get('class', []) + ['eyebrow-raw']; del el['data-raw']
         html = sec.decode_contents().strip()
+        # No glued words (Yarden, Dec 7): no-break spaces become normal spaces, except between a number and its unit.
+        html = re.sub(r'(?<!\d)\u00a0|\u00a0(?!(?:oz|hrs?|mm|°F|IU|ml|months?|weeks?|days?|minutes?|min)\b)', ' ', html)
         html = re.sub(r'(src=")assets/', r'\1assets/', html)
         rules = []
         for state, text in css_blocks:
@@ -454,7 +481,12 @@ def main():
         for s, sel, body in rules:
             if not s and count.get((s, sel, body), 0) > 1:
                 if (sel, body) in shared_done: continue
-                shared_done.add((sel, body)); out_css.append(f'{scope(sel, "#main .fv3")}{{{body}}}')
+                # Scoped to the pages that brought the rule, so it can't restyle another page that shares a class name
+                # (QA Dec 7: Milk feeds' floating band icons moved the Newborn Day/Evening/Night icons).
+                owners = ','.join(f'.fv3-{q}' for q, _, rs in built if (s, sel, body) in rs)
+                wide = scope(sel, "#main .fv3")
+                pre = "#main .fv3" if f'{wide}{{{body}}}' in LEGACY_SHARED else f"#main :is({owners})"
+                shared_done.add((sel, body)); out_css.append(f'{scope(sel, pre)}{{{body}}}')
     for pid, _, rules in built:
         for s, sel, body in rules:
             if not s and count.get((s, sel, body), 0) > 1: continue
