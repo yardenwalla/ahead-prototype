@@ -184,11 +184,12 @@ fpage('ff_poop_color.html','Poop changes','Wait, why is it orange?','New foods c
   +CALL.format('White, gray or black poop, or blood in it? Call his doctor.'))
 
 # Rash
-fpage('ff_rash.html','A rash after a new food','Red around his mouth?','Often it’s just food on his skin. Here’s what to watch for.',
-  cmp2(('#e0a64a','Just food?','Flat redness just where food touched.'),('#c0566f','Or an allergy?','Raised hives, swelling or other symptoms.'),
+fpage('ff_rash.html','A rash after a new food','Red around his mouth?','Sometimes it’s just skin irritation. Here’s what to watch for.',
+  cmp2(('#e0a64a','Irritation?','Flat redness just where food touched.'),('#c0566f','Or an allergy?','Raised hives, swelling or other symptoms.'),
        ['assets/feeding/rash-mouth.jpg','assets/feeding/rash-hives.jpg'])
   +rows('Here’s what to do.',[
-    ('drop','Pause the food.','Clean his skin and watch for other signs.'),
+    ('drop','Wipe and watch.','Clean his skin, then watch for other signs.'),
     ('note','Snap a photo.','Rashes fade, so a photo helps his doctor.'),
-    ('clock','Check before trying it again.','Ask his doctor before offering that food.')])
+    ('clock','Not sure? Pause the food.','Ask his doctor before offering it again.')])
+  +gtk('GOOD TO KNOW','Just irritation? Keep it on the menu.','A thin layer of petroleum jelly around his mouth before meals can help.')
   +CALL.format('A few hives? Call his doctor today. Trouble breathing or a swollen face? Call 911.'))
