@@ -116,3 +116,79 @@ def rfsal(sel,fn):
       +STRIP.format('Severe eczema or an egg allergy? Ask his pediatrician before peanut.')
       +CALL.format('Swollen lips or face, or trouble breathing? Call 911.'))
 rfsal('Peanut','rfs_allergens2.html')
+
+# ---------- HUB: TURNING DOWN FOOD
+fpage('ff_refuse.html','Turning down food','He loved it yesterday?','Turning food down is normal. Tastes and moods change from day to day.',
+  rows('What are you noticing?',[
+    ('leaf','Turned down something new?','Totally normal. It can take 10–15 tries to like a new food.'),
+    ('heart','Off a food he used to love?','Tastes change. Take a little break, then offer it again.'),
+    ('clock','Eating less all day?','Teething, a cold or a busy day can do it. Milk has him covered.')])
+  +gtk('A LITTLE TRICK','Serve new next to known.','Put a new food beside one he already likes, and eat it with him.',False)
+  +CALL.format('Turning down most foods for weeks, or fewer wet diapers? Call his doctor.'))
+
+# ---------- HUB PAGES (Dec 7, rebuilt to the new bar)
+ICON['bowl']='<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M15 7.5l3.5-4"/>'
+ICON['note']='<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/>'
+ICON['cup']='<path d="M6 4h12l-1.5 15a1.5 1.5 0 0 1-1.5 1.4H9a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M6.5 9h11"/>'
+HEAD_S+='''<style>.c2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.c2>div{background:#fff;border-radius:16px;padding:12px 13px}
+.c2 b{display:flex;align-items:center;gap:7px;font-size:15px;color:#2a2430}.c2 b i{width:9px;height:9px;border-radius:50%;flex:none}
+.c2 span{display:block;font-size:13.5px;color:#5d5560;margin-top:5px;line-height:1.38}
+.c2 img{width:100%;aspect-ratio:1.05;object-fit:cover;border-radius:12px;display:block;margin-bottom:9px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;align-items:start}.sw i{display:block;width:38px;height:38px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 -3px 6px rgba(0,0,0,.08)}
+.sw b{display:block;font-size:13.5px;color:#2a2430}.sw span{display:block;font-size:12px;color:#6d6470;margin-top:1px;line-height:1.25}
+.swh{font-size:12.5px;font-weight:750;color:#8f4a68;margin:2px 2px 10px}.swd{border-top:1px solid rgba(143,47,90,.15);margin:14px 0 12px}
+.sw.w3{grid-template-columns:repeat(3,1fr)}.sw.w3 i{border:2px solid #fff;outline:2px solid #e8b3bf}</style>'''
+def cmp2(a,b,imgs=None):
+    out='<div class="cmpc"><div class="c2">'
+    for k,(col,t,l) in enumerate((a,b)):
+        im=f'<img src="{imgs[k]}">' if imgs else ''
+        out+=f'<div>{im}<b><i style="background:{col}"></i>{t}</b><span>{l}</span></div>'
+    return out+'</div></div>'
+
+# Teething
+fpage('ff_teeth.html','Teething and meals','Sore gums, short meals?','Teething can make eating uncomfortable for a few days. It passes.',
+  rows('What helps.',[
+    ('snow','Chill a teether first.','A cold teether or washcloth before meals soothes sore gums.'),
+    ('bowl','Serve something cool.','Chilled yogurt or mashed fruit feels good on tender gums.'),
+    ('leaf','Go softer for a few days.','Smoother food is easier while his gums heal.')])
+  +STRIP.format('Skip numbing gels and amber necklaces. Neither is safe for babies.')
+  +CALL.format('Refusing to drink, or a fever? Teething doesn’t cause fevers, so call his doctor.'))
+
+# Sick
+fpage('ff_sick.html','Eating while sick','Off his food with a cold?','It’s okay if solids take a back seat for a few days. Milk keeps him going.',
+  rows('What helps.',[
+    ('bottle','Offer milk more often.','Smaller feeds, more often, can be easier when he’s stuffy.'),
+    ('drop','Clear his nose before meals.','Saline drops, then gentle suction, so he can eat and breathe.'),
+    ('bowl','Keep food simple.','Offer a favorite, with no pressure to eat.')])
+  +gtk('GOOD TO KNOW','His appetite will come back.','Once he’s feeling better, he’ll usually make up for it within a few days.')
+  +CALL.format('Fewer wet diapers, a 103°F fever, or one lasting a day? Call his doctor.'))
+
+# Constipation
+fpage('ff_poop_firm.html','Struggling to poop','Firmer poop since solids?','Very common as he starts eating. A few easy swaps usually help.',
+  cmp2(('#7fb38f','Usually fine','Firmer, but he passes it without much fuss.'),('#c0566f','Constipated','Hard, dry pebbles, or straining that hurts.'))
+  +rows('What helps.',[
+    ('cup','Offer water with meals.','A few sips from a cup, up to 4–8 oz a day.'),
+    ('leaf','Add the “P” fruits.','Pears, prunes, peaches and plums help keep things moving.'),
+    ('bowl','Swap rice cereal for oatmeal.','Oats and barley have more fiber.')])
+  +CALL.format('Blood, pain or vomiting, or no poop for days after trying these? Call his doctor.'))
+
+# Poop colors
+SW=[('#e89a4a','Orange','Carrots'),('#7d9a4e','Green','Spinach'),('#8a5a3c','Darker','Iron, meat'),('#c4a36a','Bits','Peas, skins')]
+SWC=[('#f1eee8','White or gray','Call right away'),('#2f2a2a','Black','Not from iron'),('#b33a3a','Red streaks','Not from beets')]
+card=('<div class="cmpc"><div class="swh">New foods, new colors</div><div class="sw">'+''.join(f'<div><i style="background:{c}"></i><b>{t}</b><span>{l}</span></div>' for c,t,l in SW)+'</div>'
+      +'<div class="swd"></div><div class="swh">Worth a call</div><div class="sw w3">'+''.join(f'<div><i style="background:{c}"></i><b>{t}</b><span>{l}</span></div>' for c,t,l in SWC)+'</div></div>')
+fpage('ff_poop_color.html','Poop changes','Wait, why is it orange?','New foods change his poop’s color, smell and texture. Most of it is normal.',
+  card
+  +gtk('GOOD TO KNOW','Whole peas? That’s normal.','He’s still learning to chew, so skins and small bits can come out as they went in.')
+  +'<a class="mlk">See every poop color<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>'
+  +CALL.format('White, gray or black poop, or blood in it? Call his doctor.'))
+
+# Rash
+fpage('ff_rash.html','A rash after a new food','Red around his mouth?','Often it’s just where food touched his skin. Here’s how to tell.',
+  cmp2(('#7fb38f','Usually fine','Red just where food touched. It fades.'),('#c0566f','A reaction?','Raised hives that spread, or vomiting.'),
+       ['assets/feeding/rash-mouth.jpg','assets/feeding/rash-hives.jpg'])
+  +rows('What to do.',[
+    ('drop','Wipe his face and wait.','Redness from food touching the skin fades on its own.'),
+    ('note','Snap a photo, note the food.','It helps his doctor if it happens again.'),
+    ('clock','Hold off on that food.','Ask his doctor before you offer it again.')])
+  +CALL.format('A few hives? Call his doctor today. Trouble breathing or a swollen face? Call 911.'))
