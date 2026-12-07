@@ -38,7 +38,7 @@
     // Pumping, weeks 6–12 (Yarden, Dec 7): her own observations, not a nursing baby's
     ['stage_n3', () => pumpOnly(), '<b>Remember those marathon feeds?</b><span>Shorter feeds can still be full ones if {s’s} gaining at checkups.</span>',
       '<b>Not every session looks the same.</b><span>More in the morning is normal. Watch the daily total.</span>'],
-    ['stage_n3', () => pumpOnly(), '<b>It gets richer and creamier as {s} {drink|drinks}.</b><span>That extra fat helps {o} grow. Let {o} finish one side before switching.</span>',
+    ['stage_n3', () => pumpOnly(), '<b>It gets creamier as {s} {drink|drinks}.</b><span>That extra fat helps {o} grow. Let {o} finish one side before switching.</span>',
       '<b>Your milk might look different.</b><span>It starts thin and turns creamy. Both are good.</span>'],
     ['stage_n3', () => pumpOnly(), '<span>Often with extra immune cells.</span>', '<span>It carries antibodies that help protect {o}.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
