@@ -176,7 +176,7 @@
         const B = f ? [['1–2 oz a feed', 'Every 2–3 hours. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
             ['About 4 oz a feed', 'Every 3–4 hours or so, following {p} cues.'], ['6–8 oz a feed', 'About 4–5 times a day.']]
           : [['1–2 oz a feed', 'Every 2–3 hours. Tiny tummy, tiny amounts.'], ['2–3 oz a feed', 'Every 2–3 hours. That tummy is growing fast.'],
-            ['3–4 oz a feed', 'This amount holds steady for months.']];
+            ['3–5 oz a feed', 'Most take about the same for months.']];
         const res = w.querySelector('[data-slot="res"]'); let lab = res.querySelector('.fv3-who');
         if (!lab) { lab = document.createElement('div'); lab.className = 'fv3-who'; res.prepend(lab); }
         lab.textContent = `${nm()} · ${ageLabel(d)}`;
@@ -184,7 +184,7 @@
         // How it changes as he grows: a small bar chart (not buttons), today's bar in plum.
         // Formula keeps climbing; breast milk levels off from about 1 month (KellyMom, AAP).
         const C = f ? [['First days', '1–2', 1.5], ['First weeks', '2–3', 2.5], ['1 month', '4', 4], ['6 months', '6–8', 7]]
-          : [['First days', '1–2', 1.5], ['First weeks', '2–3', 2.5], ['1 month', '3–4', 3.5], ['6 months', '3–4', 3.5]];
+          : [['First days', '1–2', 1.5], ['First weeks', '2–3', 2.5], ['1 month', '3–5', 4], ['6 months', '3–5', 4]];
         const now = d <= 4 ? 0 : d < 30 ? 1 : d < 183 ? 2 : 3;
         let ch = res.querySelector('.fv3-grow'); if (!ch) { ch = document.createElement('div'); ch.className = 'fv3-grow'; res.appendChild(ch); }
         ch.innerHTML = `<div class="fv3-grow-t">${unesc(F('Ounces per feed, as {s} {grow|grows}'))}</div><div class="fv3-grow-b">` + C.map((c, i) =>
@@ -256,7 +256,7 @@
   // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.
   // Past the newborn weeks (looking back at this stage), it drops "happening now".
   const headsUp = () => { const b = X().isBreast ? X().isBreast() : true, k = days() > 42 ? 'The first weeks' : 'Happening now · First weeks';
-    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Feeling full and sore?', 'Your milk may come and go.']; };
+    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Feeling full and sore?', 'Your body is still adjusting.']; };
 
   function nbHome() {
     const x = X(), f = feed(), nurse = x.nurses ? x.nurses() : true, bottleOnly = !nurse;
