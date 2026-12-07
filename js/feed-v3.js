@@ -59,6 +59,10 @@
     ['supmf', () => pumpOnly(), '<span>They can weigh {o} before and after a feed to see how much {s} {get|gets}.</span>',
       '<span>They can spot what’s holding your supply back.</span>'],
     ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, less when you pump.', 'Softer breasts, or a smaller session now and then.'],
+    // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
+    ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
+    // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
+    ['hub3', () => days() >= 91, 'A fever of 100.4°F or higher', 'A fever of 101°F or higher'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],

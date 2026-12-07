@@ -199,6 +199,11 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   const swaps = [...js.matchAll(/\['([a-z0-9_]+)', \(\) => [^,]+, '([^']+)'/g)];
   check(swaps.length >= 8, 'Feeding family swaps are found');
   for (const [, id, from] of swaps) check((W.FV3_TPL[id] || '').replace(/\u00a0/g, ' ').includes(from), `Feeding swap still matches its page (${id}): ${from.slice(0, 50)}`);
+  // QA Dec 7: swaps written with double quotes (lines with an apostrophe) must still match too
+  for (const [, id, from] of js.matchAll(/\['([a-z0-9_]+)', \(\) => [^,]+, "([^"]+)"/g)) check((W.FV3_TPL[id] || '').includes(from), `Feeding swap still matches its page (${id}): ${from.slice(0, 50)}`);
+  // QA Dec 7: Milk feeds runs past 3 months, so any Milk feeds page with the under-3-months fever line needs its 3-month swap (AAP).
+  for (const id of ['hub3', 'nt', 'hd_nurse', 'hd_bottle', 'supmf', 'fb', 'ryb', 'exmf_nurse', 'exmf_bottle'])
+    if ((W.FV3_TPL[id] || '').includes('100.4°F')) check(new RegExp(`\\['${id}', \\(\\) => days\\(\\) >= 91, '[^']*100\\.4°F`).test(js), `Milk feeds page ${id} gives the fever line for 3 months and up`);
 }
 
 console.log(`Promise checks: ${checks} passed`);
