@@ -39,6 +39,9 @@
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
     ['tq5', () => feed() === 'Formula', 'Before changing formula or cutting out dairy.', 'Before changing formula.'],
+    // Main page: the problems link names the parent's own aches too (QA Dec 7; one line only)
+    ['nbhome', () => breast(), 'Fussy, sleepy, sore or spitting up?', 'Spit-up, sore nipples or low supply?'],
+    ['nbhome', () => !breast(), 'Fussy, sleepy, sore or spitting up?', 'Spit-up, gas or bottle fussing?'],
     ['tq5', () => feed() === 'Breast milk', 'Before changing formula or cutting out dairy.', 'Before cutting out dairy.'],
   ];
   // Rows a family doesn't need, found by their words: [template, when, words in the row, row selector]
@@ -244,7 +247,7 @@
   // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.
   // Past the newborn weeks (looking back at this stage), it drops "happening now".
   const headsUp = () => { const b = X().isBreast ? X().isBreast() : true, k = days() > 42 ? 'The first weeks' : 'Happening now · First weeks';
-    return b ? [k, 'Hello, new bra size.', 'Your milk is coming in.'] : [k, 'Feeling full and sore?', 'Your milk may come and go.']; };
+    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Feeling full and sore?', 'Your milk may come and go.']; };
 
   function nbHome() {
     const x = X(), f = feed(), nurse = x.nurses ? x.nurses() : true, bottleOnly = !nurse;
