@@ -101,20 +101,15 @@ def agree(t):
 FIX_USED = set()
 # Dec 7 (Yarden): no glued words. Headlines and leads that left one word on the last line at 375–390px are shortened instead.
 GLOBAL_FIX = [
+    # Yarden, Dec 7: kept her original headlines for the main page, Your milk, flange size, pumped milk ready and food (lone last word is fine there)
     # Two-column labels that wrapped onto a lone word once the glue went (Dec 7): short enough for one line
     ('Common on their own', 'Often normal'), ('Could be mastitis', 'Mastitis?'),
     ('Pinching or burning', 'Pinching'), ('Or pain throughout a feed. Worth fixing.', 'Or burning, or pain all feed. Worth fixing.'),
     ('Pinching or rubbing', 'Pinching'), ('Or sore after you pump. Worth fixing.', 'Or rubbing or soreness. Worth fixing.'),
-    ('Day, night… what’s the difference?', 'Day or night? It’s all the same.'),  # was ending on a lone "difference?"
-    ('Yes, you can still have coffee.', 'Yes, you can have coffee.'),
-    ('Your milk is getting a makeover.', 'A makeover for your milk.'),
-    ('From the fridge to his little tummy.', 'From fridge to tummy.'),
     ('Making more milk than he needs?', 'More milk than he needs?'),
     ('Let’s make pumping more comfortable.', 'Let’s make pumping comfier.'),
     ('The one in the box might not be yours.', 'The one in the box may not fit.'),
     ('His digestive system is still getting the hang of things.', 'His tummy is still getting the hang of things.'),
-    ('Good news: getting a bottle ready can be pretty simple.', 'Good news: getting a bottle ready is simple.'),
-    ('A few millimeters can make a surprisingly big difference.', 'A few millimeters make a big difference.'),
     ('His first bottle can give you a little time to yourself.', 'His first bottle can give you a little time back.'),
     ('Sometimes your supply runs ahead of what he needs.', 'Sometimes supply runs ahead of what he needs.'),
 ]
