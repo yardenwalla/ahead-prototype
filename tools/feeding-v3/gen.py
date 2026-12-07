@@ -334,11 +334,11 @@ SUBPAGES = [
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
-    subpage('bhub5_formula', 'bhub5_formula.html', {'How much per bottle?': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
+    subpage('bhub5_formula', 'bhub5_formula.html', {'Know how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'},
         # QA Dec 7: formula parents look here for "how much do I put in the bottle?" (Yarden asked to see it)
         src_fixes=[('<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>',
-                    '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>How much per bottle?</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
+                    '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>Know how much to make.</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
                     '<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>')]),
     subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Store it, warm it': 'store',
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),

@@ -40,6 +40,9 @@
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
     ['tq5', () => feed() === 'Formula', 'Before changing formula or cutting out dairy.', 'Before changing formula.'],
     // Main page: the problems link names the parent's own aches too (QA Dec 7; one line only)
+    // Bottles & formula: the amount for his age, right on the step (Dec 7)
+    ['bhub5_formula', () => true, 'What to expect at {p} age.', () => { const d = days();
+      return 'About ' + (d <= 4 ? '1–2' : d < 30 ? '2–3' : d < 183 ? '4' : '6–8') + ' oz a feed for now.'; }],
     ['nbhome', () => breast(), 'Fussy, sleepy, sore or spitting up?', 'Spit-up, sore nipples or low supply?'],
     ['nbhome', () => !breast(), 'Fussy, sleepy, sore or spitting up?', 'Spit-up, gas or bottle fussing?'],
     ['tq5', () => feed() === 'Breast milk', 'Before changing formula or cutting out dairy.', 'Before cutting out dairy.'],
@@ -50,7 +53,7 @@
     let tpl = (window.FV3_TPL || {})[id]; if (!tpl) return '';
     // Matched loosely on spaces: the generator keeps the last two words of a line together with a no-break space.
     const loose = x => new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \u00a0]'), 'g');
-    SWAP.forEach(([t, when, a, b]) => { if (t === id && when()) tpl = tpl.replace(loose(a), () => b); });
+    SWAP.forEach(([t, when, a, b]) => { if (t === id && when()) tpl = tpl.replace(loose(a), () => (typeof b === 'function' ? b() : b)); });
     const t = document.createElement('template');
     // No lone word on a last line (copy guide): the last two words of each line of text stay together.
     const keep = x => x.split(/\s+/).filter(Boolean).length >= 3 ? x.replace(/ (\S+\s*)$/, '\u00a0$1') : x;
