@@ -121,8 +121,8 @@ rfsal('Peanut','rfs_allergens2.html')
 fpage('ff_refuse.html','Turning down food','He loved it yesterday?','Turning food down is normal. Tastes and moods change from day to day.',
   rows('What are you noticing?',[
     ('leaf','Not a fan yet?','It can take 10–15 tastes before a new food feels familiar. Try again another day.'),
-    ('heart','Off a food he used to love?','Give it a break, then bring it back later.'),
-    ('clock','A small-appetite day?','Teething, a cold or tiredness can play a part. Keep offering his usual milk.')])
+    ('heart','Turning down a favorite?','Give it a break, then bring it back later.'),
+    ('clock','Not very hungry today?','Teething, a cold or tiredness can play a part. Keep offering his usual milk.')])
   +gtk('A LITTLE TRICK','A new food, an old favorite.','Serve them side by side and let him explore without pressure.',False)
   +CALL.format('Turning down most foods for weeks, fewer wet diapers, or slow growth? Call his doctor.'))
 
@@ -148,14 +148,14 @@ def cmp2(a,b,imgs=None,note=''):
 # Teething
 fpage('ff_teeth.html','Teething and meals','Sore gums, short meals?','Teething can make eating uncomfortable for a few days. It passes.',
   rows('What helps.',[
-    ('snow','Chill a teether first.','A cool (not frozen) teether or damp washcloth before meals.'),
+    ('snow','Let him chew something cool.','Before meals, a chilled (not frozen) teether or damp washcloth.'),
     ('bowl','Serve something cool.','Try chilled yogurt or mashed fruit.'),
     ('leaf','Go softer for a few days.','Even favorite foods can feel uncomfortable on sore gums.')])
-  +STRIP.format('Skip benzocaine or lidocaine gels and amber necklaces. Neither is safe.')
+  +STRIP.format('Skip numbing gels (benzocaine, lidocaine) and amber necklaces. Neither is safe.')
   +CALL.format('Refusing to drink, or a fever? Teething doesn’t cause fevers, so call his doctor.'))
 
 # Sick
-fpage('ff_sick.html','Eating while sick','Off his food with a cold?','It’s okay if solids take a back seat. His milk keeps him nourished and hydrated.',
+fpage('ff_sick.html','Eating while sick','Not hungry while he’s sick?','It’s okay if solids take a back seat. His milk keeps him nourished and hydrated.',
   rows('What helps.',[
     ('bottle','Offer milk more often.','Smaller feeds, more often, can be easier when he’s stuffy.'),
     ('drop','Clear his nose before meals.','Saline drops, then gentle suction, so he can eat and breathe.'),
@@ -184,11 +184,11 @@ fpage('ff_poop_color.html','Poop changes','Wait, why is it orange?','New foods c
   +CALL.format('White, gray or black poop, or blood in it? Call his doctor.'))
 
 # Rash
-fpage('ff_rash.html','A rash after a new food','Red around his mouth?','Sometimes it’s just skin irritation. Here’s what to watch for.',
-  cmp2(('#e0a64a','Irritation?','Flat redness just where food touched.'),('#c0566f','An allergy?','Raised hives, swelling or other symptoms.'),
+fpage('ff_rash.html','A rash after a new food','Red around his mouth?','Often it’s just food on his skin. Here’s what to watch for.',
+  cmp2(('#e0a64a','Just food?','Flat redness just where food touched.'),('#c0566f','Or an allergy?','Raised hives, swelling or other symptoms.'),
        ['assets/feeding/rash-mouth.jpg','assets/feeding/rash-hives.jpg'])
   +rows('Here’s what to do.',[
     ('drop','Pause the food.','Clean his skin and watch for other signs.'),
-    ('note','Snap a photo.','Note what he ate and when it started.'),
+    ('note','Snap a photo.','Rashes fade, so a photo helps his doctor.'),
     ('clock','Check before trying it again.','Ask his doctor before offering that food.')])
   +CALL.format('A few hives? Call his doctor today. Trouble breathing or a swollen face? Call 911.'))
