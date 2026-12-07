@@ -35,7 +35,12 @@
     ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',
       '<b>Keep pumping 8–12 times a day.</b><span>Your supply follows how often you pump.</span>'],
     ['stage_n2', () => pumpOnly(), 'Pain all feed long', 'Pain all session long'],
-    ['stage_n3', () => pumpOnly(), '<b>It gets creamier as {s} {drink|drinks}.</b><span>Let {o} finish one side before switching.</span>', '<b>It gets creamier near the end.</b><span>Pump until the flow slows to get it all.</span>'],
+    // Pumping, weeks 6–12 (Yarden, Dec 7): her own observations, not a nursing baby's
+    ['stage_n3', () => pumpOnly(), '<b>Remember those marathon feeds?</b><span>{S’s} getting the hang of it. Shorter feeds can still be full feeds if {s’s} gaining at {p} checkups.</span>',
+      '<b>Not every session looks the same.</b><span>You may get more in the morning and less later. Look at your daily total.</span>'],
+    ['stage_n3', () => pumpOnly(), '<b>It gets creamier as {s} {drink|drinks}.</b><span>Let {o} finish one side before offering the other.</span>',
+      '<b>Your milk might look different.</b><span>Watery at first, creamier later. Both are normal and nutritious.</span>'],
+    ['stage_n3', () => pumpOnly(), '<span>It can carry extra immune cells while {s} {fight|fights} a germ.</span>', '<span>It carries immune factors that help protect {o}.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
