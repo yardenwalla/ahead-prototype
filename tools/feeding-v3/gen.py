@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+"""Turn the final Feeding mocks (design-src/feeding-dec5) into app templates.
+
+For each page in PAGES:
+  - take the mock's <section class="ph"> markup, minus the mock's own header and stage pills
+    (the app keeps its own header and pills);
+  - keep only the CSS rules the markup uses, scoped under `#main .fv3` when two or more pages
+    use the same rule, or `#main .fv3-<id>` when only that page does;
+  - personalize the copy: Leo -> Maya, he/him/his -> {s}/{o}/{p}, so window.__hub.F can swap in
+    the baby's name and pronouns at runtime;
+  - mark the parts that change at runtime (data-slot) and the tappable parts (data-go).
+
+Writes js/feed-v3-tpl.js (window.FV3_TPL) and css/feed-v3.css. Run from the repo root:
+    python3 tools/feeding-v3/gen.py
+"""
+import json, re, sys
+from pathlib import Path
+from bs4 import BeautifulSoup, NavigableString
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / 'design-src' / 'feeding-dec5'
+OUT_JS = ROOT / 'js' / 'feed-v3-tpl.js'
+OUT_CSS = ROOT / 'css' / 'feed-v3.css'
+
+# ---------------------------------------------------------------- CSS
+def css_rules(text):
+    """Top-level rules as (selector, body). At-rules other than @media are dropped (fonts come from the app)."""
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    out, i, n = [], 0, len(text)
+    while i < n:
+        j = text.find('{', i)
+        if j < 0: break
+        sel = text[i:j].strip()
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += {'{': 1, '}': -1}.get(text[k], 0); k += 1
+        body = text[j + 1:k - 1].strip()
+        if not sel.startswith('@'): out.append((sel, body))
+        i = k
+    return out
+
+DROP_SEL = re.compile(r'^(body|html|:root|\*|\.lab|\.ph|\.top3|\.pl3|\.chip3|\.logo|\.bar|\.av|\.hd|\.pills|\.pill)\b')
+
+def used(sel, classes, tags):
+    """Does any comma-part of the selector match something in the markup? (class/tag presence check)"""
+    for part in sel.split(','):
+        part = part.strip()
+        if DROP_SEL.match(part): continue
+        cls = re.findall(r'\.([A-Za-z0-9_-]+)', re.sub(r'\[[^\]]*\]|::?[a-z-]+(\([^)]*\))?', '', part))
+        tg = [t for t in re.findall(r'(?:^|[\s>+~])([a-z][a-z0-9]*)', part) if t not in ('on',)]
+        if all(c in classes for c in cls) and all(t in tags for t in tg) and (cls or tg):
+            return True
+    return False
+
+# Every mock class gets an "x-" prefix, so it can't collide with the app's own classes (.chip, .row, .card…).
+PFX = 'x-'
+def pfx_sel(part):
+    return re.sub(r'\.([A-Za-z_][\w-]*)', lambda m: '.' + PFX + m.group(1), part)
+
+def scope(sel, prefix):
+    return ','.join(f'{prefix} {pfx_sel(p.strip())}' for p in sel.split(',') if not DROP_SEL.match(p.strip()))
+
+# ---------------------------------------------------------------- copy
+PRON = [(r'\bhe’s (had|been|got)\b', r'{s}{’ve|’s} \1'), (r'\bHe’s (had|been|got)\b', r'{S}{’ve|’s} \1'), (r'\bhe’ll\b', '{s’ll}'), (r'\bHe’ll\b', '{S’ll}'), (r'\bhe’s\b', '{s’s}'), (r'\bHe’s\b', '{S’s}'), (r'\bhimself\b', '{r}'), (r'\bhim\b', '{o}'), (r'\bHim\b', '{O}'), (r'\bHimself\b', '{R}'),
+        (r'\bhis\b', '{p}'), (r'\bHis\b', '{P}'), (r'\bis he\b', '{is} {s}'), (r'\bIs he\b', '{Are|Is} {s}'), (r'\bdoes he\b', '{does} {s}'), (r'\bDoes he\b', '{Do|Does} {s}'), (r'\bhas he\b', '{has} {s}'), (r'\bHas he\b', '{Have|Has} {s}'), (r'\bwas he\b', '{were|was} {s}'),
+        (r'\bhe\b', '{s}'), (r'\bHe\b', '{S}'), (r'\bLeo\b', 'Maya')]
+VERB_AFTER_HE = re.compile(r'\{[sS]\} ([a-z]+s)\b')
+VERB_ISSUES = []
+IRREG = {'doesn’t': '{don’t|doesn’t}', 'isn’t': '{aren’t|isn’t}', 'hasn’t': '{haven’t|hasn’t}', 'is': '{is}', 'has': '{has}',
+         'does': '{does}', 'was': '{were|was}', 'wasn’t': '{weren’t|wasn’t}'}
+NOT_VERBS = {'this', 'his', 'is', 'has', 'was', 'does', 'less', 'yes', 'always', 'sometimes', 'perhaps'}
+
+def agree(t):
+    """Verb after {s}/{S}: "{s} wakes" -> "{s} {wake|wakes}", "{s} doesn’t" -> "{s} {don’t|doesn’t}"."""
+    def fix(m):
+        pro, verb = m.group(1), m.group(2)
+        if verb in IRREG: return f'{pro} {IRREG[verb]}'
+        if verb in NOT_VERBS or not verb.endswith('s'): return m.group(0)
+        base = verb[:-3] + 'y' if re.search(r'[^aeiou]ies$', verb) else verb[:-2] if re.search(r'(ch|sh|ss|x|z)es$', verb) else verb[:-1]
+        return f'{pro} {{{base}|{verb}}}'
+    t = re.sub(r'(\{[sS]\}) ((?:just|still|always|often|also|never|only|usually|even|really) )([a-z’]+)\b',
+               lambda m: fix(re.match(r'(.*) (.*)', m.group(1) + ' ' + m.group(3))).replace(m.group(1) + ' ', m.group(1) + ' ' + m.group(2), 1), t)
+    t = re.sub(r'(\{[sS]\}) ([a-z’]+)\b', fix, t)
+    # A second verb joined by or/and: "{s} {pause|pauses} or squirms" -> "or {squirm|squirms}" (QA Dec 6)
+    def second(m):
+        v = m.group(2)
+        if v in NOT_VERBS or not v.endswith('s') or v in IRREG: return m.group(0)
+        base = v[:-3] + 'y' if re.search(r'[^aeiou]ies$', v) else v[:-2] if re.search(r'(ch|sh|ss|x|z)es$', v) else v[:-1]
+        return f'{m.group(1)}{{{base}|{v}}}'
+    return re.sub(r'(\{[sS]\} \{[a-z’]+\|[a-z’]+\} (?:or|and) )([a-z]+)\b', second, t)
+
+FIX_USED = set()
+def personalize(soup, page_id, fixes):
+    for node in list(soup.find_all(string=True)):
+        if isinstance(node, NavigableString) and node.parent.name not in ('style', 'script') and node.strip():
+            t = str(node)
+            for a, b in fixes.get('before', []):
+                if a in t: FIX_USED.add((page_id, a))
+                t = t.replace(a, b)
+            for pat, rep in PRON: t = re.sub(pat, rep, t)
+            t = agree(t)
+            for m in VERB_AFTER_HE.finditer(t):  # "he wakes" -> needs {wake|wakes}; must be listed by hand
+                if m.group(1) not in fixes.get('verbs_ok', []):
+                    VERB_ISSUES.append(f'{page_id}: "{m.group(0)}" in "{t.strip()}"')
+            node.replace_with(t)
+
+# ---------------------------------------------------------------- pages
+def section(path):
+    soup = BeautifulSoup((SRC / path).read_text(), 'lxml')
+    return soup, soup.select_one('section.ph')
+
+def styles(soup):
+    return '\n'.join(s.get_text() for s in soup.find_all('style'))
+
+def mark(sec, rules):
+    """rules: list of (css selector, attrs) applied with bs4 select."""
+    for sel, attrs in rules:
+        hits = sec.select(sel)
+        if not hits: sys.exit(f'selector found nothing: {sel}')
+        for el in hits:
+            for k, v in attrs.items(): el[k] = v
+
+def build_nbhome():
+    """Newborn main page: base15 (day) with the evening and night states folded in, switched by data-tod."""
+    soup, sec = section('base15.html')
+    css = [('', styles(soup))]
+    for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+    card = sec.select_one('.tp6')
+    # States: each mock differs in an extra <style>, the scene drawing and the answer under the switch.
+    scene = card.select_one('svg.sn')
+    day_g = soup.new_tag('g', attrs={'data-s': 'day'})
+    for ch in list(scene.children): day_g.append(ch.extract())
+    scene.append(day_g)
+    ans_day = card.select_one('.an6'); ans_day['data-s'] = 'day'
+    for st, f in (('eve', 'base15_eve.html'), ('night', 'base15_night.html')):
+        s2, sec2 = section(f)
+        base_css = styles(soup)
+        extra = styles(s2).replace(base_css, '')  # the state's own override block
+        css.append((f'[data-tod={st}]', extra))
+        g = soup.new_tag('g', attrs={'data-s': st})
+        for ch in list(sec2.select_one('svg.sn').children): g.append(BeautifulSoup(str(ch), 'html.parser'))
+        scene.append(g)
+        a2 = BeautifulSoup(str(sec2.select_one('.an6')), 'html.parser').select_one('.an6'); a2['data-s'] = st
+        card.append(a2)
+    # Switch: tappable, and the "on" state comes from data-tod, not a class.
+    for el, st in zip(card.select('.sw5 > div'), ('day', 'eve', 'night')):
+        el['data-tod-btn'] = st; el['role'] = 'button'; el['tabindex'] = '0'
+        if 'on' in el.get('class', []): el['class'].remove('on')
+    mark(sec, [
+        ('.tp6 .k', {'data-slot': 'kicker'}),
+        ('.an6[data-s=day] a', {'data-go': 'day'}), ('.an6[data-s=eve] a', {'data-go': 'cluster'}), ('.an6[data-s=night] a', {'data-go': 'wake'}),
+        ('.c5:has(.gs)', {'data-go': 'enough'}), ('.c5:has(.gs) .hd5 small', {'data-slot': 'day-label'}),
+        ('.gs > div:nth-of-type(1) b', {'data-slot': 'feeds'}), ('.gs > div:nth-of-type(2) b', {'data-slot': 'wet'}), ('.gs > div:nth-of-type(3) b', {'data-slot': 'poops'}),
+        ('.c5:has(.ph3)', {'data-go': 'feedwalk'}), ('.ph3 figure:nth-of-type(2) img', {'data-slot': 'drink-img'}),
+        ('.pr', {'data-go': 'challenges'}),
+        ('.hu5', {'data-go': 'milk'}), ('.hu5 small', {'data-slot': 'hu-k'}), ('.hu5 b', {'data-slot': 'hu-b'}), ('.hu5 span', {'data-slot': 'hu-s'}),
+        ('.rr:nth-of-type(1)', {'data-go': 'bottles'}), ('.rr:nth-of-type(1) b', {'data-slot': 'bottles-label'}),
+        ('.rr:nth-of-type(2)', {'data-go': 'vitd'}),
+        ('.nx5', {'data-go': 'next'}),
+    ])
+    personalize(sec, 'nbhome', {})
+    return 'nbhome', sec, css
+
+# ---------------------------------------------------------------- subpages
+TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
+
+CHEV_PATH = re.compile(r'M9 ?6l6 6-6 6|M9 ?5l7 7-7 7|M10 6l6 6-6 6')
+def strip_dead_chevrons(sec):
+    """A chevron promises a page. Rows and cards that don't open one (help cards, rows with no page behind them) lose it."""
+    for svg in sec.find_all('svg'):
+        if not CHEV_PATH.search(' '.join(x.get('d', '') for x in svg.find_all('path'))): continue
+        if svg.find_parent(attrs={'data-go': True}) or svg.find_parent(attrs={'data-stage-btn': True}): continue
+        svg.decompose()
+
+def tap_target(sec, text):
+    """The smallest tappable element (a, or a row class) whose text contains `text`."""
+    best = None
+    for el in sec.find_all(True):
+        if el.name == 'a' or set(el.get('class', [])) & set(TAPPABLE):
+            if text in el.get_text(' ', strip=True) and (best is None or len(el.get_text()) < len(best.get_text())):
+                best = el
+    if best is None: sys.exit(f'no tappable element with text: {text}')
+    return best
+
+CHEV = '<svg class="chev" style="width:18px;height:18px;stroke:#a8a1a6;fill:none;stroke-width:2.2;align-self:center;flex:none" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>'
+
+def subpage(pid, file, links=None, only=None, fixes=None, drop=(), raw=(), chev=(), marks=(), src_fixes=()):
+    """A subpage: the mock's section minus its own back bar (the app adds its header).
+    links: {text in a row: go-key}. only: {text in a row: condition} rows shown only to some families.
+    Help cards aren't tappable; every coffee strip opens 'food', unless links says otherwise."""
+    def build():
+        text = (SRC / file).read_text()
+        for a, b in src_fixes:  # markup changes (an icon, say), applied to the mock before parsing
+            assert a in text, f'{pid}: not in {file}: {a[:50]}'
+            text = text.replace(a, b)
+        soup = BeautifulSoup(text, 'lxml')
+        sec = soup.select_one('section.wph') or soup.select_one('section')
+        for sel in ('.nv', '.lab') + tuple(drop):
+            for el in sec.select(sel): el.decompose()
+        # Help cards aren't tappable (Yarden, Dec 5): the guidance one tap in was never designed. No chevron either.
+        for el in sec.select('.call svg.chev'): el.decompose()
+        for el in sec.select('.cof'):
+            if 'coffee' in el.get_text(): el['data-go'] = 'food'
+        for text in (chev or ()):  # rows the brief links that the mock drew without a chevron: add the standard one
+            row = tap_target(sec, text)
+            if row.div: row.div['style'] = 'flex:1'
+            row.append(BeautifulSoup(CHEV, 'html.parser'))
+        for text, key in (links or {}).items(): tap_target(sec, text)['data-go'] = key
+        for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
+        for i, el in enumerate(sec.select('.drops .dr')): el['data-stage-btn'] = str(i)
+        strip_dead_chevrons(sec)
+        for sel in raw:
+            for el in sec.select(sel): el['data-raw'] = '1'
+        for sel, attrs in marks:  # runtime hooks for interactive pages: [(css selector, {attr: value})]
+            hits = sec.select(sel)
+            if not hits: sys.exit(f'{pid}: selector found nothing: {sel}')
+            for i, el in enumerate(hits):
+                for k, v in attrs.items(): el[k] = v.replace('{i}', str(i))
+        personalize(sec, pid, fixes or {})
+        missed = [a for a, _ in (fixes or {}).get('before', []) if (pid, a) not in FIX_USED]
+        if missed: sys.exit(f'{pid}: copy fix found nothing: {missed}')
+        return pid, sec, [('', styles(soup))]
+    build.__name__ = f'build_{pid}'
+    return build
+
+def deck(pid, file, links=None, only=None, fixes=None):
+    """A swipe walkthrough. The mock file holds one section per step (card i, with card i+1 peeking).
+    Build one page: the header and pills once, every step's card side by side in a swipeable track, the footer once."""
+    def build():
+        soup = BeautifulSoup((SRC / file).read_text(), 'lxml')
+        secs = soup.select('section.wph')
+        sec = secs[0]
+        cards = [str(s2.select('.deck > .dk')[0]) for s2 in secs]
+        track = sec.select_one('.deck'); track.clear(); track['data-deck'] = '1'
+        for c in cards: track.append(BeautifulSoup(c, 'html.parser'))
+        for el in sec.select('.nv'): el.decompose()
+        for el in sec.select('.call svg.chev'): el.decompose()
+        for i, el in enumerate(sec.select('.jump > span')):
+            el['data-jump'] = str(i); el['class'] = [c for c in el.get('class', []) if c] or []
+        for i, el in enumerate(sec.select('.seg > *')): el['data-seg'] = str(i)
+        for text, key in (links or {}).items(): tap_target(sec, text)['data-go'] = key
+        for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
+        strip_dead_chevrons(sec)
+        personalize(sec, pid, fixes or {})
+        missed = [a for a, _ in (fixes or {}).get('before', []) if (pid, a) not in FIX_USED]
+        if missed: sys.exit(f'{pid}: copy fix found nothing: {missed}')
+        return pid, sec, [('', styles(soup))]
+    build.__name__ = f'build_{pid}'
+    return build
+
+TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl'])
+FEED_LINKS = {'Is he getting enough?': 'enough'}
+DECKS = [
+    deck('deck_feed', 'deck_feed.html', {'Is he getting enough?': 'enough', 'See it up close': 'latchdeck', 'Feeding hurts or not going smoothly?': 'challenges'}),
+    deck('deck_latch', 'deck_latch.html', {'Not latching, or still pinching?': 'hurts'}),
+    deck('deck_bottle', 'deck_bottle.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges'}),
+    deck('deck_bottle_bm', 'deck_bottle_bm.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges'}),
+    deck('deck_hand', 'deck_hand.html', {'Not getting much yet?': 'hurtshelp'}),
+    deck('deck_pump', 'deck_pump.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles'}),
+    deck('deck_pumpe', 'deck_pumpe.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles', 'How often should you pump?': 'ep'},
+         fixes={'before': [('Especially after nursing, that’s normal.', 'Some sessions are smaller. That’s normal.')]}),
+    deck('deck_formula', 'deck_formula.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+    deck('deck_formula_b', 'deck_formula_b.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+    deck('deck_formula_c', 'deck_formula_c.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+    deck('deck_formula_r', 'deck_formula_r.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
+]
+
+ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight', 'How much milk should he have?': 'amount'},
+    fixes={'before': [('How much milk should he have?', 'How much per feed?')]},
+    marks=[('.who2', {'data-slot': 'who'}), ('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
+           ('.duo2 .tl:nth-of-type(2) b', {'data-slot': 'poops'}), ('.duo2 .tl:nth-of-type(2) .pc', {'data-slot': 'poopc'}),
+           ('.scale .fill', {'data-slot': 'fill'}), ('.scale .kn', {'data-slot': 'knob'}), ('.sl > span', {'data-day': '{i}'})])
+# The time tiles are gone from both storage pages (Yarden, Dec 6): they read as a second answer and looked tappable.
+STORE = subpage('store', 'store.html', {'That creamy layer? Totally normal.': 'ready'}, drop=('.tri',),
+    marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
+])
+# Formula: "Can I still use this bottle?" was only ever a row; built on the breast milk checker's pattern (CDC formula storage).
+STORE_F = subpage('store_f', 'store.html', drop=('.rows2', '.tri'), fixes={'before': [
+        ('Storing breast milk', 'Storing formula'), ('Can I still use this milk?', 'Can I still use this bottle?'),
+        ('You worked hard for those ounces. Let’s see how long they’ll keep.', 'Mixed formula doesn’t keep for long. Here’s how long you’ve got.'),
+        ('My milk is ', 'This bottle is '), ('freshly pumped', 'freshly mixed'),
+        ('Let’s save every little drop.', 'Less formula down the drain.'),
+        ('Date every bag.', 'Date the tin.'), ('Use the oldest first. Future you will thank\xa0you.', 'Most are good for a month once opened. Check the\xa0label.'),
+        ('Freeze small bags.', 'Make smaller bottles.'), ('2–4 oz at a time. You can always thaw\xa0more.', 'He can always have more. Leftovers can’t be\xa0saved.'),
+        ('Trust the clock, not your nose. Old milk can still smell\xa0fine.', 'Never save leftovers for the next feed. Germs from his mouth grow in the\xa0bottle.')]},
+    # "Make smaller bottles." gets the bottle icon (the snowflake was for freezing breast milk)
+    src_fixes=[('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>', '<path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8"/>')],
+    marks=[('.mad .ch', {'data-pick': '{i}'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'}),
+])
+SIZE = subpage('size', 'size.html', marks=[('.mad .ch', {'data-pick': '0'}), ('.ans .big2 em', {'data-slot': 'flange'}), ('svg.ring text', {'data-slot': 'ringtext'})])
+# How much milk (Yarden, Dec 6): no pickers and no tiles. Ahead already knows his age and milk from onboarding,
+# so the card just answers for him, under a small "Maya · 3 days old" label.
+AMOUNT_MARKS = [('.res2', {'data-slot': 'res'}), ('.res2 .big2', {'data-slot': 'big'}), ('.res2 > p', {'data-slot': 'line'})]
+AMOUNT_DROP = ('.mad', '.tri')
+# "How much should she drink?" leaves "drink?" alone on line 2 for she/they; "How much per feed?" fits for everyone.
+AMOUNT_FIX = {'before': [('How much should he drink?', 'How much per feed?')]}
+AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX), subpage('amount_b', 'amount_b.html', marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX),
+           subpage('amount_b_combo', 'amount_b_combo.html', {'Topping up with formula?': 'topup'}, marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX)]
+
+MILK_ROWS = {'cof': 'food'}
+SUBPAGES = [
+    subpage('exday', 'exday.html', {'Wake him or let him sleep?': 'wake', 'Cluster feeding': 'cluster'},
+            fixes={'before': [('Sometimes he’ll want', 'Sometimes {s’ll} want')]}),
+    subpage('cluster', 'cluster.html'),
+    subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask his pediatrician about letting him wake on his\u00a0own.')]}),
+    subpage('hub3_nb', 'hub3_nb.html', {
+        'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
+        'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
+        'Need to top up with formula?': 'topup', 'Feeding hurts': 'hurts', 'Clogged duct?': 'clog',
+        'Worried about your supply?': 'enough', 'Making too much milk?': 'toomuch'},
+        only={'Won’t take a bottle': 'nurse', 'Need to top up with formula?': 'breastonly', 'Feeding hurts': 'breast',
+              'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
+        # QA Dec 6: "if they: Is very hard to wake" didn't read for they; trouble breathing is a 911 call (AAP).
+        fixes={'before': [('Get help right away if he:', 'Get help right away if you see:'),
+                          ('Is very hard to wake, or too sleepy to feed', 'Very hard to wake, or too sleepy to feed'),
+                          ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
+                          ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
+    subpage('spitup', 'spitup.html', fixes={'before': [('Worth a call.', 'Call his doctor.')]}), subpage('tq0', 'tq0.html'), subpage('tq1', 'tq1.html'), subpage('tq1_b', 'tq1_b.html', fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
+    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples between feeds.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
+   
+    subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('tq5', 'tq5.html'),
+    subpage('tq6', 'tq6.html', src_fixes=[('<div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>', '<div class="r3"><span class="i" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4" stroke-dasharray="2 2"/></svg></span><div><b>Try one side per feed.</b><span>A side left fuller tells your body to make less. Offer the other next&nbsp;time.</span></div></div><div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>')]),
+    subpage('tq7', 'tq7.html'),  # (tq6 Dec 7: one side per feed, with why)
+    # Dec 7 (Yarden): each stage says what the milk is doing for him, not just how it looks.
+    subpage('stage_n0', 'stage_n0.html', {'Hand-express a few drops.': 'handdeck'}, chev=('Hand-express a few drops.',),
+        fixes={'before': [('This first milk is called colostrum. It comes in tiny amounts, but packs a lot of nutrition into every drop.',
+                            'This first milk, colostrum, is tiny but packed with nutrients and antibodies.')]}),
+    subpage('milk_nurse', 'milk_nurse.html', {'Soften before he latches.': 'handdeck'}, chev=('Soften before he latches.',), fixes={'before': [('Your milk is getting thinner and whiter, and there’s more of it. That full, firm feeling? Milk and a little swelling.', 'It’s whiter and richer, and there’s more of it. That full feeling? Milk and some swelling.')]}),
+    subpage('milk_pump', 'milk_pump.html', fixes={'before': [('Your milk is getting thinner and whiter, and there’s more of it. That full, firm feeling? Milk and a little swelling.', 'It’s whiter and richer, and there’s more of it. That full feeling? Milk and some swelling.')]}),
+    subpage('stage_n2', 'stage_n2.html', fixes={'before': [  # Yarden, Dec 5: "Settling into a rhythm." is the Milk feeds line
+        ('Settling into a rhythm.', 'From golden to creamy white.'),
+        ('Your milk is changing color, and that very full feeling may be easing.', 'It’s turning into mature milk. That very full feeling may be easing, too.')]}),
+    subpage('stage_n3', 'stage_n3.html', fixes={'before': [('He’s getting the hang of it. Shorter feeds can still be full feeds if he’s gaining at his\u00a0checkups.', 'Shorter feeds can still be full ones if he’s gaining at\u00a0checkups.')]}, src_fixes=[('<div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span><div><b>Suddenly hungry all over again?</b><span>A few extra-hungry days can happen as he grows.</span></div></div>', '<div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span><div><b>Suddenly hungry all over again?</b><span>A few extra-hungry days can happen as he grows.</span></div></div><div class="r3"><span class="i" style="background:var(--t4)"><svg viewBox="0 0 24 24"><path d="M12 3C16 9 19 12 19 16a7 7 0 0 1-14 0c0-4 3-7 7-13z"/></svg></span><div><b>It gets creamier as he drinks.</b><span>That extra fat helps him grow. Let him finish one side before switching.</span></div></div><div class="r3"><span class="i" style="background:var(--t5)"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div><b>Sick baby? Your milk may respond.</b><span>Often with extra immune cells.</span></div></div>')]),
+    subpage('milk_formula', 'milk_formula.html'), subpage('stage_f1', 'stage_f1.html'), subpage('stage_f2', 'stage_f2.html'),
+    subpage('vitd', 'vitd.html', fixes={'before': [('Check your bottle.', 'Check the label.')]}),
+    # Formula families: AAP says babies drinking less than about 32 oz of formula a day need 400 IU too (every newborn).
+    subpage('vitd_f', 'vitd.html', fixes={'before': [
+        ('Breast milk does a lot, but it needs a little help with vitamin D. That’s what these drops are for.',
+         'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'), ('Check your bottle.', 'Check the label.'),
+        ('Give it in a little milk first.', 'Give it in a little formula first.'),
+        ('Add the drops to about 1 oz of milk in its own bottle.', 'Add the drops to about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
+    subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
+    subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
+        'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
+    subpage('bhub5_formula', 'bhub5_formula.html', {'Check how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
+        'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'},
+        # QA Dec 7: formula parents look here for "how much do I put in the bottle?" (Yarden asked to see it)
+        src_fixes=[('<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>',
+                    '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>Check how much to make.</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
+                    '<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>')]),
+    subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Store it, warm it': 'store',
+        'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),
+]
+
+PAGES = [build_nbhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS
+RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
+
+# ---------------------------------------------------------------- write
+def main():
+    built = []
+    for fn in PAGES:
+        pid, sec, css_blocks = fn()
+        classes = set(c for el in sec.find_all(True) for c in el.get('class', [])) | RUNTIME_CLASSES
+        tags = set(el.name for el in sec.find_all(True))
+        for el in sec.find_all(True):
+            if el.get('class'): el['class'] = [PFX + c for c in el['class']]
+            # data-raw: the app's hubNameEverywhere leaves "baby" alone here (it skips .eyebrow-raw).
+            if el.has_attr('data-raw'): el['class'] = el.get('class', []) + ['eyebrow-raw']; del el['data-raw']
+        html = sec.decode_contents().strip()
+        html = re.sub(r'(src=")assets/', r'\1assets/', html)
+        rules = []
+        for state, text in css_blocks:
+            for sel, body in css_rules(text):
+                if used(sel, classes, tags): rules.append((state, sel, body))
+        built.append((pid, html, rules))
+    if VERB_ISSUES: sys.exit('Verbs after a pronoun need a hand fix (add them to the page fixes):\n  ' + '\n  '.join(VERB_ISSUES))
+    # A rule is shared when two or more pages use the same selector and body.
+    count = {}
+    for pid, _, rules in built:
+        for r in set((s, sel, b) for s, sel, b in rules if not s): count[r] = count.get(r, 0) + 1
+    out_css = ['/* Generated by tools/feeding-v3/gen.py from design-src/feeding-dec5. Do not edit by hand. */',
+               '#main .fv3{--fi:#884866;--ink:#2e2a38;--muted:#6c6875;--line:#ece6df;--t1:#e6f5ec;--t2:#e7effc;--t3:#fff3dc;--t4:#fdeee6;--t5:#fdeef2;font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}',
+               # The mocks rely on browser defaults; the app styles #main h1, p, b and img, so reset those first.
+               '#main .fv3{line-height:normal;font-size:16px}#main .fv3 *{box-sizing:border-box}',
+               '#main .fv3 h1,#main .fv3 h2,#main .fv3 h3,#main .fv3 p,#main .fv3 small,#main .fv3 span,#main .fv3 a{font-family:inherit;letter-spacing:normal;line-height:inherit;text-transform:none}',
+               '#main .fv3 h1,#main .fv3 h2,#main .fv3 h3,#main .fv3 b{font-weight:700}#main .fv3 img{max-width:none}#main .fv3 a{text-decoration:none}',
+               # The app sizes every svg at 21px (layout.css). Undo that with the lowest specificity that still beats it,
+               # so the mocks' own svg rules decide. "auto" lets an svg's width/height attributes set its size again.
+               '#main :where(.fv3) svg{width:auto;height:auto}',
+               '#main .fv3 [data-go],#main .fv3 [data-tod-btn]{cursor:pointer}',
+               '#main .fv3 [data-go]:focus-visible,#main .fv3 [data-tod-btn]:focus-visible{outline:2px solid var(--fi);outline-offset:2px}']
+    shared_done = set()
+    for pid, _, rules in built:
+        for s, sel, body in rules:
+            if not s and count.get((s, sel, body), 0) > 1:
+                if (sel, body) in shared_done: continue
+                shared_done.add((sel, body)); out_css.append(f'{scope(sel, "#main .fv3")}{{{body}}}')
+    for pid, _, rules in built:
+        for s, sel, body in rules:
+            if not s and count.get((s, sel, body), 0) > 1: continue
+            pre = f'#main .fv3-{pid}{s}'
+            sc = scope(sel, pre)
+            if sc: out_css.append(f'{sc}{{{body}}}')
+    OUT_CSS.write_text('\n'.join(out_css) + '\n')
+    OUT_JS.write_text('/* Generated by tools/feeding-v3/gen.py from design-src/feeding-dec5. Do not edit by hand. */\n'
+                      'window.FV3_TPL = ' + json.dumps({pid: html for pid, html, _ in built}, ensure_ascii=False, indent=0) + ';\n')
+    print(f'{len(built)} page(s) → {OUT_JS.relative_to(ROOT)}, {OUT_CSS.relative_to(ROOT)} ({len(out_css)} rules)')
+
+if __name__ == '__main__':
+    main()

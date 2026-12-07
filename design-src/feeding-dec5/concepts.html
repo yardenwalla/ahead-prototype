@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="merged.css">
+<style>
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-700-normal.woff2);font-weight:700}
+body{background:var(--bg)}
+.scr{padding-bottom:20px}
+.hand{font-family:Caveat;font-weight:700;color:var(--fi);line-height:1.05}
+/* A annotated photo */
+.anno{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 8px 22px #a6798230}
+.anno img{width:100%;height:100%;object-fit:cover}
+.anno svg.ov{position:absolute;inset:0;width:100%;height:100%}
+.note{position:absolute;background:#fffdf8;border-radius:14px;padding:6px 11px 7px;box-shadow:0 4px 12px #0000002a;font-size:22px}
+.note small{display:block;font-family:Figtree;font-weight:500;font-size:12px;color:#5d5560;margin-top:1px;line-height:1.3}
+/* B strip */
+.strip3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative}
+.panel{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #a6798220}
+.panel img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.panel div{padding:8px 9px 10px}
+.panel em{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--fi);color:#fff;font-size:11px;font-weight:700}
+.panel b{display:block;font-size:14px;margin-top:5px;line-height:1.2}
+.panel small{display:block;font-size:12px;color:#5d5560;margin-top:3px;line-height:1.35}
+.arrow3{position:absolute;top:32%;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px #0002;transform:translateX(-50%)}
+.arrow3 svg{width:12px;height:12px;stroke:var(--fi);fill:none;stroke-width:2.6}
+.friendline{position:relative;margin-top:14px;background:#fff;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:#4b4650}
+.friendline b{color:var(--ink)}
+/* C questions */
+.qs{display:flex;flex-direction:column;gap:10px;margin-top:14px;position:relative}
+.qc{display:grid;grid-template-columns:1fr 92px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 3px 12px #a679821c;min-height:96px}
+.qc div{padding:13px 14px}
+.qc small{font-size:11.5px;font-weight:700;color:var(--fi);letter-spacing:.4px}
+.qc b{display:block;font-size:16.5px;line-height:1.25;margin-top:3px}
+.qc img{width:92px;height:100%;object-fit:cover}
+.qc.open{grid-template-columns:1fr;border:2px solid var(--fi)}
+.qc.open .ans{padding:0 14px 14px}
+.qc.open .ans img{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px}
+.qc.open .ans p{margin:10px 0 0;font-size:14.5px;line-height:1.45;color:#4b4650}
+.qc.open .ans p b{display:inline;font-size:14.5px;color:var(--ink)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:#8a6420;background:#fff3dc;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.lab{font-family:Figtree;font-size:13px;font-weight:700;letter-spacing:1px;color:#fff;background:#2e2a38;display:inline-block;padding:5px 12px;border-radius:99px;margin:18px 0 0}
+</style></head><body>
+
+<!-- A: friend's notes on a photo -->
+<section class="scr" id="A">
+ <span class="lab">A · A FRIEND'S NOTES ON A PHOTO</span>
+ <div class="hero" style="margin-top:12px">
+  <div class="cap">Newborn · Leo, 4 days</div>
+  <h1>Getting him ready to latch</h1>
+  <div class="anno"><img src="assets/feeding/fl-newborn.jpg" style="object-position:38% 50%">
+   <svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#884866" stroke-width="0.8" stroke-linecap="round" vector-effect="non-scaling-stroke">
+    <path d="M62 25 C 58 40, 52 52, 46 63" vector-effect="non-scaling-stroke" stroke-width="2.6"/>
+    <path d="M18 27 C 10 45, 12 64, 19 76" vector-effect="non-scaling-stroke" stroke-width="2.6"/>
+   </svg>
+   <div class="note hand" style="left:44%;top:9%">Wait for wide open!<small>Then bring him in, chin first</small></div>
+   <div class="note hand" style="left:4%;top:8%">Ear, shoulder,<br>hip in a line</div>
+   <div class="note hand" style="left:55%;top:76%">Tug, not pinch<small>Pinching? Break the seal and try again</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- B: a feed as a 3-panel story -->
+<section class="scr" id="B">
+ <span class="lab">B · THE FEED AS A LITTLE STORY</span>
+ <div class="hero" style="margin-top:12px">
+  <div class="cap">Newborn · Leo, 4 days</div>
+  <h1>How a good feed goes</h1>
+  <div class="strip3">
+   <div class="panel"><img src="assets/feeding/cue-2.jpg"><div><em>1</em><b>He asks</b><small>Hands to mouth</small></div></div>
+   <div class="panel"><img src="assets/feeding/hold-laidback2.jpg"><div><em>2</em><b>He latches</b><small>Wide mouth, deep sucks</small></div></div>
+   <div class="panel"><img src="assets/feeding/full.jpg" style="object-position:40% 40%"><div><em>3</em><b>He's done</b><small>Open hands, floppy</small></div></div>
+   <span class="arrow3" style="left:33.6%"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+   <span class="arrow3" style="left:66.6%"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+  </div>
+  <div class="friendline"><b>The secret:</b> feed at step 1, before he cries. A calm baby latches so much more easily. Tap any picture to see it up close.</div>
+ </div>
+</section>
+
+<!-- C: the questions you'll have this week -->
+<section class="scr" id="C">
+ <span class="lab">C · THIS WEEK'S QUESTIONS, ANSWERED</span>
+ <div class="hero" style="margin-top:12px">
+  <div class="cap">Newborn · Leo, 4 days</div>
+  <h1>What you'll wonder this week</h1>
+  <div class="qs">
+   <div class="qc open"><div><small>DAYS 2–5</small><b>Does this latch look right?</b></div>
+    <div class="ans"><img src="assets/feeding/fl-newborn.jpg"><p><b>Look for a wide mouth and lips curled out.</b> It should tug, not pinch. If it pinches past the first minute, slide a finger in and try again.</p></div></div>
+   <div class="qc"><div><small>ANY DAY NOW</small><b>Why is he hungry again already?</b></div><img src="assets/feeding/cue-2.jpg"></div>
+   <div class="qc"><div><small>DAY 6<span class="tag">Coming up</span></small><b>How do I know he's getting enough?</b></div><img src="assets/feeding/wet-diaper.jpg"></div>
+  </div>
+ </div>
+</section>
+</body></html>

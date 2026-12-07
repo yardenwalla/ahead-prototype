@@ -1,7 +1,7 @@
 """Shared bits for the browser checks: the test families, how to load one, and page readers.
 Serve the app first, from the repo root:  python3 -m http.server 8765"""
 import base64, datetime, json, re
-PORT = 8765
+PORT = int(__import__("os").environ.get("QA_PORT", "8765"))
 TODAY = datetime.date.today()
 # (age in months, milk, how, pronouns, name, weeks early)
 FAMILIES = [(0.4, 'Breast milk', 'Nursing', 'she', 'Noor', 0), (2.5, 'Formula', '', 'he', 'Theo', 8),

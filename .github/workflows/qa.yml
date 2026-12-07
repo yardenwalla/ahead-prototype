@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install QA tools
+        run: npm install --prefix tools/qa --no-audit --no-fund
       - name: Validate app and parent journeys
         run: node tools/qa/check-all.cjs

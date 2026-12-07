@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="merged.css"><link rel="stylesheet" href="explore.css"><style>
+.cap3{padding:12px 16px 16px}
+.cap3 b{display:block;font-size:17px;line-height:1.3}
+.cap3 span{display:block;font-size:14.5px;line-height:1.45;color:#5d5560;margin-top:3px}
+.start{position:absolute;display:flex;align-items:center;gap:6px}
+.start .n{width:30px;height:30px;border-radius:50%;background:var(--fi);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;box-shadow:0 0 0 7px #88486650,0 3px 10px #0003}
+.start .n.off{background:#fff;color:var(--fi);box-shadow:0 0 0 5px #ffffff70,0 3px 10px #0003}
+.start b{background:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--fi);box-shadow:0 2px 8px #0002}
+.cap3 .pg{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.cap3 .pg em{font-style:normal;font-weight:600;color:var(--fi)}
+.signs4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;position:relative}
+.s4{position:relative;background:#fff;border-radius:14px;overflow:hidden;border:2px solid transparent}
+.s4 img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.s4 b{display:block;font-size:11.5px;line-height:1.25;font-weight:600;padding:5px 6px 7px}
+.s4 .cb{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:#ffffffb0;display:grid;place-items:center}
+.s4.on{border-color:var(--fi)}.s4.on .cb{background:var(--fi)}
+.s4 .cb svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:3}
+.sq{position:relative;font-size:13.5px;font-weight:700;color:var(--fi);margin-top:16px}
+.sr{position:relative;font-size:13.5px;color:#5d5560;margin-top:8px;line-height:1.4}.sr b{color:var(--ink)}
+.heads{border:1.5px solid #f0dcb6;background:#fffaf0;border-radius:20px;padding:13px 16px;display:flex;align-items:center;gap:12px;margin-top:18px}
+.heads .bell{flex:none;width:40px;height:40px;border-radius:12px;background:#fff3dc;display:grid;place-items:center}
+.heads .bell svg{width:21px;height:21px;stroke:#8a6420;fill:none;stroke-width:1.8}
+.heads div{flex:1}.heads small{font-size:12px;font-weight:700;color:#8a6420}.heads b{display:block;font-size:15.5px;margin-top:1px}.heads span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.card .irow{padding:13px 16px}
+.wt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;color:#8a8590;text-transform:uppercase;margin-bottom:2px}.wt.now{color:#fff;background:var(--fi);padding:1px 7px;border-radius:99px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 3px 12px #a679821c}
+.tl .im{position:relative;aspect-ratio:1/0.82}.tl .im img{width:100%;height:100%;object-fit:cover}
+.wt2{position:absolute;left:8px;top:8px;background:#fff;color:#6c6875;font-size:11px;font-weight:700;letter-spacing:.3px;padding:3px 8px;border-radius:99px;box-shadow:0 1px 4px #0002}
+.wt2.now{background:var(--fi);color:#fff}
+.tl .tx{padding:10px 12px 12px}.tl b{display:block;font-size:15.5px;line-height:1.25}.tl small{display:block;font-size:12.5px;font-weight:600;color:var(--fa);margin-top:5px}
+.rough{display:flex;align-items:center;gap:12px;background:var(--fpale);border-radius:20px;padding:12px 14px;margin-top:10px}
+.rough .ic{flex:none}.rough div{flex:1}.rough b{display:block;font-size:15.5px}.rough small{display:block;font-size:13px;color:#7a6270;margin-top:1px;line-height:1.35}
+.g3 .tipc b{color:var(--fi)}
+.feat{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 4px 16px #a679821a}
+.fimg{aspect-ratio:16/8.5}.fimg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.fb2{padding:14px 16px 4px}.fb2 b{display:block;font-size:18px;line-height:1.25}.fb2 span{display:block;font-size:14.5px;color:#5d5560;margin-top:4px;line-height:1.4}
+.moms{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;text-align:center;font-size:12.5px;font-weight:600}
+.moms i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;margin:0 auto 5px}
+.moms svg{width:22px;height:22px;stroke:var(--fi);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ffoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding:12px 16px;font-size:14.5px;font-weight:600;color:var(--fa)}
+.tl .tx small{color:#5d5560!important;font-weight:500!important;font-size:13px!important;line-height:1.35}
+.next{margin-top:12px}
+.hero h1,.lead{text-wrap:pretty!important}
+.feat2{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.f2h{padding:14px 16px 4px}.f2h b{display:block;font-size:17px}.f2h span{display:block;font-size:14px;color:#5d5560;margin-top:2px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 0}
+.mg{display:flex;gap:9px;align-items:center;background:#fbf6f8;border-radius:16px;padding:7px}
+.mg img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+.mg em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--fi)}.mg span{display:block;font-size:12px;color:#4b4650;line-height:1.3;margin-top:1px}
+.feat3{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px}
+.feat3>b{display:block;font-size:18px}
+.sub3{display:block;font-size:14.5px;color:#6c6875;margin-top:4px}
+.flow{display:flex;align-items:flex-start;margin:16px 0 14px}
+.fs{flex:none;width:62px;text-align:center;font-size:13.5px;font-weight:600}
+.fs i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 6px}
+.fs svg{width:23px;height:23px;color:var(--fi);stroke:var(--fi);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dl{flex:1;height:0;border-top:2px dashed #e3c7d2;margin-top:24px}
+.go3{display:block;font-size:15px;font-weight:600;color:var(--fa)}
+</style></head><body><section class="scr on" id="N">
+ <div class="top"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2a38" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 3 days</small></div><span></span></div>
+ <div class="pills"><span class="pill on">Newborn</span><span class="pill">Milk feeds</span><span class="pill">Ready for solids</span><span class="pill">First</span></div>
+ <div class="hero">
+  <div class="cap">Newborn · 0–6 weeks</div>
+  <h1>Fed him. Hungry again?</h1>
+  <p class="lead">There's a reason, and it's surprisingly tiny.</p>
+  <div class="stage">
+   <div class="tummy" style="height:168px"><svg viewBox="0 0 350 168"><circle cx="175" cy="84" r="72" fill="none" stroke="#ecd3dc" stroke-width="2" stroke-dasharray="5 6"/><circle cx="175" cy="84" r="48" fill="none" stroke="#ecd3dc" stroke-width="2" stroke-dasharray="5 6"/><defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#f6c9d7"/><stop offset="1" stop-color="#d98aa5"/></radialGradient></defs><circle cx="175" cy="84" r="31" fill="url(#g)"/><circle cx="165" cy="74" r="7" fill="#fff" opacity=".45"/><text x="254" y="30" font-family="Figtree" font-size="11.5" font-weight="600" fill="#b893a3">Month 1</text><text x="222" y="46" font-family="Figtree" font-size="11.5" font-weight="600" fill="#b893a3">Week 1</text></svg></div>
+   <div class="slider" style="border-top:0;padding-top:4px"><div class="track"><span class="fill" style="width:33%"></span><span class="tick" style="left:0"></span><span class="tick" style="left:66%"></span><span class="tick" style="left:100%"></span><span class="knob" style="left:33%"></span></div><div class="ticks"><span>Day 1</span><span class="on">Day 3</span><span>Week 1</span><span>Month 1</span></div></div>
+   <div class="cap3" style="border-top:1px solid var(--line)"><b>Little tummy, big appetite</b><span>About the size of a walnut right now, so milk moves through fast. Back for more soon is normal.</span></div>
+  </div>
+  <div class="glance g3"><div><b>8–12</b><small>feeds a day</small></div><div><b>2–3 hrs</b><small>between feeds</small></div><div class="tipc"><b>Cues,</b><small>not the clock</small></div></div>
+ </div>
+
+ <h2>You'll get the hang of this</h2>
+ <div class="feat3">
+  <b>What a good feed looks like</b>
+  <span class="sub3">From hungry little wiggles to milk-drunk cuddles.</span>
+  <div class="flow">
+   <div class="fs"><i style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="10.5" r=".6" fill="currentColor"/><ellipse cx="12" cy="15" rx="1.6" ry="1.9"/></svg></i>Hungry</div>
+   <span class="dl"></span>
+   <div class="fs"><i style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 12c2.5-3.5 5.5-5 8-5s5.5 1.5 8 5c-2.5 3.5-5.5 5-8 5s-5.5-1.5-8-5z"/></svg></i>Latch</div>
+   <span class="dl"></span>
+   <div class="fs"><i style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M4 10c2-2 4-2 6 0s4 2 6 0 4-2 4-2M4 15c2-2 4-2 6 0s4 2 6 0 4-2 4-2"/></svg></i>Drinking</div>
+   <span class="dl"></span>
+   <div class="fs"><i style="background:var(--t4)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Full</div>
+  </div>
+  <span class="go3">See how a feed unfolds →</span>
+ </div>
+ <h2>Things you'll probably wonder</h2>
+ <div class="tiles">
+  <div class="tl"><div class="im"><img src="assets/feeding/wet-diaper.jpg"></div><div class="tx"><b>Is he getting enough?</b><small>His diapers will tell you</small></div></div>
+  <div class="tl"><div class="im"><img src="assets/sleep/feed-nurse.jpg"></div><div class="tx"><b>Why are evenings nonstop?</b><small>It's cluster feeding, and it's normal</small></div></div>
+  <div class="tl"><div class="im"><img src="assets/feeding/full.jpg" style="object-position:40% 40%"></div><div class="tx"><b>Should I wake him to feed?</b><small>For now, often yes. Here's when</small></div></div>
+  <div class="tl"><div class="im"><img src="assets/feeding/fl-milk.jpg"></div><div class="tx"><b>When does it get easier?</b><small>For most, by about 6 weeks</small></div></div>
+ </div>
+ <div class="rough"><span class="ic" style="background:#fff"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>Not every feed goes to plan</b><small>Sore, sleepy, fussy or spitting up? Here's what helps.</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ <div class="heads"><span class="bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></span><div><small>Heads up · any day now</small><b>Your milk is coming in</b><span>Breasts can get full, firm and really sore. Feeding often helps it ease.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ <div class="next"><div><small>Next · from about 6 weeks</small><b>Milk feeds</b><span>You're both finding your rhythm.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</section></body></html>

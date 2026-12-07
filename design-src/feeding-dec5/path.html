@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="merged.css"><link rel="stylesheet" href="explore.css">
+<style>
+.glance{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;position:relative;background:#ffffffb3;border-radius:16px;padding:11px 4px}
+.glance div{text-align:center;border-left:1px solid #f0d6df}.glance div:first-child{border-left:0}
+.glance b{display:block;font-size:17px;font-weight:700}.glance small{font-size:12px;color:#7a6270}
+.path{position:relative;margin-top:18px;padding-left:34px}
+.path:before{content:"";position:absolute;left:13px;top:14px;bottom:30px;width:2px;background:linear-gradient(#884866 0,#884866 26%,#ead8df 26%)}
+.stp{position:relative;margin-bottom:12px}
+.stp .nd{position:absolute;left:-34px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.stp.done .nd{background:var(--fi)}.stp.done .nd svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3}
+.stp.now .nd{background:#fff;border:3px solid var(--fi);color:var(--fi);box-shadow:0 0 0 5px #88486622}
+.stp.later .nd{background:var(--bg);border:2px solid #e2c9d3;color:#b893a3}
+.stp .when{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--fi);text-transform:uppercase}
+.stp.later .when{color:#a79aa2}
+/* done */
+.stp.done .row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px 14px}
+.stp.done b{display:block;font-size:15px;margin-top:1px}
+.stp.done .again{font-size:13px;font-weight:600;color:var(--fa);white-space:nowrap}
+/* now */
+.stp.now .box{background:#fff;border-radius:22px;border:1.5px solid #e9c6d4;overflow:hidden;box-shadow:0 6px 20px #a6798224}
+.stp.now .hd{padding:13px 16px 12px}
+.stp.now .hd .here{display:inline-flex;align-items:center;gap:6px;background:var(--fi);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.stp.now h3{margin:5px 0 2px;font-size:20px;line-height:1.2}
+.stp.now .hd p{margin:0;font-size:14.5px;color:#5d5560;line-height:1.4}
+.ph2{position:relative;aspect-ratio:16/10}
+.ph2 img{width:100%;height:100%;object-fit:cover}
+.spot{position:absolute;display:flex;align-items:center;gap:6px}
+.spot i{width:14px;height:14px;border-radius:50%;background:#fff;border:3.5px solid var(--fi);box-shadow:0 0 0 4px #ffffff90}
+.spot b{background:#fff;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;box-shadow:0 2px 8px #0002}
+.spot.on i{background:var(--fi);border-color:#fff;box-shadow:0 0 0 5px #88486655}
+.spot.on b{background:var(--fi);color:#fff}
+.cap4{padding:12px 16px 4px}
+.cap4 b{display:block;font-size:16.5px}.cap4 span{display:block;font-size:14px;color:#5d5560;line-height:1.45;margin-top:2px}
+.dots3{display:flex;gap:5px;padding:8px 16px 0}.dots3 i{width:7px;height:7px;border-radius:50%;background:#ead8df}.dots3 i.on{background:var(--fi);width:16px;border-radius:4px}
+.more{display:flex;gap:8px;padding:12px 16px 14px;flex-wrap:wrap}
+.more span{font-size:13.5px;font-weight:600;color:var(--fi);background:#fbf1f5;border-radius:99px;padding:7px 12px}
+/* later */
+.stp.later .row{background:transparent;border:1.5px dashed #e6d3db;border-radius:18px;padding:11px 14px}
+.stp.later b{display:block;font-size:15px;color:#4b4650;margin-top:1px}.stp.later small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.stp.upnext .row{background:#fffdfb;border-style:solid;border-color:#efe3e8}
+.card .irow{padding:13px 16px}
+</style></head><body>
+<section class="scr on" id="P1">
+ <div class="top"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2a38" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 4 days</small></div><span></span></div>
+ <div class="pills"><span class="pill on">Newborn</span><span class="pill">Milk feeds</span><span class="pill">Ready for solids</span><span class="pill">First</span></div>
+ <div class="hero">
+  <div class="cap">Newborn · 0–6 weeks</div>
+  <h1>Getting comfortable with feeding</h1>
+  <p class="lead">Five steps over his first six weeks. Leo is on step 2.</p>
+  <div class="glance"><div><b>8–12</b><small>feeds a day</small></div><div><b>10–20</b><small>min a side</small></div><div><b>6+</b><small>wet diapers</small></div></div>
+ </div>
+
+ <div class="path">
+  <div class="stp done"><span class="nd"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+   <div class="row"><div><span class="when">Days 1–2</span><b>Tiny tummy, lots of feeds</b></div><span class="again">See again</span></div></div>
+
+  <div class="stp now"><span class="nd">2</span>
+   <div class="box">
+    <div class="hd"><span class="when">Days 2–5</span><span class="here">YOU ARE HERE</span><h3>Find a good latch</h3><p>Your milk is coming in. A deep latch makes feeds easier and keeps you comfortable.</p></div>
+    <div class="ph2"><img src="assets/feeding/fl-newborn.jpg">
+     <div class="spot on" style="left:39%;top:62%"><i></i><b>His mouth</b></div>
+     <div class="spot" style="left:12%;top:84%"><i></i><b>Tummy to you</b></div>
+    </div>
+    <div class="dots3"><i class="on"></i><i></i></div>
+    <div class="cap4"><b>Mouth wide, lips curled out</b><span>Wait for a big yawn, then bring him to you, chin first. It should tug, not pinch.</span></div>
+    <div class="more"><span>Four holds to try ›</span><span>How he shows he's full ›</span></div>
+   </div></div>
+
+  <div class="stp later upnext"><span class="nd">3</span>
+   <div class="row"><span class="when">Day 6 · Up next</span><b>Is he getting enough?</b><small>Count diapers, not ounces. Six wet ones a day is a great sign.</small></div></div>
+
+  <div class="stp later"><span class="nd">4</span>
+   <div class="row"><span class="when">Weeks 2–3</span><b>A hungry stretch</b><small>A day or two of nonstop feeds. Growth spurt, not low milk.</small></div></div>
+
+  <div class="stp later" style="margin-bottom:0"><span class="nd">5</span>
+   <div class="row"><span class="when">Weeks 4–6</span><b>Finding your rhythm</b><small>Feeds get quicker and evenings calm down.</small></div></div>
+ </div>
+
+ <h2>Look it up</h2>
+ <div class="card">
+  <div class="irow"><span class="ic" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div><b>An example day</b><small>What 8–12 feeds can look like</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>Tough feed?</b><small>Sore, sleepy, spit-up, gas and more</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ </div>
+ <div class="next"><div><small>Next · from about 6 weeks</small><b>Milk feeds</b><span>Shorter, quicker feeds are a good sign.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- step 1 revisited (tap "See again") -->
+<section class="scr" id="P2">
+ <div class="stp now" style="padding-left:0;margin:20px 0 0"><div class="box">
+  <div class="hd"><span class="when">Days 1–2 · Step 1</span><h3>Tiny tummy, lots of feeds</h3><p>Colostrum comes in small amounts, and that's all he needs right now.</p></div>
+  <div class="tummy" style="height:180px">
+   <svg viewBox="0 0 350 180">
+    <circle cx="175" cy="90" r="78" fill="none" stroke="#ecd3dc" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="175" cy="90" r="52" fill="none" stroke="#ecd3dc" stroke-width="2" stroke-dasharray="5 6"/>
+    <defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#f6c9d7"/><stop offset="1" stop-color="#d98aa5"/></radialGradient></defs>
+    <circle cx="175" cy="90" r="14" fill="url(#g)"/>
+    <text x="262" y="32" font-family="Figtree" font-size="11.5" font-weight="600" fill="#b893a3">Month 1</text>
+    <text x="226" y="48" font-family="Figtree" font-size="11.5" font-weight="600" fill="#b893a3">Week 1</text>
+   </svg>
+  </div>
+  <div class="slider" style="border-top:0;padding-top:0">
+   <div class="track"><span class="fill" style="width:0%"></span><span class="tick" style="left:33%"></span><span class="tick" style="left:66%"></span><span class="tick" style="left:100%"></span><span class="knob" style="left:0%"></span></div>
+   <div class="ticks"><span class="on">Day 1</span><span>Day 3</span><span>Week 1</span><span>Month 1</span></div>
+  </div>
+  <div class="cap4" style="border-top:1px solid var(--line);padding-bottom:14px"><b>About the size of a cherry</b><span>A teaspoon or so fills him up, so he's hungry again soon. Feed when you see early signs, like hands to mouth.</span></div>
+ </div></div>
+</section>
+</body></html>

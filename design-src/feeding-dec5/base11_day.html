@@ -1,0 +1,184 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-800-normal.woff2);font-weight:800}
+:root{--bg:#f7f4ee;--ink:#2e2a38;--muted:#6c6875;--line:#ece6df;--fi:#884866;--t1:#e6f5ec;--t2:#e7effc;--t3:#fff3dc;--t4:#fdeee6;--t5:#fdeef2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:#ece6df;display:flex;gap:32px;padding:28px;width:max-content;align-items:flex-start}
+.lab{font-weight:700;font-size:15px;color:#5d5560;margin:0 0 10px 4px}
+.ph{width:390px;background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 10px 30px #00000014;padding:0 20px 32px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
+.logo{font-family:Nunito;font-weight:800;font-size:27px;letter-spacing:-.5px}.logo i{color:#c08a5a;font-style:normal}
+.av{width:44px;height:44px;border-radius:50%;background:#efe8dc;border:1px solid #e1d8ca;display:grid;place-items:center;font-weight:600}
+.hd{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;margin:12px 0 16px}
+.hd b{display:block;text-align:center;font-size:19px;font-weight:600}.hd small{display:block;text-align:center;font-size:13px;color:var(--muted)}
+.hd svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2}
+.pills{display:flex;gap:8px;overflow:hidden;margin:0 -20px 16px;padding:0 20px}
+.pill{flex:none;padding:10px 15px;border-radius:99px;background:#fff;border:1px solid #e8ddd9;font-weight:600;font-size:14.5px;color:var(--fi)}.pill.on{background:var(--fi);color:#fff;border-color:var(--fi)}
+.chev{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;flex:none}
+.ic{width:22px;height:22px;stroke:var(--fi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(170deg,#fbe2eb,#fdeef3);border-radius:28px;padding:20px 18px 20px}
+
+.day{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--fi)}
+.day i{width:8px;height:8px;border-radius:50%;background:#e0739a}
+.hero h1{position:relative;font-size:27px;line-height:1.15;margin:12px 0 4px;font-weight:700;letter-spacing:-.2px}
+.hero .lead{position:relative;font-size:15.5px;color:#5d5560;margin:0}
+.tum{position:relative;height:136px;display:grid;place-items:center;margin-top:4px}
+.ring{position:absolute;width:var(--r);height:var(--r);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#fdeef3 60%,#f7d5e1);box-shadow:inset 0 0 0 2px #f0c6d6,0 6px 18px #c98ea322}
+.tum img{position:relative;height:var(--h);filter:drop-shadow(0 4px 6px #8a5a3a33)}
+.sld{position:relative;height:6px;border-radius:3px;background:#f2d2de;margin:2px 30px 0}
+.sld i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--fi)}
+.sld b{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--fi);transform:translate(-50%,-50%);box-shadow:0 2px 8px #88486640}
+.sldl{display:flex;justify-content:space-between;margin:12px 16px 0;font-size:13px;font-weight:600;color:#9a8290}.sldl .on{color:var(--fi)}
+.cap{position:relative;margin-top:14px}.cap b{display:block;font-size:16.5px}.cap span{display:block;font-size:14.5px;color:#6d5562;margin-top:2px}
+
+/* today */
+.sec{margin-top:32px}
+.sec h2{font-size:21px;font-weight:700;margin:0 0 4px}
+.sec .sub{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+.today{background:#fff;border:1px solid var(--line);border-radius:24px;padding:4px 16px}
+.tr{padding:16px 0}.tr+.tr{border-top:1px solid var(--line)}
+.trh{display:flex;justify-content:space-between;align-items:baseline}
+.trh small{font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+.trh b{font-family:Nunito;font-weight:800;font-size:20px;color:var(--fi)}
+.viz{display:flex;gap:6px;margin:10px 0 8px;align-items:center}
+.dot{width:20px;height:20px;border-radius:50%;background:#f3c9d8}.dot.lt{background:#fbe8ef}
+.dia{width:30px;height:24px}
+.dia path{fill:#e7effc;stroke:#6f8fc8;stroke-width:1.5}.dia path+path{fill:none}
+.dia.off path{fill:#fff;stroke:#d9dfe9;stroke-dasharray:2 2}
+.sw{flex:1;position:relative}
+.sw i{display:block;height:22px;border-radius:8px}
+.sw span{display:block;font-size:12px;color:var(--muted);margin-top:5px;text-align:center}
+.sw.on i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--fi)}
+.sw.on span{color:var(--fi);font-weight:700}
+.tr p{margin:0;font-size:14.5px;color:#4f4a55;line-height:1.4}
+.tr p a{color:var(--fi);font-weight:600;white-space:nowrap}
+
+/* tonight */
+.night{position:relative;overflow:hidden;border-radius:24px;padding:18px 18px 18px;background:linear-gradient(160deg,#4a3a5e,#6b4a6e);color:#fff;margin-top:12px}
+.night .moon{position:absolute;right:18px;top:16px;width:44px;height:44px;border-radius:50%;box-shadow:-10px 6px 0 0 #ffe6b8;transform:rotate(-20deg)}
+.night .st{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7}
+.night small{font-size:12.5px;font-weight:700;letter-spacing:.6px;opacity:.8;text-transform:uppercase}
+.night b{display:block;font-size:19px;margin:6px 60px 4px 0;line-height:1.25}
+.night span{display:block;font-size:14.5px;opacity:.88;line-height:1.4}
+.night a{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:600;font-size:14.5px;color:#ffd9e6}
+
+/* next feed */
+.feed{border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.feed img{width:100%;height:190px;object-fit:cover;display:block}
+.feed .in{padding:16px}
+.feed b{display:block;font-size:19px}
+.feed .in>span{display:block;font-size:14.5px;color:var(--muted);margin-top:3px}
+.flow{display:flex;gap:6px;margin-top:14px}
+.flow em{flex:1;font-style:normal;text-align:center;border-radius:12px;padding:9px 0;font-size:13.5px;font-weight:700;color:var(--fi)}
+.go{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:12px;height:48px;border-radius:99px;background:var(--fi);color:#fff;font-weight:600;font-size:15.5px}
+
+/* heads up */
+.hu{display:flex;gap:12px;align-items:center;background:#fffaf1;border:1px solid #f1e3c8;border-radius:20px;padding:14px 16px}
+.hu .bell{flex:none;width:42px;height:42px;border-radius:13px;background:#fff3dc;display:grid;place-items:center}
+.hu small{font-size:12px;font-weight:700;color:#8a6420}.hu b{display:block;font-size:15.5px;margin-top:1px}.hu span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.hu>div{flex:1}
+
+.rough{background:linear-gradient(160deg,#f9dae5,#fdeef3);border-radius:22px;padding:18px 16px 16px;margin-top:12px}
+.rough b{display:flex;align-items:center;gap:4px;font-size:17.5px}.rough>span{display:block;font-size:14.5px;color:#6d5562;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips em{font-style:normal;background:#fff;border-radius:99px;padding:9px 13px;font-size:14px;font-weight:600;color:var(--fi)}
+
+.all{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 16px;margin-top:12px;color:var(--ink)}
+.all .stack{display:flex}.all .stack img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:2px solid #fff;margin-left:-10px}.all .stack img:first-child{margin-left:0}
+.all div{flex:1}.all b{display:block;font-size:15px}.all small{display:block;font-size:13px;color:var(--muted)}
+
+.hero h1{font-size:28px}
+.lead{position:relative}
+.feedsec{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 14px 16px;margin-top:14px}
+.feedsec h2{font-size:19px;font-weight:700;margin:0 4px}
+.feedsec .sub{font-size:14px;color:var(--muted);margin:3px 4px 14px}
+.seq{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;align-items:start}
+.seq .ar{color:#d38aa6;font-weight:700;text-align:center;margin-top:52px;font-size:14px}
+.seq figure{margin:0}
+.seq .im{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5}
+.seq img{width:100%;height:100%;object-fit:cover;display:block}
+.seq .lb{position:absolute;left:5px;right:5px;bottom:5px;background:#fff;border-radius:9px;padding:4px 4px;font-size:11px;font-weight:700;text-align:center;line-height:1.2;box-shadow:0 2px 8px #0000001a}
+.seq figcaption{text-align:center;font-size:13.5px;font-weight:700;margin-top:8px}
+.seqlink{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:600;font-size:14.5px;color:var(--fi)}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;min-height:58px}
+.row .i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.row b{flex:1;font-size:15.5px;font-weight:600}
+.lh{position:relative;background:#fff6e6;border-radius:22px;padding:18px 18px 18px;margin-top:24px}
+.lh small{font-size:12.5px;font-weight:700;letter-spacing:.8px;color:#b4682e}
+.lh b{display:block;font-size:17.5px;line-height:1.3;margin:6px 34px 6px 0}
+.lh span{display:block;font-size:14.5px;color:#5d5560;line-height:1.45}
+.spark{position:absolute;right:16px;top:14px;width:28px;height:28px}
+.spark path{stroke:#e39a63;stroke-width:2.2;stroke-linecap:round;fill:none}
+.cap span,.lh span,.lead{text-wrap:pretty}.seq .ar{font-size:18px}.gl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:16px;margin-top:14px;padding:10px 0}
+.gl div{text-align:center}.gl div+div{border-left:1px solid #f0e2e8}.gl b{display:block;font-size:16px}.gl small{font-size:12px;color:#7a6270}
+.ex{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;margin-top:10px;font-size:14px;font-weight:600;color:var(--fi)}
+.row .rt{flex:1}.row .rt b{display:block;font-size:15.5px;font-weight:600}.row .rt small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.also{margin-top:16px}.also>span{display:block;font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin:0 0 8px 4px}
+.also{display:grid;grid-template-columns:1fr 1fr;gap:8px}.also>span{grid-column:1/3}
+.ap{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.ap .i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}.ap b{font-size:14px;font-weight:600;line-height:1.2}
+.lhl{display:flex;align-items:center;gap:4px;margin-top:10px;font-weight:600;font-size:14.5px;color:#b4682e}
+.know{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 14px 4px;margin-top:14px}
+.know h3{font-size:19px;font-weight:700;margin:0 4px 6px}
+.kr{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 0}.kr+.kr{border-top:1px solid var(--line)}
+.kr .i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.kr>div{flex:1}.kr b{display:block;font-size:15.5px;font-weight:600}.kr small{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.also{margin-top:12px}.ap small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:1px}.ap b{display:block}.lh{margin-top:14px}
+.daily{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px 10px 10px;border-radius:16px;background:#eef6f0}
+.daily .i{flex:none;width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center}.daily .ic{width:18px;height:18px}
+.daily .dt{flex:1;font-size:14px;color:#3f4a44}.daily b{font-weight:700}
+</style></head><body>
+<div><div class="lab">Newborn · your base + new heads up</div>
+<style>
+.ph{background:#fbf7f3}.hd small{font-size:13px}
+.frp{border-radius:28px;overflow:hidden;margin-top:14px}.frp .frt{padding:20px 20px 4px}.frp .k{font-size:12.5px;font-weight:700;letter-spacing:.8px;color:#8f4a68}.frp h1{font-size:25px;line-height:1.15;margin:6px 0 6px;color:#2f2430}.frp .fld{font-size:14.5px;color:#6d6570;margin:0;line-height:1.4}
+.fsc{display:block;width:100%;height:190px;margin-top:10px}
+.ftb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 14px 0}.ftab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;border-radius:14px;font-size:14px;color:#4a3f48}.ftab svg{width:22px;height:22px;fill:none;stroke:#8f4a68;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ftab.on{background:#fff;font-weight:700}
+.fan{background:#fff;border-radius:18px;margin:12px 14px 14px;padding:16px}.fan b{display:block;font-size:18px;color:#2f2430}.fan p{margin:6px 0 10px;font-size:14.5px;color:#6d6570;line-height:1.4}.fan .flk{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:#8f4a68}.fan .flk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.frp.st-night .k{color:#e7b3cf}.frp.st-night h1{color:#f4eef6}.frp.st-night .fld{color:#c9c3d8}.frp.st-night .ftab{color:#e3dcec}.frp.st-night .ftab svg{stroke:#e7b3cf}.frp.st-night .ftab.on{background:#2c2f47}.frp.st-night .fan{background:#2c2f47}.frp.st-night .fan b{color:#f4eef6}.frp.st-night .fan p{color:#c9c3d8}.frp.st-night .fan .flk{color:#e7b3cf}
+.s3{font-size:21px;font-weight:800;margin:26px 2px 12px;color:#2f2430;line-height:1.2}
+.cd{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 1px 2px rgba(60,30,45,.05),0 4px 14px rgba(60,30,45,.05)}
+.strip{display:grid;grid-template-columns:1fr 12px 1fr 12px 1fr;align-items:center;gap:4px}.strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}.strip span{font-size:11px;color:#b98aa0;text-align:center}.strip figure{margin:0}.strip figcaption{text-align:center;font-size:13.5px;margin-top:6px;color:#3c2f38;font-weight:600}
+.rw{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #f1ebe8}.rw:first-child{border-top:0}.rw>div{flex:1}.rw b{display:block;font-size:16px;color:#2f2430}.rw small{display:block;font-size:14px;color:#7d7580;margin-top:1px}
+.ri{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}.ri svg{width:20px;height:20px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chev{width:16px;height:16px;fill:none;stroke:#9a7a8a;stroke-width:2.2;stroke-linecap:round;flex:none}
+.wlk{display:flex;align-items:center;justify-content:space-between;padding:12px 0 13px;border-bottom:1px solid #f1ebe8;font-size:16px;font-weight:700;color:#2f2430}
+.hu3{display:flex;align-items:center;background:#fcefe2;border-radius:22px;padding:16px 12px 16px 18px}.hu3 .tx{flex:1}.hu3 small{white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.7px;color:#a3601f}.hu3 b{display:block;font-size:19px;color:#2f2430;margin:4px 0}.hu3 span{display:block;font-size:13.5px;color:#5d5560;line-height:1.4}
+.hu3 img{width:80px;height:80px;flex:none;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent);mask-image:radial-gradient(closest-side,#000 65%,transparent)}
+</style><section class="ph" id="P">
+ <div class="bar"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="hd"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 3 days</small></div><span></span></div>
+ <div class="pills"><span class="pill on">Newborn</span><span class="pill">Milk feeds</span><span class="pill">Ready for solids</span><span class="pill">First</span></div>
+ <div class="frp st-day" style="background:#f6e8c9"><div class="frt"><div class="k">FEEDING ON REPEAT</div><h1>Day, night… what’s the difference?</h1><p class="fld">Little feeds, all day long. His day is probably looking nothing like yours.</p></div><svg class="fsc" viewBox="0 0 360 200" preserveAspectRatio="xMidYMax slice"><rect width="360" height="200" fill="#f6e8c9"/><circle cx="180" cy="62" r="34" fill="#edc479"/><line x1="228.0" y1="62.0" x2="238.0" y2="62.0" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><line x1="213.9546369200256" y1="95.92760869305756" x2="221.0285196116976" y2="102.99586050411122" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><line x1="180.0382236821152" y1="109.99998478072806" x2="180.04618694922252" y2="119.9999816100464" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><line x1="146.09944104863973" y1="95.98164361512474" x2="139.0368246004397" y2="103.06115270160906" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><line x1="132.0000608770781" y1="62.07644733999137" x2="122.0000735598027" y2="62.09237386915623" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><line x1="145.9913712387709" y1="28.126512287913116" x2="138.90624024684817" y2="21.069535681228352" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><line x1="179.8853290506105" y1="14.000136973389537" x2="179.86143926948768" y2="4.000165509512357" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><line x1="213.8463949924043" y1="27.964407658773595" x2="220.89772728248852" y2="20.873659254351423" stroke="#ddb06c" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="62" cy="52" rx="30" ry="10" fill="#fcf3e3"/><circle cx="52" cy="44" r="12" fill="#fcf3e3"/><ellipse cx="300" cy="40" rx="34" ry="10" fill="#fcf3e3"/><circle cx="294" cy="32" r="12" fill="#fcf3e3"/>
+<path d="M0 140 Q 70 104 150 136 T 360 120 V200 H0z" fill="#ecd6c6"/><path d="M0 160 Q 120 130 220 158 T 360 150 V200 H0z" fill="#f1e2cf"/>
+<polyline points="0,152.0 6,153.1 12,154.2 18,155.2 24,156.1 30,157.0 36,157.7 42,158.3 48,158.7 54,158.9 60,159.0 66,158.9 72,158.6 78,158.2 84,157.6 90,156.9 96,156.0 102,155.1 108,154.1 114,153.0 120,151.9 126,150.8 132,149.7 138,148.7 144,147.8 150,147.0 156,146.3 162,145.7 168,145.3 174,145.1 180,145.0 186,145.1 192,145.4 198,145.9 204,146.5 210,147.2 216,148.1 222,149.0 228,150.0 234,151.1 240,152.2 246,153.3 252,154.4 258,155.4 264,156.3 270,157.1 276,157.8 282,158.4 288,158.7 294,159.0 300,159.0 306,158.9 312,158.6 318,158.1 324,157.5 330,156.7 336,155.9 342,154.9 348,153.8 354,152.8 360,151.7" fill="none" stroke="#b9879d" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="24" cy="156.1" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="64" cy="159.0" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="104" cy="154.8" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="144" cy="147.8" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="184" cy="145.1" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="224" cy="149.3" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="264" cy="156.3" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="304" cy="158.9" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/><circle cx="340" cy="155.2" r="7" fill="#8f4a68" stroke="#f6e8c9" stroke-width="3"/>
+<text x="180" y="190" text-anchor="middle" font-family="Figtree" font-size="12.5" fill="#7d6a74">Little feeds, around the clock</text></svg>
+<div class="ftb"><div class="ftab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Day</div><div class="ftab"><svg viewBox="0 0 24 24"><path d="M4 18h16M7 21h10M7 15a5 5 0 0 1 10 0M12 4v5M9.5 6.5L12 9l2.5-2.5"/></svg>Evening</div><div class="ftab"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Night</div></div><div class="fan"><b>Hungry again? Already?!</b><p>Newborns feed often, usually 8–12 times a day, and not always evenly spaced.</p><div class="flk">What a day looks like<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div></div>
+ <h2 class="s3">Getting the hang of feeding.</h2>
+ <div class="cd"><div class="fh"><div><b>From hungry to milk-drunk.</b><small>Get to know what he’s telling you.</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ <div class="strip"><figure><img src="assets/feeding/cue-2.jpg" style="object-position:55% 30%"><figcaption>Hungry<small>Time to eat</small></figcaption></figure><span>→</span><figure><img src="assets/feeding/hold-crosscradle.jpg" style="object-position:55% 60%"><figcaption>Drinking<small>Milk going in</small></figcaption></figure><span>→</span><figure><img src="assets/feeding/full.jpg" style="object-position:40% 40%"><figcaption>Full<small>Ready to stop</small></figcaption></figure></div>
+ <div class="rws"><div class="rw"><span class="ri" style="background:#e7eef8"><svg viewBox="0 0 24 24"><path d="M8 4s3 4 3 6.5a3 3 0 0 1-6 0C5 8 8 4 8 4zM16 10s3 4 3 6.5a3 3 0 0 1-6 0c0-2.5 3-6.5 3-6.5z"/></svg></span><div><b>But is he getting enough?</b><small>6+ wet diapers a day, after day 5.</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div><div class="rw"><span class="ri" style="background:#fbe3ea"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><b>Not every feed goes to plan.</b><small>Fussy, sleepy, sore or spitting up?</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div></div>
+ <h2 class="s3">Making all those feeds happen.</h2>
+ <div class="cd"><div class="rw"><span class="ri" style="background:#fbe3ea"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8"/></svg></span><div><b>Pumping &amp; bottles</b><small>Make, store, serve, repeat.</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div><div class="rw"><span class="ri" style="background:#e7eef8"><svg viewBox="0 0 24 24"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/></svg></span><div><b>Vitamin D drops</b><small>Tiny drops, big job.</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>
+ <h2 class="s3">Oh, and your body’s changing too.</h2>
+ <div class="hu3"><div class="tx"><small>A LITTLE HEADS UP · THESE FIRST DAYS</small><b>Hello, new bra size.</b><span>Your milk may be coming in. Here’s what that full, firm feeling is all about.</span></div><img src="assets/feeding_new/hu-bra.png"></div>
+ <div class="nx"><div><small>Next · from about 6 weeks</small><b>Milk feeds</b><span>Shorter, quicker feeds are a good sign.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+<p class="nxf">Ages are typical. Every baby moves at their own pace.</p>
+<style>
+.fh{display:flex;align-items:flex-start;gap:8px;margin:2px 0 12px}.fh>div{flex:1}.fh b{display:block;font-size:17px;color:#2f2430;line-height:1.25}.fh small{display:block;font-size:14px;color:#7d7580;margin-top:2px}.fh .chev{margin-top:3px}
+.strip figcaption small{display:block;font-weight:400;font-size:12.5px;color:#8d8590;margin-top:1px}
+.rws{border-top:1px solid #f1ebe8;margin-top:14px}
+.s3{font-size:20px!important;margin:28px 4px 10px!important}
+.frp h1{font-size:23px!important;line-height:1.18!important}.frp .frt{padding:18px 18px 2px!important}.frp .k{font-size:12px!important}
+.fsc{height:168px!important;margin-top:8px!important}
+.ftab{padding:7px 0!important;font-size:13.5px!important}.fan{margin:10px 12px 12px!important;padding:14px!important}.fan b{font-size:17px!important}.fan p{font-size:14px!important}
+.rw b{font-size:15.5px!important}.rw small{font-size:13.5px!important}.ri{width:38px!important;height:38px!important}
+.hu3 b{font-size:18px!important}
+.nx{display:flex;align-items:center;gap:10px;border:1.5px dashed #dcb6c6;border-radius:20px;padding:14px 16px;margin-top:26px}.nx>div{flex:1}.nx small{display:block;font-size:12.5px;font-weight:700;color:#8f4a68}.nx b{display:block;font-size:17px;color:#2f2430;margin:2px 0}.nx span{font-size:13.5px;color:#7d7580}.nxf{text-align:center;font-size:12.5px;color:#8d8590;margin:10px 0 4px}</style></section></div></body></html>

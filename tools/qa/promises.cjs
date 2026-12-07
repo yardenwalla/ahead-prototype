@@ -116,7 +116,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   for (const feed of ['Breast milk', 'Formula', 'Both']) {
     const a = boot({ name: 'Ari', dob, feed, pronouns: 'he', id: 'c', joined: dob }, {}, {}, at(0, 10));
     const shown = m => MONTHS[m].notice.map(r => (r[5] && feed === 'Formula' ? r[5] : r).join(' ')).join(' ');
-    const perDay = (text(open(a, 'topic:Feeding')).match(/Feeds a day (\d+–\d+)/) || [])[1];
+    const ft = text(open(a, 'topic:Feeding')), perDay = (ft.match(/Feeds a day (\d+–\d+)/) || ft.match(/(\d+–\d+)\s*Feeds\b/) || [])[1];   // Dec 5: the new Newborn glance reads "8–12 · Feeds"
     check(perDay && digits(shown(0)).includes(perDay), `${feed}: Home’s newborn feed count is Feeding’s ${perDay} a day`);
     check(text(open(a, 'home')).includes(perDay), `${feed}: the newborn month card says ${perDay} a day too`);
     if (feed === 'Formula') check(!/low milk|days between poops|breastfed/i.test(shown(0) + shown(1)), 'Formula: Home has no breastfed-only lines');
@@ -180,6 +180,25 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   const t = text(open(a, 'chg:Childcare:d:card'));
   check(!/Only people you send it to/.test(t), 'The care card makes no privacy promise it can’t keep');
   check(/Anyone with the link can open it/.test(t), 'The care card says plainly who can open the link');
+}
+
+// 15. Dec 6 (feeding QA): "he’s had a sip" was turned into "{s’s} had", which reads "they’re had" for a they family.
+//     When "he’s" means "he has", the new feeding pages must use the have/has form ("they’ve had", "he’s had").
+{
+  const tpl = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/feed-v3-tpl.js'), 'utf8');
+  const bad = tpl.match(/\{[sS]’s\} (had|been|got)\b[^<]{0,30}/g) || [];
+  check(!bad.length, `New feeding pages use “they’ve” where “he’s” means “he has”: ${bad.join(' | ')}`);
+}
+
+// 16. Dec 6 (feeding QA): lines that change by how a family feeds (pumping-only clog advice, formula cluster feeding...)
+//     are swapped by their exact words. If a template's words change, the swap silently stops: check every one still matches.
+{
+  const fs = require('node:fs'), path = require('node:path');
+  const W = {}; new Function('window', fs.readFileSync(path.join(__dirname, '../../js/feed-v3-tpl.js'), 'utf8'))(W);
+  const js = fs.readFileSync(path.join(__dirname, '../../js/feed-v3.js'), 'utf8');
+  const swaps = [...js.matchAll(/\['([a-z0-9_]+)', \(\) => [^,]+, '([^']+)'/g)];
+  check(swaps.length >= 8, 'Feeding family swaps are found');
+  for (const [, id, from] of swaps) check((W.FV3_TPL[id] || '').replace(/\u00a0/g, ' ').includes(from), `Feeding swap still matches its page (${id}): ${from.slice(0, 50)}`);
 }
 
 console.log(`Promise checks: ${checks} passed`);

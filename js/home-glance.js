@@ -182,7 +182,7 @@
     0: { eyes: ['She sees you best up close', 'She focuses best about 8–12 inches away, just about the distance to your face during a feed.'],
       notice: [
         ['She wants to feed constantly', 'Eight to twelve feeds a day is typical, and long evening feeds are too.', 'Feeding', 'bottle', 'chg:Feeding:mock:nb_eve',
-          ['She wants to feed often', 'Six to ten bottles a day is typical, and hungrier days come and go.']],
+          ['She wants to feed often', 'Eight to twelve bottles a day is typical, and hungrier days come and go.']],
         ['Her poop keeps changing color', 'Black and sticky at first, then yellow and seedy by the end of week one.', 'Daily rhythm', 'diaper', 'chg:Daily rhythm:d:look:0:poop', ['Her poop keeps changing color', 'Black and sticky at first, then tan to yellow by the end of week one.']]] },
     // Months 1–11: the month card opens her month story, so these rows are the everyday things the story doesn't
     // cover, plus one line on how she sees now (vision isn't in the stories). Nothing here repeats a story screen.

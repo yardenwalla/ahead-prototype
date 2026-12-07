@@ -1,32 +1,14 @@
 [
   {
-    "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/infant-choking",
+    "url": "https://www.youtube.com/watch?v=ShaNuST_58A",
     "status": "unverified",
-    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
     "result": "unverified"
   },
   {
-    "url": "https://www.youtube.com/watch?v=VsUla1M7eHQ",
+    "url": "https://www.youtube.com/watch?v=pJCQf2Xxlrk",
     "status": "unverified",
-    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
-    "result": "unverified"
-  },
-  {
-    "url": "https://www.youtube.com/watch?v=qFPA-4A_8wY",
-    "status": "unverified",
-    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
-    "result": "unverified"
-  },
-  {
-    "url": "https://www.youtube.com/watch?v=uYQ_KNlcQwE",
-    "status": "unverified",
-    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
-    "result": "unverified"
-  },
-  {
-    "url": "https://www.youtube.com/watch?v=y--syZR0u1E",
-    "status": "unverified",
-    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
     "result": "unverified"
   }
 ]

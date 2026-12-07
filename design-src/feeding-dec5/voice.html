@@ -1,0 +1,163 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="merged.css"><link rel="stylesheet" href="explore.css">
+<style>
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-700-normal.woff2);font-weight:700}
+.say{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin-top:12px;position:relative}
+.say .me{width:34px;height:34px;border-radius:50%;background:var(--fi);color:#fff;display:grid;place-items:center;font-family:Nunito;font-weight:800;font-size:15px}
+.say .me i{color:#f1c9a5;font-style:normal}
+.say .bub{background:#fff;border-radius:4px 18px 18px 18px;padding:11px 14px;font-family:Nunito;font-weight:700;font-size:15.5px;line-height:1.42;color:#3a2f3a;box-shadow:0 2px 10px #a679821c}
+.say .bub em{font-style:normal;color:var(--fi)}
+.stage .say{margin:0;padding:12px 14px 14px;border-top:1px solid var(--line);background:#fdf8fa}
+.stage .say .bub{box-shadow:none;border:1px solid #f0e2e8}
+.start{position:absolute;display:flex;align-items:center;gap:6px}
+.start .n{width:30px;height:30px;border-radius:50%;background:var(--fi);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;box-shadow:0 0 0 7px #88486650,0 3px 10px #0003}
+.start .n.off{background:#fff;color:var(--fi);box-shadow:0 0 0 5px #ffffff70,0 3px 10px #0003}
+.start b{background:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--fi);box-shadow:0 2px 8px #0002}
+/* what I'd do */
+.wid{background:#fff;border:1px solid var(--line);border-radius:22px;padding:6px 16px 8px}
+.wid .w{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+.wid .w:first-child{border-top:0}
+.wid .w i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;margin-top:1px}
+.wid .w.do i{background:#e6f5ec;color:#2f7a55}.wid .w.skip i{background:#efebe6;color:#8a8590}.wid .w.calm i{background:#e7effc;color:#3e5f95}
+.wid .w b{display:block;font-size:15px;font-weight:600}.wid .w small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.wid .w.skip b{color:#6f6a74}
+/* heads up */
+.heads{background:linear-gradient(160deg,#fff7e8,#fffaf2);border:1px solid #f3e3c4;border-radius:22px;padding:14px 16px;margin-top:4px}
+.heads .hh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#8a6420;letter-spacing:.4px}
+.heads .hh svg{width:16px;height:16px;stroke:#8a6420;fill:none;stroke-width:2}
+.heads b{display:block;font-size:17px;margin:5px 0 4px}
+.heads p{margin:0;font-size:14.5px;line-height:1.45;color:#5d5560}
+.heads .go{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--fa)}
+.card .irow{padding:13px 16px}
+h2 small{font-size:13px;font-weight:500;color:var(--muted)}
+.signs2{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+.s2 img{aspect-ratio:1!important}
+.s2 b{font-size:12px!important;padding:6px 6px 8px!important;line-height:1.25!important}
+.s2 .cb{width:22px!important;height:22px!important;right:5px!important;top:5px!important}
+</style></head><body>
+
+<!-- ============ NEWBORN ============ -->
+<section class="scr" id="V1">
+ <div class="top"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2a38" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 3 days</small></div><span></span></div>
+ <div class="pills"><span class="pill on">Newborn</span><span class="pill">Milk feeds</span><span class="pill">Ready for solids</span><span class="pill">First</span></div>
+ <div class="hero">
+  <div class="cap">Newborn · 0–6 weeks</div>
+  <h1>Feeding all the time? That's normal</h1>
+  <p class="lead">Here's the one thing that explains it.</p>
+  <div class="stage">
+   <div class="tummy" style="height:206px">
+    <svg viewBox="0 0 350 206">
+     <circle cx="175" cy="92" r="78" fill="none" stroke="#ecd3dc" stroke-width="2" stroke-dasharray="5 6"/>
+     <text x="258" y="36" font-family="Figtree" font-size="11.5" font-weight="600" fill="#b893a3">Month 1</text>
+     <circle cx="175" cy="92" r="52" fill="none" stroke="#ecd3dc" stroke-width="2" stroke-dasharray="5 6"/>
+     <text x="224" y="50" font-family="Figtree" font-size="11.5" font-weight="600" fill="#b893a3">Week 1</text>
+     <defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#f6c9d7"/><stop offset="1" stop-color="#d98aa5"/></radialGradient></defs>
+     <circle cx="175" cy="92" r="34" fill="url(#g)"/><circle cx="164" cy="81" r="8" fill="#fff" opacity=".45"/>
+     <text x="175" y="190" text-anchor="middle" font-family="Figtree" font-size="17" font-weight="700" fill="#2e2a38">His tummy, day 3</text>
+    </svg>
+   </div>
+   <div class="slider" style="padding-top:6px">
+    <div class="track"><span class="fill" style="width:33%"></span><span class="tick" style="left:0"></span><span class="tick" style="left:66%"></span><span class="tick" style="left:100%"></span><span class="knob" style="left:33%"></span></div>
+    <div class="ticks"><span>Day 1</span><span class="on">Day 3</span><span>Week 1</span><span>Month 1</span></div>
+   </div>
+   <div class="say"><span class="me">a<i>.</i></span><div class="bub">About the size of a walnut. It empties fast, so he's <em>hungry again in 2–3 hours</em>. It's not your milk. It's his size.</div></div>
+  </div>
+ </div>
+ <h2>What I'd do this week</h2>
+ <div class="wid">
+  <div class="w do"><i>✓</i><div><b>Feed when he roots, not by the clock</b><small>Hands to mouth, turning toward you. Crying is a late sign.</small></div></div>
+  <div class="w do"><i>✓</i><div><b>Count wet diapers, not ounces</b><small>By day 6, about 6 a day means he's getting enough.</small></div></div>
+  <div class="w skip"><i>–</i><div><b>Don't time every minute on each side</b><small>Let him finish the first side. His cues matter more.</small></div></div>
+ </div>
+ <h2>Heads up</h2>
+ <div class="heads"><div class="hh"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>IN ABOUT 2 WEEKS</div><b>A hungry stretch is coming</b><p>Around 2–3 weeks, many babies feed almost nonstop for a day or two. It's a growth spurt, not low milk. It passes.</p><span class="go">What helps ›</span></div>
+ <h2>Look it up</h2>
+ <div class="card">
+  <div class="irow"><span class="ic" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M4 12c2.5-3.5 5.5-5 8-5s5.5 1.5 8 5c-2.5 3.5-5.5 5-8 5s-5.5-1.5-8-5z"/></svg></span><div><b>A good latch</b><small>What it looks and feels like</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div><b>Evenings and nights</b><small>Cluster feeding, and waking to feed</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>Tough feed?</b><small>Sleepy, fussy, sore, spit-up</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ </div>
+</section>
+
+<!-- ============ READY FOR SOLIDS ============ -->
+<section class="scr" id="V2">
+ <div class="top"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2a38" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 5 months</small></div><span></span></div>
+ <div class="pills" style="margin-left:-110px"><span class="pill">Newborn</span><span class="pill">Milk feeds</span><span class="pill on">Ready for solids</span><span class="pill">First foods</span></div>
+ <div class="hero">
+  <div class="cap">Ready for solids · 4–6 months</div>
+  <h1>Let's get his first meal ready</h1>
+  <p class="lead">Three stops around the table. Start with his seat.</p>
+  <div class="stage">
+   <div class="scene"><img src="assets/feeding/fl-ready.jpg">
+    <span class="start" style="left:70%;top:66%"><span class="n">1</span></span>
+    <span class="start" style="left:58%;top:80%"><b>Start here ↑</b></span>
+    <span class="start" style="left:56%;top:46%"><span class="n off">2</span></span>
+    <span class="start" style="left:30%;top:76%"><span class="n off">3</span></span>
+   </div>
+   <div class="say"><span class="me">a<i>.</i></span><div class="bub"><em>1 · His seat.</em> Get this right before any food: sitting upright, strapped in, feet resting on something. A wobbly baby can't focus on eating.</div></div>
+  </div>
+ </div>
+ <h2>Spotted any of these yet?</h2>
+ <div class="hands-on" style="margin-top:0">
+  <div class="signs2">
+   <div class="s2 on"><img src="assets/feeding/sign-sits.jpg" style="object-position:50% 20%"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Sits with support</b></div>
+   <div class="s2 on"><img src="assets/feeding/sign-head.jpg"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Holds his head steady</b></div>
+   <div class="s2"><img src="assets/feeding/sign-interest.jpg"><span class="cb"></span><b>Reaches for your food</b></div>
+   <div class="s2"><img src="assets/feeding/sign-spoon.jpg"><span class="cb"></span><b>Opens for a spoon</b></div>
+  </div>
+  <div class="say" style="margin-top:12px"><span class="me">a<i>.</i></span><div class="bub">Two down. Most babies show all four around 6 months, so <em>no need to rush</em>.</div></div>
+ </div>
+ <h2>What I'd do</h2>
+ <div class="wid">
+  <div class="w do"><i>✓</i><div><b>Start with iron</b><small>Iron oats or mashed lentils. His stores from birth run low around now.</small></div></div>
+  <div class="w do"><i>✓</i><div><b>Pick a calm morning</b><small>An hour after milk. Not starving, not stuffed.</small></div></div>
+  <div class="w skip"><i>–</i><div><b>Skip the baby food maker and pouches</b><small>A fork and your blender do the same job.</small></div></div>
+ </div>
+ <h2>Heads up</h2>
+ <div class="heads"><div class="hh"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>AT THE FIRST MEALS</div><b>His first gag will scare you</b><p>It's loud, his face goes red, and it's completely normal. Choking is the silent one. Learn the difference now, while it's calm.</p><span class="go">See the difference ›</span></div>
+ <h2>Look it up</h2>
+ <div class="card">
+  <div class="irow"><span class="ic" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M12 4l1.8 4.6L18 10l-4.2 1.4L12 16l-1.8-4.6L6 10l4.2-1.4z"/></svg></span><div><b>Allergens</b><small>Which, when, and how</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="8"/></svg></span><div><b>Foods to wait on</b><small>Honey, cow's milk to drink, and more</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ </div>
+</section>
+
+<!-- ============ FIRST FOODS ============ -->
+<section class="scr" id="V3">
+ <div class="top"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>
+ <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="#2e2a38" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 7 months</small></div><span></span></div>
+ <div class="pills" style="margin-left:-180px"><span class="pill">Milk feeds</span><span class="pill">Ready for solids</span><span class="pill on">First foods</span><span class="pill">Meals</span></div>
+ <div class="hero">
+  <div class="cap">First foods · 6–9 months</div>
+  <h1>Cut it for his hands, not his age</h1>
+  <p class="lead">Pick a food and slide ahead to see how it changes.</p>
+  <div class="fchips"><span class="on">Avocado</span><span>Banana</span><span>Chicken</span><span>Carrot</span></div>
+  <div class="stage">
+   <div class="morphpic"><img src="assets/feeding/opt-avocado.jpg"><span class="age">Leo now · 7 months</span></div>
+   <div class="slider" style="border-top:0">
+    <div class="track"><span class="fill" style="width:33%"></span><span class="tick" style="left:0"></span><span class="tick" style="left:66%"></span><span class="tick" style="left:100%"></span><span class="knob" style="left:33%"></span></div>
+    <div class="ticks"><span>6 mo</span><span class="on">7 mo</span><span>9 mo</span><span>12 mo</span></div>
+   </div>
+   <div class="say"><span class="me">a<i>.</i></span><div class="bub">He grabs with his whole fist right now, so give him something that <em>sticks out of it</em>. Spears as long as your finger are perfect.</div></div>
+  </div>
+ </div>
+ <h2>What I'd do</h2>
+ <div class="wid">
+  <div class="w do"><i>✓</i><div><b>One new food at a time</b><small>Next to foods he already knows.</small></div></div>
+  <div class="w do"><i>✓</i><div><b>Keep peanut and egg going</b><small>A few times a week, once he's had them.</small></div></div>
+  <div class="w calm"><i>~</i><div><b>Don't worry if he refuses</b><small>It can take 8–10 tries. Keep it on the tray, no pressure.</small></div></div>
+ </div>
+ <h2>Heads up</h2>
+ <div class="heads"><div class="hh"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>AROUND 8–9 MONTHS</div><b>He'll start pinching</b><p>When he picks up a pea with two fingers, it's time for smaller pieces. Slide ahead to 9 months to see them.</p></div>
+ <h2>Look it up</h2>
+ <div class="card">
+  <div class="irow"><span class="ic" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><div><b>All 60 foods</b><small>How to serve each one at his age</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t2)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 15c1-1.2 2-1.5 3-1.5s2 .3 3 1.5"/></svg></span><div><b>Gagging or choking?</b><small>How to tell, and first aid</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="irow"><span class="ic" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>Tough meal?</b><small>Refusing food, a rash, and more</small></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+ </div>
+</section>
+<script>const id=location.hash.slice(1)||'V1';document.getElementById(id).classList.add('on');</script>
+</body></html>

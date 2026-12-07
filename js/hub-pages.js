@@ -295,7 +295,7 @@
   /* The baby's name in place of "baby" wherever the sentence is about this baby.
      Sentences about babies in general ("Every baby moves at their own pace") stay as they are. */
   const GENERAL = /\b(every|each|any|most|many|some|all|young|newborn) bab(y|ies)\b|\bbabies\b|\bmy baby\b/i;
-  const BEFORE_ADJ = /\b(a|the|brand-new|young|nursing|calm|content|sleepy|crying|swaddled|healthy|premature|newborn|fussy|hungry|new)\s+$/i;
+  const BEFORE_ADJ = /\b(a|the|brand-new|young|nursing|calm|content|sleepy|sleeping|well-fed|milk-drunk|crying|swaddled|healthy|premature|newborn|fussy|hungry|new)\s+$/i;
   const NOUNS = /^\s*(mirror|book|books|block|blocks|spoon|ball|rattle|crinkle|fabric|flap|toy|toys|nail|clippers|picture|board|photo|gate|monitor|carrier|tub|wipes|food|foods|oatmeal|sunscreen|toothbrush|bath|bottle|lotion|oil|shampoo|gym|bouncer|walker|sling|wrap|seat|acne|powder|cereal|teeth|steps|talk|sign|signs|proofing|proof|care|led|shower)\b/i;
   function nameOnly(text, nm) {
     return text.split(/(?<=[.!?])\s+/).map(sentence => GENERAL.test(sentence) ? sentence : sentence.replace(/\b(your )?([Bb])aby(’s|'s)?\b(?![-‑])/g, (m, your, B, poss, off, str) => {

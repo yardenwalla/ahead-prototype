@@ -1,0 +1,39 @@
+/* Feeding v3: hand-written glue for the generated css/feed-v3.css (state switching, app fit).
+   Mock classes carry an "x-" prefix (see tools/feeding-v3/gen.py). */
+#main .fv3-nbhome .x-sn g,#main .fv3-nbhome .x-an6{display:none}
+#main .fv3-nbhome[data-tod=day] .x-sn g[data-s=day],#main .fv3-nbhome[data-tod=eve] .x-sn g[data-s=eve],#main .fv3-nbhome[data-tod=night] .x-sn g[data-s=night]{display:inline}
+#main .fv3-nbhome[data-tod=day] .x-an6[data-s=day],#main .fv3-nbhome[data-tod=eve] .x-an6[data-s=eve],#main .fv3-nbhome[data-tod=night] .x-an6[data-s=night]{display:block}
+#main .fv3-nbhome .x-tp6{transition:background .3s}
+#main .fv3-nbhome .x-tp6:first-child{margin-top:4px}
+#main .fv3-nbhome .x-hu5>div{min-width:0}
+/* Walkthroughs: every step's card side by side; swipe or tap a pill. The next card peeks at the right. */
+#main .fv3 .x-deck{display:flex;gap:10px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#main .fv3 .x-deck::-webkit-scrollbar{display:none}
+#main .fv3 .x-deck>.x-dk,#main .fv3 .x-deck>.x-dk+.x-dk{position:static;flex:none;width:calc(100% - 14px);scroll-snap-align:start;overflow:visible}
+#main .fv3 .x-jump [data-jump],#main .fv3 [data-seg]{cursor:pointer}
+/* Sentence pickers: a native menu laid over the chip. */
+#main .fv3 .x-ch{position:relative}
+#main .fv3 .x-ch select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+#main .fv3 .x-deck{transition:height .25s ease}
+#main .fv3 .fv3-who{font-size:12.5px;font-weight:700;letter-spacing:.8px;color:#a04a6a;text-transform:uppercase;margin-bottom:6px}
+/* How much milk: with the pickers gone, the answer sits straight on the pink card (no card inside a card). */
+#main .fv3-amount_f .x-res2,#main .fv3-amount_b .x-res2,#main .fv3-amount_b_combo .x-res2{background:none;box-shadow:none;border:0;padding:4px 2px 2px;margin:0}
+/* How much milk: how it changes as he grows (a picture, not buttons) */
+#main .fv3 .fv3-grow{margin-top:14px;padding-top:12px;border-top:1px solid rgba(136,72,102,.15)}
+#main .fv3 .fv3-grow-t{font-size:12.5px;color:#6c6875;margin-bottom:8px}
+#main .fv3 .fv3-grow-b{display:flex;align-items:flex-end;gap:10px;height:92px}
+#main .fv3 .fv3-grow-b>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+#main .fv3 .fv3-grow-b b{font-size:13px;font-weight:700;color:#8a8290}
+#main .fv3 .fv3-grow-b i{display:block;width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:#f2c9d8}
+#main .fv3 .fv3-grow-b span{font-size:12px;color:#8a8290;white-space:nowrap}
+#main .fv3 .fv3-grow-b .on b,#main .fv3 .fv3-grow-b .on span{color:#8f2f5a}
+#main .fv3 .fv3-grow-b .on i{background:#8f2f5a}
+#main .fv3 .fv3-grow-b .on span{font-weight:700}
+/* Narrow phones (320–374px): rows with a photo let their chip wrap, and walkthrough pills scroll sideways */
+#main .fv3 .x-si>div{min-width:0}
+#main .fv3 .x-si .x-chip{white-space:normal}
+@media (max-width:374px){
+  #main .fv3 .x-jump{overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  #main .fv3 .x-jump::-webkit-scrollbar{display:none}
+  #main .fv3 .x-jump span{flex:1 0 auto;padding:8px 12px}
+}
