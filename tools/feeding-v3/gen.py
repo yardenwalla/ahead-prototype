@@ -319,10 +319,16 @@ SUBPAGES = [
     subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples between feeds.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html'),
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html'), subpage('tq7', 'tq7.html'),
-    subpage('stage_n0', 'stage_n0.html', {'Hand-express a few drops.': 'handdeck'}, chev=('Hand-express a few drops.',)), subpage('milk_nurse', 'milk_nurse.html', {'Soften before he latches.': 'handdeck'}, chev=('Soften before he latches.',)), subpage('milk_pump', 'milk_pump.html'),
+    # Dec 7 (Yarden): each stage says what the milk is doing for him, not just how it looks.
+    subpage('stage_n0', 'stage_n0.html', {'Hand-express a few drops.': 'handdeck'}, chev=('Hand-express a few drops.',),
+        fixes={'before': [('This first milk is called colostrum. It comes in tiny amounts, but packs a lot of nutrition into every drop.',
+                            'This first milk, colostrum, comes in tiny amounts. Every drop is packed with antibodies to protect him.')]}),
+    subpage('milk_nurse', 'milk_nurse.html', {'Soften before he latches.': 'handdeck'}, chev=('Soften before he latches.',), fixes={'before': [('Your milk is getting thinner and whiter, and there’s more of it.', 'There’s more of it now, with extra fat and sugar for growing.')]}),
+    subpage('milk_pump', 'milk_pump.html', fixes={'before': [('Your milk is getting thinner and whiter, and there’s more of it.', 'There’s more of it now, with extra fat and sugar for growing.')]}),
     subpage('stage_n2', 'stage_n2.html', fixes={'before': [  # Yarden, Dec 5: "Settling into a rhythm." is the Milk feeds line
         ('Settling into a rhythm.', 'From golden to creamy white.'),
-        ('Your milk is changing color, and that very full feeling may be easing.', 'And that very full feeling may be easing.')]}), subpage('stage_n3', 'stage_n3.html'),
+        ('Your milk is changing color, and that very full feeling may be easing.', 'It’s becoming mature milk, still full of antibodies. That very full feeling may be easing.')]}),
+    subpage('stage_n3', 'stage_n3.html', src_fixes=[('<div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span><div><b>Suddenly hungry all over again?</b><span>A few extra-hungry days can happen as he grows.</span></div></div>', '<div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span><div><b>Suddenly hungry all over again?</b><span>A few extra-hungry days can happen as he grows.</span></div></div><div class="r3"><span class="i" style="background:var(--t4)"><svg viewBox="0 0 24 24"><path d="M12 3C16 9 19 12 19 16a7 7 0 0 1-14 0c0-4 3-7 7-13z"/></svg></span><div><b>It gets creamier as he drinks.</b><span>Let him finish one side before switching.</span></div></div><div class="r3"><span class="i" style="background:var(--t5)"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><div><b>Sick baby? Your milk steps up.</b><span>It sends extra germ fighters his way.</span></div></div>')]),
     subpage('milk_formula', 'milk_formula.html'), subpage('stage_f1', 'stage_f1.html'), subpage('stage_f2', 'stage_f2.html'),
     subpage('vitd', 'vitd.html', fixes={'before': [('Check your bottle.', 'Check the label.')]}),
     # Formula families: AAP says babies drinking less than about 32 oz of formula a day need 400 IU too (every newborn).
@@ -334,11 +340,11 @@ SUBPAGES = [
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
-    subpage('bhub5_formula', 'bhub5_formula.html', {'Know how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
+    subpage('bhub5_formula', 'bhub5_formula.html', {'Check how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'},
         # QA Dec 7: formula parents look here for "how much do I put in the bottle?" (Yarden asked to see it)
         src_fixes=[('<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>',
-                    '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>Know how much to make.</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
+                    '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>Check how much to make.</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
                     '<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>')]),
     subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Store it, warm it': 'store',
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),

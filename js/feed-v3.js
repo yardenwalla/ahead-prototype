@@ -35,6 +35,7 @@
     ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',
       '<b>Keep pumping 8–12 times a day.</b><span>Your supply follows how often you pump.</span>'],
     ['stage_n2', () => pumpOnly(), 'Pain all feed long', 'Pain all session long'],
+    ['stage_n3', () => pumpOnly(), '<b>It gets creamier as {s} {drink|drinks}.</b><span>Let {o} finish one side before switching.</span>', '<b>It gets creamier near the end.</b><span>Pump until the flow slows to get it all.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
