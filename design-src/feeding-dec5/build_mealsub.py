@@ -28,10 +28,8 @@ grid=('<div class="cmpc"><div class="tb4"><span>Breakfast</span><span>Lunch</spa
   +''.join(f'<div><img src="{F}{p}.jpg"><b>{n}</b><span>{t}</span></div>' for p,n,t in REC)+'</div>'
   +'<a class="mlk" style="margin-top:14px">See all 20 recipes'+CV+'</a></div>')
 plate=('<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:16px"><h2 style="margin:0 0 4px">No recipe? No problem.</h2>'
-  '<p style="margin:0 0 14px;font-size:14px;color:#6d6570">A little of each goes a long way.</p><div class="pt3">'
-  +f'<div><img src="{F}iron-meat.jpg"><b>Iron-rich</b><span>Meat or beans</span></div>'
-  +f'<div><img src="{F}ing-broccoli.jpg"><b>Fruit or veg</b><span>Soft and ripe</span></div>'
-  +f'<div><img src="{F}ing-pasta.jpg"><b>Grains</b><span>Pasta, rice, toast</span></div></div></div></div>')
+  '<p style="margin:0 0 14px;font-size:14px;color:#6d6570">A little of each goes a long way.</p><img src="'+A+'ml-plate.jpg" style="width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:16px;display:block"><div class="pt3" style="margin-top:12px">'
+  +'<div><b>Iron-rich</b><span>Meat or beans</span></div><div><b>Fruit or veg</b><span>Soft and ripe</span></div><div><b>Grains</b><span>Pasta, rice, toast</span></div></div></div></div>')
 mpage('ml_ideas.html','Meal ideas','What’s for dinner?','Easy family meals that work for him, too.',
   grid+plate
   +rows('Before it hits his plate.',[
@@ -62,7 +60,7 @@ for k,(lab,p,steps,cb,cs) in enumerate(SKL):
         ('hand','Wanting the spoon?','Give him one of his own.'),
         ('drop','Food everywhere?','Wipe up at the end, not after every bite.'),
         ('heart','Getting frustrated?','Offer a little help, then let him try again.')])
-      +gtk('GOOD TO KNOW','He may eat a little less for now.','Feeding himself is hard work. Mixing his bites and yours is fine.'))
+      +gtk('GOOD TO KNOW','He may eat a little less for now.','Feeding himself is hard work. It’s fine to help with a few spoonfuls.'))
 
 # ---------- THROWING FOOD
 def ins(h):
@@ -80,8 +78,14 @@ mpage('ml_throw.html','Throwing food','Food on the floor again?','He’s discove
   +gtk('A LITTLE TRICK','A little less cleanup.','Put a wipeable mat or an old towel under his chair.',False))
 
 # ---------- ALL MILK
+HEAD_S+='<style>.mt{display:flex;gap:6px;flex-wrap:nowrap;margin-top:8px}.mt span{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#fff;flex:none}.mt span.b{background:#8f2f5a}.mt span.f{background:#f1dfe6}.mt span.s{background:#fdeedd}.mt svg{width:20px;height:20px;fill:none;stroke:#8f2f5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mt span.b svg{stroke:#fff}.mt span.f svg{stroke:#c99aac}.mtr{padding:12px 0}.mtr+.mtr{border-top:1px solid rgba(143,47,90,.14)}.mtr b{display:block;font-size:15.5px;color:#2a2430}.mtr em{display:block;font-style:normal;font-size:13.5px;color:#6d6570;margin-top:1px}</style>'
+def mt(seq): return '<div class="mt">'+''.join(f'<span class="{c if c!="m" else ""}"><svg viewBox="0 0 24 24">{ICON["bottle"] if c=="m" else ICON["bowl"] if c in "bf" else ICON["apple"]}</svg></span>' for c in seq)+'</div>'
+ICON['apple']='<circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/>'
+mcard=('<div class="cmpc"><h2 style="margin:0 0 4px;font-size:18px">Spot the difference.</h2><p style="margin:0 0 4px;font-size:14px;color:#6d6570">Same baby, same day. Just less milk.</p>'
+  +'<div class="mtr"><b>Lots of milk</b><em>Full from bottles, so he picks at meals.</em>'+mt('mmfmmfmm')+'</div>'
+  +'<div class="mtr"><b>Room for meals</b><em>Milk at wake-ups and bedtime. Hungry for food.</em>'+mt('mbmbsbm')+'</div></div>')
 mpage('ml_milk.html','Milk and meals','All milk, no meals?','A lot of milk can leave little room for food.',
-  rows('Let’s make room for meals.',[
+  mcard+rows('Let’s make room for meals.',[
     ('clock','Offer meals first.','Then milk after, or between meals.'),
     ('cup','Serve water with meals.','A few sips from his cup, instead of milk.'),
     ('bottle','Keep milk to about 24 oz.','More than that can fill him up.')])
@@ -133,10 +137,14 @@ mpage('ml_day.html','His day','Three meals? When?!','His naps can help you find 
 # ---------- ALMOST ONE
 ST=[('ml-sip.jpg','Now','Get comfy with a cup.','Water, breast milk or formula, in an open or straw cup.'),
     ('ing-milk.jpg','At 12 months','Switch to whole milk.','16–24 oz a day, from a cup. Formula can stop.'),
-    ('bottle-cup.jpg','12–18 months','Bye-bye, bottles.','One at a time. The bedtime bottle usually goes last.')]
+    ('bottle-cup.jpg','12–18 months','Bye-bye, bottles.','Swap them for a cup, one at a time.')]
 stp=('<div class="cmpc">'+''.join(f'<div class="cue"><img src="{(A if p.startswith("ml") else F)}{p}"><div><small>{k}</small><b>{t}</b><span>{l}</span></div></div>' for p,k,t,l in ST)+'</div>')
 mpage('ml_one.html','Turning one','Already?!','Remember those tiny feeds? Look at him now.',
   stp
+  +rows('Which bottle goes first?',[
+    ('cup','Start with a daytime bottle.','Offer that milk in a cup at the table instead.'),
+    ('clock','Swap the next one a week later.','One at a time is easier on you both.'),
+    ('heart','Save bedtime for last.','It’s his comfort bottle. Extra cuddles help.')])
   +STRIP.format('No bottles in bed. Milk sitting on new teeth can cause cavities.')
   +gtk('GOOD TO KNOW','Nursing? No need to stop.','Keep going for as long as you both want.'))
 
