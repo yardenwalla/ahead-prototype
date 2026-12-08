@@ -454,9 +454,9 @@ MILKFEEDS = [
 RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'rd:{i}'})]) for i in range(3)] + [
     subpage('setup', 'setup.html', raw=('.gtk',)),
     *[subpage(f'ways_{i}', f'ways_{i}.html', marks=[('.fch > span', {'data-tab': 'ways:{i}'}), ('.lkr', {'data-go': 'foodlist'})]) for i in range(6)],
-    *[subpage(f'al_{k}', f, marks=[('.alg > figure', {'data-tab': 'al:{i}'}), ('.lkr', {'data-go': 'foodlist'})]) for k, f in
-      [('peanut', 'allergens.html'), ('egg', 'allergens_egg.html'), ('dairy', 'allergens_dairy.html'), ('wheat', 'allergens_wheat.html'), ('soy', 'allergens_soy.html'),
-       ('fish', 'allergens_fish.html'), ('shellfish', 'allergens_shellfish.html'), ('sesame', 'allergens_sesame.html'), ('treenuts', 'allergens_treenuts.html')]],
+    # Allergens: rfs_allergens2 (first-foods-brief, Dec 7), one template per allergen; "Peek ahead" opens that food in the food guide.
+    *[subpage(f'al_{k}', f'rfs_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'al:{i}'}), ('.lkr', {'data-go': 'srv' + food})]) for k, food in
+      [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
     subpage('waiton', 'waiton.html', marks=[('.lkr', {'data-go': 'foodlist'})]), subpage('gag', 'gag.html'),
     subpage('rfsmilk_f', 'milk.html', marks=[('.amt', {'data-go': 'amount'})]), subpage('rfsmilk_n', 'milk_n.html', marks=[('.amt', {'data-go': 'mfglance'})]),
     subpage('vdi_b', 'vitd_iron.html'), subpage('vdi_c', 'vitd_iron_combo.html'), subpage('vdi_f', 'vitd_iron_f.html'),

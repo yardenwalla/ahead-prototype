@@ -31,7 +31,9 @@
     // Ready for solids (Dec 7)
     rfsready: 'v3:rfsready', rfssetup: 'v3:rfssetup', rfsways: 'v3:rfsways', rfsallergens: 'v3:rfsallergens', rfswaiton: 'v3:rfswaiton', rfsgag: 'v3:rfsgag',
     rfsmilk: 'v3:rfsmilk', vdi: 'v3:vdi', next3: 'dirD:3',
-    foodlist: '!chg:Feeding:d:tray',  // the food guide from the older First foods pages, until First foods is rebuilt
+    // Food guide: today's food library, kept with updated copy (first-foods-brief, Dec 7)
+    foodlist: '!chg:Feeding:mock:serve',
+    ...Object.fromEntries(['nutbutter', 'egg', 'yogurt', 'pasta', 'tofu', 'salmon', 'shrimp', 'hummus'].map(f => ['srv' + f, '!chg:Feeding:mock:serve-' + f])),
     // Rows that depend on how the family feeds (see mfHome)
     mfglance: () => nurse() ? 'v3:weight' : 'v3:amount',
     mfa: () => feed() === 'Formula' ? 'v3:packf' : feed() === 'Both' ? 'v3:bottles' : pumpOnly() ? 'v3:bottles' : 'v3:firstbottle',
@@ -123,7 +125,8 @@
     exday: 'exday', cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => nurse() ? 'tq1' : 'tq1_b', bottlerefuse: 'tq3', weight: 'tq4', topup: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
-    vitd: () => feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
+    // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
+    vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
     milk: () => MILK()[pick.milk != null ? pick.milk : milkStage()],
     enough: 'enough2', store: 'store', bottlekeep: 'store_f', size: 'size',
@@ -390,13 +393,14 @@
   const signDob = () => { try { return (typeof profile !== 'undefined' && profile && profile.dob) || ''; } catch (e) { return ''; } };
   const signsGet = () => { try { const v = JSON.parse(localStorage.getItem(SIGN_KEY) || '{}'); return v.dob === signDob() ? v.on || [] : []; } catch (e) { return []; } };
   const signsSet = on => { try { localStorage.setItem(SIGN_KEY, JSON.stringify({ dob: signDob(), on })); } catch (e) {} };
-  const signsText = n => [['Which signs do you see?', 'Tap the ones you’ve noticed. Look for all three together, around 6 months.'],
-    ['1 of 3 signs. A good start.', 'Look for all three together, around 6 months.'],
-    ['2 of 3 signs. Getting close!', 'Look for all three together, around 6 months.'],
-    ['All 3 signs. First foods are close.', 'Most babies start around 6 months. Younger? Check with {p} pediatrician first.']][n];
+  // Yarden's copy (Dec 8)
+  const signsText = n => [['Which signs do you see?', 'Look for all three together, around 6 months.'],
+    ['Look at {o} go!', 'Look for all three together, around 6 months.'],
+    ['Getting close!', 'Look for all three together, around 6 months.'],
+    ['{P} first bite is just around the corner.', 'Look for all three together, around 6 months.']][n];
   window.__fv3Sign = (el) => { const on = signsGet(), i = +el.dataset.sign, k = on.indexOf(i); if (k >= 0) on.splice(k, 1); else on.push(i); signsSet(on);
     const w = el.closest('.fv3-rfshome'); w.querySelectorAll('[data-sign]').forEach(f => { const y = on.includes(+f.dataset.sign); f.classList.toggle('x-on', y); f.setAttribute('aria-pressed', y); });
-    const [b, sp0] = signsText(on.length), sp = days() >= 213 ? 'Most start around 6 months. Bring your feeding questions to the checkup.' : sp0; w.querySelector('[data-slot="signs"]').textContent = b; w.querySelector('[data-slot="signs-s"]').textContent = (window.__hub && __hub.F ? __hub.F(sp) : sp); };
+    const [b, sp0] = signsText(on.length), sp = days() >= 213 ? 'Most start around 6 months. Bring your feeding questions to the checkup.' : sp0; w.querySelector('[data-slot="signs"]').textContent = F(b); w.querySelector('[data-slot="signs-s"]').textContent = (window.__hub && __hub.F ? __hub.F(sp) : sp); };
   // Still getting ready past 7 months: most babies have started by now, so point to the pediatrician (kept from the older page).
   function rfsHome() { const on = signsGet(), t = signsText(on.length), b = t[0], sp = days() >= 213 ? 'Most start around 6 months. Bring your feeding questions to the checkup.' : t[1];
     // Filled by text, not slots, so the page reads right wherever it's rendered.
@@ -405,6 +409,8 @@
       f.setAttribute('aria-label', f.textContent.trim()); f.setAttribute('onclick', '__fv3Sign(this)'); f.setAttribute('onkeydown', kb); })).replace('SIGNS_B', F(b)).replace('SIGNS_S', F(sp))}</div>`;
   }
   window.FV3 = { nbHome, mfHome, rfsHome, render, GO, subPage, PICK };
+  // Search: Vitamin D & iron can be found by name (no row on the Milk feeds or Ready for solids main pages, by design)
+  try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:vdi', 'Feeding', 'Vitamin D & iron drops', 'Who needs them, and from when', 8191, 0]); } catch (e) {}
 
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
   const base = window.changesRoute;

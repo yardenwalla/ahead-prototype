@@ -457,18 +457,13 @@
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alg .x-on figcaption{color:#8f2f5a}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-als{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-als h3{margin:0 0 4px;font-size:17px;color:#2a2430}
-#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alr{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #f3ecef}
-#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alr:last-of-type{border:0}
-#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alr img{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none}
-#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alr b{display:block;font-size:15px;color:#2a2430}
-#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alr span{display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-als .x-lkr{margin-top:4px}
-#main :is(.fv3-al_dairy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_treenuts) .x-altip{display:flex;gap:10px;align-items:flex-start;background:#e9f0fb;border-radius:12px;padding:10px 12px;margin:6px 0 4px}
-#main :is(.fv3-al_dairy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_treenuts) .x-altip svg{width:18px;height:18px;flex:none;stroke:#3b5a92;fill:none;stroke-width:2;margin-top:2px}
-#main :is(.fv3-al_dairy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_treenuts) .x-altip b{display:block;font-size:14px;color:#2d4675}
-#main :is(.fv3-al_dairy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_treenuts) .x-altip span{display:block;font-size:13px;color:#4a4350;margin-top:1px}
-#main :is(.fv3-waiton,.fv3-gag,.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-mi h2+p{margin:0;font-size:14px;color:#7d7580}
-#main :is(.fv3-waiton,.fv3-gag) .x-mi .x-cof{margin-top:16px!important}
+#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-gag,.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-mi h2+p{margin:0;font-size:14px;color:#7d7580}
+#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-gag) .x-mi .x-cof{margin-top:16px!important}
+#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alg figure{position:relative}
+#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alst{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alst b{font-size:15px;color:#3c1f2e}
+#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts) .x-alst span{font-size:13px;color:#8f4a68;font-weight:650}
 #main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grl{position:relative;margin-top:10px}
 #main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grl:before{content:"";position:absolute;left:32px;top:40px;bottom:40px;border-left:2px dotted rgba(110,53,80,.3)}
 #main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grw{position:relative;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:5px 0}
