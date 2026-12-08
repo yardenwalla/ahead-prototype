@@ -41,12 +41,11 @@ mf_svg=('<svg viewBox="0 0 340 200">'
   f'<g fill="{INK}" stroke="#fff" stroke-width="2.5"><circle cx="20" cy="148" r="6"/><circle cx="96" cy="111" r="6"/><circle cx="170" cy="89" r="6"/><circle cx="320" cy="62" r="6"/></g>'
   f'<text x="196" y="104" style="{LAB}">His curve</text>'
   '<g style="font-size:12px;fill:#8a8088"><text x="10" y="194">Birth</text><text x="80" y="194">1 mo</text><text x="154" y="194">2 mo</text><text x="300" y="194">4 mo</text></g></svg>')
-page('gr_mf.html','Weight gain','Growing at his own pace.','It’s not about being the biggest baby. It’s how he grows over time.',
+page('gr_mf.html','Weight gain','Growing at his own pace.','It’s not about being the biggest baby. It’s how he grows over time that matters.',
   f'<div class="cmpc"><h2 style="margin:0 0 10px;font-size:18px">His curve tells the story.</h2><div class="gch">{mf_svg}<div class="gnote">An example, not Leo’s chart. Dots are checkups.</div></div>'
   '<div class="gcap"><b>Small babies can be thriving babies.</b><span>No prize for the 90th percentile. His pediatrician watches the pattern.</span></div></div>'
   +rows('Three clues to look for.',[
-    ('up','Following his own curve.','Checkup to checkup, about the same line.'),
+    ('up','Following his own curve.','At each checkup, he stays near his curve.'),
     ('diaper','Wet diapers as usual.','A good sign he’s getting enough milk.'),
     ('heart','Content between feeds.','Alert when awake, relaxed after he eats.')])
-  +lrow('<path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>','var(--t3)','Vitamin D & iron drops','Extra iron starts around 4 months.')
   +CALL.format('Crossing down his curve, fewer wet diapers or very sleepy? Call his doctor.'),stage='Milk feeds')
