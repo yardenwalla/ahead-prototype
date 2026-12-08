@@ -23,11 +23,11 @@ nb_svg=('<svg viewBox="0 0 340 190">'
   f'<text x="128" y="114" style="{LAB}">Back to birth weight</text><text x="150" y="50" style="{LAB}">Growing steadily</text>'
   '<g style="font-size:12px;fill:#8a8088"><text x="20" y="185">Birth</text><text x="128" y="185">About 2 weeks</text><text x="282" y="185">Then</text></g></svg>')
 page('gr_nb.html','Weight gain','A little dip, then up we go.','His weight dips before it climbs. That’s normal.',
-  f'<div class="cmpc"><div class="gch">{nb_svg}</div><div class="gcap"><b>Down a little before going up.</b><span>Most babies are back to their birth weight by about 2 weeks.</span></div></div>'
+  f'<div class="cmpc"><div class="gch">{nb_svg}</div><div class="gcap"><b>Back to birth weight by about 2 weeks.</b><span>That’s what his first checkups look for.</span></div></div>'
   +rows('Three clues to look for.',[
     ('diaper','Diapers.','At least 6 wet a day by day 5–6.'),
     ('drop','Frequent feeds.','8–12 a day, relaxed after most.'),
-    ('up','Weight checks.','His first checkups track the dip and the climb.')])
+    ('up','Weight checks.','His pediatrician weighs him at each early visit.')])
   +lrow(BOT,'var(--t4)','Been told to top up?','How to add formula and keep nursing.')
   +CALL.format('Poor feeding, fewer wet diapers or very sleepy? Get medical care now.'))
 
@@ -42,10 +42,10 @@ mf_svg=('<svg viewBox="0 0 340 200">'
   f'<text x="196" y="104" style="{LAB}">His curve</text>'
   '<g style="font-size:12px;fill:#8a8088"><text x="10" y="194">Birth</text><text x="80" y="194">1 mo</text><text x="154" y="194">2 mo</text><text x="300" y="194">4 mo</text></g></svg>')
 page('gr_mf.html','Weight gain','Growing at his own pace.','It’s not about being the biggest baby. It’s how he grows over time that matters.',
-  f'<div class="cmpc"><h2 style="margin:0 0 10px;font-size:18px">His curve tells the story.</h2><div class="gch">{mf_svg}<div class="gnote">An example, not Leo’s chart. Dots are checkups.</div></div>'
+  f'<div class="cmpc"><div class="gch">{mf_svg}<div class="gnote">An example, not Leo’s chart. Dots are checkups.</div></div>'
   '<div class="gcap"><b>Small babies can be thriving babies.</b><span>No prize for the 90th percentile. His pediatrician watches the pattern.</span></div></div>'
   +rows('Three clues to look for.',[
     ('up','Following his own curve.','Each checkup, he lands near the same spot on the chart.'),
     ('diaper','Wet diapers as usual.','A good sign he’s getting enough milk.'),
     ('heart','Content between feeds.','Alert when awake, relaxed after he eats.')])
-  +CALL.format('Crossing down his curve, fewer wet diapers or very sleepy? Call his doctor.'),stage='Milk feeds')
+  +CALL.format('Slipping down the chart, fewer wet diapers or very sleepy? Call his doctor.'),stage='Milk feeds')
