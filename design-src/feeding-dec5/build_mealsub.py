@@ -88,7 +88,7 @@ def bot(fill,on):
       f'<path d="M24 4h16v8l4 6v12H20V18l4-6z" fill="#fff" stroke="{"#8f2f5a" if on else "#c99aac"}" stroke-width="2.4" stroke-linejoin="round"/>'
       f'<path d="M14 30h36v66a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="none" stroke="{"#8f2f5a" if on else "#c99aac"}" stroke-width="2.4"/></svg>')
 MB=[('6–8 months','Up to 32 oz',1.0,False),('Now','About 24 oz',.72,True),('After 1','16–24 oz',.55,False)]
-amt=('<div class="cmpc"><h2 style="margin:0 0 4px;font-size:18px">His milk drops on its own.</h2><p style="margin:0 0 16px;font-size:14px;color:#6d6570">As he eats more, he drinks less. No need to cut back.</p><div class="mb3">'
+amt=('<div class="cmpc"><h2 style="margin:0 0 4px;font-size:18px">His milk drops on its own.</h2><p style="margin:0 0 16px;font-size:14px;color:#6d6570">He’ll naturally drink less as he eats more.</p><div class="mb3">'
   +''.join(f'<div class="{"on" if on else ""}">{bot(f,on)}<small>{a}</small><b>{oz}</b><em>milk a day</em></div>' for a,oz,f,on in MB)+'</div>'
   '<div class="gs3" style="margin-top:16px"><div><b>3</b><span>Meals a day</span></div><div><b>1–2</b><span>Snacks a day</span></div><div><b>4–8 oz</b><span>Water a day</span></div></div></div>')
 CHK='<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#3f8a5c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
