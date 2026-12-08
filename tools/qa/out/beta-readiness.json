@@ -1,7 +1,7 @@
 {
-  "checks": 126364,
-  "renders": 8248,
-  "destinations": 6915,
+  "checks": 125256,
+  "renders": 8111,
+  "destinations": 6778,
   "externalLinks": 2,
   "failures": []
 }

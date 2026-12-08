@@ -15,3 +15,4 @@ Serve the app first, from the repo root: `python3 -m http.server 8765`. Then run
 | `page_text.py out.json` on the old and the new version, then `layout_guard.py old.json new.json` | Which pages changed layout? (Proves a words-only change touched no layout.) | ~3 min each |
 
 `follow_through.py` holds the list of every save a parent can make. Add one whenever the app gets a new save, answer, toggle or toast button.
+| `style_diff.py out.json path/to/feed-v3.js` on main and on the branch, then compare | Did any Feeding page change style it shouldn't have (a rule from one page leaking onto another)? | ~4 min each |

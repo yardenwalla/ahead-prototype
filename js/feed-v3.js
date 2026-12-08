@@ -24,9 +24,17 @@
     feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:2', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
     // Still today's pages: the shared poop page, Who can help and Which formula.
-    poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1'
+    poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1',
+    // Milk feeds (6 weeks to about 4 months)
+    mfday: 'v3:mfday', nights: 'v3:nights', ryb: 'v3:ryb', hungry: 'v3:hungry', mfchallenges: 'v3:mfchallenges', supply: 'v3:supply',
+    firstbottle: 'v3:firstbottle', pack: 'v3:pack', packf: 'v3:packf', cheat: 'v3:cheat', next2: 'dirD:2', sleep: '!topic:Sleep',
+    // Rows that depend on how the family feeds (see mfHome)
+    mfglance: () => nurse() ? 'v3:weight' : 'v3:amount',
+    mfa: () => feed() === 'Formula' ? 'v3:packf' : feed() === 'Both' ? 'v3:bottles' : pumpOnly() ? 'v3:bottles' : 'v3:firstbottle',
+    mfb: () => feed() === 'Formula' ? 'v3:amount' : 'v3:pack'
   };
-  const goAttr = key => GO[key] ? ` onclick="event.stopPropagation();openPage('${route(GO[key])}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"` : '';
+  const goAttr = key => { const v = typeof GO[key] === 'function' ? GO[key]() : GO[key]; if (!v) return ''; const r = v[0] === '!' ? v.slice(1) : route(v);
+    return ` onclick="event.stopPropagation();openPage('${r}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"`; };
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
   // Lines that change with how a family feeds, on pages they share (QA Dec 6). [template, when, from, to]; '' removes the row.
   const SWAP = [
@@ -41,6 +49,30 @@
     ['stage_n3', () => pumpOnly(), '<b>It gets creamier as {s} {drink|drinks}.</b><span>That extra fat helps {o} grow. Let {o} finish one side before switching.</span>',
       '<b>Your milk might look different.</b><span>It starts thin and turns creamy. Both are good.</span>'],
     ['stage_n3', () => pumpOnly(), '<span>Often with extra immune cells.</span>', '<span>It carries antibodies that help protect {o}.</span>'],
+    // Supply, pumping only (Dec 7): her pump, not a nursing baby
+    ['supmf', () => pumpOnly(), '<b>Nurse more often.</b><span>Milk is made on demand, so more feeds mean more milk.</span>',
+      '<b>Pump more often.</b><span>Milk is made on demand, so more sessions mean more milk.</span>'],
+    ['supmf', () => pumpOnly(), '<b>Offer the second side too.</b><span>Once {s} {finish|finishes} the first. {S} {get|gets} more, and your body makes more.</span>',
+      '<b>Check your flange and parts.</b><span>A poor fit or worn valves can lower what you get.</span>'],
+    ['supmf', () => pumpOnly(), '<b>Pump after a feed or two.</b><span>Even 5 minutes signals {s} {want|wants} more.</span>',
+      '<b>Pump a few minutes longer.</b><span>Keep going 2 minutes after it slows, to empty a bit more.</span>'],
+    ['supmf', () => pumpOnly(), '<span>They can weigh {o} before and after a feed to see how much {s} {get|gets}.</span>',
+      '<span>They can spot what’s holding your supply back.</span>'],
+    ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, less when you pump.', 'Softer breasts, or a smaller session now and then.'],
+    // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
+    ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
+    // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
+    ['hub3', () => days() >= 91, 'A fever of 100.4°F or higher', 'A fever of 101°F or higher'],
+    // QA Dec 7, Yarden's picks: B microwave why, G nights why, H pumping line, I midnight snack (not nursing), J growth spurts; A as rows with icons
+    /*A*/ ["cg_bm", () => true, "<p><b>Follow {p} lead, not the line on the bottle.</b> Pauses are fine. When {s’s} done, {s’s} done.</p>", "<div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t1)\"><svg viewbox=\"0 0 24 24\"><path d=\"M9.5 7v10M14.5 7v10\"></path></svg></span><div><b>Follow {p} lead, not the line on the bottle.</b><span>Give {o} breaks. When {s’s} done, {s’s} done.</span></div></div><div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t5)\"><svg viewbox=\"0 0 24 24\"><path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"></path></svg></span><div><b>Hold {o} close for every feed.</b><span>Never prop {p} bottle. Let {o} drink at {p} own pace.</span></div></div>"],
+    /*A*/ ["cg_fm", () => true, "<p><b>Follow {p} lead, not the line on the bottle.</b> Pauses are fine. When {s’s} done, {s’s} done.</p>", "<div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t1)\"><svg viewbox=\"0 0 24 24\"><path d=\"M9.5 7v10M14.5 7v10\"></path></svg></span><div><b>Follow {p} lead, not the line on the bottle.</b><span>Give {o} breaks. When {s’s} done, {s’s} done.</span></div></div><div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t5)\"><svg viewbox=\"0 0 24 24\"><path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"></path></svg></span><div><b>Hold {o} close for every feed.</b><span>Never prop {p} bottle. Let {o} drink at {p} own pace.</span></div></div>"],
+    /*B*/ ["cg_bm", () => true, "Use a bottle warmer or warm water.", "Use a bottle warmer or warm water. Microwaves can create hot spots."],
+    /*G*/ ["nt", () => true, "Low lights, soft voices, a diaper change only if needed. Then back down on {p} back, in {p} own firm, flat space.", "Low lights, soft voices, diapers only if needed. It helps {o} learn that night is for sleeping. Then back to bed, on {p} back."],
+    /*H*/ ["supmf", () => true, "Even 5 minutes signals {s} {want|wants} more.", "Even 5 minutes helps your body make more."],
+    /*I*/ ["nt", () => !nurse(), "Others are still regulars at the midnight milk bar.", "Others still want a midnight snack."],
+    /*J*/ ["hd_nurse", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
+    /*J*/ ["hd_bottle", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
+    /*Yarden Dec 7*/ ["cg_bm", () => true, "Once warmed or at room temperature.", "Once warmed or brought to room temperature. Toss leftovers within 2 hours of the feed ending."],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
@@ -61,9 +93,8 @@
     const loose = x => new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \u00a0]'), 'g');
     SWAP.forEach(([t, when, a, b]) => { if (t === id && when()) tpl = tpl.replace(loose(a), () => (typeof b === 'function' ? b() : b)); });
     const t = document.createElement('template');
-    // No lone word on a last line (copy guide): the last two words of each line of text stay together.
-    const keep = x => x.split(/\s+/).filter(Boolean).length >= 3 ? x.replace(/ (\S+\s*)$/, '\u00a0$1') : x;
-    t.innerHTML = tpl.replace(/>([^<]+)</g, (m, s) => '>' + keep(F(unesc(s))) + '<');
+    // Lines wrap naturally (Yarden, Dec 7: gluing the last two words together made awkward wraps). Fix a bad break by shortening the copy.
+    t.innerHTML = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<');
     Object.entries(slots || {}).forEach(([k, v]) => t.content.querySelectorAll(`[data-slot="${k}"]`).forEach(el => {
       if (v == null) return;
       if (typeof v === 'object') Object.entries(v).forEach(([a, b]) => el.setAttribute(a, b)); else el.textContent = unesc(F(v));
@@ -95,7 +126,10 @@
     feeddeck: () => nurse() ? 'deck_feed' : PICK.bottledeck(), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
     latchdeck: 'deck_latch', handdeck: 'deck_hand', pumpdeck: () => pumpOnly() ? 'deck_pumpe' : 'deck_pump',
     // Formula: powder (water step for under 2 months, or from 2 months), concentrate, ready-to-feed.
-    formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0]
+    formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0],
+    // Milk feeds
+    mfday: () => nurse() ? 'exmf_nurse' : 'exmf_bottle', nights: 'nt', ryb: 'ryb', hungry: () => nurse() ? 'hd_nurse' : 'hd_bottle',
+    mfchallenges: 'hub3', supply: 'supmf', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
   };
   // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
   const MILK = () => !breast() ? ['milk_formula', 'stage_f1', 'stage_f2'] : ['stage_n0', nurse() ? 'milk_nurse' : 'milk_pump', 'stage_n2', 'stage_n3'];
@@ -191,6 +225,60 @@
           `<div class="${i === now ? 'on' : ''}"><b>${c[1]}</b><i style="height:${Math.round(c[2] / 7 * 54) + 6}px"></i><span>${i === now ? 'Now' : c[0]}</span></div>`).join('') + '</div>'; } }
   };
   CTRL.amount_f = CTRL.amount_b = CTRL.amount_b_combo = CTRL.amount;
+
+  /* ---------------- Milk feeds interactive pages ---------------- */
+  // Read your baby: the photo and the answer change with what the parent taps. Distracted feeding is the big one
+  // from about 3 months, so it opens on "Looks away" then; before that, on "Finishes quickly".
+  CTRL.ryb = { init: (w, st) => { if (st.k == null) st.k = days() >= 91 ? 0 : 1; },
+    apply: (w, st) => { const R = [
+        ['ryb-away.png', 'Wait, what was that noise?', '{S} might be distracted, not done. Try a quiet spot, then offer again if {s} still {seem|seems} hungry.'],
+        ['ryb-fast.png', '{S’s} getting good at this.', 'Shorter feeds can be normal now. {P} diapers and growth tell you more than the clock.'],
+        ['ryb-slow.png', 'Taking a little breather?', 'Give {o} a moment. If {s} still {seem|seems} hungry, offer more. If {s’s} done, that’s okay too.']][st.k];
+      const q = s => w.querySelector(`[data-slot="${s}"]`);
+      q('ryb-img').setAttribute('src', 'assets/feeding_new/' + (nurse() ? R[0].replace('.png', '-n.jpg') : R[0])); /* nursing families see nursing photos (Yarden, Dec 7) */ q('ryb-h').textContent = unesc(F(R[1])); q('ryb-p').textContent = unesc(F(R[2]));
+      // Nursing families: done means done with this side, not the bottle (matches the feed walkthrough).
+      if (nurse()) q('ryb-done').textContent = unesc(F('If {s’s} done, let {o} be done. {S} {don’t|doesn’t} have to take the other side.'));
+      w.querySelectorAll('[data-ryb]').forEach(b => { const i = +b.dataset.ryb; b.classList.toggle('x-on', i === st.k); b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+        b.setAttribute('aria-pressed', i === st.k); b.setAttribute('onclick', `__fv3Set(this,'k',${i})`); b.setAttribute('onkeydown', kb); }); } };
+  // Packing breast milk: about 1–1½ oz for each hour apart, in small bottles (one drawn per 2 hours).
+  CTRL.pk = { init: (w, st) => { if (st.h == null) st.h = 1; },
+    apply: (w, st) => { const H = [2, 4, 6, 8][st.h], q = s => w.querySelector(`[data-slot="${s}"]`);
+      q('oz').textContent = `${H}–${H * 1.5} oz`; q('ozs').textContent = `Estimated breast milk for ${H} hours`;
+      const bts = q('bts'), one = bts.querySelector('svg'); bts.innerHTML = ''; for (let i = 0; i < H / 2; i++) bts.appendChild(one.cloneNode(true));
+      w.querySelectorAll('[data-hrs]').forEach(b => { const i = +b.dataset.hrs; b.classList.toggle('x-on', i === st.h); b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+        b.setAttribute('aria-pressed', i === st.h); b.setAttribute('onclick', `__fv3Set(this,'h',${i})`); b.setAttribute('onkeydown', kb); }); } };
+  // Packing formula: a bottle for each feed while you're out (out ÷ how often, rounded up), plus one spare.
+  CTRL.pkf = { init: (w, st) => { if (st.out == null) st.out = 1; if (st.every == null) st.every = 1; },
+    apply: (w, st) => { const OUT = [2, 4, 6, 8], EV = [2, 3, 4], n = Math.max(1, Math.ceil(OUT[st.out] / EV[st.every])), q = s => w.querySelector(`[data-slot="${s}"]`);
+      const chips = w.querySelectorAll('[data-pick]');
+      chipText(chips[0], `${OUT[st.out]} hrs`); setSel(chips[0], OUT.map(h => `${h} hrs`), st.out, "__fv3Set(this,'out',+this.value)");
+      chipText(chips[1], `${EV[st.every]} hrs`); setSel(chips[1], EV.map(h => `${h} hrs`), st.every, "__fv3Set(this,'every',+this.value)");
+      q('nb').textContent = `${n + 1} bottles`; q('nbs').textContent = `${n} for the outing + 1 spare`;
+      const bts = q('bts'); if (!bts._t) { const sv = bts.querySelectorAll('svg'); bts._t = [sv[0].outerHTML, sv[sv.length - 1].outerHTML, (bts.querySelector('.x-pl2') || {}).outerHTML || '<span class="x-pl2">+</span>']; }
+      bts.innerHTML = bts._t[0].repeat(n) + bts._t[2] + bts._t[1]; } };
+  // Caregiver cheat sheet: what the caregiver sees. The parent sets amount, how often and how he likes it;
+  // the warming row shows only for warm bottles. Kept in this browser so it's there next time.
+  const CGK = 'ahead-fv3-cheat';
+  CTRL.cg_bm = CTRL.cg_fm = { init: (w, st) => { let saved = {}; try { saved = JSON.parse(localStorage.getItem(CGK) || '{}'); } catch (e) {}
+      ['oz', 'ev', 'tp'].forEach(k => { if (st[k] == null) st[k] = saved[k]; });
+      if (st.oz == null) st.oz = 2; if (st.ev == null) st.ev = 2; if (st.tp == null) st.tp = w.dataset.tpl === 'cg_fm' ? 1 : 0; },
+    apply: (w, st) => { const OZ = ['2 oz', '3 oz', '4 oz', '5 oz', '6 oz', '7 oz', '8 oz'], EV = ['2 hrs', '2½ hrs', '3 hrs', '3½ hrs', '4 hrs'], TP = ['warm', 'room temp', 'cold'];
+      try { localStorage.setItem(CGK, JSON.stringify({ oz: st.oz, ev: st.ev, tp: st.tp })); } catch (e) {}
+      const chips = w.querySelectorAll('[data-pick]'), d = days(), mo = Math.max(1, Math.floor(d / 30.44)), age = d < 91 ? `${Math.floor(d / 7)} weeks` : `${mo} month${mo === 1 ? '' : 's'}`;
+      [[OZ, 'oz'], [EV, 'ev'], [TP, 'tp']].forEach(([o, k], i) => { chipText(chips[i], o[st[k]]); setSel(chips[i], o, st[k], `__fv3Set(this,'${k}',+this.value)`); });
+      w.querySelector('[data-slot="who"]').textContent = `${nm()} · ${age} · ${w.dataset.tpl === 'cg_fm' ? 'Formula' : 'Breast milk'}`;
+      const warm = w.querySelector('[data-warm]'); if (warm) warm.style.display = st.tp === 0 ? '' : 'none';
+      const sh = w.querySelector('[data-share]'); if (sh) { sh.setAttribute('role', 'button'); sh.setAttribute('tabindex', '0'); sh.setAttribute('onclick', '__fv3Share(this)'); sh.setAttribute('onkeydown', kb); } } };
+  // Share the cheat sheet as text: everything above the button, in the order a caregiver uses it.
+  window.__fv3Share = (el) => { const card = el.closest('.x-cmpc') || el.parentElement, lines = [];
+    card.querySelectorAll('.x-who, .x-mad, .x-sec small, .x-lr, .x-sec p').forEach(n => { if (n.offsetParent === null) return;
+      const t = n.classList.contains('x-mad') ? [...n.childNodes].map(c => c.nodeName === 'BR' ? '. ' : c.nodeName === 'SELECT' ? '' : c.textContent).join('').replace(/\s+/g, ' ').trim() + '.'
+        : n.classList.contains('x-lr') ? '• ' + [...n.querySelectorAll('b, span:not(.x-i)')].map(x => x.textContent.trim()).join(' ') : n.textContent.trim();
+      if (t) lines.push(t); });
+    const text = lines.join('\n').replace(/\u00a0/g, ' ');
+    const done = msg => { const old = el.dataset.label || el.textContent; el.dataset.label = old; const n = [...el.childNodes].find(x => x.nodeType === 3); if (n) { n.nodeValue = msg; setTimeout(() => { n.nodeValue = old; }, 2000); } };
+    if (navigator.share) navigator.share({ title: 'Feeding instructions', text }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done('Copied. Paste it in a message.'), () => {}); };
   const states = {};
   const ctl = w => CTRL[w.dataset.tpl];
   window.__fv3Set = (el, k, v) => { const w = el.closest('.fv3'), c = w && ctl(w); if (!c) return; const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); st[k] = v; c.apply(w, st); };
@@ -272,7 +360,16 @@
       b.setAttribute('onkeydown', "if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"); }));
     return `<div class="fv3 fv3-nbhome" data-tod="${st}">${html}</div>`;
   }
-  window.FV3 = { nbHome, render, GO, subPage, PICK };
+  /* ---------------- Milk feeds main page ---------------- */
+  // What the glance tile shows: nursing families can't count ounces, so steady weight gain sits beside wet diapers;
+  // bottle families get the amount for his age. (Outside review, Dec 5: a feed interval isn't an intake sign.)
+  function mfHome() { const f = feed(), d = days();
+    const g1 = nurse() ? ['Steady', 'Weight gain'] : f === 'Formula' ? [d < 91 ? '4–5 oz' : '4–6 oz', 'A feed, every 3–4 hrs'] : ['3–5 oz', 'A bottle of breast milk'];
+    const mfa = f === 'Formula' ? 'Packing formula to go' : f === 'Both' ? 'Topping up with formula' : pumpOnly() ? 'Pumping & bottles' : 'Getting started with bottles';
+    const mfb = f === 'Formula' ? 'How much per bottle' : 'How much milk to leave';
+    return `<div class="fv3 fv3-mfhome">${render('mfhome', { g1: g1[0], g1s: g1[1], mfa, mfb })}</div>`;
+  }
+  window.FV3 = { nbHome, mfHome, render, GO, subPage, PICK };
 
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
   const base = window.changesRoute;
@@ -284,6 +381,10 @@
       // The app adds its stage pills later, just above the first card, so the new page starts where the old top card did.
       const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
       if (start > 0 && end > start) h = h.slice(0, start) + nbHome() + h.slice(end);
+    }
+    if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:1)?$/.test(String(r)) && window.__fdStage === 1 && window.FV3_TPL) {
+      const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
+      if (start > 0 && end > start) h = h.slice(0, start) + mfHome() + h.slice(end);
     }
     return h;
   };

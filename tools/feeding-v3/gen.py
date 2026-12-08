@@ -23,6 +23,15 @@ OUT_JS = ROOT / 'js' / 'feed-v3-tpl.js'
 OUT_CSS = ROOT / 'css' / 'feed-v3.css'
 
 # ---------------------------------------------------------------- CSS
+KEYFRAMES = []  # (name, body): animations the Milk feeds main page plays once on open, renamed fv3-<name>
+def keyframes(text):
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.S); out = []
+    for m in re.finditer(r'@keyframes\s+([\w-]+)\s*\{', text):
+        depth, k = 1, m.end()
+        while k < len(text) and depth: depth += {'{': 1, '}': -1}.get(text[k], 0); k += 1
+        out.append((m.group(1), text[m.end():k - 1]))
+    return out
+
 def css_rules(text):
     """Top-level rules as (selector, body). At-rules other than @media are dropped (fonts come from the app)."""
     text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
@@ -90,10 +99,26 @@ def agree(t):
     return re.sub(r'(\{[sS]\} \{[a-z’]+\|[a-z’]+\} (?:or|and) )([a-z]+)\b', second, t)
 
 FIX_USED = set()
+# Dec 7 (Yarden): no glued words. Headlines and leads that left one word on the last line at 375–390px are shortened instead.
+GLOBAL_FIX = [
+    # Yarden, Dec 7: kept her original headlines for the main page, Your milk, flange size, pumped milk ready and food (lone last word is fine there)
+    # Two-column labels that wrapped onto a lone word once the glue went (Dec 7): short enough for one line
+    ('Common on their own', 'Often normal'), ('Could be mastitis', 'Mastitis?'),
+    ('Pinching or burning', 'Pinching'), ('Or pain throughout a feed. Worth fixing.', 'Or burning, or pain all feed. Worth fixing.'),
+    ('Pinching or rubbing', 'Pinching'), ('Or sore after you pump. Worth fixing.', 'Or rubbing or soreness. Worth fixing.'),
+    ('Making more milk than he needs?', 'More milk than he needs?'),
+    ('Let’s make pumping more comfortable.', 'Let’s make pumping comfier.'),
+    ('The one in the box might not be yours.', 'The one in the box may not fit.'),
+    ('His digestive system is still getting the hang of things.', 'His tummy is still getting the hang of things.'),
+    ('His first bottle can give you a little time to yourself.', 'His first bottle can give you a little time back.'),
+    ('Sometimes your supply runs ahead of what he needs.', 'Sometimes supply runs ahead of what he needs.'),
+]
 def personalize(soup, page_id, fixes):
     for node in list(soup.find_all(string=True)):
         if isinstance(node, NavigableString) and node.parent.name not in ('style', 'script') and node.strip():
             t = str(node)
+            for a, b in GLOBAL_FIX:  # lines that wrapped badly once the word glue went (Dec 7): shortened, on every page
+                if a in t.replace('\u00a0', ' '): t = t.replace('\u00a0', ' ').replace(a, b)
             for a, b in fixes.get('before', []):
                 if a in t: FIX_USED.add((page_id, a))
                 t = t.replace(a, b)
@@ -160,6 +185,27 @@ def build_nbhome():
     ])
     personalize(sec, 'nbhome', {})
     return 'nbhome', sec, css
+
+def build_mfhome():
+    """Milk feeds main page (mfm7). One page for every family; rows and the glance tile change at runtime by how they feed."""
+    soup, sec = section('mfm7.html')
+    css_text = styles(soup)
+    names = [n for n, _ in keyframes(css_text)]
+    for n, body in keyframes(css_text): KEYFRAMES.append((n, body))
+    # The loop draws itself once on open: keep its animations, renamed so they can't clash with the app's.
+    for n in names: css_text = re.sub(r'(animation(?:-name)?:[^;}]*?)\b' + n + r'\b', r'\1fv3-' + n, css_text)
+    for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+    mark(sec, [
+        ('.lk2 a:nth-of-type(1)', {'data-go': 'mfday'}), ('.lk2 a:nth-of-type(2)', {'data-go': 'nights'}),
+        ('.glc', {'data-go': 'mfglance'}), ('.gs2 > div:nth-of-type(1) b', {'data-slot': 'g1'}), ('.gs2 > div:nth-of-type(1) span', {'data-slot': 'g1s'}),
+        ('.rw:nth-of-type(1)', {'data-go': 'ryb'}), ('.rw:nth-of-type(2)', {'data-go': 'hungry'}), ('.pr3', {'data-go': 'mfchallenges'}),
+        ('.rl:nth-of-type(1)', {'data-go': 'mfa', 'data-row': 'a'}), ('.rl:nth-of-type(1) b', {'data-slot': 'mfa'}),
+        ('.rl:nth-of-type(2)', {'data-go': 'mfb', 'data-row': 'b'}), ('.rl:nth-of-type(2) b', {'data-slot': 'mfb'}),
+        ('.rl:nth-of-type(3)', {'data-go': 'cheat'}), ('.nx5', {'data-go': 'next2'}),
+    ])
+    # Copy guide: no "?!" (Dec 7).
+    personalize(sec, 'mfhome', {'before': [('Hungry again?!', 'Hungry again already?')]})
+    return 'mfhome', sec, [('', css_text)]
 
 # ---------------------------------------------------------------- subpages
 TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
@@ -248,7 +294,7 @@ def deck(pid, file, links=None, only=None, fixes=None):
     build.__name__ = f'build_{pid}'
     return build
 
-TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl'])
+TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl', 'lr2', 'rw', 'pr3', 'rl', 'lk6', 'lr'])
 FEED_LINKS = {'Is he getting enough?': 'enough'}
 DECKS = [
     deck('deck_feed', 'deck_feed.html', {'Is he getting enough?': 'enough', 'See it up close': 'latchdeck', 'Feeding hurts or not going smoothly?': 'challenges'}),
@@ -316,7 +362,7 @@ SUBPAGES = [
                           ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
                           ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
     subpage('spitup', 'spitup.html', fixes={'before': [('Worth a call.', 'Call his doctor.')]}), subpage('tq0', 'tq0.html'), subpage('tq1', 'tq1.html'), subpage('tq1_b', 'tq1_b.html', fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
-    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples between feeds.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
+    subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
    
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html', src_fixes=[('<div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>', '<div class="r3"><span class="i" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4" stroke-dasharray="2 2"/></svg></span><div><b>Try one side per feed.</b><span>A side left fuller tells your body to make less. Offer the other next&nbsp;time.</span></div></div><div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>')]),
@@ -352,10 +398,45 @@ SUBPAGES = [
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),
 ]
 
-PAGES = [build_nbhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS
+# ---------------------------------------------------------------- Milk feeds (6 weeks to about 4 months)
+HELP_FIX = [('Get help right away if he:', 'Get help right away if you see:'),
+            ('Is very hard to wake, or too sleepy to feed', 'Very hard to wake, or too sleepy to feed'),
+            ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
+            ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]
+MILKFEEDS = [
+    subpage('exmf_nurse', 'exmf_nurse.html'), subpage('exmf_bottle', 'exmf_bottle.html'),
+    subpage('nt', 'nt.html', {'See how his sleep is changing': 'sleep'}),
+    subpage('hd_nurse', 'hd_nurse.html'), subpage('hd_bottle', 'hd_bottle.html'),
+    subpage('hub3', 'hub3.html', {
+        'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
+        'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
+        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch'},
+        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
+        fixes={'before': HELP_FIX}),
+    subpage('fb', 'fb.html', {'Give it step by step.': 'bottledeck', 'Try again if he refuses.': 'bottlerefuse', 'Pump around his bottle time.': 'pumpdeck'}),
+    # Read your baby: one page, three behaviors. The photo and the answer change with the choice (CTRL.ryb).
+    subpage('ryb', 'ryb_away.html', raw=('.k',), marks=[('.rp img', {'data-slot': 'ryb-img'}), ('.bs > div', {'data-ryb': '{i}'}),
+        ('.ra h3', {'data-slot': 'ryb-h'}), ('.ra p', {'data-slot': 'ryb-p'}), ('.dl', {'data-slot': 'ryb-done'})]),
+    # Packing breast milk: how long you'll be out → about 1–1½ oz an hour (CTRL.pk). "A different amount of time?" had no page behind it.
+    subpage('pk', 'pk_4.html', {'Milk storage & safety': 'store', 'His caregiver’s cheat sheet': 'cheat'}, drop=('.dif',),
+        marks=[('.chs > span', {'data-hrs': '{i}'}), ('.ans .tx b', {'data-slot': 'oz'}), ('.ans .tx small', {'data-slot': 'ozs'}), ('.ans .bts', {'data-slot': 'bts'})]),
+    # Packing formula: out for N hours, a bottle every M → bottles for the outing plus one spare (CTRL.pkf).
+    subpage('pkf', 'pkfs_4.html', {'Making formula safely': 'formuladeck', 'His caregiver’s cheat sheet': 'cheat'},
+        marks=[('.snt .ch2', {'data-pick': '{i}'}), ('.ans .tx b', {'data-slot': 'nb'}), ('.ans .tx small', {'data-slot': 'nbs'}), ('.ans .bts', {'data-slot': 'bts'})]),
+    # Caregiver cheat sheet: the parent sets amount, interval and temperature; the rows follow (CTRL.cg).
+    subpage('cg_bm', 'cg_bm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.sec .lr:nth-of-type(1)', {'data-warm': '1'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
+    # Worried about your supply (6 weeks+, Yarden Dec 7): what feels like low milk vs what tells you more, and what helps.
+    subpage('supmf', 'supply_mf.html'),
+    subpage('cg_fm', 'cg_fm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
+]
+
+PAGES = [build_nbhome, build_mfhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
+KEEP_TOGETHER = {'nbhome': ('the difference?',)}
+LEGACY_SHARED = set((ROOT / 'tools/feeding-v3/shared-v1.css').read_text().splitlines())
+
 def main():
     built = []
     for fn in PAGES:
@@ -367,7 +448,11 @@ def main():
             # data-raw: the app's hubNameEverywhere leaves "baby" alone here (it skips .eyebrow-raw).
             if el.has_attr('data-raw'): el['class'] = el.get('class', []) + ['eyebrow-raw']; del el['data-raw']
         html = sec.decode_contents().strip()
+        # No glued words (Yarden, Dec 7): no-break spaces become normal spaces, except between a number and its unit.
+        html = re.sub(r'(?<!\d)\u00a0|\u00a0(?!(?:oz|hrs?|mm|°F|IU|ml|months?|weeks?|days?|minutes?|min)\b)', ' ', html)
         html = re.sub(r'(src=")assets/', r'\1assets/', html)
+        # Lines Yarden chose to keep together anyway (Dec 7: only the Newborn main page headline)
+        for t in KEEP_TOGETHER.get(pid, ()): html = html.replace(t, t.replace(' ', '\u00a0'))
         rules = []
         for state, text in css_blocks:
             for sel, body in css_rules(text):
@@ -394,13 +479,20 @@ def main():
         for s, sel, body in rules:
             if not s and count.get((s, sel, body), 0) > 1:
                 if (sel, body) in shared_done: continue
-                shared_done.add((sel, body)); out_css.append(f'{scope(sel, "#main .fv3")}{{{body}}}')
+                # Scoped to the pages that brought the rule, so it can't restyle another page that shares a class name
+                # (QA Dec 7: Milk feeds' floating band icons moved the Newborn Day/Evening/Night icons).
+                owners = ','.join(f'.fv3-{q}' for q, _, rs in built if (s, sel, body) in rs)
+                wide = scope(sel, "#main .fv3")
+                pre = "#main .fv3" if f'{wide}{{{body}}}' in LEGACY_SHARED else f"#main :is({owners})"
+                shared_done.add((sel, body)); out_css.append(f'{scope(sel, pre)}{{{body}}}')
     for pid, _, rules in built:
         for s, sel, body in rules:
             if not s and count.get((s, sel, body), 0) > 1: continue
             pre = f'#main .fv3-{pid}{s}'
             sc = scope(sel, pre)
             if sc: out_css.append(f'{sc}{{{body}}}')
+    for n, body in KEYFRAMES: out_css.append(f'@keyframes fv3-{n}{{{body}}}')
+    out_css.append('@media (prefers-reduced-motion:reduce){#main .fv3 *{animation:none!important}}')
     OUT_CSS.write_text('\n'.join(out_css) + '\n')
     OUT_JS.write_text('/* Generated by tools/feeding-v3/gen.py from design-src/feeding-dec5. Do not edit by hand. */\n'
                       'window.FV3_TPL = ' + json.dumps({pid: html for pid, html, _ in built}, ensure_ascii=False, indent=0) + ';\n')
