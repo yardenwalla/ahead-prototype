@@ -23,7 +23,7 @@ nb_svg=('<svg viewBox="0 0 340 190">'
   f'<text x="128" y="114" style="{LAB}">Back to birth weight</text><text x="150" y="50" style="{LAB}">Growing steadily</text>'
   '<g style="font-size:12px;fill:#8a8088"><text x="20" y="185">Birth</text><text x="128" y="185">About 2 weeks</text><text x="282" y="185">Then</text></g></svg>')
 page('gr_nb.html','Weight gain','A little dip, then up we go.','A little weight loss in his first few days is normal.',
-  f'<div class="cmpc"><div class="gch">{nb_svg}</div><div class="gcap"><b>Most babies get there by about 2 weeks.</b><span>That’s one of the things his first checkups look for.</span></div></div>'
+  f'<div class="cmpc"><div class="gch">{nb_svg}</div><div class="gcap"><b>Most get there by about 2 weeks.</b><span>That’s one of the things his first checkups look for.</span></div></div>'
   +rows('Three clues to look for.',[
     ('diaper','Plenty of wet diapers.','At least 6 a day by day 5–6.'),
     ('drop','Little feeds, often.','8–12 a day, relaxed after most.'),
@@ -47,5 +47,5 @@ page('gr_mf.html','Weight gain','Growing at his own pace.','It’s not about bei
   +rows('Three clues to look for.',[
     ('up','Following his own curve.','Each checkup, he lands near the same spot on the chart.'),
     ('diaper','Plenty of wet diapers.','Usually 6 or more a day.'),
-    ('drop','Drinking well.','Swallowing during feeds, even as they get shorter.')])
+    ('drop','Drinking well.','Swallowing well, even as feeds get shorter.')])
   +CALL.format('Slipping down the chart, fewer wet diapers or very sleepy? Call his doctor.'),stage='Milk feeds')
