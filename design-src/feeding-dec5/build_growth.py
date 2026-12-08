@@ -39,7 +39,7 @@ mf_svg=('<svg viewBox="0 0 340 200">'
   f'<path d="M20 160 C 90 124, 190 98, 290 84" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
   f'<g fill="{INK}" stroke="#fff" stroke-width="2.5"><circle cx="20" cy="160" r="6"/><circle cx="90" cy="126" r="6"/><circle cx="160" cy="105" r="6"/><circle cx="290" cy="84" r="6"/></g>'
   '<g style="font-size:12px;font-weight:700;fill:#a8909a"><text x="298" y="27">90th</text><text x="298" y="111">10th</text></g>'
-  f'<text x="186" y="86" style="{LAB}">His curve</text>'
+  f'<text x="186" y="86" style="{LAB}">A steady curve</text>'
   '<g style="font-size:12px;fill:#8a8088"><text x="10" y="194">Birth</text><text x="76" y="194">1 mo</text><text x="146" y="194">2 mo</text><text x="272" y="194">4 mo</text></g></svg>')
 page('gr_mf.html','Weight gain','Growing at his own pace.','It’s not about being the biggest baby. It’s how he grows over time that matters.',
   f'<div class="cmpc"><div class="gch">{mf_svg}<div class="gnote">An example, not Leo’s chart. Dots are checkups.</div></div>'
