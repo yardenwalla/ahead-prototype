@@ -45,15 +45,22 @@ mpage('ml_ideas.html','Meal ideas','What’s for dinner?','Easy family meals tha
 SK=[('ml-pinch.jpg','Pinches','Pea-size, soft pieces.','Let him pick them up himself. Beans, peas and soft pasta work well.'),
     ('ml-scoop.jpg','Scoops','Give him his own spoon.','Dip it in oatmeal or yogurt, then hand it over.'),
     ('ml-sip.jpg','Sips','A cup just like yours.','Start with a splash of water. Help him tip it.')]
-SKL=[('Pinches','ml-pinch.jpg','New, often between 9 and 12 months','Thumb, meet finger.','Offer soft, pea-size pieces like beans, peas and soft pasta.','Less is more.','A few pieces at a time give him room to practice.'),
-     ('Scoops','ml-scoop.jpg','From holding the spoon to dipping it','His very own spoon.','Dip it in oatmeal or yogurt, then hand it over.','Two spoons, happier meals.','One for him to hold, one for you to feed with.'),
-     ('Sips','ml-sip.jpg','From your hands to his','A cup like yours.','A splash of water. Hold the cup with him.','Start with a splash.','Less water in the cup means less to mop up.')]
-for k,(lab,p,when,t,l,tt,ts) in enumerate(SKL):
+SKL=[('Spoon','ml-scoop.jpg',[('First foods','You load it','He steers it in',False),('Now','He dips it','With your help',True),('Toddler','He scoops','All by himself',False)],
+        'You load, he steers.','Hand him a loaded spoon. Keep a spare for you.'),
+     ('Cup','ml-sip.jpg',[('First foods','You hold it','He takes sips',False),('Now','Together','He starts to tip',True),('Toddler','He holds it','Spills and all',False)],
+        'Hands on, hands near.','Let him tip it himself, with your hand close by.')]
+for k,(lab,p,steps,cb,cs) in enumerate(SKL):
     tabs=''.join(f'<span{" class=on" if i==k else ""}>{x[0]}</span>' for i,x in enumerate(SKL))
-    card=(f'<div class="cmpc"><div class="tb3">{tabs}</div><img class="bigph" src="{A}{p}">'
-      +f'<div class="cap3" style="margin-top:14px"><small style="display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-bottom:2px">{when}</small><b>{t}</b><span>{l}</span></div></div>')
-    mpage(f'ml_fingers_{k}.html','Feeding himself','He wants to do it himself.','It’s messy and slow, and it’s exactly how he learns.',
-      card+gtk('A LITTLE TRICK',tt,ts,False))
+    card=(f'<div class="cmpc"><div class="tb3">{tabs}</div><img class="bigph" src="{A}{p}" style="margin-bottom:12px">'
+      +'<div class="bld">'+''.join(f'<div class="{"nw" if n else ""}"><small>{a}</small><b style="font-size:15.5px">{b}</b><span>{c}</span></div>' for a,b,c,n in steps)+'</div>'
+      +f'<div class="cap3" style="margin-top:14px"><b>{cb}</b><span>{cs}</span></div></div>')
+    mpage(f'ml_fingers_{k}.html','Feeding himself','Hey, give me that spoon!','He wants to feed himself. Here’s how to hand over a little control.',
+      card
+      +rows('When he wants to take over.',[
+        ('hand','Pushing your spoon away?','Hand it over. Add finger foods, too.'),
+        ('drop','Food everywhere?','Wipe up at the end, not after every bite.'),
+        ('heart','Getting frustrated?','Guide his hand to his mouth, then let go.')])
+      +gtk('GOOD TO KNOW','Slow and messy is the point.','Every scoop and spill is practice.'))
 
 # ---------- THROWING FOOD
 def ins(h):
@@ -104,23 +111,21 @@ mpage('ml_amount.html','How much','How much is enough?','Big days, small days. I
 
 # ---------- HIS DAY
 BOT=ICON['bottle']; BW=ICON['bowl']; SN='<circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/>'; MN='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'
-HEAD_S+='<style>.sd{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;align-items:start}.sd+.sd{border-top:1px solid rgba(143,47,90,.14)}.sd img,.sd .bi{width:72px;height:72px;border-radius:14px;object-fit:cover;display:block}.sd .bi{background:#fff;display:grid;place-items:center}.sd .bi svg{width:30px;height:30px;fill:none;stroke:#8f2f5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sd small{display:block;font-size:12.5px;font-weight:750;color:#8f4a68}.sd b{display:block;font-size:16px;color:#2a2430;margin-top:1px}.sd ul{margin:5px 0 0;padding:0;list-style:none}.sd li{font-size:13.5px;color:#4d4550;line-height:1.45}.sd li i{font-style:normal;font-weight:700;color:#2a2430}</style>'
-F2='assets/feeding/'
-SD=[('Breakfast · 7:30',F2+'rc-oats.jpg','Oatmeal and berries',[('¼–½ cup','oatmeal'),('¼–½ cup','berries, mashed'),('4–6 oz','milk')]),
-    ('Snack · 10:00',F2+'plate-veg.jpg','Veggie bites',[('¼–½ cup','soft-cooked veggies'),('4–6 oz','milk')]),
-    ('Lunch · 12:30',F2+'rc-lentil.jpg','Lentils and sweet potato',[('¼–½ cup','lentils'),('¼–½ cup','sweet potato'),('4–6 oz','milk')]),
-    ('Snack · 3:00',F2+'rc-yogurt.jpg','Yogurt and a cracker',[('¼–½ cup','yogurt'),('1','cracker'),('A few sips','of water')]),
-    ('Dinner · 5:30',A+'ml-his-dinner.jpg','Pasta and meat sauce, his way',[('¼–½ cup','each of meat, pasta and peas'),('4–6 oz','milk')]),
-    ('Before bed · 7:00',None,'Milk, then teeth',[('6–8 oz','milk'),('Then','water or a toothbrush')])]
-tl=('<div class="cmpc">'+''.join(f'<div class="sd">'+(f'<img src="{p}">' if p else f'<span class="bi"><svg viewBox="0 0 24 24">{BOT}</svg></span>')+f'<div><small>{k}</small><b>{n}</b><ul>'+''.join(f'<li><i>{a}</i> {t}</li>' for a,t in its)+'</ul></div></div>' for k,p,n,its in SD)
-  +'<p style="margin:8px 2px 0;font-size:13.5px;color:#6d6570">Amounts are a rough guide, and any similar food works. Some days he’ll eat more, some days less.</p></div>')
-mpage('ml_day.html','His day','His day, bite by bite.','Here’s what a real day can look like.',
+HEAD_S+='<style>.mdy{padding-left:2px}.mdy .dyi{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:6px 0}.mdy .dyi span.dyt{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#fff;box-shadow:0 2px 8px rgba(143,47,90,.08)}.mdy .dyi span.dyt.b{background:#8f2f5a}.mdy .dyi span.dyt.s{background:#fdeedd}.mdy svg{width:22px;height:22px;fill:none;stroke:#8f2f5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mdy .dyt.b svg{stroke:#fff}.mdy b{display:block;font-size:15.5px;color:#2a2430}.mdy em{display:block;font-style:normal;font-size:13.5px;color:#6d6570;margin-top:1px}.mdy .dyn{display:flex;align-items:center;gap:8px;margin:8px 0;padding:9px 12px;border:1.5px dashed #dcb8c6;border-radius:13px;font-size:13.5px;font-weight:650;color:#8f4a68}.mdy .dyn svg{width:18px;height:18px;stroke:#8f4a68}</style>'
+DY=[('m','Milk','When he wakes up'),('b','Breakfast','Like oatmeal and berries'),('nap','Morning nap',''),('b','Lunch','Like lentils and sweet potato'),('m','Milk','After lunch, or after his nap'),('nap','Afternoon nap',''),('s','Snack','Like yogurt or soft fruit'),('b','Dinner','What you’re having, his way'),('m','Milk','Then bed')]
+def dyi(k,n,e):
+    if k=='nap': return f'<div class="dyn"><svg viewBox="0 0 24 24">{MN}</svg>{n}</div>'
+    return f'<div class="dyi"><span class="dyt {k}"><svg viewBox="0 0 24 24">{BOT if k=="m" else BW if k=="b" else SN}</svg></span><div><b>{n}</b>'+(f'<em>{e}</em>' if e else '')+'</div></div>'
+tl=('<div class="cmpc"><h2 style="margin:0 0 4px;font-size:18px">Meals fit around his naps.</h2><p style="margin:0 0 10px;font-size:14px;color:#6d6570">Here’s one way a day can go.</p><div class="mdy">'+''.join(dyi(*x) for x in DY)+'</div>'
+  +'<div class="dcap" style="margin-top:10px"><span style="margin:0;color:#3c3346;font-size:14.5px">Each meal: a spoonful to ½ cup of each food.</span></div></div>')
+mpage('ml_day.html','His day','Three meals? When?!','No clock needed. His naps do the planning.',
   tl
-  +rows('Find your rhythm.',[
-    ('clock','Leave a little room between meals.','So he’s hungry, not starving.'),
-    ('bottle','Offer food first, then milk.','That way, milk doesn’t fill him up.'),
-    ('people','Eat together when you can.','He learns a lot from watching you eat.')])
+  +rows('Find his sweet spot.',[
+    ('bottle','Just woke up?','Milk first, then breakfast soon after.'),
+    ('clock','Getting sleepy?','Milk now, food after his nap.'),
+    ('heart','Hungry between meals?','That’s what a snack is for.')])
   +gtk('GOOD TO KNOW','A snack is just a mini meal.','Same good food, just less of it, at the table.'))
+
 
 # ---------- ALMOST ONE
 ST=[('ml-sip.jpg','Now','Get comfy with a cup.','Water, breast milk or formula, in an open or straw cup.'),
