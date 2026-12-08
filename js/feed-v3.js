@@ -28,6 +28,10 @@
     // Milk feeds (6 weeks to about 4 months)
     mfday: 'v3:mfday', nights: 'v3:nights', ryb: 'v3:ryb', hungry: 'v3:hungry', mfchallenges: 'v3:mfchallenges', supply: 'v3:supply',
     firstbottle: 'v3:firstbottle', pack: 'v3:pack', packf: 'v3:packf', cheat: 'v3:cheat', next2: 'dirD:2', sleep: '!topic:Sleep',
+    // Ready for solids (Dec 7)
+    rfsready: 'v3:rfsready', rfssetup: 'v3:rfssetup', rfsways: 'v3:rfsways', rfsallergens: 'v3:rfsallergens', rfswaiton: 'v3:rfswaiton', rfsgag: 'v3:rfsgag',
+    rfsmilk: 'v3:rfsmilk', vdi: 'v3:vdi', next3: 'dirD:3',
+    foodlist: '!chg:Feeding:d:tray',  // the food guide from the older First foods pages, until First foods is rebuilt
     // Rows that depend on how the family feeds (see mfHome)
     mfglance: () => nurse() ? 'v3:weight' : 'v3:amount',
     mfa: () => feed() === 'Formula' ? 'v3:packf' : feed() === 'Both' ? 'v3:bottles' : pumpOnly() ? 'v3:bottles' : 'v3:firstbottle',
@@ -73,6 +77,8 @@
     /*J*/ ["hd_nurse", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
     /*J*/ ["hd_bottle", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
     /*Yarden Dec 7*/ ["cg_bm", () => true, "Once warmed or at room temperature.", "Once warmed or brought to room temperature. Toss leftovers within 2 hours of the feed ending."],
+    // Ready for solids milk page, pumped breast milk by bottle: breast milk amounts (brief Dec 7), not formula's 32 oz a day
+    ['rfsmilk_f', () => feed() !== 'Formula', '<b>About 4–6 oz a bottle for now.</b><span>Up to 32 oz a day. {S’ll} show you when {s’s} full.</span>', '<b>About 3–5 oz a bottle for now.</b><span>Most take about the same for months. {S’ll} show you when {s’s} full.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
       'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
@@ -129,6 +135,10 @@
     formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0],
     // Milk feeds
     mfday: () => nurse() ? 'exmf_nurse' : 'exmf_bottle', nights: 'nt', ryb: 'ryb', hungry: () => nurse() ? 'hd_nurse' : 'hd_bottle',
+    rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + (pick.ways || 0),
+    rfsallergens: () => 'al_' + ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'][pick.al || 0],
+    rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => nurse() ? 'rfsmilk_n' : 'rfsmilk_f',
+    vdi: () => feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b',
     mfchallenges: 'hub3', supply: 'supmf', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
   };
   // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
@@ -318,9 +328,13 @@
         el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-jump]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Jump(this,${el.dataset.jump})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-deck]').forEach(el => el.setAttribute('onscroll', '__fv3Deck(this)'));
+      root.querySelectorAll('[data-tab]').forEach(el => { const [k, i] = el.dataset.tab.split(':'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-pressed', el.classList.contains('x-on')); el.setAttribute('onclick', `__fv3Tab(this,'${k}',${+i})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-seg]').forEach(el => { const i = +el.dataset.seg; el.classList.toggle('x-on', i === (pick.formula || 0)); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Seg(this,${i})`); el.setAttribute('onkeydown', kb); });
     })}</div>`;
   }
+  // Pickers that swap the whole card (Ready for solids: signs, foods, allergens): pick.<key> = i, then re-render.
+  window.__fv3Tab = (el, k, i) => { const w = el.closest('.fv3'); if (!w) return; pick[k] = i; w.outerHTML = subBody(w.dataset.v3); wake(); };
   window.__fv3Stage = (el, i) => { const w = el.closest('.fv3'); if (!w) return; pick.milk = i; w.outerHTML = subBody(w.dataset.v3); };
   function subPage(id, step) {
     if (!PICK[id]) return null;
@@ -369,7 +383,28 @@
     const mfb = f === 'Formula' ? 'How much per bottle' : 'How much milk to leave';
     return `<div class="fv3 fv3-mfhome">${render('mfhome', { g1: g1[0], g1s: g1[1], mfa, mfb })}</div>`;
   }
-  window.FV3 = { nbHome, mfHome, render, GO, subPage, PICK };
+  /* ---------------- Ready for solids main page ---------------- */
+  // The sign tiles record what the parent has noticed. They never certify readiness or move the stage (stage pattern, Dec 4).
+  const SIGN_KEY = 'ahead-fv3-signs';
+  // Saved per baby: a new baby (another birthday) starts with no signs ticked.
+  const signDob = () => { try { return (typeof profile !== 'undefined' && profile && profile.dob) || ''; } catch (e) { return ''; } };
+  const signsGet = () => { try { const v = JSON.parse(localStorage.getItem(SIGN_KEY) || '{}'); return v.dob === signDob() ? v.on || [] : []; } catch (e) { return []; } };
+  const signsSet = on => { try { localStorage.setItem(SIGN_KEY, JSON.stringify({ dob: signDob(), on })); } catch (e) {} };
+  const signsText = n => [['Which signs do you see?', 'Tap the ones you’ve noticed. Look for all three together, around 6 months.'],
+    ['1 of 3 signs. A good start.', 'Look for all three together, around 6 months.'],
+    ['2 of 3 signs. Getting close!', 'Look for all three together, around 6 months.'],
+    ['All 3 signs. First foods are close.', 'Most babies start around 6 months. Younger? Check with {p} pediatrician first.']][n];
+  window.__fv3Sign = (el) => { const on = signsGet(), i = +el.dataset.sign, k = on.indexOf(i); if (k >= 0) on.splice(k, 1); else on.push(i); signsSet(on);
+    const w = el.closest('.fv3-rfshome'); w.querySelectorAll('[data-sign]').forEach(f => { const y = on.includes(+f.dataset.sign); f.classList.toggle('x-on', y); f.setAttribute('aria-pressed', y); });
+    const [b, sp0] = signsText(on.length), sp = days() >= 213 ? 'Most start around 6 months. Bring your feeding questions to the checkup.' : sp0; w.querySelector('[data-slot="signs"]').textContent = b; w.querySelector('[data-slot="signs-s"]').textContent = (window.__hub && __hub.F ? __hub.F(sp) : sp); };
+  // Still getting ready past 7 months: most babies have started by now, so point to the pediatrician (kept from the older page).
+  function rfsHome() { const on = signsGet(), t = signsText(on.length), b = t[0], sp = days() >= 213 ? 'Most start around 6 months. Bring your feeding questions to the checkup.' : t[1];
+    // Filled by text, not slots, so the page reads right wherever it's rendered.
+    return `<div class="fv3 fv3-rfshome">${render('rfshome', {}, root => root.querySelectorAll('[data-sign]').forEach(f => { const y = on.includes(+f.dataset.sign);
+      f.classList.toggle('x-on', y); f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', y);
+      f.setAttribute('aria-label', f.textContent.trim()); f.setAttribute('onclick', '__fv3Sign(this)'); f.setAttribute('onkeydown', kb); })).replace('SIGNS_B', F(b)).replace('SIGNS_S', F(sp))}</div>`;
+  }
+  window.FV3 = { nbHome, mfHome, rfsHome, render, GO, subPage, PICK };
 
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
   const base = window.changesRoute;
@@ -385,6 +420,10 @@
     if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:1)?$/.test(String(r)) && window.__fdStage === 1 && window.FV3_TPL) {
       const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
       if (start > 0 && end > start) h = h.slice(0, start) + mfHome() + h.slice(end);
+    }
+    if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:2)?$/.test(String(r)) && window.__fdStage === 2 && window.FV3_TPL) {
+      const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
+      if (start > 0 && end > start) h = h.slice(0, start) + rfsHome() + h.slice(end);
     }
     return h;
   };

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<g filter="url(#b)" opacity=".9"><circle cx="92" cy="104" r="62" fill="#f7d3d8"/><circle cx="122" cy="82" r="44" fill="#f9dde0"/><circle cx="76" cy="132" r="40" fill="#f4c6cf"/><circle cx="128" cy="134" r="30" fill="#fbe4e6"/></g>
+<g fill="none" stroke="#6e3550" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M86 52h28M88 52v-6a12 12 0 0 1 24 0v6"/>
+<path d="M82 60h36v10H82z"/>
+<path d="M84 70l-6 16v66a12 12 0 0 0 12 12h20a12 12 0 0 0 12-12V86l-6-16"/>
+<path d="M78 104h12M78 120h8M78 136h12"/>
+<path d="M79 112c10-5 22 5 43 0v40a12 12 0 0 1-12 12H90a12 12 0 0 1-12-12z" fill="#fffaf6" stroke-width="2.6"/>
+</g>
+<g stroke="#6e3550" stroke-width="2.4" stroke-linecap="round"><path d="M150 54v14M143 61h14"/><path d="M48 70v10M43 75h10"/><path d="M152 150v8M148 154h8"/></g>
+</svg>
