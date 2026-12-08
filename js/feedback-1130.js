@@ -375,7 +375,7 @@
     const ok = FOODS.filter(f => groupOf(f) !== 'wait'), wait = FOODS.filter(f => groupOf(f) === 'wait');
     const order = ['fruit', 'veg', 'iron', 'grain', 'dairy', 'sometimes'], list = ok.slice().sort((a, b) => order.indexOf(groupOf(a)) - order.indexOf(groupOf(b)));
     const CH = [['all', 'All'], ['fruit', 'Fruit'], ['veg', 'Veg'], ['iron', 'Iron-rich'], ['grain', 'Grains'], ['dairy', 'Dairy'], ['sometimes', 'Now and then']].filter(([k]) => k === 'all' || ok.some(f => groupOf(f) === k));
-    return page(plainHead('How to serve', 'Can {s} eat this?', 'Pick a food to see how to serve it at {p} age.'),
+    return page(plainHead('How to serve', 'So much to taste.', 'Explore foods and see how to serve them as {s} {grow|grows}.'),
       `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc('Try ‘strawberries’ or ‘hummus’')}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
       + `<div class="fb-chips fb-foodchips" role="group" aria-label="${esc(F('Filter foods'))}">${CH.map(([k, t], i) => `<button class="${i ? '' : 'is-on'}" aria-pressed="${!i}" onclick="fbFoodKind('${k}', this)">${F(t)}</button>`).join('')}</div>`
       + `<section class="fb-group fb-allfoods is-open"><div class="fb-rhead"><h2 class="hub-h2" data-kind-title>${F('All foods')}</h2><span class="fb-count" data-kind-count>${F(ok.length + ' foods')}</span></div><div class="fb-foods">${list.map(tile).join('')}</div></section>`
