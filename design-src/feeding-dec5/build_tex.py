@@ -11,14 +11,14 @@ def tex(SET,blw,pre):
           +'<div class="lb3">'+''.join(f'<figure><img src="{A}{im}.jpg"><figcaption>{n}</figcaption></figure>' for im,n in fs)+'</div>'
           +f'<div class="cap3" style="margin-top:14px"><small style="display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-bottom:2px">{when}</small><b>{t}</b><span>{l}</span></div>'
           +'<div class="rdy">'+CK2+'<span>'+ready+'</span></div></div>')
-    fpage(f'{pre}_{k}.html','Learning to chew','From slurps to chews.','He’s learning to chew, not just swallow.',
+    fpage(f'{pre}_{k}.html','Textures','From slurps to chews.','Bite by bite, as his skills grow.',
       card+rows('Lumps don’t have to be scary.',[
-         ('heart','No teeth? No problem.','His gums can mash soft food. If it squashes between your fingers, it’s soft enough.'),
+         ('heart','No teeth? No problem.','His gums can mash it. If it squashes between your fingers, it’s ready.'),
          ('drop','Expect a little gagging.','It’s a reflex that protects him while he learns. Stay close and calm.'),
          ('leaf','Make a favorite lumpier.','He already knows the taste, so only the texture is new.')])
-      +'<a class="mlk">Gagging or choking? Know the difference.<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>'
-      +gtk('GOOD TO KNOW','Little lumps, big learning.','They help him learn to chew. Aim for soft lumps before 9 months.'))
+      +gtk('GOOD TO KNOW','Earlier is easier.','Soft lumps before 9 months help him take to more foods later.')
+      +'<a class="mlk">Gagging or choking? Know the difference.<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>')
 TEX[2]=('Pieces',)+TEX[2][1:]
-TEX[1]=TEX[1][:3]+('A few little lumps.','Swap the blender for a fork.')+TEX[1][5:]
+TEX[1]=TEX[1][:3]+('A few little lumps.','Swap the blender for a fork.','Move on when he handles them without much fuss.')
 tex(TEX,False,'ff_lumps')
 tex(BLW,True,'ff_lumps_blw')
