@@ -31,6 +31,11 @@
     // Ready for solids (Dec 7)
     rfsready: 'v3:rfsready', rfssetup: 'v3:rfssetup', rfsways: 'v3:rfsways', rfsallergens: 'v3:rfsallergens', rfswaiton: 'v3:rfswaiton', rfsgag: 'v3:rfsgag',
     rfsmilk: 'v3:rfsmilk', vdi: 'v3:vdi', next3: 'dirD:3',
+    // First foods (Dec 7 designs)
+    ffface: 'v3:ffface', ffamount: 'v3:ffamount', ffallergens: 'v3:ffallergens', fftextures: 'v3:fftextures', ffday: 'v3:ffday', ffhub: 'v3:ffhub',
+    ffhub0: 'v3:ffrefuse', ffhub1: 'v3:ffteeth', ffhub2: 'v3:ffsick', ffhub3: 'v3:rfsmilk', ffhub4: 'v3:ffpoopfirm', ffhub5: 'v3:ffpoopcolor', ffhub6: 'v3:ffrash', ffhub7: 'v3:rfsgag',
+    ffrefuse: 'v3:ffrefuse', ffteeth: 'v3:ffteeth', ffsick: 'v3:ffsick', ffpoopfirm: 'v3:ffpoopfirm', ffpoopcolor: 'v3:ffpoopcolor', ffrash: 'v3:ffrash',
+    recipes: '!chg:Feeding:mock:recipes', next4: 'dirD:4', carepoop: '!chg:Daily rhythm:d:poop',
     // Food guide: today's food library, kept with updated copy (first-foods-brief, Dec 7)
     foodlist: '!chg:Feeding:mock:serve',
     ...Object.fromEntries(['nutbutter', 'egg', 'yogurt', 'pasta', 'tofu', 'salmon', 'shrimp', 'hummus'].map(f => ['srv' + f, '!chg:Feeding:mock:serve-' + f])),
@@ -80,6 +85,9 @@
     /*J*/ ["hd_bottle", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
     /*Yarden Dec 7*/ ["cg_bm", () => true, "Once warmed or at room temperature.", "Once warmed or brought to room temperature. Toss leftovers within 2 hours of the feed ending."],
     // Ready for solids milk page, pumped breast milk by bottle: breast milk amounts (brief Dec 7), not formula's 32 oz a day
+    // First foods amount page, bottle-fed breast milk (pumping, or pumped plus formula): not formula's 24–32 oz
+    ['ff_amount', () => feed() !== 'Formula', '<b>Still about 24–32 oz a day.</b><span>Formula still covers most of {p} needs.</span>', () => feed() === 'Both' ? '<b>Bottles about as often as before.</b><span>Breast milk and formula still cover most of {p} needs.</span>' : '<b>Bottles about as often as before.</b><span>Breast milk still covers most of {p} needs.</span>'],
+    ['ff_amount_n', () => feed() === 'Both', '<span>Breast milk still covers most of {p} needs.</span>', '<span>Breast milk and formula still cover most of {p} needs.</span>'],
     ['rfsmilk_f', () => feed() !== 'Formula', '<b>About 4–6 oz a bottle for now.</b><span>Up to 32 oz a day. {S’ll} show you when {s’s} full.</span>', '<b>About 3–5 oz a bottle for now.</b><span>Most take about the same for months. {S’ll} show you when {s’s} full.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
     ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
@@ -141,6 +149,9 @@
     rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + (pick.ways || 0),
     rfsallergens: () => 'al_' + ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'][pick.al || 0],
     rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => nurse() ? 'rfsmilk_n' : 'rfsmilk_f',
+    ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
+    ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
+    ffallergens: () => { const k = ALG[pick.ffal != null ? pick.ffal : Math.max(0, ALG.findIndex(x => !algTried().includes(x)))] || 'peanut'; return 'ffal_' + k + (algTried().includes(k) ? '_t' : ''); },
     vdi: () => feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b',
     mfchallenges: 'hub3', supply: 'supmf', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
   };
@@ -159,6 +170,18 @@
     sel.setAttribute('onchange', onchange); sel.setAttribute('aria-label', 'Change');
   };
   const chipText = (chip, t) => { const n = [...chip.childNodes].find(x => x.nodeType === 3); if (n) n.nodeValue = t; };
+  /* First foods allergens: which of the 9 he's tried, saved per baby (by birthday). */
+  const ALG = ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'];
+  const ALG_KEY = 'ahead-fv3-allergens';
+  const babyDob = () => { try { return (typeof profile !== 'undefined' && profile && profile.dob) || ''; } catch (e) { return ''; } };
+  const algTried = () => { try { const v = JSON.parse(localStorage.getItem(ALG_KEY) || '{}'); return v.dob === babyDob() ? v.tried || [] : []; } catch (e) { return []; } };
+  window.__fv3Tried = (el, k) => { const t = algTried(); if (!t.includes(k)) t.push(k); try { localStorage.setItem(ALG_KEY, JSON.stringify({ dob: babyDob(), tried: t })); } catch (e) {}
+    pick.ffal = ALG.indexOf(k); const w = el.closest('.fv3'); w.outerHTML = subBody(w.dataset.v3); wake(); };
+  const algPaint = w => { const t = algTried();
+    w.querySelectorAll('.x-alg > figure').forEach((f, i) => f.classList.toggle('x-dn', t.includes(ALG[i])));
+    const n = w.querySelector('.x-alst span'); if (n) n.textContent = `${t.length} of 9`;
+    const bar = w.querySelector('.x-albar i'); if (bar) bar.style.width = (t.length / 9 * 100) + '%';
+    w.querySelectorAll('[data-fftry]').forEach(b => { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); b.setAttribute('onclick', `__fv3Tried(this,'${b.dataset.fftry}')`); b.setAttribute('onkeydown', kb); }); };
   const CTRL = {
     // Is he getting enough: wet diapers and poops by day of life (slider: Day 1, 3, 5, 6+).
     enough2: { init: (w, st) => { const d = days(); st.day = st.day != null ? st.day : d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; st.real = d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; },
@@ -293,6 +316,7 @@
     if (navigator.share) navigator.share({ title: 'Feeding instructions', text }).catch(() => {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done('Copied. Paste it in a message.'), () => {}); };
   const states = {};
+  ALG.forEach(k => ['', '_t'].forEach(t => { CTRL['ffal_' + k + t] = { init: algPaint, apply() {} }; }));
   const ctl = w => CTRL[w.dataset.tpl];
   window.__fv3Set = (el, k, v) => { const w = el.closest('.fv3'), c = w && ctl(w); if (!c) return; const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); st[k] = v; c.apply(w, st); };
 
@@ -408,7 +432,13 @@
       f.classList.toggle('x-on', y); f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', y);
       f.setAttribute('aria-label', f.textContent.trim()); f.setAttribute('onclick', '__fv3Sign(this)'); f.setAttribute('onkeydown', kb); })).replace('SIGNS_B', F(b)).replace('SIGNS_S', F(sp))}</div>`;
   }
-  window.FV3 = { nbHome, mfHome, rfsHome, render, GO, subPage, PICK };
+  /* ---------------- First foods main page ---------------- */
+  // The food picker swaps the answer (one template per food).
+  window.__fv3FFood = (el) => { pick.ffood = +el.dataset.ffood; const w = el.closest('.fv3-ffhome'); w.outerHTML = ffHome(); };
+  function ffHome() { const n = pick.ffood || 0;
+    return `<div class="fv3 fv3-ffhome fv3-ffhome_${n}">${render('ffhome_' + n, {}, root => root.querySelectorAll('[data-ffood]').forEach(f => {
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', +f.dataset.ffood === n); f.setAttribute('onclick', '__fv3FFood(this)'); f.setAttribute('onkeydown', kb); }))}</div>`; }
+  window.FV3 = { nbHome, mfHome, rfsHome, ffHome, render, GO, subPage, PICK };
   // Search: Vitamin D & iron can be found by name (no row on the Milk feeds or Ready for solids main pages, by design)
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:vdi', 'Feeding', 'Vitamin D & iron drops', 'Who needs them, and from when', 8191, 0]); } catch (e) {}
 
@@ -426,6 +456,15 @@
     if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:1)?$/.test(String(r)) && window.__fdStage === 1 && window.FV3_TPL) {
       const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
       if (start > 0 && end > start) h = h.slice(0, start) + mfHome() + h.slice(end);
+    }
+    if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:3)?$/.test(String(r)) && window.__fdStage === 3 && window.FV3_TPL) {
+      const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
+      if (start > 0 && end > start) {
+        // No solids answer yet but old enough that most have started: keep the app's quiet "Not started solids yet?" link, under the first card.
+        const note = (h.match(/<div class="hub-browse fd-assumed">[\s\S]*?<\/div>/) || [''])[0];
+        let ff = ffHome(); if (note) { const c = ff.indexOf('<div class="x-c5'); ff = c > 0 ? ff.slice(0, c) + note + ff.slice(c) : note + ff; }
+        h = h.slice(0, start) + ff + h.slice(end);
+      }
     }
     if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:2)?$/.test(String(r)) && window.__fdStage === 2 && window.FV3_TPL) {
       const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
