@@ -81,7 +81,7 @@ s = s.replace('</style><section', '''.pl2{display:grid;grid-template-columns:1fr
 .ql8 a svg:first-child{width:20px;height:20px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ql8 a .cv{margin-left:auto}
 .bw figcaption span{font-size:12.5px}
-.tt h1,.tt p,.hd5 b{text-wrap:balance}
+
 </style><section''', 1)
 s = s.replace('class="an6" style="padding-top:12px"><a style="margin-top:0;gap:8px;width:100%">','class="an6" style="padding:12px 2px 2px"><a style="margin-top:0;gap:8px;width:100%">')
 open('meals_main.html', 'w').write(s)
