@@ -55,7 +55,7 @@ for k,(lab,fs,when,t,l,ready) in enumerate(TEX):
           +f'<div class="cap3" style="margin-top:14px"><small style="display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-bottom:2px">{when}</small><b>{t}</b><span>{l}</span></div>'
           +'<div class="rdy">'+CK2+'<span>'+ready+'</span></div>'
           +'</div>')
-    fpage(f'ff_lumps_{k}.html','Textures','What comes after purées?','Little by little, as his skills grow.',
+    fpage(f'ff_lumps_{k}.html','Textures','Ready for new textures?','Little by little, as his skills grow.',
       card
       +rows('Lumps don’t have to be scary.',[
          ('heart','No teeth? No problem.','His gums can mash soft food. If it squashes between your fingers, it’s soft enough.'),

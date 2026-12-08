@@ -10,7 +10,7 @@ s = s.replace('<span>Ready for solids</span><span class="on">First foods</span><
 
 # top card text
 s = s.replace('<div class="k">FEEDING · FIRST FOODS</div><h1>Introducing… his first tasting menu.</h1><p>Imagine tasting all this for the very first time.</p>',
-              '<div class="k">FEEDING · MEALS</div><h1>Same dinner, smaller diner.</h1><p>One meal for you. A few little tweaks for him.</p>')
+              '<div class="k">FEEDING · MEALS</div><h1>Same dinner, smaller diner.</h1><p>One meal for both of you. A few little tweaks for him.</p>')
 
 # top card scene: a big plate and a little plate, same scene style as the bib
 INK = '#a8664a'
@@ -30,7 +30,7 @@ s = re.sub(r'<svg class="sn".*?</svg></div>', lambda m: scene + '</div>', s, cou
 band = ('<div class="band"><div class="sw5"><div>Breakfast</div><div>Lunch</div><div class="on">Dinner</div></div>'
   '<div class="bw" style="margin-top:0"><figure><img src="' + A + 'ml-your-dinner.jpg"><figcaption><b>Your plate</b><span>Pasta with meat sauce</span></figcaption></figure>'
   '<figure><img src="' + A + 'ml-his-dinner.jpg"><figcaption><b>His plate</b><span>Soft pasta, crumbled meat</span></figcaption></figure></div>'
-  '<div class="hw7"><div><b>Set his aside before the salt.</b><span>Then keep it soft, and small enough to pinch.</span></div></div></div>'
+  '<div class="hw7"><div><b>Set his portion aside before adding salt.</b><span>Then keep it soft, and small enough to pinch.</span></div></div></div>'
   '<div class="an6" style="padding-top:10px"><a style="margin-top:0">More family meal ideas ' + CV.replace('class="cv"', 'class="cv"') + '</a></div></div>')
 s = re.sub(r'<div class="band">.*?More foods and how to serve them.*?</a></div></div>', lambda m: band, s, count=1, flags=re.S)
 
@@ -55,17 +55,14 @@ s = s.replace('And remember, milk is still his main food.</p></div>',
 s = re.sub(r' <h2 class="s5">His little menu is growing\.</h2>.*?</div></div>\n', '', s, count=1, flags=re.S)
 
 # heads up: almost one (whole card is the link)
-cup = ('<svg viewBox="0 0 120 80" style="width:96px;height:64px;flex:none" fill="none" stroke="#6e3550" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
-  '<path d="M18 16h14M20 16v-5a5 5 0 0 1 10 0v5M17 22h16M19 22l-2 6v38a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5V28l-2-6" fill="#fffaf6"/><path d="M17 44c5-2 11 2 16 0" />'
-  '<path d="M46 46h14M55 41l5 5-5 5"/>'
-  '<path d="M74 28h30l-3 38a5 5 0 0 1-5 4.5H82a5 5 0 0 1-5-4.5z" fill="#fffaf6"/><path d="M76 44h26"/><path d="M104 36h4a5 5 0 0 1 0 10h-5"/>'
-  '<path d="M92 12v6M101 15l-3 5M83 15l3 5" stroke-width="2.2"/></svg>')
+cup = '<img src="'+A+'hu-cup.svg" style="width:64px;height:64px;transform:scale(1.25)">'
 hu = ('<div class="hu5w" style="margin-top:12px;background:#fcecdf;border-radius:22px"><div class="hu5" style="padding:12px 14px 12px 16px"><div><small>ALMOST ONE</small><b>Already?!</b><span>Cups now, and a new milk chapter at 12 months.</span></div>' + cup + CV + '</div></div>')
 s = re.sub(r'<div class="hu5w".*?</div></div>\n', lambda m: hu + '\n', s, count=1, flags=re.S)
 
 # no next stage: quick links instead
-ql = ('<div class="ql8"><a><svg viewBox="0 0 24 24"><path d="M12 3.5c3.6 0 6.5 5 6.5 9.5a6.5 6.5 0 0 1-13 0c0-4.5 2.9-9.5 6.5-9.5z"/></svg>Allergens' + CV + '</a>'
-      '<a><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>Food safety' + CV + '</a></div>')
+ql = ('<div class="c5" style="padding:4px 14px 6px">'
+  '<div class="rw"><span class="ib" style="background:#fdeedd"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8f4a68"><path d="M12 3.5c3.6 0 6.5 5 6.5 9.5a6.5 6.5 0 0 1-13 0c0-4.5 2.9-9.5 6.5-9.5z"/></svg></span><div><b>Peanut, egg &amp; other allergens</b><span>Keep them on his menu.</span></div>'+CV+'</div>'
+  '<div class="rw" style="border-bottom:0"><span class="ib" style="background:#fbdbe5"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8f4a68"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg></span><div><b>Choking &amp; food safety</b><span>The first aid steps, and what to wait on.</span></div>'+CV+'</div></div>')
 s = re.sub(r'<div class="nx5">.*?</div>\n', lambda m: ql + '\n', s, count=1, flags=re.S)
 s = s.replace('</style><section', '''.ql8{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .ql8 a{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:12px 12px;font-size:14px;font-weight:700;color:#8f2f5a;box-shadow:0 1px 2px rgba(60,30,45,.04)}
