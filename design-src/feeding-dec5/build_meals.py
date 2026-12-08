@@ -39,7 +39,7 @@ s = re.sub(r'<div class="band">.*?More foods and how to serve them.*?</a></div><
 s = s.replace('<b>Well, that’s a new face.</b><small>A funny face doesn’t always mean he hates it.</small>',
               '<b>Look at those little fingers.</b><small>More and more, he wants to do it himself.</small>')
 s = s.replace('<figure><img src="assets/feeding_new/ff-scrunch.jpg"><figcaption><b>The scrunch</b><span>Give it a sec</span></figcaption></figure><figure><img src="assets/feeding_new/ff-reach.jpg"><figcaption><b>Reaches out</b><span>Offer more</span></figcaption></figure><figure><img src="assets/feeding_new/ff-cue-away.jpg"><figcaption><b>Turns away</b><span>Let him stop</span></figcaption></figure>',
-              f'<figure><img src="{A}ml-pinch.jpg"><figcaption><b>Pinches</b><span>Offer tiny bites</span></figcaption></figure><figure><img src="{A}ml-scoop.jpg"><figcaption><b>Scoops</b><span>Preload his spoon</span></figcaption></figure><figure><img src="{A}ml-sip.jpg"><figcaption><b>Sips</b><span>Try an open cup</span></figcaption></figure>')
+              f'<figure><img src="{A}ml-pinch.jpg"><figcaption><b>Pinches</b><span>Offer soft bites</span></figcaption></figure><figure><img src="{A}ml-scoop.jpg"><figcaption><b>Scoops</b><span>Preload his spoon</span></figcaption></figure><figure><img src="{A}ml-sip.jpg"><figcaption><b>Sips</b><span>Try an open cup</span></figcaption></figure>')
 s = s.replace('<b>Not every meal goes to plan.</b><span>Refusing food, constipation or a rash?</span>',
               '<b>Not every meal goes to plan.</b><span>Throwing food, mess or a rash?</span>')
 CHOKE=('<div class="an6" style="padding-top:12px"><a style="margin-top:0;gap:8px;width:100%"><svg viewBox=\"0 0 24 24\" style=\"width:18px;height:18px;fill:none;stroke:#8f4a68;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none\"><path d=\"M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z\"/></svg>Choking first aid &amp; food safety<span style="flex:1"></span>'+CV+'</a></div>')
@@ -48,7 +48,7 @@ s=s[:j]+CHOKE+s[j:]
 
 # glance card
 s = s.replace('<b>Wait, that’s all he ate?</b><small>A few bites is a great start. He’ll build up.</small>',
-              '<b>Hungry today, picky tomorrow?</b><small>Totally normal. Look at the whole week.</small>')
+              '<b>Hungry today, not tomorrow?</b><small>Totally normal. Look at the whole week.</small>')
 s = s.replace('<div class="gs"><div><b>1–2 tsp</b><span>Each meal</span></div><div><b>1–2</b><span>Meals a day</span></div><div><b>4–8 oz</b><span>Water a day</span></div></div>',
               '<div class="gs"><div><b>3</b><span>Meals a day</span></div><div><b>1–2</b><span>Snacks a day</span></div><div><b>24 oz</b><span>Milk a day</span></div></div>')
 s = s.replace('And remember, milk is still his main food.</p></div>',
