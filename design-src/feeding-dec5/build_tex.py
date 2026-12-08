@@ -15,7 +15,7 @@ def tex(SET,blw,pre):
       card+rows('Chewing takes practice.',[
          ('heart','No teeth? No problem.','His gums can mash it. If it squashes between your fingers, it’s ready.'),
          ('drop','Expect a little gagging.','It’s a reflex that protects him while he learns. Stay close and calm.'),
-         ('leaf','Try a favorite a new way.','Same taste, new texture, so only one thing is new.')])
+         ('leaf','Try a favorite a new way.','Same taste, just a new texture or size.')])
       +gtk('GOOD TO KNOW','Earlier is easier.','New textures before 9 months help him take to more foods later.')
       +'<a class="mlk">Gagging or choking? Know the difference.<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>')
 TEX[2]=('Pieces',)+TEX[2][1:]

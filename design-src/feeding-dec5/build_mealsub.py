@@ -81,16 +81,36 @@ mpage('ml_throw.html','Throwing food','Food on the floor again?','He’s discove
 HEAD_S+='<style>.mt{display:flex;gap:6px;flex-wrap:nowrap;margin-top:8px}.mt span{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#fff;flex:none}.mt span.b{background:#8f2f5a}.mt span.f{background:#f1dfe6}.mt span.s{background:#fdeedd}.mt svg{width:20px;height:20px;fill:none;stroke:#8f2f5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mt span.b svg{stroke:#fff}.mt span.f svg{stroke:#c99aac}.mtr{padding:12px 0}.mtr+.mtr{border-top:1px solid rgba(143,47,90,.14)}.mtr b{display:block;font-size:15.5px;color:#2a2430}.mtr em{display:block;font-style:normal;font-size:13.5px;color:#6d6570;margin-top:1px}</style>'
 def mt(seq): return '<div class="mt">'+''.join(f'<span class="{c if c!="m" else ""}"><svg viewBox="0 0 24 24">{ICON["bottle"] if c=="m" else ICON["bowl"] if c in "bf" else ICON["apple"]}</svg></span>' for c in seq)+'</div>'
 ICON['apple']='<circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/>'
-mcard=('<div class="cmpc"><h2 style="margin:0 0 4px;font-size:18px">Spot the difference.</h2><p style="margin:0 0 4px;font-size:14px;color:#6d6570">Same baby, same day. Just less milk.</p>'
-  +'<div class="mtr"><b>Lots of milk</b><em>Full from bottles, so he picks at meals.</em>'+mt('mmfmmfmm')+'</div>'
-  +'<div class="mtr"><b>Room for meals</b><em>Milk at wake-ups and bedtime. Hungry for food.</em>'+mt('mbmbsbm')+'</div></div>')
-mpage('ml_milk.html','Milk and meals','All milk, no meals?','A lot of milk can leave little room for food.',
-  mcard+rows('Let’s make room for meals.',[
-    ('clock','Offer meals first.','Then milk after, or between meals.'),
-    ('cup','Serve water with meals.','A few sips from his cup, instead of milk.'),
+HEAD_S+='<style>.sw2{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;margin-top:8px}.sw2>div{background:#fff;border-radius:16px;padding:14px 8px;text-align:center}.sw2>div.f{background:#f1dfe6}.sw2>div.f svg{stroke:#c08aa0}.sw2>div.b{background:#8f2f5a}.sw2>div.b svg{stroke:#fff}.sw2>div.b b,.sw2>div.b span{color:#fff}.sw2 i{font-style:normal;text-align:center;color:#c08aa0;font-size:18px}.sw2 svg{width:28px;height:28px;fill:none;stroke:#8f2f5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sw2 b{display:block;font-size:16px;color:#2a2430;margin-top:6px}.sw2 span{display:block;font-size:13.5px;color:#6d6570;margin-top:2px}.swl{display:block;font-size:13.5px;font-weight:700;color:#8f4a68;margin-top:4px}</style>'
+def tile(k,ic,t,l): return f'<div class="{k}"><svg viewBox="0 0 24 24">{ICON[ic]}</svg><b>{t}</b><span>{l}</span></div>'
+mcard=('<div class="cmpc"><h2 style="margin:0 0 6px;font-size:18px">A little change in timing.</h2>'
+  +'<small class="swl">Just had a big milk feed?</small><div class="sw2">'+tile('','bottle','Milk','Full tummy')+'<i>→</i>'+tile('f','bowl','Meal','Less interested')+'</div>'
+  +'<div style="border-top:1px solid rgba(143,47,90,.14);margin:16px 0 10px"></div>'
+  +'<small class="swl">Try switching things around.</small><div class="sw2">'+tile('b','bowl','Meal','Ready to explore')+'<i>→</i>'+tile('','bottle','Milk','Afterward')+'</div>'
+  +'<p style="margin:12px 2px 0;font-size:14px;color:#4f4a55">A new order can make all the difference. He still gets the milk he needs.</p></div>')
+mpage('ml_milk.html','Milk and meals','All milk, no meals?','Milk is easy. Eating takes a little more effort.',
+  mcard+rows('Let’s make meals more inviting.',[
+    ('clock','Catch him at the right moment.','Not too full, not too hungry, not too tired.'),
+    ('heart','Start with something he loves.','A familiar favorite gets him interested.'),
     ('bottle','Keep milk to about 24 oz.','More than that can fill him up.')])
-  +gtk('GOOD TO KNOW','Milk still matters.','It’s his main food until he turns one.')
+  +gtk('GOOD TO KNOW','Milk still matters.','It’s his main food until he turns one, and he’ll drink a little less as he eats more.')
   +CALL.format('Not gaining weight, or refusing most foods for weeks? Call his doctor.'))
+
+# ---------- CUPS (home: Ready for solids, linked from the Cup tab)
+HEAD_S+='<style>.cp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cp3>div{text-align:center}.cp3 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}.cp3 b{display:block;font-size:15.5px;color:#2a2430;margin-top:8px}.cp3 span{display:block;font-size:13px;color:#6d6570;margin-top:2px;line-height:1.3}.cp3 em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;margin-top:8px}.cp3 em.y{background:#e3f1e7;color:#2f6b45}.cp3 em.n{background:#f3ece9;color:#7d6a62}</style>'
+CP=[('cup-open.jpg','Open cup','From 6 months, with your help','Best for skills','y'),('cup-straw-sq.jpg','Straw cup','Often gets it by 9 months','For outings','y'),('cup-sippy.jpg','Sippy cup','Spill-proof, but skips the skill','Now and then','n')]
+ccard=('<div class="cmpc"><h2 style="margin:0 0 12px;font-size:18px">Start with these two.</h2><div class="cp3">'+''.join(f'<div><img src="{A}{p}"><b>{n}</b><span>{l}</span><em class="{k}">{v}</em></div>' for p,n,l,v,k in CP)+'</div></div>')
+def rpage(fn,kick,h1,lead,body):
+    nv='<div class="nv"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Feeding · Ready for solids</b><span></span></div>'
+    open(fn,'w').write(HEAD_S+f'</head><body><div><section class="wph">\n {nv}\n <div class="k">{kick}</div>\n <h1>{h1}</h1>\n <p class="lead">{lead}</p>\n{body}\n</section></div></body></html>')
+rpage('rfs_cups.html','His first cup','Which cup do I buy?','Good news: you can skip the sippy cup.',
+  ccard
+  +rows('His first sips.',[
+    ('drop','Pour just a splash.','Less to spill while he learns to tip.'),
+    ('hand','Hold it with him.','Tip it slowly to his lips and let him sip.'),
+    ('clock','Offer it with meals.','Water with food, from 6 months.')])
+  +STRIP.format('No carrying a cup around all day. Constant sipping is hard on new teeth.')
+  +gtk('GOOD TO KNOW','Coughing and dribbling are normal.','He’s learning to control the flow. Small sips help.'))
 
 # ---------- AMOUNTS
 HEAD_S+='<style>.gs3{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:16px;padding:12px 4px}.gs3>div{text-align:center}.gs3>div+div{border-left:1px solid #f0e3e8}.gs3 b{display:block;font-size:22px;color:#8f2f5a}.gs3 span{display:block;font-size:13px;color:#6d6570;margin-top:2px}.mf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}.mf>div{text-align:center}.mf .br{height:150px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}.mf .ml{background:#fdf6f8;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#8f4a68}.mf .fd{background:#c97a98;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff}.mf .on .fd{background:#8f2f5a}.mf .on .br{box-shadow:0 0 0 2.5px #8f2f5a}.mf small{display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-top:8px}.mf b{display:block;font-size:15px;color:#2a2430;margin-top:1px}.mf em{display:block;font-style:normal;font-size:12.5px;color:#6d6570}.mfl{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:12.5px;color:#6d6570}.mfl span{display:flex;align-items:center;gap:5px}.mfl i{width:11px;height:11px;border-radius:3px;display:block}</style>'
