@@ -62,6 +62,7 @@ spage('setup.html','His seat','Let’s get him set up.','A steady seat lets him 
     +''.join(f'<div class="r3"><img class="thb" src="assets/feeding_new/{im}" style="object-position:{pos}"><div><b>{b}</b><span>{s}</span></div></div>' for im,pos,b,s in [
       ('rs-spoon-use.jpg','62% 35%','Grab a small, soft spoon.','Shallow, so he can take the food off with his lips.'),
       ('rs-bib-use.jpg','50% 55%','Add a bib and a mat.','Food will go everywhere. That’s part of the learning.')])
+    +'<div class="r3"><img class="thb" src="assets/feeding_new/cup-straw-sq.jpg"><div style="flex:1"><b>Pick a small cup.</b><span>Open or straw both work.</span></div><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#b58a9c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;align-self:center"><path d="M9 6l6 6-6 6"/></svg></div>'
     +'</div></div></div>'
   +STRIP.format('Buckle him in every time, and stay right beside him while he eats.')
   +gtk('GOOD TO KNOW','No need to buy the whole baby aisle.','A safe seat and a few basics are plenty.'))
