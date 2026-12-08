@@ -45,7 +45,7 @@ page('gr_mf.html','Weight gain','Growing at his own pace.','It’s not about bei
   f'<div class="cmpc"><div class="gch">{mf_svg}<div class="gnote">An example, not Leo’s chart. Dots are checkups.</div></div>'
   '<div class="gcap"><b>Small babies can be thriving babies.</b><span>The 10th percentile isn’t a grade. It just means he’s smaller than most.</span></div></div>'
   +rows('Three clues to look for.',[
-    ('up','Following his own curve.','Each checkup, he lands near the same spot on the chart.'),
+    ('up','Following his own curve.','Each checkup, he lands near the same curve on the chart.'),
     ('diaper','Plenty of wet diapers.','Usually 6 or more a day.'),
     ('drop','Drinking well.','Swallowing well, even as feeds get shorter.')])
   +CALL.format('Slipping down the chart, fewer wet diapers or very sleepy? Call his doctor.'),stage='Milk feeds')
