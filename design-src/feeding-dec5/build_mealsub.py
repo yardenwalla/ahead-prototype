@@ -193,3 +193,18 @@ open('ml_hub.html','w').write(head+f'''<body><div><section class="wph">
  <p class="lead">Meals can get messy. Let’s figure it out together.</p>
  {body}
 </section></div></body></html>''')
+
+# ---------- ALLERGENS at Meals: all nine tried, so the job is keeping them going
+TRIED=set(n for n,_ in ALS)
+h,items,amt,serve=KEEP['Peanut']
+box=(f'<div class="als"><h3>{h}</h3>'
+     +'<div class="kg">'+''.join(f'<figure><img src="{A}{p}.jpg"><b>{t}</b><span>{l}</span></figure>' for p,t,l in items)+'</div>'
+     +f'<div class="alamt"><span><b>How much?</b> {amt}</span></div>'
+     +f'<div class="lkr">More ways to serve peanut{CHV}</div></div>')
+mpage('ml_allergens.html','Allergens','Keep them on his menu.','He’s tried all 9. Now keep them coming.',
+  f'<div class="cmpc"><div class="alst"><b>What’s on his menu?</b><span>9 of 9</span></div><div class="albar"><i style="width:100%"></i></div><div class="alg">{ffalgrid("Peanut")}</div>{box}</div>'
+  +rows('Make it part of family meals.',[
+    ('heart','Cook them into what you eat.','Egg in pancakes, sesame in hummus, fish for dinner.'),
+    ('clock','Aim for a few times a week.','Small, regular tastes are what count.'),
+    ('leaf','Pick it back up after a break.','Missed a few weeks? Just offer it again.')])
+  +CALL.format('Swollen lips or face, or trouble breathing? Call 911.'))
