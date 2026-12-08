@@ -31,7 +31,7 @@ band = ('<div class="band"><div class="sw5"><div>Breakfast</div><div>Lunch</div>
   '<div class="bw" style="margin-top:0"><figure><img src="' + A + 'ml-your-dinner.jpg"><figcaption><b>Your plate</b><span>Pasta with meat sauce</span></figcaption></figure>'
   '<figure><img src="' + A + 'ml-his-dinner.jpg"><figcaption><b>His plate</b><span>Soft pasta, crumbled meat</span></figcaption></figure></div>'
   '<div class="hw7"><div><b>Set his portion aside before adding salt.</b><span>Then keep it soft, and small enough to pinch.</span></div></div></div>'
-  '<div class="an6" style="padding-top:10px"><a style="margin-top:0">More family meal ideas ' + CV.replace('class="cv"', 'class="cv"') + '</a></div></div>')
+  '<div class="an6" style="padding-top:10px"><a style="margin-top:0;align-items:center;width:100%"><span style="flex:1"><span style=\"display:block;color:#8f2f5a;font-weight:700\">More family meal ideas</span><span style="display:block;font-size:13px;font-weight:500;color:#7d6a72;margin-top:1px">Plus easy ways to keep allergens on his menu.</span></span>' + CV + '</a></div></div>')
 s = re.sub(r'<div class="band">.*?More foods and how to serve them.*?</a></div></div>', lambda m: band, s, count=1, flags=re.S)
 
 # skill card: little fingers
@@ -41,6 +41,9 @@ s = s.replace('<figure><img src="assets/feeding_new/ff-scrunch.jpg"><figcaption>
               f'<figure><img src="{A}ml-pinch.jpg"><figcaption><b>Pinches</b><span>Soft little pieces</span></figcaption></figure><figure><img src="{A}ml-scoop.jpg"><figcaption><b>Scoops</b><span>Spoon practice</span></figcaption></figure><figure><img src="{A}ml-sip.jpg"><figcaption><b>Sips</b><span>From an open cup</span></figcaption></figure>')
 s = s.replace('<b>Not every meal goes to plan.</b><span>Refusing food, constipation or a rash?</span>',
               '<b>Not every meal goes to plan.</b><span>Throwing food, picky days or a rash?</span>')
+CHOKE=('<div class="pr" style="margin-top:8px"><span class="ib" style="background:#fbdbe5;border-radius:50%"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8f4a68"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg></span><div><b>Choking &amp; food safety</b><span>First aid steps, and foods to wait on.</span></div>'+CV+'</div>')
+i=s.index('Throwing food, picky days or a rash?</span></div>'); j=s.index('</div></div>',i)+6
+s=s[:j]+CHOKE+s[j:]
 
 # glance card
 s = s.replace('<b>Wait, that’s all he ate?</b><small>A few bites is a great start. He’ll build up.</small>',
@@ -62,8 +65,8 @@ s = re.sub(r'<div class="hu5w".*?</div></div>\n', lambda m: hu + '\n', s, count=
 # no next stage: quick links instead
 ql = ('<div class="c5" style="padding:4px 14px 6px">'
   '<div class="rw"><span class="ib" style="background:#fdeedd"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8f4a68"><path d="M12 3.5c3.6 0 6.5 5 6.5 9.5a6.5 6.5 0 0 1-13 0c0-4.5 2.9-9.5 6.5-9.5z"/></svg></span><div><b>Peanut, egg &amp; other allergens</b><span>Keep them on his menu.</span></div>'+CV+'</div>'
-  '<div class="rw" style="border-bottom:0"><span class="ib" style="background:#fbdbe5"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8f4a68"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg></span><div><b>Choking &amp; food safety</b><span>The first aid steps, and what to wait on.</span></div>'+CV+'</div></div>')
-s = re.sub(r'<div class="nx5">.*?</div>\n', lambda m: ql + '\n', s, count=1, flags=re.S)
+  '<div class="rw" style="border-bottom:0"><span class="ib" style="background:#fbdbe5"><svg class="ic" viewBox="0 0 24 24" style="stroke:#8f4a68"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg></span><div><b>Choking &amp; food safety</b><span>First aid steps, and foods to wait on.</span></div>'+CV+'</div></div>')
+s = re.sub(r'<div class="nx5">.*?</div>\n', '', s, count=1, flags=re.S)
 s = s.replace('</style><section', '''.ql8{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .ql8 a{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:12px 12px;font-size:14px;font-weight:700;color:#8f2f5a;box-shadow:0 1px 2px rgba(60,30,45,.04)}
 .ql8 a svg:first-child{width:20px;height:20px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
