@@ -10,7 +10,7 @@ s = s.replace('<span>Ready for solids</span><span class="on">First foods</span><
 
 # top card text
 s = s.replace('<div class="k">FEEDING · FIRST FOODS</div><h1>Introducing… his first tasting menu.</h1><p>Imagine tasting all this for the very first time.</p>',
-              '<div class="k">FEEDING · MEALS</div><h1>Same dinner,<br>smaller diner.</h1><p>More of your plate can go on his.</p>')
+              '<div class="k">FEEDING · MEALS</div><h1>Same dinner,<br>smaller diner.</h1><p>He can eat most of what you eat.</p>')
 
 # top card scene: a big plate and a little plate, same scene style as the bib
 INK = '#a8664a'
@@ -37,7 +37,7 @@ s = re.sub(r'<div class="band">.*?More foods and how to serve them.*?</a></div><
 
 # skill card: little fingers
 s = s.replace('<b>Well, that’s a new face.</b><small>A funny face doesn’t always mean he hates it.</small>',
-              '<b>Look at those little fingers.</b><small>He wants to do it all himself now.</small>')
+              '<b>Look at those little fingers.</b><small>More and more, he wants to do it himself.</small>')
 s = s.replace('<figure><img src="assets/feeding_new/ff-scrunch.jpg"><figcaption><b>The scrunch</b><span>Give it a sec</span></figcaption></figure><figure><img src="assets/feeding_new/ff-reach.jpg"><figcaption><b>Reaches out</b><span>Offer more</span></figcaption></figure><figure><img src="assets/feeding_new/ff-cue-away.jpg"><figcaption><b>Turns away</b><span>Let him stop</span></figcaption></figure>',
               f'<figure><img src="{A}ml-pinch.jpg"><figcaption><b>Pinches</b><span>Tiny soft pieces</span></figcaption></figure><figure><img src="{A}ml-scoop.jpg"><figcaption><b>Scoops</b><span>Spoon practice</span></figcaption></figure><figure><img src="{A}ml-sip.jpg"><figcaption><b>Sips</b><span>From an open cup</span></figcaption></figure>')
 s = s.replace('<b>Not every meal goes to plan.</b><span>Refusing food, constipation or a rash?</span>',
