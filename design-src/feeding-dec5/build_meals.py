@@ -10,7 +10,7 @@ s = s.replace('<span>Ready for solids</span><span class="on">First foods</span><
 
 # top card text
 s = s.replace('<div class="k">FEEDING · FIRST FOODS</div><h1>Introducing… his first tasting menu.</h1><p>Imagine tasting all this for the very first time.</p>',
-              '<div class="k">FEEDING · MEALS</div><h1>Same dinner,<br>smaller diner.</h1><p>He’s ready to share your meals now.</p>')
+              '<div class="k">FEEDING · MEALS</div><h1>Same dinner,<br>smaller diner.</h1><p>More of your plate can go on his.</p>')
 
 # top card scene: a big plate and a little plate, same scene style as the bib
 INK = '#a8664a'
@@ -60,7 +60,7 @@ s = re.sub(r' <h2 class="s5">His little menu is growing\.</h2>.*?</div></div>\n'
 
 # heads up: almost one (whole card is the link)
 cup = '<img src="'+A+'hu-cup.svg" style="width:64px;height:64px;transform:scale(1.25)">'
-hu = ('<div class="hu5w" style="margin-top:12px;background:#fcecdf;border-radius:22px"><div class="hu5" style="padding:12px 14px 12px 16px"><div><small>ALMOST ONE</small><b>Already?!</b><span>Cups and whole milk are coming.</span></div>' + cup + CV + '</div></div>')
+hu = ('<div class="hu5w" style="margin-top:12px;background:#fcecdf;border-radius:22px"><div class="hu5" style="padding:12px 14px 12px 16px"><div><small>ALMOST ONE</small><b>Already?!</b><span>Cups now, whole milk at 12 months.</span></div>' + cup + CV + '</div></div>')
 s = re.sub(r'<div class="hu5w".*?</div></div>\n', lambda m: hu + '\n', s, count=1, flags=re.S)
 
 # no next stage: quick links instead
