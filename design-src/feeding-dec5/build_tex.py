@@ -11,11 +11,11 @@ def tex(SET,blw,pre):
           +'<div class="lb3">'+''.join(f'<figure><img src="{A}{im}.jpg"><figcaption>{n}</figcaption></figure>' for im,n in fs)+'</div>'
           +f'<div class="cap3" style="margin-top:14px"><small style="display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-bottom:2px">{when}</small><b>{t}</b><span>{l}</span></div>'
           +'<div class="rdy">'+CK2+'<span>'+ready+'</span></div></div>')
-    fpage(f'{pre}_{k}.html','Textures',*(('What’s next on his tray?','His pieces change as his grab gets better.') if blw else ('Ready for a few lumps?','Here’s how to thicken things up, step by step.')),
-      card+rows('Chewing takes practice.' if blw else 'Lumps don’t have to be scary.',[
+    fpage(f'{pre}_{k}.html','Bite by bite','What’s next on his tray?',('Smaller bites as his little fingers get more precise.' if blw else 'A little lumpier as he learns to chew.'),
+      card+rows('Chewing takes practice.',[
          ('heart','No teeth? No problem.','His gums can mash it. If it squashes between your fingers, it’s ready.'),
          ('drop','Expect a little gagging.','It’s a reflex that protects him while he learns. Stay close and calm.'),
-         (('leaf','Try a favorite a new way.','Same taste, new shape, so only one thing is new.') if blw else ('leaf','Make a favorite lumpier.','He already knows the taste, so only the texture is new.'))])
+         ('leaf','Try a favorite a new way.','Same taste, new texture, so only one thing is new.')])
       +gtk('GOOD TO KNOW','Earlier is easier.','New textures before 9 months help him take to more foods later.')
       +'<a class="mlk">Gagging or choking? Know the difference.<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>')
 TEX[2]=('Pieces',)+TEX[2][1:]

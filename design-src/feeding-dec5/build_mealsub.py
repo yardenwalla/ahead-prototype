@@ -9,7 +9,7 @@ HEAD_S+='''<style>
 .rg{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}.rg img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:14px;display:block}
 .rg b{display:block;font-size:15px;color:#2a2430;margin-top:7px;line-height:1.3}.rg span{display:block;font-size:12.5px;color:#7d7580;margin-top:2px}
 .pt3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pt3 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;transform:none}
-.pt3 div{text-align:center}.pt3 b{display:block;font-size:14.5px;color:#2a2430;margin-top:8px}.pt3 span{display:block;font-size:12.5px;color:#6d6570;margin-top:1px;line-height:1.3}
+.pt3 div{text-align:center}.pt3 i{font-style:normal;font-size:20px;font-weight:700;color:#c99aac;text-align:center;margin-top:6px}.pt3 b{display:block;font-size:14.5px;color:#2a2430;margin-top:8px}.pt3 span{display:block;font-size:12.5px;color:#6d6570;margin-top:1px;line-height:1.3}
 .mtl{position:relative;text-align:left}.mtl>div>div{text-align:left}.mtl>div{display:grid;grid-template-columns:72px 40px 1fr;align-items:center;gap:10px;padding:7px 0}
 .mtl small{font-size:13px;font-weight:700;color:#8f4a68;text-align:left}
 .mtl i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 2px 8px rgba(143,47,90,.08)}
@@ -28,8 +28,8 @@ grid=('<div class="cmpc"><div class="tb4"><span>Breakfast</span><span>Lunch</spa
   +''.join(f'<div><img src="{F}{p}.jpg"><b>{n}</b><span>{t}</span></div>' for p,n,t in REC)+'</div>'
   +'<a class="mlk" style="margin-top:14px">See all 20 recipes'+CV+'</a></div>')
 plate=('<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:16px"><h2 style="margin:0 0 4px">No recipe? No problem.</h2>'
-  '<p style="margin:0 0 14px;font-size:14px;color:#6d6570">A little of each goes a long way.</p><img src="'+A+'ml-plate.jpg" style="width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:16px;display:block"><div class="pt3" style="margin-top:12px">'
-  +'<div><b>Iron-rich</b><span>Meat or beans</span></div><div><b>Fruit or veg</b><span>Soft and ripe</span></div><div><b>Grains</b><span>Pasta, rice, toast</span></div></div></div></div>')
+  '<p style="margin:0 0 14px;font-size:14px;color:#6d6570">A little of each goes a long way.</p><img src="'+A+'ml-plate.jpg" style="width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:16px;display:block"><div class="pt3" style="margin-top:12px;grid-template-columns:1fr 14px 1fr 14px 1fr;align-items:start">'
+  +'<div><b>Iron-rich</b><span>Meat or beans</span></div><i>+</i><div><b>Fruit or veg</b><span>Soft and ripe</span></div><i>+</i><div><b>Grains</b><span>Pasta, rice, toast</span></div></div></div></div>')
 mpage('ml_ideas.html','Meal ideas','What’s for dinner?','Easy family meals that work for him, too.',
   grid+plate
   +rows('Before it hits his plate.',[
@@ -142,8 +142,8 @@ stp=('<div class="cmpc">'+''.join(f'<div class="cue"><img src="{(A if p.startswi
 mpage('ml_one.html','Turning one','Already?!','Remember those tiny feeds? Look at him now.',
   stp
   +rows('Which bottle goes first?',[
-    ('cup','Start with a daytime bottle.','Offer that milk in a cup at the table instead.'),
-    ('clock','Swap the next one a week later.','One at a time is easier on you both.'),
+    ('cup','Start with the morning bottle.','Offer that milk in a cup at breakfast instead.'),
+    ('clock','Swap the after-nap one next.','About a week later. One at a time is easier.'),
     ('heart','Save bedtime for last.','It’s his comfort bottle. Extra cuddles help.')])
   +STRIP.format('No bottles in bed. Milk sitting on new teeth can cause cavities.')
   +gtk('GOOD TO KNOW','Nursing? No need to stop.','Keep going for as long as you both want.'))
