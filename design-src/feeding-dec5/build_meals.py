@@ -48,7 +48,7 @@ s=s[:j]+CHOKE+s[j:]
 
 # glance card
 s = s.replace('<b>Wait, that’s all he ate?</b><small>A few bites is a great start. He’ll build up.</small>',
-              '<b>Hungry today, not tomorrow?</b><small>Totally normal. Look at the whole week.</small>')
+              '<b>Hungry one day, not the next?</b><small>Totally normal. Look at the whole week.</small>')
 s = s.replace('<div class="gs"><div><b>1–2 tsp</b><span>Each meal</span></div><div><b>1–2</b><span>Meals a day</span></div><div><b>4–8 oz</b><span>Water a day</span></div></div>',
               '<div class="gs"><div><b>3</b><span>Meals a day</span></div><div><b>1–2</b><span>Snacks a day</span></div><div><b>24 oz</b><span>Milk a day</span></div></div>')
 s = s.replace('And remember, milk is still his main food.</p></div>',
