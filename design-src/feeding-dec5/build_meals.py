@@ -31,7 +31,7 @@ s = re.sub(r'<svg class="sn".*?</svg></div>', lambda m: scene + '</div>', s, cou
 band = ('<div class="band"><div class="sw5"><div>Breakfast</div><div>Lunch</div><div class="on">Dinner</div></div>'
   '<div class="pl2"><figure><img src="' + A + 'ml-your-dinner.jpg"><figcaption><b>Your plate</b><span>Pasta with meat sauce</span></figcaption></figure>'
   '<figure><img src="' + A + 'ml-his-dinner.jpg"><figcaption><b>His plate</b><span>Soft pasta, crumbled meat</span></figcaption></figure></div>'
-  '<div class="tp8"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:#8f4a68;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M7 14.5h10V20H7z"/><path d="M7 14.5a4 4 0 0 1-1.3-7.8A4.5 4.5 0 0 1 12 4a4.5 4.5 0 0 1 6.3 2.7A4 4 0 0 1 17 14.5"/></svg><div><b>Same meal, a little makeover.</b><span>Set his portion aside before adding salt. Keep it soft and cut for his skills.</span></div></div></div>'
+  '<div class="tp8"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:#8f4a68;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M7 14.5h10V20H7z"/><path d="M7 14.5a4 4 0 0 1-1.3-7.8A4.5 4.5 0 0 1 12 4a4.5 4.5 0 0 1 6.3 2.7A4 4 0 0 1 17 14.5"/></svg><div><b>Same meal, a little makeover.</b><span>Set his portion aside before adding salt. Cook it soft and cut it to suit his skills.</span></div></div></div>'
   '<div class="lk8"><a><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#8f4a68;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M15 7.5l3.5-4"/></svg>Meal ideas' + CV + '</a><a><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#8f4a68;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M12 3.5c3.6 0 6.5 5 6.5 9.5a6.5 6.5 0 0 1-13 0c0-4.5 2.9-9.5 6.5-9.5z"/></svg>Allergens' + CV + '</a></div></div>')
 s = re.sub(r'<div class="band">.*?More foods and how to serve them.*?</a></div></div>', lambda m: band, s, count=1, flags=re.S)
 
@@ -48,7 +48,7 @@ s=s[:j]+CHOKE+s[j:]
 
 # glance card
 s = s.replace('<b>Wait, that’s all he ate?</b><small>A few bites is a great start. He’ll build up.</small>',
-              '<b>Hungry today, picky tomorrow?</b><small>His appetite can change from day to day.</small>')
+              '<b>Seconds today, two bites tomorrow?</b><small>Totally normal. Look at his week, not one meal.</small>')
 s = s.replace('<div class="gs"><div><b>1–2 tsp</b><span>Each meal</span></div><div><b>1–2</b><span>Meals a day</span></div><div><b>4–8 oz</b><span>Water a day</span></div></div>',
               '<div class="gs"><div><b>3</b><span>Meals a day</span></div><div><b>1–2</b><span>Snacks a day</span></div><div><b>24 oz</b><span>Milk a day</span></div></div>')
 s = s.replace('And remember, milk is still his main food.</p></div>',
@@ -60,7 +60,7 @@ s = re.sub(r' <h2 class="s5">His little menu is growing\.</h2>.*?</div></div>\n'
 
 # heads up: almost one (whole card is the link)
 cup = '<img src="'+A+'hu-cup.svg" style="width:64px;height:64px;transform:scale(1.25)">'
-hu = ('<div class="hu5w" style="margin-top:12px;background:#fcecdf;border-radius:22px"><div class="hu5" style="padding:12px 14px 12px 16px"><div><small>ALMOST ONE</small><b>Already?!</b><span>Cups now, and a new milk chapter at 12 months.</span></div>' + cup + CV + '</div></div>')
+hu = ('<div class="hu5w" style="margin-top:12px;background:#fcecdf;border-radius:22px"><div class="hu5" style="padding:12px 14px 12px 16px"><div><small>ALMOST ONE</small><b>Already?!</b><span>Cups are coming, and his milk is about to change.</span></div>' + cup + CV + '</div></div>')
 s = re.sub(r'<div class="hu5w".*?</div></div>\n', lambda m: hu + '\n', s, count=1, flags=re.S)
 
 # no next stage: quick links instead
