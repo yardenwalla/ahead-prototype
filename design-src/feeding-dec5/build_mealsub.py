@@ -55,7 +55,7 @@ for k,(lab,p,steps,cb,cs) in enumerate(SKL):
       +'<div class="bld">'+''.join(f'<div class="{"nw" if n else ""}"><small>{a}</small><b style="font-size:15.5px">{b}</b><span>{c}</span></div>' for a,b,c,n in steps)+'</div>'
       +f'<div class="cap3" style="margin-top:14px"><b>{cb}</b><span>{cs}</span></div></div>')
     mpage(f'ml_fingers_{k}.html','Feeding himself','He wants to do it himself.','It’s messy and slow, and it’s exactly how he learns.',
-      card
+      card+(MLK('Which cup do I buy?') if lab=='Cup' else '')
       +rows('When he wants to take over.',[
         ('hand','Wanting the spoon?','Give him one of his own.'),
         ('drop','Food everywhere?','Wipe up at the end, not after every bite.'),
