@@ -10,7 +10,7 @@ s = s.replace('<span>Ready for solids</span><span class="on">First foods</span><
 
 # top card text
 s = s.replace('<div class="k">FEEDING · FIRST FOODS</div><h1>Introducing… his first tasting menu.</h1><p>Imagine tasting all this for the very first time.</p>',
-              '<div class="k">FEEDING · MEALS</div><h1>Same dinner, smaller diner.</h1><p>He can eat what you eat, with a few changes.</p>')
+              '<div class="k">FEEDING · MEALS</div><h1>Same dinner, smaller diner.</h1><p>He’s ready to share your meals now.</p>')
 
 # top card scene: a big plate and a little plate, same scene style as the bib
 INK = '#a8664a'
