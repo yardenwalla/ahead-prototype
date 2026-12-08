@@ -45,7 +45,7 @@ mpage('ml_ideas.html','Meal ideas','What’s for dinner?','Easy family meals tha
 SK=[('ml-pinch.jpg','Pinches','Pea-size, soft pieces.','Let him pick them up himself. Beans, peas and soft pasta work well.'),
     ('ml-scoop.jpg','Scoops','Give him his own spoon.','Dip it in oatmeal or yogurt, then hand it over.'),
     ('ml-sip.jpg','Sips','A cup just like yours.','Start with a splash of water. Help him tip it.')]
-SKL=[('Pinches','ml-pinch.jpg',[('First foods','Whole hand','Rakes it in',False),('Now','Pinch','Picks up peas',True),('Toddler','Tiny bits','Even crumbs',False)],
+SKL=[('Fingers','ml-pinch.jpg',[('First foods','Whole hand','Rakes it in',False),('Now','Pinch','Picks up peas',True),('Toddler','Tiny bits','Even crumbs',False)],
         'Thumb, meet finger.','Offer soft, pea-size pieces to pick up.'),
      ('Spoon','ml-scoop.jpg',[('First foods','You load it','He steers it in',False),('Now','He dips it','With your help',True),('Toddler','He scoops','All by himself',False)],
         'You load, he steers.','Hand him a loaded spoon. Keep a spare for you.'),
@@ -62,7 +62,7 @@ for k,(lab,p,steps,cb,cs) in enumerate(SKL):
         ('hand','Wanting the spoon?','Give him one of his own.'),
         ('drop','Food everywhere?','Wipe up at the end, not after every bite.'),
         ('heart','Getting frustrated?','Offer a little help, then let him try again.')])
-      +gtk('GOOD TO KNOW','Slow and messy is the point.','Every scoop and spill is practice.'))
+      +gtk('GOOD TO KNOW','He may eat a little less for now.','Feeding himself is hard work. Mixing his bites and yours is fine.'))
 
 # ---------- THROWING FOOD
 def ins(h):

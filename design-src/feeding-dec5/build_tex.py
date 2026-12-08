@@ -11,7 +11,7 @@ def tex(SET,blw,pre):
           +'<div class="lb3">'+''.join(f'<figure><img src="{A}{im}.jpg"><figcaption>{n}</figcaption></figure>' for im,n in fs)+'</div>'
           +f'<div class="cap3" style="margin-top:14px"><small style="display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-bottom:2px">{when}</small><b>{t}</b><span>{l}</span></div>'
           +'<div class="rdy">'+CK2+'<span>'+ready+'</span></div></div>')
-    fpage(f'{pre}_{k}.html','Textures','From slurps to chews.','From smooth to chunky, one step at a time.',
+    fpage(f'{pre}_{k}.html','Textures','From slurps to chews.','Smooth to chunky, one step at a time.',
       card+rows('Lumps don’t have to be scary.',[
          ('heart','No teeth? No problem.','His gums can mash it. If it squashes between your fingers, it’s ready.'),
          ('drop','Expect a little gagging.','It’s a reflex that protects him while he learns. Stay close and calm.'),
