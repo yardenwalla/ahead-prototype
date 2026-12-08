@@ -17,7 +17,7 @@ def tex(SET,blw,pre):
          ('drop','Expect a little gagging.','It’s a reflex that protects him while he learns. Stay close and calm.'),
          ('leaf','Make a favorite lumpier.','He already knows the taste, so only the texture is new.')])
       +'<a class="mlk">Gagging or choking? Know the difference.<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>'
-      +gtk('GOOD TO KNOW','Don’t wait too long on lumps.','They give him something to practice with. Aim for before 9 months.'))
+      +gtk('GOOD TO KNOW','Little lumps, big learning.','They help him learn to chew. Aim for soft lumps before 9 months.'))
 TEX[2]=('Pieces',)+TEX[2][1:]
 TEX[1]=TEX[1][:3]+('A few little lumps.','Swap the blender for a fork.')+TEX[1][5:]
 tex(TEX,False,'ff_lumps')

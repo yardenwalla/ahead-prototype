@@ -45,18 +45,15 @@ mpage('ml_ideas.html','Meal ideas','What’s for dinner?','Easy family meals tha
 SK=[('ml-pinch.jpg','Pinches','Pea-size, soft pieces.','Let him pick them up himself. Beans, peas and soft pasta work well.'),
     ('ml-scoop.jpg','Scoops','Give him his own spoon.','Dip it in oatmeal or yogurt, then hand it over.'),
     ('ml-sip.jpg','Sips','A cup just like yours.','Start with a splash of water. Help him tip it.')]
-SKL=[('Pinches','ml-pinch.jpg','Often between 9 and 12 months','Thumb, meet finger.','Offer soft, pea-size pieces like beans, peas and soft pasta.','Let him do the picking. It’s great practice.'),
-     ('Scoops','ml-scoop.jpg','Messy for a while, and that’s okay','His own spoon.','Dip it in oatmeal or yogurt, then hand it over.','Most won’t reach his mouth yet, and that’s fine.'),
-     ('Sips','ml-sip.jpg','Practice anytime from 6 months','A cup like yours.','A splash of water. Hold the cup with him.','Spills mean he’s learning to tip it just right.')]
-for k,(lab,p,when,t,l,tip) in enumerate(SKL):
+SKL=[('Pinches','ml-pinch.jpg','Often between 9 and 12 months','Thumb, meet finger.','Offer soft, pea-size pieces like beans, peas and soft pasta.','Less is more.','A few pieces at a time give him room to practice.'),
+     ('Scoops','ml-scoop.jpg','Messy for a while, and that’s okay','His very own spoon.','Dip it in oatmeal or yogurt, then hand it over.','Two spoons, happier meals.','One for him to hold, one for you to feed with.'),
+     ('Sips','ml-sip.jpg','Practice anytime from 6 months','A cup like yours.','A splash of water. Hold the cup with him.','Start with a splash.','Less water in the cup means less to mop up.')]
+for k,(lab,p,when,t,l,tt,ts) in enumerate(SKL):
     tabs=''.join(f'<span{" class=on" if i==k else ""}>{x[0]}</span>' for i,x in enumerate(SKL))
     card=(f'<div class="cmpc"><div class="tb3">{tabs}</div><img class="bigph" src="{A}{p}">'
-      +f'<div class="cap3" style="margin-top:14px"><small style="display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-bottom:2px">{when}</small><b>{t}</b><span>{l}</span></div>'
-      +'<div class="rdy">'+CK2+'<span>'+tip+'</span></div></div>')
-    mpage(f'ml_fingers_{k}.html','Feeding himself','He wants to do it himself.','Three new skills, each at his own pace.',
-      card
-      +gtk('GOOD TO KNOW','Slow and messy is the point.','Every grab and spill teaches him something.')
-      +gtk('A LITTLE TRICK','Two spoons, happier meals.','One for him to hold, one for you to feed with.',False))
+      +f'<div class="cap3" style="margin-top:14px"><small style="display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-bottom:2px">{when}</small><b>{t}</b><span>{l}</span></div></div>')
+    mpage(f'ml_fingers_{k}.html','Feeding himself','He wants to do it himself.','It’s messy and slow, and it’s exactly how he learns.',
+      card+gtk('A LITTLE TRICK',tt,ts,False))
 
 # ---------- THROWING FOOD
 def ins(h):
@@ -64,13 +61,13 @@ def ins(h):
 SIGN=('<div style="background:#f7f1f3;border-radius:16px;padding:12px;margin:2px 0 4px 54px"><div style="display:flex;gap:12px;align-items:center"><img src="'+A+'ml-alldone.jpg" style="width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none"><div style="font-size:14px;color:#4d4550;line-height:1.38"><b style="display:block;font-size:14.5px;color:#2a2430">Here’s how.</b>Hands up, palms out, then twist.</div></div>'
   '<a class="mlk" style="margin:10px 0 0;font-size:14.5px">More baby signs to try'+CV+'</a></div>')
 mpage('ml_throw.html','Throwing food','Food on the floor again?','He’s discovered gravity. Lucky you.',
-  cmp2(('#7fb38f','Still exploring?','Eating some, dropping some.'),('#e0a64a','Had enough?','Throwing more, eating less.'),note='No need to finish his plate. Just end the meal.')
+  cmp2(('#7fb38f','Still exploring?','Eating some, dropping some.'),('#e0a64a','Had enough?','Turning away from food.'),note='Showing you he’s done? It’s okay to end the meal.')
   +ins(rows('What helps.',[
     ('bowl','Serve a little at a time.','A few pieces, then more once they’re gone.'),
     ('heart','Keep it boring.','A big reaction turns it into a game.'),
     ('hand','Teach him “all done.”','So he can tell you, instead of throwing.')]))
 
-  +gtk('A LITTLE TRICK','Clean up in seconds.','Put a wipeable mat or an old towel under his chair.',False))
+  +gtk('A LITTLE TRICK','A little less cleanup.','Put a wipeable mat or an old towel under his chair.',False))
 
 # ---------- ALL MILK
 mpage('ml_milk.html','Milk and meals','All milk, no meals?','A lot of milk can leave little room for food.',
@@ -83,20 +80,26 @@ mpage('ml_milk.html','Milk and meals','All milk, no meals?','A lot of milk can l
 
 # ---------- AMOUNTS
 HEAD_S+='<style>.gs3{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:16px;padding:12px 4px}.gs3>div{text-align:center}.gs3>div+div{border-left:1px solid #f0e3e8}.gs3 b{display:block;font-size:22px;color:#8f2f5a}.gs3 span{display:block;font-size:13px;color:#6d6570;margin-top:2px}.mf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}.mf>div{text-align:center}.mf .br{height:150px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fff}.mf .ml{background:#fdf6f8;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#8f4a68}.mf .fd{background:#c97a98;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff}.mf .on .fd{background:#8f2f5a}.mf .on .br{box-shadow:0 0 0 2.5px #8f2f5a}.mf small{display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-top:8px}.mf b{display:block;font-size:15px;color:#2a2430;margin-top:1px}.mf em{display:block;font-style:normal;font-size:12.5px;color:#6d6570}.mfl{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:12.5px;color:#6d6570}.mfl span{display:flex;align-items:center;gap:5px}.mfl i{width:11px;height:11px;border-radius:3px;display:block}</style>'
-MF=[('6–8 months','Up to 32 oz','Mostly milk',33,False),('Now','About 24 oz','Half and half',45,True),('After 1','16–24 oz','Mostly food',60,False)]
-amt=('<div class="cmpc"><h2 style="margin:0 0 4px;font-size:18px">Milk shrinks as meals grow.</h2><p style="margin:0 0 14px;font-size:14px;color:#6d6570">That way, he has room to eat.</p><div class="mf">'
-  +''.join(f'<div class="{"on" if on else ""}"><div class="br"><div class="ml" style="flex:{100-f}">Milk</div><div class="fd" style="flex:{f}">Food</div></div><small>{a}</small><b>{oz}</b><em>milk a day</em></div>' for a,oz,lab,f,on in MF)+'</div>'
-  ''
-  '<div class="gs3" style="margin-top:14px"><div><b>3</b><span>Meals a day</span></div><div><b>1–2</b><span>Snacks a day</span></div><div><b>4–8 oz</b><span>Water a day</span></div></div></div>')
+HEAD_S+='<style>.mb3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}.mb3>div{text-align:center}.mb3 svg{width:64px;height:110px;display:block;margin:0 auto}.mb3 small{display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-top:8px}.mb3 b{display:block;font-size:16px;color:#2a2430;margin-top:1px}.mb3 em{display:block;font-style:normal;font-size:12.5px;color:#6d6570}.mb3 .on b{color:#8f2f5a}</style>'
+def bot(fill,on):
+    top=96-fill*70
+    return (f'<svg viewBox="0 0 64 110"><defs><clipPath id="c{fill}"><path d="M14 30h36v66a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z"/></clipPath></defs>'
+      f'<rect x="14" y="{top+8}" width="36" height="{104-top}" fill="{"#8f2f5a" if on else "#e3b6c6"}" clip-path="url(#c{fill})"/>'
+      f'<path d="M24 4h16v8l4 6v12H20V18l4-6z" fill="#fff" stroke="{"#8f2f5a" if on else "#c99aac"}" stroke-width="2.4" stroke-linejoin="round"/>'
+      f'<path d="M14 30h36v66a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="none" stroke="{"#8f2f5a" if on else "#c99aac"}" stroke-width="2.4"/></svg>')
+MB=[('6–8 months','Up to 32 oz',1.0,False),('Now','About 24 oz',.72,True),('After 1','16–24 oz',.55,False)]
+amt=('<div class="cmpc"><h2 style="margin:0 0 4px;font-size:18px">His milk drops on its own.</h2><p style="margin:0 0 16px;font-size:14px;color:#6d6570">As he eats more, he drinks less. No need to cut back.</p><div class="mb3">'
+  +''.join(f'<div class="{"on" if on else ""}">{bot(f,on)}<small>{a}</small><b>{oz}</b><em>milk a day</em></div>' for a,oz,f,on in MB)+'</div>'
+  '<div class="gs3" style="margin-top:16px"><div><b>3</b><span>Meals a day</span></div><div><b>1–2</b><span>Snacks a day</span></div><div><b>4–8 oz</b><span>Water a day</span></div></div></div>')
 CHK='<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#3f8a5c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 mpage('ml_amount.html','How much','How much is enough?','Big days, small days. It evens out over the week.',
   amt
   +rows('He’s the boss of his tummy.',[
     ('bowl','Start with a spoonful or two.','Of each food. Offer more if he wants it.'),
     ('eye','Watch for “all done.”','Turning away, closing his mouth or playing with food.'),
-    ('heart','Skip the “one more bite.”','Pushing can make meals harder over time.')])
+    ('heart','Skip the “one more bite.”','You pick what. He picks how much.')])
   +'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:6px">Signs it’s going well.</h2>'+''.join(f'<div style="display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px;color:#3c3346">{CHK}{t}</div>' for t in ['Growing steadily at his checkups.','Wet diapers as usual.','Alert and active when he’s awake.'])+'</div></div>'
-  +CALL.format('Losing weight, or not interested in food or milk for days? Call his doctor.'))
+  +CALL.format('Eating or drinking much less, fewer wet diapers, or worried about his growth? Call his doctor.'))
 
 # ---------- HIS DAY
 BOT=ICON['bottle']; BW=ICON['bowl']; SN='<circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1.5-3 3-3"/>'; MN='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'
@@ -104,13 +107,14 @@ HEAD_S+='<style>.fm{display:grid;grid-template-columns:88px 1fr 1fr;align-items:
 FM=[('Morning',[('','Breakfast'),('s','Snack')],['Wake-up']),('Midday',[('','Lunch')],['After nap']),('Afternoon',[('s','Snack')],[]),('Evening',[('','Dinner')],['Bedtime'])]
 tl=('<div class="cmpc"><div class="fm"><div class="h"></div><div class="h"><svg viewBox="0 0 24 24">'+BW+'</svg>Food</div><div class="h"><svg viewBox="0 0 24 24">'+BOT+'</svg>Milk</div>'
   +''.join(f'<div class="p">{p}</div><div class="c">'+''.join(f'<span class="{k}">{n}</span>' for k,n in fd)+'</div><div class="c">'+''.join(f'<span class="m">{n}</span>' for n in mk)+'</div>' for p,fd,mk in FM)
-  +'</div><p style="margin:10px 2px 0;font-size:13.5px;color:#6d6570">Snacks are small bites of food, like fruit or yogurt. Just one example, so yours will look different.</p></div>')
+  +'</div><p style="margin:10px 2px 0;font-size:13.5px;color:#6d6570">Just one example, so yours will look different.</p></div>')
 mpage('ml_day.html','His day','His day, bite by bite.','Three meals, with milk in between.',
   tl
   +rows('Find your rhythm.',[
     ('clock','Leave a little room between meals.','So he’s hungry, not starving.'),
-    ('bottle','Offer milk after meals.','Not right before, so he has room for food.'),
-    ('people','Eat together when you can.','He learns a lot from watching you eat.')]))
+    ('cup','Offer water with meals.','Save his milk for between meals.'),
+    ('people','Eat together when you can.','He learns a lot from watching you eat.')])
+  +gtk('GOOD TO KNOW','A snack is just a mini meal.','Same good food, just less of it, at the table. Think yogurt, soft fruit or toast.'))
 
 # ---------- ALMOST ONE
 ST=[('ml-sip.jpg','Now','Get comfy with a cup.','Water, breast milk or formula, in an open or straw cup.'),
