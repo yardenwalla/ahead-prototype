@@ -74,7 +74,7 @@
       '<b>Pump a few minutes longer.</b><span>Keep going 2 minutes after it slows, to empty a bit more.</span>'],
     ['supmf', () => pumpOnly(), '<span>They can weigh {o} before and after a feed to see how much {s} {get|gets}.</span>',
       '<span>They can spot what’s holding your supply back.</span>'],
-    ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, less when you pump.', 'Softer breasts, or a smaller session now and then.'],
+    ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, ½–2 oz when you pump.', 'Softer breasts, or a smaller session now and then.'],
     // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
     ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
     // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
