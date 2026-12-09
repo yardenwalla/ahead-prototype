@@ -70,7 +70,7 @@ N_CSS="""<style>.dy3{margin-top:2px}.dy3 .ax{display:grid;grid-template-columns:
 .dy3 .t{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dy3 .nt,.dy3 .bt2{height:40px;border-radius:10px;display:grid;place-items:center}.dy3 .nt{background:#fbdbe5}.dy3 .bt2{background:#fff;box-shadow:0 0 0 2px #8f2f5a inset}
 .dy3 svg{width:22px;height:22px}.dy3 .lg{display:flex;gap:14px;font-size:12.5px;color:#7d6a72;margin:12px 2px 0}.dy3 .lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}</style>"""
 NS=[('Replace a feed','Swap one feed at a time.','Start with the daytime feeds, about a week apart. Wake-up and bedtime usually go last.'),
-    ('Shorten a feed','Ease in with a shorter feed.','Nurse less at one daytime feed, then top up with a bottle. A week later, it’s all bottle.')]
+    ('Shorten a feed','Ease in with a shorter feed.','Nurse less, then top up with a bottle. Gradually let the bottle take over that feed.')]
 def ncard(st):
     tabs=''.join(f'<span class="{"on" if k==st else ""}">{t[0]}</span>' for k,t in enumerate(NS))
     if st==0: R=[('Week 1','All nursing',[NTILE]*4),('Week 2','One bottle',[NTILE,BTILE,NTILE,NTILE]),('Week 3','Two bottles',[NTILE,BTILE,BTILE,NTILE])]
