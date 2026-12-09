@@ -101,6 +101,9 @@ def agree(t):
 FIX_USED = set()
 # Dec 7 (Yarden): no glued words. Headlines and leads that left one word on the last line at 375–390px are shortened instead.
 GLOBAL_FIX = [
+    # Newborn Vitamin D (brief Dec 7): two lines ended on a lone word once the glue went
+    ('absorb calcium and build strong bones.', 'build strong bones.'),
+    ('Add the drops to about 1 oz of milk in its own bottle. Give that first, then finish his feed.', 'Mix into about 1 oz of milk in its own bottle. Give that, then finish his feed.'),
     # Yarden, Dec 7: kept her original headlines for the main page, Your milk, flange size, pumped milk ready and food (lone last word is fine there)
     # Two-column labels that wrapped onto a lone word once the glue went (Dec 7): short enough for one line
     ('Common on their own', 'Often normal'), ('Could be mastitis', 'Mastitis?'),
@@ -206,6 +209,73 @@ def build_mfhome():
     # Copy guide: no "?!" (Dec 7).
     personalize(sec, 'mfhome', {'before': [('Hungry again?!', 'Hungry again already?')]})
     return 'mfhome', sec, [('', css_text)]
+
+
+def build_rfshome():
+    """Ready for solids main page (solids_main6). The sign tiles record what the parent has noticed (CTRL rfshome)."""
+    soup, sec = section('solids_main6.html')
+    css_text = styles(soup)
+    for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+    for i, f in enumerate(sec.select('.sg figure')): f['class'] = [c for c in f.get('class', []) if c != 'on']; f['data-sign'] = str(i)
+    mark(sec, [
+('.an6 b', {'data-slot': 'signs'}), ('.an6 span', {'data-slot': 'signs-s'}), ('.an6 a', {'data-go': 'rfsready'}),
+        ('.c5:has(.ph3)', {'data-go': 'rfssetup'}), ('.c5:has(.bw)', {'data-go': 'rfsways'}),
+        ('.rw:nth-of-type(1)', {'data-go': 'rfsallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'rfswaiton'}), ('.pr', {'data-go': 'rfsgag'}),
+        ('.hu5', {'data-go': 'rfsmilk'}), ('.hub', {'data-go': 'mfchallenges'}), ('.nx5', {'data-go': 'next3'}),
+    ])
+    personalize(sec, 'rfshome', {'before': [('2 of 3 signs. Getting close!', 'SIGNS_B'), ('Look for all three together, around 6 months.', 'SIGNS_S')]})
+    return 'rfshome', sec, [('', css_text)]
+
+
+FFOODS = [('A little creamy goodness.', 'Soft and full of healthy fats. Just mash a ripe avocado with a fork.'),
+          ('Iron in every spoonful.', 'Stir iron-fortified baby oatmeal into his usual milk until smooth.'),
+          ('Small, but mighty.', 'Full of iron and protein. Cook until very soft, then mash until smooth.')]
+
+def ffhome_variant(n):
+    """First foods main page (firstfoods_main), one template per food in the picker."""
+    def build():
+        soup, sec = section('firstfoods_main.html')
+        css_text = styles(soup)
+        for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+        figs = sec.select('.sg figure'); figs[0].select_one('.tk7').decompose()  # Dec 9 (Yarden): no checkmark, nothing is being signed off; the chosen photo is highlighted instead
+        css_text += '.sg figure .im{border-radius:16px;transition:box-shadow .15s}.sg figure.on .im{box-shadow:0 0 0 3px #fff,0 0 0 5.5px #8f2f5a!important}.sg figure:not(.on) .im img{opacity:.78}.sg figure.on figcaption{color:#8f2f5a!important;font-weight:750!important}'
+        for i, f in enumerate(figs):
+            f['class'] = [c for c in f.get('class', []) if c != 'on'] + (['on'] if i == n else [])
+            f['data-ffood'] = str(i)
+        hw = sec.select_one('.hw7'); hw.select_one('b').string = FFOODS[n][0]; hw.select_one('span').string = FFOODS[n][1]
+        mark(sec, [
+            ('.an6 a', {'data-go': 'foodlist'}), ('.c5:has(.ph3) .hd5', {'data-go': 'ffface'}), ('.c5:has(.ph3) .pr', {'data-go': 'ffhub'}),
+            ('.c5:has(.gs) .hd5', {'data-go': 'ffamount'}), ('.rw:nth-of-type(1)', {'data-go': 'ffallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'fftextures'}),
+            ('.c5:not(:has(.ph3)):not(:has(.gs)) .pr', {'data-go': 'rfsgag'}), ('.hu5', {'data-go': 'recipes'}), ('.nx5', {'data-go': 'next4'}),
+        ])
+        personalize(sec, f'ffhome_{n}', {})
+        return f'ffhome_{n}', sec, [('', css_text)]
+    return build
+
+MEALTABS = [('ml-your-breakfast.jpg', 'Scrambled eggs on toast', 'ml-his-breakfast.jpg', 'Egg, toast, mashed berries'),
+            ('ml-your-lunch.jpg', 'Chicken, rice and veggies', 'ml-his-lunch.jpg', 'Soft chicken and veggies'),
+            ('ml-your-dinner.jpg', 'Pasta with meat sauce', 'ml-his-dinner.jpg', 'Soft pasta, crumbled meat')]
+
+def mlhome_variant(n):
+    """Meals main page (meals_main), one template per Breakfast / Lunch / Dinner tab."""
+    def build():
+        soup, sec = section('meals_main.html')
+        css_text = styles(soup)
+        for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+        for i, d in enumerate(sec.select('.sw5 > div')):
+            d['class'] = ['on'] if i == n else []; d['data-mtab'] = str(i)
+        yi, yt, hi, ht = MEALTABS[n]
+        figs = sec.select('.pl2 figure')
+        figs[0].select_one('img')['src'] = 'assets/feeding_new/' + yi; figs[0].select_one('figcaption span').string = yt
+        figs[1].select_one('img')['src'] = 'assets/feeding_new/' + hi; figs[1].select_one('figcaption span').string = ht
+        mark(sec, [
+            ('.lk8 a:nth-of-type(1)', {'data-go': 'mlideas'}), ('.lk8 a:nth-of-type(2)', {'data-go': 'mlallergens'}),
+            ('.c5:has(.ph3) .hd5', {'data-go': 'mlfingers'}), ('.c5:has(.ph3) .pr', {'data-go': 'mlhub'}), ('.c5:has(.ph3) .an6 a', {'data-go': 'rfsgag'}),
+            ('.c5:has(.gs) .hd5', {'data-go': 'mlamount'}), ('.c5:has(.gs) .an6 a', {'data-go': 'mlday'}), ('.hu5', {'data-go': 'mlone'}),
+        ])
+        personalize(sec, f'mlhome_{n}', {'before': [('Set his aside before', 'Set his portion aside before')]})
+        return f'mlhome_{n}', sec, [('', css_text)]
+    return build
 
 # ---------------------------------------------------------------- subpages
 TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg', 'gtkl']
@@ -370,7 +440,11 @@ SUBPAGES = [
     subpage('nip', 'nipples.html', {'Won’t take it at all?': 'bottlerefuse'}),
     subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
    
-    subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('tq5', 'tq5.html'),
+    subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}),
+    # Weight gain, Dec 8 designs: newborn dip chart (gr_nb) and Milk feeds percentile curve (gr_mf)
+    subpage('gr_nb', 'gr_nb.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('gr_mf', 'gr_mf.html', src_fixes=[('the biggest baby', 'the biggest ba\u200dby')]),  # zero-width joiner: the app's name swap would make it 'the biggest Leo'
+    # Pulling away, Milk feeds: distraction first, newborn crying row dropped (Dec 8)
+    subpage('tq1_mf', 'tq1_mf.html'), subpage('tq1_mf_b', 'tq1_mf.html', fixes={'before': [('Try leaning back, and', 'Lower the bottle and')]}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html', src_fixes=[('<div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>', '<div class="r3"><span class="i" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4" stroke-dasharray="2 2"/></svg></span><div><b>Try one side per feed.</b><span>A side left fuller tells your body to make less. Offer the other next&nbsp;time.</span></div></div><div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>')]),
     subpage('tq7', 'tq7.html'),  # (tq6 Dec 7: one side per feed, with why)
     # Dec 7 (Yarden): each stage says what the milk is doing for him, not just how it looks.
@@ -390,10 +464,11 @@ SUBPAGES = [
         ('Breast milk does a lot, but it needs a little help with vitamin D. That’s what these drops are for.',
          'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'), ('Check your bottle.', 'Check the label.'),
         ('Give it in a little milk first.', 'Give it in a little formula first.'),
-        ('Add the drops to about 1 oz of milk in its own bottle.', 'Add the drops to about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
+        ('Mix into about 1 oz of milk in its own bottle.', 'Mix into about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
-        'Pick the right nipple.': 'nipples', 'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
+        'Pick the right nipple.': 'nipples', 'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean', 'Ready to stop pumping?': 'wean'},
+        src_fixes=[('</section>', '<a class="mlk" style="display:flex;justify-content:space-between;align-items:center;margin:18px 4px 0;font-size:15px;font-weight:650;color:#8f2f5a;text-decoration:none">Ready to stop pumping?<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M9 6l6 6-6 6"/></svg></a></section>')]),
     subpage('bhub5_formula', 'bhub5_formula.html', {'Check how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep', 'Pick the right nipple.': 'nipples',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'},
         # QA Dec 7: formula parents look here for "how much do I put in the bottle?" (Yarden asked to see it)
@@ -416,8 +491,8 @@ MILKFEEDS = [
     subpage('hub3', 'hub3.html', {
         'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
-        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch'},
-        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
+        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch', 'Ready to stop nursing?': 'wean'},
+        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast', 'Ready to stop nursing?': 'nurse'},
         fixes={'before': HELP_FIX}),
     subpage('fb', 'fb.html', {'Give it step by step.': 'bottledeck', 'Try again if he refuses.': 'bottlerefuse', 'Pump around his bottle time.': 'pumpdeck'}),
     # Read your baby: one page, three behaviors. The photo and the answer change with the choice (CTRL.ryb).
@@ -436,7 +511,54 @@ MILKFEEDS = [
     subpage('cg_fm', 'cg_fm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
 ]
 
-PAGES = [build_nbhome, build_mfhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS
+# Ready for solids (Dec 7 designs, see claude/ready-for-solids-brief.md). Pages with a picker are one template per choice;
+# tapping a choice re-renders with the other template (data-tab, pick.<key>).
+RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'rd:{i}'})]) for i in range(3)] + [
+    subpage('setup', 'setup.html', {'Pick a small cup.': 'rfscups'}, raw=('.gtk',)),
+    *[subpage(f'ways_{i}', f'ways_{i}.html', marks=[('.fch > span', {'data-tab': 'ways:{i}'}), ('.lkr', {'data-go': 'foodlist'})]) for i in range(4)],
+    # Allergens: rfs_allergens2 (first-foods-brief, Dec 7), one template per allergen; "Peek ahead" opens that food in the food guide.
+    *[subpage(f'al_{k}', f'rfs_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'al:{i}'}), ('.lkr', {'data-go': 'srv' + food})]) for k, food in
+      [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
+    subpage('waiton', 'waiton.html', marks=[('.lkr', {'data-go': 'foodlist'})]), subpage('gag', 'gag.html'),
+    subpage('rfsmilk_f', 'milk.html', marks=[('.amt', {'data-go': 'amount'})]), subpage('rfsmilk_n', 'milk_n.html', marks=[('.amt', {'data-go': 'mfglance'})]),
+    subpage('vdi_b', 'vitd_iron.html'), subpage('vdi_c', 'vitd_iron_combo.html'), subpage('vdi_f', 'vitd_iron_f.html'),
+]
+
+# First foods (Dec 7 designs, see claude/first-foods-brief.md)
+FF = [
+    subpage('ff_face', 'ff_face.html'),
+    subpage('ff_amount', 'ff_amount.html', marks=[('.mlk', {'data-go': 'ffday'})]), subpage('ff_amount_n', 'ff_amount_n.html', marks=[('.mlk', {'data-go': 'ffday'})]),
+    # Dec 8 (meals brief): textures by path. "Starting with Purées | Finger foods" switch; each path has its own 3 tabs.
+    *[subpage(f'ff_lumps_{b}{i}', f'ff_lumps_{b}{i}.html', marks=[('.tb3 > span', {'data-tab': 'lumps:{i}'}), ('.sg > span', {'data-tab': 'lpath:{i}'}), ('.mlk', {'data-go': 'rfsgag'})]) for b in ('', 'blw_') for i in range(3)],
+    *[subpage(f'ffal_{k}{t}', f'ff_al_{k}{t}.html', marks=[('.alg > figure', {'data-tab': 'ffal:{i}'})] + ([('.lkr', {'data-go': 'srv' + food})] if t else [('.altry', {'data-fftry': k})]))
+      for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]
+      for t in ('', '_t')],
+    subpage('ff_day', 'ff_day5.html'),
+    # Weaning (weaning-and-recipes brief, Dec 9): pumping (Fewer pumps / Shorter pumps / Longer gaps) and nursing (Replace / Shorten a feed)
+    *[subpage(f'wean_pump{i}', f'wean_pump{sfx}.html', marks=[('.wtb > span', {'data-tab': 'wpump:{i}'})]) for i, sfx in enumerate(['', '_s1', '_s2'])],
+    *[subpage(f'wean_nurse{i}', f'wean_nurse{sfx}.html', marks=[('.wtb > span', {'data-tab': 'wnurse:{i}'})]) for i, sfx in enumerate(['', '_s1'])],
+    # Recipes redesign (weaning-and-recipes brief): CSS shells; feedback-1130.js fills them from RECIPES
+    subpage('rc_lib', 'rc_lib.html'), subpage('rc_page', 'rc_pancakes.html'),
+    subpage('ff_milk', 'ff_milk.html'), subpage('ff_milk_n', 'ff_milk_n.html'),  # Less interested in milk? (Dec 8)
+    subpage('ff_hub', 'ff_hub.html', marks=[('.hub .hr', {'data-go': 'ffhub{i}'})]),
+    *[subpage(f'ff_{k}', f'ff_{k}.html') for k in ('refuse', 'teeth', 'sick', 'poop_firm', 'rash')],
+    subpage('ff_poop_color', 'ff_poop_color.html', marks=[('.mlk', {'data-go': 'carepoop'})]),
+]
+
+ML = [
+    subpage('ml_ideas', 'ml_ideas.html', marks=[('.tb4 > span', {'data-tab': 'idea:{i}'}), ('.cmpc .mlk', {'data-go': 'recipes'}), ('.wph > .mlk', {'data-go': 'rfsgag'})]),
+    *[subpage(f'ml_fingers_{i}', f'ml_fingers_{i}.html', marks=[('.tb3 > span', {'data-tab': 'fing:{i}'})] + ([('.mlk', {'data-go': 'rfscups'})] if i == 2 else [])) for i in range(3)],
+    subpage('ml_hub', 'ml_hub.html', marks=[('.hub .hr', {'data-go': 'mlhub{i}'})]),
+    subpage('ml_throw', 'ml_throw.html', marks=[('.mlk', {'data-go': 'devsigns'})]),
+    subpage('ml_milk', 'ml_milk.html'), subpage('ml_amount', 'ml_amount.html'), subpage('ml_day', 'ml_day.html'), subpage('ml_one', 'ml_one.html', {'Ready to stop? Here’s how': 'wean'}, src_fixes=[('<span>Keep going for as long as you both want.</span></div>', '<span>Keep going for as long as you both want.</span></div><a class="mlk">Ready to stop? Here’s how<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M9 6l6 6-6 6"/></svg></a>')]),
+    # Nursing families: feeds, not ounces (Yarden, Dec 8)
+    subpage('ml_milk_n', 'ml_milk_n.html'), subpage('ml_amount_n', 'ml_amount_n.html'), subpage('ml_day_n', 'ml_day_n.html'),
+    *[subpage(f'mlal_{k}', f'ml_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'mlal:{i}'}), ('.lkr', {'data-go': 'srv' + food})])
+      for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
+    subpage('rfs_cups', 'rfs_cups.html'),
+]
+
+PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + [mlhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF + ML
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write

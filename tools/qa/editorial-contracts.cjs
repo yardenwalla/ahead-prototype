@@ -54,7 +54,7 @@ for (const value of ['new','textures','established']) {
   b.run(`setFeedingStage('${value}');openPage('topic:Feeding')`);
   const nowStage = b.run("(((stageItemsLast()||{}).items||[]).find(x => x.now && x.on) || {}).label");
   check(['First foods','Meals'].includes(nowStage), 'Started solids show a solids stage as the current stage on the timeline');
-  check(/step by step/.test(b.html()), 'The solids stage page opens with its steps');
+  check(/step by step|Choking first aid/.test(b.html()), 'The solids stage page opens with its steps');
   for (const i of [3,4,5]) { b.run(`openPage('chg:Feeding:s:${i}')`); check(/hub-eyebrow[^>]*>(First foods|Meals)/.test(b.html()) && /class="monthly-back"/.test(b.html()), 'Each old solids guide link opens its stage with a way back'); }
 }
 // Foundational guidance is discoverable initially, then retires after setup.

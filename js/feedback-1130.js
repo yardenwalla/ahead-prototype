@@ -49,7 +49,7 @@
       a: { 6: [['opt-banana', 'A long spear', 'Cut the banana in half, then press a finger into the end. It splits into three easy spears.', 'Finger food'], ['tx-ban-1', 'Mashed smooth', 'Mash a ripe banana with a fork until there are no lumps.', 'Spoon-fed']],
         9: [['tx-ban-3', 'Small pieces', 'Chickpea-size pieces, or thin slices cut in half.', 'Finger food'], ['tx-ban-2', 'Lumpy mash', 'Leave some soft lumps in.', 'Spoon-fed']],
         12: [['tx-ban-3', 'Pieces or half-moons', 'Slices cut in half, or small pieces.', '']] },
-      safe: 'Skip round banana coins at first. They’re slippery and the right shape to block a small airway.' },
+      safe: 'Skip round banana coins for now. Long spears are easier to hold and safer to eat.' },
     { id: 'sweetpotato', n: 'Sweet potato', g: 'veg', pic: 'tx-sp-3', why: 'Naturally sweet, and soft once it’s cooked.',
       a: { 6: [['ff-spear', 'Soft wedges', 'Roast or steam until a fork slides in easily. Cut into finger-length wedges.', 'Finger food'], ['tx-sp-1', 'Smooth purée', 'Steam, then blend with a little water, breast milk or formula.', 'Spoon-fed']],
         9: [['tx-sp-3', 'Soft cubes', 'Small, soft cubes {s} can pick up.', 'Finger food'], ['tx-sp-2', 'Mashed', 'Mash with a fork, leaving soft lumps.', 'Spoon-fed']],
@@ -210,7 +210,7 @@
         9: [['al-egg', 'Scrambled pieces', 'Small pieces of fully cooked scrambled egg.', 'Finger food']],
         12: [['sv-egg-boiled', 'Hard-boiled or scrambled', 'Hard-boiled and cut into small pieces, or scrambled.', '']] },
       safe: 'Always fully cooked, never runny. Egg is a common allergen, so offer it at home, then keep it coming a few times a week.' },
-    { id: 'salmon', n: 'Salmon', g: 'iron', pic: 'al-fish', why: 'Soft, flaky and full of healthy fats.',
+    { id: 'salmon', n: 'Salmon', g: 'iron', pic: 'al-fish', why: 'Soft fish cakes, and a great use for leftover salmon.',
       a: { 6: [['al-fish', 'Soft flakes', 'Bake or poach until it flakes easily. Pick out every bone, then flake it.', 'Finger food'], ['sv-salmon-mash', 'Mashed in', 'Mash flaked salmon into potato, sweet potato or yogurt.', 'Spoon-fed']],
         9: [['al-fish', 'Small flakes', 'Small boneless flakes, or soft salmon cakes cut into strips.', 'Finger food']],
         12: [['al-fish', 'Flakes and pieces', 'Small pieces from the family meal, bones out.', '']] },
@@ -225,7 +225,7 @@
         9: [['iron-meat', 'Small crumbles', 'Soft crumbles, or meatballs cut into pieces.', 'Finger food']],
         12: [['iron-meat', 'Small pieces', 'Ground beef or small pieces of a slow-cooked stew.', '']] },
       safe: 'Cook ground beef until there’s no pink left. Skip chewy steak pieces for now.' },
-    { id: 'beans', n: 'Beans', g: 'iron', pic: 'plate-beans', why: 'Iron and fiber, and they help when poop gets firmer.',
+    { id: 'beans', n: 'Beans', g: 'iron', pic: 'plate-beans', why: 'Creamy avocado meets mashed beans for a satisfying little lunch.',
       a: { 6: [['iron-beans', 'Mashed smooth', 'Canned beans, rinsed, then mashed or blended.', 'Spoon-fed'], ['sv-beans-toast', 'Smeared on toast', 'Mashed beans spread on a toast strip.', 'Finger food']],
         9: [['plate-beans', 'Squashed whole beans', 'Soft beans, each one gently squashed flat.', 'Finger food']],
         12: [['plate-beans', 'Squashed beans', 'Soft beans, squashed or cut in half.', '']] },
@@ -301,12 +301,12 @@
         9: [['sv-cottage', 'Plain, or with fruit', 'Plain, or with mashed fruit stirred in.', 'Spoon-fed']],
         12: [['sv-cottage', 'Plain', 'By the spoonful, or as a dip.', '']] },
       safe: 'Pick a lower-salt one.' },
-    { id: 'yogurt', n: 'Yogurt', g: 'dairy', pic: 'al-dairy', why: 'An easy way to start dairy, a common allergen.',
+    { id: 'yogurt', n: 'Yogurt', g: 'dairy', pic: 'al-dairy', why: 'A colorful, creamy snack. No cooking needed.',
       a: { 6: [['al-dairy', 'Plain, on a preloaded spoon', 'Plain whole-milk yogurt. Load the spoon and hand it to {o}.', 'Spoon-fed']],
         9: [['sv-yogurt-fruit', 'With fruit stirred in', 'Plain yogurt with mashed berries or banana.', 'Spoon-fed']],
         12: [['sv-yogurt-fruit', 'Plain or with fruit', 'Still plain, with your own fruit for sweetness.', '']] },
       safe: 'Plain and whole milk, with no added sugar. Cow’s milk as a drink waits until 12 months.' },
-    { id: 'pasta', n: 'Pasta', g: 'grain', pic: 'opt-pasta', why: 'Easy to hold, and a way to start wheat, a common allergen.',
+    { id: 'pasta', n: 'Pasta', g: 'grain', pic: 'opt-pasta', why: 'A family dinner {s} can share, cooked extra soft.',
       a: { 6: [['opt-pasta', 'Big shapes, cooked soft', 'Fusilli or penne, cooked a few minutes past the package time.', 'Finger food']],
         9: [['sv-pasta-small', 'Small shapes', 'Small, soft pasta with a little sauce.', 'Finger food']],
         12: [['sv-pasta-small', 'Family pasta', 'Small shapes, or long pasta cut into short pieces.', '']] },
@@ -375,8 +375,8 @@
     const ok = FOODS.filter(f => groupOf(f) !== 'wait'), wait = FOODS.filter(f => groupOf(f) === 'wait');
     const order = ['fruit', 'veg', 'iron', 'grain', 'dairy', 'sometimes'], list = ok.slice().sort((a, b) => order.indexOf(groupOf(a)) - order.indexOf(groupOf(b)));
     const CH = [['all', 'All'], ['fruit', 'Fruit'], ['veg', 'Veg'], ['iron', 'Iron-rich'], ['grain', 'Grains'], ['dairy', 'Dairy'], ['sometimes', 'Now and then']].filter(([k]) => k === 'all' || ok.some(f => groupOf(f) === k));
-    return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya.'),
-      `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search ' + FOODS.length + ' foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
+    return page(plainHead('How to serve', 'So much to taste.', 'Explore foods and see how to serve them as {s} {grow|grows}.'),
+      `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc('Try ‘strawberries’ or ‘hummus’')}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
       + `<div class="fb-chips fb-foodchips" role="group" aria-label="${esc(F('Filter foods'))}">${CH.map(([k, t], i) => `<button class="${i ? '' : 'is-on'}" aria-pressed="${!i}" onclick="fbFoodKind('${k}', this)">${F(t)}</button>`).join('')}</div>`
       + `<section class="fb-group fb-allfoods is-open"><div class="fb-rhead"><h2 class="hub-h2" data-kind-title>${F('All foods')}</h2><span class="fb-count" data-kind-count>${F(ok.length + ' foods')}</span></div><div class="fb-foods">${list.map(tile).join('')}</div></section>`
       + (wait.length ? `<section class="fb-group fb-group-wait">${h2('Not yet')}<p class="fb-group-lead">${F('Foods to hold off on, and when they’re OK.')}</p><div class="fb-foods">${wait.map(tile).join('')}</div><button class="fb-showall" onclick="fbShowAll(this)" data-n="" data-wait="${wait.length}">${F('See ' + wait.length + ' foods to wait on')}</button></section>` : '')
@@ -418,9 +418,9 @@
     const instCard = f.inst ? h2('Try this instead') + `<section class="fb-ways fb-inst">${f.inst[3] ? `<button class="fb-way fb-way-go" onclick="${go(f.inst[3])}">${instInner}<svg class="fb-way-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : `<div class="fb-way">${instInner}</div>`}</section>` : '';
     const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || []; const none = (f.no || {})[v];
       const body = opts.length
-        ? h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
+        ? h2(opts.length > 1 ? 'Spoon or fingers?' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
         : (f.wait && Number(v) < f.wait.from ? waitBox(v === now) : waitBox(v === now, 'Not needed', none)) + instCard;
-      const nowLine = opts.length ? (v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>') : '';
+      const nowLine = opts.length ? (v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : Number(v) > Number(now) ? `<p class="fb-now">${F('Coming up for Maya')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>') : '';
       return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${nowLine}` + body + `</div>`; }).join('');
     // Whole nuts: there IS a way to serve at every age, so the wait sits above the tabs.
     const waitCard = f.wait && ageMo() < f.wait.from && (f.a[now] || []).length ? waitBox(true, '', '', 'Not yet for Maya') : '';
@@ -430,7 +430,7 @@
       waitCard + (f.wait && f.wait.from > 12 && !AGE_TABS.some(([v]) => (f.a[v] || []).length) ? `<div class="fb-tabwrap">${waitBox(true, '', '', 'Not yet for Maya') + instCard}</div>` : `<div class="fb-tabwrap">${tabs}${blocks}</div>`)
       + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p>${f.link ? `<button class="fb-inlink" onclick="${go(f.link[1])}">${F(f.link[0])} ›</button>` : ''}</div></section>` : '')
       + (() => { const rs = RECIPES.filter(r => (r.uses || []).includes(f.id)).slice(0, 3); if (!rs.length || f.g === 'wait') return '';
-          return h2('Recipes with ' + (f.id === 'nutbutter' ? 'nut butter' : f.n.toLowerCase())) + `<div class="hub-list fd-plist">${rs.map(r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`; })()
+          return h2('More ways to enjoy ' + (f.id === 'nutbutter' ? 'nut butter' : f.n.toLowerCase()) + '.') + `<div class="hub-list fd-plist">${rs.map(r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`; })()
       + `<p class="fb-foot">${F('Always sit {o} upright and stay close while {s} {eat|eats}.')}</p>`, 'fb-food-page');
   }
 
@@ -438,125 +438,125 @@
   // No added salt or sugar, no honey, everything cooked through. Times are hands-on plus cooking.
   const RECIPES = [
     { id: 'pancakes', m: 'b', al: ['egg'], uses: ['banana', 'egg', 'oatmeal'], n: 'Banana oat pancakes', pic: 'rc-pancakes', from: 6, time: '15 min', makes: 'Makes 8',
-      why: 'Three ingredients, easy to hold, and they freeze well.',
+      why: 'Three ingredients. Little pancakes for little hands.',
       need: ['1 ripe banana', '1 egg', '¼ cup quick oats'],
       pics: ['rs-pan-1', 'rs-pan-2', 'rs-pan-3', 'rs-pan-4'],
       how: ['Mash the banana in a bowl, then add the egg and oats.', 'Whisk into a thick batter.', 'Spoon small rounds into a lightly oiled nonstick pan on medium-low. Cook 2–3 minutes a side, until set all the way through.', 'Cool, then cut into finger-size strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'lentil', m: 'm', al: [], uses: ['lentils', 'sweetpotato'], n: 'Lentil and sweet potato mash', pic: 'rc-lentil', from: 6, time: '25 min', makes: 'Makes 6',
-      why: 'Iron-rich, smooth, and easy to make thicker as {s} {grow|grows}.',
+      why: 'Naturally sweet, full of iron, and easy to make chunkier as {s} {grow|grows}.',
       need: ['¼ cup red lentils, rinsed', '1 small sweet potato, peeled and diced', '1½ cups water'],
       pics: ['rs-lentil-1', 'rs-lentil-2', 'rc-lentil'],
       how: ['Simmer the lentils and sweet potato in the water for about 20 minutes, until very soft.', 'Blend smooth, or mash with a fork for lumps. Thin with a little water if it’s thick.', 'Cool, then offer on a preloaded spoon.'],
       serve: 'Smooth at 6 months, lumpy from 7–8.', keep: 'Fridge 3 days, freezer in an ice cube tray for 3 months.' },
     { id: 'omelet', m: 'b', al: ['egg'], uses: ['egg', 'spinach'], n: 'Spinach omelet strips', pic: 'rc-omelet', from: 6, time: '10 min', makes: 'Makes 1–2',
-      why: 'Egg and a vegetable in one easy finger food.',
+      why: 'A fluffy omelet cut into easy-to-grab strips.',
       need: ['1 egg', 'A small handful of spinach, finely chopped', 'A little oil or butter'],
       pics: ['rs-omelet-1', 'rs-omelet-2', 'rc-omelet'],
       how: ['Whisk the egg with the chopped spinach.', 'Pour into an oiled pan on medium-low. Cook until set, flip, and cook until no runny egg is left.', 'Cool, then cut into finger-size strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 2 days.' },
     { id: 'oats', m: 'b', al: ['peanut'], uses: ['oatmeal', 'nutbutter'], n: 'Peanut butter oatmeal', pic: 'rc-oats', from: 6, time: '5 min', makes: 'Makes 1',
-      why: 'A simple way to keep peanut in {p} week.',
+      why: 'A cozy breakfast, and an easy way to keep peanut on the menu.',
       need: ['2 tbsp quick oats', '¼ cup water, or the milk {s} already drinks', '1 tsp smooth peanut butter'],
       pics: ['rs-oats-1', 'rs-oats-2', 'rc-oats'],
       how: ['Cook the oats and water for 2–3 minutes, stirring.', 'Stir in the peanut butter until it melts in.', 'Cool. Thin with a little milk if it’s thick.'],
       serve: 'Runny at 6 months, thicker from 8–9.', keep: 'Best made fresh.' },
     { id: 'yogurt', m: 's', al: ['dairy'], uses: ['yogurt', 'strawberry', 'raspberry'], n: 'Berry yogurt swirl', pic: 'rc-yogurt', from: 6, time: '5 min', makes: 'Makes 1',
-      why: 'No cooking, and a way to start dairy.',
+      why: 'A colorful, creamy snack. No cooking needed.',
       need: ['3 tbsp plain whole-milk yogurt', 'A few ripe strawberries or raspberries'],
       pics: ['rs-yogurt-1', 'rc-yogurt', 'sv-al-yog-spoon'],
       how: ['Mash the berries with a fork.', 'Swirl them into the yogurt.', 'Preload a spoon and let {o} grab it.'],
       serve: 'Smooth at 6 months, with little bits of fruit from 9.', keep: 'Best made fresh.' },
     { id: 'beans', m: 'm', al: ['wheat'], uses: ['beans', 'avocado', 'toast'], n: 'Bean and avocado toast', pic: 'rc-beans', from: 6, time: '5 min', makes: 'Makes 1',
-      why: 'Iron from the beans, healthy fats from the avocado.',
-      need: ['2 tbsp low-sodium canned black beans, rinsed', '¼ ripe avocado', '1 slice of bread, lightly toasted'],
+      why: 'Creamy avocado meets mashed beans for a satisfying little lunch.',
+      need: ['2 tbsp low-sodium canned black beans, rinsed', '¼ ripe avocado', '1 slice of lower-sodium bread, lightly toasted'],
       pics: ['rs-beans-1', 'rs-beans-2', 'rc-beans'],
       how: ['Mash the beans and avocado together.', 'Spread a thin layer on the toast.', 'Cut into finger-wide strips.'],
       serve: 'Strips at 6 months, small squares from 9.', keep: 'Best made fresh.' },
     { id: 'salmon', m: 'm', al: ['fish', 'egg'], uses: ['salmon', 'potato'], n: 'Salmon and potato cakes', pic: 'rc-salmon', from: 6, time: '45 min', makes: 'Makes 8',
-      why: 'Soft, easy to hold, and a way to start fish.',
-      need: ['1 small skinless salmon fillet, cooked and flaked, bones out (leftovers work)', '1 medium potato, boiled and mashed', '1 egg'],
+      why: 'Soft fish cakes, and a great use for leftover salmon.',
+      need: ['1 small skinless salmon fillet (about 4 oz), or cooked leftovers', '1 medium potato, boiled and mashed', '1 egg'],
       pics: ['rs-salmon-1', 'rs-salmon-2', 'rc-salmon'],
-      how: ['Heat the oven to 400°F. Mix the flaked salmon, mashed potato and egg.', 'Shape small, flat cakes on a lined tray. Bake at 400°F for 15–18 minutes, until firm.', 'Cool, then cut into strips.'],
+      how: ['Heat the oven to 400°F. Bake the salmon for 12–15 minutes, until it flakes easily (145°F if you have a thermometer). Flake it and check for bones.', 'Mix the salmon, mashed potato and egg.', 'Shape small, flat cakes on a lined tray. Bake at 400°F for 15–18 minutes, until firm.', 'Cool, then cut into strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 2 days, freezer 2 months.' },
-    { id: 'meatballs', m: 'm', al: ['egg'], uses: ['beef', 'zucchini', 'oatmeal'], n: 'Soft beef and veggie meatballs', pic: 'rc-meatballs', from: 9, time: '30 min', makes: 'Makes 15',
-      why: 'Iron-rich, soft, and easy to make ahead.',
+    { id: 'meatballs', m: 'm', al: ['egg'], uses: ['beef', 'zucchini', 'oatmeal'], n: 'Beef and veggie meatballs', pic: 'rc-meatballs', from: 9, time: '30 min', makes: 'Makes 15',
+      why: 'Tender, iron-rich and great for making ahead.',
       need: ['½ lb ground beef', '½ cup grated zucchini, squeezed dry', '1 egg', '2 tbsp quick oats'],
       pics: ['rs-meatballs-1', 'rs-meatballs-2', 'rc-meatballs'],
       how: ['Heat the oven to 400°F. Mix the beef, zucchini, egg and oats with your hands.', 'Roll into small balls on a lined tray. Bake at 400°F for 15–20 minutes, until no pink is left inside (160°F if you have a thermometer).', 'Cool, then squash each one flat or cut it into quarters.'],
       serve: 'Squashed flat or quartered, so nothing round is left.', keep: 'Fridge 3 days, freezer 3 months.' },
-    { id: 'pasta', m: 'm', al: ['wheat'], uses: ['pasta', 'carrot', 'tomato'], n: 'Hidden veggie pasta', pic: 'rc-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
-      why: 'A family meal {s} can share.',
+    { id: 'pasta', m: 'm', al: ['wheat'], uses: ['pasta', 'carrot', 'tomato'], n: 'Veggie tomato pasta', pic: 'rc-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
+      why: 'A family dinner {s} can share, cooked extra soft.',
       need: ['½ cup small pasta shapes', '¼ cup steamed carrot or squash', '2 tbsp plain tomato sauce, no added salt'],
       pics: ['rs-pasta-1', 'rs-pasta-2', 'rc-pasta'],
       how: ['Cook the pasta a couple of minutes longer than the package says.', 'Blend the steamed veg with the tomato sauce.', 'Stir the sauce into the pasta.'],
       serve: 'Small soft shapes. Cut long pasta short.', keep: 'Fridge 3 days.' },
     { id: 'oatfingers', m: 'b', al: [], uses: ['oatmeal', 'banana'], n: 'Baked oat fingers', pic: 'rc-oatfingers', from: 6, time: '30 min', makes: 'Makes 12',
-      why: 'Oatmeal you can hold. Good warm or cold.',
+      why: 'Oatmeal you can hold. Just as good warm or cold.',
       need: ['1 cup quick oats', '1 ripe banana', '¾ cup milk (breast milk, formula, or whole milk for baking)'],
       pics: ['rs-oatfingers-1', 'rs-oatfingers-2', 'rc-oatfingers'],
       how: ['Heat the oven to 350°F. Mash the banana, then stir in the oats and milk.', 'Press into a lined dish, about ½ inch thick. Bake at 350°F for 20–25 minutes, until set.', 'Cool, then cut into fingers.'],
       serve: 'Fingers at 6 months, small squares from 9.', keep: 'Fridge 3 days, freezer 2 months.' },
-    { id: 'eggybread', m: 'b', al: ['egg', 'wheat', 'dairy'], uses: ['egg', 'toast'], n: 'Eggy bread strips', pic: 'rc-eggybread', from: 6, time: '10 min', makes: 'Makes 1–2',
-      why: 'French toast for babies. Soft, and easy to hold.',
-      need: ['1 egg', '2 tbsp milk', '1 slice of bread'],
+    { id: 'eggybread', m: 'b', al: ['egg', 'wheat', 'dairy'], uses: ['egg', 'toast'], n: 'French toast fingers', pic: 'rc-eggybread', from: 6, time: '10 min', makes: 'Makes 1–2',
+      why: 'French toast, made soft and baby-size.',
+      need: ['1 egg', '2 tbsp of the milk {s} drinks, or whole milk', '1 slice of lower-sodium bread'],
       pics: ['rs-eggybread-1', 'rs-eggybread-2', 'rc-eggybread'],
       how: ['Whisk the egg and milk in a shallow dish.', 'Soak the bread on both sides, then cook in an oiled pan on medium-low, 2–3 minutes a side, until no wet egg is left.', 'Cool, then cut into finger-wide strips.'],
       serve: 'Strips at 6 months, small squares from 9.', keep: 'Best fresh. Freezer 1 month.' },
     { id: 'tofuscramble', m: 'b', al: ['soy'], uses: ['tofu', 'spinach'], n: 'Tofu and spinach scramble', pic: 'rc-tofuscramble', from: 6, time: '10 min', makes: 'Makes 2',
-      why: 'A quick way to bring in soy, with iron from the spinach.',
+      why: 'A quick, egg-free scramble, and an easy way to serve soy.',
       need: ['¼ block firm tofu', 'A handful of spinach, finely chopped', '1 tsp olive oil'],
       pics: ['rs-tofu-1', 'rs-tofu-2', 'rc-tofuscramble'],
       how: ['Crumble the tofu with a fork.', 'Stir it with the spinach in a warm, oiled pan for 3–4 minutes, until the spinach wilts.', 'Cool. Serve soft crumbles, or press them into small clumps.'],
       serve: 'Soft clumps at 6 months, crumbles from 9.', keep: 'Fridge 2 days.' },
     { id: 'eggbites', m: 's', al: ['egg', 'dairy'], uses: ['egg', 'broccoli', 'cheese'], n: 'Broccoli and cheese egg bites', pic: 'rc-eggbites', from: 6, time: '25 min', makes: 'Makes 12',
-      why: 'Make a batch, freeze them, and grab one on busy mornings.',
+      why: 'Make a batch on Sunday, and thank yourself all week.',
       need: ['4 eggs', '½ cup steamed broccoli, finely chopped', '¼ cup shredded low-salt cheese, like Swiss or mozzarella'],
       pics: ['rs-eggbites-1', 'rs-eggbites-2', 'rc-eggbites'],
       how: ['Heat the oven to 350°F. Whisk the eggs, then stir in the broccoli and cheese.', 'Fill a greased mini muffin pan two-thirds full. Bake at 350°F for 12–15 minutes, until set in the middle.', 'Cool, then cut in half.'],
       serve: 'Halved at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 2 months.' },
     { id: 'fritters', m: 'm', al: ['egg', 'wheat'], uses: ['zucchini', 'peas'], n: 'Zucchini and pea fritters', pic: 'rc-fritters', from: 6, time: '25 min', makes: 'Makes 10',
-      why: 'Two vegetables in a soft patty that’s easy to hold.',
+      why: 'Soft fritters packed with greens.',
       need: ['1 small zucchini, grated and squeezed dry', '½ cup peas, cooked and mashed', '1 egg', '¼ cup flour'],
       pics: ['rs-fritters-1', 'rs-fritters-2', 'rc-fritters'],
       how: ['Mix the zucchini, peas, egg and flour into a thick batter.', 'Cook spoonfuls in an oiled pan on medium-low, 3 minutes a side, until cooked through.', 'Cool, then cut into strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 2 months.' },
     { id: 'shrimprice', m: 'm', al: ['shellfish', 'egg'], uses: ['shrimp', 'rice', 'peas', 'carrot'], n: 'Shrimp and veggie fried rice', pic: 'rc-shrimprice', from: 9, time: '15 min', makes: 'Makes 2–3',
-      why: 'A way to keep shellfish in, made from leftover rice.',
+      why: 'Turn leftover rice into a quick dinner, with shellfish in the mix.',
       need: ['1 cup cooked rice', '4 cooked shrimp, minced finely', '¼ cup peas and diced carrot, cooked soft', '1 egg'],
       pics: ['rs-shrimprice-1', 'rs-shrimprice-2', 'rc-shrimprice'],
       how: ['Warm the rice and veg in an oiled pan. Push to one side and scramble the egg until fully cooked.', 'Stir in the minced shrimp until hot. Skip soy sauce, which is very salty.', 'Cool, then press into small clumps {s} can pick up.'],
       serve: 'Small clumps from 9 months.', keep: 'Fridge 1 day. Cool and chill rice quickly.' },
-    { id: 'chili', m: 'm', al: [], uses: ['beans', 'tomato', 'sweetpotato'], n: 'Mild bean chili for everyone', pic: 'rc-chili', from: 9, time: '30 min', makes: 'Serves 4',
-      why: 'One pot for the whole family. Season your share at the table.',
+    { id: 'chili', m: 'm', al: [], uses: ['beans', 'tomato', 'sweetpotato'], n: 'Mild bean chili', pic: 'rc-chili', from: 9, time: '30 min', makes: 'Serves 4',
+      why: 'Mild for {o}. Spice up your own bowl at the table.',
       need: ['1 can low-sodium black or kidney beans, rinsed', '1 can no-salt diced tomatoes', '1 small sweet potato, diced', '½ tsp mild paprika or cumin'],
       pics: ['rs-chili-1', 'rc-chili', 'rs-chili-3'],
       how: ['Simmer everything with ½ cup water for 20–25 minutes, until the sweet potato is very soft.', 'Take out {p} portion, then season the rest for the grown-ups.', 'Mash {p} portion, with the beans squashed flat.'],
       serve: 'Mashed at 9 months. Keep squashing beans until {s} {chew|chews} well.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'stew', m: 'm', al: [], uses: ['chicken', 'carrot', 'potato'], n: 'Slow-cooker chicken stew', pic: 'rc-stew', from: 9, time: '15 min + 6 hr', makes: 'Serves 4',
-      why: 'Dark-meat chicken cooked until it falls apart. Dinner for everyone.',
+      why: 'Let the slow cooker do the work. Tender chicken for everyone.',
       need: ['1 lb boneless chicken thighs', '2 carrots, chopped', '2 potatoes, chopped', '1 cup water or no-salt-added broth'],
       pics: ['rs-stew-1', 'rs-stew-2', 'rs-stew-3'],
       how: ['Put everything in a slow cooker. Cook on low for 6 hours, until the chicken falls apart (165°F if you have a thermometer).', 'Take out {p} portion before you add salt, and shred the chicken finely.', 'Mash the veg, or cut it into small soft pieces.'],
       serve: 'Shredded and mashed at 9 months, small pieces from 12.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'cottagepie', m: 'm', al: ['dairy'], uses: ['beef', 'carrot', 'potato', 'lentils'], n: 'Mini cottage pie', pic: 'rc-cottagepie', from: 9, time: '40 min', makes: 'Serves 4',
-      why: 'Iron-rich and soft all the way through. Lentils work instead of beef.',
+      why: 'Cozy, iron-rich comfort food in a baby-size portion.',
       need: ['½ lb ground beef, or 1 cup cooked lentils', '1 carrot, finely diced', '2 potatoes, boiled and mashed with a little milk', '2 tbsp no-salt tomato sauce'],
       pics: ['rs-cottagepie-0', 'rs-cottagepie-1', 'rs-cottagepie-2', 'rc-cottagepie'],
       how: ['Heat the oven to 400°F. Cook the beef in fine crumbles until no pink is left (160°F if you have a thermometer).', 'Add the carrot, tomato sauce and a splash of water. Simmer for 10 minutes.', 'Spoon into a dish and top with the mashed potato. Bake at 400°F for 15 minutes.', 'Cool, and serve by the spoonful.'],
       serve: 'Spoonfuls at 9 months, or let {o} scoop with {p} hands.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'muffins', m: 's', al: ['tree nuts', 'egg'], uses: ['banana', 'nutbutter', 'oatmeal'], n: 'Banana almond muffins', pic: 'rc-muffins', from: 6, time: '30 min', makes: 'Makes 12',
-      why: 'Sweet from the banana alone, and a way to keep tree nuts in.',
+      why: 'Sweet from the banana alone. No sugar needed.',
       need: ['2 ripe bananas', '1 egg', '2 tbsp smooth almond butter', '1 cup quick oats'],
       pics: ['rs-muffins-1', 'rs-muffins-2', 'rc-muffins'],
       how: ['Heat the oven to 350°F. Mash the bananas, then mix in the egg, almond butter and oats.', 'Fill a greased mini muffin pan. Bake at 350°F for 15–18 minutes, until a toothpick comes out clean.', 'Cool, then cut in half.'],
       serve: 'Halved at 6 months, small pieces from 9.', keep: 'Fridge 3 days, freezer 3 months.' },
     { id: 'tahinibites', m: 's', al: ['sesame'], uses: ['oatmeal', 'banana', 'hummus'], n: 'Tahini oat bites', pic: 'rc-tahinibites', from: 6, time: '25 min', makes: 'Makes 12',
-      why: 'Soft little bites that keep sesame in.',
+      why: 'Soft bites with sesame in every one.',
       need: ['1 cup quick oats', '1 ripe banana', '1 tbsp tahini', '¼ cup unsweetened applesauce'],
       pics: ['rs-tahini-1', 'rs-tahini-2', 'rc-tahinibites'],
-      how: ['Heat the oven to 350°F. Mash the banana with the tahini and applesauce, then stir in the oats.', 'Press into small, flat rounds on a lined tray. Bake at 350°F for 15 minutes, until set.', 'Cool, then serve whole or broken into pieces.'],
-      serve: 'Whole at 6 months, broken into pieces from 9.', keep: 'Fridge 4 days, freezer 2 months.' }
+      how: ['Heat the oven to 350°F. Mash the banana with the tahini and applesauce, then stir in the oats.', 'Press into finger-size bars on a lined tray. Bake at 350°F for 15 minutes, until set.', 'Cool before serving.'],
+      serve: 'Bars at 6 months, small pieces from 9.', keep: 'Fridge 4 days, freezer 2 months.' }
   ];
   // Dec 1 (Yarden's 3-screen mockup): the recipe library ("Little meals"), the recipe page, and Cook with me.
   // For each recipe: its ingredients as picture tiles (key|amount and name|how it's prepped), a short title for
@@ -567,12 +567,12 @@
     omelet: { ing: ['egg|1 egg', 'spinach|A small handful of spinach|finely chopped', 'oil|A little oil or butter'], t: ['Whisk egg and spinach', 'Cook it through', 'Cool and cut'], use: [[0, 1], [2], []] },
     oats: { ing: ['oats|2 tbsp quick oats', 'water|¼ cup water|or the milk {s} already drinks', 'peanutbutter|1 tsp smooth peanut butter'], t: ['Cook the oats', 'Stir in the peanut butter', 'Cool and thin'], use: [[0, 1], [2], []] },
     yogurt: { ing: ['yogurt|3 tbsp plain whole-milk yogurt', 'berries|A few ripe strawberries or raspberries'], t: ['Mash the berries', 'Swirl into the yogurt', 'Preload a spoon'], use: [[1], [0], []] },
-    beans: { ing: ['beans|2 tbsp black beans|low-sodium canned, rinsed', 'avocado|¼ ripe avocado', 'bread|1 slice of bread|lightly toasted'], t: ['Mash beans and avocado', 'Spread on the toast', 'Cut into strips'], use: [[0, 1], [2], []] },
-    salmon: { ing: ['salmon|1 small salmon fillet|cooked, flaked, bones out', 'potato|1 medium potato|boiled and mashed', 'egg|1 egg'], t: ['Mix it together', 'Shape and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
+    beans: { ing: ['beans|2 tbsp black beans|low-sodium canned, rinsed', 'avocado|¼ ripe avocado', 'bread|1 slice of bread|lower-sodium, lightly toasted'], t: ['Mash beans and avocado', 'Spread on the toast', 'Cut into strips'], use: [[0, 1], [2], []] },
+    salmon: { ing: ['salmon|1 small salmon fillet|about 4 oz, or cooked leftovers', 'potato|1 medium potato|boiled and mashed', 'egg|1 egg'], t: ['Bake the salmon', 'Mix it together', 'Shape and bake', 'Cool and cut'], use: [[0], [0, 1, 2], [], []] },
     meatballs: { ing: ['beef|½ lb ground beef', 'zucchini|½ cup grated zucchini|squeezed dry', 'egg|1 egg', 'oats|2 tbsp quick oats'], t: ['Mix with your hands', 'Roll and bake', 'Cool and squash'], use: [[0, 1, 2, 3], [], []] },
     pasta: { ing: ['pasta|½ cup small pasta shapes', 'carrot|¼ cup steamed carrot or squash', 'tomatosauce|2 tbsp plain tomato sauce|no added salt'], t: ['Cook the pasta soft', 'Blend the sauce', 'Stir it together'], use: [[0], [1, 2], []] },
     oatfingers: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'milk|¾ cup milk|breast milk, formula or whole'], t: ['Mix the batter', 'Press and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
-    eggybread: { ing: ['egg|1 egg', 'milk|2 tbsp milk', 'bread|1 slice of bread'], t: ['Whisk egg and milk', 'Soak and cook', 'Cool and cut'], use: [[0, 1], [2], []] },
+    eggybread: { ing: ['egg|1 egg', 'milk|2 tbsp milk|the milk {s} drinks, or whole', 'bread|1 slice of bread|lower-sodium'], t: ['Whisk egg and milk', 'Soak and cook', 'Cool and cut'], use: [[0, 1], [2], []] },
     tofuscramble: { ing: ['tofu|¼ block firm tofu', 'spinach|A handful of spinach|finely chopped', 'oil|1 tsp olive oil'], t: ['Crumble the tofu', 'Cook with the spinach', 'Cool and serve'], use: [[0], [1, 2], []] },
     eggbites: { ing: ['egg|4 eggs', 'broccoli|½ cup steamed broccoli|finely chopped', 'cheese|¼ cup shredded cheese|low-salt, like Swiss'], t: ['Mix the eggs', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2], [], []] },
     fritters: { ing: ['zucchini|1 small zucchini|grated and squeezed dry', 'peas|½ cup peas|cooked and mashed', 'egg|1 egg', 'flour|¼ cup flour'], t: ['Mix the batter', 'Cook the fritters', 'Cool and cut'], use: [[0, 1, 2, 3], [], []] },
@@ -581,7 +581,7 @@
     stew: { ing: ['chicken|1 lb boneless chicken thighs', 'carrot|2 carrots|chopped', 'potato|2 potatoes|chopped', 'broth|1 cup water or broth|no salt added'], t: ['Slow-cook it', 'Take out {p} portion', 'Mash or cut small'], use: [[0, 1, 2, 3], [], []] },
     cottagepie: { ing: ['beef|½ lb ground beef|or 1 cup cooked lentils', 'carrot|1 carrot|finely diced', 'potato|2 potatoes|mashed with a little milk', 'tomatosauce|2 tbsp tomato sauce|no salt added'], t: ['Brown the beef', 'Add the veg and simmer', 'Top and bake', 'Cool and serve'], use: [[0], [1, 3], [2], []] },
     muffins: { ing: ['banana|2 ripe bananas', 'egg|1 egg', 'almondbutter|2 tbsp smooth almond butter', 'oats|1 cup quick oats'], t: ['Mix the batter', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2, 3], [], []] },
-    tahinibites: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'tahini|1 tbsp tahini', 'applesauce|¼ cup applesauce|unsweetened'], t: ['Mix it together', 'Shape and bake', 'Cool and serve'], use: [[0, 1, 2, 3], [], []] }
+    tahinibites: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'tahini|1 tbsp tahini', 'applesauce|¼ cup applesauce|unsweetened'], t: ['Mix it together', 'Press into bars and bake', 'Cool and serve'], use: [[0, 1, 2, 3], [], []] }
   };
   const ingOf = r => (RX[r.id] ? RX[r.id].ing : []).map(s => { const [k, q, d] = s.split('|'); return { k, q, d: d || '' }; });
   const ingImg = k => `<img src="assets/feeding/ing-${k}.jpg?v=1" alt="" loading="lazy">`;
@@ -663,7 +663,7 @@
     stew: [[9, 'Shredded and mashed.', 'Small, soft pieces'], [12, 'Small, soft pieces {s} can pick up.']],
     cottagepie: [[9, 'By the spoonful, or let {o} scoop with {p} hands.']],
     muffins: [[6, 'Halved, for {o} to hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
-    tahinibites: [[6, 'Whole, for {o} to hold.', 'Broken into small pieces'], [9, 'Broken into small pieces.']]
+    tahinibites: [[6, 'Finger-size bars {s} can hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']]
   };
   const serveFor = (r, m) => { const b = SV[r.id]; if (!b) return r.serve;
     if (m < b[0][0]) return b[0][1]; // the heading already says 'From N months'
@@ -685,6 +685,60 @@
       + (() => { const pre = /^Heat the oven to (\d+°F)\.\s*/.exec(r.how[0]); const how = pre ? [r.how[0].slice(pre[0].length)].concat(r.how.slice(1)) : r.how;
           return `<ol class="fb-rp-steps">${pre ? `<li class="fb-rp-pre">${I.oven}<span>${F('Heat the oven to ' + pre[1] + ' first.')}</span></li>` : ''}${how.map((t, i) => `<li><i>${i + 1}</i><span>${String(t).split(/(?<=\.)\s+(?=[A-Z])/).map(x => `<span class="fb-rp-l">${F(x)}</span>`).join('')}</span></li>`).join('')}</ol>`; })()
       + `<p class="fb-rp-store">${I.box}<span><b>${F('Store:')}</b> ${keep.map(F).join(' · ')}</span></p>`, 'fb-recipe fb-rp');
+  }
+
+  /* ---------- Recipes redesign (weaning-and-recipes brief, Dec 9): library and recipe page in the Feeding subpage pattern ---------- */
+  const v3ok = tpl => !!(window.FV3_TPL && window.FV3_TPL[tpl]);
+  const v3wrap = (tpl, body) => `<div class="quiet-category hub-page hub-detail fv3-page" data-overview="${FCAT}" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''}">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}<div class="fv3 fv3-${tpl}" data-tpl="${tpl}">${body}</div></div>`;
+  const icR = {
+    clk: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    fork: '<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>',
+    snow: '<svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>',
+    oven: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 8.5h17"/><rect x="7" y="11.5" width="10" height="6" rx="1"/></svg>',
+    egg: '<svg viewBox="0 0 24 24"><path d="M12 3c3.5 0 6.5 6 6.5 10.5a6.5 6.5 0 0 1-13 0C5.5 9 8.5 3 12 3z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5-3.2z" fill="#fff"/></svg>',
+    srch: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>' };
+  const MEAL = { b: 'Breakfast', m: 'Lunch and dinner', s: 'Snacks' };
+  const freezes = r => /freezer/i.test(r.keep || '');
+  const meta2 = (r, frz) => `<div class="x-mt"><i>${icR.clk}${F(r.time)}</i><i>${icR.fork}${F(r.makes)}</i>${frz && freezes(r) ? `<i>${icR.snow}${F('Freezes well')}</i>` : ''}</div>`;
+  const pickFor = m => RECIPES.find(r => r.id === (m < 9 ? 'pancakes' : 'meatballs'));
+  function recipesPage2() {
+    const m = ageMo(), f0 = pickFor(m);
+    const q = r => esc((r.n + ' ' + r.need.join(' ')).toLowerCase());
+    const tile = (r, extra) => `<div role="button" tabindex="0" class="${extra ? 'rc-x' : ''}"${extra ? ' style="display:none"' : ''} data-q="${q(r)}" onclick="${go('recipe-' + r.id)}">${img(r.pic, '')}<div><b>${F(r.n)}</b><span>${F(r.from > m ? 'From ' + r.from + ' months · ' + r.time : r.time)}</span></div></div>`;
+    const groups = Object.keys(MEAL).map(k => { const list = RECIPES.filter(r => r.m === k && r !== f0).sort((a, b) => (a.from > m) - (b.from > m));
+      return `<section class="rc-g" data-meal="${k}"><div class="x-grp">${F(MEAL[k])}${list.length > 2 ? `<a role="button" tabindex="0" onclick="fbRc2All(this)">${F('See all')}</a>` : ''}</div><div class="x-g2">${list.map((r, i) => tile(r, i >= 2)).join('')}</div></section>`; }).join('');
+    return v3wrap('rc_lib', `<div class="x-k">${F('Little meals')}</div><h1>${F('What shall we try next?')}</h1><p class="x-lead">${F('Simple recipes, cut right for {p} age.')}</p>`
+      + `<label class="x-srch">${icR.srch}<input type="search" placeholder="${esc(F('Try “banana” or “egg”'))}" aria-label="${esc(F('Search recipes'))}" oninput="fbRc2Search(this)" style="border:0;outline:0;background:transparent;font:inherit;color:#3c3346;flex:1;min-width:0"></label>`
+      + `<div class="x-chp" role="group" aria-label="${esc(F('Filter recipes'))}">${[['all', 'All'], ['b', 'Breakfast'], ['m', 'Lunch & dinner'], ['s', 'Snacks']].map(([k, t], i) => `<span role="button" tabindex="0" class="${i ? '' : 'x-on'}" aria-pressed="${!i}" onclick="fbRc2Filter('${k}',this)">${F(t)}</span>`).join('')}</div>`
+      + (f0 ? `<div class="x-cmpc rc-pick" style="margin-top:14px" role="button" tabindex="0" onclick="${go('recipe-' + f0.id)}"><div class="x-ft">${img(f0.pic, '')}<div><small>${F('Our pick for Maya').toUpperCase()}</small><b>${F(f0.n)}</b><span>${F(f0.why)}</span>${meta2(f0)}</div></div></div>` : '')
+      + groups + `<p class="rc-none" hidden style="margin:18px 4px;color:#6d5a62">${F('No recipes match. Try a food, like banana or egg.')}</p>`
+      + `<div class="x-gtk x-gkb" style="margin-top:20px"><small>GOOD FOR EVERY RECIPE</small><b>${F('No added salt, sugar or honey.')}</b><span>${F('And let it cool before it goes on {p} tray.')}</span></div>`);
+  }
+  window.fbRc2All = a => { const g = a.closest('.rc-g'); const open = g.classList.toggle('is-open'); g.querySelectorAll('.rc-x').forEach(t => t.style.display = open ? '' : 'none'); a.textContent = F(open ? 'Show fewer' : 'See all'); };
+  window.fbRc2Filter = (k, el) => { const pg = el.closest('.fv3'); el.parentNode.querySelectorAll('span').forEach(b => { const on = b === el; b.classList.toggle('x-on', on); b.setAttribute('aria-pressed', on); });
+    const pk = pg.querySelector('.rc-pick'); if (pk) pk.hidden = k !== 'all';
+    pg.querySelectorAll('.rc-g').forEach(g => { g.hidden = k !== 'all' && g.dataset.meal !== k; const open = k !== 'all'; g.querySelectorAll('.rc-x').forEach(t => t.style.display = open || g.classList.contains('is-open') ? '' : 'none'); const a = g.querySelector('.x-grp a'); if (a) a.style.display = open ? 'none' : ''; }); };
+  window.fbRc2Search = inp => { const pg = inp.closest('.fv3'), q = inp.value.trim().toLowerCase(); let any = 0;
+    const chips = pg.querySelector('.x-chp'), pk = pg.querySelector('.rc-pick'); if (chips) chips.hidden = !!q; if (pk) pk.hidden = !!q;
+    pg.querySelectorAll('.rc-g').forEach(g => { let n = 0; g.querySelectorAll('[data-q]').forEach(t => { const hit = !q || t.dataset.q.includes(q); t.style.display = hit && (q || !t.classList.contains('rc-x') || g.classList.contains('is-open')) ? '' : 'none'; n += hit; }); g.hidden = !n; const a = g.querySelector('.x-grp a'); if (a) a.style.display = q ? 'none' : ''; any += n; });
+    const none = pg.querySelector('.rc-none'); if (none) none.hidden = !q || any > 0; };
+  function recipePage2(id) {
+    const r = RECIPES.find(x => x.id === id); if (!r) return null;
+    const m = ageMo(), ing = ingOf(r), x = RX[r.id] || { t: [] };
+    const al = r.al && r.al.length ? (r.al.length > 1 ? `Has ${r.al.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Try each on its own first.` : `Has ${r.al[0]}. Try ${r.al[0]} on its own first.`) : '';
+    const pre = /^Heat the oven to (\d+°F)\.\s*/.exec(r.how[0]);
+    const how = (pre ? [r.how[0].slice(pre[0].length)].concat(r.how.slice(1)) : r.how.slice()).filter(Boolean);
+    // The serving shape for this baby's age lives in the last step (the age card is gone).
+    const last = how.length - 1; how[last] = (/^cool/i.test(how[last]) ? 'Let it cool. ' : '') + serveFor(r, m);
+    const keep = String(r.keep || '').replace(/^Fridge (\d)/, 'Fridge for $1').replace(/, freezer/, ', or freezer for').replace(/freezer for for/, 'freezer for');
+    return v3wrap('rc_page', `<div class="x-k">${F(MEAL[r.m] || '')}</div><h1>${F(r.n)}</h1><p class="x-lead">${F(r.why)}</p>${meta2(r, 1)}<img class="x-hero" src="assets/feeding/${r.pic}.jpg?v=10" alt="">`
+      + (r.from > m ? `<div class="x-alw" style="margin-top:12px">${icR.clk}<span>${F('From ' + r.from + ' months.')}</span></div>` : '')
+      + (al ? `<div class="x-alw" style="background:#fdeef3;margin-top:12px">${icR.egg}<span>${F(al)}</span></div>` : '')
+      + `<div class="x-mo" style="margin-top:16px"><div class="x-mi"><h2 style="margin-bottom:10px">${F('What you’ll need.')}</h2><div class="x-ig" style="grid-template-columns:repeat(${Math.min(ing.length, 4)},1fr)">${ing.map(i => `<div>${ingImg(i.k)}<b>${F(i.q)}</b>${i.d ? `<small>${F(i.d)}</small>` : ''}</div>`).join('')}</div></div></div>`
+      + `<div class="x-mo" style="margin-top:16px"><div class="x-mi"><h2 style="margin-bottom:4px">${F('Let’s make it.')}</h2>${pre ? `<div class="x-pre">${icR.oven}<span>${F('Heat the oven to ' + pre[1] + ' first.')}</span></div>` : ''}<ol class="x-st" style="display:block">${how.map((t, i) => `<li><i>${i + 1}</i><div>${x.t[i] ? `<b>${F(x.t[i])}</b>` : ''}<span>${F(t)}</span></div></li>`).join('')}</ol></div></div>`
+      + `<div class="x-cook" role="button" tabindex="0" onclick="fbCookOpen('${r.id}')">${icR.play}${F('Cook with me, step by step')}</div>`
+      + `<div class="x-gtk x-gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>${F(freezes(r) ? 'Make a batch, save some for later.' : 'How long it keeps.')}</b><span>${F(keep)}</span></div>`);
   }
   // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
   const facts = t => { const out = []; const tm = String(t).match(/(\d+(?:–\d+)?)\s*(minutes?|hours?)( a side)?/); if (tm) out.push([I.clock, `${tm[1]} ${tm[2].startsWith('h') ? (tm[1] === '1' ? 'hour' : 'hours') : 'min'}${tm[3] || ''}`]);
@@ -812,8 +866,8 @@
       const id = q[3] || '';
       if (id === 'serve') return servePage();
       if (/^serve-/.test(id)) { const p = foodPage(id.slice(6)); if (p) return p; }
-      if (id === 'recipes') return recipesPage();
-      if (/^recipe-/.test(id)) { const p = recipePage(id.slice(7)); if (p) return p; }
+      if (id === 'recipes') return v3ok('rc_lib') ? recipesPage2() : recipesPage();
+      if (/^recipe-/.test(id)) { const p = v3ok('rc_page') ? recipePage2(id.slice(7)) : recipePage(id.slice(7)); if (p) return p; }
       if (/^cook-/.test(id)) { const p = cookPage(id.slice(5)); if (p) return p; }
     }
     let h = base.call(this, r, ...a);
