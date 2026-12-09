@@ -622,49 +622,12 @@
 #main .fb-rp-keep svg{width:20px;height:20px;flex:none;color:#57505f}
 
 /* Cook with me */
-#main .fb-cookpage{padding-top:2px}
-#main .fb-ck-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:0 0 10px}
-#main .fb-ck-top p{margin:0;text-align:center;font-size:18px;font-weight:700;color:#2b2733}
-#main .fb-ck-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;color:#2b2733}
-#main .fb-ck-x svg{width:24px;height:24px}
-#main .fb-ck-prog{display:flex;gap:6px;margin:0 6px 16px}
-#main .fb-ck-prog i{flex:1;height:6px;border-radius:99px;background:#e9e1da}
-#main .fb-ck-prog i.on{background:#9b4766}
-#main .fb-ck-ph{margin:0 0 16px;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:#f3ece5}
-#main .fb-ck-ph img{width:100%;height:100%;object-fit:cover;display:block}
-#main .fb-cook h1{margin:0 2px 10px;font-size:30px;line-height:1.12;letter-spacing:-.5px;color:#2b2733}
-#main .fb-ck-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 14px;border-radius:18px;background:#fbe4ec}
-#main .fb-ck-chips span{display:inline-flex;align-items:center;gap:7px}
-#main .fb-ck-chips img{width:30px;height:30px;border-radius:50%;object-fit:cover}
-#main .fb-ck-chips b{color:#9b4766;font-size:15px;font-weight:700}
-#main .fb-ck-chips em{font-style:normal;color:#9b4766;font-weight:700;font-size:18px}
-#main .fb-ck-text{margin:0 2px 18px;font-size:17px;line-height:1.5;color:#2b2733}
-#main .fb-ck-nav{display:flex;gap:10px;margin:0 0 14px}
-#main .fb-ck-back{all:unset;box-sizing:border-box;cursor:pointer;width:58px;height:58px;flex:none;border-radius:16px;background:#f1eae3;color:#2b2733;display:grid;place-items:center}
-#main .fb-ck-back[disabled]{opacity:.4;cursor:default}
-#main .fb-ck-back svg,#main .fb-ck-next svg{width:22px;height:22px;flex:none}
-#main .fb-ck-next{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;height:58px;border-radius:999px;background:#9b4766;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px;font-size:17px;font-weight:700}
-#main .fb-ck-next>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#main .fb-ck-dot{margin:0 7px;opacity:.85}
-#main .fb-ck-nt{font-weight:600}
-#main .fb-ck-up{display:flex;gap:14px;align-items:center;background:#f4ece4;border-radius:18px;padding:12px;margin:0 0 16px}
-#main .fb-ck-uph{flex:none;width:104px;aspect-ratio:1.2/1;border-radius:12px;overflow:hidden}
-#main .fb-ck-uph img{width:100%;height:100%;object-fit:cover;display:block}
-#main .fb-ck-up em{display:block;font-style:normal;font-size:12px;font-weight:750;letter-spacing:.9px;text-transform:uppercase;color:#9b4766}
-#main .fb-ck-up b{display:block;margin-top:3px;font-size:16px;font-weight:700;color:#2b2733;line-height:1.25}
-#main .fb-ck-up small{display:block;margin-top:3px;font-size:14px;color:#57505f;line-height:1.35}
-#main .fb-rp-cook,#main .fb-rp-cook *,#main .fb-ck-next,#main .fb-ck-next *{color:#fff!important}
 #main .fb-lm-spark{margin:-6px 0 0 12px}
 #main .fb-rp-serve .fb-rp-band{color:#57505f}
 #main .fb-rp-ing img{mix-blend-mode:multiply}
 /* Dec 1 (Yarden): the steps sit in a white card again; Cook with me shows time and heat, and Next no longer repeats Up next. */
 #main .fb-rp-steps{background:#fff;border-radius:18px;padding:4px 16px;box-shadow:0 0 0 1px #efe7e0 inset}
 #main .fb-rp-steps li{padding:12px 0;border-bottom:1px solid #f1ebe5}
-#main .fb-ck-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-#main .fb-ck-facts span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;font-size:14.5px;font-weight:600;color:#3d3744}
-#main .fb-ck-facts svg{width:17px;height:17px;color:#9b4766}
-#main button.fb-ck-up{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;background:#f4ece4;border-radius:18px;padding:12px;margin:0 0 16px;width:100%}
-#main button.fb-ck-up .fb-ck-uph{width:76px}
 
 /* ===== Dec 1 · Care card form (Yarden's mockup): the essentials card, helpful rows with photos, Preview ===== */
 /* Dec 1 (Yarden): titled steps, Cook with me beside Steps, tags and a Store line; a two-line Next */
@@ -673,18 +636,10 @@
 #main .fb-rp-tags svg{width:18px;height:18px;flex:none;color:#9b4766}
 #main .fb-rp-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 10px}
 #main .fb-rp-sh .hub-h2{margin:0!important}
-#main .fb-rp-cookpill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:#fbe4ec;color:#9b4766;font-size:15px;font-weight:700}
-#main .fb-rp-cookpill svg{width:19px;height:19px}
 #main .fb-rp-steps li>span b{display:block;font-size:15.5px;font-weight:700;color:#2b2733;margin-bottom:2px}
 #main .fb-rp-steps li>span{color:#3d3744}
 #main .fb-rp-store{display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;box-sizing:border-box;margin:4px auto 12px;padding:9px 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e9dfd8 inset;font-size:14.5px;color:#3d3744}
 #main .fb-rp-store svg{width:19px;height:19px;flex:none;color:#57505f}
-#main .fb-ck-next{height:66px;justify-content:space-between;padding:0 22px 0 24px}
-#main .fb-ck-n2{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.2}
-#main .fb-ck-n2 small{font-size:13.5px;font-weight:500;opacity:.9}
-#main .fb-ck-n2 b{font-size:17.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#main .fb-ck-back{height:66px;width:62px}
-#main .fb-rp-cookpill,#main .fb-rp-cookpill *{color:#9b4766!important;font-weight:700!important}
 #main .fb-rp-meta{flex-wrap:wrap;row-gap:4px}
 #main .fb-rp-meta svg{width:18px;height:18px}
 #main .fb-rp-al svg{color:#9b4766}
@@ -729,28 +684,12 @@
 #main .fb-waitbar{align-items:center}
 #main .fb-tabwrap+.fb-before,#main .fb-inst+.fb-before,#main .fb-before{margin-top:14px}
 /* Dec 2 (Yarden): Cook with me ingredients on one line, each its own chip; more scroll in from the side */
-#main .fb-ck-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:none;padding:0;border-radius:0;gap:8px;margin-right:-20px;padding-right:20px}
-#main .fb-ck-chips::-webkit-scrollbar{display:none}
-#main .fb-ck-chips span{flex:none;white-space:nowrap;background:#fbe4ec;border-radius:999px;padding:5px 14px 5px 5px}
-#main .fb-ck-chips b{font-size:14.5px}
-#main .fb-ck-chips{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;gap:8px 8px}
-#main .fb-ck-chips span{max-width:100%}
-#main .fb-ck-chips b{overflow:hidden;text-overflow:ellipsis}
 #main .fd-callout.fb-keepbox{margin-top:20px}
 #main .fb-has-keep .fb-al-then{display:none}
 /* Dec 2: tried allergen reads "Ari has had sesame", with how it was served under it */
 #main .fb-al-top b{margin-top:0}
 #main .fb-al-top em{text-transform:none;letter-spacing:0;font-weight:500;font-size:14.5px;color:#6b6573;margin-top:2px}
 /* Dec 2 (Yarden): Cook with me ingredients in one row (swipe for more); a smaller Next button */
-#main .fb-ck-chips{flex-wrap:nowrap!important;overflow-x:auto;margin-right:-20px!important;padding-right:20px!important;-webkit-overflow-scrolling:touch}
-#main .fb-ck-chips span{padding:4px 12px 4px 4px}
-#main .fb-ck-chips img{width:26px;height:26px}
-#main .fb-ck-chips b{font-size:14px}
-#main .fb-ck-next{height:54px;padding:0 18px 0 20px;gap:10px}
-#main .fb-ck-n2 small{font-size:12px}
-#main .fb-ck-n2 b{font-size:15.5px}
-#main .fb-ck-back{height:54px;width:54px;border-radius:14px}
-#main .fb-ck-next svg,#main .fb-ck-back svg{width:20px;height:20px}
 /* Dec 2 (Yarden): ingredients as a list, so every one shows at any count; Cook with me chips wrap as whole chips */
 #main .fb-rp-ingl{list-style:none;margin:0 0 18px;padding:4px 14px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #efe7e0 inset}
 #main .fb-rp-ingl li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f1ebe5}
@@ -759,7 +698,6 @@
 #main .fb-rp-ingl span{display:flex;flex-direction:column;min-width:0}
 #main .fb-rp-ingl b{font-size:15.5px;font-weight:600;color:#2b2733}
 #main .fb-rp-ingl small{font-size:13.5px;color:#6b6573;margin-top:1px}
-#main .fb-ck-chips{flex-wrap:wrap!important;overflow:visible!important;margin-right:0!important;padding-right:0!important}
 /* Dec 2 (Yarden): ingredient tiles in one row again, all showing (no swipe): three or four across */
 #main .fb-rp-ing.fb-rp-ing2{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--n),minmax(0,1fr));overflow:visible;margin-right:0;padding-right:0;gap:8px}
 #main .fb-rp-ing2>div{padding:8px 4px 10px}

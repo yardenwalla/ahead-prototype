@@ -1111,8 +1111,6 @@
 #main .fv3-rc_page .x-st i{flex:none;width:26px;height:26px;border-radius:50%;background:#fbdbe5;color:#8f2f5a;font-style:normal;font-weight:800;font-size:13.5px;display:grid;place-items:center}
 #main .fv3-rc_page .x-st b{display:block;font-size:15.5px;color:#2a2430}
 #main .fv3-rc_page .x-st span{display:block;font-size:14px;color:#6d5a62;margin-top:2px;line-height:1.4}
-#main .fv3-rc_page .x-cook{display:flex;align-items:center;justify-content:center;gap:8px;background:#8f2f5a;color:#fff;border-radius:16px;padding:14px;font-size:16px;font-weight:700;margin-top:16px}
-#main .fv3-rc_page .x-cook svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}
 #main .fv3-rc_page .x-alw{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:11px 12px;margin-top:12px;font-size:14px;color:#3c1f2e;line-height:1.35}
 #main .fv3-rc_page .x-alw svg{width:20px;height:20px;flex:none;fill:none;stroke:#a04a6a;stroke-width:1.8}
 #main .fv3-ff_poop_color .x-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;align-items:start}
