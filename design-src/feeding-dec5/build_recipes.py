@@ -45,9 +45,9 @@ rnav('rc_lib.html',
  '<div class="k">Little meals</div><h1>What shall we try next?</h1><p class="lead">Simple recipes, cut right for his age.</p>'
  f'<div class="srch">{SRCH}Try “banana” or “egg”</div>'
  '<div class="chp"><span class="on">All</span><span>Breakfast</span><span>Lunch &amp; dinner</span><span>Snacks</span></div>'
- f'<div class="cmpc" style="margin-top:14px"><div class="ft"><img src="{A}rc-meatballs.jpg"><div><small>OUR PICK FOR LEO</small><b>Soft beef and veggie meatballs</b><span>Iron-rich, soft, and easy to make ahead.</span><div class="mt"><i>{CLK}30 min</i><i>{FORK}Makes 15</i></div></div></div></div>'
+ f'<div class="cmpc" style="margin-top:14px"><div class="ft"><img src="{A}rc-meatballs.jpg"><div><small>OUR PICK FOR LEO</small><b>Beef and veggie meatballs</b><span>Tender, iron-rich and great for making ahead.</span><div class="mt"><i>{CLK}30 min</i><i>{FORK}Makes 15</i></div></div></div></div>'
  '<div class="grp">Breakfast<a>See all</a></div><div class="g2">'+tile('rc-pancakes','Banana oat pancakes','15 min')+tile('rc-omelet','Spinach omelet strips','10 min')+'</div>'
- '<div class="grp">Lunch and dinner<a>See all</a></div><div class="g2">'+tile('rc-chili','Mild bean chili for everyone','30 min')+tile('rc-lentil','Lentil and sweet potato mash','25 min')+'</div>'
+ '<div class="grp">Lunch and dinner<a>See all</a></div><div class="g2">'+tile('rc-chili','Mild bean chili','30 min')+tile('rc-lentil','Lentil and sweet potato mash','25 min')+'</div>'
  '<div class="grp">Snacks<a>See all</a></div><div class="g2">'+tile('rc-yogurt','Berry yogurt swirl','5 min')+tile('rc-muffins','Banana almond muffins','30 min')+'</div>'
  +gtk('GOOD FOR EVERY RECIPE','No added salt, sugar or honey.','And let it cool before it goes on his tray.'))
 
@@ -63,14 +63,14 @@ def recipe(fn,meal,name,why,pic,t,mk,frz,past,now,nowpic,allergen,ings,pre,steps
      +f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Let’s make it.</h2>{st}</div></div>'
      +f'<div class="cook">{PLAY}Cook with me, step by step</div>'
      +gtk('GOOD TO KNOW','Make a batch, save some for later.',keep))
-recipe('rc_pancakes.html','Breakfast','Banana oat pancakes','Just three ingredients, and easy to hold.','rc-pancakes','15 min','Makes 8',True,
+recipe('rc_pancakes.html','Breakfast','Banana oat pancakes','Three ingredients. Little pancakes for little hands.','rc-pancakes','15 min','Makes 8',True,
   'At 6–8 months, long strips.','Small pieces he can pick up.','rv-pancakes','Has egg. Try egg on its own first.',
   [('banana','1 ripe banana',''),('egg','1 egg',''),('oats','¼ cup quick oats','')],None,
   [('Mash, then mix.','Mash the banana, then stir in the egg and oats.'),('Whisk it thick.','It should look like a thick batter.'),
    ('Cook them through.','Spoon small rounds into an oiled pan on medium-low, 2–3 minutes a side, until set inside.'),
    ('Cool and cut.','Cut into small pieces he can pick up. At 6–8 months, long strips.')],
   'Fridge for 3 days, or freezer for 3 months.')
-recipe('rc_chili.html','Lunch and dinner','Mild bean chili for everyone','Mild for him. Season your bowl at the table.','rc-chili','30 min','Serves 4',True,
+recipe('rc_chili.html','Lunch and dinner','Mild bean chili','Mild for him. Spice up your own bowl at the table.','rc-chili','30 min','Serves 4',True,
   None,'Mashed, with every bean squashed flat.','rv-chili',None,
   [('beans','1 can beans','low-sodium, rinsed'),('tomatoes','1 can tomatoes','no salt added'),('sweetpotato','1 sweet potato','diced'),('paprika','½ tsp paprika','or cumin')],None,
   [('Simmer it all.','Add ½ cup water and simmer 20–25 minutes, until the sweet potato is very soft.'),
