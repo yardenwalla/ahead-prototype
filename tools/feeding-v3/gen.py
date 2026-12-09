@@ -488,11 +488,15 @@ MILKFEEDS = [
     subpage('exmf_nurse', 'exmf_nurse.html'), subpage('exmf_bottle', 'exmf_bottle.html'),
     subpage('nt', 'nt.html', {'See how his sleep is changing': 'sleep'}),
     subpage('hd_nurse', 'hd_nurse.html'), subpage('hd_bottle', 'hd_bottle.html'),
+    # Rows read as topics, like the solids hubs ("Turning down food"), not questions (Yarden, Dec 9).
     subpage('hub3', 'hub3.html', {
-        'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
-        'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
-        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch', 'Ready to stop nursing?': 'wean'},
-        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast', 'Ready to stop nursing?': 'nurse'},
+        'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'A possible milk allergy': 'allergy',
+        'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Slow weight gain': 'weight',
+        'Feeding hurts': 'hurts', 'A clogged duct': 'clog', 'Low milk supply': 'supply', 'Oversupply': 'toomuch', 'Weaning': 'wean'},
+        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'A clogged duct': 'breast', 'Low milk supply': 'breast', 'Oversupply': 'breast', 'Weaning': 'nurse'},
+        src_fixes=[('<b>Could it be a milk allergy?</b>', '<b>A possible milk allergy</b>'), ('<b>Worried about weight gain</b>', '<b>Slow weight gain</b>'),
+                   ('<b>Clogged duct?</b>', '<b>A clogged duct</b>'), ('<b>Worried about your supply?</b>', '<b>Low milk supply</b>'),
+                   ('<b>Making too much milk?</b>', '<b>Oversupply</b>'), ('<b>Ready to stop nursing?</b>', '<b>Weaning</b>')],
         fixes={'before': HELP_FIX}),
     subpage('fb', 'fb.html', {'Give it step by step.': 'bottledeck', 'Try again if he refuses.': 'bottlerefuse', 'Pump around his bottle time.': 'pumpdeck'}),
     # Read your baby: one page, three behaviors. The photo and the answer change with the choice (CTRL.ryb).
