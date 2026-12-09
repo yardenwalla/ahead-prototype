@@ -226,6 +226,32 @@ def build_rfshome():
     personalize(sec, 'rfshome', {'before': [('2 of 3 signs. Getting close!', 'SIGNS_B'), ('Look for all three together, around 6 months.', 'SIGNS_S')]})
     return 'rfshome', sec, [('', css_text)]
 
+
+FFOODS = [('A little creamy goodness.', 'Soft and full of healthy fats. Just mash a ripe avocado with a fork.'),
+          ('Iron in every spoonful.', 'Stir iron-fortified baby oatmeal into his usual milk until smooth.'),
+          ('Small, but mighty.', 'Full of iron and protein. Cook until very soft, then mash until smooth.')]
+
+def ffhome_variant(n):
+    """First foods main page (firstfoods_main), one template per food in the picker."""
+    def build():
+        soup, sec = section('firstfoods_main.html')
+        css_text = styles(soup)
+        for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+        figs = sec.select('.sg figure'); tick = figs[0].select_one('.tk7')
+        for i, f in enumerate(figs):
+            f['class'] = [c for c in f.get('class', []) if c != 'on'] + (['on'] if i == n else [])
+            f['data-ffood'] = str(i)
+        if n: tick.extract(); figs[n].select_one('.im').append(tick)
+        hw = sec.select_one('.hw7'); hw.select_one('b').string = FFOODS[n][0]; hw.select_one('span').string = FFOODS[n][1]
+        mark(sec, [
+            ('.an6 a', {'data-go': 'foodlist'}), ('.c5:has(.ph3) .hd5', {'data-go': 'ffface'}), ('.c5:has(.ph3) .pr', {'data-go': 'ffhub'}),
+            ('.c5:has(.gs) .hd5', {'data-go': 'ffamount'}), ('.rw:nth-of-type(1)', {'data-go': 'ffallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'fftextures'}),
+            ('.c5:not(:has(.ph3)):not(:has(.gs)) .pr', {'data-go': 'rfsgag'}), ('.hu5', {'data-go': 'recipes'}), ('.nx5', {'data-go': 'next4'}),
+        ])
+        personalize(sec, f'ffhome_{n}', {})
+        return f'ffhome_{n}', sec, [('', css_text)]
+    return build
+
 # ---------------------------------------------------------------- subpages
 TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
 
@@ -462,7 +488,22 @@ RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'r
     subpage('vdi_b', 'vitd_iron.html'), subpage('vdi_c', 'vitd_iron_combo.html'), subpage('vdi_f', 'vitd_iron_f.html'),
 ]
 
-PAGES = [build_nbhome, build_mfhome, build_rfshome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS
+# First foods (Dec 7 designs, see claude/first-foods-brief.md)
+FF = [
+    subpage('ff_face', 'ff_face.html'),
+    subpage('ff_amount', 'ff_amount.html', marks=[('.mlk', {'data-go': 'ffday'})]), subpage('ff_amount_n', 'ff_amount_n.html', marks=[('.mlk', {'data-go': 'ffday'})]),
+    # Dec 8 (meals brief): textures by path. "Starting with Purées | Finger foods" switch; each path has its own 3 tabs.
+    *[subpage(f'ff_lumps_{b}{i}', f'ff_lumps_{b}{i}.html', marks=[('.tb3 > span', {'data-tab': 'lumps:{i}'}), ('.sg > span', {'data-tab': 'lpath:{i}'}), ('.mlk', {'data-go': 'rfsgag'})]) for b in ('', 'blw_') for i in range(3)],
+    *[subpage(f'ffal_{k}{t}', f'ff_al_{k}{t}.html', marks=[('.alg > figure', {'data-tab': 'ffal:{i}'})] + ([('.lkr', {'data-go': 'srv' + food})] if t else [('.altry', {'data-fftry': k})]))
+      for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]
+      for t in ('', '_t')],
+    subpage('ff_day', 'ff_day5.html'),
+    subpage('ff_hub', 'ff_hub.html', marks=[('.hub .hr', {'data-go': 'ffhub{i}'})]),
+    *[subpage(f'ff_{k}', f'ff_{k}.html') for k in ('refuse', 'teeth', 'sick', 'poop_firm', 'rash')],
+    subpage('ff_poop_color', 'ff_poop_color.html', marks=[('.mlk', {'data-go': 'carepoop'})]),
+]
+
+PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
