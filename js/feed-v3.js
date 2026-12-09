@@ -149,7 +149,7 @@
     rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + (pick.ways || 0),
     rfsallergens: () => 'al_' + ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'][pick.al || 0],
     rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => nurse() ? 'rfsmilk_n' : 'rfsmilk_f',
-    ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
+    ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
     ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
     ffallergens: () => { const k = ALG[pick.ffal != null ? pick.ffal : Math.max(0, ALG.findIndex(x => !algTried().includes(x)))] || 'peanut'; return 'ffal_' + k + (algTried().includes(k) ? '_t' : ''); },
     vdi: () => feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b',
@@ -171,12 +171,20 @@
   };
   const chipText = (chip, t) => { const n = [...chip.childNodes].find(x => x.nodeType === 3); if (n) n.nodeValue = t; };
   /* First foods allergens: which of the 9 he's tried, saved per baby (by birthday). */
+  // Textures path: opens on the family's chosen approach (finger foods); both or unanswered → purées (meals brief, Dec 8).
+  const lpathDefault = () => { try { return window.__chg && window.__chg.local && window.__chg.local.approach === 'finger' ? 1 : 0; } catch (e) { return 0; } };
   const ALG = ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'];
   const ALG_KEY = 'ahead-fv3-allergens';
   const babyDob = () => { try { return (typeof profile !== 'undefined' && profile && profile.dob) || ''; } catch (e) { return ''; } };
   const algTried = () => { try { const v = JSON.parse(localStorage.getItem(ALG_KEY) || '{}'); return v.dob === babyDob() ? v.tried || [] : []; } catch (e) { return []; } };
-  window.__fv3Tried = (el, k) => { const t = algTried(); if (!t.includes(k)) t.push(k); try { localStorage.setItem(ALG_KEY, JSON.stringify({ dob: babyDob(), tried: t })); } catch (e) {}
-    pick.ffal = ALG.indexOf(k); const w = el.closest('.fv3'); w.outerHTML = subBody(w.dataset.v3); wake(); };
+  const algSave = t => { try { localStorage.setItem(ALG_KEY, JSON.stringify({ dob: babyDob(), tried: t })); } catch (e) {} };
+  const algRedraw = () => { const w = document.querySelector('#main .fv3[data-v3]'); if (w && /^ffal_/.test(w.dataset.v3 || '') || (w && w.dataset.v3 === 'ffallergens')) { w.outerHTML = subBody(w.dataset.v3); wake(); } };
+  const ALG_NAME = { peanut: 'Peanut', egg: 'Egg', dairy: 'Dairy', wheat: 'Wheat', soy: 'Soy', fish: 'Fish', shellfish: 'Shellfish', sesame: 'Sesame', treenuts: 'Tree nuts' };
+  // "He's tried it": saved, with Undo in the toast (an accidental tap shouldn't stick).
+  window.__fv3Tried = (el, k) => { const t = algTried(); if (!t.includes(k)) t.push(k); algSave(t);
+    pick.ffal = ALG.indexOf(k); const w = el.closest('.fv3'); w.outerHTML = subBody(w.dataset.v3); wake();
+    if (typeof hubToast === 'function') hubToast(F(ALG_NAME[k] + (k === 'treenuts' ? ' are' : ' is') + ' on {p} menu'), `${t.length} of 9 tried.`, ['Undo', `__fv3Untry('${k}')`]); };
+  window.__fv3Untry = k => { algSave(algTried().filter(x => x !== k)); pick.ffal = ALG.indexOf(k); document.querySelectorAll('.hub-toast').forEach(t => t.remove()); algRedraw(); };
   const algPaint = w => { const t = algTried();
     w.querySelectorAll('.x-alg > figure').forEach((f, i) => f.classList.toggle('x-dn', t.includes(ALG[i])));
     const n = w.querySelector('.x-alst span'); if (n) n.textContent = `${t.length} of 9`;
@@ -361,7 +369,7 @@
     })}</div>`;
   }
   // Pickers that swap the whole card (Ready for solids: signs, foods, allergens): pick.<key> = i, then re-render.
-  window.__fv3Tab = (el, k, i) => { const w = el.closest('.fv3'); if (!w) return; pick[k] = i; w.outerHTML = subBody(w.dataset.v3); wake(); };
+  window.__fv3Tab = (el, k, i) => { const w = el.closest('.fv3'); if (!w) return; pick[k] = i; if (k === 'lpath') pick.lumps = 0; w.outerHTML = subBody(w.dataset.v3); wake(); };
   window.__fv3Stage = (el, i) => { const w = el.closest('.fv3'); if (!w) return; pick.milk = i; w.outerHTML = subBody(w.dataset.v3); };
   function subPage(id, step) {
     if (!PICK[id]) return null;

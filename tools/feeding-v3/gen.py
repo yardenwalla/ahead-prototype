@@ -492,7 +492,8 @@ RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'r
 FF = [
     subpage('ff_face', 'ff_face.html'),
     subpage('ff_amount', 'ff_amount.html', marks=[('.mlk', {'data-go': 'ffday'})]), subpage('ff_amount_n', 'ff_amount_n.html', marks=[('.mlk', {'data-go': 'ffday'})]),
-    *[subpage(f'ff_lumps_{i}', f'ff_lumps_{i}.html', marks=[('.tb3 > span', {'data-tab': 'lumps:{i}'}), ('.mlk', {'data-go': 'rfsgag'})]) for i in range(3)],
+    # Dec 8 (meals brief): textures by path. "Starting with Purées | Finger foods" switch; each path has its own 3 tabs.
+    *[subpage(f'ff_lumps_{b}{i}', f'ff_lumps_{b}{i}.html', marks=[('.tb3 > span', {'data-tab': 'lumps:{i}'}), ('.sg > span', {'data-tab': 'lpath:{i}'}), ('.mlk', {'data-go': 'rfsgag'})]) for b in ('', 'blw_') for i in range(3)],
     *[subpage(f'ffal_{k}{t}', f'ff_al_{k}{t}.html', marks=[('.alg > figure', {'data-tab': 'ffal:{i}'})] + ([('.lkr', {'data-go': 'srv' + food})] if t else [('.altry', {'data-fftry': k})]))
       for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]
       for t in ('', '_t')],
