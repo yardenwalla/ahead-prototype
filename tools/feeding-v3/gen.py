@@ -461,7 +461,8 @@ SUBPAGES = [
         ('Mix into about 1 oz of milk in its own bottle.', 'Mix into about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
-        'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
+        'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean', 'Ready to stop pumping?': 'wean'},
+        src_fixes=[('</section>', '<a class="mlk" style="display:flex;justify-content:space-between;align-items:center;margin:18px 4px 0;font-size:15px;font-weight:650;color:#8f2f5a;text-decoration:none">Ready to stop pumping?<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M9 6l6 6-6 6"/></svg></a></section>')]),
     subpage('bhub5_formula', 'bhub5_formula.html', {'Check how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'},
         # QA Dec 7: formula parents look here for "how much do I put in the bottle?" (Yarden asked to see it)
@@ -484,8 +485,8 @@ MILKFEEDS = [
     subpage('hub3', 'hub3.html', {
         'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
-        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch'},
-        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
+        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch', 'Ready to stop nursing?': 'wean'},
+        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast', 'Ready to stop nursing?': 'nurse'},
         fixes={'before': HELP_FIX}),
     subpage('fb', 'fb.html', {'Give it step by step.': 'bottledeck', 'Try again if he refuses.': 'bottlerefuse', 'Pump around his bottle time.': 'pumpdeck'}),
     # Read your baby: one page, three behaviors. The photo and the answer change with the choice (CTRL.ryb).
@@ -527,9 +528,11 @@ FF = [
       for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]
       for t in ('', '_t')],
     subpage('ff_day', 'ff_day5.html'),
-    # Weaning (Dec 9): nursing (formula under 1 / whole milk from 1) and pumping (three paces)
-    *[subpage(f'wean_{a}', f'wean_{a}.html', {'Switched how you feed? Update his profile': 'myprofile'}) for a in 'fc'],
-    *[subpage(f'wean_pump_{a}', f'wean_pump_{a}.html', {'Switched how you feed? Update his profile': 'myprofile'}) for a in 'fc'],  # Yarden's Dec 9 layout: three methods + tips
+    # Weaning (weaning-and-recipes brief, Dec 9): pumping (Fewer pumps / Shorter pumps / Longer gaps) and nursing (Replace / Shorten a feed)
+    *[subpage(f'wean_pump{i}', f'wean_pump{sfx}.html', marks=[('.wtb > span', {'data-tab': 'wpump:{i}'})]) for i, sfx in enumerate(['', '_s1', '_s2'])],
+    *[subpage(f'wean_nurse{i}', f'wean_nurse{sfx}.html', marks=[('.wtb > span', {'data-tab': 'wnurse:{i}'})]) for i, sfx in enumerate(['', '_s1'])],
+    # Recipes redesign (weaning-and-recipes brief): CSS shells; feedback-1130.js fills them from RECIPES
+    subpage('rc_lib', 'rc_lib.html'), subpage('rc_page', 'rc_pancakes.html'),
     subpage('ff_milk', 'ff_milk.html'), subpage('ff_milk_n', 'ff_milk_n.html'),  # Less interested in milk? (Dec 8)
     subpage('ff_hub', 'ff_hub.html', marks=[('.hub .hr', {'data-go': 'ffhub{i}'})]),
     *[subpage(f'ff_{k}', f'ff_{k}.html') for k in ('refuse', 'teeth', 'sick', 'poop_firm', 'rash')],
@@ -541,7 +544,7 @@ ML = [
     *[subpage(f'ml_fingers_{i}', f'ml_fingers_{i}.html', marks=[('.tb3 > span', {'data-tab': 'fing:{i}'})] + ([('.mlk', {'data-go': 'rfscups'})] if i == 2 else [])) for i in range(3)],
     subpage('ml_hub', 'ml_hub.html', marks=[('.hub .hr', {'data-go': 'mlhub{i}'})]),
     subpage('ml_throw', 'ml_throw.html', marks=[('.mlk', {'data-go': 'devsigns'})]),
-    subpage('ml_milk', 'ml_milk.html'), subpage('ml_amount', 'ml_amount.html'), subpage('ml_day', 'ml_day.html'), subpage('ml_one', 'ml_one.html'),
+    subpage('ml_milk', 'ml_milk.html'), subpage('ml_amount', 'ml_amount.html'), subpage('ml_day', 'ml_day.html'), subpage('ml_one', 'ml_one.html', {'Ready to stop? Here’s how': 'wean'}, src_fixes=[('<span>Keep going for as long as you both want.</span></div>', '<span>Keep going for as long as you both want.</span></div><a class="mlk">Ready to stop? Here’s how<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M9 6l6 6-6 6"/></svg></a>')]),
     # Nursing families: feeds, not ounces (Yarden, Dec 8)
     subpage('ml_milk_n', 'ml_milk_n.html'), subpage('ml_amount_n', 'ml_amount_n.html'), subpage('ml_day_n', 'ml_day_n.html'),
     *[subpage(f'mlal_{k}', f'ml_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'mlal:{i}'}), ('.lkr', {'data-go': 'srv' + food})])

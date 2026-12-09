@@ -686,6 +686,60 @@
           return `<ol class="fb-rp-steps">${pre ? `<li class="fb-rp-pre">${I.oven}<span>${F('Heat the oven to ' + pre[1] + ' first.')}</span></li>` : ''}${how.map((t, i) => `<li><i>${i + 1}</i><span>${String(t).split(/(?<=\.)\s+(?=[A-Z])/).map(x => `<span class="fb-rp-l">${F(x)}</span>`).join('')}</span></li>`).join('')}</ol>`; })()
       + `<p class="fb-rp-store">${I.box}<span><b>${F('Store:')}</b> ${keep.map(F).join(' · ')}</span></p>`, 'fb-recipe fb-rp');
   }
+
+  /* ---------- Recipes redesign (weaning-and-recipes brief, Dec 9): library and recipe page in the Feeding subpage pattern ---------- */
+  const v3ok = tpl => !!(window.FV3_TPL && window.FV3_TPL[tpl]);
+  const v3wrap = (tpl, body) => `<div class="quiet-category hub-page hub-detail fv3-page" data-overview="${FCAT}" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''}">${typeof detailPageTop === 'function' ? detailPageTop(FCAT) : ''}<div class="fv3 fv3-${tpl}" data-tpl="${tpl}">${body}</div></div>`;
+  const icR = {
+    clk: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    fork: '<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>',
+    snow: '<svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>',
+    oven: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 8.5h17"/><rect x="7" y="11.5" width="10" height="6" rx="1"/></svg>',
+    egg: '<svg viewBox="0 0 24 24"><path d="M12 3c3.5 0 6.5 6 6.5 10.5a6.5 6.5 0 0 1-13 0C5.5 9 8.5 3 12 3z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5-3.2z" fill="#fff"/></svg>',
+    srch: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>' };
+  const MEAL = { b: 'Breakfast', m: 'Lunch and dinner', s: 'Snacks' };
+  const freezes = r => /freezer/i.test(r.keep || '');
+  const meta2 = (r, frz) => `<div class="x-mt"><i>${icR.clk}${F(r.time)}</i><i>${icR.fork}${F(r.makes)}</i>${frz && freezes(r) ? `<i>${icR.snow}${F('Freezes well')}</i>` : ''}</div>`;
+  const pickFor = m => RECIPES.find(r => r.id === (m < 9 ? 'pancakes' : 'meatballs'));
+  function recipesPage2() {
+    const m = ageMo(), f0 = pickFor(m);
+    const q = r => esc((r.n + ' ' + r.need.join(' ')).toLowerCase());
+    const tile = (r, extra) => `<div role="button" tabindex="0" class="${extra ? 'rc-x' : ''}"${extra ? ' style="display:none"' : ''} data-q="${q(r)}" onclick="${go('recipe-' + r.id)}">${img(r.pic, '')}<div><b>${F(r.n)}</b><span>${F(r.from > m ? 'From ' + r.from + ' months · ' + r.time : r.time)}</span></div></div>`;
+    const groups = Object.keys(MEAL).map(k => { const list = RECIPES.filter(r => r.m === k && r !== f0).sort((a, b) => (a.from > m) - (b.from > m));
+      return `<section class="rc-g" data-meal="${k}"><div class="x-grp">${F(MEAL[k])}${list.length > 2 ? `<a role="button" tabindex="0" onclick="fbRc2All(this)">${F('See all')}</a>` : ''}</div><div class="x-g2">${list.map((r, i) => tile(r, i >= 2)).join('')}</div></section>`; }).join('');
+    return v3wrap('rc_lib', `<div class="x-k">${F('Little meals')}</div><h1>${F('What shall we try next?')}</h1><p class="x-lead">${F('Simple recipes, cut right for {p} age.')}</p>`
+      + `<label class="x-srch">${icR.srch}<input type="search" placeholder="${esc(F('Try “banana” or “egg”'))}" aria-label="${esc(F('Search recipes'))}" oninput="fbRc2Search(this)" style="border:0;outline:0;background:transparent;font:inherit;color:#3c3346;flex:1;min-width:0"></label>`
+      + `<div class="x-chp" role="group" aria-label="${esc(F('Filter recipes'))}">${[['all', 'All'], ['b', 'Breakfast'], ['m', 'Lunch & dinner'], ['s', 'Snacks']].map(([k, t], i) => `<span role="button" tabindex="0" class="${i ? '' : 'x-on'}" aria-pressed="${!i}" onclick="fbRc2Filter('${k}',this)">${F(t)}</span>`).join('')}</div>`
+      + (f0 ? `<div class="x-cmpc rc-pick" style="margin-top:14px" role="button" tabindex="0" onclick="${go('recipe-' + f0.id)}"><div class="x-ft">${img(f0.pic, '')}<div><small>${F('Our pick for Maya').toUpperCase()}</small><b>${F(f0.n)}</b><span>${F(f0.why)}</span>${meta2(f0)}</div></div></div>` : '')
+      + groups + `<p class="rc-none" hidden style="margin:18px 4px;color:#6d5a62">${F('No recipes match. Try a food, like banana or egg.')}</p>`
+      + `<div class="x-gtk x-gkb" style="margin-top:20px"><small>GOOD FOR EVERY RECIPE</small><b>${F('No added salt, sugar or honey.')}</b><span>${F('And let it cool before it goes on {p} tray.')}</span></div>`);
+  }
+  window.fbRc2All = a => { const g = a.closest('.rc-g'); const open = g.classList.toggle('is-open'); g.querySelectorAll('.rc-x').forEach(t => t.style.display = open ? '' : 'none'); a.textContent = F(open ? 'Show fewer' : 'See all'); };
+  window.fbRc2Filter = (k, el) => { const pg = el.closest('.fv3'); el.parentNode.querySelectorAll('span').forEach(b => { const on = b === el; b.classList.toggle('x-on', on); b.setAttribute('aria-pressed', on); });
+    const pk = pg.querySelector('.rc-pick'); if (pk) pk.hidden = k !== 'all';
+    pg.querySelectorAll('.rc-g').forEach(g => { g.hidden = k !== 'all' && g.dataset.meal !== k; const open = k !== 'all'; g.querySelectorAll('.rc-x').forEach(t => t.style.display = open || g.classList.contains('is-open') ? '' : 'none'); const a = g.querySelector('.x-grp a'); if (a) a.style.display = open ? 'none' : ''; }); };
+  window.fbRc2Search = inp => { const pg = inp.closest('.fv3'), q = inp.value.trim().toLowerCase(); let any = 0;
+    const chips = pg.querySelector('.x-chp'), pk = pg.querySelector('.rc-pick'); if (chips) chips.hidden = !!q; if (pk) pk.hidden = !!q;
+    pg.querySelectorAll('.rc-g').forEach(g => { let n = 0; g.querySelectorAll('[data-q]').forEach(t => { const hit = !q || t.dataset.q.includes(q); t.style.display = hit && (q || !t.classList.contains('rc-x') || g.classList.contains('is-open')) ? '' : 'none'; n += hit; }); g.hidden = !n; const a = g.querySelector('.x-grp a'); if (a) a.style.display = q ? 'none' : ''; any += n; });
+    const none = pg.querySelector('.rc-none'); if (none) none.hidden = !q || any > 0; };
+  function recipePage2(id) {
+    const r = RECIPES.find(x => x.id === id); if (!r) return null;
+    const m = ageMo(), ing = ingOf(r), x = RX[r.id] || { t: [] };
+    const al = r.al && r.al.length ? (r.al.length > 1 ? `Has ${r.al.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Try each on its own first.` : `Has ${r.al[0]}. Try ${r.al[0]} on its own first.`) : '';
+    const pre = /^Heat the oven to (\d+°F)\.\s*/.exec(r.how[0]);
+    const how = (pre ? [r.how[0].slice(pre[0].length)].concat(r.how.slice(1)) : r.how.slice()).filter(Boolean);
+    // The serving shape for this baby's age lives in the last step (the age card is gone).
+    const last = how.length - 1; how[last] = (/^cool/i.test(how[last]) ? 'Let it cool. ' : '') + serveFor(r, m);
+    const keep = String(r.keep || '').replace(/^Fridge (\d)/, 'Fridge for $1').replace(/, freezer/, ', or freezer for').replace(/freezer for for/, 'freezer for');
+    return v3wrap('rc_page', `<div class="x-k">${F(MEAL[r.m] || '')}</div><h1>${F(r.n)}</h1><p class="x-lead">${F(r.why)}</p>${meta2(r, 1)}<img class="x-hero" src="assets/feeding/${r.pic}.jpg?v=10" alt="">`
+      + (r.from > m ? `<div class="x-alw" style="margin-top:12px">${icR.clk}<span>${F('From ' + r.from + ' months.')}</span></div>` : '')
+      + (al ? `<div class="x-alw" style="background:#fdeef3;margin-top:12px">${icR.egg}<span>${F(al)}</span></div>` : '')
+      + `<div class="x-mo" style="margin-top:16px"><div class="x-mi"><h2 style="margin-bottom:10px">${F('What you’ll need.')}</h2><div class="x-ig" style="grid-template-columns:repeat(${Math.min(ing.length, 4)},1fr)">${ing.map(i => `<div>${ingImg(i.k)}<b>${F(i.q)}</b>${i.d ? `<small>${F(i.d)}</small>` : ''}</div>`).join('')}</div></div></div>`
+      + `<div class="x-mo" style="margin-top:16px"><div class="x-mi"><h2 style="margin-bottom:4px">${F('Let’s make it.')}</h2>${pre ? `<div class="x-pre">${icR.oven}<span>${F('Heat the oven to ' + pre[1] + ' first.')}</span></div>` : ''}<ol class="x-st" style="display:block">${how.map((t, i) => `<li><i>${i + 1}</i><div>${x.t[i] ? `<b>${F(x.t[i])}</b>` : ''}<span>${F(t)}</span></div></li>`).join('')}</ol></div></div>`
+      + `<div class="x-cook" role="button" tabindex="0" onclick="fbCookOpen('${r.id}')">${icR.play}${F('Cook with me, step by step')}</div>`
+      + `<div class="x-gtk x-gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>${F(freezes(r) ? 'Make a batch, save some for later.' : 'How long it keeps.')}</b><span>${F(keep)}</span></div>`);
+  }
   // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
   const facts = t => { const out = []; const tm = String(t).match(/(\d+(?:–\d+)?)\s*(minutes?|hours?)( a side)?/); if (tm) out.push([I.clock, `${tm[1]} ${tm[2].startsWith('h') ? (tm[1] === '1' ? 'hour' : 'hours') : 'min'}${tm[3] || ''}`]);
     const deg = String(t).match(/(\d{3})°F/); if (deg) out.push([I.oven, `Oven ${deg[1]}°F`]); else { const h = String(t).match(/on (medium-low|medium|low)(?! for)/); if (h) out.push([I.heat, `${h[1].charAt(0).toUpperCase() + h[1].slice(1)} heat`]); }
@@ -812,8 +866,8 @@
       const id = q[3] || '';
       if (id === 'serve') return servePage();
       if (/^serve-/.test(id)) { const p = foodPage(id.slice(6)); if (p) return p; }
-      if (id === 'recipes') return recipesPage();
-      if (/^recipe-/.test(id)) { const p = recipePage(id.slice(7)); if (p) return p; }
+      if (id === 'recipes') return v3ok('rc_lib') ? recipesPage2() : recipesPage();
+      if (/^recipe-/.test(id)) { const p = v3ok('rc_page') ? recipePage2(id.slice(7)) : recipePage(id.slice(7)); if (p) return p; }
       if (/^cook-/.test(id)) { const p = cookPage(id.slice(5)); if (p) return p; }
     }
     let h = base.call(this, r, ...a);
