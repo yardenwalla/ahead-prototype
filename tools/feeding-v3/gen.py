@@ -524,8 +524,8 @@ FF = [
       for t in ('', '_t')],
     subpage('ff_day', 'ff_day5.html'),
     # Weaning (Dec 9): nursing (formula under 1 / whole milk from 1) and pumping (three paces)
-    *[subpage(f'wean_{a}', f'wean_{a}.html', marks=[('.mlk', {'data-go': 'myprofile'})]) for a in 'fc'],
-    *[subpage(f'wean_p{i}_{a}', f'wean_p{i}_{a}.html', marks=[('.tb3 > span', {'data-tab': 'wpace:{i}'}), ('.mlk', {'data-go': 'myprofile'})]) for i in range(3) for a in 'fc'],
+    *[subpage(f'wean_{a}', f'wean_{a}.html', {'Switched how you feed? Update his profile': 'myprofile'}) for a in 'fc'],
+    *[subpage(f'wean_pump_{a}', f'wean_pump_{a}.html', {'Switched how you feed? Update his profile': 'myprofile'}) for a in 'fc'],  # Yarden's Dec 9 layout: three methods + tips
     subpage('ff_milk', 'ff_milk.html'), subpage('ff_milk_n', 'ff_milk_n.html'),  # Less interested in milk? (Dec 8)
     subpage('ff_hub', 'ff_hub.html', marks=[('.hub .hr', {'data-go': 'ffhub{i}'})]),
     *[subpage(f'ff_{k}', f'ff_{k}.html') for k in ('refuse', 'teeth', 'sick', 'poop_firm', 'rash')],
