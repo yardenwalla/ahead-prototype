@@ -111,9 +111,7 @@
     ['tq5', () => feed() === 'Breast milk', 'Before changing formula or cutting out dairy.', 'Before cutting out dairy.'],
   ];
   // Rows a family doesn't need, found by their words: [template, when, words in the row, row selector]
-  const DROP = [['enough2', () => !nurse(), 'Listen for those little swallows.', '.x-si'],
-    // Weaning rows only for families giving breast milk
-    ['ff_hub', () => !breast(), 'Ready to wean', '.x-hr'], ['ml_hub', () => !breast(), 'Ready to wean', '.x-hr']];
+  const DROP = [['enough2', () => !nurse(), 'Listen for those little swallows.', '.x-si']];
   function render(id, slots, onReady) {
     let tpl = (window.FV3_TPL || {})[id]; if (!tpl) return '';
     // Matched loosely on spaces: the generator keeps the last two words of a line together with a no-break space.
@@ -478,7 +476,7 @@
   window.FV3 = { nbHome, mfHome, rfsHome, ffHome, mlHome, render, GO, subPage, PICK };
   // Search: Vitamin D & iron can be found by name (no row on the Milk feeds or Ready for solids main pages, by design)
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:vdi', 'Feeding', 'Vitamin D & iron drops', 'Who needs them, and from when', 8191, 0]); } catch (e) {}
-  try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:wean', 'Feeding', 'Weaning: stop nursing or pumping', 'One feed at a time, at your pace', 8191, 0]); } catch (e) {}
+  // Weaning: parked (Yarden, Dec 9) until it's in the brief. Pages exist (v3:wean) but nothing links to them yet.
 
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
   const base = window.changesRoute;
