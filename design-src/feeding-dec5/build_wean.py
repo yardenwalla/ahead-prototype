@@ -92,5 +92,5 @@ for st in range(2):
         ('bottle','Choose what replaces the feed.','Under 1, formula or your stored breast milk. After 1, whole milk in a cup.'),
         ('snow','Too full? Ease the pressure.','Express a little, then try a cold pack.'),
         ('heart','Keep the cuddles.','Snuggle at bottle time and bedtime.')])
-      +gtk('GOOD TO KNOW','Not ready to stop completely?','You can keep a bedtime feed you both love.')
+      +gtk('GOOD TO KNOW','When to stop is up to you.','Whenever you do, he’ll still be well fed. Keeping just a bedtime feed is fine, too.')
       +CALL.format('Fever, a painful red breast, or mood changes? Call your doctor.'))
