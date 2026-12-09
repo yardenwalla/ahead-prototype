@@ -440,7 +440,7 @@ SUBPAGES = [
     subpage('nip', 'nipples.html', {'Won’t take it at all?': 'bottlerefuse'}),
     # How long feeds take (Yarden, Dec 9): nursing by age, bottles by pace. Opened from the feed walkthroughs.
     subpage('fl_nurse', 'fl_nurse.html'),
-    subpage('fl_bottle', 'fl_bottle.html', {'Still off pace?': 'nipples'}),
+    subpage('fl_bottle', 'fl_bottle.html', {'Taking forever?': 'nipples', 'Squirming or pulling off?': 'gas'}),
     subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
    
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}),
