@@ -567,12 +567,12 @@
     omelet: { ing: ['egg|1 egg', 'spinach|A small handful of spinach|finely chopped', 'oil|A little oil or butter'], t: ['Whisk egg and spinach', 'Cook it through', 'Cool and cut'], use: [[0, 1], [2], []] },
     oats: { ing: ['oats|2 tbsp quick oats', 'water|¼ cup water|or the milk {s} already drinks', 'peanutbutter|1 tsp smooth peanut butter'], t: ['Cook the oats', 'Stir in the peanut butter', 'Cool and thin'], use: [[0, 1], [2], []] },
     yogurt: { ing: ['yogurt|3 tbsp plain whole-milk yogurt', 'berries|A few ripe strawberries or raspberries'], t: ['Mash the berries', 'Swirl into the yogurt', 'Preload a spoon'], use: [[1], [0], []] },
-    beans: { ing: ['beans|2 tbsp black beans|low-sodium canned, rinsed', 'avocado|¼ ripe avocado', 'bread|1 slice of bread|lightly toasted'], t: ['Mash beans and avocado', 'Spread on the toast', 'Cut into strips'], use: [[0, 1], [2], []] },
-    salmon: { ing: ['salmon|1 small salmon fillet|cooked, flaked, bones out', 'potato|1 medium potato|boiled and mashed', 'egg|1 egg'], t: ['Mix it together', 'Shape and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
+    beans: { ing: ['beans|2 tbsp black beans|low-sodium canned, rinsed', 'avocado|¼ ripe avocado', 'bread|1 slice of bread|lower-sodium, lightly toasted'], t: ['Mash beans and avocado', 'Spread on the toast', 'Cut into strips'], use: [[0, 1], [2], []] },
+    salmon: { ing: ['salmon|1 small salmon fillet|about 4 oz, or cooked leftovers', 'potato|1 medium potato|boiled and mashed', 'egg|1 egg'], t: ['Bake the salmon', 'Mix it together', 'Shape and bake', 'Cool and cut'], use: [[0], [0, 1, 2], [], []] },
     meatballs: { ing: ['beef|½ lb ground beef', 'zucchini|½ cup grated zucchini|squeezed dry', 'egg|1 egg', 'oats|2 tbsp quick oats'], t: ['Mix with your hands', 'Roll and bake', 'Cool and squash'], use: [[0, 1, 2, 3], [], []] },
     pasta: { ing: ['pasta|½ cup small pasta shapes', 'carrot|¼ cup steamed carrot or squash', 'tomatosauce|2 tbsp plain tomato sauce|no added salt'], t: ['Cook the pasta soft', 'Blend the sauce', 'Stir it together'], use: [[0], [1, 2], []] },
     oatfingers: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'milk|¾ cup milk|breast milk, formula or whole'], t: ['Mix the batter', 'Press and bake', 'Cool and cut'], use: [[0, 1, 2], [], []] },
-    eggybread: { ing: ['egg|1 egg', 'milk|2 tbsp milk', 'bread|1 slice of bread'], t: ['Whisk egg and milk', 'Soak and cook', 'Cool and cut'], use: [[0, 1], [2], []] },
+    eggybread: { ing: ['egg|1 egg', 'milk|2 tbsp milk|the milk {s} drinks, or whole', 'bread|1 slice of bread|lower-sodium'], t: ['Whisk egg and milk', 'Soak and cook', 'Cool and cut'], use: [[0, 1], [2], []] },
     tofuscramble: { ing: ['tofu|¼ block firm tofu', 'spinach|A handful of spinach|finely chopped', 'oil|1 tsp olive oil'], t: ['Crumble the tofu', 'Cook with the spinach', 'Cool and serve'], use: [[0], [1, 2], []] },
     eggbites: { ing: ['egg|4 eggs', 'broccoli|½ cup steamed broccoli|finely chopped', 'cheese|¼ cup shredded cheese|low-salt, like Swiss'], t: ['Mix the eggs', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2], [], []] },
     fritters: { ing: ['zucchini|1 small zucchini|grated and squeezed dry', 'peas|½ cup peas|cooked and mashed', 'egg|1 egg', 'flour|¼ cup flour'], t: ['Mix the batter', 'Cook the fritters', 'Cool and cut'], use: [[0, 1, 2, 3], [], []] },
@@ -581,7 +581,7 @@
     stew: { ing: ['chicken|1 lb boneless chicken thighs', 'carrot|2 carrots|chopped', 'potato|2 potatoes|chopped', 'broth|1 cup water or broth|no salt added'], t: ['Slow-cook it', 'Take out {p} portion', 'Mash or cut small'], use: [[0, 1, 2, 3], [], []] },
     cottagepie: { ing: ['beef|½ lb ground beef|or 1 cup cooked lentils', 'carrot|1 carrot|finely diced', 'potato|2 potatoes|mashed with a little milk', 'tomatosauce|2 tbsp tomato sauce|no salt added'], t: ['Brown the beef', 'Add the veg and simmer', 'Top and bake', 'Cool and serve'], use: [[0], [1, 3], [2], []] },
     muffins: { ing: ['banana|2 ripe bananas', 'egg|1 egg', 'almondbutter|2 tbsp smooth almond butter', 'oats|1 cup quick oats'], t: ['Mix the batter', 'Fill and bake', 'Cool and halve'], use: [[0, 1, 2, 3], [], []] },
-    tahinibites: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'tahini|1 tbsp tahini', 'applesauce|¼ cup applesauce|unsweetened'], t: ['Mix it together', 'Shape and bake', 'Cool and serve'], use: [[0, 1, 2, 3], [], []] }
+    tahinibites: { ing: ['oats|1 cup quick oats', 'banana|1 ripe banana', 'tahini|1 tbsp tahini', 'applesauce|¼ cup applesauce|unsweetened'], t: ['Mix it together', 'Press into bars and bake', 'Cool and serve'], use: [[0, 1, 2, 3], [], []] }
   };
   const ingOf = r => (RX[r.id] ? RX[r.id].ing : []).map(s => { const [k, q, d] = s.split('|'); return { k, q, d: d || '' }; });
   const ingImg = k => `<img src="assets/feeding/ing-${k}.jpg?v=1" alt="" loading="lazy">`;
@@ -663,7 +663,7 @@
     stew: [[9, 'Shredded and mashed.', 'Small, soft pieces'], [12, 'Small, soft pieces {s} can pick up.']],
     cottagepie: [[9, 'By the spoonful, or let {o} scoop with {p} hands.']],
     muffins: [[6, 'Halved, for {o} to hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']],
-    tahinibites: [[6, 'Whole, for {o} to hold.', 'Broken into small pieces'], [9, 'Broken into small pieces.']]
+    tahinibites: [[6, 'Finger-size bars {s} can hold.', 'Small pieces'], [9, 'Small pieces {s} can pick up.']]
   };
   const serveFor = (r, m) => { const b = SV[r.id]; if (!b) return r.serve;
     if (m < b[0][0]) return b[0][1]; // the heading already says 'From N months'
