@@ -157,7 +157,7 @@
     formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0],
     // Milk feeds
     mfday: () => nurse() ? 'exmf_nurse' : 'exmf_bottle', nights: 'nt', ryb: 'ryb', hungry: () => nurse() ? 'hd_nurse' : 'hd_bottle',
-    rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + (pick.ways || 0),
+    rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + Math.min(pick.ways || 0, 3),
     rfsallergens: () => 'al_' + ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'][pick.al || 0],
     rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => nurse() ? 'rfsmilk_n' : 'rfsmilk_f',
     ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
@@ -374,6 +374,9 @@
     if (c) { const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); c.init(w, st); c.apply(w, st); }
     const t = w.querySelector('[data-deck]');
     if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true); }
+    // A food picker that scrolls sideways keeps the chosen food in view after a tap.
+    const fon = w.querySelector('.x-fch > .x-on'), frow = fon && fon.parentElement;
+    if (frow && frow.scrollWidth > frow.clientWidth) frow.scrollLeft = Math.max(0, fon.offsetLeft - frow.offsetLeft - (frow.clientWidth - fon.offsetWidth) / 2);
     jumpTo = null; }
   window.__fv3Wake = wake;
 

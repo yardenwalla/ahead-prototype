@@ -509,7 +509,7 @@ MILKFEEDS = [
 # tapping a choice re-renders with the other template (data-tab, pick.<key>).
 RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'rd:{i}'})]) for i in range(3)] + [
     subpage('setup', 'setup.html', {'Pick a small cup.': 'rfscups'}, raw=('.gtk',)),
-    *[subpage(f'ways_{i}', f'ways_{i}.html', marks=[('.fch > span', {'data-tab': 'ways:{i}'}), ('.lkr', {'data-go': 'foodlist'})]) for i in range(6)],
+    *[subpage(f'ways_{i}', f'ways_{i}.html', marks=[('.fch > span', {'data-tab': 'ways:{i}'}), ('.lkr', {'data-go': 'foodlist'})]) for i in range(4)],
     # Allergens: rfs_allergens2 (first-foods-brief, Dec 7), one template per allergen; "Peek ahead" opens that food in the food guide.
     *[subpage(f'al_{k}', f'rfs_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'al:{i}'}), ('.lkr', {'data-go': 'srv' + food})]) for k, food in
       [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
