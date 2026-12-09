@@ -367,10 +367,10 @@ def deck(pid, file, links=None, only=None, fixes=None):
 TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl', 'lr2', 'rw', 'pr3', 'rl', 'lk6', 'lr'])
 FEED_LINKS = {'Is he getting enough?': 'enough'}
 DECKS = [
-    deck('deck_feed', 'deck_feed.html', {'Is he getting enough?': 'enough', 'See it up close': 'latchdeck', 'Feeding hurts or not going smoothly?': 'challenges'}),
+    deck('deck_feed', 'deck_feed.html', {'Is he getting enough?': 'enough', 'See it up close': 'latchdeck', 'Feeding hurts or not going smoothly?': 'challenges', 'How long should a feed take?': 'flnurse'}),
     deck('deck_latch', 'deck_latch.html', {'Not latching, or still pinching?': 'hurts'}),
-    deck('deck_bottle', 'deck_bottle.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges'}),
-    deck('deck_bottle_bm', 'deck_bottle_bm.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges'}),
+    deck('deck_bottle', 'deck_bottle.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges', 'How long should a bottle take?': 'flbottle'}),
+    deck('deck_bottle_bm', 'deck_bottle_bm.html', {'Is he getting enough?': 'enough', 'Feed not going smoothly?': 'challenges', 'How long should a bottle take?': 'flbottle'}),
     deck('deck_hand', 'deck_hand.html', {'Not getting much yet?': 'hurtshelp'}),
     deck('deck_pump', 'deck_pump.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles'}),
     deck('deck_pumpe', 'deck_pumpe.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles', 'How often should you pump?': 'ep'},
@@ -438,6 +438,9 @@ SUBPAGES = [
     subpage('tq1_b', 'tq1_b.html', {'Gulping, coughing or clicking?': 'nipples', 'Arching and pulling off?': 'gas'}, fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
     # Dec 9: which bottle, which nipple, and how to tell flow from shape (Mass General, Nationwide Children's, Pados 2016/2019).
     subpage('nip', 'nipples.html', {'Won’t take it at all?': 'bottlerefuse'}),
+    # How long feeds take (Yarden, Dec 9): nursing by age, bottles by pace. Opened from the feed walkthroughs.
+    subpage('fl_nurse', 'fl_nurse.html'),
+    subpage('fl_bottle', 'fl_bottle.html', {'Still off pace?': 'nipples'}),
     subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
    
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}),
