@@ -16,11 +16,11 @@ def btl(fill,state=''):
             +(f'<clipPath id="k{fill}{state}"><path d="M18 4h10v6l5 5v38a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V15l5-5z"/></clipPath><rect x="10" y="{top}" width="26" height="62" fill="{liq}" clip-path="url(#k{fill}{state})"/>' if state!='f' else '')
             +'</svg>')
 STATES=[('Fewer pumps',[('5 pumps','Now',.8,''),('4 pumps','In 3–4 days',.8,''),('3 pumps','Then',.8,'')],
-         'Want more time back in your day?','Drop one pump every 3–4 days, starting with the one that gives the least milk. Too full? Halve it for a few days first.'),
+         'Want more time back?','Drop your smallest pump first, then one every 3–4 days. Too full? Halve it first.'),
         ('Shorter pumps',[('20 min','Now',.8,''),('15 min','3–4 days later',.55,''),('10 min','Then',.3,'')],
-         'Get really full between pumps?','Trim a few minutes off each pump, then hold for 3–4 days. Once one is down to a few minutes, drop it if you’re comfortable.'),
+         'Get really full between pumps?','Trim a few minutes every 3–4 days. Drop a pump once it’s very short.'),
         ('Longer gaps',[('Every 3 hrs','Now',.8,''),('Every 4 hrs','3–4 days later',.8,''),('Every 5 hrs','Then',.8,'')],
-         'Want more flexibility in your day?','Wait a little longer before each pump, so you end up pumping fewer times a day.')]
+         'Want a more flexible day?','Wait a little longer before each pump.')]
 MINI='<svg viewBox="0 0 14 22" style="width:12px;height:19px"><path d="M5 1h4v2l2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5l2-2z" fill="#f3c9d8" stroke="#8f2f5a" stroke-width="1.4"/></svg>'
 MINIF='<svg viewBox="0 0 14 22" style="width:12px;height:19px"><path d="M5 1h4v2l2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5l2-2z" fill="none" stroke="#d9b6c4" stroke-width="1.4" stroke-dasharray="2 2"/></svg>'
 import math
@@ -50,26 +50,25 @@ for st in range(3):
     wpage(f'wean_pump{"" if st==0 else "_s"+str(st)}.html',
       card(st)
       +rows('Keep yourself comfortable.',[
-        ('drop','Pump just enough for relief.','Too full? Stop once you feel better, not when you’re empty.'),
-        ('snow','Cool things down.','A cold pack after pumping can ease swelling.'),
-        ('bottle','Fill his bottles another way.','Stored breast milk or formula both work. Under 1, he still needs one of them.'),
-        ('clock','Down to your last pump?','Keep shortening it until you can stop. A little relief now and then is fine.')])
-      +gtk('GOOD TO KNOW','How long will it take?','Often a few weeks, sometimes longer. Move on when your body feels ready, not just when the days are up.')
-      +CALL.format('A hard, red spot or a fever? Feeling low or not yourself? Call your doctor.'))
+        ('drop','Pump just enough for relief.','Stop once you feel better, not empty.'),
+        ('snow','Cool things down.','A cold pack can ease swelling.'),
+        ('bottle','Fill his bottles another way.','Stored breast milk or formula both work.')])
+      +gtk('GOOD TO KNOW','How long will it take?','Often a few weeks. Go by how you feel, not the calendar.')
+      +CALL.format('A hard, red spot, a fever, or feeling low? Call your doctor.'))
 
 # ---------------- Weaning from nursing
 NURSE='<svg viewBox="0 0 22 22" style="width:20px;height:20px"><circle cx="11" cy="11" r="10.5" fill="#fbdbe5"/><circle cx="9" cy="7.2" r="2.4" fill="none" stroke="#8f2f5a" stroke-width="1.4"/><path d="M5.5 17c0-3.5 1.8-5.8 4.2-5.8 1.2 0 2 .6 2.6 1.4" fill="none" stroke="#8f2f5a" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.2" cy="13.6" r="2.3" fill="#d27a9c"/></svg>'
 BIGN='<svg class="bt" viewBox="0 0 46 62"><circle cx="23" cy="31" r="21" fill="#fbdbe5"/><circle cx="19" cy="22" r="5" fill="none" stroke="#8f2f5a" stroke-width="2.2"/><path d="M11 45c0-8 4-13 9-13 2.6 0 4.4 1.3 5.6 3" fill="none" stroke="#8f2f5a" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="36" r="5" fill="#d27a9c"/></svg>'
 SMALLN=BIGN.replace('class="bt"','style="width:30px;height:40px"')
-NS=[('Replace a feed','Swap one feed at a time.','Start with an easier one, often in the middle of the day. Wait at least 3–4 days, longer if you’re uncomfortable. Bedtime usually goes last.'),
-    ('Shorten a feed','Not ready to swap it outright?','Nurse a little less and top up with a bottle. After several days, the bottle takes over.')]
+NS=[('Replace a feed','Swap one feed at a time.','Start with a midday feed. Swap the next after 3–4 days, or longer if you’re sore. Bedtime goes last.'),
+    ('Shorten a feed','Not ready to swap it yet?','Nurse a little less and top up with a bottle. After 3–4 days, the bottle takes over.')]
 def ncard(st):
     tabs=''.join(f'<span class="{"on" if k==st else ""}">{t[0]}</span>' for k,t in enumerate(NS))
     if st==0:
-        T=[('Now','All nursing',5,0),('Days later','One bottle',4,1),('Then','Two bottles',3,2)]
+        T=[('Now','All nursing',5,0),('In 3–4 days','One bottle',4,1),('Then','Two bottles',3,2)]
         tl='<i>›</i>'.join(f'<div><div class="mb">{NURSE*n}{MINI*b}</div><small>{w}</small><b>{l}</b></div>' for w,l,n,b in T)
     else:
-        T=[('Now','As usual',BIGN),('Days later','Plus a bottle','<div class="mb" style="gap:4px">'+SMALLN+btl(.5,'').replace('class="bt"','style="width:30px;height:40px"')+'</div>'),('Then','A bottle',btl(.8,''))]
+        T=[('Now','As usual',BIGN),('In 3–4 days','Plus a bottle','<div class="mb" style="gap:4px">'+SMALLN+btl(.5,'').replace('class="bt"','style="width:30px;height:40px"')+'</div>'),('Then','A bottle',btl(.8,''))]
         tl='<i>›</i>'.join(f'<div>{v}<small>{w}</small><b>{l}</b></div>' for w,l,v in T)
     _,b,s=NS[st]
     return (f'<div class="cmpc"><h2 style="margin:0 0 12px;font-size:18px">Choose how to wind down.</h2><div class="wtb" style="grid-template-columns:repeat(2,1fr)">{tabs}</div><div class="wq">{tl}</div>'
@@ -81,9 +80,8 @@ for st in range(2):
     npage(f'wean_nurse{"" if st==0 else "_s"+str(st)}.html',
       ncard(st)
       +rows('Make the switch easier.',[
-        ('people','Let someone else offer the bottle.','He may take it more easily when you’re not right there.'),
-        ('bottle','Fill his bottles another way.','Stored breast milk or formula before 1. After his first birthday, whole milk in a cup.'),
-        ('heart','Keep the closeness.','Snuggle during bottles and at bedtime.'),
-        ('snow','Too full? Ease the pressure.','Express just enough to feel better, then try a cold pack.')])
-      +gtk('GOOD TO KNOW','Not ready to stop completely?','You can keep a morning or bedtime feed if you both enjoy it. It doesn’t have to be all or nothing.')
-      +CALL.format('A hard, red spot or a fever? Feeling low or not yourself? Call your doctor.'))
+        ('people','Let someone else offer the bottle.','He may take it more easily from them.'),
+        ('bottle','Fill his bottles another way.','Under 1, breast milk or formula.'),
+        ('snow','Too full? Ease the pressure.','Express a little, then try a cold pack.')])
+      +gtk('GOOD TO KNOW','Not ready to stop completely?','You can keep a bedtime feed you both love.')
+      +CALL.format('A hard, red spot, a fever, or feeling low? Call your doctor.'))

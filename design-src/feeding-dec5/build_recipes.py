@@ -70,7 +70,7 @@ recipe('rc_pancakes.html','Breakfast','Banana oat pancakes','Just three ingredie
    ('Cook them through.','Spoon small rounds into an oiled pan on medium-low, 2–3 minutes a side, until set inside.'),
    ('Cool and cut.','Cut into small pieces he can pick up. At 6–8 months, long strips.')],
   'Fridge for 3 days, or freezer for 3 months.')
-recipe('rc_chili.html','Lunch and dinner','Mild bean chili for everyone','One pot for the whole family. Season your share at the table.','rc-chili','30 min','Serves 4',True,
+recipe('rc_chili.html','Lunch and dinner','Mild bean chili for everyone','Mild for him. Season your bowl at the table.','rc-chili','30 min','Serves 4',True,
   None,'Mashed, with every bean squashed flat.','rv-chili',None,
   [('beans','1 can beans','low-sodium, rinsed'),('tomatoes','1 can tomatoes','no salt added'),('sweetpotato','1 sweet potato','diced'),('paprika','½ tsp paprika','or cumin')],None,
   [('Simmer it all.','Add ½ cup water and simmer 20–25 minutes, until the sweet potato is very soft.'),
