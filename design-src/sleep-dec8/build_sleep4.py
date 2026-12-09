@@ -117,7 +117,7 @@ page4('sleep4_tn.html','6 months',['Changing sleep','Three naps','Two naps'],'Th
    [(SUN,'How his day fits together')]),
  onerow(CLOCK,'Small nap. Big job.','The catnap is short, but it carries him to bedtime.')
  +skill('Wait, that’s all he slept?','Short naps happen. Here’s what to do.',[('nap.jpg','Short nap','Stay flexible'),('older-yawn.jpg','Late catnap','Bedtime may slide'),('older-overtired.jpg','Fighting naps','Try a quiet break')])
- +rowscard([(MOON,'And those nights?','Up soon after bedtime? What helps.'),(SHIELD,'Time to lower his mattress?','Lower it before he can pull to stand.')])
+ +rowscard([(MOON,'And those nights?','Up soon after bedtime? What helps.'),(SHIELD,'Time to lower his mattress?','Lower it before he can sit up, and all the way before he stands.')])
  +heads('COMING UP · TWO NAPS','One less nap to fit in.','More time awake, and a little more freedom.','hu-door.svg')
  +fyr('Next: Two naps'))
 
