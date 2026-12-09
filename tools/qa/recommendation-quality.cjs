@@ -51,7 +51,7 @@ for(const experience of ['preparing','new','established']) {
   // Started three months ago at 9 months sits on the First foods / Meals boundary, so either is right there.
   check({preparing:[2],new:[3,4],established:[4]}[experience].includes(a.run("feedGroup(chgStageIndex('Feeding'))")),'Solids answer changes stage');
   if(experience==='preparing') check(clean(a.html()).includes('Bring your feeding questions to the checkup'),'Later starters get a concrete checkup connection');
-  else check(/hub-eyebrow[^>]*>(First foods|Meals)|class="fv3 fv3-ffhome/.test(a.html()) && /(step by step|How a meal goes|Choking first aid)/.test(clean(a.html())),'Every solids guide stays available, whatever the age');
+  else check(/hub-eyebrow[^>]*>(First foods|Meals)|class="fv3 fv3-(ffhome|mlhome)/.test(a.html()) && /(step by step|How a meal goes|Choking first aid)/.test(clean(a.html())),'Every solids guide stays available, whatever the age');
 }
 {
   const a=family(9);

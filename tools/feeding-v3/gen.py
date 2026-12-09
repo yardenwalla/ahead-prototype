@@ -252,6 +252,31 @@ def ffhome_variant(n):
         return f'ffhome_{n}', sec, [('', css_text)]
     return build
 
+MEALTABS = [('ml-your-breakfast.jpg', 'Scrambled eggs on toast', 'ml-his-breakfast.jpg', 'Soft egg, toast strips'),
+            ('ml-your-lunch.jpg', 'Chicken, rice and veggies', 'ml-his-lunch.jpg', 'Shredded chicken, soft veggies'),
+            ('ml-your-dinner.jpg', 'Pasta with meat sauce', 'ml-his-dinner.jpg', 'Soft pasta, crumbled meat')]
+
+def mlhome_variant(n):
+    """Meals main page (meals_main), one template per Breakfast / Lunch / Dinner tab."""
+    def build():
+        soup, sec = section('meals_main.html')
+        css_text = styles(soup)
+        for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+        for i, d in enumerate(sec.select('.sw5 > div')):
+            d['class'] = ['on'] if i == n else []; d['data-mtab'] = str(i)
+        yi, yt, hi, ht = MEALTABS[n]
+        figs = sec.select('.pl2 figure')
+        figs[0].select_one('img')['src'] = 'assets/feeding_new/' + yi; figs[0].select_one('figcaption span').string = yt
+        figs[1].select_one('img')['src'] = 'assets/feeding_new/' + hi; figs[1].select_one('figcaption span').string = ht
+        mark(sec, [
+            ('.lk8 a:nth-of-type(1)', {'data-go': 'mlideas'}), ('.lk8 a:nth-of-type(2)', {'data-go': 'mlallergens'}),
+            ('.c5:has(.ph3) .hd5', {'data-go': 'mlfingers'}), ('.c5:has(.ph3) .pr', {'data-go': 'mlhub'}), ('.c5:has(.ph3) .an6 a', {'data-go': 'rfsgag'}),
+            ('.c5:has(.gs) .hd5', {'data-go': 'mlamount'}), ('.c5:has(.gs) .an6 a', {'data-go': 'mlday'}), ('.hu5', {'data-go': 'mlone'}),
+        ])
+        personalize(sec, f'mlhome_{n}', {'before': [('Set his aside before', 'Set his portion aside before')]})
+        return f'mlhome_{n}', sec, [('', css_text)]
+    return build
+
 # ---------------------------------------------------------------- subpages
 TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
 
@@ -503,7 +528,18 @@ FF = [
     subpage('ff_poop_color', 'ff_poop_color.html', marks=[('.mlk', {'data-go': 'carepoop'})]),
 ]
 
-PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF
+ML = [
+    subpage('ml_ideas', 'ml_ideas.html', marks=[('.tb4 > span', {'data-tab': 'idea:{i}'}), ('.cmpc .mlk', {'data-go': 'recipes'}), ('.wph > .mlk', {'data-go': 'rfsgag'})]),
+    *[subpage(f'ml_fingers_{i}', f'ml_fingers_{i}.html', marks=[('.tb3 > span', {'data-tab': 'fing:{i}'})] + ([('.mlk', {'data-go': 'rfscups'})] if i == 2 else [])) for i in range(3)],
+    subpage('ml_hub', 'ml_hub.html', marks=[('.hub .hr', {'data-go': 'mlhub{i}'})]),
+    subpage('ml_throw', 'ml_throw.html', marks=[('.mlk', {'data-go': 'devsigns'})]),
+    subpage('ml_milk', 'ml_milk.html'), subpage('ml_amount', 'ml_amount.html'), subpage('ml_day', 'ml_day.html'), subpage('ml_one', 'ml_one.html'),
+    *[subpage(f'mlal_{k}', f'ml_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'mlal:{i}'}), ('.lkr', {'data-go': 'srv' + food})])
+      for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
+    subpage('rfs_cups', 'rfs_cups.html'),
+]
+
+PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + [mlhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF + ML
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
