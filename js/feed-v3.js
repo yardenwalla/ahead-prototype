@@ -19,7 +19,7 @@
     day: 'v3:exday', cluster: 'v3:cluster', wake: 'v3:wake', challenges: 'v3:challenges', milk: 'v3:milk', bottles: 'v3:bottles',
     vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
     weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
-    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep',
+    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples',
     enough: 'v3:enough', store: 'v3:store', bottlekeep: 'v3:bottlekeep', size: 'v3:size', amount: 'v3:amount',
     feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:2', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
@@ -74,7 +74,7 @@
       '<b>Pump a few minutes longer.</b><span>Keep going 2 minutes after it slows, to empty a bit more.</span>'],
     ['supmf', () => pumpOnly(), '<span>They can weigh {o} before and after a feed to see how much {s} {get|gets}.</span>',
       '<span>They can spot what’s holding your supply back.</span>'],
-    ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, less when you pump.', 'Softer breasts, or a smaller session now and then.'],
+    ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, ½–2 oz when you pump.', 'Softer breasts, or a smaller session now and then.'],
     // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
     ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
     // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
@@ -144,6 +144,7 @@
     exday: 'exday', cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
+    nipples: 'nip',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
     vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',

@@ -680,7 +680,7 @@
       + (al ? `<p class="fb-rp-al">${I.drop}<span>${F(al)}</span></p>` : '')
       + h2('Ingredients') + `<div class="fb-rp-ing fb-rp-ing2" style="--n:${Math.min(ing.length, 4)}">${ing.map(x => `<div>${ingImg(x.k)}<b>${F(x.q)}</b>${x.d ? `<small>${F(x.d)}</small>` : ''}</div>`).join('')}</div>`
       // Dec 1 (Yarden): the full instruction for every step, so the page works without Cook with me.
-      + `<div class="fb-rp-sh">${h2('Steps')}<button class="fb-rp-cookpill" onclick="fbCookOpen('${r.id}')">${I.play}<span>${F('Cook with me')}</span></button></div>`
+      + `<div class="fb-rp-sh">${h2('Steps')}</div>`
       // Heating the oven is said once, above the steps, so the first step reads as short as the others.
       + (() => { const pre = /^Heat the oven to (\d+°F)\.\s*/.exec(r.how[0]); const how = pre ? [r.how[0].slice(pre[0].length)].concat(r.how.slice(1)) : r.how;
           return `<ol class="fb-rp-steps">${pre ? `<li class="fb-rp-pre">${I.oven}<span>${F('Heat the oven to ' + pre[1] + ' first.')}</span></li>` : ''}${how.map((t, i) => `<li><i>${i + 1}</i><span>${String(t).split(/(?<=\.)\s+(?=[A-Z])/).map(x => `<span class="fb-rp-l">${F(x)}</span>`).join('')}</span></li>`).join('')}</ol>`; })()
@@ -737,43 +737,13 @@
       + (al ? `<div class="x-alw" style="background:#fdeef3;margin-top:12px">${icR.egg}<span>${F(al)}</span></div>` : '')
       + `<div class="x-mo" style="margin-top:16px"><div class="x-mi"><h2 style="margin-bottom:10px">${F('What you’ll need.')}</h2><div class="x-ig" style="grid-template-columns:repeat(${Math.min(ing.length, 4)},1fr)">${ing.map(i => `<div>${ingImg(i.k)}<b>${F(i.q)}</b>${i.d ? `<small>${F(i.d)}</small>` : ''}</div>`).join('')}</div></div></div>`
       + `<div class="x-mo" style="margin-top:16px"><div class="x-mi"><h2 style="margin-bottom:4px">${F('Let’s make it.')}</h2>${pre ? `<div class="x-pre">${icR.oven}<span>${F('Heat the oven to ' + pre[1] + ' first.')}</span></div>` : ''}<ol class="x-st" style="display:block">${how.map((t, i) => `<li><i>${i + 1}</i><div>${x.t[i] ? `<b>${F(x.t[i])}</b>` : ''}<span>${F(t)}</span></div></li>`).join('')}</ol></div></div>`
-      + `<div class="x-cook" role="button" tabindex="0" onclick="fbCookOpen('${r.id}')">${icR.play}${F('Cook with me, step by step')}</div>`
       + `<div class="x-gtk x-gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>${F(freezes(r) ? 'Make a batch, save some for later.' : 'How long it keeps.')}</b><span>${F(keep)}</span></div>`);
   }
   // Time and heat for this step, pulled from its words, so they're easy to find mid-cook.
   const facts = t => { const out = []; const tm = String(t).match(/(\d+(?:–\d+)?)\s*(minutes?|hours?)( a side)?/); if (tm) out.push([I.clock, `${tm[1]} ${tm[2].startsWith('h') ? (tm[1] === '1' ? 'hour' : 'hours') : 'min'}${tm[3] || ''}`]);
     const deg = String(t).match(/(\d{3})°F/); if (deg) out.push([I.oven, `Oven ${deg[1]}°F`]); else { const h = String(t).match(/on (medium-low|medium|low)(?! for)/); if (h) out.push([I.heat, `${h[1].charAt(0).toUpperCase() + h[1].slice(1)} heat`]); }
     return out; };
-  // Cook with me: one step at a time, with its photo, what goes in, and what's next.
-  const cookAt = {};
-  window.fbCookOpen = id => { cookAt[id] = 0; openPage(`chg:${FCAT}:mock:cook-${id}`); };
-  function cookInner(r, n) {
-    const x = RX[r.id] || { t: [], use: [] }, N = r.how.length, ing = ingOf(r), last = n === N - 1;
-    const title = i => x.t[i] || `Step ${i + 1}`;
-    const chips = (x.use[n] || []).map(i => ing[i]).filter(Boolean);
-    const fx = facts(r.how[n]);
-    const up = last
-      ? ''
-      : '';
-    return `<div class="fb-cook" data-id="${r.id}" data-n="${n}">
-      <div class="fb-ck-top"><button class="fb-ck-x" onclick="back()" aria-label="${esc(F('Close'))}">${I.x}</button><p>${F(`Step ${n + 1} of ${N}`)}</p><span></span></div>
-      <div class="fb-ck-prog" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${n + 1}">${r.how.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
-      <figure class="fb-ck-ph">${img(r.pics[n] || r.pic, title(n))}</figure>
-      <h1>${F(title(n))}</h1>
-      ${fx.length ? `<p class="fb-ck-facts">${fx.map(([ic, t]) => `<span>${ic}${F(t)}</span>`).join('')}</p>` : ''}
-      ${chips.length ? `<p class="fb-ck-chips">${chips.map(c => `<span>${ingImg(c.k)}<b>${F(c.q)}</b></span>`).join('')}</p>` : ''}
-      <p class="fb-ck-text">${F(r.how[n])}</p>
-      <div class="fb-ck-nav"><button class="fb-ck-back" ${n ? '' : 'disabled'} onclick="fbCookGo(-1)" aria-label="${esc(F('Previous step'))}">${I.left}</button>
-      <button class="fb-ck-next" onclick="${last ? 'back()' : 'fbCookGo(1)'}">${last ? `<span>${F('Done')}</span>` : `<span class="fb-ck-n2"><small>${F(`Next · Step ${n + 2}`)}</small><b>${F(title(n + 1))}</b></span>`}${I.right}</button></div>
-      ${up}</div>`;
-  }
-  function cookPage(id) {
-    const r = RECIPES.find(x => x.id === id); if (!r) return null;
-    const n = Math.max(0, Math.min(r.how.length - 1, cookAt[id] || 0));
-    return `<div class="quiet-category hub-page hub-detail care-v2 fd-group fb-page fb-cookpage" data-overview="${FCAT}" style="${typeof yearTheme === 'function' ? yearTheme(FCAT) : ''}">${cookInner(r, n)}</div>`;
-  }
-  window.fbCookGo = d => { const el = document.querySelector('.fb-cook'); if (!el) return; const r = RECIPES.find(x => x.id === el.dataset.id);
-    const n = Math.max(0, Math.min(r.how.length - 1, Number(el.dataset.n) + d)); cookAt[r.id] = n; el.outerHTML = cookInner(r, n); window.scrollTo(0, 0); };
+  // Cook with me was removed Dec 9 (Yarden): with 3–4 short steps it only repeated the recipe page.
 
   /* ---------- Allergens: tap one to see how to give it ---------- */
   const thinner = () => { const X = window.__fdx, b = X && X.isBreast ? X.isBreast() : true, f = X && X.formulaFam ? X.formulaFam() : false; return !b ? 'formula' : f ? 'breast milk or formula' : 'breast milk'; };
@@ -868,7 +838,6 @@
       if (/^serve-/.test(id)) { const p = foodPage(id.slice(6)); if (p) return p; }
       if (id === 'recipes') return v3ok('rc_lib') ? recipesPage2() : recipesPage();
       if (/^recipe-/.test(id)) { const p = v3ok('rc_page') ? recipePage2(id.slice(7)) : recipePage(id.slice(7)); if (p) return p; }
-      if (/^cook-/.test(id)) { const p = cookPage(id.slice(5)); if (p) return p; }
     }
     let h = base.call(this, r, ...a);
     if (typeof h !== 'string') return h;
