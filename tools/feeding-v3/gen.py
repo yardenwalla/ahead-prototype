@@ -503,10 +503,13 @@ MILKFEEDS = [
     subpage('ryb', 'ryb_away.html', raw=('.k',), marks=[('.rp img', {'data-slot': 'ryb-img'}), ('.bs > div', {'data-ryb': '{i}'}),
         ('.ra h3', {'data-slot': 'ryb-h'}), ('.ra p', {'data-slot': 'ryb-p'}), ('.dl', {'data-slot': 'ryb-done'})]),
     # Packing breast milk: how long you'll be out → about 1–1½ oz an hour (CTRL.pk). "A different amount of time?" had no page behind it.
-    subpage('pk', 'pk_4.html', {'Milk storage & safety': 'store', 'His caregiver’s cheat sheet': 'cheat'}, drop=('.dif',),
+    # Flying tip (Yarden, Dec 9). TSA: breast milk, formula and the ice packs that cool them are allowed in carry-on over 3.4 oz; declare at the start of screening.
+    subpage('pk', 'pk_4.html', {'Milk storage & safety': 'store', 'His caregiver’s cheat sheet': 'cheat'},
+        src_fixes=[('a private space that isn’t a&nbsp;bathroom.</span></div>', 'a private space that isn’t a&nbsp;bathroom.</span></div><div class="hu6"><small>FLYING WITH MILK?</small><b>Bring it in your carry-on.</b><span>Breast milk and ice packs are allowed, even over 3.4 oz. Tell the officer at the start of&nbsp;screening.</span></div>')], drop=('.dif',),
         marks=[('.chs > span', {'data-hrs': '{i}'}), ('.ans .tx b', {'data-slot': 'oz'}), ('.ans .tx small', {'data-slot': 'ozs'}), ('.ans .bts', {'data-slot': 'bts'})]),
     # Packing formula: out for N hours, a bottle every M → bottles for the outing plus one spare (CTRL.pkf).
     subpage('pkf', 'pkfs_4.html', {'Making formula safely': 'formuladeck', 'His caregiver’s cheat sheet': 'cheat'},
+        src_fixes=[('<path d="M9 6l6 6-6 6"/></svg></div></div></div>\n</section>', '<path d="M9 6l6 6-6 6"/></svg></div></div></div><div style="background:#fdf0dc;border-radius:20px;padding:15px 16px;margin-top:14px"><small style="font-size:12px;font-weight:800;letter-spacing:.8px;color:#a3601f">FLYING WITH FORMULA?</small><b style="display:block;font-size:17px;color:#2a2430;margin:4px 0 3px">Bring it in your carry-on.</b><span style="font-size:14.5px;color:#5d5560">Formula, water for mixing and ice packs are allowed, even over 3.4 oz. Tell the officer at the start of&nbsp;screening.</span></div>\n</section>')],
         marks=[('.snt .ch2', {'data-pick': '{i}'}), ('.ans .tx b', {'data-slot': 'nb'}), ('.ans .tx small', {'data-slot': 'nbs'}), ('.ans .bts', {'data-slot': 'bts'})]),
     # Caregiver cheat sheet: the parent sets amount, interval and temperature; the rows follow (CTRL.cg).
     subpage('cg_bm', 'cg_bm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.sec .lr:nth-of-type(1)', {'data-warm': '1'}), ('.shr', {'data-share': '1'})], raw=('h1',)),

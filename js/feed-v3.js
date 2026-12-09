@@ -293,7 +293,7 @@
   CTRL.ryb = { init: (w, st) => { if (st.k == null) st.k = days() >= 91 ? 0 : 1; },
     apply: (w, st) => { const R = [
         ['ryb-away.png', 'Wait, what was that noise?', '{S} might be distracted, not done. Try a quiet spot, then offer again if {s} still {seem|seems} hungry.'],
-        ['ryb-fast.png', '{S’s} getting good at this.', 'Shorter feeds can be normal now. {P} diapers and growth tell you more than the clock.'],
+        ['ryb-fast.png', '{S’s} getting good at this.', nurse() ? 'Shorter feeds can be normal now. Many babies nurse 5–10 minutes a side. {P} diapers and growth tell you more than the clock.' : 'Shorter feeds can be normal now. Most bottles take about 10–20 minutes. {P} diapers and growth tell you more than the clock.'],
         ['ryb-slow.png', 'Taking a little breather?', 'Give {o} a moment. If {s} still {seem|seems} hungry, offer more. If {s’s} done, that’s okay too.']][st.k];
       const q = s => w.querySelector(`[data-slot="${s}"]`);
       q('ryb-img').setAttribute('src', 'assets/feeding_new/' + (nurse() ? R[0].replace('.png', '-n.jpg') : R[0])); /* nursing families see nursing photos (Yarden, Dec 7) */ q('ryb-h').textContent = unesc(F(R[1])); q('ryb-p').textContent = unesc(F(R[2]));
