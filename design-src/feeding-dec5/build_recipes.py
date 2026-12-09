@@ -61,13 +61,12 @@ def recipe(fn,meal,name,why,pic,t,mk,frz,past,now,nowpic,allergen,ings,pre,steps
      +svc
      +f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:10px">What you’ll need.</h2>{ig}</div></div>'
      +f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Let’s make it.</h2>{st}</div></div>'
-     +f'<div class="cook">{PLAY}Cook with me, step by step</div>'
      +gtk('GOOD TO KNOW','Make a batch, save some for later.',keep))
 recipe('rc_pancakes.html','Breakfast','Banana oat pancakes','Three ingredients. Little pancakes for little hands.','rc-pancakes','15 min','Makes 8',True,
   'At 6–8 months, long strips.','Small pieces he can pick up.','rv-pancakes','Has egg. Try egg on its own first.',
   [('banana','1 ripe banana',''),('egg','1 egg',''),('oats','¼ cup quick oats','')],None,
   [('Mash, then mix.','Mash the banana, then stir in the egg and oats.'),('Whisk it thick.','It should look like a thick batter.'),
-   ('Cook them through.','Spoon small rounds into an oiled pan on medium-low, 2–3 minutes a side, until set inside.'),
+   ('Cook them through.','Spoon small rounds into an oiled pan on medium-low, 2–3 minutes a side, until no wet batter is left in the middle.'),
    ('Cool and cut.','Cut into small pieces he can pick up. At 6–8 months, long strips.')],
   'Fridge for 3 days, or freezer for 3 months.')
 recipe('rc_chili.html','Lunch and dinner','Mild bean chili','Mild for him. Spice up your own bowl at the table.','rc-chili','30 min','Serves 4',True,
