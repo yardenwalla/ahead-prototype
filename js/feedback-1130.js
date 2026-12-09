@@ -49,7 +49,7 @@
       a: { 6: [['opt-banana', 'A long spear', 'Cut the banana in half, then press a finger into the end. It splits into three easy spears.', 'Finger food'], ['tx-ban-1', 'Mashed smooth', 'Mash a ripe banana with a fork until there are no lumps.', 'Spoon-fed']],
         9: [['tx-ban-3', 'Small pieces', 'Chickpea-size pieces, or thin slices cut in half.', 'Finger food'], ['tx-ban-2', 'Lumpy mash', 'Leave some soft lumps in.', 'Spoon-fed']],
         12: [['tx-ban-3', 'Pieces or half-moons', 'Slices cut in half, or small pieces.', '']] },
-      safe: 'Skip round banana coins at first. They’re slippery and the right shape to block a small airway.' },
+      safe: 'Skip round banana coins for now. Long spears are easier to hold and safer to eat.' },
     { id: 'sweetpotato', n: 'Sweet potato', g: 'veg', pic: 'tx-sp-3', why: 'Naturally sweet, and soft once it’s cooked.',
       a: { 6: [['ff-spear', 'Soft wedges', 'Roast or steam until a fork slides in easily. Cut into finger-length wedges.', 'Finger food'], ['tx-sp-1', 'Smooth purée', 'Steam, then blend with a little water, breast milk or formula.', 'Spoon-fed']],
         9: [['tx-sp-3', 'Soft cubes', 'Small, soft cubes {s} can pick up.', 'Finger food'], ['tx-sp-2', 'Mashed', 'Mash with a fork, leaving soft lumps.', 'Spoon-fed']],
@@ -375,8 +375,8 @@
     const ok = FOODS.filter(f => groupOf(f) !== 'wait'), wait = FOODS.filter(f => groupOf(f) === 'wait');
     const order = ['fruit', 'veg', 'iron', 'grain', 'dairy', 'sometimes'], list = ok.slice().sort((a, b) => order.indexOf(groupOf(a)) - order.indexOf(groupOf(b)));
     const CH = [['all', 'All'], ['fruit', 'Fruit'], ['veg', 'Veg'], ['iron', 'Iron-rich'], ['grain', 'Grains'], ['dairy', 'Dairy'], ['sometimes', 'Now and then']].filter(([k]) => k === 'all' || ok.some(f => groupOf(f) === k));
-    return page(plainHead('', 'How to serve foods', 'Find a food and see how to prepare it for Maya.'),
-      `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc(F('Search ' + FOODS.length + ' foods'))}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
+    return page(plainHead('How to serve', 'So much to taste.', 'Explore foods and see how to serve them as {s} {grow|grows}.'),
+      `<label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" placeholder="${esc('Try ‘strawberries’ or ‘hummus’')}" oninput="fbFoodFilter(this.value)" aria-label="${esc(F('Search foods'))}"></label>`
       + `<div class="fb-chips fb-foodchips" role="group" aria-label="${esc(F('Filter foods'))}">${CH.map(([k, t], i) => `<button class="${i ? '' : 'is-on'}" aria-pressed="${!i}" onclick="fbFoodKind('${k}', this)">${F(t)}</button>`).join('')}</div>`
       + `<section class="fb-group fb-allfoods is-open"><div class="fb-rhead"><h2 class="hub-h2" data-kind-title>${F('All foods')}</h2><span class="fb-count" data-kind-count>${F(ok.length + ' foods')}</span></div><div class="fb-foods">${list.map(tile).join('')}</div></section>`
       + (wait.length ? `<section class="fb-group fb-group-wait">${h2('Not yet')}<p class="fb-group-lead">${F('Foods to hold off on, and when they’re OK.')}</p><div class="fb-foods">${wait.map(tile).join('')}</div><button class="fb-showall" onclick="fbShowAll(this)" data-n="" data-wait="${wait.length}">${F('See ' + wait.length + ' foods to wait on')}</button></section>` : '')
@@ -418,9 +418,9 @@
     const instCard = f.inst ? h2('Try this instead') + `<section class="fb-ways fb-inst">${f.inst[3] ? `<button class="fb-way fb-way-go" onclick="${go(f.inst[3])}">${instInner}<svg class="fb-way-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>` : `<div class="fb-way">${instInner}</div>`}</section>` : '';
     const blocks = AGE_TABS.map(([v]) => { const opts = f.a[v] || []; const none = (f.no || {})[v];
       const body = opts.length
-        ? h2(opts.length > 1 ? 'Two ways to serve it' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
+        ? h2(opts.length > 1 ? 'Spoon or fingers?' : 'How to serve it') + `<section class="fb-ways">${opts.map(([src, t, how, label]) => `<div class="fb-way"><span class="fb-way-img">${img(src, t)}</span><div>${label ? `<em>${F(label)}</em>` : ''}<b>${F(t)}</b><p>${F(how)}</p></div></div>`).join('')}</section>`
         : (f.wait && Number(v) < f.wait.from ? waitBox(v === now) : waitBox(v === now, 'Not needed', none)) + instCard;
-      const nowLine = opts.length ? (v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>') : '';
+      const nowLine = opts.length ? (v === now ? `<p class="fb-now">${F('For Maya right now')}</p>` : Number(v) > Number(now) ? `<p class="fb-now">${F('Coming up for Maya')}</p>` : '<p class="fb-now" aria-hidden="true">&nbsp;</p>') : '';
       return `<div data-tab="${v}"${v === now ? '' : ' hidden'}>${nowLine}` + body + `</div>`; }).join('');
     // Whole nuts: there IS a way to serve at every age, so the wait sits above the tabs.
     const waitCard = f.wait && ageMo() < f.wait.from && (f.a[now] || []).length ? waitBox(true, '', '', 'Not yet for Maya') : '';
@@ -430,7 +430,7 @@
       waitCard + (f.wait && f.wait.from > 12 && !AGE_TABS.some(([v]) => (f.a[v] || []).length) ? `<div class="fb-tabwrap">${waitBox(true, '', '', 'Not yet for Maya') + instCard}</div>` : `<div class="fb-tabwrap">${tabs}${blocks}</div>`)
       + (f.safe ? `<section class="fd-callout fb-before"><span>${CHECK}</span><div><b>${F('Before you serve')}</b><p>${F(f.safe)}</p>${f.link ? `<button class="fb-inlink" onclick="${go(f.link[1])}">${F(f.link[0])} ›</button>` : ''}</div></section>` : '')
       + (() => { const rs = RECIPES.filter(r => (r.uses || []).includes(f.id)).slice(0, 3); if (!rs.length || f.g === 'wait') return '';
-          return h2('Recipes with ' + (f.id === 'nutbutter' ? 'nut butter' : f.n.toLowerCase())) + `<div class="hub-list fd-plist">${rs.map(r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`; })()
+          return h2('More ways to enjoy ' + (f.id === 'nutbutter' ? 'nut butter' : f.n.toLowerCase()) + '.') + `<div class="hub-list fd-plist">${rs.map(r => `<button class="hub-row fd-prow" onclick="${go('recipe-' + r.id)}"><span class="fd-thumb">${img(r.pic, '')}</span><span class="hub-row-copy"><b>${F(r.n)}</b><small>${F(`From ${r.from} months · ${r.time}`)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`).join('')}</div>`; })()
       + `<p class="fb-foot">${F('Always sit {o} upright and stay close while {s} {eat|eats}.')}</p>`, 'fb-food-page');
   }
 

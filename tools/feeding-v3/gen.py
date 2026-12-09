@@ -101,6 +101,9 @@ def agree(t):
 FIX_USED = set()
 # Dec 7 (Yarden): no glued words. Headlines and leads that left one word on the last line at 375–390px are shortened instead.
 GLOBAL_FIX = [
+    # Newborn Vitamin D (brief Dec 7): two lines ended on a lone word once the glue went
+    ('absorb calcium and build strong bones.', 'build strong bones.'),
+    ('Add the drops to about 1 oz of milk in its own bottle. Give that first, then finish his feed.', 'Mix into about 1 oz of milk in its own bottle. Give that, then finish his feed.'),
     # Yarden, Dec 7: kept her original headlines for the main page, Your milk, flange size, pumped milk ready and food (lone last word is fine there)
     # Two-column labels that wrapped onto a lone word once the glue went (Dec 7): short enough for one line
     ('Common on their own', 'Often normal'), ('Could be mastitis', 'Mastitis?'),
@@ -206,6 +209,22 @@ def build_mfhome():
     # Copy guide: no "?!" (Dec 7).
     personalize(sec, 'mfhome', {'before': [('Hungry again?!', 'Hungry again already?')]})
     return 'mfhome', sec, [('', css_text)]
+
+
+def build_rfshome():
+    """Ready for solids main page (solids_main6). The sign tiles record what the parent has noticed (CTRL rfshome)."""
+    soup, sec = section('solids_main6.html')
+    css_text = styles(soup)
+    for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+    for i, f in enumerate(sec.select('.sg figure')): f['class'] = [c for c in f.get('class', []) if c != 'on']; f['data-sign'] = str(i)
+    mark(sec, [
+('.an6 b', {'data-slot': 'signs'}), ('.an6 span', {'data-slot': 'signs-s'}), ('.an6 a', {'data-go': 'rfsready'}),
+        ('.c5:has(.ph3)', {'data-go': 'rfssetup'}), ('.c5:has(.bw)', {'data-go': 'rfsways'}),
+        ('.rw:nth-of-type(1)', {'data-go': 'rfsallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'rfswaiton'}), ('.pr', {'data-go': 'rfsgag'}),
+        ('.hu5', {'data-go': 'rfsmilk'}), ('.hub', {'data-go': 'mfchallenges'}), ('.nx5', {'data-go': 'next3'}),
+    ])
+    personalize(sec, 'rfshome', {'before': [('2 of 3 signs. Getting close!', 'SIGNS_B'), ('Look for all three together, around 6 months.', 'SIGNS_S')]})
+    return 'rfshome', sec, [('', css_text)]
 
 # ---------------------------------------------------------------- subpages
 TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
@@ -384,7 +403,7 @@ SUBPAGES = [
         ('Breast milk does a lot, but it needs a little help with vitamin D. That’s what these drops are for.',
          'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'), ('Check your bottle.', 'Check the label.'),
         ('Give it in a little milk first.', 'Give it in a little formula first.'),
-        ('Add the drops to about 1 oz of milk in its own bottle.', 'Add the drops to about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
+        ('Mix into about 1 oz of milk in its own bottle.', 'Mix into about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
@@ -430,7 +449,20 @@ MILKFEEDS = [
     subpage('cg_fm', 'cg_fm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
 ]
 
-PAGES = [build_nbhome, build_mfhome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS
+# Ready for solids (Dec 7 designs, see claude/ready-for-solids-brief.md). Pages with a picker are one template per choice;
+# tapping a choice re-renders with the other template (data-tab, pick.<key>).
+RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'rd:{i}'})]) for i in range(3)] + [
+    subpage('setup', 'setup.html', raw=('.gtk',)),
+    *[subpage(f'ways_{i}', f'ways_{i}.html', marks=[('.fch > span', {'data-tab': 'ways:{i}'}), ('.lkr', {'data-go': 'foodlist'})]) for i in range(6)],
+    # Allergens: rfs_allergens2 (first-foods-brief, Dec 7), one template per allergen; "Peek ahead" opens that food in the food guide.
+    *[subpage(f'al_{k}', f'rfs_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'al:{i}'}), ('.lkr', {'data-go': 'srv' + food})]) for k, food in
+      [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
+    subpage('waiton', 'waiton.html', marks=[('.lkr', {'data-go': 'foodlist'})]), subpage('gag', 'gag.html'),
+    subpage('rfsmilk_f', 'milk.html', marks=[('.amt', {'data-go': 'amount'})]), subpage('rfsmilk_n', 'milk_n.html', marks=[('.amt', {'data-go': 'mfglance'})]),
+    subpage('vdi_b', 'vitd_iron.html'), subpage('vdi_c', 'vitd_iron_combo.html'), subpage('vdi_f', 'vitd_iron_f.html'),
+]
+
+PAGES = [build_nbhome, build_mfhome, build_rfshome] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
