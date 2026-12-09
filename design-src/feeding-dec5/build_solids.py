@@ -79,8 +79,7 @@ CHV='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
 FOODX=[('Banana','feeding_new/rs-ban-spoon.jpg','60% 45%','Mash it up and wait for him to open his mouth.','feeding_new/rs-ban-hand.jpg','35% 40%','A soft piece long enough to stick out of his fist.'),
  ('Beef','feeding_new/rs-beef-puree.jpg','50% 55%','Blend cooked beef with a little liquid until smooth.','feeding_new/rs-beef-log.jpg','55% 45%','Soft ground beef, shaped into a finger-length log.'),
  ('Egg','feeding/al-egg.jpg','50% 50%','Scrambled all the way through, then mashed.','feeding/opt-egg.jpg','50% 50%','A thin omelet, cooked through, cut into strips.'),
- ('Avocado','feeding/tx-avo-2.jpg','50% 50%','Ripe avocado, mashed with a fork.','feeding/opt-avocado.jpg','50% 50%','Thick wedges that stick out of his fist.'),
- ('Sweet potato','feeding/tx-sp-1.jpg','50% 50%','Steamed, then blended smooth.','feeding/ff-spear.jpg','50% 50%','Soft wedges a fork slides into easily.'),]
+ ('Avocado','feeding/tx-avo-2.jpg','50% 50%','Ripe avocado, mashed with a fork.','feeding/opt-avocado.jpg','50% 50%','Thick wedges that stick out of his fist.'),,]
 squish='<div class="mo" style="margin-top:16px"><div class="mi"><div class="sq"><img src="assets/feeding/squish2.jpg" style="object-position:50% 60%"><div><b>Do the squish test.</b><span>Soft finger foods should squash easily when you press them.</span></div></div></div></div>'
 IRON='<span style="position:absolute;left:8px;top:8px;background:#fff;color:#8f2f5a;font-size:12px;font-weight:750;padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(60,30,45,.15)">Iron-rich</span>'
 def ways(k,fn):
