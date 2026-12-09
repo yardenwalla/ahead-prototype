@@ -252,7 +252,7 @@ def ffhome_variant(n):
         return f'ffhome_{n}', sec, [('', css_text)]
     return build
 
-MEALTABS = [('ml-your-breakfast.jpg', 'Scrambled eggs on toast', 'ml-his-breakfast.jpg', 'Soft egg, toast strips'),
+MEALTABS = [('ml-your-breakfast.jpg', 'Scrambled eggs on toast', 'ml-his-breakfast.jpg', 'Egg, toast, mashed berries'),
             ('ml-your-lunch.jpg', 'Chicken, rice and veggies', 'ml-his-lunch.jpg', 'Soft chicken and veggies'),
             ('ml-your-dinner.jpg', 'Pasta with meat sauce', 'ml-his-dinner.jpg', 'Soft pasta, crumbled meat')]
 
@@ -523,6 +523,7 @@ FF = [
       for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]
       for t in ('', '_t')],
     subpage('ff_day', 'ff_day5.html'),
+    subpage('ff_milk', 'ff_milk.html'), subpage('ff_milk_n', 'ff_milk_n.html'),  # Less interested in milk? (Dec 8)
     subpage('ff_hub', 'ff_hub.html', marks=[('.hub .hr', {'data-go': 'ffhub{i}'})]),
     *[subpage(f'ff_{k}', f'ff_{k}.html') for k in ('refuse', 'teeth', 'sick', 'poop_firm', 'rash')],
     subpage('ff_poop_color', 'ff_poop_color.html', marks=[('.mlk', {'data-go': 'carepoop'})]),
@@ -534,6 +535,8 @@ ML = [
     subpage('ml_hub', 'ml_hub.html', marks=[('.hub .hr', {'data-go': 'mlhub{i}'})]),
     subpage('ml_throw', 'ml_throw.html', marks=[('.mlk', {'data-go': 'devsigns'})]),
     subpage('ml_milk', 'ml_milk.html'), subpage('ml_amount', 'ml_amount.html'), subpage('ml_day', 'ml_day.html'), subpage('ml_one', 'ml_one.html'),
+    # Nursing families: feeds, not ounces (Yarden, Dec 8)
+    subpage('ml_milk_n', 'ml_milk_n.html'), subpage('ml_amount_n', 'ml_amount_n.html'), subpage('ml_day_n', 'ml_day_n.html'),
     *[subpage(f'mlal_{k}', f'ml_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'mlal:{i}'}), ('.lkr', {'data-go': 'srv' + food})])
       for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
     subpage('rfs_cups', 'rfs_cups.html'),

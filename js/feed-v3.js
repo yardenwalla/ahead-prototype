@@ -33,12 +33,12 @@
     rfsmilk: 'v3:rfsmilk', vdi: 'v3:vdi', next3: 'dirD:3',
     // First foods (Dec 7 designs)
     ffface: 'v3:ffface', ffamount: 'v3:ffamount', ffallergens: 'v3:ffallergens', fftextures: 'v3:fftextures', ffday: 'v3:ffday', ffhub: 'v3:ffhub',
-    ffhub0: 'v3:ffrefuse', ffhub1: 'v3:ffteeth', ffhub2: 'v3:ffsick', ffhub3: 'v3:rfsmilk', ffhub4: 'v3:ffpoopfirm', ffhub5: 'v3:ffpoopcolor', ffhub6: 'v3:ffrash', ffhub7: 'v3:rfsgag',
+    ffhub0: 'v3:ffrefuse', ffhub1: 'v3:ffteeth', ffhub2: 'v3:ffsick', ffhub3: 'v3:ffmilk', ffhub4: 'v3:ffpoopfirm', ffhub5: 'v3:ffpoopcolor', ffhub6: 'v3:ffrash', ffhub7: 'v3:rfsgag',
     ffrefuse: 'v3:ffrefuse', ffteeth: 'v3:ffteeth', ffsick: 'v3:ffsick', ffpoopfirm: 'v3:ffpoopfirm', ffpoopcolor: 'v3:ffpoopcolor', ffrash: 'v3:ffrash',
     recipes: '!chg:Feeding:mock:recipes', next4: 'dirD:4', carepoop: '!chg:Daily rhythm:d:poop',
     // Meals (Dec 7–8 designs)
     mlideas: 'v3:mlideas', mlallergens: 'v3:mlallergens', mlfingers: 'v3:mlfingers', mlhub: 'v3:mlhub', mlamount: 'v3:mlamount', mlday: 'v3:mlday', mlone: 'v3:mlone',
-    mlthrow: 'v3:mlthrow', mlmilk: 'v3:mlmilk', rfscups: 'v3:rfscups', devsigns: '!chg:Development:d:signs',
+    mlthrow: 'v3:mlthrow', ffmilk: 'v3:ffmilk', mlmilk: 'v3:mlmilk', rfscups: 'v3:rfscups', devsigns: '!chg:Development:d:signs',
     mlhub0: 'v3:mlthrow', mlhub1: 'v3:ffrefuse', mlhub2: 'v3:mlmilk', mlhub3: 'v3:ffteeth', mlhub4: 'v3:ffsick', mlhub5: 'v3:ffpoopfirm', mlhub6: 'v3:ffpoopcolor', mlhub7: 'v3:ffrash', mlhub8: 'v3:rfsgag',
     // Food guide: today's food library, kept with updated copy (first-foods-brief, Dec 7)
     foodlist: '!chg:Feeding:mock:serve',
@@ -159,7 +159,7 @@
     rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => nurse() ? 'rfsmilk_n' : 'rfsmilk_f',
     ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
     ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
-    mlideas: 'ml_ideas', mlfingers: () => 'ml_fingers_' + (pick.fing || 0), mlhub: 'ml_hub', mlthrow: 'ml_throw', mlmilk: 'ml_milk', mlamount: 'ml_amount', mlday: 'ml_day', mlone: 'ml_one', rfscups: 'rfs_cups',
+    mlideas: 'ml_ideas', mlfingers: () => 'ml_fingers_' + (pick.fing || 0), mlhub: 'ml_hub', mlthrow: 'ml_throw', mlmilk: () => nurse() ? 'ml_milk_n' : 'ml_milk', mlamount: () => nurse() ? 'ml_amount_n' : 'ml_amount', mlday: () => nurse() ? 'ml_day_n' : 'ml_day', ffmilk: () => nurse() ? 'ff_milk_n' : 'ff_milk', mlone: 'ml_one', rfscups: 'rfs_cups',
     // Meals allergens assume all 9 are going; until then, the First foods tracker (with first-taste steps) is the right page.
     mlallergens: () => algTried().length < 9 ? PICK.ffallergens() : 'mlal_' + ALG[pick.mlal || 0],
     ffallergens: () => { const k = ALG[pick.ffal != null ? pick.ffal : Math.max(0, ALG.findIndex(x => !algTried().includes(x)))] || 'peanut'; return 'ffal_' + k + (algTried().includes(k) ? '_t' : ''); },
