@@ -33,9 +33,14 @@
     rfsmilk: 'v3:rfsmilk', vdi: 'v3:vdi', next3: 'dirD:3',
     // First foods (Dec 7 designs)
     ffface: 'v3:ffface', ffamount: 'v3:ffamount', ffallergens: 'v3:ffallergens', fftextures: 'v3:fftextures', ffday: 'v3:ffday', ffhub: 'v3:ffhub',
-    ffhub0: 'v3:ffrefuse', ffhub1: 'v3:ffteeth', ffhub2: 'v3:ffsick', ffhub3: 'v3:rfsmilk', ffhub4: 'v3:ffpoopfirm', ffhub5: 'v3:ffpoopcolor', ffhub6: 'v3:ffrash', ffhub7: 'v3:rfsgag',
+    ffhub0: 'v3:ffrefuse', ffhub1: 'v3:ffteeth', ffhub2: 'v3:ffsick', ffhub3: 'v3:ffmilk', ffhub4: 'v3:ffpoopfirm', ffhub5: 'v3:ffpoopcolor', ffhub6: 'v3:ffrash', ffhub7: 'v3:rfsgag',
     ffrefuse: 'v3:ffrefuse', ffteeth: 'v3:ffteeth', ffsick: 'v3:ffsick', ffpoopfirm: 'v3:ffpoopfirm', ffpoopcolor: 'v3:ffpoopcolor', ffrash: 'v3:ffrash',
     recipes: '!chg:Feeding:mock:recipes', next4: 'dirD:4', carepoop: '!chg:Daily rhythm:d:poop',
+    // Meals (Dec 7–8 designs)
+    mlideas: 'v3:mlideas', mlallergens: 'v3:mlallergens', mlfingers: 'v3:mlfingers', mlhub: 'v3:mlhub', mlamount: 'v3:mlamount', mlday: 'v3:mlday', mlone: 'v3:mlone',
+    wean: 'v3:wean', myprofile: '!profile', ffhub8: 'v3:wean', mlhub9: 'v3:wean',
+    mlthrow: 'v3:mlthrow', ffmilk: 'v3:ffmilk', mlmilk: 'v3:mlmilk', rfscups: 'v3:rfscups', devsigns: '!chg:Development:d:signs',
+    mlhub0: 'v3:mlthrow', mlhub1: 'v3:ffrefuse', mlhub2: 'v3:mlmilk', mlhub3: 'v3:ffteeth', mlhub4: 'v3:ffsick', mlhub5: 'v3:ffpoopfirm', mlhub6: 'v3:ffpoopcolor', mlhub7: 'v3:ffrash', mlhub8: 'v3:rfsgag',
     // Food guide: today's food library, kept with updated copy (first-foods-brief, Dec 7)
     foodlist: '!chg:Feeding:mock:serve',
     ...Object.fromEntries(['nutbutter', 'egg', 'yogurt', 'pasta', 'tofu', 'salmon', 'shrimp', 'hummus'].map(f => ['srv' + f, '!chg:Feeding:mock:serve-' + f])),
@@ -84,6 +89,10 @@
     /*J*/ ["hd_nurse", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
     /*J*/ ["hd_bottle", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
     /*Yarden Dec 7*/ ["cg_bm", () => true, "Once warmed or at room temperature.", "Once warmed or brought to room temperature. Toss leftovers within 2 hours of the feed ending."],
+    // Meals glance for nursing families: feeds, not ounces (MedlinePlus: breast milk or formula 3–4 times a day at 8–12 months)
+    ['mlhome_0', () => nurse(), '<b>24 oz</b><span>Milk a day</span>', '<b>3–4</b><span>Milk feeds a day</span>'],
+    ['mlhome_1', () => nurse(), '<b>24 oz</b><span>Milk a day</span>', '<b>3–4</b><span>Milk feeds a day</span>'],
+    ['mlhome_2', () => nurse(), '<b>24 oz</b><span>Milk a day</span>', '<b>3–4</b><span>Milk feeds a day</span>'],
     // Ready for solids milk page, pumped breast milk by bottle: breast milk amounts (brief Dec 7), not formula's 32 oz a day
     // First foods amount page, bottle-fed breast milk (pumping, or pumped plus formula): not formula's 24–32 oz
     ['ff_amount', () => feed() !== 'Formula', '<b>Still about 24–32 oz a day.</b><span>Formula still covers most of {p} needs.</span>', () => feed() === 'Both' ? '<b>Bottles about as often as before.</b><span>Breast milk and formula still cover most of {p} needs.</span>' : '<b>Bottles about as often as before.</b><span>Breast milk still covers most of {p} needs.</span>'],
@@ -102,7 +111,9 @@
     ['tq5', () => feed() === 'Breast milk', 'Before changing formula or cutting out dairy.', 'Before cutting out dairy.'],
   ];
   // Rows a family doesn't need, found by their words: [template, when, words in the row, row selector]
-  const DROP = [['enough2', () => !nurse(), 'Listen for those little swallows.', '.x-si']];
+  const DROP = [['enough2', () => !nurse(), 'Listen for those little swallows.', '.x-si'],
+    // Weaning link on 'Already?!' only for families giving breast milk
+    ['ml_one', () => !breast(), 'Ready to stop? Here’s how', '.x-mlk'], ['ml_one', () => !breast(), 'Nursing? No need to stop.', '.x-gtk']];
   function render(id, slots, onReady) {
     let tpl = (window.FV3_TPL || {})[id]; if (!tpl) return '';
     // Matched loosely on spaces: the generator keeps the last two words of a line together with a no-break space.
@@ -131,7 +142,7 @@
   // Which template a page id opens, by how the family feeds.
   const PICK = {
     exday: 'exday', cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
-    pullaway: () => nurse() ? 'tq1' : 'tq1_b', bottlerefuse: 'tq3', weight: 'tq4', topup: 'bhub9_combo', clog: 'clog',
+    pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
     vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
@@ -151,6 +162,11 @@
     rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => nurse() ? 'rfsmilk_n' : 'rfsmilk_f',
     ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
     ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
+    // Weaning: pumping-only families get the pump paces; everyone else the nursing page. Formula until 1, whole milk from 1 (CDC).
+    wean: () => pumpOnly() ? 'wean_pump' + (pick.wpump || 0) : 'wean_nurse' + (pick.wnurse || 0),
+    mlideas: 'ml_ideas', mlfingers: () => 'ml_fingers_' + (pick.fing || 0), mlhub: 'ml_hub', mlthrow: 'ml_throw', mlmilk: () => nurse() ? 'ml_milk_n' : 'ml_milk', mlamount: () => nurse() ? 'ml_amount_n' : 'ml_amount', mlday: () => nurse() ? 'ml_day_n' : 'ml_day', ffmilk: () => nurse() ? 'ff_milk_n' : 'ff_milk', mlone: 'ml_one', rfscups: 'rfs_cups',
+    // Meals allergens assume all 9 are going; until then, the First foods tracker (with first-taste steps) is the right page.
+    mlallergens: () => algTried().length < 9 ? PICK.ffallergens() : 'mlal_' + ALG[pick.mlal || 0],
     ffallergens: () => { const k = ALG[pick.ffal != null ? pick.ffal : Math.max(0, ALG.findIndex(x => !algTried().includes(x)))] || 'peanut'; return 'ffal_' + k + (algTried().includes(k) ? '_t' : ''); },
     vdi: () => feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b',
     mfchallenges: 'hub3', supply: 'supmf', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
@@ -325,6 +341,14 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done('Copied. Paste it in a message.'), () => {}); };
   const states = {};
   ALG.forEach(k => ['', '_t'].forEach(t => { CTRL['ffal_' + k + t] = { init: algPaint, apply() {} }; }));
+  // Meal ideas: Breakfast / Lunch / Dinner / Snacks, filled from the recipe library (feedback-1130.js).
+  const IDEAS = [['breakfast', ['pancakes', 'omelet', 'eggybread', 'tofuscramble']], ['lunch', ['lentil', 'pasta', 'fritters', 'shrimprice']],
+    ['dinner', ['chili', 'salmon', 'meatballs', 'cottagepie']], ['a snack', ['yogurt', 'eggbites', 'muffins', 'tahinibites']]];
+  CTRL.ml_ideas = { init(w) { const i = pick.idea != null ? pick.idea : 2, R = (window.__fb && window.__fb.RECIPES) || [];
+      w.querySelectorAll('[data-tab^="idea:"]').forEach((t, j) => t.classList.toggle('x-on', j === i));
+      const h = w.querySelector('h1'); if (h) h.textContent = 'What’s for ' + IDEAS[i][0] + '?';
+      const g = w.querySelector('.x-rg'); if (g) g.innerHTML = IDEAS[i][1].map(id => R.find(r => r.id === id)).filter(Boolean).map(r =>
+        `<div role="button" tabindex="0" onclick="openPage('chg:Feeding:mock:recipe-${r.id}')"><img src="assets/feeding/${r.pic}.jpg" alt=""><b>${F(r.n)}</b><span>${F(r.time)}</span></div>`).join(''); }, apply() {} };
   const ctl = w => CTRL[w.dataset.tpl];
   window.__fv3Set = (el, k, v) => { const w = el.closest('.fv3'), c = w && ctl(w); if (!c) return; const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); st[k] = v; c.apply(w, st); };
 
@@ -446,9 +470,15 @@
   function ffHome() { const n = pick.ffood || 0;
     return `<div class="fv3 fv3-ffhome fv3-ffhome_${n}">${render('ffhome_' + n, {}, root => root.querySelectorAll('[data-ffood]').forEach(f => {
       f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', +f.dataset.ffood === n); f.setAttribute('onclick', '__fv3FFood(this)'); f.setAttribute('onkeydown', kb); }))}</div>`; }
-  window.FV3 = { nbHome, mfHome, rfsHome, ffHome, render, GO, subPage, PICK };
+  /* ---------------- Meals main page ---------------- */
+  window.__fv3MTab = (el) => { pick.mtab = +el.dataset.mtab; const w = el.closest('.fv3-mlhome'); w.outerHTML = mlHome(); };
+  function mlHome() { const n = pick.mtab != null ? pick.mtab : 2;
+    return `<div class="fv3 fv3-mlhome fv3-mlhome_${n}">${render('mlhome_' + n, {}, root => root.querySelectorAll('[data-mtab]').forEach(f => {
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', +f.dataset.mtab === n); f.setAttribute('onclick', '__fv3MTab(this)'); f.setAttribute('onkeydown', kb); }))}</div>`; }
+  window.FV3 = { nbHome, mfHome, rfsHome, ffHome, mlHome, render, GO, subPage, PICK };
   // Search: Vitamin D & iron can be found by name (no row on the Milk feeds or Ready for solids main pages, by design)
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:vdi', 'Feeding', 'Vitamin D & iron drops', 'Who needs them, and from when', 8191, 0]); } catch (e) {}
+  // Weaning: parked (Yarden, Dec 9) until it's in the brief. Pages exist (v3:wean) but nothing links to them yet.
 
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
   const base = window.changesRoute;
@@ -472,6 +502,14 @@
         const note = (h.match(/<div class="hub-browse fd-assumed">[\s\S]*?<\/div>/) || [''])[0];
         let ff = ffHome(); if (note) { const c = ff.indexOf('<div class="x-c5'); ff = c > 0 ? ff.slice(0, c) + note + ff.slice(c) : note + ff; }
         h = h.slice(0, start) + ff + h.slice(end);
+      }
+    }
+    if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:4)?$/.test(String(r)) && window.__fdStage === 4 && window.FV3_TPL) {
+      const start = h.indexOf('<header class="hub-hero'), end = h.lastIndexOf('</div>');
+      if (start > 0 && end > start) {
+        const note = (h.match(/<div class="hub-browse fd-assumed">[\s\S]*?<\/div>/) || [''])[0];
+        let ml = mlHome(); if (note) { const c = ml.indexOf('<div class="x-c5'); ml = c > 0 ? ml.slice(0, c) + note + ml.slice(c) : note + ml; }
+        h = h.slice(0, start) + ml + h.slice(end);
       }
     }
     if (typeof h === 'string' && /^chg:Feeding:mock:dirD(:2)?$/.test(String(r)) && window.__fdStage === 2 && window.FV3_TPL) {

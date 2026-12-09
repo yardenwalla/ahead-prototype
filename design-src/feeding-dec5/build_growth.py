@@ -1,0 +1,50 @@
+# Weight gain pages: a Newborn version (the birth-weight dip) and a Milk feeds version (his own curve).
+src=open('build_friend.py').read(); exec(src[:src.find('# ---------- FOOD AND DRINKS')])
+HEAD+='''<style>
+.gch{background:#fff;border-radius:16px;padding:12px 10px 8px}.gch svg{width:100%;display:block}
+.gcap{margin:14px 4px 0}.gcap b{display:block;font-size:17px;color:#2a2430}.gcap span{display:block;font-size:14px;color:#4f4a55;margin-top:3px;line-height:1.4}
+.gnote{font-size:12.5px;color:#8a8088;text-align:center;margin-top:4px}
+</style>'''
+INK='#8f2f5a'; LAB='font-family:inherit;font-size:13px;font-weight:700;fill:#8f4a68'
+DIA='<path d="M4 7h16v3a8 8 0 0 1-16 0z"/><path d="M8 7v2M16 7v2"/>'
+ICON['diaper']=DIA
+def lrow(ic,tint,b,s):
+    return (f'<div class="mo" style="margin-top:16px"><div class="mi" style="padding:4px 16px"><div class="rows3"><div class="r3" style="border:0"><span class="i" style="background:{tint}"><svg viewBox="0 0 24 24">{ic}</svg></span>'
+            f'<div style="flex:1"><b>{b}</b><span>{s}</span></div><svg class="chev" style="width:18px;height:18px;stroke:#a8a1a6;fill:none;stroke-width:2.2;align-self:center;flex:none" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div></div></div>')
+BOT='<path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8"/>'
+
+# ---------- NEWBORN: the dip
+nb_svg=('<svg viewBox="0 0 340 190">'
+  '<path d="M20 92 C 45 92, 50 120, 78 122 C 108 124, 115 92, 160 92 C 200 92, 240 60, 320 22 L320 168 L20 168Z" fill="#f8eef2"/>'
+  '<line x1="20" y1="92" x2="320" y2="92" stroke="#d9b8c6" stroke-width="1.5" stroke-dasharray="5 5"/>'
+  f'<path d="M20 92 C 45 92, 50 120, 78 122 C 108 124, 115 92, 160 92 C 200 92, 240 60, 320 22" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
+  f'<g fill="{INK}" stroke="#fff" stroke-width="2.5"><circle cx="20" cy="92" r="6"/><circle cx="78" cy="122" r="6"/><circle cx="160" cy="92" r="6"/><circle cx="276" cy="44" r="6"/></g>'
+  f'<text x="22" y="78" style="{LAB}">Birth weight</text><text x="56" y="146" style="{LAB}">A little dip</text>'
+  f'<text x="128" y="114" style="{LAB}">Back to birth weight</text><text x="150" y="50" style="{LAB}">Growing steadily</text>'
+  '<g style="font-size:12px;fill:#8a8088"><text x="20" y="185">Birth</text><text x="128" y="185">About 2 weeks</text><text x="282" y="185">Then</text></g></svg>')
+page('gr_nb.html','Weight gain','A little dip, then up we go.','A little weight loss in his first few days is normal.',
+  f'<div class="cmpc"><div class="gch">{nb_svg}</div><div class="gcap"><b>Most get there by about 2 weeks.</b><span>That’s one of the things his first checkups look for.</span></div></div>'
+  +rows('Three clues to look for.',[
+    ('diaper','Plenty of wet diapers.','At least 6 a day by day 5–6.'),
+    ('drop','Little feeds, often.','8–12 a day, relaxed after most.'),
+    ('up','His weight is going back up.','His pediatrician weighs him at early visits.')])
+  +lrow(BOT,'var(--t4)','Been told to top up?','How to add formula and keep nursing.')
+  +CALL.format('Poor feeding, fewer wet diapers or very sleepy? Get medical care now.'))
+
+# ---------- MILK FEEDS: his own curve
+mf_svg=('<svg viewBox="0 0 340 200">'
+  '<g stroke="#eadde3" stroke-width="1" stroke-dasharray="4 5"><line x1="20" y1="40" x2="320" y2="40"/><line x1="20" y1="85" x2="320" y2="85"/><line x1="20" y1="130" x2="320" y2="130"/></g>'
+  '<path d="M20 110 C 90 62, 190 34, 290 22" fill="none" stroke="#dcc9d1" stroke-width="2.5"/>'
+  '<path d="M20 170 C 90 140, 190 118, 290 106" fill="none" stroke="#dcc9d1" stroke-width="2.5"/>'
+  f'<path d="M20 160 C 90 124, 190 98, 290 84" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
+  f'<g fill="{INK}" stroke="#fff" stroke-width="2.5"><circle cx="20" cy="160" r="6"/><circle cx="90" cy="126" r="6"/><circle cx="160" cy="105" r="6"/><circle cx="290" cy="84" r="6"/></g>'
+  '<g style="font-size:12px;font-weight:700;fill:#a8909a"><text x="298" y="27">90th</text><text x="298" y="111">10th</text></g>'
+  '<g style="font-size:12px;fill:#8a8088"><text x="10" y="194">Birth</text><text x="76" y="194">1 mo</text><text x="146" y="194">2 mo</text><text x="272" y="194">4 mo</text></g></svg>')
+page('gr_mf.html','Weight gain','Growing at his own pace.','It’s not about being the biggest baby. It’s how he grows over time that matters.',
+  f'<div class="cmpc"><div class="gch">{mf_svg}<div class="gnote">An example of steady growth. Dots are checkups.</div></div>'
+  '<div class="gcap"><b>Small babies can be thriving babies.</b><span>The 10th percentile isn’t a grade. It just means he’s smaller than most.</span></div></div>'
+  +rows('Three clues to look for.',[
+    ('up','Following his own curve.','Each checkup, he lands near the same curve on the chart.'),
+    ('diaper','Plenty of wet diapers.','Usually 6 or more a day.'),
+    ('drop','Drinking well.','Swallowing well, even as feeds get shorter.')])
+  +CALL.format('Slipping down the chart, fewer wet diapers or very sleepy? Call his doctor.'),stage='Milk feeds')
