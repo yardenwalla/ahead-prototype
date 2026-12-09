@@ -469,15 +469,15 @@
       serve: 'Smooth at 6 months, with little bits of fruit from 9.', keep: 'Best made fresh.' },
     { id: 'beans', m: 'm', al: ['wheat'], uses: ['beans', 'avocado', 'toast'], n: 'Bean and avocado toast', pic: 'rc-beans', from: 6, time: '5 min', makes: 'Makes 1',
       why: 'Iron from the beans, healthy fats from the avocado.',
-      need: ['2 tbsp low-sodium canned black beans, rinsed', '¼ ripe avocado', '1 slice of bread, lightly toasted'],
+      need: ['2 tbsp low-sodium canned black beans, rinsed', '¼ ripe avocado', '1 slice of lower-sodium bread, lightly toasted'],
       pics: ['rs-beans-1', 'rs-beans-2', 'rc-beans'],
       how: ['Mash the beans and avocado together.', 'Spread a thin layer on the toast.', 'Cut into finger-wide strips.'],
       serve: 'Strips at 6 months, small squares from 9.', keep: 'Best made fresh.' },
     { id: 'salmon', m: 'm', al: ['fish', 'egg'], uses: ['salmon', 'potato'], n: 'Salmon and potato cakes', pic: 'rc-salmon', from: 6, time: '45 min', makes: 'Makes 8',
       why: 'Soft, easy to hold, and a way to start fish.',
-      need: ['1 small skinless salmon fillet, cooked and flaked, bones out (leftovers work)', '1 medium potato, boiled and mashed', '1 egg'],
+      need: ['1 small skinless salmon fillet (about 4 oz), or cooked leftovers', '1 medium potato, boiled and mashed', '1 egg'],
       pics: ['rs-salmon-1', 'rs-salmon-2', 'rc-salmon'],
-      how: ['Heat the oven to 400°F. Mix the flaked salmon, mashed potato and egg.', 'Shape small, flat cakes on a lined tray. Bake at 400°F for 15–18 minutes, until firm.', 'Cool, then cut into strips.'],
+      how: ['Heat the oven to 400°F. Bake the salmon for 12–15 minutes, until it flakes easily (145°F if you have a thermometer). Flake it and check for bones.', 'Mix the salmon, mashed potato and egg.', 'Shape small, flat cakes on a lined tray. Bake at 400°F for 15–18 minutes, until firm.', 'Cool, then cut into strips.'],
       serve: 'Strips at 6 months, small pieces from 9.', keep: 'Fridge 2 days, freezer 2 months.' },
     { id: 'meatballs', m: 'm', al: ['egg'], uses: ['beef', 'zucchini', 'oatmeal'], n: 'Soft beef and veggie meatballs', pic: 'rc-meatballs', from: 9, time: '30 min', makes: 'Makes 15',
       why: 'Iron-rich, soft, and easy to make ahead.',
@@ -485,7 +485,7 @@
       pics: ['rs-meatballs-1', 'rs-meatballs-2', 'rc-meatballs'],
       how: ['Heat the oven to 400°F. Mix the beef, zucchini, egg and oats with your hands.', 'Roll into small balls on a lined tray. Bake at 400°F for 15–20 minutes, until no pink is left inside (160°F if you have a thermometer).', 'Cool, then squash each one flat or cut it into quarters.'],
       serve: 'Squashed flat or quartered, so nothing round is left.', keep: 'Fridge 3 days, freezer 3 months.' },
-    { id: 'pasta', m: 'm', al: ['wheat'], uses: ['pasta', 'carrot', 'tomato'], n: 'Hidden veggie pasta', pic: 'rc-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
+    { id: 'pasta', m: 'm', al: ['wheat'], uses: ['pasta', 'carrot', 'tomato'], n: 'Veggie tomato pasta', pic: 'rc-pasta', from: 9, time: '20 min', makes: 'Makes 2–3',
       why: 'A family meal {s} can share.',
       need: ['½ cup small pasta shapes', '¼ cup steamed carrot or squash', '2 tbsp plain tomato sauce, no added salt'],
       pics: ['rs-pasta-1', 'rs-pasta-2', 'rc-pasta'],
@@ -499,7 +499,7 @@
       serve: 'Fingers at 6 months, small squares from 9.', keep: 'Fridge 3 days, freezer 2 months.' },
     { id: 'eggybread', m: 'b', al: ['egg', 'wheat', 'dairy'], uses: ['egg', 'toast'], n: 'Eggy bread strips', pic: 'rc-eggybread', from: 6, time: '10 min', makes: 'Makes 1–2',
       why: 'French toast for babies. Soft, and easy to hold.',
-      need: ['1 egg', '2 tbsp milk', '1 slice of bread'],
+      need: ['1 egg', '2 tbsp of the milk {s} drinks, or whole milk', '1 slice of lower-sodium bread'],
       pics: ['rs-eggybread-1', 'rs-eggybread-2', 'rc-eggybread'],
       how: ['Whisk the egg and milk in a shallow dish.', 'Soak the bread on both sides, then cook in an oiled pan on medium-low, 2–3 minutes a side, until no wet egg is left.', 'Cool, then cut into finger-wide strips.'],
       serve: 'Strips at 6 months, small squares from 9.', keep: 'Best fresh. Freezer 1 month.' },
@@ -555,8 +555,8 @@
       why: 'Soft little bites that keep sesame in.',
       need: ['1 cup quick oats', '1 ripe banana', '1 tbsp tahini', '¼ cup unsweetened applesauce'],
       pics: ['rs-tahini-1', 'rs-tahini-2', 'rc-tahinibites'],
-      how: ['Heat the oven to 350°F. Mash the banana with the tahini and applesauce, then stir in the oats.', 'Press into small, flat rounds on a lined tray. Bake at 350°F for 15 minutes, until set.', 'Cool, then serve whole or broken into pieces.'],
-      serve: 'Whole at 6 months, broken into pieces from 9.', keep: 'Fridge 4 days, freezer 2 months.' }
+      how: ['Heat the oven to 350°F. Mash the banana with the tahini and applesauce, then stir in the oats.', 'Press into finger-size bars on a lined tray. Bake at 350°F for 15 minutes, until set.', 'Cool before serving.'],
+      serve: 'Bars at 6 months, small pieces from 9.', keep: 'Fridge 4 days, freezer 2 months.' }
   ];
   // Dec 1 (Yarden's 3-screen mockup): the recipe library ("Little meals"), the recipe page, and Cook with me.
   // For each recipe: its ingredients as picture tiles (key|amount and name|how it's prepped), a short title for
