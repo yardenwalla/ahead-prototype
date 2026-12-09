@@ -70,7 +70,7 @@ spage('setup.html','His seat','Let’s get him set up.','A steady seat lets him 
 HEAD_S+="""<style>
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two figure{margin:0}.two img{width:100%;aspect-ratio:1.1;object-fit:cover;border-radius:14px;display:block;background:#fbf6f2}
 .two b{display:block;font-size:15px;color:#2a2430;margin-top:8px}.two span{display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}
-.fch{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.fch span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.7);font-size:13.5px;font-weight:650;color:#8f4a68}.fch span.on{background:#8f2f5a;color:#fff}
+.fch{display:flex;gap:6px;margin:2px -14px 12px;padding:0 14px;overflow-x:auto;scrollbar-width:none}.fch::-webkit-scrollbar{display:none}.fch span{flex:none}.fch span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.7);font-size:13.5px;font-weight:650;color:#8f4a68}.fch span.on{background:#8f2f5a;color:#fff}
 .fpr{font-size:13.5px;color:#7d5a68;margin:0 0 8px;font-weight:600}
 .lkr{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid rgba(143,47,90,.15);font-size:15px;font-weight:650;color:#8f2f5a}.lkr svg{width:18px;height:18px;stroke:#8f2f5a;fill:none;stroke-width:2.2}
 .sq{display:flex;gap:12px;align-items:center}.sq img{width:96px;height:72px;border-radius:12px;object-fit:cover;flex:none}.sq b{display:block;font-size:16px;color:#2a2430}.sq span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.35}
@@ -80,8 +80,7 @@ FOODX=[('Banana','feeding_new/rs-ban-spoon.jpg','60% 45%','Mash it up and wait f
  ('Beef','feeding_new/rs-beef-puree.jpg','50% 55%','Blend cooked beef with a little liquid until smooth.','feeding_new/rs-beef-log.jpg','55% 45%','Soft ground beef, shaped into a finger-length log.'),
  ('Egg','feeding/al-egg.jpg','50% 50%','Scrambled all the way through, then mashed.','feeding/opt-egg.jpg','50% 50%','A thin omelet, cooked through, cut into strips.'),
  ('Avocado','feeding/tx-avo-2.jpg','50% 50%','Ripe avocado, mashed with a fork.','feeding/opt-avocado.jpg','50% 50%','Thick wedges that stick out of his fist.'),
- ('Sweet potato','feeding/tx-sp-1.jpg','50% 50%','Steamed, then blended smooth.','feeding/ff-spear.jpg','50% 50%','Soft wedges a fork slides into easily.'),
- ('Broccoli','feeding/sv-broc-puree.jpg','50% 50%','Steamed, then mashed or blended.','feeding/opt-broccoli.jpg','50% 50%','Big soft florets. The stem is the handle.')]
+ ('Sweet potato','feeding/tx-sp-1.jpg','50% 50%','Steamed, then blended smooth.','feeding/ff-spear.jpg','50% 50%','Soft wedges a fork slides into easily.'),]
 squish='<div class="mo" style="margin-top:16px"><div class="mi"><div class="sq"><img src="assets/feeding/squish2.jpg" style="object-position:50% 60%"><div><b>Do the squish test.</b><span>Soft finger foods should squash easily when you press them.</span></div></div></div></div>'
 IRON='<span style="position:absolute;left:8px;top:8px;background:#fff;color:#8f2f5a;font-size:12px;font-weight:750;padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(60,30,45,.15)">Iron-rich</span>'
 def ways(k,fn):
