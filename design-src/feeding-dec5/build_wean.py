@@ -60,25 +60,25 @@ for st in range(3):
 NURSE='<svg viewBox="0 0 22 22" style="width:20px;height:20px"><circle cx="11" cy="11" r="10.5" fill="#fbdbe5"/><circle cx="9" cy="7.2" r="2.4" fill="none" stroke="#8f2f5a" stroke-width="1.4"/><path d="M5.5 17c0-3.5 1.8-5.8 4.2-5.8 1.2 0 2 .6 2.6 1.4" fill="none" stroke="#8f2f5a" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.2" cy="13.6" r="2.3" fill="#d27a9c"/></svg>'
 BIGN='<svg class="bt" viewBox="0 0 46 62"><circle cx="23" cy="31" r="21" fill="#fbdbe5"/><circle cx="19" cy="22" r="5" fill="none" stroke="#8f2f5a" stroke-width="2.2"/><path d="M11 45c0-8 4-13 9-13 2.6 0 4.4 1.3 5.6 3" fill="none" stroke="#8f2f5a" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="36" r="5" fill="#d27a9c"/></svg>'
 SMALLN=BIGN.replace('class="bt"','style="width:30px;height:40px"')
-NS=[('Replace a feed','Swap one feed at a time.','Start with a daytime feed. Give it about a week, until you’re comfortable, before swapping the next. Bedtime goes last.'),
+NS=[('Replace a feed','Swap one feed at a time.','Daytime feeds go first. Give each swap about a week, until you’re comfortable. Wake-up and bedtime usually go last.'),
     ('Shorten a feed','Want to go even slower?','Nurse a little less and top up with a bottle. Over a week or so, the bottle takes over.')]
 NTILE='<span class="nt"><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="2.6" fill="none" stroke="#8f2f5a" stroke-width="1.6"/><path d="M5 19c0-4.2 2.2-7 5-7 1.4 0 2.4.7 3.1 1.7" fill="none" stroke="#8f2f5a" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="15" r="2.6" fill="#d27a9c"/></svg></span>'
 NHALF='<span class="nt"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="2.2" fill="none" stroke="#8f2f5a" stroke-width="1.6"/><path d="M5 18c0-3.4 1.8-5.6 4-5.6" fill="none" stroke="#8f2f5a" stroke-width="1.6" stroke-linecap="round"/><path d="M16 5h3v2l1 1.5V18a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V8.5L16 7z" fill="#fff" stroke="#8f2f5a" stroke-width="1.4"/></svg></span>'
 BTILE='<span class="bt2"><svg viewBox="0 0 24 24"><path d="M10 3h4v3l2 2v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8l2-2z" fill="#f3c9d8" stroke="#8f2f5a" stroke-width="1.5"/></svg></span>'
-N_CSS="""<style>.dy3{margin-top:2px}.dy3 .ax{display:flex;justify-content:space-between;font-size:12px;color:#8a7380;margin:0 2px 6px 92px}
+N_CSS="""<style>.dy3{margin-top:2px}.dy3 .ax{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;font-weight:600;color:#8a7380;margin:0 0 4px 92px}
 .dy3 .r{display:flex;align-items:center;gap:8px;margin-top:8px}.dy3 .r>div:first-child{width:84px;flex:none}.dy3 small{display:block;font-size:12px;font-weight:700;color:#a04a6a}.dy3 b{display:block;font-size:14px;color:#2a2430;line-height:1.2}
-.dy3 .t{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.dy3 .nt,.dy3 .bt2{height:40px;border-radius:10px;display:grid;place-items:center}.dy3 .nt{background:#fbdbe5}.dy3 .bt2{background:#fff;box-shadow:0 0 0 2px #8f2f5a inset}
+.dy3 .t{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dy3 .nt,.dy3 .bt2{height:40px;border-radius:10px;display:grid;place-items:center}.dy3 .nt{background:#fbdbe5}.dy3 .bt2{background:#fff;box-shadow:0 0 0 2px #8f2f5a inset}
 .dy3 svg{width:22px;height:22px}.dy3 .lg{display:flex;gap:14px;font-size:12.5px;color:#7d6a72;margin:12px 2px 0}.dy3 .lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}</style>"""
-NS=[('Replace a feed','Swap one feed at a time.','Start with a daytime feed. Give it about a week, until you’re comfortable, before swapping the next. Bedtime goes last.'),
-    ('Shorten a feed','Want to go even slower?','Shorten one feed and top it up with a bottle. About a week later, the bottle takes over.')]
+NS=[('Replace a feed','Swap one feed at a time.','Daytime feeds go first. Give each swap about a week, until you’re comfortable. Wake-up and bedtime usually go last.'),
+    ('Shorten a feed','Ease in with a shorter feed.','At one daytime feed, nurse for less time and top up with a bottle. About a week later, the bottle takes over that feed.')]
 def ncard(st):
     tabs=''.join(f'<span class="{"on" if k==st else ""}">{t[0]}</span>' for k,t in enumerate(NS))
-    if st==0: R=[('Week 1','All nursing',[NTILE]*5),('Week 2','One bottle',[NTILE,NTILE,BTILE,NTILE,NTILE]),('Week 3','Two bottles',[NTILE,BTILE,BTILE,NTILE,NTILE])]
-    else:     R=[('Week 1','All nursing',[NTILE]*5),('Week 2','Shorter feed',[NTILE,NTILE,NHALF,NTILE,NTILE]),('Week 3','One bottle',[NTILE,NTILE,BTILE,NTILE,NTILE])]
+    if st==0: R=[('Week 1','All nursing',[NTILE]*4),('Week 2','One bottle',[NTILE,BTILE,NTILE,NTILE]),('Week 3','Two bottles',[NTILE,BTILE,BTILE,NTILE])]
+    else:     R=[('Week 1','All nursing',[NTILE]*4),('Week 2','Shorter feed',[NTILE,NHALF,NTILE,NTILE]),('Week 3','One bottle',[NTILE,BTILE,NTILE,NTILE])]
     rows=''.join(f'<div class="r"><div><small>{w}</small><b>{l}</b></div><div class="t">{"".join(t)}</div></div>' for w,l,t in R)
     _,b,s_=NS[st]
     return (N_CSS+f'<div class="cmpc"><h2 style="margin:0 0 12px;font-size:18px">Choose how to wind down.</h2><div class="wtb" style="grid-template-columns:repeat(2,1fr)">{tabs}</div>'
-            f'<div class="dy3"><div class="ax"><span>Morning</span><span>Bedtime</span></div>{rows}'
+            f'<div class="dy3"><div class="ax"><span>Wake-up</span><span>Midday</span><span>Afternoon</span><span>Bedtime</span></div>{rows}'
             '<div class="lg"><span><i style="background:#fbdbe5"></i>Nursing</span><span><i style="background:#fff;box-shadow:0 0 0 2px #8f2f5a inset"></i>Bottle</span></div></div>'
             f'<p class="cap2" style="margin-top:14px"><b>{b}</b>{s_}</p></div>')
 def npage(fn,body):
