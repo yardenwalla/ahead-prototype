@@ -237,11 +237,11 @@ def ffhome_variant(n):
         soup, sec = section('firstfoods_main.html')
         css_text = styles(soup)
         for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
-        figs = sec.select('.sg figure'); tick = figs[0].select_one('.tk7')
+        figs = sec.select('.sg figure'); figs[0].select_one('.tk7').decompose()  # Dec 9 (Yarden): no checkmark, nothing is being signed off; the chosen photo is highlighted instead
+        css_text += '.sg figure .im{border-radius:16px;transition:box-shadow .15s}.sg figure.on .im{box-shadow:0 0 0 3px #fff,0 0 0 5.5px #8f2f5a!important}.sg figure:not(.on) .im img{opacity:.78}.sg figure.on figcaption{color:#8f2f5a!important;font-weight:750!important}'
         for i, f in enumerate(figs):
             f['class'] = [c for c in f.get('class', []) if c != 'on'] + (['on'] if i == n else [])
             f['data-ffood'] = str(i)
-        if n: tick.extract(); figs[n].select_one('.im').append(tick)
         hw = sec.select_one('.hw7'); hw.select_one('b').string = FFOODS[n][0]; hw.select_one('span').string = FFOODS[n][1]
         mark(sec, [
             ('.an6 a', {'data-go': 'foodlist'}), ('.c5:has(.ph3) .hd5', {'data-go': 'ffface'}), ('.c5:has(.ph3) .pr', {'data-go': 'ffhub'}),
@@ -480,8 +480,8 @@ MILKFEEDS = [
     subpage('hub3', 'hub3.html', {
         'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
-        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch'},
-        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
+        'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch', 'Ready to wean': 'wean'},
+        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast', 'Ready to wean': 'breast'},
         fixes={'before': HELP_FIX}),
     subpage('fb', 'fb.html', {'Give it step by step.': 'bottledeck', 'Try again if he refuses.': 'bottlerefuse', 'Pump around his bottle time.': 'pumpdeck'}),
     # Read your baby: one page, three behaviors. The photo and the answer change with the choice (CTRL.ryb).
@@ -503,7 +503,7 @@ MILKFEEDS = [
 # Ready for solids (Dec 7 designs, see claude/ready-for-solids-brief.md). Pages with a picker are one template per choice;
 # tapping a choice re-renders with the other template (data-tab, pick.<key>).
 RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'rd:{i}'})]) for i in range(3)] + [
-    subpage('setup', 'setup.html', raw=('.gtk',)),
+    subpage('setup', 'setup.html', raw=('.gtk',), marks=[('.r3:has(img[src*="cup-straw-sq"])', {'data-go': 'rfscups'})]),
     *[subpage(f'ways_{i}', f'ways_{i}.html', marks=[('.fch > span', {'data-tab': 'ways:{i}'}), ('.lkr', {'data-go': 'foodlist'})]) for i in range(6)],
     # Allergens: rfs_allergens2 (first-foods-brief, Dec 7), one template per allergen; "Peek ahead" opens that food in the food guide.
     *[subpage(f'al_{k}', f'rfs_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'al:{i}'}), ('.lkr', {'data-go': 'srv' + food})]) for k, food in
@@ -523,6 +523,9 @@ FF = [
       for k, food in [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]
       for t in ('', '_t')],
     subpage('ff_day', 'ff_day5.html'),
+    # Weaning (Dec 9): nursing (formula under 1 / whole milk from 1) and pumping (three paces)
+    *[subpage(f'wean_{a}', f'wean_{a}.html', marks=[('.mlk', {'data-go': 'myprofile'})]) for a in 'fc'],
+    *[subpage(f'wean_p{i}_{a}', f'wean_p{i}_{a}.html', marks=[('.tb3 > span', {'data-tab': 'wpace:{i}'}), ('.mlk', {'data-go': 'myprofile'})]) for i in range(3) for a in 'fc'],
     subpage('ff_milk', 'ff_milk.html'), subpage('ff_milk_n', 'ff_milk_n.html'),  # Less interested in milk? (Dec 8)
     subpage('ff_hub', 'ff_hub.html', marks=[('.hub .hr', {'data-go': 'ffhub{i}'})]),
     *[subpage(f'ff_{k}', f'ff_{k}.html') for k in ('refuse', 'teeth', 'sick', 'poop_firm', 'rash')],
