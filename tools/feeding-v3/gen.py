@@ -208,7 +208,7 @@ def build_mfhome():
     return 'mfhome', sec, [('', css_text)]
 
 # ---------------------------------------------------------------- subpages
-TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg']
+TAPPABLE = ['hr', 'r3', 'r2', 'row', 't', 'call', 'cof', 'urg', 'gtkl']
 
 CHEV_PATH = re.compile(r'M9 ?6l6 6-6 6|M9 ?5l7 7-7 7|M10 6l6 6-6 6')
 def strip_dead_chevrons(sec):
@@ -350,7 +350,7 @@ SUBPAGES = [
     subpage('cluster', 'cluster.html'),
     subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask his pediatrician about letting him wake on his\u00a0own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {
-        'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
+        'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
         'Need to top up with formula?': 'topup', 'Feeding hurts': 'hurts', 'Clogged duct?': 'clog',
         'Worried about your supply?': 'enough', 'Making too much milk?': 'toomuch'},
@@ -361,7 +361,13 @@ SUBPAGES = [
                           ('Is very hard to wake, or too sleepy to feed', 'Very hard to wake, or too sleepy to feed'),
                           ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
                           ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
-    subpage('spitup', 'spitup.html', fixes={'before': [('Worth a call.', 'Call his doctor.')]}), subpage('tq0', 'tq0.html'), subpage('tq1', 'tq1.html'), subpage('tq1_b', 'tq1_b.html', fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
+    subpage('spitup', 'spitup.html', {'Fussy or arching at feeds, too?': 'gas'}, fixes={'before': [('Worth a call.', 'Call his doctor.')]}),
+    # Dec 9 (Yarden): Gassy or fussy became Gas or reflux (silent reflux too); arching and fast flow link through.
+    subpage('tq0', 'tq0.html', {'Keep him upright after feeds.': 'spitup'}),
+    subpage('tq1', 'tq1.html', {'Gulping, coughing or clicking?': 'toomuch', 'Arching and pulling off?': 'gas'}),
+    subpage('tq1_b', 'tq1_b.html', {'Gulping, coughing or clicking?': 'nipples', 'Arching and pulling off?': 'gas'}, fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
+    # Dec 9: which bottle, which nipple, and how to tell flow from shape (Mass General, Nationwide Children's, Pados 2016/2019).
+    subpage('nip', 'nipples.html', {'Won’t take it at all?': 'bottlerefuse'}),
     subpage('tq2', 'tq2.html', {'See a deep latch, up close.': 'latch'}, fixes={'before': [('Soothe them between feeds.', 'Soothe sore nipples.')]}), subpage('tq8', 'tq8.html'), subpage('clog', 'clog.html', src_fixes=[('<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div>', '<div><b>Ask about ibuprofen.</b><span>It eases pain and swelling. Check with your doctor&nbsp;first.</span></div></div><div class="r3"><span class="i" style="background:var(--t3)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></svg></span><div><b>Ask about sunflower lecithin.</b><span>It makes milk less sticky, so it flows more&nbsp;easily.</span></div></div>')]),  # Yarden Dec 7: lecithin (Academy of Breastfeeding Medicine protocol 36; no dose in the app)
    
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('tq5', 'tq5.html'),
@@ -387,15 +393,15 @@ SUBPAGES = [
         ('Add the drops to about 1 oz of milk in its own bottle.', 'Add the drops to about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
-        'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
-    subpage('bhub5_formula', 'bhub5_formula.html', {'Check how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep',
+        'Pick the right nipple.': 'nipples', 'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'}),
+    subpage('bhub5_formula', 'bhub5_formula.html', {'Check how much to make.': 'amount', 'Make a bottle.': 'formuladeck', 'Know how long it keeps.': 'bottlekeep', 'Pick the right nipple.': 'nipples',
         'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean'},
         # QA Dec 7: formula parents look here for "how much do I put in the bottle?" (Yarden asked to see it)
         src_fixes=[('<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>',
                     '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>Check how much to make.</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
                     '<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>')]),
     subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Store it, warm it': 'store',
-        'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Wash up after.': 'clean'}, raw=('h1',)),
+        'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Pick the right nipple.': 'nipples', 'Wash up after.': 'clean'}, raw=('h1',)),
 ]
 
 # ---------------------------------------------------------------- Milk feeds (6 weeks to about 4 months)
@@ -408,7 +414,7 @@ MILKFEEDS = [
     subpage('nt', 'nt.html', {'See how his sleep is changing': 'sleep'}),
     subpage('hd_nurse', 'hd_nurse.html'), subpage('hd_bottle', 'hd_bottle.html'),
     subpage('hub3', 'hub3.html', {
-        'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
+        'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
         'Feeding hurts': 'hurts', 'Clogged duct?': 'clog', 'Worried about your supply?': 'supply', 'Making too much milk?': 'toomuch'},
         only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
