@@ -486,11 +486,11 @@ MILKFEEDS = [
     subpage('hub3', 'hub3.html', {
         'Spitting up': 'spitup', 'Gassy or fussy': 'gas', 'Poop looks different': 'poop', 'A possible milk allergy': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Slow weight gain': 'weight',
-        'Feeding hurts': 'hurts', 'A clogged duct': 'clog', 'Low milk supply': 'supply', 'Too much milk': 'toomuch', 'Stopping nursing': 'wean'},
-        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'A clogged duct': 'breast', 'Low milk supply': 'breast', 'Too much milk': 'breast', 'Stopping nursing': 'nurse'},
+        'Feeding hurts': 'hurts', 'A clogged duct': 'clog', 'Low milk supply': 'supply', 'Oversupply': 'toomuch', 'Weaning': 'wean'},
+        only={'Won’t take a bottle': 'nurse', 'Feeding hurts': 'breast', 'A clogged duct': 'breast', 'Low milk supply': 'breast', 'Oversupply': 'breast', 'Weaning': 'nurse'},
         src_fixes=[('<b>Could it be a milk allergy?</b>', '<b>A possible milk allergy</b>'), ('<b>Worried about weight gain</b>', '<b>Slow weight gain</b>'),
                    ('<b>Clogged duct?</b>', '<b>A clogged duct</b>'), ('<b>Worried about your supply?</b>', '<b>Low milk supply</b>'),
-                   ('<b>Making too much milk?</b>', '<b>Too much milk</b>'), ('<b>Ready to stop nursing?</b>', '<b>Stopping nursing</b>')],
+                   ('<b>Making too much milk?</b>', '<b>Oversupply</b>'), ('<b>Ready to stop nursing?</b>', '<b>Weaning</b>')],
         fixes={'before': HELP_FIX}),
     subpage('fb', 'fb.html', {'Give it step by step.': 'bottledeck', 'Try again if he refuses.': 'bottlerefuse', 'Pump around his bottle time.': 'pumpdeck'}),
     # Read your baby: one page, three behaviors. The photo and the answer change with the choice (CTRL.ryb).
