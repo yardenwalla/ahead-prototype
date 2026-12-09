@@ -107,8 +107,8 @@ GLOBAL_FIX = [
     # Yarden, Dec 7: kept her original headlines for the main page, Your milk, flange size, pumped milk ready and food (lone last word is fine there)
     # Two-column labels that wrapped onto a lone word once the glue went (Dec 7): short enough for one line
     ('Common on their own', 'Often normal'), ('Could be mastitis', 'Mastitis?'),
-    ('Pinching or burning', 'Pinching'), ('Or pain throughout a feed. Worth fixing.', 'Or burning, or pain all feed. Worth fixing.'),
-    ('Pinching or rubbing', 'Pinching'), ('Or sore after you pump. Worth fixing.', 'Or rubbing or soreness. Worth fixing.'),
+    ('Pinching or burning', 'Pinching'), ('Or pain throughout a feed. Worth fixing.', 'Or pain all feed. Worth fixing.'),
+    ('Pinching or rubbing', 'Pinching'), ('Or sore after you pump. Worth fixing.', 'Or rubbing. Worth fixing.'),
     ('Making more milk than he needs?', 'More milk than he needs?'),
     ('Let’s make pumping more comfortable.', 'Let’s make pumping comfier.'),
     ('The one in the box might not be yours.', 'The one in the box may not fit.'),
@@ -374,7 +374,7 @@ DECKS = [
     deck('deck_hand', 'deck_hand.html', {'Not getting much yet?': 'hurtshelp'}),
     deck('deck_pump', 'deck_pump.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles'}),
     deck('deck_pumpe', 'deck_pumpe.html', {'How to find your size': 'size', 'You’ve got milk! Now what?': 'bottles', 'How often should you pump?': 'ep'},
-         fixes={'before': [('Especially after nursing, that’s normal.', 'Some sessions are smaller. That’s normal.')]}),
+         fixes={'before': [('Normal after nursing.', 'Some sessions are smaller.')]}),
     deck('deck_formula', 'deck_formula.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
     deck('deck_formula_b', 'deck_formula_b.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
     deck('deck_formula_c', 'deck_formula_c.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
@@ -418,7 +418,7 @@ SUBPAGES = [
     subpage('exday', 'exday.html', {'Wake him or let him sleep?': 'wake', 'Cluster feeding': 'cluster'},
             fixes={'before': [('Sometimes he’ll want', 'Sometimes {s’ll} want')]}),
     subpage('cluster', 'cluster.html'),
-    subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask his pediatrician about letting him wake on his\u00a0own.')]}),
+    subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {
         'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',

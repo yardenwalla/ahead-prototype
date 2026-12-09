@@ -70,11 +70,11 @@
       '<b>Pump more often.</b><span>Milk is made on demand, so more sessions mean more milk.</span>'],
     ['supmf', () => pumpOnly(), '<b>Offer the second side too.</b><span>Once {s} {finish|finishes} the first. {S} {get|gets} more, and your body makes more.</span>',
       '<b>Check your flange and parts.</b><span>A poor fit or worn valves can lower what you get.</span>'],
-    ['supmf', () => pumpOnly(), '<b>Pump after a feed or two.</b><span>Even 5 minutes signals {s} {want|wants} more.</span>',
+    ['supmf', () => pumpOnly(), '<b>Pump after a feed or two.</b><span>Even 5 minutes helps. ½–2 oz is normal.</span>',
       '<b>Pump a few minutes longer.</b><span>Keep going 2 minutes after it slows, to empty a bit more.</span>'],
     ['supmf', () => pumpOnly(), '<span>They can weigh {o} before and after a feed to see how much {s} {get|gets}.</span>',
       '<span>They can spot what’s holding your supply back.</span>'],
-    ['supmf', () => pumpOnly(), 'Softer breasts, shorter feeds, ½–2 oz when you pump.', 'Softer breasts, or a smaller session now and then.'],
+    ['supmf', () => pumpOnly(), 'Softer breasts and shorter feeds.', 'A smaller session now and then.'],
     // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
     ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
     // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
@@ -83,12 +83,12 @@
     /*A*/ ["cg_bm", () => true, "<p><b>Follow {p} lead, not the line on the bottle.</b> Pauses are fine. When {s’s} done, {s’s} done.</p>", "<div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t1)\"><svg viewbox=\"0 0 24 24\"><path d=\"M9.5 7v10M14.5 7v10\"></path></svg></span><div><b>Follow {p} lead, not the line on the bottle.</b><span>Give {o} breaks. When {s’s} done, {s’s} done.</span></div></div><div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t5)\"><svg viewbox=\"0 0 24 24\"><path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"></path></svg></span><div><b>Hold {o} close for every feed.</b><span>Never prop {p} bottle. Let {o} drink at {p} own pace.</span></div></div>"],
     /*A*/ ["cg_fm", () => true, "<p><b>Follow {p} lead, not the line on the bottle.</b> Pauses are fine. When {s’s} done, {s’s} done.</p>", "<div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t1)\"><svg viewbox=\"0 0 24 24\"><path d=\"M9.5 7v10M14.5 7v10\"></path></svg></span><div><b>Follow {p} lead, not the line on the bottle.</b><span>Give {o} breaks. When {s’s} done, {s’s} done.</span></div></div><div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t5)\"><svg viewbox=\"0 0 24 24\"><path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"></path></svg></span><div><b>Hold {o} close for every feed.</b><span>Never prop {p} bottle. Let {o} drink at {p} own pace.</span></div></div>"],
     /*B*/ ["cg_bm", () => true, "Use a bottle warmer or warm water.", "Use a bottle warmer or warm water. Microwaves can create hot spots."],
-    /*G*/ ["nt", () => true, "Low lights, soft voices, a diaper change only if needed. Then back down on {p} back, in {p} own firm, flat space.", "Low lights, soft voices, diapers only if needed. It helps {o} learn that night is for sleeping. Then back to bed, on {p} back."],
-    /*H*/ ["supmf", () => true, "Even 5 minutes signals {s} {want|wants} more.", "Even 5 minutes helps your body make more."],
+    /*G*/ ["nt", () => true, "Low lights, soft voices, a diaper change only if needed. Then back down on {p} back, in {p} own firm, flat space.", "Low lights, soft voices, diapers only if needed. Then back to bed, on {p} back."],
+    /*H*/ ["supmf", () => true, "Even 5 minutes helps. ½–2 oz is normal.", "Even 5 minutes helps your body make more."],
     /*I*/ ["nt", () => !nurse(), "Others are still regulars at the midnight milk bar.", "Others still want a midnight snack."],
-    /*J*/ ["hd_nurse", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
-    /*J*/ ["hd_bottle", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months. For a few days {s} may want a lot more milk."],
-    /*Yarden Dec 7*/ ["cg_bm", () => true, "Once warmed or at room temperature.", "Once warmed or brought to room temperature. Toss leftovers within 2 hours of the feed ending."],
+    /*J*/ ["hd_nurse", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months, with a few extra-hungry days."],
+    /*J*/ ["hd_bottle", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months, with a few extra-hungry days."],
+    /*Yarden Dec 7*/ ["cg_bm", () => true, "Once warmed or at room temperature.", "Once warmed or at room temperature, toss leftovers 2 hours after the feed."],
     // Meals glance for nursing families: feeds, not ounces (MedlinePlus: breast milk or formula 3–4 times a day at 8–12 months)
     ['mlhome_0', () => nurse(), '<b>24 oz</b><span>Milk a day</span>', '<b>3–4</b><span>Milk feeds a day</span>'],
     ['mlhome_1', () => nurse(), '<b>24 oz</b><span>Milk a day</span>', '<b>3–4</b><span>Milk feeds a day</span>'],
@@ -99,8 +99,8 @@
     ['ff_amount_n', () => feed() === 'Both', '<span>Breast milk still covers most of {p} needs.</span>', '<span>Breast milk and formula still cover most of {p} needs.</span>'],
     ['rfsmilk_f', () => feed() !== 'Formula', '<b>About 4–6 oz a bottle for now.</b><span>Up to 32 oz a day. {S’ll} show you when {s’s} full.</span>', '<b>About 3–5 oz a bottle for now.</b><span>Most take about the same for months. {S’ll} show you when {s’s} full.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
-    ['cluster', () => !breast(), 'It doesn’t mean you’re running low. Offer milk whenever {s} {ask|asks}. If you’re nursing, those extra feeds help your body make more.',
-      'It doesn’t mean anything’s wrong. Offer milk whenever {s} {ask|asks}.'],
+    ['cluster', () => !breast(), 'It’s not low supply. Feed {o} when {s} {ask|asks}. Nursing? It helps you make more.',
+      'It doesn’t mean anything’s wrong. Feed {o} when {s} {ask|asks}.'],
     ['tq5', () => feed() === 'Formula', 'Before changing formula or cutting out dairy.', 'Before changing formula.'],
     // Main page: the problems link names the parent's own aches too (QA Dec 7; one line only)
     // Bottles & formula: the amount for his age, right on the step (Dec 7)
@@ -293,7 +293,7 @@
   CTRL.ryb = { init: (w, st) => { if (st.k == null) st.k = days() >= 91 ? 0 : 1; },
     apply: (w, st) => { const R = [
         ['ryb-away.png', 'Wait, what was that noise?', '{S} might be distracted, not done. Try a quiet spot, then offer again if {s} still {seem|seems} hungry.'],
-        ['ryb-fast.png', '{S’s} getting good at this.', 'Shorter feeds can be normal now. {P} diapers and growth tell you more than the clock.'],
+        ['ryb-fast.png', '{S’s} getting good at this.', 'Shorter feeds are normal now. Diapers and growth tell you more than the clock.'],
         ['ryb-slow.png', 'Taking a little breather?', 'Give {o} a moment. If {s} still {seem|seems} hungry, offer more. If {s’s} done, that’s okay too.']][st.k];
       const q = s => w.querySelector(`[data-slot="${s}"]`);
       q('ryb-img').setAttribute('src', 'assets/feeding_new/' + (nurse() ? R[0].replace('.png', '-n.jpg') : R[0])); /* nursing families see nursing photos (Yarden, Dec 7) */ q('ryb-h').textContent = unesc(F(R[1])); q('ryb-p').textContent = unesc(F(R[2]));
