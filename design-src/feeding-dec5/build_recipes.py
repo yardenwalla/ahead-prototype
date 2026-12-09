@@ -55,8 +55,7 @@ rnav('rc_lib.html',
 def recipe(fn,meal,name,why,pic,t,mk,frz,past,now,nowpic,allergen,ings,pre,steps,keep):
     ig='<div class="ig" style="grid-template-columns:repeat(%d,1fr)">'%min(len(ings),4)+''.join(f'<div><img src="{A}ing-{k}.jpg"><b>{q}</b>'+(f'<small>{d}</small>' if d else '')+'</div>' for k,q,d in ings)+'</div>'
     st=(f'<div class="pre">{OVEN}<span>{pre}</span></div>' if pre else '')+'<ol class="st">'+''.join(f'<li><i>{k+1}</i><div><b>{a}</b><span>{b}</span></div></li>' for k,(a,b) in enumerate(steps))+'</ol>'
-    svc=('<div class="cmpc" style="margin-top:16px"><div class="ft"><img src="'+A+nowpic+'.jpg"><div><small>FOR LEO · 10 MONTHS</small><b>'+now+'</b>'+(f'<span>{past}</span>' if past else '')+'</div></div>'
-         +(f'<div class="alw">{EGG}<span>{allergen}</span></div>' if allergen else '')+'</div>')
+    svc=(f'<div class="alw" style="background:#fdeef3;margin-top:12px">{EGG}<span>{allergen}</span></div>' if allergen else '')
     rnav(fn,
      f'<div class="k">{meal}</div><h1>{name}</h1><p class="lead">{why}</p>{meta(t,mk,frz)}<img class="hero" src="{A}{pic}.jpg">'
      +svc
@@ -64,12 +63,12 @@ def recipe(fn,meal,name,why,pic,t,mk,frz,past,now,nowpic,allergen,ings,pre,steps
      +f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Let’s make it.</h2>{st}</div></div>'
      +f'<div class="cook">{PLAY}Cook with me, step by step</div>'
      +gtk('GOOD TO KNOW','Make a batch, save some for later.',keep))
-recipe('rc_pancakes.html','Breakfast','Banana oat pancakes','Just three ingredients. Easy to hold, and they freeze well.','rc-pancakes','15 min','Makes 8',True,
+recipe('rc_pancakes.html','Breakfast','Banana oat pancakes','Just three ingredients, and easy to hold.','rc-pancakes','15 min','Makes 8',True,
   'At 6–8 months, long strips.','Small pieces he can pick up.','rv-pancakes','Has egg. Try egg on its own first.',
   [('banana','1 ripe banana',''),('egg','1 egg',''),('oats','¼ cup quick oats','')],None,
   [('Mash, then mix.','Mash the banana, then stir in the egg and oats.'),('Whisk it thick.','It should look like a thick batter.'),
    ('Cook them through.','Spoon small rounds into an oiled pan on medium-low, 2–3 minutes a side, until set inside.'),
-   ('Cool and cut.','Let them cool, then cut them for his age.')],
+   ('Cool and cut.','Cut into small pieces he can pick up. At 6–8 months, long strips.')],
   'Fridge for 3 days, or freezer for 3 months.')
 recipe('rc_chili.html','Lunch and dinner','Mild bean chili for everyone','One pot for the whole family. Season your share at the table.','rc-chili','30 min','Serves 4',True,
   None,'Mashed, with every bean squashed flat.','rv-chili',None,

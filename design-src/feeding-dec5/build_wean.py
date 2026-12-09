@@ -2,7 +2,7 @@
 exec(open('build_mealsub.py').read())
 W_CSS='''<style>
 .wtb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.55);border-radius:14px;padding:4px;margin-bottom:14px}
-.wtb span{text-align:center;padding:9px 0;border-radius:11px;font-size:14px;font-weight:700;color:#7d5a6b}.wtb .on{background:#fff;color:#8f2f5a;box-shadow:0 1px 4px rgba(120,60,80,.12)}
+.wtb span{text-align:center;padding:9px 0;border-radius:11px;font-size:13.5px;font-weight:700;color:#7d5a6b}.wtb .on{background:#fff;color:#8f2f5a;box-shadow:0 1px 4px rgba(120,60,80,.12)}
 .wq{display:flex;align-items:flex-start;justify-content:space-between;gap:2px}
 .wq>div{flex:1;text-align:center}.wq i{align-self:center;margin-top:-26px;color:#c9a3b2;font-style:normal;font-size:18px;flex:none}
 .wq .bt{width:46px;height:62px;margin:0 auto;display:block}
@@ -15,24 +15,33 @@ def btl(fill,state=''):
     return (f'<svg class="bt" viewBox="0 0 46 62"><path d="M18 4h10v6l5 5v38a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V15l5-5z" fill="#fff" stroke="{stroke}" stroke-width="2.2" stroke-linejoin="round"{dash}/>'
             +(f'<clipPath id="k{fill}{state}"><path d="M18 4h10v6l5 5v38a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V15l5-5z"/></clipPath><rect x="10" y="{top}" width="26" height="62" fill="{liq}" clip-path="url(#k{fill}{state})"/>' if state!='f' else '')
             +'</svg>')
-STATES=[('Drop one',[('5 pumps','Now',.8,''),('4 pumps','In 3–4 days',.8,''),('3 pumps','Then',.8,'')],
-         'Drop one pump at a time.','Start with the one that gives you the least milk. Wait 3–4 days, or until you feel comfortable, before dropping the next.'),
-        ('Shorter',[('20 min','Now',.8,''),('15 min','3–4 days later',.55,''),('10 min','Then',.3,'')],
-         'Take a few minutes off.','Trim a few minutes, hold for 3–4 days, then trim again. Very short pumps are easy to drop.'),
-        ('Spread out',[('Every 3 hrs','Now',.8,''),('Every 4 hrs','3–4 days later',.8,''),('Every 5 hrs','Then',.8,'')],
-         'Stretch the time between.','Wait a little longer before each pump, so you end up pumping fewer times a day.')]
+STATES=[('Fewer pumps',[('5 pumps','Now',.8,''),('4 pumps','In 3–4 days',.8,''),('3 pumps','Then',.8,'')],
+         'Want more time back in your day?','Drop one pump every 3–4 days, starting with the one that gives the least milk. Too full? Halve it for a few days first.'),
+        ('Shorter pumps',[('20 min','Now',.8,''),('15 min','3–4 days later',.55,''),('10 min','Then',.3,'')],
+         'Get really full between pumps?','Trim a few minutes off each pump, then hold for 3–4 days. Once one is down to a few minutes, drop it if you’re comfortable.'),
+        ('Longer gaps',[('Every 3 hrs','Now',.8,''),('Every 4 hrs','3–4 days later',.8,''),('Every 5 hrs','Then',.8,'')],
+         'Want more flexibility in your day?','Wait a little longer before each pump, so you end up pumping fewer times a day.')]
 MINI='<svg viewBox="0 0 14 22" style="width:12px;height:19px"><path d="M5 1h4v2l2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5l2-2z" fill="#f3c9d8" stroke="#8f2f5a" stroke-width="1.4"/></svg>'
+MINIF='<svg viewBox="0 0 14 22" style="width:12px;height:19px"><path d="M5 1h4v2l2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5l2-2z" fill="none" stroke="#d9b6c4" stroke-width="1.4" stroke-dasharray="2 2"/></svg>'
+import math
+def timer(mins):
+    a=mins/20*2*math.pi*0.75
+    x=23+15*math.sin(a); y=33-15*math.cos(a); big=1 if a>math.pi else 0
+    return (f'<svg class="bt" viewBox="0 0 46 62"><rect x="19" y="6" width="8" height="5" rx="1.5" fill="#8f2f5a"/><circle cx="23" cy="33" r="19" fill="#fff" stroke="#8f2f5a" stroke-width="2.2"/>'
+            f'<path d="M23 33 L23 18 A15 15 0 {big} 1 {x:.1f} {y:.1f} Z" fill="#f3c9d8"/></svg>')
 def card(st):
     tabs=''.join(f'<span class="{"on" if k==st else ""}">{t[0]}</span>' for k,t in enumerate(STATES))
     _,tiles,b,s=STATES[st]
     def vis(n,f,x):
         if st==0:
-            k=int(n[0]); return '<div class="mb">'+''.join(MINI for _ in range(k))+'</div>'
+            k=int(n[0]); return '<div class="mb">'+MINI*k+MINIF*(5-k)+'</div>'
+        if st==1:
+            return timer(int(n.split()[0]))
         if st==2:
             h=int(n.split()[1]); return f'<svg class="bt" viewBox="0 0 46 62"><circle cx="23" cy="33" r="19" fill="#fff" stroke="#8f2f5a" stroke-width="2.2"/><path d="M23 33V20" stroke="#8f2f5a" stroke-width="2.4" stroke-linecap="round"/><path d="M23 33 L{23+12*__import__("math").sin(h*__import__("math").pi/6):.1f} {33-12*__import__("math").cos(h*__import__("math").pi/6):.1f}" stroke="#d27a9c" stroke-width="2.4" stroke-linecap="round"/></svg>'
         return btl(f,x)
     tl='<i>›</i>'.join(f'<div>{vis(n,f,x)}<small>{w}</small><b>{n}</b></div>' for n,w,f,x in tiles)
-    return (f'<div class="cmpc"><div class="wtb">{tabs}</div><div class="wq">{tl}</div>'
+    return (f'<div class="cmpc"><h2 style="margin:0 0 12px;font-size:18px">Choose how to wind down.</h2><div class="wtb">{tabs}</div><div class="wq">{tl}</div>'
             f'<p class="cap2" style="margin-top:14px"><b>{b}</b>{s}</p></div>')
 def wpage(fn,body):
     nv='<div class="nv"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Feeding · Pumping</b><span></span></div>'
@@ -43,36 +52,38 @@ for st in range(3):
       +rows('Keep yourself comfortable.',[
         ('drop','Pump just enough for relief.','Too full? Stop once you feel better, not when you’re empty.'),
         ('snow','Cool things down.','A cold pack after pumping can ease swelling.'),
-        ('bottle','Fill his bottles another way.','Use your freezer stash first, then formula if he’s under 1.')])
-      +gtk('GOOD TO KNOW','Feeling a little low?','Hormone shifts from weaning can affect your mood. If it lasts more than a couple of weeks, tell your doctor.')
-      +CALL.format('A hard, red spot, a fever or a low mood that won’t lift? Call your doctor.'))
+        ('bottle','Fill his bottles another way.','Stored breast milk or formula both work. Under 1, he still needs one of them.'),
+        ('clock','Down to your last pump?','Keep shortening it until you can stop. A little relief now and then is fine.')])
+      +gtk('GOOD TO KNOW','How long will it take?','Often a few weeks, sometimes longer. Move on when your body feels ready, not just when the days are up.')
+      +CALL.format('A hard, red spot or a fever? Feeling low or not yourself? Call your doctor.'))
 
 # ---------------- Weaning from nursing
-NURSE='<svg viewBox="0 0 22 22" style="width:19px;height:19px"><circle cx="11" cy="11" r="10" fill="#fbdbe5"/><path d="M11 16s-4.5-2.8-4.5-6.2A2.5 2.5 0 0 1 11 8.3a2.5 2.5 0 0 1 4.5 1.5C15.5 13.2 11 16 11 16z" fill="#d27a9c"/></svg>'
-BIGN='<svg class="bt" viewBox="0 0 46 62"><circle cx="23" cy="31" r="21" fill="#fbdbe5"/><path d="M23 42s-10-6-10-13.5A5.5 5.5 0 0 1 23 25a5.5 5.5 0 0 1 10 3.5C33 36 23 42 23 42z" fill="#d27a9c"/></svg>'
-SMALLN='<svg viewBox="0 0 46 62" style="width:30px;height:40px"><circle cx="23" cy="31" r="17" fill="#fbdbe5"/><path d="M23 40s-8-5-8-11a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8c0 6-8 11-8 11z" fill="#d27a9c"/></svg>'
-NS=[('One at a time','Swap one feed at a time.','Start with the one he cares about least, often midday. Wait 3–4 days before swapping the next. Bedtime usually goes last.'),
-    ('Shorter first','Nurse a little less first.','Shorten one feed and top it up with a bottle. After a few days, the bottle takes over.')]
+NURSE='<svg viewBox="0 0 22 22" style="width:20px;height:20px"><circle cx="11" cy="11" r="10.5" fill="#fbdbe5"/><circle cx="9" cy="7.2" r="2.4" fill="none" stroke="#8f2f5a" stroke-width="1.4"/><path d="M5.5 17c0-3.5 1.8-5.8 4.2-5.8 1.2 0 2 .6 2.6 1.4" fill="none" stroke="#8f2f5a" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.2" cy="13.6" r="2.3" fill="#d27a9c"/></svg>'
+BIGN='<svg class="bt" viewBox="0 0 46 62"><circle cx="23" cy="31" r="21" fill="#fbdbe5"/><circle cx="19" cy="22" r="5" fill="none" stroke="#8f2f5a" stroke-width="2.2"/><path d="M11 45c0-8 4-13 9-13 2.6 0 4.4 1.3 5.6 3" fill="none" stroke="#8f2f5a" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="36" r="5" fill="#d27a9c"/></svg>'
+SMALLN=BIGN.replace('class="bt"','style="width:30px;height:40px"')
+NS=[('Replace a feed','Swap one feed at a time.','Start with an easier one, often in the middle of the day. Wait at least 3–4 days, longer if you’re uncomfortable. Bedtime usually goes last.'),
+    ('Shorten a feed','Not ready to swap it outright?','Nurse a little less and top up with a bottle. After several days, the bottle takes over.')]
 def ncard(st):
     tabs=''.join(f'<span class="{"on" if k==st else ""}">{t[0]}</span>' for k,t in enumerate(NS))
     if st==0:
-        T=[('Now','All nursing',5,0),('In 3–4 days','One bottle',4,1),('Then','Two bottles',3,2)]
+        T=[('Now','All nursing',5,0),('Days later','One bottle',4,1),('Then','Two bottles',3,2)]
         tl='<i>›</i>'.join(f'<div><div class="mb">{NURSE*n}{MINI*b}</div><small>{w}</small><b>{l}</b></div>' for w,l,n,b in T)
     else:
-        T=[('Now','As usual',BIGN),('A few days','Plus a bottle','<div class="mb" style="gap:4px">'+SMALLN+btl(.5,'').replace('class="bt"','style="width:30px;height:40px"')+'</div>'),('Then','A bottle',btl(.8,''))]
+        T=[('Now','As usual',BIGN),('Days later','Plus a bottle','<div class="mb" style="gap:4px">'+SMALLN+btl(.5,'').replace('class="bt"','style="width:30px;height:40px"')+'</div>'),('Then','A bottle',btl(.8,''))]
         tl='<i>›</i>'.join(f'<div>{v}<small>{w}</small><b>{l}</b></div>' for w,l,v in T)
     _,b,s=NS[st]
-    return (f'<div class="cmpc"><div class="wtb" style="grid-template-columns:repeat(2,1fr)">{tabs}</div><div class="wq">{tl}</div>'
+    return (f'<div class="cmpc"><h2 style="margin:0 0 12px;font-size:18px">Choose how to wind down.</h2><div class="wtb" style="grid-template-columns:repeat(2,1fr)">{tabs}</div><div class="wq">{tl}</div>'
             f'<p class="cap2" style="margin-top:14px"><b>{b}</b>{s}</p></div>')
 def npage(fn,body):
     nv='<div class="nv"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Feeding · Nursing</b><span></span></div>'
-    open(fn,'w').write(HEAD_S+W_CSS+f'</head><body><div><section class="wph">\n {nv}\n <div class="k">Weaning from nursing</div>\n <h1>Ready to stop nursing?</h1>\n <p class="lead">One feed at a time. You’ll both adjust.</p>\n{body}\n</section></div></body></html>')
+    open(fn,'w').write(HEAD_S+W_CSS+f'</head><body><div><section class="wph">\n {nv}\n <div class="k">Weaning from nursing</div>\n <h1>Ready to stop nursing?</h1>\n <p class="lead">Take it one feed at a time. You’ll both adjust.</p>\n{body}\n</section></div></body></html>')
 for st in range(2):
     npage(f'wean_nurse{"" if st==0 else "_s"+str(st)}.html',
       ncard(st)
       +rows('Make the switch easier.',[
         ('people','Let someone else offer the bottle.','He may take it more easily when you’re not right there.'),
-        ('heart','Keep the cuddles.','Snuggle during bottles and at bedtime. The closeness stays.'),
+        ('bottle','Fill his bottles another way.','Stored breast milk or formula before 1. After his first birthday, whole milk in a cup.'),
+        ('heart','Keep the closeness.','Snuggle during bottles and at bedtime.'),
         ('snow','Too full? Ease the pressure.','Express just enough to feel better, then try a cold pack.')])
-      +gtk('GOOD TO KNOW','What does he drink instead?','Under 1, your stored breast milk or formula. After his first birthday, whole milk in a cup.')
-      +CALL.format('A hard, red spot, a fever or a low mood that won’t lift? Call your doctor.'))
+      +gtk('GOOD TO KNOW','Not ready to stop completely?','You can keep a morning or bedtime feed if you both enjoy it. It doesn’t have to be all or nothing.')
+      +CALL.format('A hard, red spot or a fever? Feeling low or not yourself? Call your doctor.'))
