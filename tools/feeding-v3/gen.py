@@ -253,7 +253,7 @@ def ffhome_variant(n):
     return build
 
 MEALTABS = [('ml-your-breakfast.jpg', 'Scrambled eggs on toast', 'ml-his-breakfast.jpg', 'Soft egg, toast strips'),
-            ('ml-your-lunch.jpg', 'Chicken, rice and veggies', 'ml-his-lunch.jpg', 'Shredded chicken, soft veggies'),
+            ('ml-your-lunch.jpg', 'Chicken, rice and veggies', 'ml-his-lunch.jpg', 'Soft chicken and veggies'),
             ('ml-your-dinner.jpg', 'Pasta with meat sauce', 'ml-his-dinner.jpg', 'Soft pasta, crumbled meat')]
 
 def mlhome_variant(n):
