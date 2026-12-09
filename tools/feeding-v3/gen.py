@@ -228,8 +228,8 @@ def build_rfshome():
 
 
 FFOODS = [('A little creamy goodness.', 'Soft and full of healthy fats. Just mash a ripe avocado with a fork.'),
-          ('Iron in every spoonful.', 'Stir iron-fortified oatmeal into his usual milk until smooth and runny.'),
-          ('Small, but mighty.', 'Packed with iron and protein. Cook them soft and mash them smooth.')]
+          ('Iron in every spoonful.', 'Stir iron-fortified baby oatmeal into his usual milk until smooth.'),
+          ('Small, but mighty.', 'Full of iron and protein. Cook until very soft, then mash until smooth.')]
 
 def ffhome_variant(n):
     """First foods main page (firstfoods_main), one template per food in the picker."""

@@ -568,6 +568,11 @@
 #main :is(.fv3-ffal_peanut,.fv3-ffal_egg,.fv3-ffal_dairy,.fv3-ffal_wheat,.fv3-ffal_soy,.fv3-ffal_fish,.fv3-ffal_shellfish,.fv3-ffal_sesame,.fv3-ffal_treenuts) .x-altry{background:#8f2f5a;color:#fff!important}
 #main :is(.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t) .x-alamt{display:flex;gap:10px;align-items:center;background:#fbeef3;border-radius:12px;padding:10px 12px;margin:6px 0 4px;font-size:14px;color:#3c1f2e}
 #main :is(.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t) .x-alamt b{font-weight:700}
+#main :is(.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t) .x-kg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 6px}
+#main :is(.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t) .x-kg figure{margin:0}
+#main :is(.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t) .x-kg img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:14px;display:block}
+#main :is(.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t) .x-kg b{display:block;font-size:15px;color:#2a2430;margin-top:8px}
+#main :is(.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t) .x-kg span{display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}
 #main :is(.fv3-ffal_dairy,.fv3-ffal_fish,.fv3-ffal_shellfish,.fv3-ffal_treenuts) .x-altip{display:flex;gap:10px;align-items:flex-start;background:#e9f0fb;border-radius:12px;padding:10px 12px;margin:6px 0 4px}
 #main :is(.fv3-ffal_dairy,.fv3-ffal_fish,.fv3-ffal_shellfish,.fv3-ffal_treenuts) .x-altip svg{width:18px;height:18px;flex:none;stroke:#3b5a92;fill:none;stroke-width:2;margin-top:2px}
 #main :is(.fv3-ffal_dairy,.fv3-ffal_fish,.fv3-ffal_shellfish,.fv3-ffal_treenuts) .x-altip b{display:block;font-size:14px;color:#2d4675}
@@ -955,11 +960,6 @@
 #main .fv3-ff_face .x-cg small{display:block;font-size:12.5px;font-weight:700;color:#8f4a68;margin-top:9px}
 #main .fv3-ff_face .x-cg b{display:block;font-size:17px;color:#2a2430;margin-top:3px}
 #main .fv3-ff_face .x-cg span{display:block;font-size:13.5px;color:#5d5560;margin-top:3px;line-height:1.38}
-#main .fv3-ffal_peanut_t .x-kg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 6px}
-#main .fv3-ffal_peanut_t .x-kg figure{margin:0}
-#main .fv3-ffal_peanut_t .x-kg img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:14px;display:block}
-#main .fv3-ffal_peanut_t .x-kg b{display:block;font-size:15px;color:#2a2430;margin-top:8px}
-#main .fv3-ffal_peanut_t .x-kg span{display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}
 #main .fv3-ff_day .x-dax{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 0;font-size:12px;font-weight:650;color:#8f4a68}
 #main .fv3-ff_day .x-dax span{display:flex;align-items:center;gap:4px}
 #main .fv3-ff_day .x-dax svg{width:15px;height:15px;fill:none;stroke:#8f4a68;stroke-width:2;stroke-linecap:round}
