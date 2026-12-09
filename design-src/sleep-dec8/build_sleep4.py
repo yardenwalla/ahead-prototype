@@ -39,19 +39,20 @@ STROLL='<path d="M30 58h44c0 14-10 22-22 22s-22-8-22-22z"/><path d="M74 58c0-14-
 
 def top4(kick,h1,lead,artsvg,band,links=()):
     sm='<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:#3d5a86;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M9 6l6 6-6 6"/></svg>'
-    lk=''.join(f'<a style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#3d5a86;flex:1">{ic(i)}{t}<span style="flex:1"></span>{sm}</a>' for i,t in links)
+    lk='<span style="height:1px;background:#c9d6ee"></span>'.join(f'<a style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#3d5a86">{ic(i)}{t}<span style="flex:1"></span>{sm}</a>' for i,t in links)
     return (f'<div class="tp6 tm"><div class="tt"><div class="tx"><div class="k">SLEEP · {kick}</div><h1>{h1}</h1><p>{lead}</p></div>{artsvg}</div>'
-            f'<div class="band">{band}</div>'+(f'<div style="padding:12px 14px 14px;display:flex">{lk}</div>' if links else '<div style="height:6px"></div>')+'</div>')
+            f'<div class="band">{band}</div>'+(f'<div style="padding:12px 14px 14px;display:flex;flex-direction:column;gap:11px">{lk}</div>' if links else '<div style="height:6px"></div>')+'</div>')
 def tabs(items,on): return f'<div class="tb" style="grid-template-columns:repeat({len(items)},1fr)">'+''.join(f'<span class="{"on" if k==on else ""}">{t}</span>' for k,t in enumerate(items))+'</div>'
 def ans(b,s): return f'<div class="hw7"><div><b>{b}</b><span>{s}</span></div></div>'
 def nums(t,sub,tiles,foot):
     tl=''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in tiles)
     return f'<div class="c5"><div class="hd5"><div><b>{t}</b>{f"<small>{sub}</small>" if sub else ""}</div>{CVg}</div><div class="gsx" style="margin-top:12px">{tl}</div><p class="nt2">{foot}</p></div>'
-def skill2(t,sub,ph):
+def hard(sub): return f'<div class="pr"><span class="ib" style="background:#dde7fa">{ic(HEART)}</span><div><b>Not every night goes to plan.</b><span>{sub}</span></div>{CVg}</div>'
+def skill2(t,sub,ph,hd=''):
     f=''.join(f'<figure><img src="{S}{p}"><figcaption><b>{b}</b><span>{l}</span></figcaption></figure>' for p,b,l in ph)
-    return f'<div class="c5"><div class="hd5"><div><b>{t}</b><small>{sub}</small></div>{CVg}</div><div class="ph2">{f}</div></div>'
+    return f'<div class="c5"><div class="hd5"><div><b>{t}</b><small>{sub}</small></div>{CVg}</div><div class="ph2">{f}</div>{hd}</div>'
 def onerow(p,b,s,tint='#e6edfb'): return f'<div class="c5" style="padding:4px 14px">{rws([(p,b,s)])}</div>'.replace('#e6edfb',tint,1)
-def rowscard(rows): return f'<div class="c5" style="padding:4px 14px">{rws(rows)}</div>'
+def rowscard(rows,hd=''): return f'<div class="c5" style="padding:4px 14px'+(';padding-bottom:14px' if hd else '')+f'">{rws(rows)}{hd}</div>'
 def fyr(nxt): return f'<div class="fy1"><span class="ib" style="background:#e6edfb">{ic(BOOK)}</span><div><b>The first year of sleep</b><span>{nxt}</span></div>{CVg}</div>'
 def page4(fn,age,pills,on,top,body):
     t=''.join(f'<span class="on">{p}</span>' if p==on else f'<span>{p}</span>' for p in pills)
@@ -65,11 +66,11 @@ page4('sleep4_nb.html','3 weeks',['Newborn','Longer nights','Changing'],'Newborn
  top4('NEWBORN','You follow<br>his lead.','Lots of little sleeps, lots of little feeds. Day or night, it’s all the same to him.',art4(BASS2),
    '<h3 class="bq">When can you ditch the alarm?</h3>'+tabs(['First weeks','After the doctor’s okay'],0)+alm
    +ans('For now, you wake him.','Until he’s back to birth weight and gaining well, wake him if he sleeps more than 4 hours.'),
-   [(CLOCK,'When can I let him sleep longer?')]),
+   [(CLOCK,'When can I let him sleep longer?'),(SUN,'A day of newborn sleep')]),
  nums('No bedtime just yet.','',[('1–3 hrs','Sleep stretches'),('45–60 min','Awake at a time'),('14–17 hrs','Total in a day')],'Typical at this stage, not a target.')
- +skill('Now, to get him back to sleep.','A few tricks for the middle of the night.',[('cry-shush.jpg','Settling','Calm and soothe'),('bassinetnap.jpg','The transfer','Down while drowsy'),('hero-0.jpg','Active sleep','Twitchy is normal')])
- +onerow(HEART,'You need sleep, too.','Take turns if you can. You don’t both need to be up.')
- +onerow(SHIELD,'Safe sleep, every sleep.','On his back, on a firm, flat surface, with nothing else in.','#fdeedd')
+ +skill('Now, to get him back to sleep.','A few tricks for the middle of the night.',[('cry-shush.jpg','Settling','Calm and soothe'),('bassinetnap.jpg','The transfer','Down drowsy'),('hero-0.jpg','Active sleep','Twitchy is normal')],
+        ('Not every night goes to plan.','Only naps on you, or seems unwell?'))
+ +rowscard([(MOON,'Fussy every evening?','Common, and it peaks around 6–8 weeks.'),(HEART,'You need sleep, too.','Take turns if you can. You don’t both need to be up.'),(SHIELD,'Safe sleep, every sleep.','On his back, on a firm, flat surface, with nothing else in.')])
  +heads('COMING UP · LONGER NIGHTS','Day and night start to feel different.','A little more sleep for you, too.','hu-moon.svg')
  +fyr('Next: Longer nights'))
 
@@ -79,12 +80,12 @@ night=('<div class="nt"><div style="display:flex;justify-content:space-between">
 page4('sleep4_ln.html','2 months',['Newborn','Longer nights','Changing'],'Longer nights',
  top4('LONGER NIGHTS','Day and night start<br>to feel different.','His longest stretch now comes at night. More sleep for you, too.',art4(ZZZ),
    '<h3 class="bq">How long might he sleep?</h3>'+tabs(['First weeks','2–3 months','3–6 months'],1)+night
-   +ans('That first longer stretch.','A possible stretch, not a target. He may still wake a few times to feed.'),
-   [(SHIELD,'How long can I safely let him sleep?')]),
+   +ans('That first longer stretch.','A possible stretch, not a target. He may still wake a few times to feed.')+'<p class="nt2" style="text-align:left;margin:8px 4px 0">About 14–17 hours of sleep a day, naps included.</p>',
+   [(SHIELD,'How long can I safely let him sleep?'),(SUN,'A day at 2–3 months')]),
  '<div class="c5"><div class="hd5"><div><b>Bedtime is becoming a thing.</b><small>Around 3 months is a nice time to start.</small></div>'+CVg+'</div>'
  '<div class="rt">'+'<span class="ar">›</span>'.join(f'<div><i>{svgi(p)}</i><small>{t}</small></div>' for p,t in [(SHIRT,'Pajamas'),(BOTTLE,'Milk'),(NOTE,'Song'),(BED,'Bed')])+'</div>'
  '<p class="ml7" style="margin-top:12px">Nothing fancy. A few familiar steps that say his longest sleep is next.</p></div>'
- +rowscard([(SUN,'Naps are still on his terms.','Watch for sleepy cues. A pattern comes later.'),(MOON,'Still up a lot at night?','Totally normal. Here’s what can help.'),(WRAP,'Bye-bye, swaddle.','At the first signs of rolling, switch to a sleep sack.')])
+ +rowscard([(SUN,'Naps are still on his terms.','Follow his sleepy cues for now.'),(MOON,'Fussy every evening?','It often peaks around now and eases by 3–4 months.'),(HEART,'Still up a lot at night?','Normal for now. Take turns at night.'),(WRAP,'Bye-bye, swaddle.','At the first signs of rolling, switch to a sleep sack.')],hard('Short naps, or seems unwell?'))
  +heads('JUST A LITTLE HEADS-UP…','The four-month sleep change.','His sleep cycles are maturing, so a few weeks may get bumpy.','hu-sack.svg')
  +fyr('Next: Changing sleep'))
 
@@ -100,10 +101,10 @@ def wave(n,amp):
 page4('sleep4_ch.html','4 months',['Longer nights','Changing sleep','Three naps'],'Changing sleep',
  top4('CHANGING SLEEP','His sleep is<br>growing up.','He’s learning to sleep a little more like you do. It can be bumpy for a bit.',art4(WAVES),
    '<h3 class="bq">Wait, he was sleeping so well?</h3><div class="wv"><div><b>Before</b>'+wave(2,14)+'</div><div><b>Around now</b>'+wave(4,14)+'</div></div>'
-   +ans('It’s not a step back.','His sleep now runs in shorter cycles, like yours. More wake-ups for a few weeks is normal.'),
-   [(CLOCK,'Why sleep changes around 4 months')]),
- skill2('Can he drift off on his own?','A new skill you can start practicing.',[('feed-nurse.jpg','With your help','Rock, feed or hold to sleep'),('chair-1.jpg','A little less help','You stay close')])
- +rowscard([(CRIB,'Thinking about sleep training?','An option from 4–6 months, not a must.'),(BOTTLE,'What about night feeds?','Many babies still need them. Ask before dropping one.'),(ROLL,'He rolled onto his tummy!','Start him on his back. If he rolls both ways, let him be.'),(SUN,'His naps are next.','They may get more predictable soon.')])
+   +ans('It’s not a step back.','His sleep now runs in shorter cycles, like yours. More wake-ups for a few weeks is normal.')+'<p class="nt2" style="text-align:left;margin:8px 4px 0">Still about 12–16 hours a day, naps included.</p>',
+   [(CLOCK,'Why sleep changes around 4 months'),(SUN,'A day at 4 months')]),
+ skill2('Can he drift off on his own?','A new skill you can start practicing.',[('feed-nurse.jpg','With your help','Rock, feed or hold to sleep'),('chair-1.jpg','A little less help','You stay close')],hard('More wake-ups, or seems unwell?'))
+ +rowscard([(CRIB,'Thinking about sleep training?','An option from 4–6 months, not a must.'),(BOTTLE,'What about night feeds?','Many babies still need them. Ask before dropping one.'),(ROLL,'He rolled onto his tummy!','Start him on his back. If he rolls both ways, let him be.'),(CRIB,'Outgrowing the bassinet?','Move him to a crib once he can roll or push up.')])
  +heads('COMING UP · THREE NAPS','His days take shape.','Longer naps and a more predictable rhythm.','hu-crib.svg')
  +fyr('Next: Three naps'))
 
@@ -116,8 +117,9 @@ page4('sleep4_tn.html','6 months',['Changing sleep','Three naps','Two naps'],'Th
    +ans('A little more predictable.','His sleepy times start landing around the same times each day. Build a flexible routine around them.'),
    [(SUN,'How his day fits together')]),
  onerow(CLOCK,'Small nap. Big job.','The catnap is short, but it carries him to bedtime.')
- +skill('Wait, that’s all he slept?','Short naps happen. Here’s what to do.',[('nap.jpg','Short nap','Stay flexible'),('older-yawn.jpg','Late catnap','Bedtime may slide'),('older-overtired.jpg','Fighting naps','Try a quiet break')])
- +rowscard([(MOON,'And those nights?','Up soon after bedtime? What helps.'),(SHIELD,'Time to lower his mattress?','Lower it before he can sit up, and all the way before he stands.')])
+ +skill('Wait, that’s all he slept?','Short naps happen. Here’s what to do.',[('nap.jpg','Short nap','Stay flexible'),('older-yawn.jpg','Late catnap','Bedtime may slide'),('older-overtired.jpg','Fighting naps','Try a quiet break')],
+        ('Not every night goes to plan.','Fighting bedtime, or seems unwell?'))
+ +rowscard([(MOON,'And those nights?','Up soon after bedtime? What helps.'),(SHIELD,'His sleep space grows up.','Lower the mattress before he sits. His own room is fine after 6 months.')])
  +heads('COMING UP · TWO NAPS','One less nap to fit in.','More time awake, and a little more freedom.','hu-door.svg')
  +fyr('Next: Two naps'))
 
@@ -127,11 +129,11 @@ page4('sleep4_two.html','9 months',['Three naps','Two naps'],'Two naps',
  top4('TWO NAPS','One less nap<br>to fit in.','Longer stretches to play, and more freedom to get out together.',art4(STROLL,sun=True),
    picker('Is that last nap<br>getting tricky?',[('pickup.jpg','Fighting it'),('older-yawn.jpg','Late bedtime'),('standing.jpg','Up for longer')],0,
           'Fighting the nap.','He takes a long time to fall asleep for that third nap. Look for a pattern over a few days.'),
-   [(SWAP,'Making the switch to two naps')]),
+   [(SWAP,'Making the switch to two naps'),(SUN,'A day with two naps')]),
  '<div class="c5"><div class="hd5"><div><b>A little more room in his day.</b><small>A common two-nap rhythm. Adjust as needed.</small></div>'+CVg+'</div>'
  '<div class="nb3"><div><small>3 naps</small>'+blk(3)+'</div>'+svgi(NEXT,'" style="width:22px;height:22px;fill:none;stroke:#3d5a86;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round')+'<div><small>2 naps</small>'+blk(2)+'</div></div>'
  '<div class="gsx" style="margin-top:12px">'+''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in [('2½–3 hrs','Awake at a time'),('7–8 pm','Example bedtime'),('12–16 hrs','Total, with naps')])+'</div></div>'
- +section('Just when you had him figured out.',[(STAND,'Practicing his new tricks','Standing in the crib? Practice sitting down by day.'),(HEART,'Missing you','Separation can mean extra wake-ups for a while.'),(SUN,'Up before the sun','Keep the room dark and mornings calm.'),(BOLT,'Wide awake at 3 am','What helps with long night wakes.')])
+ +'<h2 class="s5">Just when you had him figured out.</h2>'+rowscard([(STAND,'Practicing his new tricks','Standing in the crib? Practice sitting down by day.'),(HEART,'Missing you','Separation can mean extra wake-ups for a while.'),(SUN,'Up before the sun','Keep the room dark and mornings calm.'),(BOLT,'Wide awake at 3 am','What helps, and how to share the nights.')],hard('Up early, or seems unwell?'))
  +heads('AFTER HIS FIRST BIRTHDAY','One nap? Not quite yet.','Most babies move to one nap sometime after 12 months.','hu-crib.svg')
  +fyr('After 12 months: One nap'))
 
