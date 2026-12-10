@@ -163,12 +163,12 @@ nb = (header('Newborn', '3 weeks') +
  '<div class="chart"><div class="big2"><span id="nbk">Asleep in 24 hours</span><b id="nbn">16 hrs</b></div>'
  f'<div class="trk one">{bars}</div><div class="ax"><span>12 am</span><span>12 pm</span><span>12 am</span></div></div></div>'
  f'<div class="an6" style="display:block"><b id="nbb">{NBS["his"][1]}</b><span id="nbs">{NBS["his"][2]}</span><a><i id="nbl" style="font-style:normal">{NBS["his"][3]}</i> {CV}</a></div></div>'
- + glance('What’s typical · Week 3', [('Total sleep', '16–17 hrs', 'Day and night'), ('Wake window', '45–60 min', 'Feed included'), ('Sleep stretches', '1–2 hrs', 'Then a feed')],
-          '<span>Early on, wake him to feed about every 3 hours by day, 4 at night.</span>') .replace('</p></div>', f'</p><div class="lk">When can I stop waking him? {CV}</div></div>') +
+ + glance('What’s typical · Week 3', [('Total sleep', '16–17 hrs', 'Day and night'), ('Wake window', '45–60 min', 'Feed included'), ('Each sleep', '1–2 hrs', 'Then a feed')],
+          '<span>Wake him to feed after 3 hours by day, 4 at night.</span>') .replace('</p></div>', f'</p><div class="lk">When can I stop waking him? {CV}</div></div>') +
  f'<div class="c5"><div class="hd5"><div><b>Asleep in your arms.<br>Wide awake in the bassinet.</b><small>A little trick for a gentler landing.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{S}sl-close.jpg" style="object-position:50% 55%"><span class="n">1</span><figcaption><b>Keep him close</b><span>Head &amp; bottom</span></figcaption></figure>'
- f'<figure><img src="{S}sl-bottom.jpg" style="object-position:50% 55%"><span class="n">2</span><figcaption><b>Bottom first</b><span>Then back &amp; head</span></figcaption></figure>'
- f'<figure><img src="{S}sl-chest.jpg" style="object-position:50% 50%"><span class="n">3</span><figcaption><b>Hand on chest</b><span>Let go slowly</span></figcaption></figure></div>'
+ f'<figure><img src="{S}sl-bottom.jpg" style="object-position:50% 55%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Bottom, then head</span></figcaption></figure>'
+ f'<figure><img src="{S}sl-chest.jpg" style="object-position:50% 50%"><span class="n">3</span><figcaption><b>Rest a hand</b><span>Then slowly let go</span></figcaption></figure></div>'
  + f'<div class="sfl"><span class="ib" style="background:#e6f5ec">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div>' + '</div>'
  '<div class="c5"><div class="hd5"><div><b>Goodness, he’s a noisy sleeper.</b><small>Not every grunt or wiggle means he’s awake.</small></div></div>'
  '<div class="sw2"><button class="on" data-k="still" onclick="nz(this.dataset.k)">Still asleep</button><button data-k="needs" onclick="nz(this.dataset.k)">Needs you</button></div>'
