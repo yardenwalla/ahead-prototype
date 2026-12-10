@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>
+@font-face{font-family:Figtree;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:500;src:url(fonts/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:800;src:url(fonts/figtree-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ece6df;font-family:Figtree,sans-serif;color:#2f2430;-webkit-font-smoothing:antialiased}
+#P{width:390px;margin:0 auto;background:#f7f4ee;padding:0 20px 28px;min-height:100vh}
+.apb{display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px}
+.logo{font-weight:800;font-size:27px;letter-spacing:-1px;color:#2b2732}.logo i{font-style:normal;color:#c08a5a}
+.av{width:40px;height:40px;border-radius:50%;background:#efe9e1;display:grid;place-items:center;font-weight:600;color:#3a3542}
+.aph{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;margin:6px 0 16px}
+.aph svg{width:20px;height:20px;fill:none;stroke:#302d3c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aph div{text-align:center}.aph b{display:block;font-size:19px;font-weight:700;color:#2b2732}.aph small{font-size:13.5px;color:#6d666d}
+.k{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#9b4766}
+h1{font-size:25px;line-height:1.18;letter-spacing:-.4px;margin:6px 0 6px;color:#2f2430}
+.lead{font-size:15px;color:#6d666d;line-height:1.4}
+.top{background:linear-gradient(160deg,#f9dde7,#fcebf0 60%,#fdf0ea);border-radius:24px;margin-top:16px;padding:10px 10px 14px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sw button{border:0;border-radius:14px;padding:10px 0;font:700 14.5px Figtree;color:#3c1f2e;background:rgba(255,255,255,.45);cursor:pointer}
+.sw button.on{background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.08)}
+.cy{padding:14px 6px 0}
+.cy .tm{display:flex;justify-content:space-between;font-size:12.5px;color:#7d6a72;margin-bottom:6px}
+.strip{display:flex;height:72px;border-radius:14px;overflow:hidden;background:#fff}
+.strip div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 3px;line-height:1.15;transition:flex-grow .6s cubic-bezier(.5,0,.2,1);flex:1 1 0;min-width:62px;overflow:hidden}
+.strip b{font-size:12.5px;font-weight:700;line-height:1.1}.strip span{font-size:11.5px;white-space:nowrap;margin-top:1px}
+.s1{background:#8f4a68;color:#fff}.s2{background:#f3c9d8;color:#3c1f2e}.s3{background:#b8708f;color:#fff}.s4{background:#fff;color:#3c1f2e}
+.dl{margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 12px 10px}
+.dl .lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#3c1f2e;margin-bottom:8px}.dl .lb span{color:#8f2f5a}
+.dt{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,#e3e2f3 0%,#fbf0d9 30%,#fdf3e1 60%,#f3dfe8 78%,#e3e2f3 100%)}
+.dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.dl .ax2{display:flex;justify-content:space-between;font-size:11.5px;color:#7d6a72;margin-top:5px}
+.st{margin-top:10px}
+.st{display:grid;grid-template-columns:1fr 1fr;margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 0}
+.st.one{grid-template-columns:1fr}.st div{text-align:center}.st div+div{border-left:1px solid #f1d6dd}
+.st b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.st span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}
+.cap{padding:14px 8px 2px}.cap b{display:block;font-size:17px;color:#2f2430}.cap span{display:block;font-size:14px;color:#7d6a72;margin-top:3px;line-height:1.4}
+.c5{background:#fff;border-radius:22px;padding:16px 16px 6px;margin-top:14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
+.c5 h2{font-size:19px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin-bottom:4px}
+.rw{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.rw+.rw{border-top:1px solid #f1ebe8}
+.ib{width:36px;height:36px;border-radius:50%;display:grid!important;place-items:center;flex:none;margin:0!important}
+.ib svg{width:19px;height:19px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rw b{display:block;font-size:15.5px;color:#2f2430}.rw span{display:block;font-size:13.5px;color:#7d6a72;margin-top:2px;line-height:1.4}
+.gk{background:#e9effb;border-radius:20px;padding:14px 16px;margin-top:14px}
+.gk small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#3d5a86}.gk b{display:block;font-size:17px;margin-top:4px;color:#25304a}.gk span{display:block;font-size:14px;color:#5d6478;margin-top:2px;line-height:1.4}
+.nf{text-align:center;font-size:12.5px;color:#8d8590;margin:14px 0 0}
+</style><style>
+.dd{padding:16px 8px 0}
+.dd .lb{display:flex;justify-content:space-between;align-items:baseline}
+.dd .lb small{font-size:12.5px;color:#7d6a72}
+.big{font-size:30px;font-weight:800;color:#8f2f5a;letter-spacing:-.5px;line-height:1}.big em{font-style:normal;font-size:15px;font-weight:600;color:#6d5a62;letter-spacing:0;margin-left:4px}
+.bar{position:relative;height:48px;border-radius:12px;background:#fff;margin-top:10px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;transition:left .6s cubic-bezier(.5,0,.2,1),width .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.bar i.a{background:#8f4a68}.bar i.b{background:#f0c3d3}.bar i.c{background:#b8708f}
+.ax3{display:flex;justify-content:space-between;font-size:12px;color:#7d6a72;margin-top:6px}
+.lg3{display:flex;gap:14px;font-size:12.5px;color:#6d5a62;margin-top:10px}.lg3 span{display:flex;align-items:center;gap:6px}.lg3 em{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style></head><body><section id="P"><div class="apb"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div><div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 1 week</small></div><span></span></div><div class="k">A DAY OF FEEDS · EXCLUSIVELY PUMPING</div><h1>Feed. Pump. Wash. Repeat.</h1><p class="lead">Feeding him is only part of the job.</p><div class="top"><div class="sw"><button class="on" data-k="a" onclick="go(this.dataset.k)">These first weeks</button><button data-k="b" onclick="go(this.dataset.k)">Around 2 months</button></div><div class="dd"><div class="lb"><div class="big"><span id="hv">7½ hours</span><em id="he">a day</em></div><small id="fn">10 bottles · 10 pumps</small></div><div class="bar"><i id="b0_0" class="a"></i><i id="b0_1" class="b"></i><i id="b1_0" class="a"></i><i id="b1_1" class="b"></i><i id="b2_0" class="a"></i><i id="b2_1" class="b"></i><i id="b3_0" class="a"></i><i id="b3_1" class="b"></i><i id="b4_0" class="a"></i><i id="b4_1" class="b"></i><i id="b5_0" class="a"></i><i id="b5_1" class="b"></i><i id="b6_0" class="a"></i><i id="b6_1" class="b"></i><i id="b7_0" class="a"></i><i id="b7_1" class="b"></i><i id="b8_0" class="a"></i><i id="b8_1" class="b"></i><i id="b9_0" class="a"></i><i id="b9_1" class="b"></i></div><div class="ax3"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span></div><div class="lg3"><span><em style="background:#8f4a68"></em>Bottle</span><span><em style="background:#f0c3d3"></em>Pump & wash</span></div></div><div class="cap"><b id="cb">Feels like all you do is feed? You’re right.</b><span id="cs">Every feed comes with a pump and a wash.</span></div></div><div class="c5"><h2>Him or the pump first?</h2><div class="rw"><span class="ib" style="background:#e6f5ec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Time to pump, but he’s still feeding?</b><span>Finish his feed first. A late pump is fine.</span></div></div><div class="rw"><span class="ib" style="background:#e7effc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 14.5a4 4 0 0 0 6 0M9.5 10h0M14.5 10h0"/></svg></span><div><b>Mid-pump and he’s crying?</b><span>Talk to him or offer a pacifier. Or pause, and finish once he’s settled.</span></div></div></div><div class="c5"><h2>A few ways to get time back.</h2><div class="rw"><span class="ib" style="background:#e6f5ec"><svg viewBox="0 0 24 24"><path d="M8 4h8v4H8zM7 8h10l-1 12H8z"/></svg></span><div><b>Get extra pump parts.</b><span>A clean set means no waiting for the last one to dry.</span></div></div><div class="rw"><span class="ib" style="background:#e7effc"><svg viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5h.01"/></svg></span><div><b>Keep him beside you.</b><span>His bassinet or play yard nearby. Your voice may settle him.</span></div></div><div class="rw"><span class="ib" style="background:#fff3dc"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15 14.5c3 0 5.5 1.5 5.5 4.5"/></svg></span><div><b>Split the jobs.</b><span>If someone else is around, they feed him while you pump.</span></div></div></div><div class="gk"><small>GOOD TO KNOW</small><b>Aim for regular, not perfect.</b><span>A late or interrupted pump now and then is fine. What counts is pumping regularly.</span></div><p class="nf">Examples, not schedules. Follow his cues.</p></section><script>const S={"a": {"f": [0.3, 2.7, 5, 7.4, 9.8, 12.3, 14.8, 17.3, 19.4, 21.6], "seg": [20, 25], "h": "7\u00bd hours", "he": "a day", "fn": "10 bottles \u00b7 10 pumps", "b": "Feels like all you do is feed? You\u2019re right.", "s": "Every feed comes with a pump and a wash."}, "b": {"f": [0.5, 3.5, 6.5, 9.5, 12.5, 15.5, 18.5, 21.5], "seg": [15, 25], "h": "5 hours", "he": "a day", "fn": "8 bottles \u00b7 8 pumps", "b": "A little room to breathe.", "s": "Longer gaps make it easier to get out."}},M=10,Q=2;
+function go(k){const d=S[k];document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ for(let i=0;i<M;i++){let t=d.f[i];let x=t===undefined?24:t;for(let j=0;j<Q;j++){const e=document.getElementById('b'+i+'_'+j);const w=d.seg[j]/60;
+   e.style.left=(x/24*100)+'%';e.style.width=(w/24*100)+'%';e.style.opacity=t===undefined?0:1;x+=w;}}
+ hv.textContent=d.h;he.textContent=d.he;fn.textContent=d.fn;cb.textContent=d.b;cs.textContent=d.s;}
+go(location.hash==='#b'?'b':'a');
+</script></body></html>

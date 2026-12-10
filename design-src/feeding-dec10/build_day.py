@@ -88,7 +88,7 @@ go(location.hash==='#b'?'b':'a');
 
 NURSE = {
  'a': dict(t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('Left for you', '70 min', 70)],
-           d=[1.5,4,6.5,9,11,14,16.5,19,20.5,22.5], n=[('10 feeds', 'in 24 hours'), ('5 hours', 'spent nursing')], b='Why it feels like a marathon.', s='10 feeds a day, about 5 hours of nursing.'),
+           d=[1.5,4,6.5,9,11,14,16.5,19,20.5,22.5], n=[('10 feeds', 'in 24 hours'), ('5 hours', 'spent nursing')], b='Feels like all you do is feed? You’re right.', s='An hour free, then again. Day and night.'),
  'b': dict(t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('Left for you', '2½ hours', 150)],
            d=[3,6.5,9,12,15,18,20,22.5], n=[('8 feeds', 'in 24 hours'), ('2 hours', 'spent nursing')], b='Now there’s room to breathe.', s='8 feeds a day, about 2 hours of nursing.'),
 }
@@ -100,7 +100,7 @@ open('day_nursing.html', 'w').write(page('A DAY OF FEEDS', 'Didn’t we just do 
 
 PUMP = {
  'a': dict(t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Bottle', '20 min', 20), ('Burp & settle', '30 min', 30), ('Pump & wash', '25 min', 25), ('Until next feed', '45 min', 45)],
-           n=[('7½ hours a day', '10 bottles, 10 pumps, and all the washing')], b='Why it feels like a marathon.', s='About 7½ hours a day, washing included.'),
+           n=[('7½ hours a day', '10 bottles, 10 pumps, and all the washing')], b='Feels like all you do is feed? You’re right.', s='A bottle, a pump, a wash. Day and night.'),
  'b': dict(t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Bottle', '15 min', 15), ('Burp & play', '20 min', 20), ('Pump & wash', '25 min', 25), ('Until next feed', '2 hours', 120)],
            n=[('About 5 hours a day', '7 bottles, 7 pumps, and the washing')], b='A little room to breathe.', s='About 5 hours a day. Easier to get out.'),
 }
