@@ -19,7 +19,7 @@
     day: 'v3:exday', cluster: 'v3:cluster', wake: 'v3:wake', challenges: 'v3:challenges', milk: 'v3:milk', bottles: 'v3:bottles',
     vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
     weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
-    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples',
+    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples', flnurse: 'v3:flnurse', flbottle: 'v3:flbottle',
     enough: 'v3:enough', store: 'v3:store', bottlekeep: 'v3:bottlekeep', size: 'v3:size', amount: 'v3:amount',
     feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:2', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
@@ -144,7 +144,7 @@
     exday: 'exday', cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
-    nipples: 'nip',
+    nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
     vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
@@ -301,6 +301,24 @@
       if (nurse()) q('ryb-done').textContent = unesc(F('If {s’s} done, let {o} be done. {S} {don’t|doesn’t} have to take the other side.'));
       w.querySelectorAll('[data-ryb]').forEach(b => { const i = +b.dataset.ryb; b.classList.toggle('x-on', i === st.k); b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
         b.setAttribute('aria-pressed', i === st.k); b.setAttribute('onclick', `__fv3Set(this,'k',${i})`); b.setAttribute('onkeydown', kb); }); } };
+  // How long feeds take: tap a tile to see what it means; it opens on his age (nursing) or on "Just right" (bottle).
+  // Nursing ages: first weeks under 6 weeks, 2–3 months up to 16 weeks, then 4 months+ (KidsHealth: 5–10 minutes a side once skilled).
+  const FL = {
+    fl_nurse: [['Long feeds are normal early on.', '{S’s} still learning, and your milk is still settling in.'],
+               ['Feeds start to speed up.', '{S’s} getting stronger and better at nursing.'],
+               ['Quick feeds can be full feeds.', 'Wet diapers and gains at {p} checkups tell you {s’s} getting enough.']],
+    fl_bottle: [['Gulping can mean a fast flow.', '{S} may cough, dribble or spit up more. Try a slower nipple.'],
+                ['Right where {s} should be.', 'Slow enough to notice {s’s} full, quick enough not to tire {o} out.'],
+                ['Long bottles can tire {o} out.', '{S} may use more energy than {s} {take|takes} in. Start with the nipple.']] };
+  const flNow = () => { const d = days(); return d < 42 ? 0 : d < 112 ? 1 : 2; };
+  ['fl_nurse', 'fl_bottle'].forEach(t => { CTRL[t] = {
+    init: (w, st) => { if (st.k == null) st.k = t === 'fl_nurse' ? flNow() : 1; },
+    apply: (w, st) => { const q = sl => w.querySelector(`[data-slot="${sl}"]`), T = FL[t][st.k];
+      q('fl-h').textContent = unesc(F(T[0])); q('fl-p').textContent = unesc(F(T[1]));
+      w.querySelectorAll('[data-fl]').forEach(b => { const i = +b.dataset.fl; b.classList.toggle('x-nw', i === st.k);
+        if (t === 'fl_nurse' && i === flNow()) b.querySelector('small').textContent = 'Now';
+        b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); b.setAttribute('aria-pressed', i === st.k);
+        b.setAttribute('onclick', `__fv3Set(this,'k',${i})`); b.setAttribute('onkeydown', kb); }); } }; });
   // Packing breast milk: about 1–1½ oz for each hour apart, in small bottles (one drawn per 2 hours).
   CTRL.pk = { init: (w, st) => { if (st.h == null) st.h = 1; },
     apply: (w, st) => { const H = [2, 4, 6, 8][st.h], q = s => w.querySelector(`[data-slot="${s}"]`);
