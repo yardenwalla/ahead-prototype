@@ -42,7 +42,7 @@ def build(fname, eyebrow, title, lead, S, tracks, h3, cards, gk=None):
       + f'<div class="h3">{h3}</div>' +
       f'<div class="sm" style="margin-left:{ml}px"><span style="left:25%">{SUN}</span><span style="left:75%">{MOON}</span></div>'
       f'<div class="ac{" one" if ml==6 else ""}">{trk}</div><div class="ax4" style="margin-left:{ml}px"><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span><span>6 am</span></div>'
-      f'<div class="tot"><b id="tb">{a["tot"][0]}</b><span>{a["tot"][1]}</span><small id="ts">{a["tot"][2]}</small></div>'
+      f'<div class="tot"><b id="tb">{a["tot"][0]}</b><span id="tl">{a["tot"][1]}</span><small id="ts">{a["tot"][2]}</small></div>'
       '<div class="dv"></div><div class="h3">Where does the time go?</div>'
       f'<div class="cy"><div class="tm"><span id="t0">{a["t"][0]}</span><span id="t1">{a["t"][1]}</span></div><div class="strip">{segs}</div></div>'
       +
@@ -62,12 +62,12 @@ go(location.hash==='#b'?'b':'a');
 day10 = [6.8, 9, 11.4, 13.8, 16, 18.3, 20.4, 22.6, 1.2, 3.8]
 day8 = [7, 10, 13, 16, 19, 22, 1.5, 4.3]
 NURSE = {
- 'a': dict(f=day10, tot=('About 1 hour', 'Your longest break, day or night', 'Then he’s hungry again.'),
+ 'a': dict(f=day10, tot=('8+ hours', 'Nursing, changing and settling, every day', 'A full workday, nights included. It’s not just you.'),
            t=['9 am · He starts nursing', '11 am · Next feed'], seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('Your break', '70 min', 70)]),
- 'b': dict(f=day8, tot=('About 2½ hours', 'Your longest break, day or night', 'He’s faster now, so your breaks grow.'),
+ 'b': dict(f=day8, tot=('About 4 hours', 'Nursing, changing and settling, every day', 'Still a lot. But your breaks are growing.'),
            t=['9 am · He starts nursing', 'Noon · Next feed'], seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('Your break', '2½ hours', 150)]),
 }
-build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not just how long feeds take. It’s how often they come around.', NURSE,
+build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'If it feels like feeding is your whole day, you’re not imagining it.', NURSE,
   [('f', '', '')], 'Milk, around the clock.',
   [('A few things nobody tells you.', [
      ('clock', 'The clock starts with the first sip.', 'Started at 9? Expect the next one near 11.'),
@@ -76,14 +76,14 @@ build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not j
   gk=('You don’t have to do it all.', 'Feeding is a lot right now. Let others take diapers, burps and dinner.'))
 
 PUMP = {
- 'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('About 45 min', 'Your longest break, day or night', 'Then it’s time for the next bottle.'),
+ 'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('12+ hours', 'Bottles, baby care, pumping and washing', 'Over half your day. It’s not just you.'),
            t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Bottle', '20 min', 20), ('Baby care', '30 min', 30), ('Pump & wash', '25 min', 25), ('Your break', '45 min', 45)],
            fn='Just 45 minutes until his next feed. And somewhere in there, you need to eat, too.'),
- 'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 1.5, 4.5], tot=('About 2 hours', 'Your longest break, day or night', 'Time to eat, rest or get out.'),
+ 'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 1.5, 4.5], tot=('About 7 hours', 'Bottles, baby care, pumping and washing', 'Still a lot. But your breaks are growing.'),
            t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Bottle', '15 min', 15), ('Baby care', '20 min', 20), ('Pump & wash', '25 min', 25), ('Your break', '2 hours', 120)],
            fn='Two hours until his next feed. Enough to eat, rest or get out.'),
 }
-build('day3_pumping.html', 'EXCLUSIVELY PUMPING', 'Feed. Pump. Wash. Repeat.', 'Even when he’s finished eating, your work might not be done.', PUMP,
+build('day3_pumping.html', 'EXCLUSIVELY PUMPING', 'Feed. Pump. Wash. Repeat.', 'If it feels like feeding is your whole day, you’re not imagining it.', PUMP,
   [('b', 'Bottles', ''), ('p', 'Pumps', 'p')], 'Bottles and pumps, around the clock.',
   [('A few ways to get time back.', [
      ('parts', 'Get extra pump parts.', 'A clean set means no waiting for the last one to dry.'),
