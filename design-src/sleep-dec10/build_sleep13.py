@@ -230,7 +230,7 @@ ln = (header('Longer nights', '7 weeks') +
  f'<p class="rn">{svg("<circle cx=\'12\' cy=\'12\' r=\'8.5\'/><path d=\'M12 7.5V12l3 2\'/>")}Same steps each night, even if the time changes.</p>'
  + hub('Fussy evenings, or up again already?') + '</div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to free those arms?</b><span>Stop swaddling once he tries to roll, so his arms are free to push up.</span></div><img src="{S}hu-sack.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
- f'<div class="nx5"><div><small>Next · around 4 months</small><b>Sleep matures</b><span>Nights may get a little bumpier as his sleep grows up.</span></div>{CV}</div>'
+ f'<div class="nx5"><div><small>Next · around 4 months</small><b>Sleep matures</b><span>Nights may get bumpier as his sleep grows up.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
  f'const LNS={json.dumps(LNS)},DN={json.dumps(DN)},SU={json.dumps(SU)},N0={N0},NS={NS};'
@@ -245,3 +245,43 @@ const h=location.hash.slice(1);if(LNS[h])gr(h);if(h==='early')su('early');
 </script></body></html>''')
 open('sleep13_ln.html', 'w').write(page + ln)
 print('ok')
+
+# ---------------- Sleep matures (4-month sleep regression): before vs around now, in the top card ----------------
+SM_BEFORE = [(20.1, 25.6), (26.0, 31.8)]
+SM_NOW = [(20.1, 22.0), (22.3, 24.1), (24.4, 26.2), (26.5, 28.6), (28.9, 31.8)]
+smt = lambda segs, cid: (f'<div class="trk one" id="{cid}">' + ''.join(
+    f'<i class="h" style="left:{lp(a+.06)};width:{lw(a, b-.12)}"></i>' for a, b in segs) + '</div>')
+SMS = {
+ 'before': ('1 wake-up', 'Long, settled stretches.', 'He drifted from one sleep cycle to the next without fully waking.'),
+ 'now': ('4 wake-ups', 'It’s his sleep growing up.', 'That 4-month sleep regression? He now wakes between sleep cycles, like you do.'),
+}
+INFO = "<circle cx='12' cy='12' r='8.5'/><path d='M12 11v5M12 8h.01'/>"
+TRAIN = "<path d='M5 7h14M5 12h14M5 17h14'/><circle cx='9' cy='7' r='1.8'/><circle cx='15' cy='12' r='1.8'/><circle cx='8' cy='17' r='1.8'/>"
+sm = (header('Sleep matures', '4 months') +
+ f'<div class="tp6" id="smh"><div class="tt"><div class="tx"><div class="k">SLEEP · SLEEP MATURES</div><h1>Wait… weren’t we sleeping better?</h1><p>His sleep is changing. You’re not doing anything wrong.</p></div>{scene("m3")}</div>'
+ '<div class="band"><div class="sw5">'
+ '<div data-k="before" onclick="smx(this.dataset.k)">Before</div><div class="on" data-k="now" onclick="smx(this.dataset.k)">Around now</div></div>'
+ '<div class="chart"><div class="big2"><span>His night <em style="font-style:normal;font-weight:500;color:#7a8399;font-size:12.5px">· example</em></span><b id="smn">4 wake-ups</b></div>'
+ + smt(SM_BEFORE, 'smb').replace('class="trk one"', 'class="trk one" style="display:none"') + smt(SM_NOW, 'smw') +
+ '<div class="ax"><span>8 pm · bedtime</span><span>2 am</span><span>8 am</span></div></div></div>'
+ f'<div class="an6" style="display:block"><b id="smbb">{SMS["now"][1]}</b><span id="smss">{SMS["now"][2]}</span><a>What’s changing at 4 months {CV}</a></div></div>'
+ + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '1¼–2½ hrs', ''), ('Naps', '3–4 a day', '')], '') +
+ f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}sm-up.jpg" style="object-position:50% 40%"><div><b>Up again. And again.</b><span class="lkt">What to do when he wakes</span></div>{CV}</div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>What if he could fall back asleep on his own?</b><small>A little practice, with a little less help from you.</small></div>{CV}</div>'
+ f'<div class="ph3"><figure><img src="{S}sm-wind.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Wind him down</b><span>Your usual routine</span></figcaption></figure>'
+ f'<figure><img src="{S}sm-drowsy.jpg" style="object-position:50% 45%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Drowsy but awake</span></figcaption></figure>'
+ f'<figure><img src="{S}sm-moment.jpg" style="object-position:50% 45%"><span class="n">3</span><figcaption><b>Give him time</b><span>Help if needed</span></figcaption></figure></div>'
+ f'<p class="rn">{svg(INFO)}Try it once a day, if you like. No need to get every sleep right.</p>'
+ f'<div class="sfl"><span class="ib" style="background:#ece9f7">{svg(TRAIN)}</span><div><b>Thinking about sleep training?</b><span>Your options and when to start.</span></div>{CV}</div></div>'
+ f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}sm-nap.jpg" style="object-position:50% 40%"><div><b>And those little naps?</b><span class="lkt">How to find his nap rhythm</span></div>{CV}</div>'
+ f'<div class="sfl" style="border-top:1px solid #eceff5"><img class="ph" src="{S}sm-evening.jpg" style="object-position:50% 35%"><div><b>Good news for your evenings.</b><span class="lkt">Why bedtime may move earlier</span></div>{CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Rolling changes the rules.</b><span>Start him on his back. If he rolls both ways, he can stay put.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
+ f'<div class="nx5"><div><small>Next · around 5–6 months</small><b>Three naps</b><span>A more predictable day may be ahead.</span></div>{CV}</div>'
+ + FOOT +
+ '<script>'
+ f'const SMS={json.dumps(SMS)};'
+ '''function smx(k){document.querySelectorAll('#smh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+ smb.style.display=k==='before'?'':'none';smw.style.display=k==='now'?'':'none';smn.textContent=SMS[k][0];smbb.textContent=SMS[k][1];smss.textContent=SMS[k][2];}
+if(location.hash==='#before')smx('before');
+</script></body></html>''')
+open('sleep13_sm.html', 'w').write(page + sm)
