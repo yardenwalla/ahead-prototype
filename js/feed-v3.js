@@ -301,6 +301,9 @@
       if (nurse()) q('ryb-done').textContent = unesc(F('If {s’s} done, let {o} be done. {S} {don’t|doesn’t} have to take the other side.'));
       w.querySelectorAll('[data-ryb]').forEach(b => { const i = +b.dataset.ryb; b.classList.toggle('x-on', i === st.k); b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
         b.setAttribute('aria-pressed', i === st.k); b.setAttribute('onclick', `__fv3Set(this,'k',${i})`); b.setAttribute('onkeydown', kb); }); } };
+  // How long feeds take (nursing): ring his age's tile and call it Now (first weeks under 6 weeks, 2–3 months up to 16 weeks, then 4 months+).
+  CTRL.fl_nurse = { init() {}, apply: (w) => { const d = days(), n = d < 42 ? 0 : d < 112 ? 1 : 2;
+      w.querySelectorAll('[data-fl]').forEach(t => { const on = +t.dataset.fl === n; t.classList.toggle('x-nw', on); if (on) t.querySelector('small').textContent = 'Now'; }); } };
   // Packing breast milk: about 1–1½ oz for each hour apart, in small bottles (one drawn per 2 hours).
   CTRL.pk = { init: (w, st) => { if (st.h == null) st.h = 1; },
     apply: (w, st) => { const H = [2, 4, 6, 8][st.h], q = s => w.querySelector(`[data-slot="${s}"]`);
