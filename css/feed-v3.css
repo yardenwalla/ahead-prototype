@@ -875,6 +875,13 @@
 #main .fv3-topup .x-tnote svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;margin-top:1px}
 #main .fv3-topup .x-r3 .x-chev{width:18px;height:18px;flex:none;align-self:center;fill:none;stroke:#a8a1a6;stroke-width:2;stroke-linecap:round}
 #main .fv3-topup .x-call{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #f0c9d6;border-radius:20px;padding:14px 16px;margin-top:16px}
+#main .fv3-topup .x-flw{gap:0!important}
+#main .fv3-topup .x-flw .x-op{display:grid;place-items:center;width:22px;margin:0 -8px;z-index:1;align-self:flex-start;margin-top:34px}
+#main .fv3-topup .x-flw .x-op svg{width:22px;height:22px;background:#fff;border-radius:50%;padding:3px;stroke:#8f2f5a;fill:none;stroke-width:2.4;stroke-linecap:round;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#main .fv3-topup .x-fl3{padding:6px 6px 10px!important}
+#main .fv3-topup .x-fl3 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px}
+#main .fv3-topup .x-fl3 b{margin-top:8px!important}
+#main .fv3-topup .x-fl3 b em{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#8f2f5a;color:#fff;font-size:11px;margin-right:5px;vertical-align:2px}
 #main .fv3-deck_feed .x-md3 .x-w{width:100%;height:30px;display:block;margin-bottom:8px}
 #main .fv3-deck_feed .x-md3 span{display:block;font-size:13.5px;color:#6f5a66;line-height:1.35;margin-top:2px}
 #main .fv3-deck_feed .x-feel .x-l2{display:block;margin-top:6px}
