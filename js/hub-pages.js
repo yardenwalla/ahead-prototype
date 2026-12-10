@@ -591,7 +591,7 @@
       ['solids', 'food', 'foods', 'puree', 'purees'], ['choking', 'gagging', 'gag', 'choke'], ['carseat', 'car'], ['bath', 'bathing', 'tub'], ['sick', 'ill', 'cold', 'germs']
     ].map(g => g.map(stem));
     // Two-word names read as one word, in the question and in the guides alike.
-    const PHRASE = [[/\bhigh chairs?\b/g, 'highchair'], [/\bcar seats?\b/g, 'carseat'], [/\beat(?:ing)? out\b/g, 'restaurant'], [/\bbug spray\b/g, 'repellent'], [/\bjet ?lag\b/g, 'jetlag'], [/\btime zones?\b/g, 'timezone'], [/\bsick days?\b/g, 'sickday sick']];
+    const PHRASE = [[/\b(?:stop(?:ping)?|quit(?:ting)?|giv(?:e|ing) up|end(?:ing)?) (?:breast ?feeding|breastfeed|nursing|pumping|the boob)\b/g, 'weaning'], [/\bhigh chairs?\b/g, 'highchair'], [/\bcar seats?\b/g, 'carseat'], [/\beat(?:ing)? out\b/g, 'restaurant'], [/\bbug spray\b/g, 'repellent'], [/\bjet ?lag\b/g, 'jetlag'], [/\btime zones?\b/g, 'timezone'], [/\bsick days?\b/g, 'sickday sick']];
     const phr = t => PHRASE.reduce((x, [re, to]) => x.replace(re, to), t);
     const expand = w => { const g = SYN.find(x => x.includes(w)); return g ? [w, ...g.filter(x => x !== w)] : [w]; };
     const words_ = t => phr(String(t).toLowerCase()).split(/[^a-z0-9]+/).filter(Boolean).map(stem);

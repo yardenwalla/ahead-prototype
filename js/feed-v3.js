@@ -500,6 +500,8 @@
   window.FV3 = { nbHome, mfHome, rfsHome, ffHome, mlHome, render, GO, subPage, PICK };
   // Search: Vitamin D & iron can be found by name (no row on the Milk feeds or Ready for solids main pages, by design)
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:vdi', 'Feeding', 'Vitamin D & iron drops', 'Who needs them, and from when', 8191, 0]); } catch (e) {}
+  // Search: weaning (nursing or pumping), found by name from any age; also opened from the Milk feeds hub, the one-bottle page and the pumping hub.
+  try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:wean', 'Feeding', 'Weaning', 'Stopping nursing or pumping, at your own pace', 8191, 0]); } catch (e) {}
   // Weaning: parked (Yarden, Dec 9) until it's in the brief. Pages exist (v3:wean) but nothing links to them yet.
 
   // Stage 0 of the Feeding guide: keep the app's page header (and the stage pills it adds), then the new page.
