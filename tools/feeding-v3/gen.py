@@ -481,8 +481,8 @@ SUBPAGES = [
     subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Warm it up': 'ready',
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Pick the right nipple.': 'nipples', 'Wash up after.': 'clean'}, raw=('h1',)),
     # Dec 9 (Yarden): topping up was a menu of 7 links. Now its own short path; the bottle routine stays on bhub9_combo.
-    *[subpage(f'topup_{i}', f'topup_{i}.html', marks=[('.ft3', {'data-tab': 'tuw:{i}'})], raw=('h1',), links={'Offer a small top-up.': 'bottledeck', 'Pump at bottle times.': 'pumpdeck',
-        'Making the bottle, nipples and washing\u00a0up': 'combobottles'}) for i in range(3)],
+    subpage('topup', 'topup.html', raw=('h1',), links={'Offer a small top-up.': 'bottledeck', 'Pump at bottle times.': 'pumpdeck',
+        'Making the bottle, nipples and washing\u00a0up': 'combobottles'}),
 ]
 
 # ---------------------------------------------------------------- Milk feeds (6 weeks to about 4 months)

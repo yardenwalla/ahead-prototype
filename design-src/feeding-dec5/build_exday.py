@@ -15,7 +15,7 @@ STATES = [
 ]
 TABS = ['These first weeks', 'In a month or two']
 ROWS = [('var(--t2)', DROP, 'His tummy is tiny.', 'It fills fast and empties fast, so small, frequent feeds suit it.'),
-        ('var(--t3)', CLOCK, 'Count from when a feed starts.', 'Fed from 9 to 9:40? “Every 3 hours” means noon, not&nbsp;12:40.'),
+        ('var(--t3)', CLOCK, 'Count from the start of a feed.', 'Counting from the end would stretch every gap, so he’d get fewer&nbsp;feeds.'),
         ('var(--t5)', UP, 'Some days, he wants more.', 'Growth spurts can bring a few extra-hungry days.')]
 CSS = '<style>.tb3{display:flex;gap:6px;margin:0 0 12px}.tb3 span{flex:1;text-align:center;padding:8px 4px;border-radius:999px;background:#f6eef2;font-size:13.5px;font-weight:650;color:#8f4a68}.tb3 span.on{background:#8f2f5a;color:#fff}</style>'
 for k, st in enumerate(STATES):
