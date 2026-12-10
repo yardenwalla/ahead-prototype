@@ -40,6 +40,7 @@ page += '''<style>
 .st .r b{text-align:right;color:#3d5a86}
 .ln .an6{min-height:78px;box-sizing:border-box}
 .hu5 img{width:46px!important;height:46px!important}
+.dsw button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-3px;margin-right:6px}.dnp{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:#fff6e6;transition:background .3s}.dnp.isn{background:linear-gradient(170deg,#2d416a,#425f8f)}.dnp>img{width:64px!important;height:64px!important;border-radius:50%!important;object-fit:cover!important;flex:none;padding:0!important;max-width:none!important}.dnp b{display:block;font-size:15.5px;color:#25304a}.dnp span{display:block;font-size:13.5px;color:#64708a;margin-top:2px;line-height:1.38}.dnp a{display:block;font-size:14px;font-weight:600;color:#3d5a86;margin-top:6px}.dnp.isn b{color:#fff}.dnp.isn span{color:#c9d6ee}.dnp.isn a{color:#f3d38a}
 .rowc{padding:4px 14px 6px!important}.rowc .sfl{border-top:0;margin-top:0;padding:10px 0}.rowc .ib{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;margin:0!important}.rowc .ib .ic{width:22px;height:22px}.rowc .sfl span.lkt{color:#3d5a86;font-weight:600;font-size:14px;margin-top:3px}.rowc .sfl>.ib{flex:0 0 44px!important}.rowc .sfl>img.ph{flex:0 0 56px!important;width:56px!important;height:56px!important;max-width:none!important;border-radius:50%!important;object-fit:cover!important;display:block!important;padding:0!important;background:none!important}.dnx>div{padding:14px 14px 16px}.dnx b{margin-top:6px}
 </style>'''
 
@@ -150,8 +151,8 @@ HIS = [(1, 3), (4, 6), (7, 9), (10, 12), (13, 15), (16, 18), (19, 21), (22, 24)]
 YOU = [1.5, 1.25, 0, 1.0, 0, 0.75, 0, 1.5]
 bars = ''.join(f'<i class="h" style="left:{pct(a+.06)};width:{pct(b-a-.12)}"></i>' for a, b in HIS)
 bars += ''.join(f'<i class="y" data-a="{a+.06}" data-b="{b-.06}" data-y="{y}" style="left:{pct(b-.06)};width:0"></i>' for (a, b), y in zip(HIS, YOU))
-NBS = {'his': ('16 hrs', 'Little sleeps, all around the clock.', 'Then he’s hungry again.'),
-       'you': ('6 hrs*', 'Turns out, you need to eat, too.', 'Feeds, meals, showers, bottles… *An example day.')}
+NBS = {'his': ('16 hrs', 'Little sleeps, all around the clock.', 'Then he’s hungry again.', 'Spot his sleepy signs'),
+       'you': ('6 hrs*', 'Turns out, you need to eat, too.', 'Feeds, meals, showers, bottles… *An example day.', 'Ways to get more rest')}
 NOISY = {'still': ('He’s still asleep. Really.', 'Twitches and grunts are common in active sleep.', A + 'bassinetnap.jpg'),
          'needs': ('Okay, now he needs you.', 'Eyes open, rooting, or crying that builds.', S + 'sl-needs.jpg')}
 nb = (header('Newborn', '3 weeks') +
@@ -161,16 +162,15 @@ nb = (header('Newborn', '3 weeks') +
  f'<div data-k="you" onclick="day(this.dataset.k)">{svg(I["cup"], "stroke:"+WARM)}Your day</div></div>'
  '<div class="chart"><div class="big2"><span>Asleep in 24 hours</span><b id="nbn">16 hrs</b></div>'
  f'<div class="trk one">{bars}</div><div class="ax"><span>12 am</span><span>12 pm</span><span>12 am</span></div></div></div>'
- f'<div class="an6"><div><b id="nbb">{NBS["his"][1]}</b><span id="nbs">{NBS["his"][2]}</span></div></div></div>'
+ f'<div class="an6" style="display:block"><b id="nbb">{NBS["his"][1]}</b><span id="nbs">{NBS["his"][2]}</span><a><i id="nbl" style="font-style:normal">{NBS["his"][3]}</i> {CV}</a></div></div>'
  + glance('What’s typical · Week 3', [('Total sleep', '16–17 hrs', 'Day and night'), ('Wake window', '45–60 min', 'Feed included'), ('Each sleep', '1–2 hrs', 'Then a feed')],
           '<span>Wake him to feed after 3 hrs by day, 4 at night.</span>') .replace('</p></div>', f'</p><div class="lk">When can I stop waking him? {CV}</div></div>') +
- f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}sl-yawn.jpg" style="object-position:50% 35%"><div><b>Just like that, he’s tired again.</b><span class="lkt">Spot his sleepy signs</span></div>{CV}</div></div>'
  f'<div class="c5"><div class="hd5"><div><b>Asleep in your arms.<br>Wide awake in the bassinet.</b><small>A little trick for a gentler landing.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{S}sl-close.jpg" style="object-position:50% 55%"><span class="n">1</span><figcaption><b>Keep him close</b><span>Head &amp; bottom</span></figcaption></figure>'
  f'<figure><img src="{S}sl-bottom.jpg" style="object-position:50% 55%"><span class="n">2</span><figcaption><b>Bottom first</b><span>Then back &amp; head</span></figcaption></figure>'
  f'<figure><img src="{S}sl-chest.jpg" style="object-position:50% 50%"><span class="n">3</span><figcaption><b>Hand on chest</b><span>Let go slowly</span></figcaption></figure></div>'
  + f'<div class="sfl"><span class="ib" style="background:#e6f5ec">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div>' + '</div>'
- '<div class="c5"><div class="hd5"><div><b>Goodness, he’s a noisy sleeper.</b><small>Just when you thought he was asleep! Not every grunt or wiggle means he’s awake.</small></div></div>'
+ '<div class="c5"><div class="hd5"><div><b>Goodness, he’s a noisy sleeper.</b><small>Not every grunt means he’s awake.</small></div></div>'
  '<div class="sw2"><button class="on" data-k="still" onclick="nz(this.dataset.k)">Still asleep</button><button data-k="needs" onclick="nz(this.dataset.k)">Needs you</button></div>'
  f'<div class="nzr"><img id="nzi" src="{NOISY["still"][2]}" style="object-position:50% 45%"><div><b id="nzb">{NOISY["still"][0]}</b><span id="nzs">{NOISY["still"][1]}</span></div></div>'
  + hub('Only sleeps on you, or won’t settle?') + '</div>'
@@ -185,12 +185,14 @@ const P=h=>h/24*100+'%';
 function day(k){document.querySelectorAll('#nbh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));nbh.classList.toggle('is-you',k==='you');
  document.querySelectorAll('.trk.one i.y').forEach((e,i)=>{const y=+e.dataset.y,b=+e.dataset.b;e.style.transitionDelay=(k==='you'?i*0.08:0)+'s';
   if(k==='you'){e.style.left=P(b-y);e.style.width=y?P(y-.06):'0%'}else{e.style.left=P(b);e.style.width='0%'}});
- nbn.textContent=NBS[k][0];nbb.textContent=NBS[k][1];nbs.textContent=NBS[k][2];}
+ nbn.textContent=NBS[k][0];nbb.textContent=NBS[k][1];nbs.textContent=NBS[k][2];nbl.textContent=NBS[k][3];}
 if(location.hash==='#you')day('you');if(location.hash==='#needs')nz('needs');
 </script></body></html>''')
 open('sleep13_nb.html', 'w').write(page + nb)
 
 SUNI=svg(I['sun']).replace('class="ic"','')
+DN={'day':(S+'ln-playmate.jpg','Bright and chatty.','Hello, little playmate! More smiles and play.','See how his awake time grows'),
+    'night':(S+'sl-night.jpg','Quiet and boring.','Dim lights, few words, straight back to sleep.','Keep night wake-ups sleepy')}
 MOONI=svg(I['moon']).replace('class="ic"','')
 # ---------------- Longer nights: the longest stretch grows, in the top card ----------------
 N0, NS = 20, 12
@@ -215,15 +217,13 @@ ln = (header('Longer nights', '7 weeks') +
  f'<div class="trk one">{segs}</div><div class="ax"><span>8 pm · bedtime</span><span>2 am</span><span>8 am</span></div></div></div>'
  '<div class="an6" style="display:block"><b id="lnb">The first stretch is often the longest.</b><span id="lns">Tempted to enjoy the quiet? Going to bed when he does might get you more sleep, too.</span>'
  f'<a>When will he sleep through the night? {CV}</a></div></div>'
- + glance('What’s typical · 7 weeks', [('Total sleep', '14–17 hrs', 'Naps + night'), ('Wake window', '1–1½ hrs', 'Between sleeps'), ('A “full night”', '5–6 hrs', '')], '<span>Over 24 hours · Every baby varies</span>') +
+ + glance('What’s typical · 7 weeks', [('Total sleep', '14–17 hrs', 'Naps + night'), ('Wake window', '1–1½ hrs', 'Between sleeps'), ('A “full night”', '5–6 hrs', '')], '') +
  # day and night
- f'<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>His little body clock is taking shape. Here’s how to help.</small></div>{CV}</div>'
- f'<div class="dnx"><div class="d"><small>{SUNI}Day</small><b>Bright and chatty</b><span>Daylight, chats and play</span></div>'
- f'<div class="n"><small>{MOONI}Night</small><b>Quiet and boring</b><span>Dim, quiet, back to sleep</span></div></div></div>'
- # playmate
- f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}ln-playmate.jpg" style="object-position:40% 50%"><div><b>Hello, little playmate.</b><span class="lkt">See how his awake time grows</span></div>{CV}</div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>Help his body clock along.</small></div>{CV}</div>'
+ f'<div class="sw2 dsw"><button class="on" data-k="day" onclick="dn(this.dataset.k)">{SUNI}Day</button><button data-k="night" onclick="dn(this.dataset.k)">{MOONI}Night</button></div>'
+ f'<div class="dnp" id="dnp"><img id="dni" src="{DN["day"][0]}"><div><b id="dnb">{DN["day"][1]}</b><span id="dns">{DN["day"][2]}</span><a id="dnl">{DN["day"][3]}</a></div></div></div>'
  # ritual + hub
- f'<div class="c5"><div class="hd5"><div><b>But bedtime can have a little rhythm.</b><small>A few familiar steps help him know nighttime sleep is coming.</small></div>{CV}</div>'
+ f'<div class="c5"><div class="hd5"><div><b>But bedtime can have a little rhythm.</b><small>A few steps tell him night is coming.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{S}sl-bed-pajamas.jpg" style="object-position:50% 40%"><span class="n">1</span><figcaption><b>Pajamas</b><span>Lights low</span></figcaption></figure>'
  f'<figure><img src="{S}sl-bed-feed.jpg" style="object-position:50% 40%"><span class="n">2</span><figcaption><b>A calm feed</b><span>Keep it calm</span></figcaption></figure>'
  f'<figure><img src="{S}sl-bed-crib.jpg" style="object-position:50% 40%"><span class="n">3</span><figcaption><b>Song &amp; bed</b><span>Drowsy, not asleep</span></figcaption></figure></div>'
@@ -233,8 +233,9 @@ ln = (header('Longer nights', '7 weeks') +
  f'<div class="nx5"><div><small>Next · around 4 months</small><b>Changing sleep</b><span>Your evenings may be coming back.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
- f'const LNS={json.dumps(LNS)},SU={json.dumps(SU)},N0={N0},NS={NS};'
+ f'const LNS={json.dumps(LNS)},DN={json.dumps(DN)},SU={json.dumps(SU)},N0={N0},NS={NS};'
  '''const Lp=h=>(h-N0)/NS*100+'%',Lw=(a,b)=>Math.max(0,b-a)/NS*100+'%';
+function dn(k){document.querySelectorAll('.dsw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));dnp.classList.toggle('isn',k==='night');dni.src=DN[k][0];dnb.textContent=DN[k][1];dns.textContent=DN[k][2];dnl.textContent=DN[k][3];}
 function gr(k){const d=LNS[k];document.querySelectorAll('#lnh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
  d.seg.forEach(([a,b],i)=>{const e=document.getElementById('s'+i);e.style.left=Lp(a+.06);e.style.width=Lw(a,b-.12)});
  lnn.textContent=d.n;lnb.textContent=d.b;lns.textContent=d.s;}
