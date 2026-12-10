@@ -1,0 +1,219 @@
+# Sleep v11 (Dec 10): Newborn condensed to Feeding's shape + Longer nights, both on Feeding · Newborn's components.
+# Shape of every Sleep stage (same as Feeding): top card with one interaction → "is he sleeping enough?" glance tiles
+# → one skill card with photos (+ the hard-moments row) → one more card only if it earns its place → help/heads up + rows → next.
+import json
+from sleep_common import page, svg, CV
+
+page += '''<style>
+.ib{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;margin:0}
+.ib .ic{width:22px;height:22px;stroke:#5677a6;stroke-width:1.7}
+.pr .ib{background:#fff}
+.gs b{color:#3d5a86}
+.gn a,.gn b{font-weight:600}.gn a{color:#3d5a86}
+.gn{display:flex;justify-content:space-between;align-items:center}
+.nzr{display:flex;gap:12px;align-items:center;margin-top:12px}
+.nzr img{width:128px;height:96px;object-fit:cover;border-radius:14px;flex:none}
+.nzr b{display:block;font-size:15.5px;color:#25304a;line-height:1.25}.nzr span{display:block;font-size:13.5px;color:#64708a;margin-top:3px;line-height:1.38}
+.rr b small{display:block;font-size:13px;font-weight:400;color:#64708a;margin-top:1px}
+.dn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dn2>div{border-radius:16px;padding:8px 8px 10px}
+.dn2 img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:11px;display:block}
+.dn2 small{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;margin:0 2px 6px}
+.dn2 small svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dn2 b{display:block;font-size:14.5px;color:#25304a;margin:8px 2px 1px}.dn2 span{display:block;font-size:12.5px;color:#64708a;margin:0 2px;line-height:1.35}
+.nt{position:absolute;top:-17px;font-size:11px;color:#64708a;white-space:nowrap;transform:translateX(-50%)}
+.ln .trk{margin-top:4px}
+.ln .you i.y{transition:left .9s cubic-bezier(.5,0,.2,1),width .9s cubic-bezier(.5,0,.2,1)}
+.ln .bed{position:absolute;top:-4px;bottom:-4px;width:2px;background:#25304a;border-radius:2px;transition:left .9s cubic-bezier(.5,0,.2,1)}
+.tp6 .sw5{grid-template-columns:1fr 1fr;margin:0 0 10px}
+.tp6 .sw5 div{cursor:pointer}
+.tc .hd5 b{white-space:nowrap}
+.tcr{display:flex;gap:12px;align-items:center;margin-top:2px}.tcr>div{flex:1}
+.tcr small{display:block;font-size:13.5px;color:#64708a;line-height:1.4}
+.tcr img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none}
+.st{background:#f2f5fb;border-radius:16px;padding:12px 14px;margin-top:12px}
+.st .h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:#64708a;margin-bottom:8px}
+.st .r{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:10px;padding:5px 0;font-size:13.5px;color:#25304a}
+.st .r i{display:block;height:12px;border-radius:6px;background:#e1e8f3;position:relative;overflow:hidden}
+.st .r i u{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#a9bde0}
+.st .r.now i u{background:#5677a6}.st .r.now{font-weight:700}
+.st .r b{text-align:right;color:#3d5a86}
+.ln .an6{min-height:78px;box-sizing:border-box}
+.hu5 img{width:46px!important;height:46px!important}
+</style>'''
+
+# icons (outline, 24 grid)
+CRIB='<path d="M4 6v14M20 6v14M4 9h16M4 17h16M8 9v8M12 9v8M16 9v8"/>'
+I = dict(
+ heart='<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ eye='<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+ wrap='<path d="M8.5 5.5a3.5 3.5 0 0 1 7 0M6 9c0-1.7 2.7-3 6-3s6 1.3 6 3l-1 9a3 3 0 0 1-3 2.6h-4A3 3 0 0 1 7 18z"/><path d="M7 11l10 4"/>',
+ sun='<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+ moon='<path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>',
+ people='<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15 14.5c3 0 5.5 1.5 5.5 4.5"/>',
+ cup='<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.3 1 2.5M11.5 3.5c0 1.2 1 1.3 1 2.5"/>',
+)
+S = '../../assets/sleep_new/'
+A = '../../assets/sleep/'
+pct = lambda h, span=24, start=0: f'{(h-start)/span*100:.3f}%'
+
+def scene(mid):
+    return ('<svg class="sn" viewBox="0 0 120 110"><defs><mask id="' + mid + '"><rect width="120" height="110" fill="#fff"/><circle cx="84" cy="50" r="27" fill="#000"/></mask></defs>'
+            '<ellipse cx="30" cy="18" rx="22" ry="7" fill="#f6f8ff"/>'
+            '<path d="M104 18v8M100 22h8M22 46v6M19 49h6M112 60v4M110 62h4" stroke="#e6b768" stroke-width="3" stroke-linecap="round"/>'
+            '<circle cx="70" cy="62" r="30" fill="#eec57c" mask="url(#' + mid + ')"/>'
+            '<path d="M6 92 Q 60 78 120 64 V110 H6z" fill="#c9d7ef"/></svg>')
+
+def header(stage, age):
+    pills = ''.join(f'<span class="{"on" if s == stage else ""}">{s}</span>' for s in ['Newborn', 'Longer nights', 'Changing sleep'])
+    return ('<body><div><section class="ph" id="P">'
+            '<div class="apb"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>'
+            f'<div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Sleep</b><small>Leo · {age}</small></div><span></span></div>'
+            f'<div class="pl3">{pills}</div>')
+
+FOOT = ('<p class="nf5">Ages are typical. Every baby moves at their own pace.</p>'
+        '<div class="nav"><div><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H6V10M9 20v-7h6v7"/></svg>Home</div><div class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5Z"/></svg>Guides</div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></svg>Memories</div></div>'
+        '</section></div>')
+
+def glance(sub, tiles, note):
+    t = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in tiles)
+    return (f'<div class="c5"><div class="hd5"><div><b>But is he sleeping enough?</b><small>{sub}</small></div>{CV}</div>'
+            f'<div class="gs">{t}</div><p class="gn">{note}</p></div>')
+
+def hub(sub):
+    return f'<div class="pr"><span class="ib">{svg(I["heart"])}</span><div><b>Not every night goes to plan.</b><span>{sub}</span></div>{CV}</div>'
+
+def rows(items):
+    tints = ['#e6f5ec', '#e7effc', '#fff3dc', '#fdeee6', '#fdeef2']
+    r = ''.join(f'<div class="rr"><span class="ib" style="background:{tints[i % 5]}">{svg(I[ic])}</span><b>{t}</b>{CV}</div>' for i, (ic, t) in enumerate(items))
+    return f'<div class="c5" style="padding:6px 14px">{r}</div>'
+
+
+# ---- v13 overrides ----
+page += '''<style>
+.pr .ib{background:#dde7fa}
+.hu5 img{width:78px!important;height:78px!important}
+.sw5 .ic{width:19px;height:19px}
+.big2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.big2 span{font-size:14px;font-weight:600;color:#25304a}
+.big2 b{font-size:24px;font-weight:800;color:#3d5a86;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.trk.one{height:26px;border-radius:8px}
+.trk.one i{transition:left .8s cubic-bezier(.5,0,.2,1),width .8s cubic-bezier(.5,0,.2,1),background-color .5s}
+.trk.one i.h{background:#a9bde0}
+.is-you .trk.one i.h{background:#dde5f2}
+.trk.one i.y{background:#5677a6}
+.trk.one i.lng{background:#5677a6}
+.mini{background:#f2f5fb;border-radius:16px;padding:10px 12px 12px;margin-top:12px}
+.mini .sw2{margin:0 0 10px;background:#e6edf8}
+.mini .lb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#25304a;margin:8px 0 5px}
+.mini .lb b{color:#3d5a86}
+.mini .ax{margin-top:4px}
+.ans2 b{display:block;font-size:15.5px;color:#25304a;margin-top:10px}.ans2 span{display:block;font-size:13.5px;color:#64708a;margin-top:2px}
+</style>'''
+WARM, NIGHT = '#e39a3a', '#5677a6'
+I['lamp'] = '<path d="M8 3h8l3 8H5zM12 11v7M8 21h8"/>'
+
+# ---------------- Newborn: one bar, a switch between his day and yours ----------------
+HIS = [(1, 3), (4, 6), (7, 9), (10, 12), (13, 15), (16, 18), (19, 21), (22, 24)]
+YOU = [1.5, 1.25, 0, 1.0, 0, 0.75, 0, 1.5]
+bars = ''.join(f'<i class="h" style="left:{pct(a+.06)};width:{pct(b-a-.12)}"></i>' for a, b in HIS)
+bars += ''.join(f'<i class="y" data-a="{a+.06}" data-b="{b-.06}" data-y="{y}" style="left:{pct(b-.06)};width:0"></i>' for (a, b), y in zip(HIS, YOU))
+NBS = {'his': ('16 hrs', 'He sleeps 16 hours a day.', 'Little sleeps, all around the clock.'),
+       'you': ('6 hrs*', 'Turns out, you need to eat, too.', 'Feeds, meals, showers, bottles… *An example day.')}
+NOISY = {'still': ('He’s still asleep. Really.', 'Twitches, grunts, funny faces. He may settle on his own.', S + 'nb-still-sleeping.jpg'),
+         'needs': ('Okay, now he needs you.', 'Eyes open, rooting, or crying that builds.', S + 'nb-needs-you.jpg')}
+nb = (header('Newborn', '3 weeks') +
+ f'<div class="tp6" id="nbh"><div class="tt"><div class="tx"><div class="k">SLEEP · NEWBORN</div><h1>“Sleep when the baby sleeps,” they said.</h1><p>Great in theory. Trickier in real life.</p></div>{scene("m1")}</div>'
+ '<div class="band"><div class="sw5">'
+ f'<div class="on" data-k="his" onclick="day(this.dataset.k)">{svg(I["moon"], "stroke:"+NIGHT)}His day</div>'
+ f'<div data-k="you" onclick="day(this.dataset.k)">{svg(I["cup"], "stroke:"+WARM)}Your day</div></div>'
+ '<div class="chart"><div class="big2"><span>Asleep in 24 hours</span><b id="nbn">16 hrs</b></div>'
+ f'<div class="trk one">{bars}</div><div class="ax"><span>12 am</span><span>12 pm</span><span>12 am</span></div></div></div>'
+ f'<div class="an6"><div><b id="nbb">{NBS["his"][1]}</b><span id="nbs">{NBS["his"][2]}</span></div></div></div>'
+ + glance('What’s typical · Week 3', [('16–17', 'Hours a day'), ('1–2', 'Hours at a go'), ('3 hrs', 'Wake to feed')],
+          f'<a>When can I stop waking him?</a>{CV}') +
+ '<div class="c5 tc"><div class="hd5"><div><b>Just like that, he’s tired again.</b></div></div><div class="tcr"><div><small>A feed and a diaper change can be all the awake time he needs.</small>'
+ f'<div class="lk" style="justify-content:flex-start;gap:4px">Spot his sleepy signs <span>›</span></div></div><img src="{A}yawn.jpg" style="object-position:50% 35%"></div></div>'
+ '<div class="c5"><div class="hd5"><div><b>Goodness, he’s a noisy sleeper.</b><small>Not every grunt or wiggle means he’s awake.</small></div></div>'
+ '<div class="sw2"><button class="on" data-k="still" onclick="nz(this.dataset.k)">Still asleep</button><button data-k="needs" onclick="nz(this.dataset.k)">Needs you</button></div>'
+ f'<div class="nzr"><img id="nzi" src="{NOISY["still"][2]}" style="object-position:50% 45%"><div><b id="nzb">{NOISY["still"][0]}</b><span id="nzs">{NOISY["still"][1]}</span></div></div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>Asleep in your arms.<br>Wide awake in the bassinet.</b><small>A little trick for a gentler landing.</small></div>{CV}</div>'
+ f'<div class="ph3"><figure><img src="{S}nb-floppy-arms.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Keep him close</b><span>Head &amp; bottom</span></figcaption></figure>'
+ f'<figure><img src="{S}nb-bottom-first.jpg" style="object-position:40% 60%"><span class="n">2</span><figcaption><b>Bottom first</b><span>Then back &amp; head</span></figcaption></figure>'
+ f'<figure><img src="{S}nb-hand-chest.jpg" style="object-position:50% 55%"><span class="n">3</span><figcaption><b>Hand on chest</b><span>Let go slowly</span></figcaption></figure></div>'
+ + hub('Only naps on you, or up again?') + '</div>'
+ f'<div class="c5"><div class="sf"><span class="ib" style="background:#e7effc">{svg(CRIB)}</span><div><b>A safe little spot to sleep.</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div></div>'
+ '<h2 class="s5">Now, let’s get you some rest.</h2>'
+ f'<div class="hu5"><div><small>HAPPENING NOW · THESE FIRST WEEKS</small><b>Make his next stretch yours, too.</b><span>Take turns, say yes to help, and check in on you.</span></div><img src="{S}hu-moon.svg">{CV}</div>'
+ f'<div class="nx5"><div><small>Next · around 6–8 weeks</small><b>Longer nights are ahead.</b><span>Little by little, sleep starts to stretch.</span></div>{CV}</div>'
+ + FOOT +
+ '<script>'
+ f'const NZ={json.dumps(NOISY)},NBS={json.dumps(NBS)};'
+ '''function nz(k){document.querySelectorAll('.sw2 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));nzi.src=NZ[k][2];nzb.textContent=NZ[k][0];nzs.textContent=NZ[k][1];}
+const P=h=>h/24*100+'%';
+function day(k){document.querySelectorAll('#nbh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));nbh.classList.toggle('is-you',k==='you');
+ document.querySelectorAll('.trk.one i.y').forEach((e,i)=>{const y=+e.dataset.y,b=+e.dataset.b;e.style.transitionDelay=(k==='you'?i*0.08:0)+'s';
+  if(k==='you'){e.style.left=P(b-y);e.style.width=y?P(y-.06):'0%'}else{e.style.left=P(b);e.style.width='0%'}});
+ nbn.textContent=NBS[k][0];nbb.textContent=NBS[k][1];nbs.textContent=NBS[k][2];}
+if(location.hash==='#you')day('you');if(location.hash==='#needs')nz('needs');
+</script></body></html>''')
+open('sleep13_nb.html', 'w').write(page + nb)
+
+# ---------------- Longer nights: the longest stretch grows, in the top card ----------------
+N0, NS = 19, 12
+lp = lambda h: pct(h, NS, N0)
+lw = lambda a, b: pct(b - a + N0, NS, N0)
+# Example nights, 7 pm–7 am. Each state has the same three slots so the bars can grow into each other.
+LNS = {
+ 'now': dict(n='4 hrs', b='Hello, four hours.', s='It often comes first, right after bedtime.', seg=[(20, 24), (24.5, 27.5), (28, 31)]),
+ 'mid': dict(n='5½ hrs', b='Then five or six in a row.', s='For many babies by 3–4 months.', seg=[(20, 25.5), (26, 28.5), (29, 31)]),
+ 'six': dict(n='8 hrs', b='A full night, for many.', s='Some still wake for a feed. That’s normal.', seg=[(20, 28), (28.4, 31), (31, 31)]),
+}
+segs = ''.join(f'<i class="{"lng" if i == 0 else "h"}" id="s{i}" style="left:{lp(a+.06)};width:{lw(a, max(a, b-.12))}"></i>' for i, (a, b) in enumerate(LNS['now']['seg']))
+# Stay up vs bed (his first stretch 8 pm–12 am; your share of it)
+SU = {'up': ('45 min', 'You catch 45 minutes of it.', (23.25, 24)), 'early': ('3½ hrs', 'You catch 3½ hours of it.', (20.5, 24))}
+ln = (header('Longer nights', '7 weeks') +
+ f'<div class="tp6" id="lnh"><div class="tt"><div class="tx"><div class="k">SLEEP · LONGER NIGHTS</div><h1>Wait… was that<br>four hours?!</h1><p>Little sleeps are finally stretching.</p></div>{scene("m2")}</div>'
+ '<div class="band"><div class="sw5" style="grid-template-columns:repeat(3,minmax(0,1fr))">'
+ '<div class="on" data-k="now" onclick="gr(this.dataset.k)">Now</div><div data-k="mid" onclick="gr(this.dataset.k)">3–4 months</div><div data-k="six" onclick="gr(this.dataset.k)">6 months+</div></div>'
+ '<div class="chart"><div class="big2"><span>His longest stretch</span><b id="lnn">4 hrs</b></div>'
+ f'<div class="trk one">{segs}</div><div class="ax"><span>7 pm</span><span>1 am</span><span>7 am</span></div></div></div>'
+ '<div class="an6" style="display:block"><b id="lnb">Hello, four hours.</b><span id="lns">It often comes first, right after bedtime.</span>'
+ f'<a>What does “sleeping through” mean? {CV}</a></div></div>'
+ + glance('What’s typical · 7 weeks', [('14–17', 'Hours a day'), ('1–1½', 'Hours awake'), ('Back', 'Every sleep')], '<span>Over 24 hours · Every baby varies</span>') +
+ # tempted to stay up: the stay-up switch, small
+ f'<div class="c5"><div class="hd5"><div><b>Staying up to enjoy the quiet?</b><small>Understandable. His first stretch is your best one, too.</small></div></div>'
+ '<div class="mini"><div class="sw2"><button class="on" data-k="up" onclick="su(this.dataset.k)">Stay up till 11</button><button data-k="early" onclick="su(this.dataset.k)">Bed when he goes</button></div>'
+ f'<div class="lb">His first stretch<b>4 hrs</b></div><div class="trk one"><i class="h" style="left:{lp(20.06)};width:{lw(20,23.88)}"></i></div>'
+ f'<div class="lb">Yours<b id="sun">45 min</b></div><div class="trk one"><i class="y" id="suy" style="left:{lp(23.25)};width:{lw(23.25,23.94)}"></i></div>'
+ '<div class="ax"><span>7 pm</span><span>1 am</span><span>7 am</span></div></div>'
+ '<div class="ans2"><b id="sub">You catch 45 minutes of it.</b></div></div>'
+ # day and night
+ '<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>Help him tell them apart.</small></div></div>'
+ f'<div class="dn2"><div style="background:#fff6e6"><small style="color:#9a6a1f">{svg(I["sun"]).replace(chr(99)+"lass=\"ic\"","")}Day</small><img src="{A}hero-1.jpg" style="object-position:50% 30%"><b>Bright and chatty</b><span>Daylight, talking, play</span></div>'
+ f'<div style="background:#eaf0fb"><small style="color:#4f6a94">{svg(I["moon"]).replace(chr(99)+"lass=\"ic\"","")}Night</small><img src="{A}nightfeed.jpg" style="object-position:50% 40%"><b>Quiet and boring</b><span>Dim, quiet, back down</span></div></div></div>'
+ # playmate
+ '<div class="c5 tc"><div class="hd5"><div><b>Hello, little playmate.</b></div></div><div class="tcr"><div><small>More smiles, chats and play. Naps are still on his terms, though.</small>'
+ f'<div class="lk" style="justify-content:flex-start;gap:4px">See how his awake time grows <span>›</span></div></div><img src="{S}ln-playmate.jpg" style="object-position:40% 50%"></div></div>'
+ # ritual + hub
+ f'<div class="c5"><div class="hd5"><div><b>Time for a little goodnight ritual.</b><small>Now that he knows night, a few steps help him know it’s coming.</small></div>{CV}</div>'
+ f'<div class="ph3"><figure><img src="{A}pajamas.jpg" style="object-position:50% 40%"><span class="n">1</span><figcaption><b>Pajamas</b><span>Lights low</span></figcaption></figure>'
+ f'<figure><img src="{A}feed.jpg" style="object-position:50% 40%"><span class="n">2</span><figcaption><b>A calm feed</b><span>No playing</span></figcaption></figure>'
+ f'<figure><img src="{A}nap.jpg" style="object-position:50% 40%"><span class="n">3</span><figcaption><b>Song &amp; bed</b><span>Down drowsy</span></figcaption></figure></div>'
+ + hub('Fussy evenings, or up again already?') + '</div>'
+ '<h2 class="s5">A little heads up.</h2>'
+ f'<div class="hu5"><div><small>COMING UP · ANY WEEK NOW</small><b>Little arms want out.</b><span>Stop swaddling at the first signs of rolling.</span></div><img src="{S}hu-sack.svg">{CV}</div>'
+ f'<div class="nx5"><div><small>Next · around 4 months</small><b>Changing sleep</b><span>Your evenings may be coming back.</span></div>{CV}</div>'
+ + FOOT +
+ '<script>'
+ f'const LNS={json.dumps(LNS)},SU={json.dumps(SU)},N0={N0},NS={NS};'
+ '''const Lp=h=>(h-N0)/NS*100+'%',Lw=(a,b)=>Math.max(0,b-a)/NS*100+'%';
+function gr(k){const d=LNS[k];document.querySelectorAll('#lnh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+ d.seg.forEach(([a,b],i)=>{const e=document.getElementById('s'+i);e.style.left=Lp(a+.06);e.style.width=Lw(a,b-.12)});
+ lnn.textContent=d.n;lnb.textContent=d.b;lns.textContent=d.s;}
+function su(k){const d=SU[k];document.querySelectorAll('.mini .sw2 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ suy.style.left=Lp(d[2][0]);suy.style.width=Lw(d[2][0],d[2][1]-.06);sun.textContent=d[0];sub.textContent=d[1];}
+const h=location.hash.slice(1);if(LNS[h])gr(h);if(h==='early')su('early');
+</script></body></html>''')
+open('sleep13_ln.html', 'w').write(page + ln)
+print('ok')
