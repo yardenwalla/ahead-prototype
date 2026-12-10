@@ -16,7 +16,7 @@ CSS3 = '''<style>
 .sm{position:relative;height:20px;margin:12px 6px 4px}.sm span{position:absolute;top:0;transform:translateX(-50%)}.sm svg{width:17px;height:17px;fill:none;stroke:#a35a7a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tot{background:rgba(255,255,255,.8);border-radius:16px;margin:16px 6px 0;padding:12px 12px 11px;text-align:center}
 .tot b{display:block;font-size:26px;font-weight:800;color:#8f2f5a;letter-spacing:-.4px;line-height:1.1}
-.tot span{display:block;font-size:14px;font-weight:600;color:#2f2430;margin-top:2px}.tot small{display:block;font-size:12.5px;color:#7d6a72;margin-top:2px}
+.tot span{display:block;font-size:14px;font-weight:600;color:#2f2430;margin-top:2px}.tot small{display:block;font-size:13px;color:#7d6a72;margin:6px auto 0;line-height:1.4}
 .dv{height:1px;background:#efc9d6;margin:18px 6px 0}
 .cy{padding:8px 6px 0}
 .fn3{font-size:13px;color:#6d5a62;margin:10px 6px 0;line-height:1.4}
@@ -43,7 +43,7 @@ def build(fname, eyebrow, title, lead, S, tracks, h3, cards, gk=None):
       f'<div class="sm" style="margin-left:{ml}px"><span style="left:25%">{SUN}</span><span style="left:75%">{MOON}</span></div>'
       f'<div class="ac{" one" if ml==6 else ""}">{trk}</div><div class="ax4" style="margin-left:{ml}px"><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span><span>6 am</span></div>'
       f'<div class="tot"><b id="tb">{a["tot"][0]}</b><span>{a["tot"][1]}</span><small id="ts">{a["tot"][2]}</small></div>'
-      '<div class="dv"></div><div class="h3">Where did that break go?</div>'
+      '<div class="dv"></div><div class="h3">Where does the time go?</div>'
       f'<div class="cy"><div class="tm"><span id="t0">{a["t"][0]}</span><span id="t1">{a["t"][1]}</span></div><div class="strip">{segs}</div></div>'
       +
       '<p class="ex">One possible day, not a schedule. Follow his cues.</p></div>'
@@ -62,9 +62,9 @@ go(location.hash==='#b'?'b':'a');
 day10 = [6.8, 9, 11.4, 13.8, 16, 18.3, 20.4, 22.6, 1.2, 3.8]
 day8 = [7, 10, 13, 16, 19, 22, 1.5, 4.3]
 NURSE = {
- 'a': dict(f=day10, tot=('5 hours', 'Spent nursing, day and night', '10 feeds · about 30 min each'),
+ 'a': dict(f=day10, tot=('About 1 hour', 'Your longest break, day or night', 'Nursing itself adds up to just 5 hours. It’s the breaks that disappear.'),
            t=['9 am · He starts nursing', '11 am · Next feed'], seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('Your break', '70 min', 70)]),
- 'b': dict(f=day8, tot=('2 hours', 'Spent nursing, day and night', '8 feeds · about 15 min each'),
+ 'b': dict(f=day8, tot=('About 2½ hours', 'Your longest break, day or night', 'He nurses faster, so the gaps grow.'),
            t=['9 am · He starts nursing', 'Noon · Next feed'], seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('Your break', '2½ hours', 150)]),
 }
 build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not just how long feeds take. It’s how often they come around.', NURSE,
@@ -76,10 +76,10 @@ build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not j
   gk=('You don’t have to do it all.', 'Feeding is a lot right now. Let others take diapers, burps and dinner.'))
 
 PUMP = {
- 'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('7½ hours', 'Feeding, pumping and washing', '10 bottles · 10 pumps'),
+ 'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('About 45 min', 'Your longest break, day or night', 'Bottles, pumps and washing: 7½ hours a day.'),
            t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Bottle', '20 min', 20), ('Baby care', '30 min', 30), ('Pump & wash', '25 min', 25), ('Your break', '45 min', 45)],
            fn='Just 45 minutes until his next feed. And somewhere in there, you need to eat, too.'),
- 'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 1.5, 4.5], tot=('About 5 hours', 'Feeding, pumping and washing', '7 bottles · 8 pumps'),
+ 'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 1.5, 4.5], tot=('About 2 hours', 'Your longest break, day or night', 'Bottles, pumps and washing: about 5 hours.'),
            t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Bottle', '15 min', 15), ('Baby care', '20 min', 20), ('Pump & wash', '25 min', 25), ('Your break', '2 hours', 120)],
            fn='Two hours until his next feed. Enough to eat, rest or get out.'),
 }
