@@ -17,7 +17,7 @@ def row(bg, ic, t, l):
 pos = lambda h: 4 + (h - 6) * 92 / 24
 CSS = ('<style>.tb3{display:flex;gap:6px;margin:0 0 14px}.tb3 span{flex:1;text-align:center;padding:8px 4px;border-radius:999px;background:#f6eef2;font-size:13.5px;font-weight:650;color:#8f4a68}.tb3 span.on{background:#8f2f5a;color:#fff}'
  '.brw{display:flex;align-items:center;gap:8px;margin-top:10px}.brw>b{width:54px;flex:none;font-size:13px;font-weight:650;color:#3c3440}.brw .band{flex:1;margin-top:0;height:30px;border-radius:12px}'
- '.brw .band i{width:7px;height:16px;border-radius:4px;border:0;box-shadow:none}.brw.pm .band i{background:#6f8fd0}'
+ '.brw .band i{width:7px;height:16px;border-radius:4px;border:0;box-shadow:none}.brw.pm .band i{background:#c98aa6}'
  '.tk2{margin-left:62px}.sky2{position:relative;height:22px;margin-left:62px}.sky2 .ic,.nsky .ic{top:0}.sky2 .ic svg,.nsky .ic svg{width:14px;height:14px;stroke:var(--fi);fill:none;stroke-width:2}'
  '.tot{background:#fdf0f4;border-radius:18px;padding:14px 12px 12px;margin-top:14px;text-align:center}.tot .big{font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:28px;color:#8f2f5a;line-height:1.1}.tot p{margin:2px 0 10px;font-size:14px;color:#4f4a55}'
  '.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.leg div{background:#fff;border-radius:12px;padding:7px 4px;font-size:13px;line-height:1.3}.leg b{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.5px}.leg b i{width:9px;height:9px;border-radius:3px;display:inline-block}.leg span{color:#6d6168;font-size:12.5px}'
@@ -44,7 +44,7 @@ CSS += ('<style>.ct{font-size:17px;font-weight:700;margin:2px 0 4px}.sts{display
         '.sts span{font-size:13.5px;color:#4f4a55}.fn{text-align:center;font-size:12.5px;color:#7a7179;margin:8px 0 0}'
         '.cyc{background:#fdf0f4;border-radius:26px;padding:16px;margin-top:16px}.cyc h2{margin:0 0 8px}.cyt{display:flex;justify-content:space-between;font-size:12.5px;color:#4f4a55;margin-bottom:5px}'
         '.cyb{display:flex;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #f1dbe4;min-height:52px}.cyb>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px 2px;font-size:12.5px;line-height:1.2}'
-        '.cyb b{font-size:13px}.cyb .c1{background:#8f2f5a;color:#fff}.cyb .c2{background:#6f8fd0;color:#fff}.cyb .c3{background:#f6d9e3}.cyb .c4{background:#fff}'
+        '.cyb b{font-size:13px}.cyb .c1{background:#8f2f5a;color:#fff}.cyb .c2{background:#c98aa6;color:#fff}.cyb .c3{background:#f6d9e3}.cyb .c4{background:#fff}'
         '.cyc p{font-size:14px;color:#4f4a55;margin:8px 2px 0;line-height:1.45}.fnote{text-align:center;font-size:12.5px;color:#8d8590;margin:14px 0 4px}</style>')
 for k, st in enumerate(PUMP):
     tabs = '<div class="tb3">' + ''.join(f'<span{" class=\"on\"" if i == k else ""}>{t}</span>' for i, t in enumerate(TABS)) + '</div>'
@@ -64,8 +64,8 @@ for k, st in enumerate(PUMP):
           + '</div></div></div>')
     gtk = f'<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>{st["gtk"][0]}</b><span>{st["gtk"][1]}</span></div>'
     i = ex.find('<div class="k">'); j = ex.find('</section>', i)
-    head = ('<div class="k">A day of feeds</div><h1>Feed, pump, repeat.</h1>'
-            '<p class="lead">Every bottle means a pump and a wash, too. No wonder the day feels&nbsp;full.</p>')
+    head = ('<div class="k">A day of feeds</div><h1 style="text-wrap:balance">Feed, pump, wash, repeat.</h1>'
+            '<p class="lead">Feeding him is only part of it. No wonder the day feels&nbsp;full.</p>')
     out = ex[:i] + head + rib + cyc + mo + gtk + '<p class="fnote">Examples, not schedules. Follow his cues.</p> ' + ex[j:]
     out = out.replace('</head>', CSS + '</head>', 1)
     open(f'exday_pump_{k}.html', 'w').write(out)
@@ -82,8 +82,8 @@ NCSS = ('<style>'+EXCSS+'.nsky .ic svg{width:14px;height:14px;stroke:var(--fi);f
         '.ntk{margin-left:70px}.nsky{position:relative;height:20px;margin-left:70px}.nsky .ic{top:0}'
         '.pmc{background:#fdf0f4;border-radius:26px;padding:18px 16px 16px;margin-top:16px}.pmc small{font-size:12px;font-weight:700;letter-spacing:.8px;color:#8f2f5a}.pmc h2{margin:4px 0 10px}'
         '.hy{display:flex;align-items:center;gap:8px;margin-top:8px}.hy>b{width:40px;flex:none;font-size:13px;font-weight:650}.hy .tr{flex:1;position:relative;height:26px;background:#fff;border-radius:10px}'
-        '.hy .slp{position:absolute;top:0;height:100%;border-radius:10px;background:#a9b9e3;color:#fff;font-size:12.5px;font-weight:650;display:grid;place-items:center}'
-        '.hy .pp{position:absolute;top:3px;bottom:3px;width:26px;margin-left:-13px;border-radius:8px;background:#b9567f}'
+        '.hy .slp{position:absolute;top:0;height:100%;border-radius:10px;background:#b7acd9;color:#fff;font-size:12.5px;font-weight:650;display:grid;place-items:center}'
+        '.hy .pp{position:absolute;top:3px;bottom:3px;width:26px;margin-left:-13px;border-radius:8px;background:#c98aa6}'
         '.pmc .ptk{margin-left:48px}.pmc p.pl{font-size:14px;color:#4f4a55;margin:12px 2px 0;line-height:1.45}'
         '.pmq{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}.pmq b{display:block;font-size:15.5px}.pmq span{display:block;font-size:14px;color:#4f4a55;margin-top:2px;line-height:1.45}</style>')
 SUNRISE = '<svg viewBox="0 0 24 24"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.4 1.4M18.4 10.6 17 12"/></svg>'
@@ -119,8 +119,10 @@ def wake_short(h):
     a = h.rfind('<div class="mo"', 0, h.index('Wake him, or let him'))
     b = h.index('<div class="gtk"', a)
     h = h[:a] + h[b:]
-    card = ('<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">You can retire the&nbsp;alarm.</h2>'
-            '<p class="wzs" style="margin:0 0 4px;font-size:14.5px;color:#4f4a55;line-height:1.45">Once he’s gaining well and his pediatrician says it’s OK, let him wake you for&nbsp;feeds.</p>'
+    ALARM = '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4 3 6M19 4l2 2"/></svg>'
+    card = ('<div class="mo" style="margin-top:16px"><div class="mi"><div class="rows3">'
+            '<div class="r3" style="align-items:flex-start"><span class="i" style="background:#ece9f7">' + ALARM + '</span><div><b>You can retire the alarm.</b>'
+            '<span>Gaining well? With his pediatrician’s OK, let him wake&nbsp;you.</span></div></div></div>'
             '<div class="lk6">See how his sleep is changing <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div></div>')
     at = h.index('<div class="pmc">') if '<div class="pmc">' in h else h.index('<div class="gtk"')
     return h[:at] + card + '\n ' + h[at:]

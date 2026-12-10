@@ -467,7 +467,6 @@
 #main :is(.fv3-exmf_nurse,.fv3-exmf_bottle) .x-rr2 .x-ri{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
 #main :is(.fv3-exmf_nurse,.fv3-exmf_bottle) .x-rr2 .x-ri svg{width:21px;height:21px;fill:none;stroke:#8f4a68;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #main :is(.fv3-exmf_nurse,.fv3-exmf_bottle) .x-t4 .x-tm{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#7d6a74;margin-bottom:4px}
-#main :is(.fv3-nt,.fv3-nt_a,.fv3-nt_p) .x-wzs{margin:0 0 12px;font-size:14.5px;color:#7d7580}
 #main :is(.fv3-nt,.fv3-nt_a,.fv3-nt_p) .x-lk6{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #f1ebe8;font-size:15px;font-weight:600;color:var(--fi)}
 #main :is(.fv3-nt,.fv3-nt_a,.fv3-nt_p) .x-lk6 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
 #main :is(.fv3-nt_a,.fv3-nt_p) .x-nrw{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -479,7 +478,7 @@
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-brw>b{width:54px;flex:none;font-size:13px;font-weight:650;color:#3c3440}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-brw .x-band{flex:1;margin-top:0;height:30px;border-radius:12px}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-brw .x-band i{width:7px;height:16px;border-radius:4px;border:0;box-shadow:none}
-#main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-brw.x-pm .x-band i{background:#6f8fd0}
+#main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-brw.x-pm .x-band i{background:#c98aa6}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-tk2{margin-left:62px}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-ct{font-size:17px;font-weight:700;margin:2px 0 4px}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-sts{display:flex;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
@@ -495,7 +494,7 @@
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyb>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px 2px;font-size:12.5px;line-height:1.2}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyb b{font-size:13px}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyb .x-c1{background:#8f2f5a;color:#fff}
-#main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyb .x-c2{background:#6f8fd0;color:#fff}
+#main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyb .x-c2{background:#c98aa6;color:#fff}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyb .x-c3{background:#f6d9e3}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyb .x-c4{background:#fff}
 #main :is(.fv3-exday_pump_0,.fv3-exday_pump_1) .x-cyc p{font-size:14px;color:#4f4a55;margin:8px 2px 0;line-height:1.45}
@@ -1025,6 +1024,7 @@
 #main .fv3-nt .x-nk{padding:6px 18px 18px!important}
 #main .fv3-nt .x-nk .x-sky{height:74px!important}
 #main .fv3-nt .x-nk h3{margin-top:18px!important}
+#main .fv3-nt .x-wzs{margin:0 0 12px;font-size:14.5px;color:#7d7580}
 #main .fv3-nt_p .x-pp{display:flex;align-items:center;gap:8px;padding:14px 16px;font-size:14.5px;color:#4f4a55}
 #main .fv3-nt_p .x-pp i{width:18px;height:18px;border-radius:6px;flex:none}
 #main .fv3-nt_p .x-pp b{font-weight:700;color:var(--ink)}
@@ -1034,8 +1034,8 @@
 #main .fv3-nt_p .x-hy{display:flex;align-items:center;gap:8px;margin-top:8px}
 #main .fv3-nt_p .x-hy>b{width:40px;flex:none;font-size:13px;font-weight:650}
 #main .fv3-nt_p .x-hy .x-tr{flex:1;position:relative;height:26px;background:#fff;border-radius:10px}
-#main .fv3-nt_p .x-hy .x-slp{position:absolute;top:0;height:100%;border-radius:10px;background:#a9b9e3;color:#fff;font-size:12.5px;font-weight:650;display:grid;place-items:center}
-#main .fv3-nt_p .x-hy .x-pp{position:absolute;top:3px;bottom:3px;width:26px;margin-left:-13px;border-radius:8px;background:#b9567f}
+#main .fv3-nt_p .x-hy .x-slp{position:absolute;top:0;height:100%;border-radius:10px;background:#b7acd9;color:#fff;font-size:12.5px;font-weight:650;display:grid;place-items:center}
+#main .fv3-nt_p .x-hy .x-pp{position:absolute;top:3px;bottom:3px;width:26px;margin-left:-13px;border-radius:8px;background:#c98aa6}
 #main .fv3-nt_p .x-pmc .x-ptk{margin-left:48px}
 #main .fv3-nt_p .x-pmc p.x-pl{font-size:14px;color:#4f4a55;margin:12px 2px 0;line-height:1.45}
 #main .fv3-nt_p .x-pmq{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
