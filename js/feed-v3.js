@@ -54,12 +54,11 @@
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
   // Lines that change with how a family feeds, on pages they share (QA Dec 6). [template, when, from, to]; '' removes the row.
   const SWAP = [
-    // Example day, All together: pumping parents feed him and pump at separate times, so the total is bigger (Yarden, Dec 10).
-    // Matches the chart's feeds (11, then 7): about 25 min a bottle with burping early (20 later), 20 min a pump (8 a day early, 7 later), 5 min washing parts each time.
-    ['exday_0', () => pumpOnly(), '<b>About 5½ hours</b><span>of feeding a day, at about half an hour a feed</span>',
-      '<b>About 8 hours</b><span>of bottles, pumping and washing parts a day</span>'],
-    ['exday_1', () => pumpOnly(), '<b>Under 2 hours</b><span>of feeding a day, at about 15 minutes a feed</span>',
-      '<b>About 5 hours</b><span>of bottles, pumping and washing parts a day</span>'],
+    // A day of feeds (Yarden's Dec 10 mock): pumping families get their own page (exday_p*); bottle-only families get feeding words, not nursing.
+    ...['exday_0', 'exday_1'].flatMap(t => [
+      [t, () => !nurse(), '<span>Spent nursing</span>', '<span>Spent feeding</span>'],
+      [t, () => !nurse(), '>Nurse<span>', '>Bottle<span>'],
+      [t, () => !nurse(), 'As nursing gets more efficient, feeds often get shorter.', 'As {s} {get|gets} stronger, feeds often get shorter.']]),
     ['clog', () => pumpOnly(), '<b>Keep nursing on both sides.</b><span>Feed as often as usual. No need to pump extra to drain it.</span>',
       '<b>Keep pumping on both sides.</b><span>Pump as often as usual. No need to add extra sessions.</span>'],
     ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',
@@ -146,7 +145,7 @@
   const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
-    exday: () => 'exday_' + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
+    exday: () => (pumpOnly() ? 'exday_p' : 'exday_') + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', combobottles: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle', feedlength: () => nurse() ? 'fl_nurse' : 'fl_bottle',
