@@ -183,7 +183,7 @@ ln = (header('Longer nights', '7 weeks') +
  f'<a>What does “sleeping through” mean? {CV}</a></div></div>'
  + glance('What’s typical · 7 weeks', [('14–17', 'Hours a day'), ('1–1½', 'Hours awake'), ('Back', 'Every sleep')], '<span>Over 24 hours · Every baby varies</span>') +
  # tempted to stay up: Yarden's original one-line card (the header already shows the first stretch)
- f'<div class="c5"><div class="sf"><span class="ib" style="background:#fff3dc">{svg(I["moon"])}</span><div><b>Tempted to stay up?</b><span>Understandable. But if you go to bed when he does, his longest stretch is yours, too.</span></div>{CV}</div></div>'
+ f'<div class="c5"><div class="sf"><span class="ib" style="background:#fff3dc">{svg(I["moon"])}</span><div><b>Tempted to stay up?</b><span>Go to bed when he does, and his longest stretch is yours, too.</span></div>{CV}</div></div>'
  # day and night
  '<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>Help him tell them apart.</small></div></div>'
  f'<div class="dn2"><div style="background:#fff6e6"><small style="color:#9a6a1f">{svg(I["sun"]).replace(chr(99)+"lass=\"ic\"","")}Day</small><img src="{A}hero-1.jpg" style="object-position:50% 30%"><b>Bright and chatty</b><span>Daylight, talking, play</span></div>'
