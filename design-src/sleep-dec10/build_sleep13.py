@@ -91,7 +91,7 @@ def rows(items):
 
 # ---- v13 overrides ----
 page += '''<style>
-.pr .ib{background:#dde7fa}
+.pr .ib{background:#dde7fa!important}
 .ib{width:36px!important;height:36px!important;border-radius:50%!important}.ib .ic{width:19px!important;height:19px!important;stroke-width:1.8!important}
 .hu5 img{width:78px!important;height:78px!important}
 .sw5 .ic{width:19px;height:19px}
