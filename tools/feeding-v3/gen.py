@@ -286,6 +286,7 @@ def strip_dead_chevrons(sec):
     for svg in sec.find_all('svg'):
         if not CHEV_PATH.search(' '.join(x.get('d', '') for x in svg.find_all('path'))): continue
         if svg.find_parent(attrs={'data-go': True}) or svg.find_parent(attrs={'data-stage-btn': True}): continue
+        if svg.find_parent(class_='lkr'): continue  # 'See all 59 foods' and friends get their data-go from marks, applied later (Yarden, Dec 9: add the chevron)
         svg.decompose()
 
 def tap_target(sec, text):
@@ -415,8 +416,7 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
-    subpage('exday', 'exday.html', {'Wake him or let him sleep?': 'wake', 'Cluster feeding': 'cluster'},
-            fixes={'before': [('Sometimes he’ll want', 'Sometimes {s’ll} want')]}),
+    subpage('exday', 'exday.html'),
     subpage('cluster', 'cluster.html'),
     subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {
@@ -445,7 +445,7 @@ SUBPAGES = [
    
     subpage('tq3', 'tq3.html'), subpage('tq4', 'tq4.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}),
     # Weight gain, Dec 8 designs: newborn dip chart (gr_nb) and Milk feeds percentile curve (gr_mf)
-    subpage('gr_nb', 'gr_nb.html', {'Been told to top up?': 'topup'}, only={'Been told to top up?': 'nurse'}), subpage('gr_mf', 'gr_mf.html', src_fixes=[('the biggest baby', 'the biggest ba\u200dby')]),  # zero-width joiner: the app's name swap would make it 'the biggest Leo'
+    subpage('gr_nb', 'gr_nb.html'),  # Dec 9: 'Been told to top up?' removed, the main page has it subpage('gr_mf', 'gr_mf.html', src_fixes=[('the biggest baby', 'the biggest ba\u200dby')]),  # zero-width joiner: the app's name swap would make it 'the biggest Leo'
     # Pulling away, Milk feeds: distraction first, newborn crying row dropped (Dec 8)
     subpage('tq1_mf', 'tq1_mf.html'), subpage('tq1_mf_b', 'tq1_mf.html', fixes={'before': [('Try leaning back, and', 'Lower the bottle and')]}), subpage('tq5', 'tq5.html'),
     subpage('tq6', 'tq6.html', src_fixes=[('<div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>', '<div class="r3"><span class="i" style="background:var(--t1)"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4" stroke-dasharray="2 2"/></svg></span><div><b>Try one side per feed.</b><span>A side left fuller tells your body to make less. Offer the other next&nbsp;time.</span></div></div><div class="r3"><span class="i" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 18l8-12 8 12"/><path d="M8 18h8"/></svg></span><div><b>Lean back to nurse.</b>')]),
@@ -478,7 +478,7 @@ SUBPAGES = [
         src_fixes=[('<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>',
                     '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>Check how much to make.</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
                     '<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>')]),
-    subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Store it, warm it': 'store',
+    subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Warm it up': 'ready',
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Pick the right nipple.': 'nipples', 'Wash up after.': 'clean'}, raw=('h1',)),
 ]
 
@@ -527,7 +527,7 @@ RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'r
     *[subpage(f'al_{k}', f'rfs_al_{k}.html', marks=[('.alg > figure', {'data-tab': 'al:{i}'}), ('.lkr', {'data-go': 'srv' + food})]) for k, food in
       [('peanut', 'nutbutter'), ('egg', 'egg'), ('dairy', 'yogurt'), ('wheat', 'pasta'), ('soy', 'tofu'), ('fish', 'salmon'), ('shellfish', 'shrimp'), ('sesame', 'hummus'), ('treenuts', 'nutbutter')]],
     subpage('waiton', 'waiton.html', marks=[('.lkr', {'data-go': 'foodlist'})]), subpage('gag', 'gag.html'),
-    subpage('rfsmilk_f', 'milk.html', marks=[('.amt', {'data-go': 'amount'})]), subpage('rfsmilk_n', 'milk_n.html', marks=[('.amt', {'data-go': 'mfglance'})]),
+    *[subpage(f'rfsmilk_{i}', f'rfsmilk_{i}.html', marks=[('.ft3', {'data-tab': 'menu:{i}'})]) for i in range(3)],  # Dec 9: three tiles, tap to read; no amount card
     subpage('vdi_b', 'vitd_iron.html'), subpage('vdi_c', 'vitd_iron_combo.html'), subpage('vdi_f', 'vitd_iron_f.html'),
 ]
 

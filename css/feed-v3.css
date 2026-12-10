@@ -122,15 +122,6 @@
 #main .fv3 .x-k{font-size:12.5px;font-weight:700;letter-spacing:.9px;color:var(--fi);text-transform:uppercase;margin-top:14px}
 #main .fv3 h1{font-size:28px;line-height:1.12;margin:6px 0 6px;font-weight:700;letter-spacing:-.2px}
 #main .fv3 .x-lead{font-size:15.5px;color:#5d5560;margin:0}
-#main .fv3 .x-mo{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
-#main .fv3 .x-mi{padding:18px 16px 16px}
-#main .fv3 .x-mi h2{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.2}
-#main .fv3 .x-rows3 .x-r3{display:flex;gap:12px;align-items:center;padding:12px 0}
-#main .fv3 .x-rows3 .x-r3+.x-r3{border-top:1px solid var(--line)}
-#main .fv3 .x-r3 .x-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
-#main .fv3 .x-r3 .x-i svg{width:20px;height:20px;stroke:var(--fi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#main .fv3 .x-r3 b{display:block;font-size:15px}
-#main .fv3 .x-r3 span{display:block;font-size:13.5px;color:var(--muted);margin-top:1px;line-height:1.4}
 #main :is(.fv3-exday,.fv3-exmf_nurse,.fv3-exmf_bottle) .x-rib{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px 16px 16px;margin-top:20px}
 #main :is(.fv3-exday,.fv3-exmf_nurse,.fv3-exmf_bottle) .x-rib .x-who{font-size:12.5px;font-weight:700;letter-spacing:.8px;color:var(--fi);text-transform:uppercase}
 #main :is(.fv3-exday,.fv3-exmf_nurse,.fv3-exmf_bottle) .x-band{position:relative;height:46px;border-radius:16px;margin-top:14px;background:linear-gradient(90deg,#fff3dc 0%,#fde9d6 45%,#f9d3df 62%,#d9d2ee 78%,#cfd6ef 100%)}
@@ -144,15 +135,22 @@
 #main :is(.fv3-exday,.fv3-exmf_nurse,.fv3-exmf_bottle) .x-ticks span:last-child{transform:none;left:auto!important;right:0}
 #main :is(.fv3-exday,.fv3-exmf_nurse,.fv3-exmf_bottle) .x-not{font-size:14px;color:#4f4a55;margin:14px 2px 0;line-height:1.45}
 #main :is(.fv3-exday,.fv3-exmf_nurse,.fv3-exmf_bottle) .x-not b{color:var(--ink)}
-#main .fv3 .x-r3 a{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:14px;font-weight:600;color:var(--fi)}
-#main .fv3 .x-r3 a svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+#main .fv3 .x-mo{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
 #main .fv3 .x-tag{position:absolute;background:#fff;border-radius:99px;padding:7px 12px 7px 9px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 3px 12px #0000001f}
 #main .fv3 .x-tag i{width:9px;height:9px;border-radius:50%;background:var(--fi);box-shadow:0 0 0 3px #f6d0de}
+#main .fv3 .x-mi{padding:18px 16px 16px}
+#main .fv3 .x-mi h2{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.2}
 #main .fv3 .x-call{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #f0c9d6;border-radius:20px;padding:14px 16px;margin-top:12px}
 #main .fv3 .x-call .x-i{flex:none;width:38px;height:38px;border-radius:12px;background:#fbe4ec;display:grid;place-items:center}
 #main .fv3 .x-call .x-i svg{width:20px;height:20px;stroke:#a3465f;fill:none;stroke-width:1.8}
 #main .fv3 .x-call b{display:block;font-size:15.5px}
 #main .fv3 .x-call span{display:block;font-size:13.5px;color:#4f4a55;margin-top:2px;line-height:1.45}
+#main .fv3 .x-rows3 .x-r3{display:flex;gap:12px;align-items:center;padding:12px 0}
+#main .fv3 .x-rows3 .x-r3+.x-r3{border-top:1px solid var(--line)}
+#main .fv3 .x-r3 .x-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+#main .fv3 .x-r3 .x-i svg{width:20px;height:20px;stroke:var(--fi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#main .fv3 .x-r3 b{display:block;font-size:15px}
+#main .fv3 .x-r3 span{display:block;font-size:13.5px;color:var(--muted);margin-top:1px;line-height:1.4}
 #main .fv3 .x-gtk{background:#fff6e2;border-radius:20px;padding:16px 18px;margin-top:16px}
 #main .fv3 .x-gtk small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#b07a2c}
 #main .fv3 .x-gtk b{display:block;font-size:17px;margin-top:6px}
@@ -210,11 +208,6 @@
 #main .fv3 .x-cmp small{font-size:14.5px!important;letter-spacing:0!important;text-transform:none!important}
 #main .fv3 .x-cmp span{font-size:13.5px!important}
 #main .fv3 .x-cmp>div{padding:13px!important}
-#main :is(.fv3-gr_nb,.fv3-gr_mf) .x-gch{background:#fff;border-radius:16px;padding:12px 10px 8px}
-#main :is(.fv3-gr_nb,.fv3-gr_mf) .x-gch svg{width:100%;display:block}
-#main :is(.fv3-gr_nb,.fv3-gr_mf) .x-gcap{margin:14px 4px 0}
-#main :is(.fv3-gr_nb,.fv3-gr_mf) .x-gcap b{display:block;font-size:17px;color:#2a2430}
-#main :is(.fv3-gr_nb,.fv3-gr_mf) .x-gcap span{display:block;font-size:14px;color:#4f4a55;margin-top:3px;line-height:1.4}
 #main .fv3 .x-mk .x-drops .x-dr{opacity:1}
 #main .fv3 .x-mk .x-drops .x-dr.x-on:after{display:none}
 #main .fv3 .x-mk .x-drops .x-dr small{white-space:nowrap;color:#5d5560;font-weight:600;font-size:12px;margin-top:8px;padding:3px 0}
@@ -227,6 +220,8 @@
 #main .fv3 .x-cof a{color:var(--fi);font-weight:700;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;gap:2px}
 #main .fv3 .x-cof a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2}
 #main .fv3 .x-mk .x-mkb2 p{margin:0;font-size:15px;line-height:1.45;color:#4a4350}
+#main .fv3 .x-r3 a{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:14px;font-weight:600;color:var(--fi)}
+#main .fv3 .x-r3 a svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
 #main .fv3 .x-mk{background:linear-gradient(170deg,#fbe2eb,#fdeef3);border-radius:26px;padding:16px;margin-top:20px}
 #main .fv3 .x-drops{display:flex;justify-content:center;align-items:flex-end;gap:26px;margin:22px 0 6px}
 #main .fv3 .x-dr{text-align:center}
@@ -529,11 +524,11 @@
 #main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3) .x-fch span.x-on{background:#8f2f5a;color:#fff}
 #main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3) .x-fpr{font-size:13.5px;color:#7d5a68;margin:0 0 8px;font-weight:600}
 #main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3,.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-lkr{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid rgba(143,47,90,.15);font-size:15px;font-weight:650;color:#8f2f5a}
+#main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3,.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-lkr svg{width:18px;height:18px;stroke:#8f2f5a;fill:none;stroke-width:2.2}
 #main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3) .x-sq{display:flex;gap:12px;align-items:center}
 #main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3) .x-sq img{width:96px;height:72px;border-radius:12px;object-fit:cover;flex:none}
 #main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3) .x-sq b{display:block;font-size:16px;color:#2a2430}
 #main :is(.fv3-ways_0,.fv3-ways_1,.fv3-ways_2,.fv3-ways_3) .x-sq span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.35}
-#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-lkr svg{width:18px;height:18px;stroke:#8f2f5a;fill:none;stroke-width:2.2}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-alg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-alg figure{margin:0;text-align:center}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-alg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;border:2px solid transparent;box-sizing:border-box}
@@ -543,7 +538,7 @@
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-als{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-als h3{margin:0 0 4px;font-size:17px;color:#2a2430}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut_t,.fv3-ffal_egg_t,.fv3-ffal_dairy_t,.fv3-ffal_wheat_t,.fv3-ffal_soy_t,.fv3-ffal_fish_t,.fv3-ffal_shellfish_t,.fv3-ffal_sesame_t,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-als .x-lkr{margin-top:4px}
-#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-gag,.fv3-rfsmilk_f,.fv3-rfsmilk_n,.fv3-ff_face,.fv3-ff_amount,.fv3-ff_amount_n,.fv3-ff_lumps_0,.fv3-ff_lumps_1,.fv3-ff_lumps_2,.fv3-ff_lumps_blw_0,.fv3-ff_lumps_blw_1,.fv3-ff_lumps_blw_2,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-ff_day,.fv3-wean_pump0,.fv3-wean_pump1,.fv3-wean_pump2,.fv3-wean_nurse0,.fv3-wean_nurse1,.fv3-rc_page,.fv3-ff_milk,.fv3-ff_milk_n,.fv3-ff_refuse,.fv3-ff_teeth,.fv3-ff_sick,.fv3-ff_poop_firm,.fv3-ff_rash,.fv3-ml_ideas,.fv3-ml_fingers_0,.fv3-ml_fingers_1,.fv3-ml_fingers_2,.fv3-ml_throw,.fv3-ml_milk,.fv3-ml_amount,.fv3-ml_day,.fv3-ml_one,.fv3-ml_milk_n,.fv3-ml_amount_n,.fv3-ml_day_n,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts,.fv3-rfs_cups) .x-mi h2+p{margin:0;font-size:14px;color:#7d7580}
+#main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-gag,.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2,.fv3-ff_face,.fv3-ff_amount,.fv3-ff_amount_n,.fv3-ff_lumps_0,.fv3-ff_lumps_1,.fv3-ff_lumps_2,.fv3-ff_lumps_blw_0,.fv3-ff_lumps_blw_1,.fv3-ff_lumps_blw_2,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-ff_day,.fv3-wean_pump0,.fv3-wean_pump1,.fv3-wean_pump2,.fv3-wean_nurse0,.fv3-wean_nurse1,.fv3-rc_page,.fv3-ff_milk,.fv3-ff_milk_n,.fv3-ff_refuse,.fv3-ff_teeth,.fv3-ff_sick,.fv3-ff_poop_firm,.fv3-ff_rash,.fv3-ml_ideas,.fv3-ml_fingers_0,.fv3-ml_fingers_1,.fv3-ml_fingers_2,.fv3-ml_throw,.fv3-ml_milk,.fv3-ml_amount,.fv3-ml_day,.fv3-ml_one,.fv3-ml_milk_n,.fv3-ml_amount_n,.fv3-ml_day_n,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts,.fv3-rfs_cups) .x-mi h2+p{margin:0;font-size:14px;color:#7d7580}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-waiton,.fv3-gag,.fv3-ff_teeth,.fv3-ml_ideas,.fv3-ml_one,.fv3-rfs_cups) .x-mi .x-cof{margin-top:16px!important}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-alg figure{position:relative}
 #main :is(.fv3-al_peanut,.fv3-al_egg,.fv3-al_dairy,.fv3-al_wheat,.fv3-al_soy,.fv3-al_fish,.fv3-al_shellfish,.fv3-al_sesame,.fv3-al_treenuts,.fv3-ffal_peanut,.fv3-ffal_peanut_t,.fv3-ffal_egg,.fv3-ffal_egg_t,.fv3-ffal_dairy,.fv3-ffal_dairy_t,.fv3-ffal_wheat,.fv3-ffal_wheat_t,.fv3-ffal_soy,.fv3-ffal_soy_t,.fv3-ffal_fish,.fv3-ffal_fish_t,.fv3-ffal_shellfish,.fv3-ffal_shellfish_t,.fv3-ffal_sesame,.fv3-ffal_sesame_t,.fv3-ffal_treenuts,.fv3-ffal_treenuts_t,.fv3-mlal_peanut,.fv3-mlal_egg,.fv3-mlal_dairy,.fv3-mlal_wheat,.fv3-mlal_soy,.fv3-mlal_fish,.fv3-mlal_shellfish,.fv3-mlal_sesame,.fv3-mlal_treenuts) .x-alst{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
@@ -560,21 +555,18 @@
 #main :is(.fv3-waiton,.fv3-ff_poop_color) .x-swh span:first-child{background:#fdf0f4;color:#8f2f5a}
 #main :is(.fv3-waiton,.fv3-ff_poop_color) .x-swh span:last-child{grid-column:3;background:#f3f6fc;color:#3b5a92}
 #main :is(.fv3-waiton,.fv3-ff_poop_color) .x-sw i{color:#5e5560!important;font-size:22px!important;font-weight:700}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grl{position:relative;margin-top:10px}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grl:before{content:"";position:absolute;left:32px;top:40px;bottom:40px;border-left:2px dotted rgba(110,53,80,.3)}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grw{position:relative;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:5px 0}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grc{position:relative;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(143,47,90,.08)}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grc svg{width:56px;height:50px;display:block}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grw small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#8f4a68}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grw small i{font-style:normal;background:#8f2f5a;color:#fff;border-radius:99px;padding:1px 8px;font-size:11px}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grw b{display:block;font-size:16px;color:#2a2430;margin-top:2px}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-grw span{display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-amt{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:13px 14px 13px 16px;margin-top:18px;border:1px solid #f1e4ea}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-amt>div{flex:1}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-amt small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8f4a68}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-amt b{display:block;font-size:17px;color:#2a2430}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-amt span{display:block;font-size:13.5px;color:#5d5560;margin-top:1px}
-#main :is(.fv3-rfsmilk_f,.fv3-rfsmilk_n) .x-amt svg{width:18px;height:18px;fill:none;stroke:#9a8f96;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-grc{position:relative;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(143,47,90,.08)}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-grc svg{width:56px;height:50px;display:block}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-ftw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-ft3{position:relative;background:#fff;border-radius:16px;padding:12px 6px 10px;text-align:center;box-shadow:0 0 0 1.5px #f1dbe4 inset}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-ft3.x-on{box-shadow:0 0 0 2.5px #8f2f5a inset}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-ft3 .x-grc{margin:0 auto;display:grid;place-items:center}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-ft3 b{display:block;font-size:15px;margin-top:8px;line-height:1.2}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-ft3 span.x-s{display:block;font-size:13px;color:#6d6168;margin-top:2px}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-ft3 i{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#8f2f5a;border-radius:99px;padding:2px 8px;white-space:nowrap}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-fcap{background:#fff;border-radius:14px;padding:12px 14px;margin-top:12px}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-fcap b{display:block;font-size:15.5px}
+#main :is(.fv3-rfsmilk_0,.fv3-rfsmilk_1,.fv3-rfsmilk_2) .x-fcap span{display:block;font-size:14px;color:#4f4a55;margin-top:2px;line-height:1.45}
 #main :is(.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-vfor{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fi)}
 #main :is(.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-vrow{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
 #main :is(.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-vrow svg{width:30px;height:30px;flex:none;margin-top:2px}
@@ -842,7 +834,11 @@
 #main .fv3-nip .x-c-g{background:#e9f2ea}
 #main .fv3-nip .x-c-g .x-ac b{color:#3f6e47}
 #main .fv3-tq4 .x-wg svg.x-cv{width:100%;display:block;background:#fff;border-radius:16px;font-family:inherit}
-#main .fv3-gr_mf .x-gnote{font-size:12.5px;color:#8a8088;text-align:center;margin-top:4px}
+#main .fv3-gr_nb .x-gch{background:#fff;border-radius:16px;padding:12px 10px 8px}
+#main .fv3-gr_nb .x-gch svg{width:100%;display:block}
+#main .fv3-gr_nb .x-gcap{margin:14px 4px 0}
+#main .fv3-gr_nb .x-gcap b{display:block;font-size:17px;color:#2a2430}
+#main .fv3-gr_nb .x-gcap span{display:block;font-size:14px;color:#4f4a55;margin-top:3px;line-height:1.4}
 #main .fv3-food .x-gl3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #main .fv3-food .x-gl3>div{background:#fff;border-radius:16px;padding:12px 10px;text-align:center}
 #main .fv3-food .x-gl3 small{display:block;font-size:12.5px;font-weight:700;color:#8f4a68}
