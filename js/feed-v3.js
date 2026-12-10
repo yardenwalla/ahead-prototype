@@ -54,6 +54,12 @@
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
   // Lines that change with how a family feeds, on pages they share (QA Dec 6). [template, when, from, to]; '' removes the row.
   const SWAP = [
+    // Example day, Good to know: pumping parents feed him and pump at separate times, so the math is bigger (Yarden, Dec 10).
+    // Matches the chart's feeds (11, then 7): about 25 min a bottle with burping early (20 later), 20 min a pump (8 a day early, 7 later), 5 min washing parts each time.
+    ['exday_0', () => pumpOnly(), '<b>It really is most of your day.</b><span>Eleven half-hour feeds add up to 5½ hours. It gets quicker soon.</span>',
+      '<b>It really is most of your day.</b><span>Eleven bottles, eight pumps and washing parts can add up to 8 hours.</span>'],
+    ['exday_1', () => pumpOnly(), '<b>Your day starts to open up.</b><span>Seven 15-minute feeds take under 2 hours, down from 5½.</span>',
+      '<b>It gets a little lighter.</b><span>Seven bottles, seven pumps and the washing take about 5 hours, down from 8.</span>'],
     ['clog', () => pumpOnly(), '<b>Keep nursing on both sides.</b><span>Feed as often as usual. No need to pump extra to drain it.</span>',
       '<b>Keep pumping on both sides.</b><span>Pump as often as usual. No need to add extra sessions.</span>'],
     ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',

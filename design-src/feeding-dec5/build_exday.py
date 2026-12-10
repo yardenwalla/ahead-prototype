@@ -20,8 +20,8 @@ CHEV = '<svg class="chev" style="color:#c9a3b2;align-self:center" viewBox="0 0 2
 ROWS = [('var(--t1)', CLOCK, 'The clock starts with the first sip.', 'Started at 9? Three hours means noon, so the gaps don’t&nbsp;stretch.', False),
         ('var(--t2)', TIMER, 'Feeds take a while early on.', 'Burps, pauses and diaper changes all add&nbsp;up.', True),
         ('var(--t3)', DROP, 'Some feeds are just snacks.', 'A small feed, then another soon after, is perfectly&nbsp;normal.', False)]
-GTK = ['<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>It really is most of your day.</b><span>Ten half-hour feeds add up to 5 hours. It gets quicker&nbsp;soon.</span></div>',
-       '<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>Feeds get quicker, too.</b><span>By 2–3 months, many feeds take just 10–&#8288;20&nbsp;minutes.</span></div>']
+GTK = ['<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>It really is most of your day.</b><span>Eleven half-hour feeds add up to 5½ hours. It gets quicker&nbsp;soon.</span></div>',
+       '<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>Your day starts to open up.</b><span>Seven 15-minute feeds take under 2 hours, down from&nbsp;5½.</span></div>']
 CSS = '<style>.tb3{display:flex;gap:6px;margin:0 0 12px}.tb3 span{flex:1;text-align:center;padding:8px 4px;border-radius:999px;background:#f6eef2;font-size:13.5px;font-weight:650;color:#8f4a68}.tb3 span.on{background:#8f2f5a;color:#fff}</style>'
 for k, st in enumerate(STATES):
     tabs = '<div class="tb3">' + ''.join(f'<span{" class=\"on\"" if i == k else ""}>{t}</span>' for i, t in enumerate(TABS)) + '</div>'
