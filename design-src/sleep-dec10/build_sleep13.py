@@ -172,7 +172,7 @@ nb = (header('Newborn', '3 weeks') +
  f'<div class="ph3"><figure><img src="{S}nb-close-b.jpg" style="object-position:50% 55%"><span class="n">1</span><figcaption><b>Keep him close</b><span>Head &amp; bottom</span></figcaption></figure>'
  f'<figure><img src="{S}nb-bottom-b.jpg" style="object-position:50% 55%"><span class="n">2</span><figcaption><b>Bottom first</b><span>Then back &amp; head</span></figcaption></figure>'
  f'<figure><img src="{S}nb-chest-b.jpg" style="object-position:50% 50%"><span class="n">3</span><figcaption><b>Hand on chest</b><span>Let go slowly</span></figcaption></figure></div>'
- + f'<div class="sfl"><span class="ib" style="background:#e7effc">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div>' + hub('Won’t settle, or up again already?') + '</div>'
+ + f'<div class="sfl"><span class="ib" style="background:#e6f5ec">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div>' + hub('Won’t settle, or up again already?') + '</div>'
  '<h2 class="s5">Now, let’s get you some rest.</h2>'
  f'<div class="hu5"><div><small>HAPPENING NOW · THESE FIRST WEEKS</small><b>Make his next stretch yours, too.</b><span>Take turns, say yes to help, and check in on you.</span></div><img src="{S}hu-moon.svg">{CV}</div>'
  f'<div class="nx5"><div><small>Next · around 6–8 weeks</small><b>Longer nights are ahead.</b><span>Little by little, sleep starts to stretch.</span></div>{CV}</div>'
