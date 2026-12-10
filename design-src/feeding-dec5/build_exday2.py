@@ -116,17 +116,17 @@ for k, st in enumerate(NURSE):
 # ---------- Exclusively pumping ----------
 # First weeks: 10 bottles x 20 min (200) + 10 pumps x 20 min (200) + washing 50 min = 7½ hours.
 # As he grows: 7 bottles x 15 min (105) + 8 pumps x 20 min (160) + washing 40 min = about 5 hours.
-# Marathon card: one 2-hour gap = bottle 20 + pump & wash 25 + change & settle 30, leaving 45 minutes (Yarden).
+# Marathon card: one 2-hour gap = bottle 20, then burp & settle 30 (burping follows his feed), then pump & wash 25, leaving 45 minutes (Yarden).
 PUMP = [
     dict(bottles=[6.5, 8.8, 11.2, 13.6, 16, 18.2, 20.2, 22.6, 25.5, 28], pumps=[7.6, 10, 12.4, 14.8, 17.1, 19.3, 21.4, 23.8, 26.6, 29.1],
          tot='7½ hours', leg=[('#884866', '10 bottles', '20 min each'), ('#7f9ccf', '10 pumps', '20 min each'), ('#f1b74e', 'Washing', '50 min')],
          gap=('Why it feels like a marathon.', '9 am · He starts feeding', '11 am · Next feed',
-              [('sa', 'Bottle', '20 min', 17), ('sa2', 'Pump &amp; wash', '25 min', 21), ('sb', 'Change &amp; settle', '30 min', 25), ('', 'Left for you', '45 min', 37)],
+              [('sa', 'Bottle', '20 min', 17), ('sb', 'Burp &amp; settle', '30 min', 25), ('sa2', 'Pump &amp; wash', '25 min', 21), ('', 'Left for you', '45 min', 37)],
               'That’s all the time you have before he’s hungry again and it all starts&nbsp;over.')),
     dict(bottles=[6.5, 9.8, 13, 16.2, 19.2, 22, 27], pumps=[7.4, 10.4, 13.6, 16.8, 19.8, 22.8, 25, 28.4],
          tot='About 5 hours', leg=[('#884866', '7 bottles', '15 min each'), ('#7f9ccf', '8 pumps', '20 min each'), ('#f1b74e', 'Washing', '40 min')],
          gap=('Now there’s room to breathe.', '9 am · He starts feeding', 'Noon · Next feed',
-              [('sa', 'Bottle', '15 min', 13), ('sa2', 'Pump &amp; wash', '25 min', 21), ('sb', 'Burp &amp; play', '20 min', 17), ('', 'Left for you', '2 hours', 49)],
+              [('sa', 'Bottle', '15 min', 13), ('sb', 'Burp &amp; play', '20 min', 17), ('sa2', 'Pump &amp; wash', '25 min', 21), ('', 'Left for you', '2 hours', 49)],
               'Many babies also start sleeping one longer stretch at&nbsp;night.')),
 ]
 GTK_P = ('Aim for regular, not perfect.', 'A late or interrupted pump now and then is fine. What counts is pumping&nbsp;regularly.')
@@ -137,9 +137,9 @@ for k, st in enumerate(PUMP):
             f'<div style="margin-left:62px">{TICKS}</div>'
             f'<div class="ddtot"><b>{st["tot"]}</b><span>of feeding, pumping and washing a&nbsp;day.</span><div class="ddleg">{leg}</div></div></div>'
             + gapcard(*st['gap'])
-            + rows('When your routines&nbsp;collide.', [
-                (CLOCK, 'Pump after his feed.', 'Finish feeding him first. A regular routine matters more than the exact&nbsp;minute.', False),
-                (BABY, 'If he cries while you pump.', 'If you’re nearly done, talk to him or offer a pacifier. If he’s hungry or upset, pause, set your milk upright and go to&nbsp;him.', False)]
+            + rows('When he and the pump both need&nbsp;you.', [
+                (CLOCK, 'Feed him first, then pump.', 'If both are due at once, he comes first. Pumping a little late is&nbsp;fine.', False),
+                (BABY, 'If he fusses while you pump.', 'If you’re nearly done, talk to him or offer a pacifier. If he needs you, pause, set your milk upright and go to&nbsp;him.', False)]
                 )[:-12] + f'<span class="ddchip">{INFO}You can finish the pump once he’s&nbsp;settled.</span></div></div>'
             + rows('A few ways to get time&nbsp;back.', [
                 (STACK, 'Get a second set of pump parts.', 'Then you’re never waiting for the last set to wash and&nbsp;dry.', False),
