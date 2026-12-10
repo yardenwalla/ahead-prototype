@@ -71,7 +71,7 @@ build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not j
   [('A few things nobody tells you.', [
      ('clock', 'The clock starts with the first sip.', 'Started at 9? Expect the next one near 11.'),
      ('drop', 'Some feeds are just snacks.', 'He may want more soon after. That’s normal.'),
-     ('up', 'Some days, it’s nonstop again.', 'Growth spurts, around 2 weeks and 2 months.')])])
+     ('up', 'Some days, it’s nonstop again.', 'Likely a growth spurt. It passes in a few days.')])])
 
 PUMP = {
  'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('7½ hours', 'Feeding, pumping and washing', '10 bottles · 10 pumps'),
