@@ -1,0 +1,94 @@
+# Day of feeds v3 (Dec 10), Yarden's structure: how often (around the clock) -> how much (total) -> where the break went (one feed).
+import json
+from build_day import CSS, rows
+CSS3 = '''<style>
+.sw3{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.6);border-radius:16px;padding:4px}
+.sw3 button{border:0;border-radius:13px;padding:10px 0;font:700 14.5px Figtree;color:#8f2f5a;background:transparent;cursor:pointer}
+.sw3 button.on{background:#8f2f5a;color:#fff}
+.h3{font-size:18px;font-weight:800;letter-spacing:-.2px;color:#2f2430;margin:16px 6px 0}
+.ac{display:grid;grid-template-columns:62px 1fr;gap:8px 8px;align-items:center;margin:10px 6px 0}
+.ac em{font-style:normal;font-size:13px;font-weight:700;color:#2f2430}
+.ac .dt{position:relative;height:30px;border-radius:15px;background:linear-gradient(90deg,#fbf0d9 0%,#fdf3e1 30%,#f6dbe4 58%,#e3e2f3 78%,#e3e2f3 92%,#f3e6ea 100%)}
+.ac .dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.ac .dt u.p{background:#c497b0;border-radius:4px;width:8px;height:16px;margin:-8px 0 0 -4px}
+.ac .dt u.k{border-radius:4px;width:8px;height:16px;margin:-8px 0 0 -4px}
+.ax4{display:flex;justify-content:space-between;font-size:11.5px;color:#7d6a72;margin:5px 6px 0 76px}
+.sm{display:flex;justify-content:space-between;margin:0 6px -4px 76px;height:18px}.sm svg{width:16px;height:16px;fill:none;stroke:#a35a7a;stroke-width:1.8;stroke-linecap:round}
+.tot{background:rgba(255,255,255,.75);border-radius:16px;margin:14px 6px 0;padding:12px;text-align:center}
+.tot b{display:block;font-size:28px;font-weight:800;color:#8f2f5a;letter-spacing:-.4px;line-height:1.1}
+.tot span{display:block;font-size:14px;font-weight:600;color:#2f2430;margin-top:2px}.tot small{display:block;font-size:12.5px;color:#7d6a72;margin-top:2px}
+.dv{height:1px;background:#efc9d6;margin:16px 6px 0}
+.cy{padding:8px 6px 0}
+.fn3{font-size:13px;color:#6d5a62;margin:10px 6px 0;line-height:1.4}
+.ex{font-size:12px;color:#8d8590;text-align:center;margin:12px 6px 0;font-style:italic}
+.top{padding:10px 10px 14px}
+</style>'''
+SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
+MOON = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+P = lambda h: ((h - 6) % 24) / 24 * 100      # 6 am → 6 am
+def build(fname, eyebrow, title, lead, S, tracks, h3, cards, gk=None):
+    a = S['a']; segc = ['s1', 's2', 's3', 's4'] if len(a['seg']) == 4 else ['s1', 's2', 's4']
+    trk = ''
+    for key, lab, cls in tracks:
+        n = max(len(v[key]) for v in S.values())
+        trk += f'<em>{lab}</em><div class="dt">' + ''.join(f'<u id="{key}{i}" class="{cls}"></u>' for i in range(n)) + '</div>'
+    segs = ''.join(f'<div class="{segc[i]}" id="g{i}"><b>{n}</b><span>{m}</span></div>' for i, (n, m, _) in enumerate(a['seg']))
+    html = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' + CSS + CSS3 + '</head><body><section id="P">'
+      '<div class="apb"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>'
+      '<div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 1 week</small></div><span></span></div>'
+      f'<div class="k">{eyebrow}</div><h1>{title}</h1><p class="lead">{lead}</p>'
+      '<div class="top"><div class="sw3"><button class="on" data-k="a" onclick="go(this.dataset.k)">These first weeks</button><button data-k="b" onclick="go(this.dataset.k)">As he grows</button></div>'
+      + (f'<div class="h3">{h3}</div>' if h3 else '<div style="height:6px"></div>') +
+      f'<div class="sm"><span style="margin-left:12%">{SUN}</span><span style="margin-right:20%">{MOON}</span></div>'
+      f'<div class="ac">{trk}</div><div class="ax4"><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span><span>6 am</span></div>'
+      f'<div class="tot"><b id="tb">{a["tot"][0]}</b><span>{a["tot"][1]}</span><small id="ts">{a["tot"][2]}</small></div>'
+      '<div class="dv"></div><div class="h3">Where did that break go?</div>'
+      f'<div class="cy"><div class="tm"><span id="t0">{a["t"][0]}</span><span id="t1">{a["t"][1]}</span></div><div class="strip">{segs}</div></div>'
+      + (f'<p class="fn3" id="fn">{a["fn"]}</p>' if a.get('fn') else '') +
+      '<p class="ex">One possible day, not a schedule. Follow his cues.</p></div>'
+      + ''.join(f'<div class="c5"><h2>{h}</h2>{rows(r)}</div>' for h, r in cards)
+      + (f'<div class="gk"><small>GOOD TO KNOW</small><b>{gk[0]}</b><span>{gk[1]}</span></div>' if gk else '')
+      + '</section><script>const S=' + json.dumps(S) + ',TR=' + json.dumps([t[0] for t in tracks]) + ''';
+const P=h=>(((h-6)%24+24)%24/24*100)+'%';
+function go(k){const d=S[k];document.querySelectorAll('.sw3 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ TR.forEach(t=>{for(let i=0;;i++){const e=document.getElementById(t+i);if(!e)break;const h=d[t][i];e.style.opacity=h===undefined?0:1;if(h!==undefined)e.style.left=P(h);}});
+ d.seg.forEach((s,i)=>{const e=document.getElementById('g'+i);e.style.flexGrow=s[2];e.querySelector('b').textContent=s[0];e.querySelector('span').textContent=s[1]});
+ tb.textContent=d.tot[0];ts.textContent=d.tot[2];t0.textContent=d.t[0];t1.textContent=d.t[1];const f=document.getElementById('fn');if(f)f.textContent=d.fn;}
+go(location.hash==='#b'?'b':'a');
+</script></body></html>''')
+    open(fname, 'w').write(html)
+
+day10 = [6.8, 9, 11.4, 13.8, 16, 18.3, 20.4, 22.6, 1.2, 3.8]
+day8 = [7, 10, 13, 16, 19, 22, 1.5, 4.3]
+NURSE = {
+ 'a': dict(f=day10, tot=('5 hours', 'Spent nursing, day and night', '10 feeds · about 30 min each'),
+           t=['9 am · He starts nursing', '11 am · Next feed'], seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('Your break', '70 min', 70)]),
+ 'b': dict(f=day8, tot=('2 hours', 'Spent nursing, day and night', '8 feeds · about 15 min each'),
+           t=['9 am · He starts nursing', 'Noon · Next feed'], seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('Your break', '2½ hours', 150)]),
+}
+build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not just how long feeds take. It’s how often they come around.', NURSE,
+  [('f', 'Nursing', '')], 'Milk, around the clock.',
+  [('A few things nobody tells you.', [
+     ('clock', 'The clock starts with the first sip.', 'Started at 9? Expect the next one near 11.'),
+     ('drop', 'Some feeds are just snacks.', 'He may want more soon after. That’s normal.'),
+     ('up', 'Some days, it’s nonstop again.', 'Growth spurts, around 2 weeks and 2 months.')])])
+
+PUMP = {
+ 'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('7½ hours', 'Feeding, pumping and washing', '10 bottles · 10 pumps'),
+           t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Bottle', '20 min', 20), ('Baby care', '30 min', 30), ('Pump & wash', '25 min', 25), ('Break', '45 min', 45)],
+           fn='Just 45 minutes until his next feed. And somewhere in there, you need to eat, too.'),
+ 'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 1.5, 4.5], tot=('About 5 hours', 'Feeding, pumping and washing', '7 bottles · 8 pumps'),
+           t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Bottle', '15 min', 15), ('Baby care', '20 min', 20), ('Pump & wash', '25 min', 25), ('Break', '2 hours', 120)],
+           fn='Two hours until his next feed. Enough to eat, rest or get out.'),
+}
+build('day3_pumping.html', 'EXCLUSIVELY PUMPING', 'Feed. Pump. Wash. Repeat.', 'Even when he’s finished eating, your work might not be done.', PUMP,
+  [('b', 'Bottles', 'k'), ('p', 'Pumps', 'p')], None,
+  [('When both need you at once.', [
+     ('clock', 'Time to pump, but he’s still eating?', 'Finish his feed first. Regular matters more than the exact minute.'),
+     ('smile', 'Mid-pump and he needs you?', 'Pause and set the bottles upright. Finish once he’s settled.')]),
+   ('A few ways to get time back.', [
+     ('parts', 'Get extra pump parts.', 'A clean set means no waiting for the last one to dry.'),
+     ('bed', 'Give him a spot beside you.', 'A bassinet or play yard nearby. Your voice may settle him.'),
+     ('people', 'Split the jobs.', 'If someone else is around, they feed him while you pump.')])],
+  gk=('Aim for regular, not perfect.', 'A late or interrupted pump now and then is fine.'))
+print('ok')
