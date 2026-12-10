@@ -133,7 +133,7 @@ page += '''<style>
 .dnx b{display:block;font-size:14.5px;margin-top:9px}.dnx span{display:block;font-size:12.5px;margin-top:1px;line-height:1.35}
 .dnx .d b{color:#25304a}.dnx .d span{color:#7a6a50}.dnx .n b{color:#fff}.dnx .n span{color:#c9d6ee}
 .ib{width:38px!important;height:38px!important;border-radius:50%!important}.ib .ic{width:19px!important;height:19px!important;stroke-width:1.8!important}
-.sfl{display:flex;align-items:center;gap:12px;border-top:1px solid #eceff5;margin-top:12px;padding-top:12px}.sfl>div{flex:1}.sfl b{display:block;font-size:15.5px;color:#25304a}.sfl span{display:block;font-size:13px;color:#64708a;margin-top:1px}
+.sfl{display:flex;align-items:center;gap:12px;border-top:1px solid #eceff5;margin-top:12px;padding:12px 0 2px}.sfl>div{flex:1}.sfl b{display:block;font-size:15.5px;color:#25304a}.sfl span{display:block;font-size:13px;color:#64708a;margin-top:1px}
 .mini{background:#f2f5fb;border-radius:16px;padding:10px 12px 12px;margin-top:12px}
 .mini .sw2{margin:0 0 10px;background:#e6edf8}
 .mini .lb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#25304a;margin:8px 0 5px}
@@ -172,7 +172,7 @@ nb = (header('Newborn', '3 weeks') +
  f'<div class="ph3"><figure><img src="{S}nb-close-b.jpg" style="object-position:50% 55%"><span class="n">1</span><figcaption><b>Keep him close</b><span>Head &amp; bottom</span></figcaption></figure>'
  f'<figure><img src="{S}nb-bottom-b.jpg" style="object-position:50% 55%"><span class="n">2</span><figcaption><b>Bottom first</b><span>Then back &amp; head</span></figcaption></figure>'
  f'<figure><img src="{S}nb-chest-b.jpg" style="object-position:50% 50%"><span class="n">3</span><figcaption><b>Hand on chest</b><span>Let go slowly</span></figcaption></figure></div>'
- + hub('Won’t settle, or up again already?') + f'<div class="sfl"><span class="ib" style="background:#e7effc">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div></div>'
+ + f'<div class="sfl"><span class="ib" style="background:#e7effc">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div>' + hub('Won’t settle, or up again already?') + '</div>'
  '<h2 class="s5">Now, let’s get you some rest.</h2>'
  f'<div class="hu5"><div><small>HAPPENING NOW · THESE FIRST WEEKS</small><b>Make his next stretch yours, too.</b><span>Take turns, say yes to help, and check in on you.</span></div><img src="{S}hu-moon.svg">{CV}</div>'
  f'<div class="nx5"><div><small>Next · around 6–8 weeks</small><b>Longer nights are ahead.</b><span>Little by little, sleep starts to stretch.</span></div>{CV}</div>'
