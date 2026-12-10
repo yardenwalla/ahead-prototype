@@ -40,6 +40,7 @@ page += '''<style>
 .st .r b{text-align:right;color:#3d5a86}
 .ln .an6{min-height:78px;box-sizing:border-box}
 .hu5 img{width:46px!important;height:46px!important}
+.smc{background:#eef3fb;border-radius:16px;padding:14px 16px 12px;margin-top:2px}.smc>b{display:block;font-size:15.5px;color:#25304a;margin-bottom:10px}.smc small{display:block;font-size:12.5px;color:#6b7690}.smc svg.smw{display:block;width:100%;height:84px;margin:6px 0 4px}.smc .lg{display:flex;gap:18px;margin-top:8px;font-size:13.5px;color:#4d5872}.smc .lg span{display:flex;align-items:center;gap:7px}.smc .sq{width:12px;height:12px;border-radius:3px;background:#6f8fc0}.smc .dt{width:12px;height:12px;border-radius:50%;background:#e3a84a}.smc p{margin:8px 0 0;font-size:12.5px;color:#7a8399}
 .dsw button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-3px;margin-right:6px}.dnp{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:#fff6e6;transition:background .3s}.dnp.isn{background:linear-gradient(170deg,#2d416a,#425f8f)}.dnp>img{width:64px!important;height:64px!important;border-radius:50%!important;object-fit:cover!important;flex:none;padding:0!important;max-width:none!important}.dnp b{display:block;font-size:15.5px;color:#25304a}.dnp span{display:block;font-size:13.5px;color:#64708a;margin-top:2px;line-height:1.38}.dnp a{display:block;font-size:14px;font-weight:600;color:#3d5a86;margin-top:6px}.dnp.isn b{color:#fff}.dnp.isn span{color:#c9d6ee}.dnp.isn a{color:#f3d38a}
 .rowc{padding:4px 14px 6px!important}.rowc .sfl{border-top:0;margin-top:0;padding:10px 0}.rowc .ib{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;margin:0!important}.rowc .ib .ic{width:22px;height:22px}.rowc .sfl span.lkt{color:#3d5a86;font-weight:600;font-size:14px;margin-top:3px}.rowc .sfl>.ib{flex:0 0 44px!important}.rowc .sfl>img.ph{flex:0 0 56px!important;width:56px!important;height:56px!important;max-width:none!important;border-radius:50%!important;object-fit:cover!important;display:block!important;padding:0!important;background:none!important}.dnx>div{padding:14px 14px 16px}.dnx b{margin-top:6px}
 </style>'''
@@ -251,20 +252,38 @@ SM_BEFORE = [(20.1, 25.6), (26.0, 31.8)]
 SM_NOW = [(20.1, 22.0), (22.3, 24.1), (24.4, 26.2), (26.5, 28.6), (28.9, 31.8)]
 smt = lambda segs, cid: (f'<div class="trk one" id="{cid}">' + ''.join(
     f'<i class="h" style="left:{lp(a+.06)};width:{lw(a, b-.12)}"></i>' for a, b in segs) + '</div>')
+def wave(sep):
+    L, D = 12, 90
+    gid = 'smg1' if sep else 'smg0'
+    top = L if sep else 30
+    out = [f'<svg viewBox="0 0 300 100" class="smw" preserveAspectRatio="none"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4ebf7"/><stop offset="1" stop-color="#c3d1eb"/></linearGradient></defs>',
+           f'<path d="M0 {L}H300M0 {D}H300" stroke="#cfd9ea" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>']
+    w, gap = (67, 10) if sep else (75, 0)
+    xs = [i * (w + gap) + (2 if sep else 0) for i in range(4)]
+    line = ''
+    for i, x in enumerate(xs):
+        seg = f'C{x+14} {top} {x+16} {D} {x+w/2} {D}C{x+w-16} {D} {x+w-14} {top} {x+w} {top}'
+        out.append(f'<path d="M{x} {top}{seg}V100H{x}Z" fill="url(#{gid})"/>')
+        line += (f'M{x} {top}' if (sep or i == 0) else '') + seg
+    out.append(f'<path d="{line}" stroke="#6f8fc0" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    if sep:
+        out += [f'<circle cx="{x + w + gap/2}" cy="8" r="5.5" fill="#e3a84a"/>' for x in xs[:3]]
+    return ''.join(out) + '</svg>'
 SMS = {
- 'before': ('1 wake-up', 'Long, settled stretches.', 'He drifted from one sleep cycle to the next without fully waking.'),
- 'now': ('4 wake-ups', 'It’s his sleep growing up.', 'That 4-month sleep regression? He now wakes between sleep cycles, like you do.'),
+ 'before': ('Drifting from cycle to cycle', 'Sleep was a little simpler.', 'He drifted from one sleep cycle to the next without fully waking.'),
+ 'now': ('More chances to wake up', 'Going backward? Not really.', 'His sleep is becoming more like yours. He may need help settling between cycles.'),
 }
 INFO = "<circle cx='12' cy='12' r='8.5'/><path d='M12 11v5M12 8h.01'/>"
 TRAIN = "<path d='M5 7h14M5 12h14M5 17h14'/><circle cx='9' cy='7' r='1.8'/><circle cx='15' cy='12' r='1.8'/><circle cx='8' cy='17' r='1.8'/>"
 sm = (header('Sleep matures', '4 months') +
- f'<div class="tp6" id="smh"><div class="tt"><div class="tx"><div class="k">SLEEP · SLEEP MATURES</div><h1>Wait… weren’t we sleeping better?</h1><p>His sleep is changing. You’re not doing anything wrong.</p></div>{scene("m3")}</div>'
+ f'<div class="tp6" id="smh"><div class="tt"><div class="tx"><div class="k">SLEEP · SLEEP MATURES</div><h1>Wait… weren’t we sleeping better?</h1><p>Hello, 4-month sleep regression.</p></div>{scene("m3")}</div>'
  '<div class="band"><div class="sw5">'
  '<div data-k="before" onclick="smx(this.dataset.k)">Before</div><div class="on" data-k="now" onclick="smx(this.dataset.k)">Around now</div></div>'
- '<div class="chart"><div class="big2"><span>His night <em style="font-style:normal;font-weight:500;color:#7a8399;font-size:12.5px">· example</em></span><b id="smn">4 wake-ups</b></div>'
- + smt(SM_BEFORE, 'smb').replace('class="trk one"', 'class="trk one" style="display:none"') + smt(SM_NOW, 'smw') +
- '<div class="ax"><span>8 pm · bedtime</span><span>2 am</span><span>8 am</span></div></div></div>'
- f'<div class="an6" style="display:block"><b id="smbb">{SMS["now"][1]}</b><span id="smss">{SMS["now"][2]}</span><a>What’s changing at 4 months {CV}</a></div></div>'
+ f'<div class="smc"><b id="smn">{SMS["now"][0]}</b><small>Lighter sleep</small>'
+ f'<div id="smb" style="display:none">{wave(False)}</div><div id="smw">{wave(True)}</div>'
+ '<small>Deeper sleep</small><div class="lg"><span><i class="sq"></i>Sleep cycle</span><span id="smd"><i class="dt"></i>Might wake up</span></div>'
+ '<p>Illustration · one stretch of sleep</p></div></div>'
+ f'<div class="an6" style="display:block"><b id="smbb">{SMS["now"][1]}</b><span id="smss">{SMS["now"][2]}</span><a>What’s changing and how to help {CV}</a></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '1¼–2½ hrs', ''), ('Naps', '3–4 a day', '')], '') +
  f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}sm-up.jpg" style="object-position:50% 40%"><div><b>Up again. And again.</b><span class="lkt">What to do when he wakes</span></div>{CV}</div></div>'
  f'<div class="c5"><div class="hd5"><div><b>What if he could fall back asleep on his own?</b><small>A little practice, with a little less help from you.</small></div>{CV}</div>'
@@ -281,7 +300,7 @@ sm = (header('Sleep matures', '4 months') +
  '<script>'
  f'const SMS={json.dumps(SMS)};'
  '''function smx(k){document.querySelectorAll('#smh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
- smb.style.display=k==='before'?'':'none';smw.style.display=k==='now'?'':'none';smn.textContent=SMS[k][0];smbb.textContent=SMS[k][1];smss.textContent=SMS[k][2];}
+ smb.style.display=k==='before'?'':'none';smw.style.display=k==='now'?'':'none';smn.textContent=SMS[k][0];smd.style.visibility=k==='now'?'visible':'hidden';smbb.textContent=SMS[k][1];smss.textContent=SMS[k][2];}
 if(location.hash==='#before')smx('before');
 </script></body></html>''')
 open('sleep13_sm.html', 'w').write(page + sm)
