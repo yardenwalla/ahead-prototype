@@ -193,7 +193,7 @@ ln = (header('Longer nights', '7 weeks') +
  f'<div class="trk one">{segs}</div><div class="ax"><span>8 pm · bedtime</span><span>2 am</span><span>8 am</span></div></div></div>'
  '<div class="an6" style="display:block"><b id="lnb">Often right after bedtime.</b><span id="lns">And longer stretches are on the way.</span>'
  f'<a>What does “sleeping through” mean? {CV}</a></div></div>'
- + glance('What’s typical · 7 weeks', [('Total sleep', '14–17 hrs', 'Naps + night'), ('Wake window', '1–1½ hrs', 'Between sleeps'), ('Naps', '3–5', 'A day')], '<span>Over 24 hours · Every baby varies</span>') +
+ + glance('What’s typical · 7 weeks', [('Total sleep', '14–17 hrs', 'Naps + night'), ('Wake window', '1–1½ hrs', 'Between sleeps'), ('Naps a day', '3–5', '')], '<span>Over 24 hours · Every baby varies</span>') +
  # tempted to stay up: Yarden's original one-line card (the header already shows the first stretch)
  f'<div class="c5"><div class="sf"><span class="ib" style="background:#fff3dc">{svg(I["moon"])}</span><div><b>Tempted to stay up?</b><span>Go to bed when he does, and his longest stretch is yours, too.</span></div>{CV}</div></div>'
  # day and night
