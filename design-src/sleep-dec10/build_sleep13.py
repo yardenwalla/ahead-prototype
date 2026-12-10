@@ -103,6 +103,7 @@ page += '''<style>
 .is-you .trk.one i.h{background:#dde5f2}
 .trk.one i.y{background:#5677a6}
 .trk.one i.lng{background:#5677a6}
+.trk.one i.lng{background:linear-gradient(90deg,#5677a6,#6f8fc0)}
 .mini{background:#f2f5fb;border-radius:16px;padding:10px 12px 12px;margin-top:12px}
 .mini .sw2{margin:0 0 10px;background:#e6edf8}
 .mini .lb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#25304a;margin:8px 0 5px}
@@ -160,14 +161,14 @@ if(location.hash==='#you')day('you');if(location.hash==='#needs')nz('needs');
 open('sleep13_nb.html', 'w').write(page + nb)
 
 # ---------------- Longer nights: the longest stretch grows, in the top card ----------------
-N0, NS = 19, 12
+N0, NS = 20, 12
 lp = lambda h: pct(h, NS, N0)
 lw = lambda a, b: pct(b - a + N0, NS, N0)
 # Example nights, 7 pm–7 am. Each state has the same three slots so the bars can grow into each other.
 LNS = {
- 'now': dict(n='4 hrs', b='Hello, four hours.', s='It often comes first, right after bedtime.', seg=[(20, 24), (24.5, 27.5), (28, 31)]),
- 'mid': dict(n='5½ hrs', b='Then five or six in a row.', s='For many babies by 3–4 months.', seg=[(20, 25.5), (26, 28.5), (29, 31)]),
- 'six': dict(n='8 hrs', b='A full night, for many.', s='Some still wake for a feed. That’s normal.', seg=[(20, 28), (28.4, 31), (31, 31)]),
+ 'now': dict(n='4 hrs', b='Hello, four hours.', s='It often comes first, right after bedtime.', seg=[(20.1, 24)]),
+ 'mid': dict(n='5½ hrs', b='Then five or six in a row.', s='For many babies by 3–4 months.', seg=[(20.1, 25.5)]),
+ 'six': dict(n='8 hrs', b='A full night, for many.', s='Some still wake for a feed. That’s normal.', seg=[(20.1, 28)]),
 }
 segs = ''.join(f'<i class="{"lng" if i == 0 else "h"}" id="s{i}" style="left:{lp(a+.06)};width:{lw(a, max(a, b-.12))}"></i>' for i, (a, b) in enumerate(LNS['now']['seg']))
 # Stay up vs bed (his first stretch 8 pm–12 am; your share of it)
@@ -177,17 +178,12 @@ ln = (header('Longer nights', '7 weeks') +
  '<div class="band"><div class="sw5" style="grid-template-columns:repeat(3,minmax(0,1fr))">'
  '<div class="on" data-k="now" onclick="gr(this.dataset.k)">Now</div><div data-k="mid" onclick="gr(this.dataset.k)">3–4 months</div><div data-k="six" onclick="gr(this.dataset.k)">6 months+</div></div>'
  '<div class="chart"><div class="big2"><span>His longest stretch</span><b id="lnn">4 hrs</b></div>'
- f'<div class="trk one">{segs}</div><div class="ax"><span>7 pm</span><span>1 am</span><span>7 am</span></div></div></div>'
+ f'<div class="trk one">{segs}</div><div class="ax"><span>8 pm · bedtime</span><span>2 am</span><span>8 am</span></div></div></div>'
  '<div class="an6" style="display:block"><b id="lnb">Hello, four hours.</b><span id="lns">It often comes first, right after bedtime.</span>'
  f'<a>What does “sleeping through” mean? {CV}</a></div></div>'
  + glance('What’s typical · 7 weeks', [('14–17', 'Hours a day'), ('1–1½', 'Hours awake'), ('Back', 'Every sleep')], '<span>Over 24 hours · Every baby varies</span>') +
- # tempted to stay up: the stay-up switch, small
- f'<div class="c5"><div class="hd5"><div><b>Staying up to enjoy the quiet?</b><small>Understandable. His first stretch is your best one, too.</small></div></div>'
- '<div class="mini"><div class="sw2"><button class="on" data-k="up" onclick="su(this.dataset.k)">Stay up till 11</button><button data-k="early" onclick="su(this.dataset.k)">Bed when he goes</button></div>'
- f'<div class="lb">His first stretch<b>4 hrs</b></div><div class="trk one"><i class="h" style="left:{lp(20.06)};width:{lw(20,23.88)}"></i></div>'
- f'<div class="lb">Yours<b id="sun">45 min</b></div><div class="trk one"><i class="y" id="suy" style="left:{lp(23.25)};width:{lw(23.25,23.94)}"></i></div>'
- '<div class="ax"><span>7 pm</span><span>1 am</span><span>7 am</span></div></div>'
- '<div class="ans2"><b id="sub">You catch 45 minutes of it.</b></div></div>'
+ # tempted to stay up: Yarden's original one-line card (the header already shows the first stretch)
+ f'<div class="c5"><div class="sf"><span class="ib" style="background:#fff3dc">{svg(I["moon"])}</span><div><b>Tempted to stay up?</b><span>Understandable. But if you go to bed when he does, his longest stretch is yours, too.</span></div>{CV}</div></div>'
  # day and night
  '<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>Help him tell them apart.</small></div></div>'
  f'<div class="dn2"><div style="background:#fff6e6"><small style="color:#9a6a1f">{svg(I["sun"]).replace(chr(99)+"lass=\"ic\"","")}Day</small><img src="{A}hero-1.jpg" style="object-position:50% 30%"><b>Bright and chatty</b><span>Daylight, talking, play</span></div>'
@@ -211,7 +207,7 @@ ln = (header('Longer nights', '7 weeks') +
 function gr(k){const d=LNS[k];document.querySelectorAll('#lnh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
  d.seg.forEach(([a,b],i)=>{const e=document.getElementById('s'+i);e.style.left=Lp(a+.06);e.style.width=Lw(a,b-.12)});
  lnn.textContent=d.n;lnb.textContent=d.b;lns.textContent=d.s;}
-function su(k){const d=SU[k];document.querySelectorAll('.mini .sw2 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+function su(k){return;const d=SU[k];document.querySelectorAll('.mini .sw2 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  suy.style.left=Lp(d[2][0]);suy.style.width=Lw(d[2][0],d[2][1]-.06);sun.textContent=d[0];sub.textContent=d[1];}
 const h=location.hash.slice(1);if(LNS[h])gr(h);if(h==='early')su('early');
 </script></body></html>''')
