@@ -416,7 +416,7 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
-    subpage('exday', 'exday.html'),
+    *[subpage(f'exday_{i}', f'exday_{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     subpage('cluster', 'cluster.html'),
     subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {
@@ -480,6 +480,9 @@ SUBPAGES = [
                     '<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>')]),
     subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Warm it up': 'ready',
         'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Pick the right nipple.': 'nipples', 'Wash up after.': 'clean'}, raw=('h1',)),
+    # Dec 9 (Yarden): topping up was a menu of 7 links. Now its own short path; the bottle routine stays on bhub9_combo.
+    subpage('topup', 'topup.html', {'Offer a small top-up.': 'bottledeck', 'Pump at bottle times.': 'pumpdeck',
+        'Making the bottle, nipples and washing\u00a0up': 'combobottles'}, raw=('h1',)),
 ]
 
 # ---------------------------------------------------------------- Milk feeds (6 weeks to about 4 months)
