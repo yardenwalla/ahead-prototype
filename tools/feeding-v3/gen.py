@@ -416,7 +416,7 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
-    *[subpage(f'exday_{i}', f'exday_{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    *[subpage(f'exday_{i}', f'exday_{i}.html', {'Feeds take a while early on.': 'feedlength'}, marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     subpage('cluster', 'cluster.html'),
     subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {

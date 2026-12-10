@@ -14,9 +14,14 @@ STATES = [
        label=('A longer stretch', 78), note='<b>Feeds slowly spread out.</b> Often with one longer stretch at night.'),
 ]
 TABS = ['These first weeks', 'In a month or two']
-ROWS = [('var(--t3)', CLOCK, 'The clock starts with the first sip.', 'Started at 9? Three hours means noon, so the gaps don’t&nbsp;stretch.'),
-        ('var(--t2)', DROP, 'Some feeds are just snacks.', 'A small feed, then another soon after, is perfectly&nbsp;normal.'),
-        ('var(--t5)', UP, 'Some days, he wants more.', 'Growth spurts can bring a few extra-hungry&nbsp;days.')]
+TIMER = '<svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg>'
+CHEV = '<svg class="chev" style="color:#c9a3b2;align-self:center" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
+# Dec 10 (Yarden): every row explains why the chart's gaps feel so short; nothing repeats the main page's Day / Evening / Night switch.
+ROWS = [('var(--t1)', CLOCK, 'The clock starts with the first sip.', 'Started at 9? Three hours means noon, so the gaps don’t&nbsp;stretch.', False),
+        ('var(--t2)', TIMER, 'Feeds take a while early on.', 'Burps, pauses and diaper changes all add&nbsp;up.', True),
+        ('var(--t3)', DROP, 'Some feeds are just snacks.', 'A small feed, then another soon after, is perfectly&nbsp;normal.', False)]
+GTK = ['<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>It really is most of your day.</b><span>Ten half-hour feeds add up to 5 hours. It gets quicker&nbsp;soon.</span></div>',
+       '<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>Feeds get quicker, too.</b><span>By 2–3 months, many feeds take just 10–&#8288;20&nbsp;minutes.</span></div>']
 CSS = '<style>.tb3{display:flex;gap:6px;margin:0 0 12px}.tb3 span{flex:1;text-align:center;padding:8px 4px;border-radius:999px;background:#f6eef2;font-size:13.5px;font-weight:650;color:#8f4a68}.tb3 span.on{background:#8f2f5a;color:#fff}</style>'
 for k, st in enumerate(STATES):
     tabs = '<div class="tb3">' + ''.join(f'<span{" class=\"on\"" if i == k else ""}>{t}</span>' for i, t in enumerate(TABS)) + '</div>'
@@ -26,9 +31,10 @@ for k, st in enumerate(STATES):
     parts = '<div class="parts">' + ''.join(f'<div><b>{n}</b><span>{p}</span></div>' for n, p in zip(st['parts'], ['Morning', 'Afternoon', 'Evening', 'Overnight'])) + '</div>'
     ticks = re.search(r'<div class="ticks">.*?</div>', base).group(0)
     rib = f'<div class="rib">{tabs}<div class="who">One possible day of feeds</div>{band}{ticks}{parts}<p class="not">{st["note"]}</p></div>'
-    rows = ''.join(f'<div class="r3" style="align-items:flex-start"><span class="i" style="background:{bg}">{svg}</span><div><b>{t}</b><span>{l}</span></div></div>' for bg, svg, t, l in ROWS)
-    mo = f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Things nobody tells&nbsp;you.</h2><div class="rows3">{rows}</div></div></div>'
-    gtk = '<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>It’s most of your day right now.</b><span>That’s normal. Let others take the&nbsp;rest.</span></div>'
+    FLEX = ' style="flex:1"'
+    rows = ''.join(f'<div class="r3" style="align-items:flex-start"><span class="i" style="background:{bg}">{svg}</span><div{FLEX if ch else ""}><b>{t}</b><span>{l}</span></div>{CHEV if ch else ""}</div>' for bg, svg, t, l, ch in ROWS)
+    mo = f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Why it can feel&nbsp;nonstop.</h2><div class="rows3">{rows}</div></div></div>'
+    gtk = GTK[k]
     i = base.find('<div class="rib">'); j = base.find('</section>', i)
     out = base[:i] + rib + ' ' + mo + gtk + ' ' + base[j:]
     out = out.replace('</head>', CSS + '</head>', 1)
