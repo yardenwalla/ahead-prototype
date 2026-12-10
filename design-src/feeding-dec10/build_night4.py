@@ -74,4 +74,4 @@ function go(k){const d=S[k];document.querySelectorAll('.sw button').forEach(b=>b
  cb.textContent=d.b;cs.textContent=d.s;}
 go({'#b':'b','#c':'c'}[location.hash]||'a');
 </script></body></html>''')
-open('night4_nurse.html','w').write(page(False)); open('night4_pump.html','w').write(page(True)); print('ok')
+if __name__=='__main__': open('night4_nurse.html','w').write(page(False)); open('night4_pump.html','w').write(page(True)); print('ok')
