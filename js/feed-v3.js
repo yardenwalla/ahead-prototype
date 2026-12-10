@@ -301,9 +301,24 @@
       if (nurse()) q('ryb-done').textContent = unesc(F('If {s’s} done, let {o} be done. {S} {don’t|doesn’t} have to take the other side.'));
       w.querySelectorAll('[data-ryb]').forEach(b => { const i = +b.dataset.ryb; b.classList.toggle('x-on', i === st.k); b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
         b.setAttribute('aria-pressed', i === st.k); b.setAttribute('onclick', `__fv3Set(this,'k',${i})`); b.setAttribute('onkeydown', kb); }); } };
-  // How long feeds take (nursing): ring his age's tile and call it Now (first weeks under 6 weeks, 2–3 months up to 16 weeks, then 4 months+).
-  CTRL.fl_nurse = { init() {}, apply: (w) => { const d = days(), n = d < 42 ? 0 : d < 112 ? 1 : 2;
-      w.querySelectorAll('[data-fl]').forEach(t => { const on = +t.dataset.fl === n; t.classList.toggle('x-nw', on); if (on) t.querySelector('small').textContent = 'Now'; }); } };
+  // How long feeds take: tap a tile to see what it means; it opens on his age (nursing) or on "Just right" (bottle).
+  // Nursing ages: first weeks under 6 weeks, 2–3 months up to 16 weeks, then 4 months+ (KidsHealth: 5–10 minutes a side once skilled).
+  const FL = {
+    fl_nurse: [['Long feeds are normal early on.', '{S’s} still learning, and your milk is still settling in.'],
+               ['Feeds start to speed up.', '{S’s} getting stronger and better at nursing.'],
+               ['Quick feeds can be full feeds.', 'Wet diapers and gains at {p} checkups tell you {s’s} getting enough.']],
+    fl_bottle: [['Gulping can mean a fast flow.', '{S} may cough, dribble or spit up more. Try a slower nipple.'],
+                ['Right where {s} should be.', 'Slow enough to notice {s’s} full, quick enough not to tire {o} out.'],
+                ['Long bottles can tire {o} out.', '{S} may use more energy than {s} {take|takes} in. Start with the nipple.']] };
+  const flNow = () => { const d = days(); return d < 42 ? 0 : d < 112 ? 1 : 2; };
+  ['fl_nurse', 'fl_bottle'].forEach(t => { CTRL[t] = {
+    init: (w, st) => { if (st.k == null) st.k = t === 'fl_nurse' ? flNow() : 1; },
+    apply: (w, st) => { const q = sl => w.querySelector(`[data-slot="${sl}"]`), T = FL[t][st.k];
+      q('fl-h').textContent = unesc(F(T[0])); q('fl-p').textContent = unesc(F(T[1]));
+      w.querySelectorAll('[data-fl]').forEach(b => { const i = +b.dataset.fl; b.classList.toggle('x-nw', i === st.k);
+        if (t === 'fl_nurse' && i === flNow()) b.querySelector('small').textContent = 'Now';
+        b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); b.setAttribute('aria-pressed', i === st.k);
+        b.setAttribute('onclick', `__fv3Set(this,'k',${i})`); b.setAttribute('onkeydown', kb); }); } }; });
   // Packing breast milk: about 1–1½ oz for each hour apart, in small bottles (one drawn per 2 hours).
   CTRL.pk = { init: (w, st) => { if (st.h == null) st.h = 1; },
     apply: (w, st) => { const H = [2, 4, 6, 8][st.h], q = s => w.querySelector(`[data-slot="${s}"]`);
