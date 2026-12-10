@@ -19,7 +19,7 @@
     day: 'v3:exday', cluster: 'v3:cluster', wake: 'v3:wake', challenges: 'v3:challenges', milk: 'v3:milk', bottles: 'v3:bottles',
     vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
     weight: 'v3:weight', topup: 'v3:topup', combobottles: 'v3:combobottles', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
-    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples', flnurse: 'v3:flnurse', flbottle: 'v3:flbottle',
+    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples', flnurse: 'v3:flnurse', flbottle: 'v3:flbottle', feedlength: 'v3:feedlength',
     enough: 'v3:enough', store: 'v3:store', bottlekeep: 'v3:bottlekeep', size: 'v3:size', amount: 'v3:amount',
     feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:2', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
@@ -54,6 +54,14 @@
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
   // Lines that change with how a family feeds, on pages they share (QA Dec 6). [template, when, from, to]; '' removes the row.
   const SWAP = [
+    // Feeding at night trick for pumping families (Yarden, Dec 10)
+    ['nt', () => pumpOnly(), '<b>Keep nights boring.</b><span>Low lights, soft voices, a diaper change only if needed. Then back down on {p} back, in {p} own firm, flat space.</span>',
+      '<b>Make the most of {p} first stretch.</b><span>If it fits your routine, pump right before bed.</span>'],
+    // A day of feeds (Yarden's Dec 10 mock): pumping families get their own page (exday_p*); bottle-only families get feeding words, not nursing.
+    ...['exday_0', 'exday_1'].flatMap(t => [
+      [t, () => !nurse(), '<span>spent nursing</span>', '<span>spent feeding</span>'],
+      [t, () => !nurse(), '>Nurse<span>', '>Bottle<span>'],
+      [t, () => !nurse(), 'As nursing gets easier for {o}, feeds often get shorter.', 'As {s} {get|gets} stronger, bottles often go faster.']]),
     ['clog', () => pumpOnly(), '<b>Keep nursing on both sides.</b><span>Feed as often as usual. No need to pump extra to drain it.</span>',
       '<b>Keep pumping on both sides.</b><span>Pump as often as usual. No need to add extra sessions.</span>'],
     ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',
@@ -111,6 +119,8 @@
   ];
   // Rows a family doesn't need, found by their words: [template, when, words in the row, row selector]
   const DROP = [['enough2', () => !nurse(), 'Listen for those little swallows.', '.x-si'],
+    // Feeding at night: the pumping card only for families who pump (Yarden, Dec 10)
+    ['nt', () => !pumpOnly(), 'Why are you still up?', '.x-nzpz'],
     // Weaning link on 'Already?!' only for families giving breast milk
     ['ml_one', () => !breast(), 'Ready to stop? Here’s how', '.x-mlk'], ['ml_one', () => !breast(), 'Nursing? No need to stop.', '.x-gtk']];
   function render(id, slots, onReady) {
@@ -140,10 +150,10 @@
   const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
-    exday: () => 'exday_' + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
+    exday: () => (pumpOnly() ? 'exday_p' : 'exday_') + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', combobottles: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
-    nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle',
+    nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle', feedlength: () => nurse() ? 'fl_nurse' : 'fl_bottle',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
     vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
