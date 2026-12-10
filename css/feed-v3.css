@@ -467,6 +467,7 @@
 #main :is(.fv3-exmf_nurse,.fv3-exmf_bottle) .x-rr2 .x-ri{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
 #main :is(.fv3-exmf_nurse,.fv3-exmf_bottle) .x-rr2 .x-ri svg{width:21px;height:21px;fill:none;stroke:#8f4a68;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #main :is(.fv3-exmf_nurse,.fv3-exmf_bottle) .x-t4 .x-tm{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#7d6a74;margin-bottom:4px}
+#main :is(.fv3-nt,.fv3-nt_a,.fv3-nt_p) .x-wzs{margin:0 0 12px;font-size:14.5px;color:#7d7580}
 #main :is(.fv3-nt,.fv3-nt_a,.fv3-nt_p) .x-lk6{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #f1ebe8;font-size:15px;font-weight:600;color:var(--fi)}
 #main :is(.fv3-nt,.fv3-nt_a,.fv3-nt_p) .x-lk6 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
 #main :is(.fv3-nt_a,.fv3-nt_p) .x-nrw{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -1017,7 +1018,6 @@
 #main .fv3-nt .x-nk{padding:6px 18px 18px!important}
 #main .fv3-nt .x-nk .x-sky{height:74px!important}
 #main .fv3-nt .x-nk h3{margin-top:18px!important}
-#main .fv3-nt .x-wzs{margin:0 0 12px;font-size:14.5px;color:#7d7580}
 #main .fv3-nt_p .x-pp{display:flex;align-items:center;gap:8px;padding:14px 16px;font-size:14.5px;color:#4f4a55}
 #main .fv3-nt_p .x-pp i{width:18px;height:18px;border-radius:6px;flex:none}
 #main .fv3-nt_p .x-pp b{font-weight:700;color:var(--ink)}

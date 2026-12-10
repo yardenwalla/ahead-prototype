@@ -88,6 +88,7 @@ base = nt[:i] + cmp_ + '\n ' + nt[j:]
 base = base.replace('<p class="lead">Some babies are sleeping a little longer. Others are still regulars at the midnight milk bar.</p>',
                     '<p class="lead">A longer stretch may be around the corner. Night feeds are still&nbsp;normal.</p>')
 base = re.sub(r'<p class="wzs">.*?</p>', '', base, count=1)
+base = base.replace('Low lights, soft voices, a diaper change only if needed. Then back down on his back, in his own firm, flat space.', 'Low lights, soft voices, diapers only if needed. Then back to bed, on his&nbsp;back.')
 base = base.replace('Finally asleep. Do I wake him?', 'Wake him, or let him&nbsp;sleep?')
 base = base.replace('</head>', NCSS + '</head>', 1)
 open('nt_a.html', 'w').write(base)
@@ -97,3 +98,14 @@ p = re.sub(r'<div class="gtk"><small>A LITTLE TRICK</small><b>Keep nights boring
            '<div class="gtk"><small>A LITTLE TRICK</small><b>Make the most of his first&nbsp;stretch.</b><span>If it fits your routine, pump right before&nbsp;bed.</span></div>', p, count=1)
 open('nt_p.html', 'w').write(p)
 print('ok', 'lead replaced' if 'around the corner' in base else 'LEAD NOT FOUND')
+
+# Dec 10 (Yarden): by Milk feeds most babies are past "wake him?". One short answer instead of two rows.
+def wake_short(h):
+    a = h.index('<div class="mo"', h.index('Wake him, or let him') - 400)
+    a = h.rfind('<div class="mo"', 0, h.index('Wake him, or let him'))
+    b = h.index('<div class="lk6">', a)
+    new = ('<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Sleeping longer? Let&nbsp;him.</h2>'
+           '<p class="wzs" style="margin:0 0 4px;font-size:14.5px;color:#4f4a55;line-height:1.45">Growing well? No need to wake him. Born early or gaining slowly? Ask his&nbsp;pediatrician.</p>')
+    return h[:a] + new + h[b:]
+for f in ('nt_a.html', 'nt_p.html'):
+    h = open(f).read(); open(f, 'w').write(wake_short(h))
