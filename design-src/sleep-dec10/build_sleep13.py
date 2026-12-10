@@ -149,9 +149,9 @@ HIS = [(1, 3), (4, 6), (7, 9), (10, 12), (13, 15), (16, 18), (19, 21), (22, 24)]
 YOU = [1.5, 1.25, 0, 1.0, 0, 0.75, 0, 1.5]
 bars = ''.join(f'<i class="h" style="left:{pct(a+.06)};width:{pct(b-a-.12)}"></i>' for a, b in HIS)
 bars += ''.join(f'<i class="y" data-a="{a+.06}" data-b="{b-.06}" data-y="{y}" style="left:{pct(b-.06)};width:0"></i>' for (a, b), y in zip(HIS, YOU))
-NBS = {'his': ('16 hrs', 'He sleeps 16 hours a day.', 'Little sleeps, all around the clock.'),
+NBS = {'his': ('16 hrs', 'Little sleeps, all around the clock.', 'Then he’s hungry again.'),
        'you': ('6 hrs*', 'Turns out, you need to eat, too.', 'Feeds, meals, showers, bottles… *An example day.')}
-NOISY = {'still': ('He’s still asleep. Really.', 'Twitches, grunts and funny faces are all normal.', A + 'bassinetnap.jpg'),
+NOISY = {'still': ('He’s still asleep. Really.', 'Twitches and grunts are common in active sleep.', A + 'bassinetnap.jpg'),
          'needs': ('Okay, now he needs you.', 'Eyes open, rooting, or crying that builds.', A + 'overtired.jpg')}
 nb = (header('Newborn', '3 weeks') +
  f'<div class="tp6" id="nbh"><div class="tt"><div class="tx"><div class="k">SLEEP · NEWBORN</div><h1>“Sleep when the baby sleeps,” they said.</h1><p>Great in theory. Trickier in real life.</p></div>{scene("m1")}</div>'
@@ -165,14 +165,15 @@ nb = (header('Newborn', '3 weeks') +
           '<span>Wake him to feed after 3 hrs by day, 4 at night.</span>') .replace('</p></div>', f'</p><div class="lk">When can I stop waking him? {CV}</div></div>') +
  f'<div class="c5 pc"><img src="{A}yawn.jpg" style="object-position:50% 35%"><div><div class="hd5"><div><b>Just like that,<br>he’s tired again.</b></div></div><small>A feed and a diaper change can be all the awake time he needs.</small>'
  '<div class="lk" style="justify-content:flex-start;gap:4px">Spot his sleepy signs <span>›</span></div></div></div>'
- '<div class="c5"><div class="hd5"><div><b>Goodness, he’s a noisy sleeper.</b><small>Not every grunt or wiggle means he’s awake.</small></div></div>'
- '<div class="sw2"><button class="on" data-k="still" onclick="nz(this.dataset.k)">Still asleep</button><button data-k="needs" onclick="nz(this.dataset.k)">Needs you</button></div>'
- f'<div class="nzr"><img id="nzi" src="{NOISY["still"][2]}" style="object-position:50% 45%"><div><b id="nzb">{NOISY["still"][0]}</b><span id="nzs">{NOISY["still"][1]}</span></div></div></div>'
- f'<div class="c5"><div class="hd5"><div><b>Asleep in your arms.<br>Wide awake in the bassinet.</b><small>Drowsy is easier. Already asleep? Try this.</small></div>{CV}</div>'
+ f'<div class="c5"><div class="hd5"><div><b>Asleep in your arms.<br>Wide awake in the bassinet.</b><small>A little trick for a gentler landing.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{S}nb-close-b.jpg" style="object-position:50% 55%"><span class="n">1</span><figcaption><b>Keep him close</b><span>Head &amp; bottom</span></figcaption></figure>'
  f'<figure><img src="{S}nb-bottom-b.jpg" style="object-position:50% 55%"><span class="n">2</span><figcaption><b>Bottom first</b><span>Then back &amp; head</span></figcaption></figure>'
  f'<figure><img src="{S}nb-chest-b.jpg" style="object-position:50% 50%"><span class="n">3</span><figcaption><b>Hand on chest</b><span>Let go slowly</span></figcaption></figure></div>'
- + f'<div class="sfl"><span class="ib" style="background:#e6f5ec">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div>' + hub('Won’t settle, or up again already?') + '</div>'
+ + f'<div class="sfl"><span class="ib" style="background:#e6f5ec">{svg(CRIB)}</span><div><b>A safe little spot to sleep</b><span>On his back. Firm, flat &amp; empty.</span></div>{CV}</div>' + '</div>'
+ '<div class="c5"><div class="hd5"><div><b>Goodness, he’s a noisy sleeper.</b><small>Just when you thought he was asleep! Not every grunt or wiggle means he’s awake.</small></div></div>'
+ '<div class="sw2"><button class="on" data-k="still" onclick="nz(this.dataset.k)">Still asleep</button><button data-k="needs" onclick="nz(this.dataset.k)">Needs you</button></div>'
+ f'<div class="nzr"><img id="nzi" src="{NOISY["still"][2]}" style="object-position:50% 45%"><div><b id="nzb">{NOISY["still"][0]}</b><span id="nzs">{NOISY["still"][1]}</span></div></div>'
+ + hub('Only sleeps on you, or won’t settle?') + '</div>'
  '<h2 class="s5">Now, let’s get you some rest.</h2>'
  f'<div class="hu5"><div><small>HAPPENING NOW · THESE FIRST WEEKS</small><b>Make his next stretch yours, too.</b><span>Take turns, say yes to help, and check in on you.</span></div><img src="{S}hu-moon.svg">{CV}</div>'
  f'<div class="nx5"><div><small>Next · around 6–8 weeks</small><b>Longer nights are ahead.</b><span>Little by little, sleep starts to stretch.</span></div>{CV}</div>'
@@ -197,7 +198,7 @@ lp = lambda h: pct(h, NS, N0)
 lw = lambda a, b: pct(b - a + N0, NS, N0)
 # Example nights, 7 pm–7 am. Each state has the same three slots so the bars can grow into each other.
 LNS = {
- 'now': dict(n='4 hrs', b='Often right after bedtime.', s='Tempted to stay up? Go to bed with him instead.', seg=[(20.1, 24)]),
+ 'now': dict(n='4 hrs', b='The first stretch is often the longest.', s='Tempted to enjoy the quiet? Going to bed when he does might get you more sleep, too.', seg=[(20.1, 24)]),
  'mid': dict(n='5–6 hrs', b='Then five or six in a row.', s='Some babies get there by 3 months. Some later.', seg=[(20.1, 25.5)]),
  'six': dict(n='6–8 hrs', b='A full night, for many.', s='Some take closer to a year. That’s normal.', seg=[(20.1, 27)]),
 }
@@ -207,29 +208,29 @@ segs = GHOST + ''.join(f'<i class="{"lng" if i == 0 else "h"}" id="s{i}" style="
 # Stay up vs bed (his first stretch 8 pm–12 am; your share of it)
 SU = {'up': ('45 min', 'You catch 45 minutes of it.', (23.25, 24)), 'early': ('3½ hrs', 'You catch 3½ hours of it.', (20.5, 24))}
 ln = (header('Longer nights', '7 weeks') +
- f'<div class="tp6" id="lnh"><div class="tt"><div class="tx"><div class="k">SLEEP · LONGER NIGHTS</div><h1>Wait… was that<br>four hours?!</h1><p>His sleep is starting to stretch.</p></div>{scene("m2")}</div>'
+ f'<div class="tp6" id="lnh"><div class="tt"><div class="tx"><div class="k">SLEEP · LONGER NIGHTS</div><h1>Wait… was that<br>four hours?!</h1><p>Those little stretches are finally getting longer.</p></div>{scene("m2")}</div>'
  '<div class="band"><div class="sw5" style="grid-template-columns:repeat(3,minmax(0,1fr))">'
  '<div class="on" data-k="now" onclick="gr(this.dataset.k)">Now</div><div data-k="mid" onclick="gr(this.dataset.k)">3–4 months</div><div data-k="six" onclick="gr(this.dataset.k)">6 months+</div></div>'
  '<div class="chart"><div class="big2"><span>His longest stretch <em style="font-style:normal;font-weight:500;color:#7a8399;font-size:12.5px">· example</em></span><b id="lnn">4 hrs</b></div>'
  f'<div class="trk one">{segs}</div><div class="ax"><span>8 pm · bedtime</span><span>2 am</span><span>8 am</span></div></div></div>'
- '<div class="an6" style="display:block"><b id="lnb">Often right after bedtime.</b><span id="lns">Tempted to stay up? Go to bed with him instead.</span>'
- f'<a>See what a night looks like {CV}</a></div></div>'
+ '<div class="an6" style="display:block"><b id="lnb">The first stretch is often the longest.</b><span id="lns">Tempted to enjoy the quiet? Going to bed when he does might get you more sleep, too.</span>'
+ f'<a>When will he sleep through the night? {CV}</a></div></div>'
  + glance('What’s typical · 7 weeks', [('Total sleep', '14–17 hrs', 'Naps + night'), ('Wake window', '1–1½ hrs', 'Between sleeps'), ('A “full night”', '5–6 hrs', '')], '<span>Over 24 hours · Every baby varies</span>') +
  # day and night
- f'<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>Help him tell them apart.</small></div>{CV}</div>'
+ f'<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>His little body clock is taking shape. Here’s how to help.</small></div>{CV}</div>'
  f'<div class="dnx"><div class="d"><small>{SUNI}Day</small><img src="{A}hero-1.jpg" style="object-position:50% 30%"><b>Bright and chatty</b><span>Daylight, chats and play</span></div>'
  f'<div class="n"><small>{MOONI}Night</small><img src="{A}feed-nurse.jpg" style="object-position:50% 45%"><b>Quiet and boring</b><span>Dim, quiet, back to sleep</span></div></div></div>'
  # playmate
  f'<div class="c5 pc"><img src="{S}ln-playmate.jpg" style="object-position:40% 50%"><div><div class="hd5"><div><b>Hello, little playmate.</b></div>{CV}</div><small>More smiles, chats and play. Naps are still on his terms, though.</small>'
  '<div class="lk" style="justify-content:flex-start;gap:4px">See how his awake time grows <span>›</span></div></div></div>'
  # ritual + hub
- f'<div class="c5"><div class="hd5"><div><b>Time for a little goodnight ritual.</b><small>Now that he knows night, a few steps help him know it’s coming.</small></div>{CV}</div>'
+ f'<div class="c5"><div class="hd5"><div><b>But bedtime can have a little rhythm.</b><small>A few familiar steps help him know nighttime sleep is coming.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{A}pajamas.jpg" style="object-position:50% 40%"><span class="n">1</span><figcaption><b>Pajamas</b><span>Lights low</span></figcaption></figure>'
- f'<figure><img src="{A}feed.jpg" style="object-position:50% 40%"><span class="n">2</span><figcaption><b>A calm feed</b><span>No playing</span></figcaption></figure>'
- f'<figure><img src="{A}nap.jpg" style="object-position:50% 40%"><span class="n">3</span><figcaption><b>Song &amp; bed</b><span>Down drowsy</span></figcaption></figure></div>'
+ f'<figure><img src="{A}feed.jpg" style="object-position:50% 40%"><span class="n">2</span><figcaption><b>A calm feed</b><span>Keep it calm</span></figcaption></figure>'
+ f'<figure><img src="{A}nap.jpg" style="object-position:50% 40%"><span class="n">3</span><figcaption><b>Song &amp; bed</b><span>Drowsy, not asleep</span></figcaption></figure></div>'
  f'<p class="rn">{svg("<circle cx=\'12\' cy=\'12\' r=\'8.5\'/><path d=\'M12 7.5V12l3 2\'/>")}Same little routine. Not necessarily the same time.</p>'
  + hub('Fussy evenings, or up again already?') + '</div>'
- f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to free those arms?</b><span>Stop once he starts trying to roll.</span></div><img src="{S}hu-sack.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to free those arms?</b><span>Stop swaddling as soon as he shows signs of trying to roll.</span></div><img src="{S}hu-sack.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · around 4 months</small><b>Changing sleep</b><span>Your evenings may be coming back.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
