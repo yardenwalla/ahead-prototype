@@ -25,33 +25,48 @@ CSS = ('<style>.tb3{display:flex;gap:6px;margin:0 0 14px}.tb3 span{flex:1;text-a
 TABS = ['These first weeks', 'As he grows']
 PUMP = [
   dict(bot=[6.5, 9, 11.5, 14, 16.5, 19, 21, 23.5, 26, 28.5], pmp=[7.3, 9.8, 12.3, 14.8, 17.3, 19.8, 22, 24.5, 27, 29.3],
-       big='7½ hours', leg=[('#8f2f5a', '10 bottles', '20 min each'), ('#6f8fd0', '10 pumps', '20 min each'), ('#e9a23b', 'Washing', '50 min')]),
+       ct='Bottles and pumps, around the clock.', s1=('10 pumps', 'in 24 hours'), s2=('7½ hours', 'spent on it all'),
+       fn='If each bottle and pump takes about 20 minutes.',
+       h2='Why it feels like a marathon.', t0='9 am · He starts feeding', t1='11 am · Next feed',
+       seg=[('Bottle', '20 min', 20, 'c1'), ('Pump', '20 min', 20, 'c2'), ('Wash', '10 min', 10, 'c3'), ('Left for you', '70 min', 70, 'c4')],
+       cap='Then it all starts over. Some days, even sooner.',
+       gtk=('This part gets easier.', 'Feeds get quicker and the gaps get longer as he&nbsp;grows.')),
   dict(bot=[7, 10, 13, 16, 19, 22, 28], pmp=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 25.5, 28.8],
-       big='About 5 hours', leg=[('#8f2f5a', '7 bottles', '15 min each'), ('#6f8fd0', '8 pumps', '20 min each'), ('#e9a23b', 'Washing', '40 min')]),
+       ct='More room between feeds.', s1=('8 pumps', 'in 24 hours'), s2=('5 hours', 'spent on it all'),
+       fn='If each bottle takes about 15 minutes, each pump 20.',
+       h2='Now there’s room to breathe.', t0='9 am · He starts feeding', t1='Noon · Next feed',
+       seg=[('Bottle', '15 min', 15, 'c1'), ('Pump', '20 min', 20, 'c2'), ('Wash', '10 min', 10, 'c3'), ('Left for you', '2¼ hours', 135, 'c4')],
+       cap='Many babies also start sleeping one longer stretch at&nbsp;night.',
+       gtk=('Aim for regular, not perfect.', 'A late or interrupted pump now and then is&nbsp;fine.')),
 ]
+CSS += ('<style>.ct{font-size:17px;font-weight:700;margin:2px 0 4px}.sts{display:flex;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}'
+        '.sts>div{flex:1;text-align:center}.sts>div+div{border-left:1px solid var(--line)}.sts b{display:block;font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:25px;color:#8f2f5a;line-height:1.15}'
+        '.sts span{font-size:13.5px;color:#4f4a55}.fn{text-align:center;font-size:12.5px;color:#7a7179;margin:8px 0 0}'
+        '.cyc{background:#fdf0f4;border-radius:26px;padding:16px;margin-top:16px}.cyc h2{margin:0 0 8px}.cyt{display:flex;justify-content:space-between;font-size:12.5px;color:#4f4a55;margin-bottom:5px}'
+        '.cyb{display:flex;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #f1dbe4;min-height:52px}.cyb>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px 2px;font-size:12.5px;line-height:1.2}'
+        '.cyb b{font-size:13px}.cyb .c1{background:#8f2f5a;color:#fff}.cyb .c2{background:#6f8fd0;color:#fff}.cyb .c3{background:#f6d9e3}.cyb .c4{background:#fff}'
+        '.cyc p{font-size:14px;color:#4f4a55;margin:8px 2px 0;line-height:1.45}.fnote{text-align:center;font-size:12.5px;color:#8d8590;margin:14px 0 4px}</style>')
 for k, st in enumerate(PUMP):
     tabs = '<div class="tb3">' + ''.join(f'<span{" class=\"on\"" if i == k else ""}>{t}</span>' for i, t in enumerate(TABS)) + '</div>'
-    sky = f'<div class="sky2"><span class="ic" style="left:4%">{SUN}</span><span class="ic" style="left:73%">{MOON}</span></div>'
     b1 = '<div class="brw"><b>Bottles</b><div class="band">' + ''.join(f'<i style="left:{pos(h):.1f}%"></i>' for h in st['bot']) + '</div></div>'
     b2 = '<div class="brw pm"><b>Pumps</b><div class="band">' + ''.join(f'<i style="left:{pos(h):.1f}%"></i>' for h in st['pmp']) + '</div></div>'
     ticks = re.search(r'<div class="ticks">.*?</div>', ex).group(0).replace('class="ticks"', 'class="ticks tk2"')
-    leg = '<div class="leg">' + ''.join(f'<div><b><i style="background:{c}"></i>{n}</b><span>{d}</span></div>' for c, n, d in st['leg']) + '</div>'
-    tot = f'<div class="tot"><div class="big">{st["big"]}</div><p>of feeding, pumping and washing a&nbsp;day.</p>{leg}</div>'
-    rib = f'<div class="rib">{tabs}{b1}{b2}{ticks}{tot}<p class="not"><b>An example, not a schedule.</b> Follow his&nbsp;cues.</p></div>'
-    mo1 = ('<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Both need you at&nbsp;once?</h2><div class="rows3">'
-           + row('var(--t2)', 'clock', 'Pump time, but he’s still feeding?', 'Finish his feed first. He’ll be settled while you&nbsp;pump.')
-           + row('var(--t3)', 'cry', 'Mid-pump and he’s crying?', 'Talk to him or offer a pacifier. If he needs you, pause and finish&nbsp;later.')
-           + '</div></div></div>')
-    mo2 = ('<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Ways to get time&nbsp;back.</h2><div class="rows3">'
-           + row('var(--t4)', 'parts', 'Get a second set of parts.', 'One set is ready while the other&nbsp;dries.')
-           + row('var(--t5)', 'bed', 'Keep him close while you pump.', 'In his bassinet nearby. Your voice may settle&nbsp;him.')
-           + row('var(--t1)', 'team', 'Split the jobs.', 'Someone else can give the bottle while you&nbsp;pump.')
-           + '</div></div></div>')
-    gtk = '<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>Aim for regular, not perfect.</b><span>A late or interrupted pump now and then is&nbsp;fine.</span></div>'
+    sts = f'<div class="sts"><div><b>{st["s1"][0]}</b><span>{st["s1"][1]}</span></div><div><b>{st["s2"][0]}</b><span>{st["s2"][1]}</span></div></div><p class="fn">{st["fn"]}</p>'
+    rib = f'<div class="rib">{tabs}<div class="ct">{st["ct"]}</div>{b1}{b2}{ticks}{sts}</div>'
+    tot = sum(x[2] for x in st['seg'])
+    segs = ''.join(f'<div class="{c}" style="' + ('flex:1' if c == 'c4' else 'flex:none;width:60px') + f'"><b>{n}</b>{t}</div>' for n, t, w, c in st['seg'])
+    cyc = (f'<div class="cyc"><h2>{st["h2"]}</h2><div class="cyt"><span>{st["t0"]}</span><span>{st["t1"]}</span></div>'
+           f'<div class="cyb">{segs}</div><p>{st["cap"]}</p></div>')
+    mo = ('<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Things nobody tells&nbsp;you.</h2><div class="rows3">'
+          + row('var(--t2)', 'clock', 'Feed first, then pump.', 'He’ll be settled while you pump. The timing doesn’t need to be&nbsp;exact.')
+          + row('var(--t4)', 'parts', 'A second set of parts saves time.', 'One set is ready while the other&nbsp;dries.')
+          + row('var(--t1)', 'team', 'Split the jobs.', 'Someone else can give the bottle while you&nbsp;pump.')
+          + '</div></div></div>')
+    gtk = f'<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>{st["gtk"][0]}</b><span>{st["gtk"][1]}</span></div>'
     i = ex.find('<div class="k">'); j = ex.find('</section>', i)
-    head = ('<div class="k">A day of feeds · Pumping</div><h1>Feed. Pump.<br>Wash. Repeat.</h1>'
-            '<p class="lead">Feeding him is only part of it. There’s pumping and washing up,&nbsp;too.</p>')
-    out = ex[:i] + head + rib + ' ' + mo1 + mo2 + gtk + ' ' + ex[j:]
+    head = ('<div class="k">A day of feeds</div><h1>Feed, pump, repeat.</h1>'
+            '<p class="lead">Every bottle means a pump and a wash, too. No wonder the day feels&nbsp;full.</p>')
+    out = ex[:i] + head + rib + cyc + mo + gtk + '<p class="fnote">Examples, not schedules. Follow his cues.</p> ' + ex[j:]
     out = out.replace('</head>', CSS + '</head>', 1)
     open(f'exday_pump_{k}.html', 'w').write(out)
 
@@ -101,11 +116,13 @@ print('ok', 'lead replaced' if 'around the corner' in base else 'LEAD NOT FOUND'
 
 # Dec 10 (Yarden): by Milk feeds most babies are past "wake him?". One short answer instead of two rows.
 def wake_short(h):
-    a = h.index('<div class="mo"', h.index('Wake him, or let him') - 400)
     a = h.rfind('<div class="mo"', 0, h.index('Wake him, or let him'))
-    b = h.index('<div class="lk6">', a)
-    new = ('<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Sleeping longer? Let&nbsp;him.</h2>'
-           '<p class="wzs" style="margin:0 0 4px;font-size:14.5px;color:#4f4a55;line-height:1.45">Growing well? No need to wake him. Born early or gaining slowly? Ask his&nbsp;pediatrician.</p>')
-    return h[:a] + new + h[b:]
+    b = h.index('<div class="gtk"', a)
+    h = h[:a] + h[b:]
+    card = ('<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">You can retire the&nbsp;alarm.</h2>'
+            '<p class="wzs" style="margin:0 0 4px;font-size:14.5px;color:#4f4a55;line-height:1.45">Once he’s gaining well and his pediatrician says it’s OK, let him wake you for&nbsp;feeds.</p>'
+            '<div class="lk6">See how his sleep is changing <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div></div>')
+    at = h.index('<div class="pmc">') if '<div class="pmc">' in h else h.index('<div class="gtk"')
+    return h[:at] + card + '\n ' + h[at:]
 for f in ('nt_a.html', 'nt_p.html'):
     h = open(f).read(); open(f, 'w').write(wake_short(h))
