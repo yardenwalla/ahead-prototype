@@ -62,9 +62,9 @@ go(location.hash==='#b'?'b':'a');
 day10 = [6.8, 9, 11.4, 13.8, 16, 18.3, 20.4, 22.6, 1.2, 3.8]
 day8 = [7, 10, 13, 16, 19, 22, 1.5, 4.3]
 NURSE = {
- 'a': dict(f=day10, tot=('About 1 hour', 'Your longest break, day or night', 'Nursing itself adds up to just 5 hours. It’s the breaks that disappear.'),
+ 'a': dict(f=day10, tot=('About 1 hour', 'Your longest break, day or night', 'Then he’s hungry again.'),
            t=['9 am · He starts nursing', '11 am · Next feed'], seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('Your break', '70 min', 70)]),
- 'b': dict(f=day8, tot=('About 2½ hours', 'Your longest break, day or night', 'He nurses faster, so the gaps grow.'),
+ 'b': dict(f=day8, tot=('About 2½ hours', 'Your longest break, day or night', 'He’s faster now, so your breaks grow.'),
            t=['9 am · He starts nursing', 'Noon · Next feed'], seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('Your break', '2½ hours', 150)]),
 }
 build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not just how long feeds take. It’s how often they come around.', NURSE,
@@ -76,10 +76,10 @@ build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not j
   gk=('You don’t have to do it all.', 'Feeding is a lot right now. Let others take diapers, burps and dinner.'))
 
 PUMP = {
- 'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('About 45 min', 'Your longest break, day or night', 'Bottles, pumps and washing: 7½ hours a day.'),
+ 'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('About 45 min', 'Your longest break, day or night', 'Then it’s time for the next bottle.'),
            t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Bottle', '20 min', 20), ('Baby care', '30 min', 30), ('Pump & wash', '25 min', 25), ('Your break', '45 min', 45)],
            fn='Just 45 minutes until his next feed. And somewhere in there, you need to eat, too.'),
- 'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 1.5, 4.5], tot=('About 2 hours', 'Your longest break, day or night', 'Bottles, pumps and washing: about 5 hours.'),
+ 'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.8, 10.8, 13.8, 16.8, 19.8, 22.8, 1.5, 4.5], tot=('About 2 hours', 'Your longest break, day or night', 'Time to eat, rest or get out.'),
            t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Bottle', '15 min', 15), ('Baby care', '20 min', 20), ('Pump & wash', '25 min', 25), ('Your break', '2 hours', 120)],
            fn='Two hours until his next feed. Enough to eat, rest or get out.'),
 }
