@@ -417,7 +417,7 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
     # A day of feeds (Yarden's Dec 10 mock, build_exday2.py): nursing/bottle and exclusively-pumping versions.
-    *[subpage(f'exday_{i}', f'exday_{i}.html', {'He gets quicker, too.': 'feedlength'}, marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    *[subpage(f'exday_{i}', f'exday_{i}.html', {'He gets quicker.': 'feedlength'}, marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     *[subpage(f'exday_p{i}', f'exday_p{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     subpage('cluster', 'cluster.html'),
     subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),

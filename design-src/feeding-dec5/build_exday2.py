@@ -44,7 +44,7 @@ CSS = '''<style>
 .ddgap{display:flex;justify-content:space-between;font-size:12.5px;color:#4f4a55;margin-bottom:6px}
 .ddseg{display:flex;height:58px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #f2d6e0}
 .ddseg div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13.5px;line-height:1.2;color:var(--ink);font-weight:700;padding:0 4px}
-.ddseg div span{font-weight:500;font-size:12.5px;color:#4f4a55}.ddseg .sa{background:var(--fi);color:#fff}.ddseg .sa span{color:#f7e6ee}.ddseg .sb{background:#f9d6e1}
+.ddseg div span{font-weight:500;font-size:12.5px;color:#4f4a55}.ddseg .sa2{background:#b07a93;color:#fff}.ddseg .sa2 span{color:#f7e6ee}.ddseg .sa{background:var(--fi);color:#fff}.ddseg .sa span{color:#f7e6ee}.ddseg .sb{background:#f9d6e1}
 .ddpk p{font-size:14px;color:#4f4a55;margin:10px 2px 0}
 .ddtrio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ddtrio div{background:#fff;border-radius:14px;padding:10px 8px;display:flex;gap:8px;align-items:center}
 .ddtrio svg{flex:none;width:22px;height:22px;stroke:var(--fi);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ddtrio b{display:block;font-size:14px;font-weight:700;color:var(--ink)}.ddtrio span{font-size:12.5px;color:#4f4a55}
@@ -76,67 +76,75 @@ def gtk(t, l):
 def page(k, eyebrow, h1, lead, body):
     sec = (f'<section class="wph" id="E">\n <div class="nv"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Feeding · Newborn</b><span></span></div>\n'
            f' <div class="k">{eyebrow}</div>\n <h1>{h1}</h1>\n <p class="lead">{lead}</p>\n {body}\n'
-           ' <p class="ddfine">Examples, not schedules. Follow hisExamples, not schedules. Follow his cues and your feeding&nbsp;plan.nbsp;cues.</p>\n</section>')
+           ' <p class="ddfine">Examples, not schedules. Follow his&nbsp;cues.</p>\n</section>')
     return head.replace('</head>', CSS + '</head>', 1) + sec + '</div></body></html>'
 
 # ---------- Nursing / bottle (nursing words; bottle families get SWAPs in feed-v3.js) ----------
-# First weeks: 10 feeds x 30 min = 5 hours. As he grows: 7 feeds x 15 min = under 2 hours (KidsHealth: 5–10 min a side once skilled).
+# Copy pass Dec 10 (Yarden): read top to bottom as one story. Why it feels like a marathon: each feed eats most of
+# the gap, so little time is left before it starts over. No question answered with a question.
+# First weeks: 10 feeds x 30 min = 5 hours. As he grows: 7 feeds x 15 min = 1¾ hours (KidsHealth: 5–10 min a side once skilled).
+def gapcard(title, start, end, segs, note):
+    seg = ''.join(f'<div class="{c}" style="flex:{w}">{t}<span>{m}</span></div>' for c, t, m, w in segs)
+    return f'<div class="ddpk"><h3>{title}</h3><div class="ddgap"><span>{start}</span><span>{end}</span></div><div class="ddseg">{seg}</div><p>{note}</p></div>'
+
 NURSE = [
     dict(h3='Milk, around the clock.', feeds=[6.5, 8.8, 11.2, 13.6, 16, 18.2, 20.2, 22.6, 1.5 + 24, 4 + 24],
-         n='10 feeds', t='5 hours', ex='Example: 30 minutes each.',
-         gap=('About that two-hour break…', '9 am · Feed starts', '11 am · Next feed',
-              [('sa', 'Nurse', '30 min', 25), ('sb', 'Change &amp; settle', '20 min', 17), ('', 'Until next feed', '70 min', 58)],
-              'And he might be hungry again even sooner.'),
-         g=('It won’t always feel this nonstop.', 'Quicker feeds and longer gaps can give you a little more of your day&nbsp;back.')),
+         n='10 feeds', t='5 hours', ex='If each feed takes about 30 minutes.',
+         gap=('Why it feels like a marathon.', '9 am · He starts feeding', '11 am · Next feed',
+              [('sa', 'Nurse', '30 min', 25), ('sb', 'Change &amp; settle', '20 min', 17), ('', 'Left for you', '70 min', 58)],
+              'About an hour before he’s hungry again and it all starts over. Some days, even&nbsp;less.'),
+         g=('This part gets easier.', 'Feeds get quicker and the gaps get longer as he grows. You will get your day&nbsp;back.')),
     dict(h3='More room between feeds.', feeds=[6.5, 9.8, 13, 16.2, 19.2, 22, 3 + 24],
-         n='7 feeds', t='1¾ hours', ex='Example: 15 minutes each.',
-         gap=('About that three-hour break…', '9 am · Feed starts', 'Noon · Next feed',
-              [('sa', 'Nurse', '15 min', 14), ('sb', 'Burp &amp; play', '15 min', 14), ('', 'Until next feed', '2½ hours', 72)],
-              'And often one longer stretch at night.'),
-         g=('Some days still feel nonstop.', 'Growth spurts and fussy evenings can bring the close-together feeds&nbsp;back.')),
+         n='7 feeds', t='1¾ hours', ex='If each feed takes about 15 minutes.',
+         gap=('Now there’s room to breathe.', '9 am · He starts feeding', 'Noon · Next feed',
+              [('sa', 'Nurse', '15 min', 14), ('sb', 'Burp &amp; play', '15 min', 14), ('', 'Left for you', '2½ hours', 72)],
+              'Many babies also start sleeping one longer stretch at&nbsp;night.'),
+         g=('Some days will still feel nonstop.', 'Growth spurts and fussy evenings can bring back close-together feeds for a few&nbsp;days.')),
 ]
 for k, st in enumerate(NURSE):
-    g = st['gap']
-    seg = ''.join(f'<div class="{c}" style="flex:{w}">{t}<span>{m}</span></div>' for c, t, m, w in g[3])
     body = (f'<div class="dddcard">{tabs(k)}<h3>{st["h3"]}</h3>{ICONS}{bar(st["feeds"])}{TICKS}'
-            f'<div class="ddtwo"><div><b>{st["n"]}</b><span>Day and night</span></div><i></i><div><b>{st["t"]}</b><span>Spent nursing</span></div></div>'
+            f'<div class="ddtwo"><div><b>{st["n"]}</b><span>in 24 hours</span></div><i></i><div><b>{st["t"]}</b><span>spent nursing</span></div></div>'
             f'<p class="ddex">{st["ex"]}</p></div>'
-            f'<div class="ddpk"><h3>{g[0]}</h3><div class="ddgap"><span>{g[1]}</span><span>{g[2]}</span></div><div class="ddseg">{seg}</div><p>{g[4]}</p></div>'
+            + gapcard(*st['gap'])
             + rows('A few things nobody tells&nbsp;you.', [
-                (CLOCK, 'Count from the start.', 'A two-hour gap starts when he starts feeding, not when he&nbsp;finishes.', False),
-                (DROP, 'Some feeds are just snacks.', 'He may want more milk sooner than&nbsp;expected.', False),
-                (UP, 'He gets quicker, too.', 'As nursing gets more efficient, feeds often get&nbsp;shorter.', True)])
+                (CLOCK, 'Count from the start.', 'The two hours begin when he starts feeding, not when he&nbsp;finishes.', False),
+                (DROP, 'Some feeds are just snacks.', 'After a short feed, he may want more soon. That’s&nbsp;normal.', False),
+                (UP, 'He gets quicker.', 'As nursing gets easier for him, feeds often get&nbsp;shorter.', True)])
             + gtk(*st['g']))
-    open(f'exday_{k}.html', 'w').write(page(k, 'A day of feeds', 'Didn’t we just do this?', 'No wonder your day feels like one long&nbsp;feed.', body))
+    open(f'exday_{k}.html', 'w').write(page(k, 'A day of feeds', 'Didn’t we just do this?', 'Newborns feed often, and each feed takes a while. No wonder the day feels like one long&nbsp;feed.', body))
 
 # ---------- Exclusively pumping ----------
 # First weeks: 10 bottles x 20 min (200) + 10 pumps x 20 min (200) + washing 50 min = 7½ hours.
 # As he grows: 7 bottles x 15 min (105) + 8 pumps x 20 min (160) + washing 40 min = about 5 hours.
+# Marathon card: one 2-hour gap = bottle 20 + pump & wash 25 + change & settle 30, leaving 45 minutes (Yarden).
 PUMP = [
     dict(bottles=[6.5, 8.8, 11.2, 13.6, 16, 18.2, 20.2, 22.6, 25.5, 28], pumps=[7.6, 10, 12.4, 14.8, 17.1, 19.3, 21.4, 23.8, 26.6, 29.1],
          tot='7½ hours', leg=[('#884866', '10 bottles', '20 min each'), ('#7f9ccf', '10 pumps', '20 min each'), ('#f1b74e', 'Washing', '50 min')],
-         g=('Aim for regular, not perfect.', 'An occasional late or interrupted pump happens. Keep up regular&nbsp;sessions.')),
+         gap=('Why it feels like a marathon.', '9 am · He starts feeding', '11 am · Next feed',
+              [('sa', 'Bottle', '20 min', 17), ('sa2', 'Pump &amp; wash', '25 min', 21), ('sb', 'Change &amp; settle', '30 min', 25), ('', 'Left for you', '45 min', 37)],
+              'That’s all the time you have before he’s hungry again and it all starts&nbsp;over.')),
     dict(bottles=[6.5, 9.8, 13, 16.2, 19.2, 22, 27], pumps=[7.4, 10.4, 13.6, 16.8, 19.8, 22.8, 25, 28.4],
          tot='About 5 hours', leg=[('#884866', '7 bottles', '15 min each'), ('#7f9ccf', '8 pumps', '20 min each'), ('#f1b74e', 'Washing', '40 min')],
-         g=('Aim for regular, not perfect.', 'An occasional late or interrupted pump happens. Keep up regular&nbsp;sessions.')),
+         gap=('Now there’s room to breathe.', '9 am · He starts feeding', 'Noon · Next feed',
+              [('sa', 'Bottle', '15 min', 13), ('sa2', 'Pump &amp; wash', '25 min', 21), ('sb', 'Burp &amp; play', '20 min', 17), ('', 'Left for you', '2 hours', 49)],
+              'Many babies also start sleeping one longer stretch at&nbsp;night.')),
 ]
+GTK_P = ('Aim for regular, not perfect.', 'A late or interrupted pump now and then is fine. What counts is pumping&nbsp;regularly.')
 for k, st in enumerate(PUMP):
     leg = ''.join(f'<div><em style="background:{c}"></em><p style="margin:0"><b>{a}</b><span>{b}</span></p></div>' for c, a, b in st['leg'])
     body = (f'<div class="dddcard">{tabs(k)}{ICONS.replace("class=\"ddicons\"", "class=\"ddicons\" style=\"margin-left:62px\"")}'
             f'<div class="ddlanes"><b>Bottles</b>{bar(st["bottles"], "sm")}<b>Pumps</b>{bar(st["pumps"], "sm pu")}</div>'
             f'<div style="margin-left:62px">{TICKS}</div>'
-            f'<div class="ddtot"><b>{st["tot"]}</b><span>of feeding-related work in one example day.</span><div class="ddleg">{leg}</div></div></div>'
-            '<div class="ddpk"><h3>He’s asleep. You’re still going.</h3><div class="ddtrio">'
-            f'<div>{BOTTLE}<p style="margin:0"><b>Bottle</b><span>20 min</span></p></div><div>{DROP}<p style="margin:0"><b>Pump</b><span>20 min</span></p></div><div>{SPARK}<p style="margin:0"><b>Wash</b><span>5 min</span></p></div>'
-            '</div><p>45 minutes, before changing and settling&nbsp;him.</p></div>'
+            f'<div class="ddtot"><b>{st["tot"]}</b><span>of feeding, pumping and washing a&nbsp;day.</span><div class="ddleg">{leg}</div></div></div>'
+            + gapcard(*st['gap'])
             + rows('When your routines&nbsp;collide.', [
-                (CLOCK, 'Time to pump. He’s still feeding.', 'Finish his feed, then pump. Regular matters more than the exact&nbsp;minute.', False),
-                (BABY, 'Mid-pump and he’s crying?', 'Almost done? Talk to him or offer a pacifier. Hungry or upset? Pause, set your milk upright and go to&nbsp;him.', False)]
-                )[:-12] + f'<span class="ddchip">{INFO}It’s okay to finish a pump in two&nbsp;parts.</span></div></div>'
+                (CLOCK, 'Pump after his feed.', 'Finish feeding him first. A regular routine matters more than the exact&nbsp;minute.', False),
+                (BABY, 'If he cries while you pump.', 'If you’re nearly done, talk to him or offer a pacifier. If he’s hungry or upset, pause, set your milk upright and go to&nbsp;him.', False)]
+                )[:-12] + f'<span class="ddchip">{INFO}You can finish the pump once he’s&nbsp;settled.</span></div></div>'
             + rows('A few ways to get time&nbsp;back.', [
-                (STACK, 'Double up on pump parts.', 'An extra set means you’re not waiting on washing and&nbsp;drying.', False),
-                (BED, 'Give him a spot beside you.', 'A bassinet or safe play space within reach. Your voice may be enough to settle&nbsp;him.', False),
-                (TWO, 'Two jobs, one stretch of time.', 'If you have help, someone else can feed him while you&nbsp;pump.', False)])
-            + gtk(*st['g']))
-    open(f'exday_p{k}.html', 'w').write(page(k, 'A day of feeds · Exclusively pumping', 'Feed. Pump. Wash. Repeat.', 'Even when he’s finished feeding, your work might not be&nbsp;done.', body))
+                (STACK, 'Get a second set of pump parts.', 'Then you’re never waiting for the last set to wash and&nbsp;dry.', False),
+                (BED, 'Keep him close while you pump.', 'A bassinet or safe play space nearby works. Your voice may be enough to settle&nbsp;him.', False),
+                (TWO, 'Split the jobs.', 'If someone else is around, they can feed him while you&nbsp;pump.', False)])
+            + gtk(*GTK_P))
+    open(f'exday_p{k}.html', 'w').write(page(k, 'A day of feeds · Exclusively pumping', 'Feed. Pump. Wash. Repeat.', 'When you pump, every feed comes with a second job. His feed ends, but your work keeps&nbsp;going.', body))
 print('ok')

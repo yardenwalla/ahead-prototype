@@ -56,9 +56,9 @@
   const SWAP = [
     // A day of feeds (Yarden's Dec 10 mock): pumping families get their own page (exday_p*); bottle-only families get feeding words, not nursing.
     ...['exday_0', 'exday_1'].flatMap(t => [
-      [t, () => !nurse(), '<span>Spent nursing</span>', '<span>Spent feeding</span>'],
+      [t, () => !nurse(), '<span>spent nursing</span>', '<span>spent feeding</span>'],
       [t, () => !nurse(), '>Nurse<span>', '>Bottle<span>'],
-      [t, () => !nurse(), 'As nursing gets more efficient, feeds often get shorter.', 'As {s} {get|gets} stronger, feeds often get shorter.']]),
+      [t, () => !nurse(), 'As nursing gets easier for {o}, feeds often get shorter.', 'As {s} {get|gets} stronger, bottles often go faster.']]),
     ['clog', () => pumpOnly(), '<b>Keep nursing on both sides.</b><span>Feed as often as usual. No need to pump extra to drain it.</span>',
       '<b>Keep pumping on both sides.</b><span>Pump as often as usual. No need to add extra sessions.</span>'],
     ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',
