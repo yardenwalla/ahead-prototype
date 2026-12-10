@@ -390,6 +390,11 @@
   let jumpTo = null;
   function wake() { const w = document.querySelector('#main .fv3[data-tpl]'); if (!w) return; const c = ctl(w);
     if (c) { const st = states[w.dataset.v3] || (states[w.dataset.v3] = {}); c.init(w, st); c.apply(w, st); }
+    // Challenge hubs: row icon squares cycle green, blue, yellow, peach, pink down the page (icon-color rule, Dec 1),
+    // after rows that don't apply to this family are hidden, so neighbours never share a tint.
+    if (/^(hub3|hub3_nb|bhub5_pump|ff_hub|ml_hub)$/.test(w.dataset.tpl || '')) {
+      const TINT = ['var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)', 'var(--t5)'];
+      [...w.querySelectorAll('.x-hub .x-hr > .x-i')].filter(e => e.offsetParent).forEach((e, i) => { e.style.background = TINT[i % 5]; }); }
     const t = w.querySelector('[data-deck]');
     if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true); }
     // A food picker that scrolls sideways keeps the chosen food in view after a tap.
