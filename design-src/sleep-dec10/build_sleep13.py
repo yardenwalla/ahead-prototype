@@ -121,6 +121,16 @@ page += '''<style>
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
 .two figure{margin:0}.two figcaption{text-align:center;margin-top:7px}.two b{display:block;font-size:13.5px;color:#25304a}.two span{display:block;font-size:12px;color:#8a93a8}
 .hu5 b{font-size:18px!important;letter-spacing:-.2px}.hx .hxt>div{min-width:0}.hx img{width:70px!important;height:70px!important}
+.dnx{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-radius:18px;overflow:hidden}
+.dnx>div{padding:12px 12px 14px}
+.dnx .d{background:linear-gradient(170deg,#fff1d2,#fff8ea)}
+.dnx .n{background:linear-gradient(170deg,#2d416a,#425f8f)}
+.dnx small{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-bottom:8px}
+.dnx small svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dnx .d small{color:#a06b14}.dnx .n small{color:#f3d38a}
+.dnx img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.dnx b{display:block;font-size:14.5px;margin-top:9px}.dnx span{display:block;font-size:12.5px;margin-top:1px;line-height:1.35}
+.dnx .d b{color:#25304a}.dnx .d span{color:#7a6a50}.dnx .n b{color:#fff}.dnx .n span{color:#c9d6ee}
 .mini{background:#f2f5fb;border-radius:16px;padding:10px 12px 12px;margin-top:12px}
 .mini .sw2{margin:0 0 10px;background:#e6edf8}
 .mini .lb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#25304a;margin:8px 0 5px}
@@ -149,7 +159,7 @@ nb = (header('Newborn', '3 weeks') +
  f'<div class="trk one">{bars}</div><div class="ax"><span>12 am</span><span>12 pm</span><span>12 am</span></div></div></div>'
  f'<div class="an6"><div><b id="nbb">{NBS["his"][1]}</b><span id="nbs">{NBS["his"][2]}</span></div></div></div>'
  + glance('What’s typical · Week 3', [('Total sleep', '16–17 hrs', 'Day and night'), ('Wake window', '45–60 min', 'Feed included'), ('Each sleep', '1–2 hrs', 'Then a feed')],
-          '<span>Early on, wake him to feed after about 3 hours in the day, 4 at night.</span>') .replace('</p></div>', f'</p><div class="lk">When can I stop waking him? {CV}</div></div>') +
+          '<span>Wake him to feed after 3 hrs by day, 4 at night.</span>') .replace('</p></div>', f'</p><div class="lk">When can I stop waking him? {CV}</div></div>') +
  f'<div class="c5 pc"><img src="{A}yawn.jpg" style="object-position:50% 35%"><div><div class="hd5"><div><b>Just like that,<br>he’s tired again.</b></div></div><small>A feed and a diaper change can be all the awake time he needs.</small>'
  '<div class="lk" style="justify-content:flex-start;gap:4px">Spot his sleepy signs <span>›</span></div></div></div>'
  '<div class="c5"><div class="hd5"><div><b>Goodness, he’s a noisy sleeper.</b><small>Not every grunt or wiggle means he’s awake.</small></div></div>'
@@ -177,6 +187,8 @@ if(location.hash==='#you')day('you');if(location.hash==='#needs')nz('needs');
 </script></body></html>''')
 open('sleep13_nb.html', 'w').write(page + nb)
 
+SUNI=svg(I['sun']).replace('class="ic"','')
+MOONI=svg(I['moon']).replace('class="ic"','')
 # ---------------- Longer nights: the longest stretch grows, in the top card ----------------
 N0, NS = 20, 12
 lp = lambda h: pct(h, NS, N0)
@@ -205,8 +217,8 @@ ln = (header('Longer nights', '7 weeks') +
  f'<div class="c5"><div class="sf"><span class="ib" style="background:#fff3dc">{svg(I["moon"])}</span><div><b>Tempted to stay up?</b><span>Go to bed when he does, and his longest stretch is yours, too.</span></div>{CV}</div></div>'
  # day and night
  f'<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>Help him tell them apart.</small></div>{CV}</div>'
- f'<div class="two"><figure><img src="{A}hero-1.jpg" style="object-position:50% 30%"><figcaption><b>Day: bright and chatty</b><span>Daylight, talking and play</span></figcaption></figure>'
- f'<figure><img src="{A}feed-nurse.jpg" style="object-position:50% 45%"><figcaption><b>Night: quiet and boring</b><span>Dim, quiet, back to sleep</span></figcaption></figure></div></div>'
+ f'<div class="dnx"><div class="d"><small>{SUNI}Day</small><img src="{A}hero-1.jpg" style="object-position:50% 30%"><b>Bright and chatty</b><span>Daylight, chats and play</span></div>'
+ f'<div class="n"><small>{MOONI}Night</small><img src="{A}feed-nurse.jpg" style="object-position:50% 45%"><b>Quiet and boring</b><span>Dim, quiet, back to sleep</span></div></div></div>'
  # playmate
  f'<div class="c5 pc"><img src="{S}ln-playmate.jpg" style="object-position:40% 50%"><div><div class="hd5"><div><b>Hello, little playmate.</b></div>{CV}</div><small>More smiles, chats and play. Naps are still on his terms, though.</small>'
  '<div class="lk" style="justify-content:flex-start;gap:4px">See how his awake time grows <span>›</span></div></div></div>'
