@@ -14,9 +14,9 @@ STATES = [
        label=('A longer stretch', 78), note='<b>Feeds slowly spread out.</b> Often with one longer stretch at night.'),
 ]
 TABS = ['These first weeks', 'In a month or two']
-ROWS = [('var(--t2)', DROP, 'His tummy is tiny.', 'It fills fast and empties fast, so small, frequent feeds suit it.'),
-        ('var(--t3)', CLOCK, 'Count from the start of a feed.', 'Counting from the end would stretch every gap, so he’d get fewer&nbsp;feeds.'),
-        ('var(--t5)', UP, 'Some days, he wants more.', 'Growth spurts can bring a few extra-hungry days.')]
+ROWS = [('var(--t3)', CLOCK, 'The clock starts with the first sip.', 'Started at 9? Three hours means noon, so the gaps don’t&nbsp;stretch.'),
+        ('var(--t2)', DROP, 'Some feeds are just snacks.', 'A small feed, then another soon after, is perfectly&nbsp;normal.'),
+        ('var(--t5)', UP, 'Some days, he wants more.', 'Growth spurts can bring a few extra-hungry&nbsp;days.')]
 CSS = '<style>.tb3{display:flex;gap:6px;margin:0 0 12px}.tb3 span{flex:1;text-align:center;padding:8px 4px;border-radius:999px;background:#f6eef2;font-size:13.5px;font-weight:650;color:#8f4a68}.tb3 span.on{background:#8f2f5a;color:#fff}</style>'
 for k, st in enumerate(STATES):
     tabs = '<div class="tb3">' + ''.join(f'<span{" class=\"on\"" if i == k else ""}>{t}</span>' for i, t in enumerate(TABS)) + '</div>'
@@ -27,7 +27,7 @@ for k, st in enumerate(STATES):
     ticks = re.search(r'<div class="ticks">.*?</div>', base).group(0)
     rib = f'<div class="rib">{tabs}<div class="who">One possible day of feeds</div>{band}{ticks}{parts}<p class="not">{st["note"]}</p></div>'
     rows = ''.join(f'<div class="r3" style="align-items:flex-start"><span class="i" style="background:{bg}">{svg}</span><div><b>{t}</b><span>{l}</span></div></div>' for bg, svg, t, l in ROWS)
-    mo = f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Why so hungry, so often?</h2><div class="rows3">{rows}</div></div></div>'
+    mo = f'<div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Things nobody tells&nbsp;you.</h2><div class="rows3">{rows}</div></div></div>'
     gtk = '<div class="gtk gkb" style="margin-top:16px"><small>GOOD TO KNOW</small><b>It’s most of your day right now.</b><span>That’s normal. Let others take the&nbsp;rest.</span></div>'
     i = base.find('<div class="rib">'); j = base.find('</section>', i)
     out = base[:i] + rib + ' ' + mo + gtk + ' ' + base[j:]
