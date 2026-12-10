@@ -54,6 +54,9 @@
   // Fill a template: name and pronouns in every bit of text, then the slots, then the taps.
   // Lines that change with how a family feeds, on pages they share (QA Dec 6). [template, when, from, to]; '' removes the row.
   const SWAP = [
+    // Feeding at night trick for pumping families (Yarden, Dec 10)
+    ['nt', () => pumpOnly(), '<b>Keep nights boring.</b><span>Low lights, soft voices, a diaper change only if needed. Then back down on {p} back, in {p} own firm, flat space.</span>',
+      '<b>Make the most of {p} first stretch.</b><span>If it fits your routine, pump right before bed.</span>'],
     // A day of feeds (Yarden's Dec 10 mock): pumping families get their own page (exday_p*); bottle-only families get feeding words, not nursing.
     ...['exday_0', 'exday_1'].flatMap(t => [
       [t, () => !nurse(), '<span>spent nursing</span>', '<span>spent feeding</span>'],
@@ -116,6 +119,8 @@
   ];
   // Rows a family doesn't need, found by their words: [template, when, words in the row, row selector]
   const DROP = [['enough2', () => !nurse(), 'Listen for those little swallows.', '.x-si'],
+    // Feeding at night: the pumping card only for families who pump (Yarden, Dec 10)
+    ['nt', () => !pumpOnly(), 'Why are you still up?', '.x-nzpz'],
     // Weaning link on 'Already?!' only for families giving breast milk
     ['ml_one', () => !breast(), 'Ready to stop? Here’s how', '.x-mlk'], ['ml_one', () => !breast(), 'Nursing? No need to stop.', '.x-gtk']];
   function render(id, slots, onReady) {

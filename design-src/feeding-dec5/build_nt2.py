@@ -1,42 +1,64 @@
-src=open('build_size.py').read()
-exec(src[:src.index("\nbody=f'''")+1])
-def night(lbl,cnt,xs,stretch=None):
-    W=300; st=''
-    if stretch:
-        a,b=stretch
-        st=f'<rect x="{a}" y="6" width="{b-a}" height="22" rx="11" fill="#fbe6c4"/><text x="{(a+b)/2}" y="21" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="11.5" fill="#8a5a1e">Longer stretch</text>'
-    dots=''.join(f'<circle cx="{x}" cy="17" r="7" fill="#b05a7f" stroke="#fff" stroke-width="3"/>' for x in xs)
-    return f'<div class="nr2"><div class="nl"><b>{lbl}</b><span>{cnt}</span></div><svg viewBox="0 0 {W} 34" preserveAspectRatio="none"><rect x="2" y="6" width="{W-4}" height="22" rx="11" fill="#fff" opacity=".75"/>{st}{dots}</svg></div>'
-moon='<svg class="mn" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
-CH=gch.replace('#a8a1a6','#b07a92')
-css='''<style>
-.nh{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 2px}.nh small{font-size:12.5px;font-weight:700;color:#8f4a68}.mn{width:22px;height:22px;fill:#f0c97a;stroke:#d8a64e;stroke-width:1.2}
-.nr2{margin-top:10px}.nl{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 5px}.nl b{font-size:13.5px;color:#3c2f38;font-weight:600}.nl span{font-size:12.5px;color:#8f4a68;font-weight:600}
-.nr2 svg{display:block;width:100%;height:34px}
-.ntl2{display:flex;justify-content:space-between;margin:6px 6px 0;font-size:12px;color:#9a8590}
-.nhd h3{margin:16px 0 4px;font-size:19px;color:#2a2430}.nhd p{margin:0;font-size:15px;color:#5d5560;line-height:1.45}
-.czs{margin:0 0 12px;font-size:14.5px;color:#7d7580}.cz2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.col{border-radius:18px;padding:8px 8px 12px}.c-a{background:#f3f6fc}.c-b{background:#fdf0f4}.col .im{position:relative}.col img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}.tg{position:absolute;left:7px;bottom:7px;background:rgba(255,255,255,.94);border-radius:9px;padding:3px 8px;font-size:12px;font-weight:700;color:#3c2f38}.ds{margin:9px 4px 10px;font-size:13.5px;color:#4d4550;line-height:1.38;min-height:2.76em}.ac{border-top:1px solid rgba(120,90,110,.15);padding:9px 4px 0}.ac b{display:block;font-size:14.5px;color:#2a2430;line-height:1.3}.c-a .ac b{color:#3b5a92}.c-b .ac b{color:#8f2f5a}
-.lk3{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #f1ebe8;font-size:15px;font-weight:600;color:var(--fi)}
-.gtk .sfs{display:block;margin-top:8px;font-style:normal}
+# Milk feeds "Feeding at night" (Yarden's Dec 10 mock). Rewrites nt.html in place:
+# a two-lane night chart (newborn weeks vs as he grows), a pumping card (dropped for families
+# who don't pump, see DROP in feed-v3.js), wake-or-let-him-sleep rows, a trick, the help card.
+import re
+src = open('nt_v1.html').read()   # the approved Dec 7 page, kept as the source
+head = src[:src.find('<section')]
+MOON = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+SUNUP = '<svg viewBox="0 0 24 24"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.8 1.4M18.4 10.6l-1.8 1.4"/></svg>'
+CLOCK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
+CSS = '''<style>
+.nzcz{background:#fff;border:1px solid var(--line);border-radius:26px;padding:16px;margin-top:18px}
+.nzcz h3,.nzpz h3{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+.nzlz{display:grid;grid-template-columns:78px 1fr;row-gap:10px;align-items:center}
+.nzlz>b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.2}
+.nzbz{position:relative;height:32px;border-radius:12px;background:linear-gradient(90deg,#fff3dc 0%,#f9d3df 50%,#d9d2ee 100%)}
+.nzbz i{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--fi);border:2.5px solid #fff;transform:translate(-50%,-50%);box-shadow:0 1px 3px #0000002a}
+.nzkz{position:relative;height:16px;margin:8px 0 0 78px;font-size:12px;font-weight:600;color:#8d8590}.nzkz span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nzkz span:first-child{transform:none}.nzkz span:last-child{transform:none;left:auto!important;right:0}
+.nziz{position:relative;height:20px;margin:6px 0 2px 78px}.nziz span{position:absolute;transform:translateX(-50%)}.nziz svg{width:17px;height:17px;stroke:var(--fi);fill:none;stroke-width:1.8;stroke-linecap:round}
+.nzxz{font-size:12.5px;color:#6c6875;text-align:center;margin-top:10px}
+.nzpz{background:#fdeef2;border-radius:24px;padding:16px;margin-top:16px}
+.nzpz>small{display:block;font-size:12px;font-weight:800;letter-spacing:.8px;color:var(--fi);margin-bottom:4px}
+.nzwz{display:grid;grid-template-columns:40px 1fr;row-gap:8px;align-items:center;margin-top:8px}
+.nzwz>b{font-size:14px;font-weight:700;color:var(--ink)}
+.nzrz{position:relative;height:26px;border-radius:13px;background:#fff}
+.nzrz .z{position:absolute;top:0;bottom:0;border-radius:13px;background:#9db2d8;color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.nzrz .u{position:absolute;top:3px;bottom:3px;width:11%;border-radius:8px;background:#b45c84}
+.nzqz{position:relative;height:30px;margin-left:40px}.nzqz span{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--fi);white-space:nowrap;text-align:center;line-height:1.2}
+.nzpz p{font-size:14px;color:#4f4a55;margin:6px 2px 0}
+.nzdz{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}.nzdz b{display:block;font-size:15px;color:var(--ink)}.nzdz span{display:block;font-size:13.5px;color:#4f4a55;margin-top:2px}
 </style>'''
-body=f'''<div><section class="wph" id="NT">
- <div class="nv"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Feeding · Milk feeds</b><span></span></div>
- <div class="k">Nights</div>
- <h1>Still on the night shift?</h1>
- <p class="lead">Some babies are starting to sleep a little longer. Others are still regulars at the midnight milk bar.</p>
- <div class="cmpc nhd">
-  <div class="nh"><small>Two example nights</small>{moon}</div>
-  {night('One night','3 milk feeds',[38,150,262])}
-  {night('Another night','2 milk feeds',[38,268],(62,244))}
-  <div class="ntl2"><span>Bedtime</span><span>Morning</span></div>
-  <h3>Three hours last night. Five tonight? Maybe.</h3><p>Longer stretches don’t always stick, and night feeds are still normal.</p></div>
- <div class="mo" style="margin-top:16px"><div class="mi"><h2 style="margin-bottom:4px">Finally asleep. Do I really wake him?</h2><p class="czs">His growth matters more than the clock.</p>
-  <div class="cz2">
-   <div class="col c-a"><div class="im"><img src="assets/feeding_new/wk-feet.png"><span class="tg">Wake him</span></div><p class="ds">Still on a feeding plan from his pediatrician?</p><div class="ac"><b>Keep following it, overnight too.</b></div></div>
-   <div class="col c-b"><div class="im"><img src="assets/feeding_new/wake-hero.png" style="object-position:50% 40%"><span class="tg">Let him sleep</span></div><p class="ds">Growing well, with his pediatrician’s OK?</p><div class="ac"><b>Let him wake you for milk.</b></div></div>
-  </div>
-  <div class="lk3">See how his sleep is changing {CH}</div></div></div>
- <div class="gtk"><small>A LITTLE TRICK</small><b>Keep the night shift boring.</b><span>Low lights, soft voices, cuddles and milk. Save the fun for daylight.</span><span class="sfs">Dozed off feeding? That’s okay. Then back to his own flat sleep space.</span></div>
- <div class="call"><span class="i"><svg viewBox="0 0 24 24">{I['PH']}</svg></span><div><b>When to get help</b><span>Very sleepy and feeding poorly? Get care now. Can’t wake him? Call 911.</span></div>{gch.replace('#a8a1a6','#c9a3b2')}</div>
-</section></div>'''
-open('nt.html','w').write(head+css+body+'</body></html>')
+x = lambda h: (h - 22) / 8 * 100          # 10 pm .. 6 am in %
+xi = lambda h: 4 + x(h) * 0.92             # dots kept inside the rounded bar
+dots = lambda hs: '<div class="nzbz">' + ''.join(f'<i style="left:{xi(h):.1f}%"></i>' for h in hs) + '</div>'
+ticks = '<div class="nzkz"><span style="left:0">10 pm</span><span style="left:50%">2 am</span><span>6 am</span></div>'
+
+chart = (f'<div class="nzcz"><h3>A little longer between feeds.</h3>'
+         f'<div class="nziz"><span style="left:6%">{MOON}</span><span style="left:94%">{SUNUP}</span></div>'
+         f'<div class="nzlz"><b>Newborn weeks</b>{dots([22.4, 24.2, 26.2, 28.2, 29.7])}<b>As he grows</b>{dots([22.4, 26.1, 29.7])}</div>'
+         f'{ticks}<p class="nzxz">Examples, not a schedule.</p></div>')
+# Pumping: he sleeps 10 pm–4:30 am; you still pump around 10 pm, 1 am and 4 am.
+pump = (f'<div class="nzpz"><small>IF YOU’RE PUMPING</small><h3>He’s sleeping. Why are you still&nbsp;up?</h3>'
+        '<div class="nzwz" style="margin-top:4px"><span></span><div class="nzkz" style="margin:0"><span style="left:0">10 pm</span><span style="left:50%">2 am</span><span>6 am</span></div>'
+        f'<b>Him</b><div class="nzrz"><div class="z" style="left:0;width:{x(28.5):.0f}%">Asleep</div></div>'
+        f'<b>You</b><div class="nzrz">' + ''.join(f'<div class="u" style="left:{max(0, x(h) - 5.5):.0f}%"></div>' for h in [22.3, 25, 28]) + '</div></div>'
+        f'<div class="nzqz"><span style="left:{x(25):.0f}%">↑<br>Still pumping</span></div>'
+        '<p>He may be ready to sleep longer before your body is ready for longer gaps between&nbsp;pumps.</p>'
+        '<div class="nzdz"><b>Can I drop my night pump yet?</b><span>Once your supply is steady, you can usually stretch the gap little by little. Watch for fullness or a drop in milk, and ask a lactation consultant if you’re&nbsp;unsure.</span></div></div>')
+
+sec = src[src.find('<section'):]
+i = sec.find(' <p class="lead">'); j = sec.find(' <div class="mo"')
+sec = sec[:i] + ' <p class="lead">A longer stretch might be around the corner. Night feeds are still&nbsp;normal.</p>\n ' + chart + '\n ' + pump + '\n' + sec[j:]
+# Wake rows: Yarden's heading; keep "born early" and the pediatrician's OK.
+sec = re.sub(r'<h2 style="margin-bottom:2px">Finally asleep\. Do I wake him\?</h2><p class="wzs">.*?</p>',
+             '<h2 style="margin-bottom:2px">Wake him, or let him&nbsp;sleep?</h2>', sec, count=1)
+sec = sec.replace('<b>Growing well at checkups?</b><span>With his pediatrician’s OK, let him sleep until he wakes hungry.</span>',
+                  '<b>Gaining well at checkups?</b><span>With his pediatrician’s OK, let him wake you when he’s&nbsp;hungry.</span>')
+sec = sec.replace('<b>Gaining slowly or born early?</b><span>Ask his pediatrician how long he can go at&nbsp;night.</span>',
+                  '<b>Gaining slowly or born early?</b><span>Keep waking him for feeds as his pediatrician&nbsp;advised.</span>')
+# Put the "keep waking" row first, as in the mock.
+m = re.search(r'(<div class="r3">.*?Gaining well at checkups.*?</div></div>)\s*(<div class="r3">.*?Gaining slowly or born early.*?</div></div>)', sec, re.S)
+sec = sec.replace(m.group(0), m.group(2) + '\n  ' + m.group(1))
+open('nt.html', 'w').write(head.replace('</head>', CSS + '</head>', 1) + sec)
+print('ok')
