@@ -229,7 +229,7 @@ ln = (header('Longer nights', '7 weeks') +
  f'<figure><img src="{A}nap.jpg" style="object-position:50% 40%"><span class="n">3</span><figcaption><b>Song &amp; bed</b><span>Down drowsy</span></figcaption></figure></div>'
  f'<p class="rn">{svg("<circle cx=\'12\' cy=\'12\' r=\'8.5\'/><path d=\'M12 7.5V12l3 2\'/>")}Same little routine. Not necessarily the same time.</p>'
  + hub('Fussy evenings, or up again already?') + '</div>'
- f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to free those arms?</b><span>Stop swaddling once he tries to roll.</span></div><img src="{S}hu-sack.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to free those arms?</b><span>Stop once he starts trying to roll.</span></div><img src="{S}hu-sack.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · around 4 months</small><b>Changing sleep</b><span>Your evenings may be coming back.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
