@@ -1,7 +1,7 @@
 # Sleep · Newborn v10: Yarden's Dec 10 mock (second version), built on the approved Feeding · Newborn components (base15),
 # recolored to Sleep, with the style guide's icon rule (Sleep ink #5677a6, a different soft tint per icon).
 import re
-src=open('base15.html').read()
+src=open('../feeding-dec5/base15.html').read()
 head=src[:src.find('<body')]
 styles=''.join(re.findall(r'<style>.*?</style>',src[src.find('<body'):],flags=re.S))
 MAP=[('#3c1f2e','#25304a'),('#2f2430','#25304a'),('#2e2a38','#25304a'),('#8f2f5a','#3d5a86'),('#8f3d63','#3d5a86'),('#8f4a68','#5677a6'),('#884866','#5677a6'),('#a04a6a','#4f6a94'),
