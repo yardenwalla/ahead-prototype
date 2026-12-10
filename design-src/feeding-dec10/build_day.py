@@ -29,6 +29,12 @@ h1{font-size:25px;line-height:1.18;letter-spacing:-.4px;margin:6px 0 6px;color:#
 .strip div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 3px;line-height:1.15;transition:flex-grow .6s cubic-bezier(.5,0,.2,1);flex:1 1 0;min-width:62px;overflow:hidden}
 .strip b{font-size:12.5px;font-weight:700;line-height:1.1}.strip span{font-size:11.5px;white-space:nowrap;margin-top:1px}
 .s1{background:#8f4a68;color:#fff}.s2{background:#f3c9d8;color:#3c1f2e}.s3{background:#b8708f;color:#fff}.s4{background:#fff;color:#3c1f2e}
+.dl{margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 12px 10px}
+.dl .lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#3c1f2e;margin-bottom:8px}.dl .lb span{color:#8f2f5a}
+.dt{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,#e3e2f3 0%,#fbf0d9 30%,#fdf3e1 60%,#f3dfe8 78%,#e3e2f3 100%)}
+.dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.dl .ax2{display:flex;justify-content:space-between;font-size:11.5px;color:#7d6a72;margin-top:5px}
+.st{margin-top:10px}
 .st{display:grid;grid-template-columns:1fr 1fr;margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 0}
 .st.one{grid-template-columns:1fr}.st div{text-align:center}.st div+div{border-left:1px solid #f1d6dd}
 .st b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.st span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}
@@ -67,6 +73,7 @@ def page(eyebrow, title, lead, states, cards, gk=None):
       f'<div class="k">{eyebrow}</div><h1>{title}</h1><p class="lead">{lead}</p>'
       '<div class="top"><div class="sw"><button class="on" data-k="a" onclick="go(this.dataset.k)">These first weeks</button><button data-k="b" onclick="go(this.dataset.k)">Around 2 months</button></div>'
       f'<div class="cy"><div class="tm"><span id="t0">{first["t"][0]}</span><span id="t1">{first["t"][1]}</span></div><div class="strip">{segs}</div></div>'
+      + (f'<div class="dl"><div class="lb">Around the clock</div><div class="dt">' + ''.join(f'<u id="u{i}" style="left:{h/24*100:.1f}%"></u>' for i,h in enumerate(first['d'])) + f'</div><div class="ax2"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span></div></div>' if 'd' in first else '')
       + (f'<div class="st"><div><b id="n0">{first["n"][0][0]}</b><span id="l0">{first["n"][0][1]}</span></div><div><b id="n1">{first["n"][1][0]}</b><span id="l1">{first["n"][1][1]}</span></div></div>' if len(first['n'])==2 else f'<div class="st one"><div><b id="n0">{first["n"][0][0]}</b><span id="l0">{first["n"][0][1]}</span></div></div>') +
       f'<div class="cap"><b id="cb">{first["b"]}</b><span id="cs">{first["s"]}</span></div></div>'
       + ''.join(f'<div class="c5"><h2>{h}</h2>{rows(r)}</div>' for h, r in cards)
@@ -75,16 +82,17 @@ def page(eyebrow, title, lead, states, cards, gk=None):
       '<script>const S=' + json.dumps(states) + ''';
 function go(k){const d=S[k];document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  const tot=d.seg.reduce((a,s)=>a+s[2],0);d.seg.forEach((s,i)=>{const e=document.getElementById('g'+i);e.style.flexGrow=s[2];e.querySelector('b').textContent=s[0];e.querySelector('span').textContent=s[1]});
- t0.textContent=d.t[0];t1.textContent=d.t[1];n0.textContent=d.n[0][0];l0.textContent=d.n[0][1];if(d.n[1]){n1.textContent=d.n[1][0];l1.textContent=d.n[1][1];}cb.textContent=d.b;cs.textContent=d.s;}
+ t0.textContent=d.t[0];t1.textContent=d.t[1];n0.textContent=d.n[0][0];l0.textContent=d.n[0][1];if(d.n[1]){n1.textContent=d.n[1][0];l1.textContent=d.n[1][1];}if(d.d){for(let i=0;i<12;i++){const e=document.getElementById('u'+i);if(!e)break;const h=d.d[i];e.style.opacity=h===undefined?0:1;if(h!==undefined)e.style.left=(h/24*100)+'%';}}
+ cb.textContent=d.b;cs.textContent=d.s;}
 go(location.hash==='#b'?'b':'a');
 </script></body></html>''')
     return html
 
 NURSE = {
  'a': dict(t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('Left for you', '70 min', 70)],
-           n=[('10 feeds', 'in 24 hours'), ('5 hours', 'spent nursing')], b='Why it feels like a marathon.', s='About an hour, then it all starts again.'),
+           d=[1.5,4,6.5,9,11,14,16.5,19,20.5,22.5], n=[('10 feeds', 'in 24 hours'), ('5 hours', 'spent nursing')], b='Why it feels like a marathon.', s='About an hour, then it all starts again.'),
  'b': dict(t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('Left for you', '2½ hours', 150)],
-           n=[('8 feeds', 'in 24 hours'), ('2 hours', 'spent nursing')], b='Now there’s room to breathe.', s='He drinks faster, and the gaps get longer.'),
+           d=[3,6.5,9,12,15,18,20,22.5], n=[('8 feeds', 'in 24 hours'), ('2 hours', 'spent nursing')], b='Now there’s room to breathe.', s='He drinks faster, and the gaps get longer.'),
 }
 open('day_nursing.html', 'w').write(page('A DAY OF FEEDS', 'Didn’t we just do this?', 'Newborns feed often, and each feed takes a while.', NURSE,
   [('A few things nobody tells you.', [
