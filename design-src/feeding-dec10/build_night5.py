@@ -28,7 +28,7 @@ html = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" 
   '<div class="cap"><b>He’s asleep. Why aren’t you?</b><span>His sleep can stretch out before your supply is ready for longer gaps.</span></div></div>'
   '<div class="c5"><h2>So when can I drop the night pump?</h2><p class="sub">Usually around 3–4 months. Here’s how to tell.</p>'
   + rows([('steady', 'Steady supply first.', 'Your daily total holds up from day to day.'),
-          ('stretch', 'Stretch it little by little.', 'Move it later, a little each night.'),
+          ('stretch', 'Stretch it little by little.', 'Shift or shorten it every few days.'),
           ('drop', 'Too full? Pump for comfort.', 'Just enough to take the edge off.'),
           ('up', 'Supply dipping? Add one back.', 'Slow down. You can try again later.')]) + '</div>'
   '<div class="tr"><small>A LITTLE TRICK</small><b>Make the most of his first stretch.</b><span>Pump right before bed. Spare parts and a cooler by the bed save you a trip.</span></div>'
