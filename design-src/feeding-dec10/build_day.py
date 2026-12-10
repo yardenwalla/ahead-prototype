@@ -30,7 +30,7 @@ h1{font-size:25px;line-height:1.18;letter-spacing:-.4px;margin:6px 0 6px;color:#
 .strip b{font-size:12.5px;font-weight:700;line-height:1.1}.strip span{font-size:11.5px;white-space:nowrap;margin-top:1px}
 .s1{background:#8f4a68;color:#fff}.s2{background:#f3c9d8;color:#3c1f2e}.s3{background:#b8708f;color:#fff}.s4{background:#fff;color:#3c1f2e}
 .st{display:grid;grid-template-columns:1fr 1fr;margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 0}
-.st div{text-align:center}.st div+div{border-left:1px solid #f1d6dd}
+.st.one{grid-template-columns:1fr}.st div{text-align:center}.st div+div{border-left:1px solid #f1d6dd}
 .st b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.st span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}
 .cap{padding:14px 8px 2px}.cap b{display:block;font-size:17px;color:#2f2430}.cap span{display:block;font-size:14px;color:#7d6a72;margin-top:3px;line-height:1.4}
 .c5{background:#fff;border-radius:22px;padding:16px 16px 6px;margin-top:14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
@@ -67,7 +67,7 @@ def page(eyebrow, title, lead, states, cards, gk=None):
       f'<div class="k">{eyebrow}</div><h1>{title}</h1><p class="lead">{lead}</p>'
       '<div class="top"><div class="sw"><button class="on" data-k="a" onclick="go(this.dataset.k)">These first weeks</button><button data-k="b" onclick="go(this.dataset.k)">Around 2 months</button></div>'
       f'<div class="cy"><div class="tm"><span id="t0">{first["t"][0]}</span><span id="t1">{first["t"][1]}</span></div><div class="strip">{segs}</div></div>'
-      f'<div class="st"><div><b id="n0">{first["n"][0][0]}</b><span id="l0">{first["n"][0][1]}</span></div><div><b id="n1">{first["n"][1][0]}</b><span id="l1">{first["n"][1][1]}</span></div></div>'
+      + (f'<div class="st"><div><b id="n0">{first["n"][0][0]}</b><span id="l0">{first["n"][0][1]}</span></div><div><b id="n1">{first["n"][1][0]}</b><span id="l1">{first["n"][1][1]}</span></div></div>' if len(first['n'])==2 else f'<div class="st one"><div><b id="n0">{first["n"][0][0]}</b><span id="l0">{first["n"][0][1]}</span></div></div>') +
       f'<div class="cap"><b id="cb">{first["b"]}</b><span id="cs">{first["s"]}</span></div></div>'
       + ''.join(f'<div class="c5"><h2>{h}</h2>{rows(r)}</div>' for h, r in cards)
       + (f'<div class="gk"><small>GOOD TO KNOW</small><b>{gk[0]}</b><span>{gk[1]}</span></div>' if gk else '')
@@ -75,28 +75,28 @@ def page(eyebrow, title, lead, states, cards, gk=None):
       '<script>const S=' + json.dumps(states) + ''';
 function go(k){const d=S[k];document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  const tot=d.seg.reduce((a,s)=>a+s[2],0);d.seg.forEach((s,i)=>{const e=document.getElementById('g'+i);e.style.flexGrow=s[2];e.querySelector('b').textContent=s[0];e.querySelector('span').textContent=s[1]});
- t0.textContent=d.t[0];t1.textContent=d.t[1];n0.textContent=d.n[0][0];l0.textContent=d.n[0][1];n1.textContent=d.n[1][0];l1.textContent=d.n[1][1];cb.textContent=d.b;cs.textContent=d.s;}
+ t0.textContent=d.t[0];t1.textContent=d.t[1];n0.textContent=d.n[0][0];l0.textContent=d.n[0][1];if(d.n[1]){n1.textContent=d.n[1][0];l1.textContent=d.n[1][1];}cb.textContent=d.b;cs.textContent=d.s;}
 go(location.hash==='#b'?'b':'a');
 </script></body></html>''')
     return html
 
 NURSE = {
  'a': dict(t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('Left for you', '70 min', 70)],
-           n=[('10 feeds', 'in 24 hours'), ('5 hours', 'spent nursing')], b='Why it feels like a marathon.', s='About an hour to yourself, then it all starts again.'),
+           n=[('10 feeds', 'in 24 hours'), ('5 hours', 'spent nursing')], b='Why it feels like a marathon.', s='About an hour, then it all starts again.'),
  'b': dict(t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('Left for you', '2½ hours', 150)],
            n=[('8 feeds', 'in 24 hours'), ('2 hours', 'spent nursing')], b='Now there’s room to breathe.', s='He drinks faster, and the gaps get longer.'),
 }
 open('day_nursing.html', 'w').write(page('A DAY OF FEEDS', 'Didn’t we just do this?', 'Newborns feed often, and each feed takes a while.', NURSE,
   [('A few things nobody tells you.', [
-     ('clock', 'Count from the start.', 'The two hours begin when he starts feeding, not when he finishes.'),
+     ('clock', 'Count from the start.', 'Time between feeds starts when he starts feeding, not when he finishes.'),
      ('drop', 'Some feeds are just snacks.', 'After a short feed, he may want more soon. That’s normal.'),
      ('up', 'Some days, it’s nonstop again.', 'Growth spurts, often around 2 weeks and 2 months, pass in a few days.')])]))
 
 PUMP = {
  'a': dict(t=['9 am · He starts feeding', '11 am · Next feed'], seg=[('Bottle', '20 min', 20), ('Burp & settle', '30 min', 30), ('Pump & wash', '25 min', 25), ('Until next feed', '45 min', 45)],
-           n=[('10 + 10', 'bottles and pumps'), ('7½ hours', 'feeding, pumping, washing')], b='Why it feels like a marathon.', s='And somewhere in there, you’re supposed to eat and sleep.'),
+           n=[('7½ hours a day', '10 bottles, 10 pumps, and all the washing')], b='Why it feels like a marathon.', s='And somewhere in there, you’re supposed to eat and sleep.'),
  'b': dict(t=['9 am · He starts feeding', 'Noon · Next feed'], seg=[('Bottle', '15 min', 15), ('Burp & play', '20 min', 20), ('Pump & wash', '25 min', 25), ('Until next feed', '2 hours', 120)],
-           n=[('7 + 7', 'bottles and pumps'), ('About 5 hrs', 'feeding, pumping, washing')], b='A little room to breathe.', s='Longer gaps make it easier to get out.'),
+           n=[('About 5 hours a day', '7 bottles, 7 pumps, and the washing')], b='A little room to breathe.', s='Longer gaps make it easier to get out.'),
 }
 open('day_pumping.html', 'w').write(page('A DAY OF FEEDS · EXCLUSIVELY PUMPING', 'Feed. Pump. Wash. Repeat.', 'Feeding him is only part of the job.', PUMP,
   [('Him or the pump first?', [
