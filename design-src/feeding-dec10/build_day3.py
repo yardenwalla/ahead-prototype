@@ -45,7 +45,7 @@ def build(fname, eyebrow, title, lead, S, tracks, h3, cards, gk=None):
       f'<div class="tot"><b id="tb">{a["tot"][0]}</b><span>{a["tot"][1]}</span><small id="ts">{a["tot"][2]}</small></div>'
       '<div class="dv"></div><div class="h3">Where did that break go?</div>'
       f'<div class="cy"><div class="tm"><span id="t0">{a["t"][0]}</span><span id="t1">{a["t"][1]}</span></div><div class="strip">{segs}</div></div>'
-      + (f'<p class="fn3" id="fn">{a["fn"]}</p>' if a.get('fn') else '') +
+      +
       '<p class="ex">One possible day, not a schedule. Follow his cues.</p></div>'
       + ''.join(f'<div class="c5"><h2>{h}</h2>{rows(r)}</div>' for h, r in cards)
       + (f'<div class="gk"><small>GOOD TO KNOW</small><b>{gk[0]}</b><span>{gk[1]}</span></div>' if gk else '')
@@ -72,7 +72,8 @@ build('day3_nursing.html', 'NURSING', 'Didn’t we just do this?', 'It’s not j
   [('A few things nobody tells you.', [
      ('clock', 'The clock starts with the first sip.', 'Started at 9? Expect the next one near 11.'),
      ('drop', 'Some feeds are just snacks.', 'He may want more soon after. That’s normal.'),
-     ('up', 'Some days, it’s nonstop again.', 'Likely a growth spurt. It passes in a few days.')])])
+     ('up', 'Some days, it’s nonstop again.', 'Likely a growth spurt. It passes in a few days.')])],
+  gk=('You don’t have to do it all.', 'Feeding is a lot right now. Let others take diapers, burps and dinner.'))
 
 PUMP = {
  'a': dict(b=day10, p=[7.6, 9.8, 12.2, 14.6, 16.8, 19.1, 21.2, 23.4, 2, 4.6], tot=('7½ hours', 'Feeding, pumping and washing', '10 bottles · 10 pumps'),
@@ -84,12 +85,12 @@ PUMP = {
 }
 build('day3_pumping.html', 'EXCLUSIVELY PUMPING', 'Feed. Pump. Wash. Repeat.', 'Even when he’s finished eating, your work might not be done.', PUMP,
   [('b', 'Bottles', ''), ('p', 'Pumps', 'p')], 'Bottles and pumps, around the clock.',
-  [('When both need you at once.', [
-     ('clock', 'Time to pump, but he’s still eating?', 'Finish his feed first. Regular matters more than the exact minute.'),
-     ('smile', 'Mid-pump and he needs you?', 'Pause and set the bottles upright. Finish once he’s settled.')]),
-   ('A few ways to get time back.', [
+  [('A few ways to get time back.', [
      ('parts', 'Get extra pump parts.', 'A clean set means no waiting for the last one to dry.'),
      ('bed', 'Give him a spot beside you.', 'A bassinet or play yard nearby. Your voice may settle him.'),
-     ('people', 'Split the jobs.', 'If someone else is around, they feed him while you pump.')])],
+     ('people', 'Split the jobs.', 'If someone else is around, they feed him while you pump.')]),
+   ('When both need you at once.', [
+     ('clock', 'Time to pump, but he’s still eating?', 'Finish his feed first. Regular matters more than the exact minute.'),
+     ('smile', 'Mid-pump and he needs you?', 'Pause and set the bottles upright. Finish once he’s settled.')])],
   gk=('Aim for regular, not perfect.', 'A late or interrupted pump now and then is fine.'))
 print('ok')
