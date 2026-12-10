@@ -494,7 +494,7 @@ MILKFEEDS = [
     subpage('nt', 'nt.html', {'See how his sleep is changing': 'sleep'}),
     # Dec 10 (Yarden): night page as a light compare card; pumping families get "Why are you still up?"
     subpage('nt_a', 'nt_a.html', {'See how his sleep is changing': 'sleep'}), subpage('nt_p', 'nt_p.html', {'See how his sleep is changing': 'sleep'}),
-    *[subpage(f'exday_pump_{i}', f'exday_pump_{i}.html', raw=('h1',), marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    *[subpage(f'exday_pump_{i}', f'exday_pump_{i}.html', marks=[('.sw > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     subpage('hd_nurse', 'hd_nurse.html'), subpage('hd_bottle', 'hd_bottle.html'),
     # Rows read as topics, like the solids hubs ("Turning down food"), not questions (Yarden, Dec 9).
     subpage('hub3', 'hub3.html', {
