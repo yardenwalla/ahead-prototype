@@ -76,7 +76,7 @@ FOOT = ('<p class="nf5">Ages are typical. Every baby moves at their own pace.</p
         '</section></div>')
 
 def glance(sub, tiles, note):
-    t = ''.join(f'<div><small>{l}</small><b>{a}</b><span>{b}</span></div>' for l, a, b in tiles)
+    t = ''.join(f'<div><small>{l}</small><b>{a}</b></div>' for l, a, b in tiles)
     return (f'<div class="c5"><div class="hd5"><div><b>What sleep looks like now</b></div>{CV}</div>'
             f'<div class="gs">{t}</div><p class="gn">{note}</p></div>')
 
@@ -110,7 +110,7 @@ page += '''<style>
 .hu5.hx{display:block;padding:14px 14px 4px 16px;margin-top:14px}.hxt{display:flex;align-items:center;gap:10px}.hxt>div{flex:1}
 .hxl{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1dccb;margin-top:12px;padding:12px 0;font-size:15.5px;font-weight:700;color:#3d5a86}.hxl .cv{stroke:#3d5a86}
 .gs{background:#f7f3ee!important}.gs div{padding:0 10px!important;border-left-color:#e8e1d8!important}
-.gs small{display:block;font-size:12px;font-weight:700;color:#5677a6;margin-bottom:3px}
+.gs small{display:block;font-size:12.5px;font-weight:600;color:#64708a;margin-bottom:2px}
 .gs b{font-size:18px!important;white-space:nowrap}
 .gs span{font-size:12px!important}
 .tp6 .chart{background:transparent;padding:6px 6px 2px}.tp6 .trk.one{background:rgba(255,255,255,.55)}.tp6 .band{padding:10px 10px 8px}
