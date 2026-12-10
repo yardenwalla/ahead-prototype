@@ -270,7 +270,7 @@
         9: [['sv-chick-flat', 'Squashed flat', 'Press each soft chickpea flat so {s} can pinch it.', 'Finger food']],
         12: [['sv-chick-flat', 'Squashed', 'Keep squashing them until {s} {chew|chews} well.', '']] },
       safe: 'Whole chickpeas are round and firm. Squash them. Pick low-sodium, and rinse well.' },
-    { id: 'nutbutter', n: 'Nut butter', al: ['peanut', 'peanuts', 'peanut butter', 'almond butter', 'nut butter', 'nuts'], g: 'iron', pic: 'nutbutter', why: 'Protein and healthy fats, and a safe way to start nuts.',
+    { id: 'nutbutter', n: 'Nut butter', al: ['peanut', 'peanuts', 'peanut butter', 'almond butter', 'nut butter', 'nuts'], g: 'iron', pic: 'nutbutter', why: 'Peanut and almond are separate allergens, so try each one on its own.',
       a: { 6: [['sv-nutbutter-oats', 'Thinned, stirred into food', 'Smooth nut butter thinned with water, stirred into oatmeal or yogurt.', 'Spoon-fed']],
         9: [['nutbutter', 'Spread thin on toast', 'Smooth nut butter in a thin layer. Never a lump.', 'Finger food']],
         12: [['nutbutter', 'Spread thin', 'Still spread thin, never by the spoonful.', '']] },
