@@ -140,7 +140,7 @@
   const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
-    exday: () => 'exday_' + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
+    exday: () => (pumpOnly() ? 'exday_pump_' : 'exday_') + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', combobottles: 'bhub9_combo', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle',
@@ -156,7 +156,7 @@
     // Formula: powder (water step for under 2 months, or from 2 months), concentrate, ready-to-feed.
     formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0],
     // Milk feeds
-    mfday: () => nurse() ? 'exmf_nurse' : 'exmf_bottle', nights: 'nt', ryb: 'ryb', hungry: () => nurse() ? 'hd_nurse' : 'hd_bottle',
+    mfday: () => nurse() ? 'exmf_nurse' : 'exmf_bottle', nights: () => pumpOnly() ? 'nt_p' : 'nt_a', ryb: 'ryb', hungry: () => nurse() ? 'hd_nurse' : 'hd_bottle',
     rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + Math.min(pick.ways || 0, 3),
     rfsallergens: () => 'al_' + ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'][pick.al || 0],
     rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => 'rfsmilk_' + Math.min(pick.menu || 0, 2),
