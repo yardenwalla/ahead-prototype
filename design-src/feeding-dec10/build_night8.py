@@ -47,7 +47,7 @@ def top():
     return ('<div class="nv pd"><div class="tt">Same milk. Different timing.</div>'
       '<div class="sh"><em>Right now</em>' + bar(60) + '<em>Little by little</em>' + bar(74) + '<em>As he grows</em>' + bar(90) + '</div>'
       ''
-      '<div class="cap"><span>Little by little, more of his milk moves into the day.</span></div></div>')
+      '<div class="cap"><span>As he grows, more of his milk may move into the day. Here’s how to help it along.</span></div></div>')
 def dream(what):
     P = lambda h: (h - 19) / 7 * 100   # 7 pm → 2 am
     return ('<div class="df"><small>SOMETHING ELSE TO TRY</small><b>Ever heard of a dream feed?</b>'
@@ -96,7 +96,7 @@ def shrink(kind):
 
 FILL = [('clk', 'Feed more often by day.', 'If a long nap runs into a feed, it’s OK to wake him gently.'),
         ('sun', 'Feed him when he’s wide awake.', 'Right after a nap works well. He’s rested and less likely to doze off.'),
-        ('moon', 'Offer another feed before bed.', 'Even if he ate an hour ago. He may have room for a little more.')]
+        ('moon', 'Offer another feed before bed.', 'Even if he ate an hour ago. If he turns it down, that’s fine.')]
 READY = [('people', 'His doctor says it’s OK.', 'And he’s gaining weight steadily.'),
          ('sun', 'Daytime feeds are going strong.', 'He’s taking more by day than he used to.'),
          ('moon', 'Night feeds are getting short.', 'He wakes up but barely eats.')]
@@ -135,7 +135,7 @@ def page(kind, view='main'):
                                 f'<div><b>{t}</b><span>{d}</span></div>{CHEV}</div>')
     return (hdr + f'<div class="k">FEEDING AT NIGHT</div><h1>Still on the night shift?</h1><p class="lead">{lead}</p>'
       + top()
-      + '<div class="c5"><h2>How to shift more milk to the day.</h2>' + rows(fill) + '<p class="sub" style="margin-top:10px">The idea is more chances to eat by day, never pushing past full.</p></div>'
+      + '<div class="c5"><h2>How to shift more milk to the day.</h2>' + rows(fill) + '</div>'
       + '<div class="c5"><h2>Now, about those night feeds…</h2>'
         + hub('moon', '#fdf0d8', 'Ever heard of a dream feed?', 'Try lining up his longest stretch of sleep with yours.')
         + hub('clk', '#e7effc', 'When can you drop a night feed?', 'How to know when he’s ready.') + '</div>'
