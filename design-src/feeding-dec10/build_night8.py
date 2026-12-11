@@ -171,7 +171,7 @@ def page(kind, view='main'):
       + ('' if view == 'tiles' else '<div class="c5"><h2>Now, about those night feeds…</h2>'
         + hub('moon', '#fdf0d8', 'Ever heard of a dream feed?', 'Try lining up his longest stretch of sleep with yours.')
         + hub('clk', '#e7effc', 'When can you drop a night feed?', 'How to know when he’s ready.') + '</div>')
-      + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>He can eat well all day and still need milk at night. His sleep is developing, too. You’re not doing anything wrong.</span>'
+      + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>His sleep is still developing, so night feeds are normal. You’re not doing anything wrong.</span>'
         f'<div class="lk2">See how his sleep is changing {CHEV}</div></div>' + end)
 if __name__ == '__main__':
     for k in ['bottle', 'nurse']:
