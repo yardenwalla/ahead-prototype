@@ -67,8 +67,8 @@ def scene(mid):
             '<circle cx="70" cy="62" r="30" fill="#eec57c" mask="url(#' + mid + ')"/>'
             '<path d="M6 92 Q 60 78 120 64 V110 H6z" fill="#c9d7ef"/></svg>')
 
-def header(stage, age):
-    pills = ''.join(f'<span class="{"on" if s == stage else ""}">{s}</span>' for s in ['Newborn', 'Longer nights', 'Sleep matures'])
+def header(stage, age, names=('Newborn', 'Longer nights', 'Sleep matures')):
+    pills = ''.join(f'<span class="{"on" if s == stage else ""}">{s}</span>' for s in names)
     return ('<body><div><section class="ph" id="P">'
             '<div class="apb"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>'
             f'<div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Sleep</b><small>Leo · {age}</small></div><span></span></div>'
@@ -304,3 +304,82 @@ sm = (header('Sleep matures', '4 months') +
 if(location.hash==='#before')smx('before');
 </script></body></html>''')
 open('sleep13_sm.html', 'w').write(page + sm)
+
+
+# ---------------- Three naps (built Dec 10 from Yarden's mock) ----------------
+page += """<style>
+.tnc{background:#f4f7fc;border-radius:16px;padding:12px 12px 10px;margin-top:2px}
+.tnb{position:relative;height:118px}
+.tnb .tr{position:absolute;left:0;right:0;top:44px;height:26px;border-radius:9px;background:#e2e9f4}
+.tnb .np{position:absolute;top:44px;height:26px;border-radius:7px;background:#5677a6}
+.tnb .np.n2{background:#8aa3cc}.tnb .np.n3{background:#a9bde0}
+.tnb .bd{position:absolute;top:44px;height:26px;width:22px;margin-left:-22px;border-radius:7px;background:#25304a}
+.tnb .nl{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.tnb .nl b{display:block;font-size:12.5px;color:#25304a}.tnb .nl small{display:block;font-size:11.5px;color:#64708a}
+.tnb .gp{position:absolute;top:76px;height:7px;border:1.5px solid #a9bde0;border-top:0;border-radius:0 0 3px 3px;box-sizing:border-box}
+.tnb .gp span{position:absolute;top:9px;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:700;color:#3d5a86;white-space:nowrap}
+.tne{display:flex;justify-content:space-between;font-size:12px;color:#64708a;margin-top:2px}
+.tng{display:flex;gap:14px;justify-content:center;font-size:12px;color:#64708a;margin-top:8px}.tng i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#5677a6;margin-right:5px;vertical-align:-1px}.tng i.a{background:#e2e9f4}
+.cnb{background:#f4f7fc;border-radius:16px;padding:12px 14px;margin-top:12px}
+.cnb .t{position:relative;height:26px;border-radius:9px;background:#e2e9f4}
+.cnb .t i{position:absolute;top:0;bottom:0;border-radius:8px}
+.cnb .t .c{left:0;width:16%;background:#8aa3cc}.cnb .t .m{right:0;width:13%;background:#25304a;display:grid;place-items:center}
+.cnb .t .m svg{width:15px;height:15px;fill:#fff}
+.cnb .l{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#3d5a86;margin-top:7px}
+.gn:empty{display:none}.sfl span.lkt{color:#3d5a86;font-weight:600;font-size:14px}.pc>img{width:88px!important;height:104px!important}
+.tp6 .tnx{display:none}.tp6 .tnx.on{display:block}
+</style>"""
+TNE = 7.0; TNL = 19.25
+tp = lambda h: f'{(h-TNE)/(TNL-TNE)*100:.2f}%'
+def hm(h):
+    H = int(h); M = round((h-H)*60); H12 = H if H <= 12 else H-12
+    return f'{H12}:{M:02d}'
+def dur(a, b):
+    m = round((b-a)*60); h, r = divmod(m, 60)
+    return f'{h}h' + (f' {r}m' if r else '')
+def tday(naps, bed, key, on):
+    names = ['Nap 1', 'Nap 2', 'Catnap']
+    out = [f'<div class="tnx{" on" if on else ""}" data-k="{key}"><div class="tnb"><i class="tr"></i>']
+    prev = TNE
+    for i, (a, b) in enumerate(naps):
+        out.append(f'<i class="np n{i+1}" style="left:{tp(a)};width:calc({tp(b)} - {tp(a)})"></i>')
+        out.append(f'<div class="nl" style="left:{tp((a+b)/2)}"><b>{names[i]}</b><small>{hm(a)}–{hm(b)}</small></div>')
+        out.append(f'<i class="gp" style="left:{tp(prev)};width:calc({tp(a)} - {tp(prev)})"><span>{dur(prev, a)}</span></i>')
+        prev = b
+    out.append(f'<i class="gp" style="left:{tp(prev)};width:calc({tp(bed)} - {tp(prev)} - 22px)"><span>{dur(prev, bed)}</span></i>')
+    out.append(f'<i class="bd" style="left:{tp(bed)}"></i></div>')
+    out.append(f'<div class="tne"><span>7 am · Wake</span><span>{hm(bed)} pm · Bedtime</span></div></div>')
+    return ''.join(out)
+TN_LONG = [(9.0, 10.5), (12.75, 14.0), (16.25, 16.75)]
+TN_SHORT = [(9.0, 9.5), (11.5, 13.0), (15.25, 16.0)]
+TNS = {'long': ('Same rhythm. Different times.', 'A morning nap, an afternoon nap and a little one before bedtime.'),
+       'short': ('A short nap moves things up.', 'The day shifts a little earlier, and bedtime can too.')}
+MOON = '<svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>'
+tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps')) +
+ f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · THREE NAPS</div><h1>A routine? Finally. Sort of.</h1><p>His days are starting to look alike. Not identical, but alike.</p></div>{scene("m4")}</div>'
+ '<div class="band"><div class="sw5"><div class="on" data-k="long" onclick="tnx(this.dataset.k)">A lovely long nap</div><div data-k="short" onclick="tnx(this.dataset.k)">A 30-min nap</div></div>'
+ '<div class="tnc">' + tday(TN_LONG, 19.25, 'long', True) + tday(TN_SHORT, 18.75, 'short', False) +
+ '<div class="tng"><span><i></i>Naps</span><span><i class="a"></i>Wake window</span><span>Example day</span></div></div></div>'
+ f'<div class="an6" style="display:block"><b id="tnb">{TNS["long"][0]}</b><span id="tns">{TNS["long"][1]}</span><a>Wake windows or set nap times? {CV}</a></div></div>'
+ + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2–3 hrs', ''), ('Naps', '3 a day', '')], '') +
+ f'<div class="c5"><div class="pc"><img src="{S}tn-plans.jpg" style="object-position:50% 40%"><div><div class="hd5"><div><b>When can I make plans?</b></div>{CV}</div>'
+ '<small>His morning nap is often the first to settle. Plan around that one.</small><div class="lk">Find your pockets of freedom</div></div></div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>Well, that was a short nap.</b><small>Up after 30 minutes? Do you keep trying or get him up?</small></div>{CV}</div>'
+ f'<div class="two"><figure><img src="{S}tn-happy.jpg"><figcaption><b>Happy and chatty</b><span>He might be done.</span></figcaption></figure>'
+ f'<figure><img src="{S}tn-tired.jpg"><figcaption><b>Still tired and upset</b><span>He might need more help.</span></figcaption></figure></div>'
+ f'<div class="lk">What to do after a short nap {CV}</div>'
+ f'<div class="sfl"><div><b>Early wake-up or a refused nap?</b><span class="lkt">When the day goes off plan</span></div>{CV}</div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>That last little nap has a big job.</b><small>It’s just enough sleep to get him to bedtime.</small></div>{CV}</div>'
+ f'<div class="cnb"><div class="t"><i class="c"></i><i class="m">{MOON}</i></div><div class="l"><span>Catnap</span><span>A little more awake time</span><span>Bedtime</span></div></div>'
+ f'<div class="sfl"><div><b>And if he skips it?</b><span class="lkt">When to move bedtime earlier</span></div>{CV}</div></div>'
+ f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}sl-calmfeed.jpg" style="object-position:55% 40%"><div><b>And how about those nights?</b><span class="lkt">When night feeds start to taper</span></div>{CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Ready for his own room?</b><span>Room-share for at least 6 months. His crib rules move with him.</span></div><img src="{S}hu-door.svg">{CV}</div><div class="hxl">Moving him to his own room {CV}</div></div>'
+ f'<div class="nx5"><div><small>Next · usually 6–9 months</small><b>Two naps</b><span>Even more room in your day.</span></div>{CV}</div>'
+ + FOOT +
+ '<script>'
+ f'const TNS={json.dumps(TNS)};'
+ """function tnx(k){document.querySelectorAll('#tnh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+ document.querySelectorAll('#tnh .tnx').forEach(e=>e.classList.toggle('on',e.dataset.k===k));tnb.textContent=TNS[k][0];tns.textContent=TNS[k][1];}
+if(location.hash==='#short')tnx('short');
+</script></body></html>""")
+open('sleep13_tn.html', 'w').write(page + tn)
