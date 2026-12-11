@@ -81,7 +81,7 @@ FOOT = ('<p class="nf5">Ages are typical. Every baby moves at their own pace.</p
 def glance(sub, tiles, note):
     t = ''.join(f'<div><small>{l}</small><b>{a}</b></div>' for l, a, b in tiles)
     return (f'<div class="c5"><div class="hd5"><div><b>What sleep looks like now</b></div>{CV}</div>'
-            f'<div class="gs">{t}</div><p class="gn">{note}</p></div>')
+            f'<div class="gs">{t}</div>' + (f'<p class="gn">{note}</p>' if note else '') + '</div>')
 
 def hub(sub, title='Not every night goes to plan.'):
     return f'<div class="pr"><span class="ib">{svg(I["heart"])}</span><div><b>{title}</b><span>{sub}</span></div>{CV}</div>'
@@ -220,7 +220,7 @@ ln = (header('Longer nights', '7 weeks') +
  f'<a>When will he sleep through the night? {CV}</a></div></div>'
  + glance('What’s typical · 7 weeks', [('Total sleep', '14–17 hrs', 'Naps + night'), ('Wake window', '1–1½ hrs', 'Between sleeps'), ('A “full night”', '5–6 hrs', '')], '') +
  # day and night
- f'<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>Help his body clock along.</small></div>{CV}</div>'
+ f'<div class="c5"><div class="hd5"><div><b>Day and night. It’s finally clicking.</b><small>A few simple cues help it stick.</small></div>{CV}</div>'
  f'<div class="sw2 dsw"><button class="on" data-k="day" onclick="dn(this.dataset.k)">{SUNI}Day</button><button data-k="night" onclick="dn(this.dataset.k)">{MOONI}Night</button></div>'
  f'<div class="dnp" id="dnp"><img id="dni" src="{DN["day"][0]}"><div><b id="dnb">{DN["day"][1]}</b><span id="dns">{DN["day"][2]}</span><a id="dnl">{DN["day"][3]}</a></div></div></div>'
  # ritual + hub
@@ -285,15 +285,13 @@ sm = (header('Sleep matures', '4 months') +
  '<p>Illustration · one stretch of sleep</p></div></div>'
  f'<div class="an6" style="display:block"><b id="smbb">{SMS["now"][1]}</b><span id="smss">{SMS["now"][2]}</span><a>What’s changing and how to help {CV}</a></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '1¼–2½ hrs', ''), ('Naps', '3–4 a day', '')], '') +
- f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}sm-up.jpg" style="object-position:50% 40%"><div><b>Up again. And again.</b><span class="lkt">What to do when he wakes</span></div>{CV}</div></div>'
- f'<div class="c5"><div class="hd5"><div><b>What if he could fall back asleep on his own?</b><small>A little practice, with a little less help from you.</small></div>{CV}</div>'
- f'<div class="ph3"><figure><img src="{S}sm-wind.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Wind him down</b><span>Your usual routine</span></figcaption></figure>'
+ f'<div class="c5"><div class="hd5"><div><b>Up again. And again.</b><small>What if he could fall back asleep on his own?</small></div>{CV}</div>'
+ f'<div class="ph3"><figure><img src="{S}sm-wind.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Wind him down</b><span>Same each night</span></figcaption></figure>'
  f'<figure><img src="{S}sm-drowsy.jpg" style="object-position:50% 45%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Drowsy but awake</span></figcaption></figure>'
  f'<figure><img src="{S}sm-moment.jpg" style="object-position:50% 45%"><span class="n">3</span><figcaption><b>Give him time</b><span>Help if needed</span></figcaption></figure></div>'
- f'<p class="rn">{svg(INFO)}Try it once a day, if you like. No need to get every sleep right.</p>'
+ f'<p class="rn">{svg(INFO)}No need to get every sleep right.</p>'
+ f'<div class="lk">What to do when he wakes {CV}</div>'
  f'<div class="sfl"><span class="ib" style="background:#ece9f7">{svg(TRAIN)}</span><div><b>Thinking about sleep training?</b><span>Your options and when to start.</span></div>{CV}</div></div>'
- f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}sm-nap.jpg" style="object-position:50% 40%"><div><b>And those little naps?</b><span class="lkt">How to find his nap rhythm</span></div>{CV}</div>'
- f'<div class="sfl" style="border-top:1px solid #eceff5"><img class="ph" src="{S}sm-evening.jpg" style="object-position:50% 35%"><div><b>A bedtime he can count on.</b><span class="lkt">Why a regular bedtime helps</span></div>{CV}</div></div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Rolling changes the rules.</b><span>Start him on his back. If he rolls both ways, he can stay put.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · often from 4 months</small><b>Three naps</b><span>A more predictable day may be ahead.</span></div>{CV}</div>'
  + FOOT +
