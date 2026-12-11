@@ -460,7 +460,8 @@ tw = ("""<style>
  f'<div class="an6" style="display:block"><b id="twb">{TW_HDR["two"][0]}</b><span id="tws">{TW_HDR["two"][1]}</span></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2½–4½ hrs', ''), ('Naps', '2 a day', '')], 'Typical guides, not rules.') +
  f'<div class="c5"><div class="hd5"><div><b>Is that last nap on its way out?</b><small>Look for a pattern, not just one difficult day.</small></div>{CV}</div>'
- f'<div class="sg"><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake<br>for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime<br>creeping later</b></div></div></div>'
+ f'<div class="sg"><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake<br>for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime<br>creeping later</b></div></div>'
+ f'<div class="sflt"><div><b>Two naps today, three tomorrow?</b><span>That’s okay. Here’s how to make the switch.</span></div>{CV}</div></div>'
  f'<div class="c5"><b class="calt">Can we put naps on the calendar now?</b><div class="cal"><span>Once his naps settle, yes. Regular times help his body expect sleep.</span></div>'
  '<div class="cbs"><span class="cbq">Usually up at</span><div class="stp"><button onclick="wk(-30)" aria-label="Earlier">−</button><b id="wkv">7 am</b><button onclick="wk(30)" aria-label="Later">+</button></div></div>'
  '<div class="wkr"><div><small>First nap, around</small><b id="wk1">9–9:30 am</b></div><div><small>Second nap, around</small><b id="wk2">1:30–2 pm</b></div></div>'
