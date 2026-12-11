@@ -353,7 +353,7 @@ page += """<style>
 #tnh .trk.one u.tl{top:-36px;line-height:1.25;font-weight:500;color:#5d6a85}
 #tnh .trk.one u.tl b{display:block;font-weight:700;color:#3d5a86}
 #tnh .ax span{line-height:1.3}
-.sw2.s3{grid-template-columns:repeat(3,1fr)}.cbq{font-size:14px;font-weight:600;color:#3d5a86;margin-top:12px}.cbq+.sw2{margin-top:6px}
+.sw2.s3{grid-template-columns:repeat(3,1fr)}.cbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.cbq{font-size:14px;font-weight:600;color:#3d5a86}.stp{display:flex;align-items:center;gap:4px;background:#eef3fb;border-radius:12px;padding:4px}.stp button{width:32px;height:32px;border:0;border-radius:9px;background:#fff;font:600 18px Figtree;color:#3d5a86;cursor:pointer;box-shadow:0 2px 6px rgba(50,70,120,.08)}.stp b{min-width:64px;text-align:center;font-size:14.5px;color:#25304a}
 .cnb .l{align-items:flex-start}.cnb .l span{display:block;line-height:1.3}.cnb .l span small{display:block;font-weight:500;color:#64708a;font-size:12px}
 .cnb .l span:nth-child(2){text-align:center}.cnb .l span:last-child{text-align:right}
 .cna{font-size:15px;color:#4d5872;line-height:1.45;margin-top:10px}.cna b{color:#25304a}
@@ -371,18 +371,18 @@ tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps
  f'<div class="nzr"><img id="npi" src="{NP["up"][0]}" style="object-position:50% 35%"><div><b id="npb">{NP["up"][1]}</b><span id="nps">{NP["up"][2]}</span></div></div>'
  f'<div class="lk" id="npl">{NP["up"][3]} {CV}</div></div>'
  f'<div class="c5"><div class="hd5"><div><b>That last little nap has a big job.</b><small>Just enough to get him to bedtime, without leaving him wide awake for it.</small></div>{CV}</div>'
- '<div class="cbq">When are you aiming for bedtime?</div>'
- '<div class="sw2 s3 cbw"><button data-k="7" onclick="cb(this.dataset.k)">Bed at 7</button><button class="on" data-k="730" onclick="cb(this.dataset.k)">Bed at 7:30</button><button data-k="8" onclick="cb(this.dataset.k)">Bed at 8</button></div>'
+ '<div class="cbs"><span class="cbq">When are you aiming for bedtime?</span><div class="stp"><button onclick="cb(-30)" aria-label="Earlier">−</button><b id="cbv">7:30 pm</b><button onclick="cb(30)" aria-label="Later">+</button></div></div>'
+ 
  '<div class="cnb"><div class="t"><i class="c"></i><i class="m"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></i></div>'
  '<div class="l"><span>Catnap<small id="cbe">Ends by 5 pm</small></span><span>About 2½ hours<small>awake</small></span><span>Bedtime<small id="cbt">7:30 pm</small></span></div></div>'
   f'<div class="sflt"><div><b>And if he skips it?</b><span>Bedtime can come a little earlier tonight.</span></div>{CV}</div></div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Ready for his own room?</b><span>Room-share for at least 6 months. Safe-sleep rules move with him.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Moving him to his own room {CV}</div></div>'
- f'<div class="nx5"><div><small>Next · often by 9 months</small><b>Two naps</b><span>Once that catnap fades, his day stretches out.</span></div>{CV}</div>'
+ f'<div class="nx5"><div><small>Next · usually 6–9 months</small><b>Two naps</b><span>Once that catnap fades, his day stretches out.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
  f'const NP={json.dumps(NP)},CB={json.dumps(CB)};'
  """function np(k){document.querySelectorAll('.npw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));npi.src=NP[k][0];npb.textContent=NP[k][1];nps.textContent=NP[k][2];npl.firstChild.textContent=NP[k][3]+' ';}
-function cb(k){document.querySelectorAll('.cbw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));cbt.textContent=CB[k][0];cbe.textContent='Ends by '+CB[k][1];}
-if(location.hash==='#long')np('long');if(location.hash==='#none')np('none');if(location.hash==='#bed8')cb('8');
+let BT=19.5*60;const fm=m=>{let h=Math.floor(m/60),n=m%60;return (h>12?h-12:h)+(n?':'+String(n).padStart(2,'0'):'')+' pm'};function cb(d){BT=Math.min(21*60,Math.max(18*60,BT+d));cbv.textContent=cbt.textContent=fm(BT);cbe.textContent='Ends by '+fm(BT-150);}
+if(location.hash==='#long')np('long');if(location.hash==='#none')np('none');if(location.hash==='#bed8')cb(30);
 </script></body></html>""")
 open('sleep13_tn.html', 'w').write(page + tn)
