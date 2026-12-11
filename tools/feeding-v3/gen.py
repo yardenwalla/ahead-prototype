@@ -430,7 +430,7 @@ MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
     *[subpage(f'exday_{i}', f'exday_{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     # Dec 11 (Yarden's mock): a feed, start to finish as one scrolling page with a numbered rail (design-src/feeding-dec5/build_feed2.py).
-    subpage('deck_feed2', 'deck_feed2.html', {'See a good latch up close': 'latchdeck', 'Common struggles and what helps': 'challenges',
+    subpage('deck_feed2', 'deck_feed2.html', {'See a good latch up close': 'latchdeck', 'Still not quite right?': 'challenges',
         'How long should a feed take?': 'flnurse', 'Is he getting enough?': 'enough'},
         marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]),
     # A day of feeds, Dec 10 (design-src/feeding-dec10, export_v3.py): nursing and exclusively pumping versions; formula keeps exday_*
