@@ -151,7 +151,7 @@
     enough: 'enough2', store: 'store', bottlekeep: 'store_f', size: 'size',
     amount: () => feed() === 'Formula' ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
     // Walkthroughs. Bottle families get the bottle feed; breast milk bottles keep for 2 hours, formula for 1.
-    feeddeck: () => nurse() ? 'deck_feed' : PICK.bottledeck(), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
+    feeddeck: () => nurse() ? 'deck_feed2' : PICK.bottledeck(), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
     latchdeck: 'deck_latch', handdeck: 'deck_hand', pumpdeck: () => pumpOnly() ? 'deck_pumpe' : 'deck_pump',
     // Formula: powder (water step for under 2 months, or from 2 months), concentrate, ready-to-feed.
     formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0],
@@ -392,6 +392,15 @@
     // On narrow phones the pill row scrolls sideways: keep the current step's pill in view.
     const on = w.querySelector('[data-jump].x-on'), row = on && on.parentElement;
     if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2); };
+  // Scrolling walkthroughs (Dec 11): pills and the berry hand-off lines jump to a step; the pill follows the scroll.
+  window.__fv3To = (el, i) => { const w = el.closest('.fv3'), s = w && w.querySelector(`[data-step="${i}"]`); if (!s) return;
+    const pill = w.querySelector('.x-jp'), off = (pill ? pill.offsetHeight : 0) + 12;
+    window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' }); };
+  const spy = () => { const w = document.querySelector('#main .fv3'); if (!w) return; const ss = [...w.querySelectorAll('[data-step]')]; if (!ss.length) return;
+    const pill = w.querySelector('.x-jp'), line = Math.max(0, pill ? pill.getBoundingClientRect().bottom : 0) + 90;
+    let cur = 0; ss.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) cur = i; });
+    w.querySelectorAll('[data-to]').forEach(p => { if (p.parentElement && p.parentElement.classList.contains('x-jp')) p.classList.toggle('x-on', +p.dataset.to === cur); }); };
+  addEventListener('scroll', spy, { passive: true });
   window.__fv3Seg = (el, i) => { const w = el.closest('.fv3'); if (!w) return; pick.formula = i; w.outerHTML = subBody(w.dataset.v3); wake(); };
 
   // After the page is in the document: draw the interactive parts, jump to a step if the link asked for one.
@@ -409,6 +418,7 @@
     // A food picker that scrolls sideways keeps the chosen food in view after a tap.
     const fon = w.querySelector('.x-fch > .x-on'), frow = fon && fon.parentElement;
     if (frow && frow.scrollWidth > frow.clientWidth) frow.scrollLeft = Math.max(0, fon.offsetLeft - frow.offsetLeft - (frow.clientWidth - fon.offsetWidth) / 2);
+    if (w.querySelector('[data-step]')) { if (jumpTo != null) { const j = jumpTo; setTimeout(() => __fv3To(w.querySelector('[data-step]'), j), 60); } spy(); }
     jumpTo = null; }
   window.__fv3Wake = wake;
 
@@ -422,6 +432,8 @@
         el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-jump]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Jump(this,${el.dataset.jump})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-deck]').forEach(el => el.setAttribute('onscroll', '__fv3Deck(this)'));
+      root.querySelectorAll('[data-next]').forEach(el => el.setAttribute('data-to', el.dataset.next));
+      root.querySelectorAll('[data-to]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3To(this,${el.dataset.to})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-tab]').forEach(el => { const [k, i] = el.dataset.tab.split(':'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
         el.setAttribute('aria-pressed', el.classList.contains('x-on')); el.setAttribute('onclick', `__fv3Tab(this,'${k}',${+i})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-seg]').forEach(el => { const i = +el.dataset.seg; el.classList.toggle('x-on', i === (pick.formula || 0)); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Seg(this,${i})`); el.setAttribute('onkeydown', kb); });

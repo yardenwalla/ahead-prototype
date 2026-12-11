@@ -377,7 +377,7 @@ ENDROWS_CSS = ('.foot{display:flex;justify-content:space-between;align-items:cen
                '.foot small{display:block;font-size:13.5px;color:#6d6570;margin-top:1px}.foot svg{width:18px;height:18px;flex:none;stroke:#a8a1a6;fill:none;stroke-width:2}'
                '.endrows{margin-top:18px;padding:2px 16px}.endrows .foot{margin:0;padding:14px 0;border-top:1px solid var(--line)}.endrows .foot:first-child{border-top:0}')
 
-TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl', 'lr2', 'rw', 'pr3', 'rl', 'lk6', 'lr', 'mlk'])
+TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl', 'lr2', 'rw', 'pr3', 'rl', 'lk6', 'lr', 'mlk', 'lk7'])
 FEED_LINKS = {'Is he getting enough?': 'enough'}
 DECKS = [
     deck('deck_feed', 'deck_feed.html', {'Is he getting enough?': 'enough', 'See it up close': 'latchdeck', 'Feeding hurts or not going smoothly?': 'challenges', 'How long should a feed take?': 'flnurse'}),
@@ -429,6 +429,10 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
     *[subpage(f'exday_{i}', f'exday_{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    # Dec 11 (Yarden's mock): a feed, start to finish as one scrolling page with a numbered rail (design-src/feeding-dec5/build_feed2.py).
+    subpage('deck_feed2', 'deck_feed2.html', {'See a good latch up close': 'latchdeck', 'Common feeding struggles and what helps': 'challenges',
+        'How long should a feed take?': 'flnurse', 'Is he getting enough?': 'enough'},
+        marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]),
     # A day of feeds, Dec 10 (design-src/feeding-dec10, export_v3.py): nursing and exclusively pumping versions; formula keeps exday_*
     *[subpage(f'dayn_{i}', f'dayn_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     *[subpage(f'dayp_{i}', f'dayp_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
