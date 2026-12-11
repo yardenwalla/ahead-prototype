@@ -43,13 +43,13 @@ go(location.hash==='#b'?'b':'a');
 
 NURSE = {
  'a': dict(f=[6.2, 8.6, 10.1, 12.4, 14.8, 16.4, 17.6, 18.9, 22, 1.2],
-           c1='<b>8–12 feeds a day</b><span>Often every 2–3 hours, sometimes even closer together. Nights included.</span>',
-           h2='Two hours between feeds? Not quite.', t1='11 am · Next feed',
+           c1='<b>8–12 feeds a day</b><span>That’s about every 2–3 hours, day and night. Sometimes even closer.</span>',
+           h2='Every two hours goes fast.', t1='11 am · Next feed',
            seg=[('Nurse', '30 min', 30), ('Change & settle', '20 min', 20), ('70 min', 'Until the next feed', 70)],
-           c2='By the time he’s fed, changed and settled, you have about an hour before it starts again.'),
+           c2='Once he’s fed, changed and settled, you’ve got about an hour before it all starts again.'),
  'b': dict(f=[6.5, 9.5, 12.5, 15.5, 18.5, 21.2, 0.8, 4],
-           c1='<b>7–9 feeds a day</b><span>About every 3 hours, and each feed takes less time than before.</span>',
-           h2='Now the gaps are getting longer.', t1='Noon · Next feed',
+           c1='<b>7–9 feeds a day</b><span>About every 3 hours now, and he’s getting quicker at it.</span>',
+           h2='And now, a real break.', t1='Noon · Next feed',
            seg=[('Nurse', '15 min', 15), ('Burp & play', '15 min', 15), ('2½ hours', 'Until the next feed', 150)],
            c2='<b>A little room to breathe.</b>Enough for a longer walk, coffee with a friend or a lunch you actually finish.'),
  'ex': 'An example, not a schedule. Follow his cues and your plan.',
@@ -57,33 +57,33 @@ NURSE = {
 build('day4_nursing.html', 'NURSING', 'Didn’t we just do this?', 'If it feels like feeding is your whole day, you’re not imagining it.', NURSE,
   [('f', '', '')], 'Milk, around the clock.',
   [('A few things nobody tells you.', [
-     ('clock', 'The clock starts with the first sip.', 'Started at 9? The next one is around 11, not 2 hours after he stops.'),
-     ('drop', 'Some feeds are just snacks.', 'He may be hungry again soon after.'),
-     ('up', 'Just when you found a rhythm…', 'A growth spurt can make him extra hungry for a few days.')])],
-  gk=('You don’t have to do it all.', 'Feeding is a lot right now. Let others take diapers, burps and dinner.'))
+     ('clock', 'The clock starts with the first sip.', 'A feed at 9 means the next one comes around 11, not 2 hours after he’s done.'),
+     ('drop', 'Some feeds are just snacks.', 'He might eat a little, then want more soon.'),
+     ('up', 'Just when you found a rhythm…', 'A growth spurt can make him extra hungry for a few days. It passes.')])],
+  gk=('You don’t have to do it all.', 'Feeding is a lot right now. Let others take the diapers, burps and dinner.'))
 
 PUMP = {
  'a': dict(b=[6.2, 8.6, 10.1, 12.4, 14.8, 16.4, 17.6, 18.9, 22, 1.2], p=[6.7, 9.4, 10.9, 13.1, 15.4, 17, 18.3, 19.6, 22.9, 2.2],
-           c1='<b>8–12 feeds a day</b><span>And 8–12 pumps, which don’t always line up with his feeds.</span>',
-           h2='He’s done eating. You’re not done.', t1='11 am · Next feed',
+           c1='<b>8–12 feeds a day</b><span>Plus 8–12 pumps of your own, and they won’t always line up with his.</span>',
+           h2='He’s done eating. You’re not done yet.', t1='11 am · Next feed',
            seg=[('Bottle', '20 min', 20), ('Burp & settle', '30 min', 30), ('Pump & wash', '25 min', 25), ('45 min', 'Until next feed', 45)],
-           c2='By the time you’ve pumped and washed, his next feed is 45 minutes away.'),
+           c2='By the time you’ve pumped and washed up, his next feed is only 45 minutes away.'),
  'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.5, 10.5, 13.5, 16.5, 19.5, 22.5, 1.5, 4.5],
-           c1='<b>7–9 feeds a day</b><span>Your pumps may not drop as fast as his feeds. That’s normal.</span>',
-           h2='Finally, a longer gap.', t1='Noon · Next feed',
+           c1='<b>7–9 feeds a day</b><span>His feeds spread out first. Your pumps may take a little longer, and that’s normal.</span>',
+           h2='And now, a real break.', t1='Noon · Next feed',
            seg=[('Bottle', '15 min', 15), ('Burp & settle', '20 min', 20), ('Pump & wash', '25 min', 25), ('2 hours', 'Until next feed', 120)],
            c2='<b>A little room to breathe.</b>Enough for a longer walk, coffee with a friend or a lunch you actually finish.'),
  'ex': 'An example, not a schedule. Tasks may overlap.',
 }
 build('day4_pumping.html', 'EXCLUSIVELY PUMPING', 'Feed. Pump. Wash. Repeat.', 'Feeding him is only part of the job.', PUMP,
   [('b', 'Bottles', ''), ('p', 'Pumps', 'p')], 'Two routines, one day.',
-  [('When both need you at once.', [
-     ('clock', 'Time to pump, but he’s still eating?', 'Feed him first. Pumping a little late is fine.'),
-     ('smile', 'Mid-pump and he’s fussing?', 'Nearly done? A pacifier may buy you a few more minutes.'),
-     ('hand', 'Mid-pump and he needs you?', 'Pause and set the bottles upright. Finish once he’s settled.')]),
+  [('When you’re needed in two places.', [
+     ('clock', 'He’s still eating at pump time.', 'Finish his feed first. A late pump is fine.'),
+     ('smile', 'He starts fussing mid-pump.', 'If you’re nearly done, a pacifier can buy you a few more minutes.'),
+     ('hand', 'He needs you mid-pump.', 'Pause, set the bottles upright and finish once he’s settled.')]),
    ('A few ways to get time back.', [
-     ('parts', 'Get extra pump parts.', 'A clean set means no waiting for the last one to dry.'),
-     ('bed', 'Keep him close while you pump.', 'In a bassinet or play yard. Your voice may settle him.'),
-     ('people', 'Split the jobs.', 'If someone else is around, they feed him while you pump.')])],
-  gk=('Aim for regular, not perfect.', 'A late or interrupted pump now and then is fine. What counts is pumping regularly.'))
+     ('parts', 'Get extra pump parts.', 'No more waiting for the last set to dry.'),
+     ('bed', 'Keep him close while you pump.', 'Set him in a bassinet or play yard. Your voice can help settle him.'),
+     ('people', 'Split the jobs.', 'If someone else is around, they can feed him while you pump.')])],
+  gk=('Aim for regular, not perfect.', 'A late or interrupted pump now and then is fine. What matters is pumping regularly.'))
 print('ok')
