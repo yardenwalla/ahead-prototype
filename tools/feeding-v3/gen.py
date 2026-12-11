@@ -417,6 +417,9 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
     *[subpage(f'exday_{i}', f'exday_{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    # A day of feeds, Dec 10 (design-src/feeding-dec10, export_v3.py): nursing and exclusively pumping versions; formula keeps exday_*
+    *[subpage(f'dayn_{i}', f'dayn_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    *[subpage(f'dayp_{i}', f'dayp_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     subpage('cluster', 'cluster.html'),
     subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {
@@ -492,6 +495,7 @@ HELP_FIX = [('Get help right away if he:', 'Get help right away if you see:'),
 MILKFEEDS = [
     subpage('exmf_nurse', 'exmf_nurse.html'), subpage('exmf_bottle', 'exmf_bottle.html'),
     subpage('nt', 'nt.html', {'See how his sleep is changing': 'sleep'}),
+    subpage('ntp', 'ntp.html'),  # Nights for exclusively pumping families: when to drop the night pump (Dec 10)
     subpage('hd_nurse', 'hd_nurse.html'), subpage('hd_bottle', 'hd_bottle.html'),
     # Rows read as topics, like the solids hubs ("Turning down food"), not questions (Yarden, Dec 9).
     subpage('hub3', 'hub3.html', {
