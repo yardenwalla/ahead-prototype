@@ -54,7 +54,7 @@ steps = [
        + burps + '<p class="tx">He doesn’t have to take&nbsp;both.</p>'),
   step(3, 'Full', 'Hello, milk-drunk baby.', '',
        pic_full + '<p class="tx">He may let go or turn away. His whole little body might&nbsp;relax.</p>'
-       + card('bl', tip('Dozing off already?', 'Sleepy doesn’t always mean full. Barely drinking? A diaper change may help wake&nbsp;him.')
+       + card('bl', tip('Dozing off already?', 'Sleepy doesn’t always mean full. A diaper change may help wake&nbsp;him.')
               + link('Is he getting enough?'))),
 ]
 done = ('<div class="fin"><span class="ck"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>'
