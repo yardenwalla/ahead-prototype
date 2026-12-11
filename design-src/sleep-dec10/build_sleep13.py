@@ -336,12 +336,12 @@ def hm(h):
     return f'{H12}' + (f':{M:02d}' if M else '')
 NAPS = [('Morning', 9.0, 10.5), ('Afternoon', 12.75, 14.25), ('Catnap', 16.5, 17.0)]
 KEYS = {'Morning': 'am', 'Afternoon': 'pm', 'Catnap': 'cat'}
-bar = ''.join(f'<i class="nap{" cn" if n == "Catnap" else ""}" data-k="{KEYS[n]}" onclick="tnp(\'{KEYS[n]}\')" style="left:{tq(x)};width:calc({tq(y)} - {tq(x)})"></i><u class="tl" data-k="{KEYS[n]}" onclick="tnp(\'{KEYS[n]}\')" style="left:{tq((x+y)/2)}"><b>{n}</b>{hm(x)}–{hm(y)}</u>' for n, x, y in NAPS)
+bar = ''.join(f'<i class="nap{" cn" if n == "Catnap" else ""}" style="left:{tq(x)};width:calc({tq(y)} - {tq(x)});animation-delay:{.25+i*.45:.2f}s"></i><u class="tl" style="left:{tq((x+y)/2)};animation-delay:{.25+i*.45:.2f}s"><b>{n}</b>{hm(x)}–{hm(y)}</u>' for i, (n, x, y) in enumerate(NAPS))
 TNP = {'all': ('Two main naps and a little top-up.', 'A familiar rhythm, even if the times change from day to day.'),
        'am':  ('Usually the first to settle.', 'Often the most predictable nap, not long after he wakes up.'),
        'pm':  ('The nap that sticks around.', 'It comes a few hours after the morning nap. Many kids keep it until about age 3.'),
        'cat': ('A short top-up before bed.', 'Often late afternoon. It’s the first nap to go, usually between 6 and 9 months.')}
-bar += f'<i class="bed" style="left:{tq(19.5)}"></i>'
+bar += f'<i class="bed" style="left:{tq(19.5)};animation-delay:1.6s"></i>'
 # naps that don't go to plan: one switch, three situations (noisy-sleeper pattern)
 NP = {'up':    (S+'tn-happy.jpg', 'Not done just yet?', 'Wait a few minutes. If he’s calm, he may fall back asleep.', 'What to do after a short nap'),
       'long':  (S+'tn-long.jpg', 'Two hours and counting?', 'It’s okay to wake him if long naps make bedtime hard.', 'When to wake him from a nap'),
@@ -360,7 +360,10 @@ page += """<style>
 #tnh .ax span{line-height:1.3}
 .sw2.s3{grid-template-columns:repeat(3,1fr)}
 #tnh .sw5.tnw{grid-template-columns:repeat(4,1fr);gap:4px}#tnh .sw5.tnw div{font-size:14px;padding-left:0;padding-right:0}
-#tnh .trk.one i.nap,#tnh .trk.one u.tl{cursor:pointer;transition:opacity .25s}#tnh.pk .trk.one i.nap:not(.on),#tnh.pk .trk.one u.tl:not(.on){opacity:.3}#tnh .trk.one u.tl.on b{color:#25304a}#tnh .trk.one i.nap.on{box-shadow:0 0 0 3px rgba(86,119,166,.25)}.cbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.cbq{font-size:14px;font-weight:600;color:#3d5a86}.stp{display:flex;align-items:center;gap:4px;background:#eef3fb;border-radius:12px;padding:4px}.stp button{width:32px;height:32px;border:0;border-radius:9px;background:#fff;font:600 18px Figtree;color:#3d5a86;cursor:pointer;box-shadow:0 2px 6px rgba(50,70,120,.08)}.stp b{min-width:64px;text-align:center;font-size:14.5px;color:#25304a}
+@keyframes tnIn{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}@keyframes tnFade{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translateX(-50%)}}
+#tnh .trk.one i.nap,#tnh .trk.one i.bed{animation:tnIn .55s cubic-bezier(.3,.7,.3,1) both;transform-origin:left center}
+#tnh .trk.one u.tl{animation:tnFade .55s ease-out both}
+@media (prefers-reduced-motion:reduce){#tnh .trk.one i,#tnh .trk.one u{animation:none!important}}
 .cnb .l{align-items:flex-start}.cnb .l span{display:block;line-height:1.3}.cnb .l span small{display:block;font-weight:500;color:#64708a;font-size:12px}
 .cnb .l span:nth-child(2){text-align:center}.cnb .l span:last-child{text-align:right}
 .cna{font-size:15px;color:#4d5872;line-height:1.45;margin-top:10px}.cna b{color:#25304a}
@@ -369,7 +372,7 @@ page += """<style>
 </style>"""
 tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps')) +
  f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · THREE NAPS</div><h1>A routine? Finally. Sort of.</h1><p>He’s awake longer now, so three naps may be all he needs.</p></div>{scene("m4")}</div>'
- '<div class="band"><div class="sw5 tnw"><div class="on" data-t="all" onclick="tnp(\'all\')">All day</div><div data-t="am" onclick="tnp(\'am\')">Morning</div><div data-t="pm" onclick="tnp(\'pm\')">Afternoon</div><div data-t="cat" onclick="tnp(\'cat\')">Catnap</div></div>'
+ '<div class="band">'
  '<div class="chart"><div class="big2"><span>His day <em style="font-style:normal;font-weight:500;color:#7a8399;font-size:12.5px">· example</em></span></div>'
  f'<div class="trk one">{bar}</div><div class="ax"><span>7 am<br>Wake</span><span>12 pm</span><span style="text-align:right">7:30 pm<br>Bedtime</span></div></div></div>'
  f'<div class="an6" style="display:block"><b id="tpb">Two main naps and a little top-up.</b><span id="tps">A familiar rhythm, even if the times change from day to day.</span><a>Can we put naps on the calendar yet? {CV}</a></div></div>'
@@ -389,9 +392,9 @@ tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps
  + FOOT +
  '<script>'
  f'const NP={json.dumps(NP)},CB={json.dumps(CB)},TNP={json.dumps(TNP)};'
- """function tnp(k){document.querySelectorAll('#tnh .trk [data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k));document.querySelectorAll('.tnw div').forEach(e=>e.classList.toggle('on',e.dataset.t===k));tnh.classList.toggle('pk',k!=='all');tpb.textContent=TNP[k][0];tps.textContent=TNP[k][1];}
+ """function tnp_unused(k){document.querySelectorAll('#tnh .trk [data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k));document.querySelectorAll('.tnw div').forEach(e=>e.classList.toggle('on',e.dataset.t===k));tnh.classList.toggle('pk',k!=='all');tpb.textContent=TNP[k][0];tps.textContent=TNP[k][1];}
 function np(k){document.querySelectorAll('.npw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));npi.src=NP[k][0];npb.textContent=NP[k][1];nps.textContent=NP[k][2];npl.firstChild.textContent=NP[k][3]+' ';}
 let BT=19.5*60;const fm=m=>{let h=Math.floor(m/60),n=m%60;return (h>12?h-12:h)+(n?':'+String(n).padStart(2,'0'):'')+' pm'};function cb(d){BT=Math.min(21*60,Math.max(18*60,BT+d));cbv.textContent=cbt.textContent=fm(BT);cbe.textContent='Ends by '+fm(BT-150);}
-if(location.hash==='#am')tnp('am');if(location.hash==='#pm')tnp('pm');if(location.hash==='#cat')tnp('cat');if(location.hash==='#long')np('long');if(location.hash==='#none')np('none');if(location.hash==='#bed8')cb(30);
+if(location.hash==='#long')np('long');if(location.hash==='#none')np('none');if(location.hash==='#bed8')cb(30);
 </script></body></html>""")
 open('sleep13_tn.html', 'w').write(page + tn)
