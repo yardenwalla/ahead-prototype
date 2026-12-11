@@ -230,7 +230,7 @@ ln = (header('Longer nights', '7 weeks') +
  f'<figure><img src="{S}sl-bed-crib.jpg" style="object-position:50% 40%"><span class="n">3</span><figcaption><b>Song &amp; bed</b><span>Drowsy, not asleep</span></figcaption></figure></div>'
  f'<p class="rn">{svg("<circle cx=\'12\' cy=\'12\' r=\'8.5\'/><path d=\'M12 7.5V12l3 2\'/>")}Same steps each night, even if the time changes.</p>'
  + hub('Fussy evenings, or up again already?') + '</div>'
- f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to free those arms?</b><span>Stop swaddling once he tries to roll, so his arms are free to push up.</span></div><img src="{S}hu-sack.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to free those arms?</b><span>Stop swaddling once he tries to roll, so his arms are free to push up.</span></div><img src="{S}hu-sack.svg"></div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · around 4 months</small><b>Sleep matures</b><span>Nights may get bumpier as his sleep grows up.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
@@ -296,7 +296,7 @@ sm = (css_sm := '<style>\n.hx+.hu5{margin-top:16px}.smr .hd5{margin-bottom:2px}.
  f'<figure><img src="{S}sm-drowsy.jpg" style="object-position:50% 45%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Drowsy but awake</span></figcaption></figure>'
  f'<figure><img src="{S}sm-moment.jpg" style="object-position:50% 45%"><span class="n">3</span><figcaption><b>Give him time</b><span>Help if needed</span></figcaption></figure></div>'
  f'<div class="sfl"><span class="ib" style="background:#ece9f7">{svg(TRAIN)}</span><div><b>Thinking about sleep training?</b><span>Your options and when to start.</span></div>{CV}</div></div>'
- f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Rolling changes the rules.</b><span>Start him on his back. If he rolls both ways, he can stay put.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Rolling over in his sleep?</b><span>Lay him on his back. Once he rolls both ways, you don’t need to flip him.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · often from 4 months</small><b>Three naps</b><span>A more predictable day may be ahead.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
@@ -390,7 +390,7 @@ tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps
  '<div class="cnb"><div class="t"><i class="c"></i><i class="m"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></i></div>'
  '<div class="l"><span>Catnap<small id="cbe">Ends by 5 pm</small></span><span>About 2½ hours<small>awake</small></span><span>Bedtime<small id="cbt">7:30 pm</small></span></div></div>'
   f'<div class="sflt"><img src="{S}tn-catnap.jpg" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"><div><b>And if he skips it?</b><span>Bedtime can come earlier tonight.</span></div>{CV}</div></div>'
- f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Ready for his own room?</b><span>Room-share for at least 6 months. Safe-sleep rules move with him.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Moving him to his own room {CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Ready for his own room?</b><span>Room-share for at least 6 months. Safe-sleep rules move with him.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Moving him to his own room {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · usually 6–9 months</small><b>Two naps</b><span>Once that catnap fades, his day stretches out.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
