@@ -429,6 +429,7 @@ TW_HDR = {'three': ('Three naps, short gaps.', 'The catnap bridges the late afte
 TW = {'early': (S+'tn-happy.jpg', 'Up with the sun?', 'Try his first nap a little earlier, before he gets fussy.', 'When he wakes up too early'),
       'short': (S+'tn-long.jpg', 'Nap cut short?', 'Wait a few minutes. Then try the next nap earlier.', 'What to do after a short nap'),
       'missed': (S+'tn-tired.jpg', 'Now that’s a long afternoon.', 'Try again after a break, or bring bedtime forward.', 'What if he misses his second nap?')}
+SG_CLOUD = "<path d='M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5 4.25 4.25 0 0 0 7 18z'/>"
 SG_MOON = "<path d='M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z'/>"
 SG_SUN = "<circle cx='12' cy='12' r='4'/><path d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/>"
 SG_CAL = "<rect x='4' y='5.5' width='16' height='14' rx='2.5'/><path d='M4 10h16M8.5 3.5v4M15.5 3.5v4'/>"
@@ -444,7 +445,7 @@ tw = ("""<style>
 .cwx{margin:2px 0 0}.cwx>div{flex:1;position:relative;height:16px}.cwx em{position:absolute;top:0}.cwx em{font-style:normal;font-size:11.5px;color:#7a8399}
 #tnh .trk.one i.gp{position:absolute;top:0;bottom:0;background:#f3dfae;color:#7a5a1c;font-size:11.5px;font-weight:700;display:grid;place-items:center;animation:tnIn .55s cubic-bezier(.3,.7,.3,1) both;transform-origin:left center}
 #tnh .tvw{display:none}#tnh .tvw.on{display:block}
-.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.sg>div{background:#f6f3ee;border-radius:14px;padding:12px 12px 13px;display:flex;flex-direction:column;gap:8px}
+.sg{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}.sg>div{background:#f6f3ee;border-radius:14px;padding:8px 12px;display:flex;flex-direction:row;align-items:center;gap:12px}
 .sg span.ib{width:36px!important;height:36px!important;border-radius:10px!important;display:grid!important;place-items:center;margin:0!important;background:#e7effc}
 .sg b{display:block;font-size:15px;line-height:1.3;color:#25304a;font-weight:600}
 .cgy{display:flex;gap:12px;align-items:center}.cgy img{width:92px;height:112px;border-radius:14px;object-fit:cover;flex:none}
@@ -460,7 +461,7 @@ tw = ("""<style>
  f'<div class="an6" style="display:block"><b id="twb">{TW_HDR["two"][0]}</b><span id="tws">{TW_HDR["two"][1]}</span></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2½–4½ hrs', ''), ('Naps', '2 a day', '')], 'Typical guides, not rules.') +
  f'<div class="c5"><div class="hd5"><div><b>Is that last nap on its way out?</b><small>Look for a pattern, not just one difficult day.</small></div>{CV}</div>'
- f'<div class="sg"><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake<br>for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime<br>creeping later</b></div></div>'
+ f'<div class="sg"><div><span class="ib" style="background:#ece9f7">{svg(SG_CLOUD)}</span><b>Often skipping the catnap</b></div><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime creeping later</b></div></div>'
  f'<div class="sflt"><div><b>Two naps today, three tomorrow?</b><span>That’s okay. Here’s how to make the switch.</span></div>{CV}</div></div>'
  f'<div class="c5"><b class="calt">Can we put naps on the calendar now?</b><div class="cal"><span>Once his naps settle, yes. Regular times help his body expect sleep.</span></div>'
  '<div class="cbs"><span class="cbq">Usually up at</span><div class="stp"><button onclick="wk(-30)" aria-label="Earlier">−</button><b id="wkv">7 am</b><button onclick="wk(30)" aria-label="Later">+</button></div></div>'
