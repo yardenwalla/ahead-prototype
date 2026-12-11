@@ -247,6 +247,7 @@ def ffhome_variant(n):
             ('.an6 a', {'data-go': 'foodlist'}), ('.c5:has(.ph3) .hd5', {'data-go': 'ffface'}), ('.c5:has(.ph3) .pr', {'data-go': 'ffhub'}),
             ('.c5:has(.gs) .hd5', {'data-go': 'ffamount'}), ('.rw:nth-of-type(1)', {'data-go': 'ffallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'fftextures'}),
             ('.c5:not(:has(.ph3)):not(:has(.gs)) .pr', {'data-go': 'rfsgag'}), ('.hu5', {'data-go': 'recipes'}), ('.nx5', {'data-go': 'next4'}),
+            ('.c5:has(.gs) .an6 a', {'data-go': 'ffday'}),  # Dec 11 (Yarden): under the milk line, like Meals' "His day of meals and milk"
         ])
         personalize(sec, f'ffhome_{n}', {})
         return f'ffhome_{n}', sec, [('', css_text)]
