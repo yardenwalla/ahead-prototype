@@ -427,7 +427,7 @@ TW_HDR = {'three': ('Three naps, short gaps.', 'The catnap bridges the late afte
           'two':   ('Lunch with a friend? Why not.', 'There’s a little more room for life between naps.')}
 TW = {'early': (S+'tn-happy.jpg', 'Up with the sun?', 'Try his first nap a little earlier, before he gets fussy.', 'When he wakes up too early'),
       'short': (S+'tn-long.jpg', 'Nap cut short?', 'Wait a few minutes. Then try the next nap earlier.', 'What to do after a short nap'),
-      'missed': (S+'tn-tired.jpg', 'Now that’s a long afternoon.', 'Try again after a break, or move bedtime earlier.', 'What if he misses his second nap?')}
+      'missed': (S+'tn-tired.jpg', 'Now that’s a long afternoon.', 'Try again after a break, or bring bedtime forward.', 'What if he misses his second nap?')}
 SG_MOON = "<path d='M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z'/>"
 SG_SUN = "<circle cx='12' cy='12' r='4'/><path d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/>"
 SG_CAL = "<rect x='4' y='5.5' width='16' height='14' rx='2.5'/><path d='M4 10h16M8.5 3.5v4M15.5 3.5v4'/>"
@@ -437,28 +437,28 @@ tw = ("""<style>
 .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
 .sg span.ib{width:44px!important;height:44px!important;border-radius:12px!important;display:grid!important;place-items:center;margin:0 auto 8px!important;background:#e7effc}
 .sg b{display:block;font-size:13.5px;line-height:1.3;color:#25304a;font-weight:600}
-.cgy{display:flex;gap:12px;align-items:center}.cgy img{width:104px;height:112px;border-radius:14px;object-fit:cover;flex:none}
+.cgy{display:flex;gap:12px;align-items:center}.cgy img{width:92px;height:112px;border-radius:14px;object-fit:cover;flex:none}
 .cgy b{display:block;font-size:17px;color:#25304a;line-height:1.25}.cgy span{display:block;font-size:13.5px;color:#64708a;line-height:1.4;margin-top:4px}
-.c5 .pr{margin-top:14px}
+.c5 .pr{margin-top:14px}.age9{font-style:normal;font-weight:700;font-size:19px;color:#3d5a86}.calt{display:block;font-size:17px;color:#25304a;line-height:1.25;margin-bottom:4px;white-space:nowrap}.cal{display:flex;gap:12px;align-items:flex-start}.cal>div{flex:1}.cal b{display:block;font-size:17px;color:#25304a;line-height:1.25}.cal span{display:block;font-size:13.5px;color:#64708a;line-height:1.4;margin-top:4px}.cal span.ib{width:48px!important;height:48px!important;border-radius:12px!important;display:grid!important;place-items:center;flex:none;margin:2px 0 0!important}
 </style>""" + header('Two naps', '8 months', ('Sleep matures', 'Three naps', 'Two naps')) +
- f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · TWO NAPS</div><h1>Goodbye, catnap. Hello, plans.</h1><p>That last little nap may be on its way out, and his day is opening up.</p></div>{sun("s5")}</div>'
+ f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · TWO NAPS</div><h1>Goodbye, catnap. Hello, plans.</h1><p>He’s staying awake longer, and that last little nap may no longer fit.</p></div>{sun("s5")}</div>'
  '<div class="band"><div class="sw5"><div data-k="three" onclick="twx(this.dataset.k)">Three naps</div><div class="on" data-k="two" onclick="twx(this.dataset.k)">Two naps</div></div>'
  '<div class="chart"><div class="big2"><span>His day <em style="font-style:normal;font-weight:500;color:#7a8399;font-size:12.5px">· example</em></span></div>'
  f'<div class="tvw" data-k="three"><div class="trk one">{bars(NAPS)}</div></div>'
- f'<div class="tvw on" data-k="two"><div class="trk one">{bars(NAPS2, (11.0, 14.0, "3 hours"))}</div></div>'
+ f'<div class="tvw on" data-k="two"><div class="trk one">{bars(NAPS2, (11.0, 14.0, "~3 hours"))}</div></div>'
  '<div class="ax"><span>7 am<br>Wake</span><span>12 pm</span><span style="text-align:right">7:30 pm<br>Bedtime</span></div></div></div>'
- f'<div class="an6" style="display:block"><b id="twb">{TW_HDR["two"][0]}</b><span id="tws">{TW_HDR["two"][1]}</span><a>Can we put naps on the calendar? {CV}</a></div></div>'
+ f'<div class="an6" style="display:block"><b id="twb">{TW_HDR["two"][0]}</b><span id="tws">{TW_HDR["two"][1]}</span></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2½–4½ hrs', ''), ('Naps', '2 a day', '')], 'Typical guides, not rules.') +
- '<div class="c5"><div class="hd5"><div><b>Is he ready for two?</b><small>If these happen more often than not, it may be time.</small></div></div>'
- f'<div class="sg"><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime creeping later</b></div><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake for longer</b></div><div><span class="ib" style="background:#e6f5ec">{svg(SG_CAL)}</span><b>Close to<br>9 months</b></div></div>'
- f'<div class="sflt"><div><b>Two naps today, three tomorrow?</b><span>That’s okay. The switch often happens slowly.</span></div>{CV}</div></div>'
- '<div class="c5"><div class="hd5"><div><b>Well, so much for the schedule.</b><small>A routine is lovely, but what happens when the day doesn’t cooperate?</small></div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>Is that last nap on its way out?</b><small>Look for a pattern, not just one difficult day.</small></div>{CV}</div>'
+ f'<div class="sg"><div><span class="ib" style="background:#e6f5ec"><em class="age9">9</em></span><b>Close to<br>9 months</b></div><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime creeping later</b></div></div></div>'
+ f'<div class="c5"><b class="calt">Can we put naps on the calendar now?</b><div class="cal"><div><span>Yes, if his two naps have settled into a pattern. You can start aiming for similar times each day.</span></div><span class="ib" style="background:#e7effc">{svg(SG_CAL)}</span></div><div class="lk">How to set his regular nap times {CV}</div></div>'
+ '<div class="c5"><div class="hd5"><div><b>Well, so much for the schedule.</b><small>Some days you’ll stick to it. Other days you’ll need a little wiggle room.</small></div></div>'
  '<div class="sw2 s3 tww"><button data-k="early" onclick="twn(this.dataset.k)">Early wake</button><button data-k="short" onclick="twn(this.dataset.k)">Short nap</button><button class="on" data-k="missed" onclick="twn(this.dataset.k)">Missed nap</button></div>'
  f'<div class="nzr"><img id="twi" src="{TW["missed"][0]}" style="object-position:50% 35%"><div><b id="twt">{TW["missed"][1]}</b><span id="twd">{TW["missed"][2]}</span></div></div>'
  f'<div class="lk" id="twl">{TW["missed"][3]} {CV}</div></div>'
- f'<div class="c5"><div class="cgy"><img src="../../assets/sleep/standing.jpg" style="object-position:50% 30%"><div><b>Apparently, the crib is a gym.</b><span>Sitting, crawling, standing. He has new skills to practice, even at bedtime.</span></div>{CV}</div>'
+ f'<div class="c5"><div class="cgy"><img src="../../assets/sleep/standing.jpg" style="object-position:50% 30%"><div><b>Apparently,<br>the crib is a gym.</b><span>Sometimes it’s not the timing at all. He’s just practicing his new moves.</span></div></div>'
  + hub('When goodnight gets a little harder.', 'Don’t go!') + '</div>'
- f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to lower the crib?</b><span>Lower the mattress before he sits up, and all the way before he stands.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Lowering his crib mattress {CV}</div></div>'
+ f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Those new moves mean a lower mattress.</b><span>Lower it before he can sit up, and all the way down before he can stand.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Lowering his crib mattress {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · often 12–18 months</small><b>One nap</b><span>More time for morning outings together.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
