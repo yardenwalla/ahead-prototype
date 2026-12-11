@@ -338,7 +338,7 @@ NAPS = [('Morning', 9.0, 10.5), ('Afternoon', 12.75, 14.25), ('Catnap', 16.5, 17
 bar = ''.join(f'<i class="nap{" cn" if n == "Catnap" else ""}" style="left:{tq(x)};width:calc({tq(y)} - {tq(x)})"></i><u class="tl" style="left:{tq((x+y)/2)}"><b>{n}</b>{hm(x)}–{hm(y)}</u>' for n, x, y in NAPS)
 bar += f'<i class="bed" style="left:{tq(19.5)}"></i>'
 # naps that don't go to plan: one switch, three situations (noisy-sleeper pattern)
-NP = {'up':    (S+'tn-happy.jpg', 'Not done just yet?', 'If he’s calm, give him a few minutes. He may fall back asleep.', 'What to do after a short nap'),
+NP = {'up':    (S+'tn-happy.jpg', 'Not done just yet?', 'Wait a few minutes. If he’s calm, he may fall back asleep.', 'What to do after a short nap'),
       'long':  (S+'tn-long.jpg', 'Two hours and counting?', 'It’s okay to wake him if long naps make bedtime hard.', 'When to wake him from a nap'),
       'none':  (S+'tn-tired.jpg', 'Nap? Apparently not.', 'Check what he needs and take a little break. Then aim for the next nap.', 'What to do when he won’t nap')}
 # catnap: pick a bedtime, see when the catnap ends (about 2½ hrs awake before bed)
