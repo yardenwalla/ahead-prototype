@@ -911,13 +911,6 @@
 #main .fv3-ep .x-lgd i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 #main .fv3-ep .x-eph h3{font-size:20px;margin:16px 0 4px;color:#2a2430}
 #main .fv3-ep .x-eph p{margin:0;font-size:15px;color:#5d5560;line-height:1.45}
-#main .fv3-bhub9_combo .x-st.x-give .x-fk a{background:#fff}
-#main .fv3-bhub9_combo .x-fk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-#main .fv3-bhub9_combo .x-fk a{position:relative;display:block;background:#f8f3f5;border-radius:14px;padding:10px 26px 10px 12px}
-#main .fv3-bhub9_combo .x-fk b{font-size:14.5px;margin:0}
-#main .fv3-bhub9_combo .x-fk span{display:block;font-size:12.5px;color:#6f6870;margin-top:1px}
-#main .fv3-bhub9_combo .x-fk .x-chev{position:absolute;right:8px;top:50%;margin-top:-8px;width:16px;height:16px}
-#main .fv3-bhub9_combo .x-st .x-t span.x-s:empty{display:none}
 #main .fv3-topup .x-flw{display:flex;align-items:stretch;gap:4px;margin-top:12px}
 #main .fv3-topup .x-flw .x-op{align-self:center;font-style:normal;font-size:18px;font-weight:600;color:#8f2f5a;flex:none}
 #main .fv3-topup .x-fl3{flex:1;min-width:0;background:#fff;border-radius:16px;padding:12px 6px 10px;text-align:center}
