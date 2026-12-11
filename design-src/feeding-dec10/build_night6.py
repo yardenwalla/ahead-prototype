@@ -13,27 +13,31 @@ S = {
  'b': dict(f=[(25.5,'f'),(29.6,'x')], st=(20,25.5,'5½ hrs'), nf='1 feed'),
  'c': dict(f=[(27.5,'m'),(29.6,'x')], st=(20,27,'7+ hrs'), nf='Maybe 1'),
 }
+IC['busy'] = '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
+IC['tooth'] = '<path d="M7 3c-2 0-3 2-3 4 0 3 1 5 2 8 1 4 1 6 2.5 6S10 17 12 17s2 4 3.5 4S17 19 18 15c1-3 2-5 2-8 0-2-1-4-3-4-2 0-3 1-5 1S9 3 7 3z"/>'
+IC['bowl'] = '<path d="M4 11h16a8 8 0 0 1-16 0zM9 7c0-1 1-2 2-2M13 7c0-1 1-2 2-2"/>'
+CAP4 = ('Nights can go either way.', 'Some babies sleep longer. Others wake more for a while. Both are normal.')
 COPY = {
  'nurse': dict(
    lead='Night nursing is still normal, and it won’t last forever.',
    cap={'a': ('Night feeds are still normal.', 'Every 3 to 5 hours is typical, nights too.'),
-        'b': ('His first stretch grows.', 'By 4 months, many go 5+ hours between feeds.'),
+        'b': CAP4,
         'c': ('Many no longer need one.', 'Breastfed babies may still wake for one. That’s normal, too.')},
-   h2='Until then, protect your sleep.',
-   rows=[('moon', 'Go to bed when he does.', 'His first stretch is often the longest.'),
-         ('crib', 'Keep him close.', 'His own crib or bassinet next to your bed makes night feeds easier.'),
-         ('people', 'Share the rest.', 'Someone else can change, burp and resettle him after you feed.')],
-   tr=('wr', 'BEFORE YOU DOZE OFF', 'Feeding in bed? Move him back.', 'His own crib or bassinet is the safe spot, even when you’re exhausted.')),
+   h2='What’s new at night.',
+   rows=[('busy', 'Busy days, hungry nights.', 'Around 4 months, he may nurse less by day and make up for it at night.'),
+         ('moon', 'Not every wake is hunger.', 'His sleep is maturing, so he may wake between sleep cycles.'),
+         ('drop', 'Night feeds help your supply.', 'Your milk-making hormone peaks at night.')],
+   tr=('', 'A LITTLE TRICK', 'Send in a stand-in.', 'If he settles without a feed, he may have wanted comfort, not milk.')),
  'formula': dict(
    lead='Night bottles are normal, and anyone can do them.',
    cap={'a': ('Night bottles are still normal.', 'Every 3 to 5 hours is typical, nights too.'),
-        'b': ('His first stretch grows.', 'By 4 months, many go 5+ hours between bottles.'),
+        'b': CAP4,
         'c': ('Many no longer need one.', 'Some still wake for a bottle. That’s normal, too.')},
-   h2='Until then, share the night.',
-   rows=[('people', 'Take shifts.', 'One of you sleeps while the other does the bottle. Swap halfway.'),
-         ('scoop', 'Set up before bed.', 'Measure powder into a clean bottle and keep water ready. Mix when he wakes.'),
-         ('fridge', 'Mix it fresh, or chill it.', 'Use mixed formula within 2 hours, or keep it in the fridge up to 24.')],
-   tr=('wr', 'AN OLD TRICK TO SKIP', 'No cereal in the bottle.', 'Doctors advise against it. It’s not a sleep fix, and it can mean too many calories.')),
+   h2='What’s new at night.',
+   rows=[('moon', 'Not every wake is hunger.', 'If he takes a few sips and drifts off, he may want comfort more than milk.'),
+         ('bowl', 'Skip cereal in the bottle.', 'Doctors advise against it. It can mean too many calories.'),
+         ('tooth', 'First tooth? Brush before bed.', 'Once teeth come in, brush after the last bottle of the night.')],
+   tr=('wr', 'WORTH KNOWING', 'No bottle in the crib.', 'Falling asleep with a bottle can harm new teeth. Feed him, then lay him down.')),
 }
 def page(kind):
     c = COPY[kind]; a = S['a']
