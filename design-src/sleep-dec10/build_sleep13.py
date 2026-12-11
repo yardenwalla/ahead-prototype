@@ -338,11 +338,11 @@ NAPS = [('Morning', 9.0, 10.5), ('Afternoon', 12.75, 14.25), ('Catnap', 16.5, 17
 bar = ''.join(f'<i class="nap{" cn" if n == "Catnap" else ""}" style="left:{tq(x)};width:calc({tq(y)} - {tq(x)})"></i><u class="tl" style="left:{tq((x+y)/2)}"><b>{n}</b>{hm(x)}–{hm(y)}</u>' for n, x, y in NAPS)
 bar += f'<i class="bed" style="left:{tq(19.5)}"></i>'
 # naps that don't go to plan: one switch, three situations (noisy-sleeper pattern)
-NP = {'up':    (S+'tn-happy.jpg', 'Up already?', 'Give him a few minutes if he’s calm. If he’s done, his next nap may come sooner.', 'What to do after a short nap'),
-      'long':  (S+'tn-long.jpg', 'Wake a sleeping baby?', 'Sometimes! If a long nap is crowding out his next nap or bedtime, it’s okay.', 'When to wake him from a nap'),
-      'none':  (S+'tn-tired.jpg', 'Not napping today?', 'Check what he needs, then try again. One missed nap doesn’t mean he’s dropping it.', 'What to do when he won’t nap')}
+NP = {'up':    (S+'tn-happy.jpg', 'Up already?', 'If he’s happy, he may be done. His next nap can just come a little sooner.', 'What to do after a short nap'),
+      'long':  (S+'tn-long.jpg', 'Wake a sleeping baby?', 'Usually no need. If long naps make bedtime a struggle, it’s okay to wake him.', 'When to wake him from a nap'),
+      'none':  (S+'tn-tired.jpg', 'Not napping today?', 'You can’t make him sleep. Give him some quiet time, then try again later.', 'What to do when he won’t nap')}
 # catnap: pick a bedtime, see when the catnap ends (about 2½ hrs awake before bed)
-CB = {'7':   ('7 pm', '4:30 pm'), '730': ('7:30 pm', '5 pm'), '8': ('8 pm', '5:30 pm')}
+CB = {'7':   ('7 pm', '5 pm'), '730': ('7:30 pm', '5:30 pm'), '8': ('8 pm', '6 pm')}
 page += """<style>
 #tnh .trk.one{margin-top:40px;overflow:visible;position:relative}
 #tnh .trk.one i.nap{position:absolute;top:0;bottom:0;border-radius:7px;background:#5677a6}
@@ -364,27 +364,24 @@ tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps
  f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · THREE NAPS</div><h1>A routine? Finally. Sort of.</h1><p>He’s awake longer now, so three naps may be all he needs.</p></div>{scene("m4")}</div>'
  '<div class="band"><div class="chart"><div class="big2"><span>A day in three naps</span><b style="font-size:14px">Example</b></div>'
  f'<div class="trk one">{bar}</div><div class="ax"><span>7 am<br>Wake</span><span>12 pm</span><span style="text-align:right">7:30 pm<br>Bedtime</span></div></div></div>'
- f'<div class="an6" style="display:block"><b>Two main naps and a little top-up.</b><span>One example of how his day might take shape.</span><a>How do I know he’s ready for three naps? {CV}</a></div></div>'
- + glance('', [('Total sleep', '12–16 hrs', ''), ('Time awake', '2–3 hrs', ''), ('Naps', 'Often 3', '')], 'Typical guides, not rules.') +
- f'<div class="c5"><div class="pc"><img src="{S}tn-plans.jpg" style="object-position:50% 35%"><div><div class="hd5"><div><b>So, can we put naps on the calendar yet?</b></div>{CV}</div>'
- '<small>Probably not just yet. His nap times still depend on when he wakes and how long he’s slept.</small><div class="lk">When naps get more predictable</div></div></div></div>'
+ f'<div class="an6" style="display:block"><b>Two main naps and a little top-up.</b><span>His nap times may still move from day to day.</span><a>When will naps get more predictable? {CV}</a></div></div>'
+ + glance('', [('Total sleep', '12–16 hrs', ''), ('Time awake', '2–4 hrs', ''), ('Naps', '2–3 a day', '')], 'Typical guides, not rules.') +
  f'<div class="c5"><div class="hd5"><div><b>Naps don’t always go to plan.</b><small>Too short, too long or no nap at all. Now what?</small></div>{CV}</div>'
  '<div class="sw2 s3 npw"><button class="on" data-k="up" onclick="np(this.dataset.k)">Up already</button><button data-k="long" onclick="np(this.dataset.k)">Still asleep</button><button data-k="none" onclick="np(this.dataset.k)">No nap</button></div>'
  f'<div class="nzr"><img id="npi" src="{NP["up"][0]}" style="object-position:50% 35%"><div><b id="npb">{NP["up"][1]}</b><span id="nps">{NP["up"][2]}</span></div></div>'
  f'<div class="lk" id="npl">{NP["up"][3]} {CV}</div></div>'
- f'<div class="c5"><div class="hd5"><div><b>That last little nap has a big job.</b><small>Just enough sleep to get him to bedtime, without pushing it too late.</small></div>{CV}</div>'
+ f'<div class="c5"><div class="hd5"><div><b>That last little nap has a big job.</b><small>Pick a bedtime to see when to wake him from it.</small></div>{CV}</div>'
  '<div class="sw2 s3 cbw"><button data-k="7" onclick="cb(this.dataset.k)">Bed at 7</button><button class="on" data-k="730" onclick="cb(this.dataset.k)">Bed at 7:30</button><button data-k="8" onclick="cb(this.dataset.k)">Bed at 8</button></div>'
  '<div class="cnb"><div class="t"><i class="c"></i><i class="m"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></i></div>'
- '<div class="l"><span>Catnap<small id="cbe">Ends by 5 pm</small></span><span>About 2½ hours<small>awake</small></span><span>Bedtime<small id="cbt">7:30 pm</small></span></div></div>'
- '<div class="cna">Aiming for <b id="cbt2">7:30 pm</b>? Wake him from the catnap by <b id="cbe2">5 pm</b>, so he’s tired enough for bed.</div>'
- f'<div class="sflt"><div><b>And if he skips it?</b><span>It’s okay to move bedtime earlier instead of stretching him to his usual one.</span></div>{CV}</div></div>'
+ '<div class="l"><span>Catnap<small id="cbe">Ends by 5:30 pm</small></span><span>At least 2 hours<small>awake</small></span><span>Bedtime<small id="cbt">7:30 pm</small></span></div></div>'
+  f'<div class="sflt"><div><b>And if he skips it?</b><span>Move bedtime a little earlier that night.</span></div>{CV}</div></div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Ready for his own room?</b><span>Room-share for at least 6 months. Safe-sleep rules move with him.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Moving him to his own room {CV}</div></div>'
- f'<div class="nx5"><div><small>Next · usually 6–9 months</small><b>Two naps</b><span>Once that catnap fades, his day stretches out.</span></div>{CV}</div>'
+ f'<div class="nx5"><div><small>Next · often by 9 months</small><b>Two naps</b><span>Once that catnap fades, his day stretches out.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
  f'const NP={json.dumps(NP)},CB={json.dumps(CB)};'
  """function np(k){document.querySelectorAll('.npw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));npi.src=NP[k][0];npb.textContent=NP[k][1];nps.textContent=NP[k][2];npl.firstChild.textContent=NP[k][3]+' ';}
-function cb(k){document.querySelectorAll('.cbw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));cbt.textContent=cbt2.textContent=CB[k][0];cbe.textContent='Ends by '+CB[k][1];cbe2.textContent=CB[k][1];}
+function cb(k){document.querySelectorAll('.cbw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));cbt.textContent=CB[k][0];cbe.textContent='Ends by '+CB[k][1];}
 if(location.hash==='#long')np('long');if(location.hash==='#none')np('none');if(location.hash==='#bed8')cb('8');
 </script></body></html>""")
 open('sleep13_tn.html', 'w').write(page + tn)
