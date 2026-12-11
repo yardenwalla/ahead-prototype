@@ -23,6 +23,9 @@ CSS8 = '''<style>
 .lk2{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:12px;padding-top:12px;font-size:15px;font-weight:600;color:#8f2f5a}
 .lk2 svg{width:16px;height:16px;fill:none;stroke:#8f4a68;stroke-width:2.2;stroke-linecap:round}
 .gk2 .lk2{border-color:#d3def4;color:#3d5f9e}.gk2 .lk2 svg{stroke:#3d5f9e}
+.hb{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #f1ebe8}.c5 h2+.hb{border-top:0;padding-top:8px}
+.hb .ib{flex:none;display:grid;place-items:center}.hb>div{flex:1}.hb b{display:block;font-size:15.5px;color:#2f2430}.hb span{display:block;font-size:13.5px;color:#7d6a72;margin-top:2px;line-height:1.4}
+.hb>svg{width:16px;height:16px;fill:none;stroke:#8f4a68;stroke-width:2.2;stroke-linecap:round;flex:none}
 .c5 .sub{font-size:14px;color:#7d6a72;margin:2px 0 2px;line-height:1.4}
 </style>'''
 CHEV = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
@@ -47,7 +50,7 @@ def dream(what):
           ('Feed him while he’s drowsy.', 'Many babies drink without fully waking.'),
           ('Put him straight back down.', 'Skip the diaper change unless it’s needed.')])) + '</div>'
       '<p class="hn">Some swear by it. Others see no difference.</p></div>')
-def page(kind):
+def page(kind, view='main'):
     if kind == 'bottle':
         lead = 'Wouldn’t it be nice if he drank some of that milk during the day instead?'
         fill = [('sun', 'Offer full feeds by day.', 'The more he drinks by day, the less he needs at night.'),
@@ -68,17 +71,29 @@ def page(kind):
           ('moon', 'Then send in a stand-in.', 'A partner’s cuddle can settle him when he’s not really hungry.'),
           ('sun', 'Keep daytime feeds strong.', 'It protects your supply. If you feel full at night, express a little.')])
         dw = 'Nurse him'
-    return ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' + CSS + CSS4 + CSS7 + CSS8 + '</head><body><section id="P">'
+    hdr = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' + CSS + CSS4 + CSS7 + CSS8 + '</head><body><section id="P">'
       '<div class="apb"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>'
-      '<div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 9 weeks</small></div><span></span></div>'
-      f'<div class="k">FEEDING AT NIGHT</div><h1>Still on the night shift?</h1><p class="lead">{lead}</p>'
+      '<div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 9 weeks</small></div><span></span></div>')
+    end = '<p class="nf">Examples, not schedules. Follow his cues.</p></section></body></html>'
+    if view == 'dream':
+        return (hdr + '<div class="k">FEEDING AT NIGHT</div><h1>Ever heard of a dream feed?</h1><p class="lead">One more feed as you head to bed, so his longest stretch starts when yours does.</p>'
+          + dream(dw).replace('<small>SOMETHING ELSE TO TRY</small><b>Ever heard of a dream feed?</b>', '<small>HOW IT WORKS</small><b>Feed him without waking him.</b>').replace(f'<p>{dw} one more time as you head to bed, without waking him. His longest stretch then starts when yours does.</p>', '') + end)
+    if view == 'wean':
+        return (hdr + '<div class="k">FEEDING AT NIGHT</div><h1>Cutting back at night.</h1><p class="lead">Once his doctor says he’s ready, go one small step at a time.</p>'
+          + '<div class="c5"><h2>Here’s how.</h2>' + rows(cut[1]) + '</div>'
+          + '<div class="gk2"><small>GOOD TO KNOW</small><b>Sick or teething? Just pause.</b><span>Pick it back up once he’s himself again.</span></div>' + end)
+    hub = lambda ic, bg, t, d: (f'<div class="hb"><span class="ib" style="background:{bg}"><svg class="ic" viewBox="0 0 24 24">{IC[ic]}</svg></span>'
+                                f'<div><b>{t}</b><span>{d}</span></div>{CHEV}</div>')
+    return (hdr + f'<div class="k">FEEDING AT NIGHT</div><h1>Still on the night shift?</h1><p class="lead">{lead}</p>'
       + top()
       + '<div class="c5"><h2>Fill him up before the night.</h2>' + rows(fill) + '</div>'
-      + dream(dw)
-      + f'<div class="c5"><h2>{cut[0]}</h2><p class="sub">Once his doctor says he’s ready, go one small step at a time. Sick or teething? Just pause.</p>' + rows(cut[1]) +
-        f'<div class="lk2">When can we start night weaning? {CHEV}</div></div>'
+      + '<div class="c5"><h2>Two more ways to get there.</h2>'
+        + hub('moon', '#fdf0d8', 'Try a dream feed.', 'One more feed, while he stays asleep.')
+        + hub('clk', '#e7effc', 'Cut back at night, step by step.', 'Once his doctor says he’s ready.') + '</div>'
       + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>His sleep is still developing. You’re not doing anything wrong.</span>'
-        f'<div class="lk2">See how his sleep is changing {CHEV}</div></div>'
-      + '<p class="nf">Examples, not schedules. Follow his cues.</p></section></body></html>')
+        f'<div class="lk2">See how his sleep is changing {CHEV}</div></div>' + end)
 if __name__ == '__main__':
-    open('night8_bottle.html', 'w').write(page('bottle')); open('night8_nurse.html', 'w').write(page('nurse')); print('ok')
+    for k in ['bottle', 'nurse']:
+        for v in ['main', 'dream', 'wean']:
+            open(f'night8_{k}' + ('' if v == 'main' else '_' + v) + '.html', 'w').write(page(k, v))
+    print('ok')
