@@ -50,16 +50,24 @@ TCSS = '''<style>
 </style>'''
 def tile_art(which, kind):
     if which == 'dream':
-        return ('<div class="art" style="background:#fdf0d8"><svg viewBox="0 0 120 40" width="120" height="40">'
-                '<rect x="4" y="16" width="112" height="9" rx="4.5" fill="#ece4f7"/><rect x="4" y="16" width="44" height="9" rx="4.5" fill="#b9c6ee"/>'
-                '<rect x="52" y="16" width="52" height="9" rx="4.5" fill="#b9c6ee"/>'
-                '<circle cx="50" cy="20.5" r="8" fill="#e3a93a" stroke="#fff" stroke-width="3"/></svg></div>')
+        moon = '<path d="M30 6a17 17 0 1 0 17 22A14 14 0 0 1 30 6z" fill="#f3d79a" stroke="#a3601f" stroke-width="2"/>'
+        zz = ('<text x="44" y="16" font-family="Figtree,system-ui" font-weight="800" font-size="11" fill="#a3601f">z</text>'
+              '<text x="52" y="9" font-family="Figtree,system-ui" font-weight="800" font-size="8" fill="#a3601f">z</text>')
+        if kind == 'bottle':
+            milk = ('<g transform="translate(76,4)"><path d="M9 0h8v5l4 5v30a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V10l4-5z" fill="#fff" stroke="#8f4a68" stroke-width="2"/>'
+                    '<rect x="6.5" y="17" width="13" height="23" rx="1.5" fill="#f2b5cf"/></g>')
+        else:
+            milk = '<path d="M89 8c6 9 11 15 11 21a11 11 0 0 1-22 0c0-6 5-12 11-21z" fill="#f2b5cf" stroke="#8f4a68" stroke-width="2"/>'
+        return '<div class="art" style="background:#fdf0d8"><svg viewBox="0 0 110 48" width="110" height="48">' + moon + zz + milk + '</svg></div>'
     if kind == 'bottle':
         b = lambda x, f: (f'<g transform="translate({x},2)"><path d="M9 0h8v5l4 5v30a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V10l4-5z" fill="#fff" stroke="#8f4a68" stroke-width="2"/>'
                           f'<rect x="6.5" y="{41-30*f:.1f}" width="13" height="{30*f:.1f}" rx="1.5" fill="#f2b5cf"/></g>')
         return '<div class="art" style="background:#e7effc"><svg viewBox="0 0 110 46" width="110" height="46">' + b(6, .9) + b(42, .6) + b(78, .3) + '</svg></div>'
-    bars = ''.join(f'<rect x="10" y="{6+i*13}" width="{90*w:.0f}" height="8" rx="4" fill="#c0739a"/>' for i, w in enumerate((1, .78, .56)))
-    return '<div class="art" style="background:#e7effc"><svg viewBox="0 0 110 44" width="110" height="44">' + bars + '</svg></div>'
+    def drop(cx, k):
+        h = 30 * k; w = 10 * k
+        return (f'<path d="M{cx} {44-h:.1f}c{w*.6:.1f} {h*.4:.1f} {w:.1f} {h*.62:.1f} {w:.1f} {h*.8:.1f}a{w:.1f} {w:.1f} 0 0 1-{2*w:.1f} 0'
+                f'c0-{h*.18:.1f} {w*.4:.1f}-{h*.4:.1f} {w:.1f}-{h*.8:.1f}z" fill="#f2b5cf" stroke="#8f4a68" stroke-width="2"/>')
+    return '<div class="art" style="background:#e7effc"><svg viewBox="0 0 110 48" width="110" height="48">' + drop(18, 1) + drop(55, .78) + drop(90, .56) + '</svg></div>'
 CHEV = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
 def bar(day):
     return (f'<div class="br"><i class="dy" style="flex:{day}">{SUN.replace("<svg","<svg") }</i><i class="nt" style="flex:{100-day}">{MOON}</i></div>')
