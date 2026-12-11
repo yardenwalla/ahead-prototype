@@ -32,6 +32,12 @@ CSS8 = '''<style>
 .shk .ar{font-style:normal;color:#a35a7a;font-size:18px;align-self:center;margin-bottom:20px}
 .shk .mn{height:52px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.shk .mn div{height:22px;border-radius:11px;background:#c46d92}.shk .mn small{font-size:12px;font-weight:700;color:#8f2f5a}
 .shk b{display:block;font-size:17px;margin-top:14px;color:#2f2430}.shk>span{display:block;font-size:14px;color:#6d5a62;margin-top:3px;line-height:1.4}
+.shk{background:#fff;border-radius:22px;margin-top:16px;padding:16px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
+.shk .row{display:flex;align-items:flex-start;justify-content:space-between}.shk .sa{margin-top:24px;width:20px;height:20px;fill:none;stroke:#b8708f;stroke-width:2;stroke-linecap:round;flex:none}
+.shk .nr .sa{margin-top:1px}.shk .sk{text-align:center;width:88px}.shk .sk svg{width:40px;height:64px}.shk .sk span{display:block;font-size:12.5px;color:#6d5a62;margin-top:4px;line-height:1.25}
+.shk .sk b{display:block;font-size:14px;color:#8f2f5a;margin-top:6px}
+.shk .mbar{width:84px;margin-left:auto;margin-right:auto;height:14px;border-radius:7px;background:#f6e6ec;margin-top:4px;text-align:left}.shk .mbar i{display:block;height:100%;border-radius:7px;background:#c0739a}
+.shk p{font-size:14px;color:#6d5a62;line-height:1.4;margin-top:14px;text-align:left}.shk p b{display:block;font-size:15.5px;color:#2f2430;margin-bottom:2px}
 .c5 .sub{font-size:14px;color:#7d6a72;margin:2px 0 2px;line-height:1.4}
 </style>'''
 CHEV = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
@@ -41,7 +47,7 @@ def top():
     return ('<div class="nv pd"><div class="tt">Same milk. Different timing.</div>'
       '<div class="sh"><em>Right now</em>' + bar(60) + '<em>Little by little</em>' + bar(74) + '<em>As he grows</em>' + bar(90) + '</div>'
       ''
-      '<div class="cap"><span>Little by little, more of his milk moves into the day.</span></div></div>')
+      '<div class="cap"><span>Little by little, more of his milk moves into the day. Here’s how to help.</span></div></div>')
 def dream(what):
     P = lambda h: (h - 19) / 7 * 100   # 7 pm → 2 am
     return ('<div class="df"><small>SOMETHING ELSE TO TRY</small><b>Ever heard of a dream feed?</b>'
@@ -73,6 +79,21 @@ def shrink(kind):
     return ('<div class="shk"><div class="row">' + cells + '</div>'
             '<b>A little less at night.<br>A little hungrier by day.</b>'
             '<span>Each small step gives him a chance to make up that milk during the day.</span></div>')
+def shrink(kind):
+    arrow = '<svg class="sa" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg>'
+    if kind == 'bottle':
+        def btl(f, lab):
+            h = 46 * f
+            return (f'<div class="sk"><svg viewBox="0 0 44 70"><path d="M17 2h10v6l5 6v50a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14l5-6z" fill="#fff" stroke="#8f4a68" stroke-width="2.4"/>'
+                    f'<rect x="13.5" y="{66-h:.1f}" width="17" height="{h:.1f}" rx="2" fill="#f2b5cf"/></svg><span>{lab}</span></div>')
+        items = [btl(.9, 'One night feed'), btl(.62, 'A little less'), btl(.34, 'And less')]
+    else:
+        def bar(w, m, lab):
+            return f'<div class="sk"><div class="mbar"><i style="width:{w}%"></i></div><b>{m}</b><span>{lab}</span></div>'
+        items = [bar(100, '10 min', 'One night feed'), bar(78, '8 min', 'A little shorter'), bar(56, '6 min', 'And shorter')]
+    return ('<div class="shk"><div class="row' + ('' if kind == 'bottle' else ' nr') + '">' + arrow.join(items) + '</div>'
+            '<p><b>A little less at night. A little hungrier by day.</b> That’s the whole idea.</p></div>')
+
 def page(kind, view='main'):
     if kind == 'bottle':
         lead = 'Wouldn’t it be nice if he drank some of that milk during the day instead?'
@@ -109,8 +130,8 @@ def page(kind, view='main'):
                                 f'<div><b>{t}</b><span>{d}</span></div>{CHEV}</div>')
     return (hdr + f'<div class="k">FEEDING AT NIGHT</div><h1>Still on the night shift?</h1><p class="lead">{lead}</p>'
       + top()
-      + '<div class="c5"><h2>Fill him up before the night.</h2>' + rows(fill) + '</div>'
-      + '<div class="c5"><h2>Two more ways to get there.</h2>'
+      + '<div class="c5"><h2>Help it shift to the day.</h2>' + rows(fill) + '</div>'
+      + '<div class="c5"><h2>Two more ways to shift it.</h2>'
         + hub('moon', '#fdf0d8', 'Try a dream feed.', 'One more feed, while he stays asleep.')
         + hub('clk', '#e7effc', 'Cut back at night, step by step.', 'Once his doctor says he’s ready.') + '</div>'
       + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>His sleep is still developing. You’re not doing anything wrong.</span>'
