@@ -40,6 +40,26 @@ CSS8 = '''<style>
 .shk p{font-size:14px;color:#6d5a62;line-height:1.4;margin-top:14px;text-align:left}.shk p b{display:block;font-size:15.5px;color:#2f2430;margin-bottom:2px}
 .c5 .sub{font-size:14px;color:#7d6a72;margin:2px 0 2px;line-height:1.4}
 </style>'''
+TCSS = '''<style>
+.th{font-size:19px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:22px 2px 10px;font-weight:700}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ti{background:#fff;border-radius:20px;padding:12px 12px 14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05);display:flex;flex-direction:column}
+.ti .art{height:74px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px}
+.ti b{display:block;font-size:15.5px;line-height:1.25;color:#2f2430}.ti span{display:block;font-size:13.5px;color:#7d6a72;margin-top:4px;line-height:1.35;flex:1}
+.ti .go{display:flex;align-items:center;gap:4px;margin-top:10px;font-size:13.5px;font-weight:700;color:#8f2f5a}.ti .go svg{width:14px;height:14px;fill:none;stroke:#8f2f5a;stroke-width:2.4;stroke-linecap:round}
+</style>'''
+def tile_art(which, kind):
+    if which == 'dream':
+        return ('<div class="art" style="background:#fdf0d8"><svg viewBox="0 0 120 40" width="120" height="40">'
+                '<rect x="4" y="16" width="112" height="9" rx="4.5" fill="#ece4f7"/><rect x="4" y="16" width="44" height="9" rx="4.5" fill="#b9c6ee"/>'
+                '<rect x="52" y="16" width="52" height="9" rx="4.5" fill="#b9c6ee"/>'
+                '<circle cx="50" cy="20.5" r="8" fill="#e3a93a" stroke="#fff" stroke-width="3"/></svg></div>')
+    if kind == 'bottle':
+        b = lambda x, f: (f'<g transform="translate({x},2)"><path d="M9 0h8v5l4 5v30a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V10l4-5z" fill="#fff" stroke="#8f4a68" stroke-width="2"/>'
+                          f'<rect x="6.5" y="{41-30*f:.1f}" width="13" height="{30*f:.1f}" rx="1.5" fill="#f2b5cf"/></g>')
+        return '<div class="art" style="background:#e7effc"><svg viewBox="0 0 110 46" width="110" height="46">' + b(6, .9) + b(42, .6) + b(78, .3) + '</svg></div>'
+    bars = ''.join(f'<rect x="10" y="{6+i*13}" width="{90*w:.0f}" height="8" rx="4" fill="#c0739a"/>' for i, w in enumerate((1, .78, .56)))
+    return '<div class="art" style="background:#e7effc"><svg viewBox="0 0 110 44" width="110" height="44">' + bars + '</svg></div>'
 CHEV = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
 def bar(day):
     return (f'<div class="br"><i class="dy" style="flex:{day}">{SUN.replace("<svg","<svg") }</i><i class="nt" style="flex:{100-day}">{MOON}</i></div>')
@@ -94,8 +114,8 @@ def shrink(kind):
     return ('<div class="shk"><div class="row' + ('' if kind == 'bottle' else ' nr') + '">' + arrow.join(items) + '</div>'
             '<p><b>Then go one small step at a time.</b> A little less at night means a little hungrier by day. That’s the whole idea.</p></div>')
 
-FILL = [('clk', 'Make room for more daytime feeds.', 'If a long nap means he’s missing a feed, it’s OK to gently wake him.'),
-        ('sun', 'Make the most of each feed.', 'Try feeding right after a nap, when he’s alert and less likely to doze off halfway through.'),
+FILL = [('sun', 'Make room for more daytime feeds.', 'If a long nap means he’s missing a feed, it’s OK to gently wake him.'),
+        ('eye', 'Make the most of each feed.', 'Try feeding right after a nap, when he’s alert and less likely to doze off halfway through.'),
         ('moon', 'Offer another feed before bed.', 'Even if he ate an hour ago. If he turns it down, that’s fine.')]
 READY = [('people', 'His doctor says it’s OK.', 'And he’s gaining weight steadily.'),
          ('sun', 'Daytime feeds are going strong.', 'He’s taking more by day than he used to.'),
@@ -119,7 +139,7 @@ def page(kind, view='main'):
           ('moon', 'Then send in a stand-in.', 'A partner’s cuddle can settle him when he’s not really hungry.'),
           ('sun', 'Keep daytime feeds strong.', 'It protects your supply. If you feel full at night, express a little.')])
         dw = 'Nurse him'
-    hdr = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' + CSS + CSS4 + CSS7 + CSS8 + '</head><body><section id="P">'
+    hdr = ('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">' + CSS + CSS4 + CSS7 + CSS8 + TCSS + '</head><body><section id="P">'
       '<div class="apb"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div>'
       '<div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 9 weeks</small></div><span></span></div>')
     end = '<p class="nf">Examples, not schedules. Follow his cues.</p></section></body></html>'
@@ -136,13 +156,17 @@ def page(kind, view='main'):
     return (hdr + f'<div class="k">FEEDING AT NIGHT</div><h1>Still on the night shift?</h1><p class="lead">{lead}</p>'
       + top()
       + '<div class="c5"><h2>How to shift more milk to the day.</h2>' + rows(fill) + '</div>'
-      + '<div class="c5"><h2>Now, about those night feeds…</h2>'
+      + (('<div class="th">Now, about those night feeds…</div><div class="tg">'
+          f'<div class="ti">{tile_art("dream", kind)}<b>Ever heard of a dream feed?</b><span>Line up his longest sleep with yours.</span><div class="go">Take a look {CHEV}</div></div>'
+          f'<div class="ti">{tile_art("drop", kind)}<b>When can you drop a night feed?</b><span>The signs he’s ready, and how.</span><div class="go">Take a look {CHEV}</div></div></div>')
+         if view == 'tiles' else '')
+      + ('' if view == 'tiles' else '<div class="c5"><h2>Now, about those night feeds…</h2>'
         + hub('moon', '#fdf0d8', 'Ever heard of a dream feed?', 'Try lining up his longest stretch of sleep with yours.')
-        + hub('clk', '#e7effc', 'When can you drop a night feed?', 'How to know when he’s ready.') + '</div>'
+        + hub('clk', '#e7effc', 'When can you drop a night feed?', 'How to know when he’s ready.') + '</div>')
       + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>He can eat well all day and still need milk at night. His sleep is developing, too. You’re not doing anything wrong.</span>'
         f'<div class="lk2">See how his sleep is changing {CHEV}</div></div>' + end)
 if __name__ == '__main__':
     for k in ['bottle', 'nurse']:
-        for v in ['main', 'dream', 'wean']:
+        for v in ['main', 'dream', 'wean', 'tiles']:
             open(f'night8_{k}' + ('' if v == 'main' else '_' + v) + '.html', 'w').write(page(k, v))
     print('ok')
