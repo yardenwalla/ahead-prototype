@@ -214,11 +214,16 @@
           { l: 'Day 5', n: 5, wet: '5+', poop: fm ? '1+' : '3+', c: fm ? ['#c9a25a', 'Tan to yellow'] : ['#d6a235', 'Yellow'] },
           { l: 'Day 6+', n: 6, wet: '6+', poop: fm ? '1+' : '3+', c: fm ? ['#b8955a', 'Tan, firmer'] : ['#e2b43c', 'Yellow, seedy'] }][st.day];
         const q = s => w.querySelector(`[data-slot="${s}"]`);
-        q('who').textContent = st.day === st.real ? `${nm()} · ${D.l.toLowerCase()}` : D.l;
         q('wet').textContent = D.wet; q('poops').textContent = D.poop;
         const mini = q('minis'), one = mini.querySelector('svg'); mini.innerHTML = ''; for (let i = 0; i < D.n; i++) mini.appendChild(one.cloneNode(true));
         const pc = q('poopc'); pc.innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`;
         q('fill').style.width = (st.day * 100 / 3) + '%'; q('knob').style.left = (st.day * 100 / 3) + '%';
+        // Dec 11 (Yarden): drag the dot along the line; it snaps to Day 1, 3, 5 or 6+.
+        const sc = q('knob').parentElement;
+        if (sc && !sc.dataset.drag) { sc.dataset.drag = '1'; sc.style.touchAction = 'none'; sc.style.cursor = 'pointer';
+          const at = e => { const r = sc.getBoundingClientRect(); const d = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 3); if (d !== st.day) { st.day = d; CTRL.enough2.apply(w, st); } };
+          sc.addEventListener('pointerdown', e => { sc.setPointerCapture(e.pointerId); at(e); });
+          sc.addEventListener('pointermove', e => { if (sc.hasPointerCapture(e.pointerId)) at(e); }); }
         w.querySelectorAll('[data-day]').forEach(s => { s.classList.toggle('x-on', +s.dataset.day === st.day); s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0');
           s.setAttribute('onclick', `__fv3Set(this,'day',${s.dataset.day})`); s.setAttribute('onkeydown', kb); });
       } },
@@ -379,7 +384,9 @@
     const w = t.closest('.fv3'), cs = [...t.children]; if (!cs.length) return;
     const step = cs[1] ? cs[1].offsetLeft - cs[0].offsetLeft : 0; if (!w || !step) return; // not laid out (page left)
     const i = Math.max(0, Math.min(cs.length - 1, Math.round(t.scrollLeft / step)));
-    t.style.height = cs[i].offsetHeight + 'px';
+    // Dec 11 (Yarden): every card is as tall as the tallest one, so the page doesn't jump between steps.
+    if (!t.dataset.even) { cs.forEach(c => { c.style.minHeight = ''; }); const mx = Math.max(...cs.map(c => c.offsetHeight));
+      if (mx > 0) { cs.forEach(c => { c.style.minHeight = mx + 'px'; }); t.style.height = mx + 'px'; t.dataset.even = '1'; } }
     w.querySelectorAll('[data-jump]').forEach(p => p.classList.toggle('x-on', +p.dataset.jump === i));
     // On narrow phones the pill row scrolls sideways: keep the current step's pill in view.
     const on = w.querySelector('[data-jump].x-on'), row = on && on.parentElement;
@@ -396,7 +403,8 @@
       const TINT = ['var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)', 'var(--t5)'];
       [...w.querySelectorAll('.x-hub .x-hr > .x-i')].filter(e => e.offsetParent).forEach((e, i) => { e.style.background = TINT[i % 5]; }); }
     const t = w.querySelector('[data-deck]');
-    if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true); }
+    if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true);
+      t.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', () => { delete t.dataset.even; __fv3Deck(t, true); }, { once: true }); }); }
     // A food picker that scrolls sideways keeps the chosen food in view after a tap.
     const fon = w.querySelector('.x-fch > .x-on'), frow = fon && fon.parentElement;
     if (frow && frow.scrollWidth > frow.clientWidth) frow.scrollLeft = Math.max(0, fon.offsetLeft - frow.offsetLeft - (frow.clientWidth - fon.offsetWidth) / 2);
