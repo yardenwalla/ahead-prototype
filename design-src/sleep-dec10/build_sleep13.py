@@ -423,7 +423,7 @@ def bars(naps, gap=None):
         a, z, lab = gap
         b += f'<i class="gp" style="left:{tq(a)};width:calc({tq(z)} - {tq(a)});animation-delay:{.25+len(naps)*.45:.2f}s">{lab}</i>'
     return b + f'<i class="bed" style="left:{tq(19.5)};animation-delay:{.25+len(naps)*.45+.3:.2f}s"></i>'
-TW_HDR = {'three': ('Three naps, shorter gaps.', 'The catnap keeps him going until bedtime.'),
+TW_HDR = {'three': ('Three naps, short gaps.', 'The catnap bridges the late afternoon to bedtime.'),
           'two':   ('Lunch with a friend? Why not.', 'There’s a little more room for life between naps.')}
 TW = {'early': (S+'tn-happy.jpg', 'Up with the sun?', 'Try his first nap a little earlier, before he gets fussy.', 'When he wakes up too early'),
       'short': (S+'tn-long.jpg', 'Nap cut short?', 'Wait a few minutes. Then try the next nap earlier.', 'What to do after a short nap'),
@@ -441,17 +441,17 @@ tw = ("""<style>
 .cgy b{display:block;font-size:17px;color:#25304a;line-height:1.25}.cgy span{display:block;font-size:13.5px;color:#64708a;line-height:1.4;margin-top:4px}
 .c5 .pr{margin-top:14px}
 </style>""" + header('Two naps', '8 months', ('Sleep matures', 'Three naps', 'Two naps')) +
- f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · TWO NAPS</div><h1>Goodbye, catnap. Hello, plans.</h1><p>He’s awake longer now, and that last little nap may no longer fit.</p></div>{sun("s5")}</div>'
+ f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · TWO NAPS</div><h1>Goodbye, catnap. Hello, plans.</h1><p>That last little nap may be on its way out, and his day is opening up.</p></div>{sun("s5")}</div>'
  '<div class="band"><div class="sw5"><div data-k="three" onclick="twx(this.dataset.k)">Three naps</div><div class="on" data-k="two" onclick="twx(this.dataset.k)">Two naps</div></div>'
  '<div class="chart"><div class="big2"><span>His day <em style="font-style:normal;font-weight:500;color:#7a8399;font-size:12.5px">· example</em></span></div>'
  f'<div class="tvw" data-k="three"><div class="trk one">{bars(NAPS)}</div></div>'
  f'<div class="tvw on" data-k="two"><div class="trk one">{bars(NAPS2, (11.0, 14.0, "3 hours"))}</div></div>'
  '<div class="ax"><span>7 am<br>Wake</span><span>12 pm</span><span style="text-align:right">7:30 pm<br>Bedtime</span></div></div></div>'
- f'<div class="an6" style="display:block"><b id="twb">{TW_HDR["two"][0]}</b><span id="tws">{TW_HDR["two"][1]}</span><a>Can we put naps on the calendar now? {CV}</a></div></div>'
+ f'<div class="an6" style="display:block"><b id="twb">{TW_HDR["two"][0]}</b><span id="tws">{TW_HDR["two"][1]}</span><a>Can we put naps on the calendar? {CV}</a></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2½–4½ hrs', ''), ('Naps', '2 a day', '')], 'Typical guides, not rules.') +
- '<div class="c5"><div class="hd5"><div><b>Is that last nap on its way out?</b><small>If these happen more often than not, he may be ready for two.</small></div></div>'
+ '<div class="c5"><div class="hd5"><div><b>Is he ready for two?</b><small>If these happen more often than not, it may be time.</small></div></div>'
  f'<div class="sg"><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime creeping later</b></div><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake for longer</b></div><div><span class="ib" style="background:#e6f5ec">{svg(SG_CAL)}</span><b>Close to<br>9 months</b></div></div>'
- f'<div class="sflt"><div><b>Two naps today, three tomorrow?</b><span>That’s okay while he adjusts to longer days.</span></div>{CV}</div></div>'
+ f'<div class="sflt"><div><b>Two naps today, three tomorrow?</b><span>That’s okay. The switch often happens slowly.</span></div>{CV}</div></div>'
  '<div class="c5"><div class="hd5"><div><b>Well, so much for the schedule.</b><small>A routine is lovely, but what happens when the day doesn’t cooperate?</small></div></div>'
  '<div class="sw2 s3 tww"><button data-k="early" onclick="twn(this.dataset.k)">Early wake</button><button data-k="short" onclick="twn(this.dataset.k)">Short nap</button><button class="on" data-k="missed" onclick="twn(this.dataset.k)">Missed nap</button></div>'
  f'<div class="nzr"><img id="twi" src="{TW["missed"][0]}" style="object-position:50% 35%"><div><b id="twt">{TW["missed"][1]}</b><span id="twd">{TW["missed"][2]}</span></div></div>'
@@ -459,7 +459,7 @@ tw = ("""<style>
  f'<div class="c5"><div class="cgy"><img src="../../assets/sleep/standing.jpg" style="object-position:50% 30%"><div><b>Apparently, the crib is a gym.</b><span>Sitting, crawling, standing. He has new skills to practice, even at bedtime.</span></div>{CV}</div>'
  + hub('When goodnight gets a little harder.', 'Don’t go!') + '</div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Time to lower the crib?</b><span>Lower the mattress before he sits up, and all the way before he stands.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Lowering his crib mattress {CV}</div></div>'
- f'<div class="nx5"><div><small>Next · often 12–18 months</small><b>One nap</b><span>Longer mornings for outings together.</span></div>{CV}</div>'
+ f'<div class="nx5"><div><small>Next · often 12–18 months</small><b>One nap</b><span>More time for morning outings together.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
  f'const TW={json.dumps(TW)},TWH={json.dumps(TW_HDR)};'
