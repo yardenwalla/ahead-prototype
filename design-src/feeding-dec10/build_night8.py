@@ -47,7 +47,7 @@ def top():
     return ('<div class="nv pd"><div class="tt">Same milk. Different timing.</div>'
       '<div class="sh"><em>Right now</em>' + bar(60) + '<em>Little by little</em>' + bar(74) + '<em>As he grows</em>' + bar(90) + '</div>'
       ''
-      '<div class="cap"><span>Little by little, more of his milk moves into the day. Here’s how to help.</span></div></div>')
+      '<div class="cap"><span>Little by little, more of his milk moves into the day.</span></div></div>')
 def dream(what):
     P = lambda h: (h - 19) / 7 * 100   # 7 pm → 2 am
     return ('<div class="df"><small>SOMETHING ELSE TO TRY</small><b>Ever heard of a dream feed?</b>'
@@ -92,13 +92,18 @@ def shrink(kind):
             return f'<div class="sk"><div class="mbar"><i style="width:{w}%"></i></div><b>{m}</b><span>{lab}</span></div>'
         items = [bar(100, '10 min', 'One night feed'), bar(78, '8 min', 'A little shorter'), bar(56, '6 min', 'And shorter')]
     return ('<div class="shk"><div class="row' + ('' if kind == 'bottle' else ' nr') + '">' + arrow.join(items) + '</div>'
-            '<p><b>A little less at night. A little hungrier by day.</b> That’s the whole idea.</p></div>')
+            '<p><b>Then go one small step at a time.</b> A little less at night means a little hungrier by day. That’s the whole idea.</p></div>')
 
+FILL = [('clk', 'Feed more often by day.', 'If a long nap runs into a feed, it’s OK to wake him gently.'),
+        ('sun', 'Feed him when he’s wide awake.', 'Right after a nap works well. He’s rested and less likely to doze off.'),
+        ('moon', 'Offer another feed before bed.', 'Even if he ate an hour ago. He may have room for a little more.')]
+READY = [('people', 'His doctor says it’s OK.', 'And he’s gaining weight steadily.'),
+         ('sun', 'Daytime feeds are going strong.', 'He’s taking more by day than he used to.'),
+         ('moon', 'Night feeds are getting short.', 'He wakes up but barely eats.')]
 def page(kind, view='main'):
     if kind == 'bottle':
         lead = 'Wouldn’t it be nice if he drank some of that milk during the day instead?'
-        fill = [('sun', 'Offer full feeds by day.', 'The more he drinks by day, the less he needs at night.'),
-                ('moon', 'One last little feed.', 'Offer a bottle before bed, even if he just ate.')]
+        fill = FILL
         cut = ('Ready to cut back at night?', [
           ('clk', 'Pick one night feed.', 'Leave the others alone for now.'),
           ('btl', 'Make it a little smaller.', 'About ½ to 1 oz less every night or two.'),
@@ -107,8 +112,7 @@ def page(kind, view='main'):
         dw = 'Give him a bottle'
     else:
         lead = 'Wouldn’t it be nice if more of his nursing happened during the day instead?'
-        fill = [('sun', 'Feed before naps.', 'Sleepy babies are less distracted, so nap time is great for a full feed.'),
-                ('moon', 'One last little feed.', 'Offer again before bed, even if he just fed.')]
+        fill = FILL
         cut = ('Ready to cut back at night?', [
           ('clk', 'Pick one night feed.', 'Leave the others alone for now.'),
           ('drop', 'Make it a little shorter.', 'A minute or two less, every night or two.'),
@@ -123,17 +127,18 @@ def page(kind, view='main'):
         return (hdr + '<div class="k">FEEDING AT NIGHT</div><h1>Ever heard of a dream feed?</h1><p class="lead">One more feed as you head to bed, so his longest stretch starts when yours does.</p>'
           + dream(dw).replace('<small>SOMETHING ELSE TO TRY</small><b>Ever heard of a dream feed?</b>', '<small>HOW IT WORKS</small><b>Feed him without waking him.</b>').replace(f'<p>{dw} one more time as you head to bed, without waking him. His longest stretch then starts when yours does.</p>', '') + end)
     if view == 'wean':
-        return (hdr + '<div class="k">FEEDING AT NIGHT</div><h1>Cutting back at night.</h1><p class="lead">Once his doctor says he’s ready, go one small step at a time.</p>'
+        return (hdr + '<div class="k">FEEDING AT NIGHT</div><h1>Ready to drop a night feed?</h1><p class="lead">There’s no set age. Look for a few of these signs together, then go slowly.</p>'
+          + '<div class="c5"><h2>Is he ready?</h2>' + rows(READY) + '</div>'
           + shrink(kind) + '<div class="c5"><h2>Here’s how.</h2>' + rows(cut[1]) + '</div>'
           + '<div class="gk2"><small>GOOD TO KNOW</small><b>Sick or teething? Just pause.</b><span>Pick it back up once he’s himself again.</span></div>' + end)
     hub = lambda ic, bg, t, d: (f'<div class="hb"><span class="ib" style="background:{bg}"><svg class="ic" viewBox="0 0 24 24">{IC[ic]}</svg></span>'
                                 f'<div><b>{t}</b><span>{d}</span></div>{CHEV}</div>')
     return (hdr + f'<div class="k">FEEDING AT NIGHT</div><h1>Still on the night shift?</h1><p class="lead">{lead}</p>'
       + top()
-      + '<div class="c5"><h2>Help it shift to the day.</h2>' + rows(fill) + '</div>'
-      + '<div class="c5"><h2>Two more ways to shift it.</h2>'
-        + hub('moon', '#fdf0d8', 'Try a dream feed.', 'One more feed, while he stays asleep.')
-        + hub('clk', '#e7effc', 'Cut back at night, step by step.', 'Once his doctor says he’s ready.') + '</div>'
+      + '<div class="c5"><h2>How to shift more milk to the day.</h2>' + rows(fill) + '<p class="sub" style="margin-top:10px">The idea is more chances to eat by day, never pushing past full.</p></div>'
+      + '<div class="c5"><h2>Now, about those night feeds…</h2>'
+        + hub('moon', '#fdf0d8', 'Ever heard of a dream feed?', 'Try lining up his longest stretch of sleep with yours.')
+        + hub('clk', '#e7effc', 'When can you drop a night feed?', 'How to know when he’s ready.') + '</div>'
       + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>His sleep is still developing. You’re not doing anything wrong.</span>'
         f'<div class="lk2">See how his sleep is changing {CHEV}</div></div>' + end)
 if __name__ == '__main__':

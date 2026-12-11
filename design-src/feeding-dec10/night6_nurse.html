@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>
+@font-face{font-family:Figtree;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:500;src:url(fonts/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:800;src:url(fonts/figtree-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ece6df;font-family:Figtree,sans-serif;color:#2f2430;-webkit-font-smoothing:antialiased}
+#P{width:390px;margin:0 auto;background:#f7f4ee;padding:0 20px 28px;min-height:100vh}
+.apb{display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px}
+.logo{font-weight:800;font-size:27px;letter-spacing:-1px;color:#2b2732}.logo i{font-style:normal;color:#c08a5a}
+.av{width:40px;height:40px;border-radius:50%;background:#efe9e1;display:grid;place-items:center;font-weight:600;color:#3a3542}
+.aph{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;margin:6px 0 16px}
+.aph svg{width:20px;height:20px;fill:none;stroke:#302d3c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aph div{text-align:center}.aph b{display:block;font-size:19px;font-weight:700;color:#2b2732}.aph small{font-size:13.5px;color:#6d666d}
+.k{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#9b4766}
+h1{font-size:25px;line-height:1.18;letter-spacing:-.4px;margin:6px 0 6px;color:#2f2430}
+.lead{font-size:15px;color:#6d666d;line-height:1.4}
+.top{background:linear-gradient(160deg,#f9dde7,#fcebf0 60%,#fdf0ea);border-radius:24px;margin-top:16px;padding:10px 10px 14px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sw button{border:0;border-radius:14px;padding:10px 0;font:700 14.5px Figtree;color:#3c1f2e;background:rgba(255,255,255,.45);cursor:pointer}
+.sw button.on{background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.08)}
+.cy{padding:14px 6px 0}
+.cy .tm{display:flex;justify-content:space-between;font-size:12.5px;color:#7d6a72;margin-bottom:6px}
+.strip{display:flex;height:72px;border-radius:14px;overflow:hidden;background:#fff}
+.strip div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 3px;line-height:1.15;transition:flex-grow .6s cubic-bezier(.5,0,.2,1);flex:1 1 0;min-width:62px;overflow:hidden}
+.strip b{font-size:12.5px;font-weight:700;line-height:1.1}.strip span{font-size:11.5px;white-space:nowrap;margin-top:1px}
+.s1{background:#8f4a68;color:#fff}.s2{background:#f3c9d8;color:#3c1f2e}.s3{background:#b8708f;color:#fff}.s4{background:#fff;color:#3c1f2e}
+.dl{margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 12px 10px}
+.dl .lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#3c1f2e;margin-bottom:8px}.dl .lb span{color:#8f2f5a}
+.dt{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,#e3e2f3 0%,#fbf0d9 30%,#fdf3e1 60%,#f3dfe8 78%,#e3e2f3 100%)}
+.dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.dl .ax2{display:flex;justify-content:space-between;font-size:11.5px;color:#7d6a72;margin-top:5px}
+.st{margin-top:10px}
+.st{display:grid;grid-template-columns:1fr 1fr;margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 0}
+.st.one{grid-template-columns:1fr}.st div{text-align:center}.st div+div{border-left:1px solid #f1d6dd}
+.st b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.st span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}
+.cap{padding:14px 8px 2px}.cap b{display:block;font-size:17px;color:#2f2430}.cap span{display:block;font-size:14px;color:#7d6a72;margin-top:3px;line-height:1.4}
+.c5{background:#fff;border-radius:22px;padding:16px 16px 6px;margin-top:14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
+.c5 h2{font-size:19px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin-bottom:4px}
+.rw{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.rw+.rw{border-top:1px solid #f1ebe8}
+.ib{width:36px;height:36px;border-radius:50%;display:grid!important;place-items:center;flex:none;margin:0!important}
+.ib svg{width:19px;height:19px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rw b{display:block;font-size:15.5px;color:#2f2430}.rw span{display:block;font-size:13.5px;color:#7d6a72;margin-top:2px;line-height:1.4}
+.gk{background:#e9effb;border-radius:20px;padding:14px 16px;margin-top:14px}
+.gk small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#3d5a86}.gk b{display:block;font-size:17px;margin-top:4px;color:#25304a}.gk span{display:block;font-size:14px;color:#5d6478;margin-top:2px;line-height:1.4}
+.nf{text-align:center;font-size:12.5px;color:#8d8590;margin:14px 0 0}
+</style><style>
+.nv{background:#363852;border-radius:24px;margin-top:16px;padding:10px 10px 14px;color:#fff}
+.nv .sw{grid-template-columns:1fr 1fr 1fr}.nv .sw button{background:rgba(255,255,255,.08);color:#d9dbec;font-size:13.5px}.nv .sw button.on{background:#fff;color:#2f2a45}
+.tl{padding:16px 6px 0}.tl .lb{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}.tl .lb span{color:#f2b5cf;font-weight:600}
+.tk{position:relative;height:32px;border-radius:16px;background:rgba(255,255,255,.1)}
+.tk i{position:absolute;top:8px;bottom:8px;border-radius:8px;background:#e6d7b0;color:#3a3050;font-style:normal;font-size:11.5px;font-weight:700;display:grid;place-items:center;white-space:nowrap;overflow:hidden;transition:all .6s cubic-bezier(.5,0,.2,1)}
+.tk u{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#f2b5cf;border:3px solid #4b4d6c;transition:all .6s cubic-bezier(.5,0,.2,1)}
+.tk u.mb{background:transparent;border:2px dashed #f2b5cf}
+.tk u.pm{background:#c9b8e6}
+.tl2{margin-top:10px}.tl2 .lb span{color:#c9b8e6}
+.ax{display:flex;justify-content:space-between;font-size:12px;color:#aeb0c8;margin-top:6px}
+.nv .cap{padding:16px 8px 0}.nv .cap b{color:#fff}.nv .cap span{color:#c9cade}
+.nv .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.12);margin:14px 8px 0;padding-top:12px;font-size:14.5px;font-weight:600;color:#f2b5cf}
+.nv .lk svg{width:16px;height:16px;fill:none;stroke:#f2b5cf;stroke-width:2.2;stroke-linecap:round}
+.tr{background:#fff6e3;border-radius:20px;padding:14px 16px;margin-top:14px}.tr small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#a3601f}
+.tr b{display:block;font-size:17px;margin-top:4px}.tr span{display:block;font-size:14px;color:#6d5a62;margin-top:2px;line-height:1.4}
+</style><style>.tr.wr{background:#fff3d6}.tr.wr small{color:#9a5a12}.nv .lb{color:#fff}</style></head><body><section id="P"><div class="apb"><span class="logo">ahead<i>.</i></span><span class="av">L</span></div><div class="aph"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 9 weeks</small></div><span></span></div><div class="k">FEEDING AT NIGHT</div><h1>Still on the night shift?</h1><p class="lead">Night nursing is still normal, and it won’t last forever.</p><div class="nv"><div class="sw"><button class="on" data-k="a" onclick="go(this.dataset.k)">Now</button><button data-k="b" onclick="go(this.dataset.k)">4 months</button><button data-k="c" onclick="go(this.dataset.k)">6 months</button></div><div class="tl"><div class="lb">One night<span id="nf">2 feeds</span></div><div class="tk"><i id="br" style="left:2%;width:40.0%">4½ hrs</i><u id="d0" class="" style="left:45.00%;opacity:1"></u><u id="d1" class="" style="left:75.00%;opacity:1"></u></div></div><div class="tl" style="padding-top:0"><div class="ax"><span>8 pm · Bedtime</span><span>6 am</span></div></div><div class="cap"><b id="cb">Night feeds are still normal.</b><span id="cs">Every 3 to 5 hours is typical, nights too.</span></div><div class="lk">See how his sleep is changing <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div><div class="c5"><h2>What’s new at night.</h2><div class="rw"><span class="ib" style="background:#e6f5ec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><div><b>Busy days, hungry nights.</b><span>Around 4 months, he may nurse less by day and make up for it at night.</span></div></div><div class="rw"><span class="ib" style="background:#e7effc"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><div><b>Not every wake is hunger.</b><span>His sleep is maturing, so he may wake between sleep cycles.</span></div></div><div class="rw"><span class="ib" style="background:#fff3dc"><svg viewBox="0 0 24 24"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/></svg></span><div><b>Night feeds help your supply.</b><span>Your milk-making hormone peaks at night.</span></div></div></div><div class="tr "><small>A LITTLE TRICK</small><b>Send in a stand-in.</b><span>If he settles without a feed, he may have wanted comfort, not milk.</span></div><p class="nf">Examples, not schedules. Follow his cues.</p></section><script>const S={"a": {"f": [[24.5, "f"], [27.5, "f"]], "st": [20, 24.5, "4\u00bd hrs"], "nf": "2 feeds", "b": "Night feeds are still normal.", "s": "Every 3 to 5 hours is typical, nights too."}, "b": {"f": [[25.5, "f"], [29.6, "x"]], "st": [20, 25.5, "5\u00bd hrs"], "nf": "1 feed", "b": "Nights can go either way.", "s": "Some babies sleep longer. Others wake more for a while. Both are normal."}, "c": {"f": [[27.5, "m"], [29.6, "x"]], "st": [20, 27, "7+ hrs"], "nf": "Maybe 1", "b": "Many no longer need one.", "s": "Breastfed babies may still wake for one. That\u2019s normal, too."}},N0=20,NS=10;const P=h=>((h-N0)/NS*100)+'%';
+function go(k){const d=S[k];document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ d.f.forEach(([h,t],i)=>{const e=document.getElementById('d'+i);e.style.left=P(Math.min(h,N0+NS));e.style.opacity=t==='x'?0:1;e.className=t==='m'?'mb':''});
+ br.style.width=((d.st[1]-N0)/NS*100-5)+'%';br.textContent=d.st[2];nf.textContent=d.nf;cb.textContent=d.b;cs.textContent=d.s;}
+go({'#b':'b','#c':'c'}[location.hash]||'a');
+</script></body></html>
