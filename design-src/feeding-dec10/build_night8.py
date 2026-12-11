@@ -94,15 +94,15 @@ def shrink(kind):
     return ('<div class="shk"><div class="row' + ('' if kind == 'bottle' else ' nr') + '">' + arrow.join(items) + '</div>'
             '<p><b>Then go one small step at a time.</b> A little less at night means a little hungrier by day. That’s the whole idea.</p></div>')
 
-FILL = [('clk', 'Feed more often by day.', 'If a long nap runs into a feed, it’s OK to wake him gently.'),
-        ('sun', 'Feed him when he’s wide awake.', 'Right after a nap works well. He’s rested and less likely to doze off.'),
+FILL = [('clk', 'Make room for more daytime feeds.', 'If a long nap means he’s missing a feed, it’s OK to gently wake him.'),
+        ('sun', 'Make the most of each feed.', 'Try feeding right after a nap, when he’s alert and less likely to doze off halfway through.'),
         ('moon', 'Offer another feed before bed.', 'Even if he ate an hour ago. If he turns it down, that’s fine.')]
 READY = [('people', 'His doctor says it’s OK.', 'And he’s gaining weight steadily.'),
          ('sun', 'Daytime feeds are going strong.', 'He’s taking more by day than he used to.'),
          ('moon', 'Night feeds are getting short.', 'He wakes up but barely eats.')]
 def page(kind, view='main'):
     if kind == 'bottle':
-        lead = 'Wouldn’t it be nice if he drank some of that milk during the day instead?'
+        lead = 'Wouldn’t it be nice if more of those feeds happened during the day instead?'
         fill = FILL
         cut = ('Ready to cut back at night?', [
           ('clk', 'Pick one night feed.', 'Leave the others alone for now.'),
@@ -111,7 +111,7 @@ def page(kind, view='main'):
           ('sun', 'Let the day make up for it.', 'He may take a bit more at daytime bottles. That’s the goal.')])
         dw = 'Give him a bottle'
     else:
-        lead = 'Wouldn’t it be nice if more of his nursing happened during the day instead?'
+        lead = 'Wouldn’t it be nice if more of those feeds happened during the day instead?'
         fill = FILL
         cut = ('Ready to cut back at night?', [
           ('clk', 'Pick one night feed.', 'Leave the others alone for now.'),
@@ -139,7 +139,7 @@ def page(kind, view='main'):
       + '<div class="c5"><h2>Now, about those night feeds…</h2>'
         + hub('moon', '#fdf0d8', 'Ever heard of a dream feed?', 'Try lining up his longest stretch of sleep with yours.')
         + hub('clk', '#e7effc', 'When can you drop a night feed?', 'How to know when he’s ready.') + '</div>'
-      + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>His sleep is still developing. You’re not doing anything wrong.</span>'
+      + '<div class="gk2"><small>GOOD TO KNOW</small><b>Even a full baby wakes up.</b><span>He can eat well all day and still need milk at night. His sleep is developing, too. You’re not doing anything wrong.</span>'
         f'<div class="lk2">See how his sleep is changing {CHEV}</div></div>' + end)
 if __name__ == '__main__':
     for k in ['bottle', 'nurse']:
