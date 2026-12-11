@@ -263,11 +263,14 @@ def wave(sep):
     line = ''
     for i, x in enumerate(xs):
         seg = f'C{x+14} {top} {x+16} {D} {x+w/2} {D}C{x+w-16} {D} {x+w-14} {top} {x+w} {top}'
-        out.append(f'<path d="M{x} {top}{seg}V100H{x}Z" fill="url(#{gid})"/>')
+        out.append(f'<path d="M{x} {top}{seg}V100H{x}Z" fill="url(#{gid})"' + (f' class="smf" style="animation-delay:{i*.45:.2f}s"' if sep else '') + '/>')
         line += (f'M{x} {top}' if (sep or i == 0) else '') + seg
-    out.append(f'<path d="{line}" stroke="#6f8fc0" stroke-width="3" fill="none" stroke-linecap="round"/>')
     if sep:
-        out += [f'<circle cx="{x + w + gap/2}" cy="8" r="5.5" fill="#e3a84a"/>' for x in xs[:3]]
+        out += [f'<path d="M{x} {top}C{x+14} {top} {x+16} {D} {x+w/2} {D}C{x+w-16} {D} {x+w-14} {top} {x+w} {top}" stroke="#6f8fc0" stroke-width="3" fill="none" stroke-linecap="round" pathLength="1" class="sml" style="animation-delay:{i*.45:.2f}s"/>' for i, x in enumerate(xs)]
+    else:
+        out.append(f'<path d="{line}" stroke="#6f8fc0" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    if sep:
+        out += [f'<circle cx="{x + w + gap/2}" cy="8" r="5.5" fill="#e3a84a" class="smd2" style="animation-delay:{(i+1)*.45:.2f}s"/>' for i, x in enumerate(xs[:3])]
     return ''.join(out) + '</svg>'
 SMS = {
  'before': ('Drifting from cycle to cycle', 'Sleep was a little simpler.', 'He drifted from one sleep cycle to the next without fully waking.'),
@@ -275,7 +278,7 @@ SMS = {
 }
 INFO = "<circle cx='12' cy='12' r='8.5'/><path d='M12 11v5M12 8h.01'/>"
 TRAIN = "<path d='M5 7h14M5 12h14M5 17h14'/><circle cx='9' cy='7' r='1.8'/><circle cx='15' cy='12' r='1.8'/><circle cx='8' cy='17' r='1.8'/>"
-sm = (header('Sleep matures', '4 months') +
+sm = (css_sm := '<style>\n.smr .hd5{margin-bottom:2px}.smr .sflt:first-of-type{border-top:0;margin-top:4px}\n.smr .sflt{display:flex;align-items:center;gap:12px;padding:14px 0 2px;border-top:1px solid #eceff5;margin-top:14px}.smr .sflt>div{flex:1}.smr .sflt b{display:block;font-size:15.5px;color:#25304a}.smr .sflt span{display:block;font-size:14.5px;color:#64708a;line-height:1.4;margin-top:2px}.smr .sflt img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}\n.smw .sml{stroke-dasharray:1 1}\n#smw.smplay .sml{animation:wDraw .45s linear both}\n#smw.smplay .smf{animation:wFill .6s ease-out both}\n#smw.smplay .smd2{animation:wDot .35s ease-out both;transform-box:fill-box;transform-origin:center}\n@keyframes wDraw{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}\n@keyframes wFill{from{opacity:0}to{opacity:1}}\n@keyframes wDot{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}\n@media (prefers-reduced-motion:reduce){#smw.smplay .sml,#smw.smplay .smf,#smw.smplay .smd2{animation:none}}\n</style>') + (header('Sleep matures', '4 months') +
  f'<div class="tp6" id="smh"><div class="tt"><div class="tx"><div class="k">SLEEP · SLEEP MATURES</div><h1>Wait… weren’t we sleeping better?</h1><p>Hello, 4-month sleep regression.</p></div>{scene("m3")}</div>'
  '<div class="band"><div class="sw5">'
  '<div data-k="before" onclick="smx(this.dataset.k)">Before</div><div class="on" data-k="now" onclick="smx(this.dataset.k)">Around now</div></div>'
@@ -285,12 +288,13 @@ sm = (header('Sleep matures', '4 months') +
  '<p>Illustration · one stretch of sleep</p></div></div>'
  f'<div class="an6" style="display:block"><b id="smbb">{SMS["now"][1]}</b><span id="smss">{SMS["now"][2]}</span><a>What’s changing and how to help {CV}</a></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '1¼–2½ hrs', ''), ('Naps', '3–4 a day', '')], '') +
- f'<div class="c5"><div class="hd5"><div><b>Up again. And again.</b><small>What if he could fall back asleep on his own?</small></div>{CV}</div>'
+ f'<div class="c5 smr"><div class="hd5"><div><b>Up again. And again.</b><small>And it’s not just happening at night.</small></div></div>'
+ f'<div class="sflt"><img src="{S}sm-up.jpg"><div><b>More wake-ups at night?</b><span>When to give him time, feed or help him settle.</span></div>{CV}</div>'
+ f'<div class="sflt"><img src="{S}sm-nap.jpg"><div><b>And those short naps?</b><span>He may be waking after just one sleep cycle.</span></div>{CV}</div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>Could he fall back asleep on his own?</b><small>You can start practicing at bedtime, with a little less help from you.</small></div></div>'
  f'<div class="ph3"><figure><img src="{S}sm-wind.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Wind him down</b><span>Same each night</span></figcaption></figure>'
  f'<figure><img src="{S}sm-drowsy.jpg" style="object-position:50% 45%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Drowsy but awake</span></figcaption></figure>'
  f'<figure><img src="{S}sm-moment.jpg" style="object-position:50% 45%"><span class="n">3</span><figcaption><b>Give him time</b><span>Help if needed</span></figcaption></figure></div>'
- f'<p class="rn">{svg(INFO)}No need to get every sleep right.</p>'
- f'<div class="lk">What to do when he wakes {CV}</div>'
  f'<div class="sfl"><span class="ib" style="background:#ece9f7">{svg(TRAIN)}</span><div><b>Thinking about sleep training?</b><span>Your options and when to start.</span></div>{CV}</div></div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Rolling changes the rules.</b><span>Start him on his back. If he rolls both ways, he can stay put.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · often from 4 months</small><b>Three naps</b><span>A more predictable day may be ahead.</span></div>{CV}</div>'
@@ -298,8 +302,9 @@ sm = (header('Sleep matures', '4 months') +
  '<script>'
  f'const SMS={json.dumps(SMS)};'
  '''function smx(k){document.querySelectorAll('#smh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
- smb.style.display=k==='before'?'':'none';smw.style.display=k==='now'?'':'none';smn.textContent=SMS[k][0];smd.style.visibility=k==='now'?'visible':'hidden';smbb.textContent=SMS[k][1];smss.textContent=SMS[k][2];}
-if(location.hash==='#before')smx('before');
+ smb.style.display=k==='before'?'':'none';smw.style.display=k==='now'?'':'none';smn.textContent=SMS[k][0];smd.style.visibility=k==='now'?'visible':'hidden';smbb.textContent=SMS[k][1];smss.textContent=SMS[k][2];if(k==='now')smgo();}
+function smgo(){smw.classList.remove('smplay');void smw.offsetWidth;smw.classList.add('smplay');}
+if(location.hash==='#before')smx('before');else smgo();
 </script></body></html>''')
 open('sleep13_sm.html', 'w').write(page + sm)
 
