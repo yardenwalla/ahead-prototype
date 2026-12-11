@@ -334,15 +334,17 @@ tq = lambda h: f'{(h-T0)/TS*100:.2f}%'
 def hm(h):
     H = int(h); M = round((h-H)*60); H12 = H if H <= 12 else H-12
     return f'{H12}' + (f':{M:02d}' if M else '')
-TND = {'seven': dict(naps=[(9.0, 10.5), (12.75, 14.0), (16.25, 16.75)], bed=19.25, wake=7.0,
-                     b='Most days look like this.', s='A morning nap, an afternoon nap and a short catnap. When he wakes sets the rest.'),
-       'six':   dict(naps=[(8.0, 9.5), (11.75, 13.0), (15.25, 15.75)], bed=18.5, wake=6.0,
-                     b='Up early? It all moves up.', s='Same three naps, just earlier. Bedtime can move up, too.')}
+TDN = {'cat': (S+'tn-catnap.jpg', 'A little nap with a big job.', 'Just enough sleep to reach bedtime.', 'What to do if he skips it'),
+       'night': (S+'sl-calmfeed.jpg', 'Still waking to feed?', 'Some babies still need a night feed. Others are ready to drop it.', 'When night feeds start to taper')}
+TND = {'tue': dict(naps=[(9.0, 10.5), (12.75, 13.5), (15.75, 16.25)], bed=19.0, wake=7.0,
+                   b='He napped long this morning.', s='So his next naps and bedtime land a little later.'),
+       'wed': dict(naps=[(9.0, 9.67), (11.67, 13.17), (15.42, 15.92)], bed=18.5, wake=7.0,
+                   b='This morning’s nap was short.', s='So everything moves earlier, bedtime too.')}
 for d in TND.values():
     d['l'] = [[tq(x), f'calc({tq(y)} - {tq(x)})', f'{hm(x)}–{hm(y)}', tq((x+y)/2)] for x, y in d['naps']]
     d['bd'] = tq(d['bed']); d['wk'] = tq(d['wake'])
     d['bt'] = f'{hm(d["bed"])} pm'; d['wt'] = f'{hm(d["wake"])} am'
-d0 = TND['seven']
+d0 = TND['tue']
 bar = ''.join(f'<i class="nap" id="tn{i}" style="left:{l[0]};width:{l[1]}"></i><u class="tl" id="tt{i}" style="left:{l[3]}">{l[2]}</u>' for i, l in enumerate(d0['l']))
 bar += f'<i class="bed" id="tnbd" style="left:{d0["bd"]}"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></i><i class="wk" id="tnwk" style="width:{d0["wk"]}"></i>'
 page += """<style>
@@ -354,29 +356,31 @@ page += """<style>
 #tnh .trk.one u.tl{position:absolute;top:-19px;transform:translateX(-50%);font-size:11.5px;font-weight:600;color:#3d5a86;text-decoration:none;white-space:nowrap;transition:left .7s cubic-bezier(.5,0,.2,1)}
 </style>"""
 tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps')) +
- f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · THREE NAPS</div><h1>A routine? Finally. Sort of.</h1><p>Three naps a day, and his days start to look alike.</p></div>{scene("m4")}</div>'
- '<div class="band"><div class="sw5"><div class="on" data-k="seven" onclick="tnx(this.dataset.k)">Up at 7 am</div><div data-k="six" onclick="tnx(this.dataset.k)">Up at 6 am</div></div>'
+ f'<div class="tp6" id="tnh"><div class="tt"><div class="tx"><div class="k">SLEEP · THREE NAPS</div><h1>A routine? Finally. Sort of.</h1><p>Three naps a day. Just not always at the same times.</p></div>{scene("m4")}</div>'
+ '<div class="band"><div class="sw5"><div class="on" data-k="tue" onclick="tnx(this.dataset.k)">Tuesday</div><div data-k="wed" onclick="tnx(this.dataset.k)">Wednesday</div></div>'
  '<div class="chart"><div class="big2"><span>His day <em style="font-style:normal;font-weight:500;color:#7a8399;font-size:12.5px">· example</em></span><b id="tnn">3 naps</b></div>'
  f'<div class="trk one">{bar}</div><div class="ax"><span>6 am</span><span>1 pm</span><span id="tnbt">Bed {d0["bt"]}</span></div></div></div>'
  f'<div class="an6" style="display:block"><b id="tnb">{d0["b"]}</b><span id="tns">{d0["s"]}</span><a>Can we stick to a set schedule now? {CV}</a></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2–3 hrs', ''), ('Naps', '3 a day', '')], '') +
  '<div class="c5"><div class="hd5"><div><b>Well, that was a short nap.</b><small>Up after 30 minutes? Keep trying or get him up?</small></div></div>'
- '<div class="sw2"><button class="on" data-k="happy" onclick="sn(this.dataset.k)">Happy and chatty</button><button data-k="tired" onclick="sn(this.dataset.k)">Still tired</button></div>'
+ '<div class="sw2 snw"><button class="on" data-k="happy" onclick="sn(this.dataset.k)">Happy and chatty</button><button data-k="tired" onclick="sn(this.dataset.k)">Still tired</button></div>'
  f'<div class="nzr"><img id="sni" src="{S}tn-happy.jpg" style="object-position:50% 35%"><div><b id="snb">He might be done.</b><span id="sns">Get him up and enjoy the awake time. The next nap may come a bit sooner.</span></div></div>'
  f'<div class="lk">What to do after a short nap {CV}</div>'
  + hub('Early wakes or skipped naps?', 'Not every day goes to plan.') + '</div>'
- f'<div class="c5 rowc"><div class="sfl"><img class="ph" src="{S}tn-catnap.jpg" style="object-position:50% 50%"><div><b>That catnap has a big job.</b><span class="lkt">What to do if he skips it</span></div>{CV}</div>'
- f'<div class="sfl" style="border-top:1px solid #eceff5"><img class="ph" src="{S}sl-calmfeed.jpg" style="object-position:55% 40%"><div><b>And how about those nights?</b><span class="lkt">When night feeds start to taper</span></div>{CV}</div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>Evenings and nights, too.</b><small>What changes from his last nap to morning.</small></div>{CV}</div>'
+ f'<div class="sw2 dsw tdw"><button class="on" data-k="cat" onclick="tdn(this.dataset.k)">{SUNI}Catnap</button><button data-k="night" onclick="tdn(this.dataset.k)">{MOONI}Night</button></div>'
+ f'<div class="dnp" id="tdp"><img id="tdi" src="{TDN["cat"][0]}"><div><b id="tdb">{TDN["cat"][1]}</b><span id="tds">{TDN["cat"][2]}</span><a id="tdl">{TDN["cat"][3]}</a></div></div></div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Ready for his own room?</b><span>Room-share for at least 6 months. His crib rules move with him.</span></div><img src="{S}hu-door.svg">{CV}</div><div class="hxl">Moving him to his own room {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · usually 6–9 months</small><b>Two naps</b><span>Even more room in your day.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
- f'const TND={json.dumps(TND)};'
+ f'const TND={json.dumps(TND)},TDN={json.dumps(TDN)};'
  """const SN={happy:['He might be done.','Get him up and enjoy the awake time. The next nap may come a bit sooner.','__S__tn-happy.jpg'],tired:['He may need more sleep.','Give him a few minutes. He might drift back off, or need your help.','__S__tn-tired.jpg']};
-function sn(k){document.querySelectorAll('.sw2 button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));sni.src=SN[k][2];snb.textContent=SN[k][0];sns.textContent=SN[k][1];}
+function sn(k){document.querySelectorAll('.snw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));sni.src=SN[k][2];snb.textContent=SN[k][0];sns.textContent=SN[k][1];}
+function tdn(k){document.querySelectorAll('.tdw button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));tdp.classList.toggle('isn',k==='night');tdi.src=TDN[k][0];tdb.textContent=TDN[k][1];tds.textContent=TDN[k][2];tdl.textContent=TDN[k][3];}
 function tnx(k){const d=TND[k];document.querySelectorAll('#tnh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
  d.l.forEach((l,i)=>{const e=document.getElementById('tn'+i);e.style.left=l[0];e.style.width=l[1];const t=document.getElementById('tt'+i);t.style.left=l[3];t.textContent=l[2];});
  tnbd.style.left=d.bd;tnwk.style.width=d.wk;tnbt.textContent='Bed '+d.bt;tnb.textContent=d.b;tns.textContent=d.s;}
-if(location.hash==='#six')tnx('six');if(location.hash==='#tired')sn('tired');
+if(location.hash==='#wed')tnx('wed');if(location.hash==='#tired')sn('tired');
 </script></body></html>""".replace('__S__', S))
 open('sleep13_tn.html', 'w').write(page + tn)
