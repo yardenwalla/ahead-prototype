@@ -290,7 +290,7 @@ sm = (css_sm := '<style>\n.hx+.hu5{margin-top:16px}.smr .hd5{margin-bottom:2px}.
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '1¼–2½ hrs', ''), ('Naps', '3–4 a day', '')], '') +
  f'<div class="c5 smr"><div class="hd5"><div><b>Up again. And again.</b><small>And it’s not just happening at night.</small></div></div>'
  f'<div class="sflt"><img src="{S}sm-up.jpg"><div><b>Another night wake-up?</b><span>When to wait a little, when to feed and when to help him settle.</span></div>{CV}</div>'
- f'<div class="sflt"><img src="{S}sm-nap.jpg"><div><b>And those short naps?</b><span>He may be waking after just one sleep cycle.</span></div>{CV}</div></div>'
+ f'<div class="sflt"><img src="{S}sm-nap.jpg"><div><b>Naps over in 45 minutes?</b><span>He may be waking after just one sleep cycle.</span></div>{CV}</div></div>'
  f'<div class="c5"><div class="hd5"><div><b>Could he fall back asleep on his own?</b><small>At bedtime, help a little less so he gets to practice settling himself.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{S}sm-wind.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Wind him down</b><span>Same each night</span></figcaption></figure>'
  f'<figure><img src="{S}sm-drowsy.jpg" style="object-position:50% 45%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Drowsy but awake</span></figcaption></figure>'
