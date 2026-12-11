@@ -390,6 +390,7 @@ tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps
  f'<div class="nzr"><img id="npi" src="{NP["up"][0]}" style="object-position:50% 35%"><div><b id="npb">{NP["up"][1]}</b><span id="nps">{NP["up"][2]}</span></div></div>'
  f'<div class="lk" id="npl">{NP["up"][3]} {CV}</div></div>'
  f'<div class="c5"><div class="hd5"><div><b>That last little nap has a big job.</b><small>Just enough to get him to bedtime, without leaving him wide awake for it.</small></div>{CV}</div>'
+ '<style>.cbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 12px;padding:10px 10px 10px 14px;background:#f6f3ee;border-radius:14px}.cbq{font-size:14.5px;font-weight:600;color:#25304a;line-height:1.3}.stp{display:flex;align-items:center;gap:4px;flex:none}.stp button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(50,70,120,.14);font:600 18px Figtree;color:#3d5a86;cursor:pointer;line-height:1}.stp b{min-width:72px;text-align:center;font-size:16px;color:#25304a}</style>'
  '<div class="cbs"><span class="cbq">When are you aiming for bedtime?</span><div class="stp"><button onclick="cb(-30)" aria-label="Earlier">−</button><b id="cbv">7:30 pm</b><button onclick="cb(30)" aria-label="Later">+</button></div></div>'
  
  '<div class="cnb"><div class="t"><i class="c"></i><i class="m"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></i></div>'
@@ -435,6 +436,8 @@ DAYS = [('Mon', 9.5, 11.0, 14.0, 15.5), ('Tue', 9.25, 10.75, 14.0, 15.25), ('Wed
 def wq(h): return f'{(h-7)/12.5*100:.1f}%'
 WEEK = '<div class="cwk">' + ''.join(f'<div class="cwr"><span>{d}</span><div class="cwt"><i style="left:{wq(a)};width:calc({wq(b)} - {wq(a)})"></i><i style="left:{wq(c)};width:calc({wq(e)} - {wq(c)})"></i></div></div>' for d, a, b, c, e in DAYS) + '<div class="cwr cwx"><span></span><div><em style="left:0">7 am</em><em style="left:40%;transform:translateX(-50%)">12 pm</em><em style="right:0">7:30 pm</em></div></div></div>'
 tw = ("""<style>
+.cbs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 12px;padding:10px 10px 10px 14px;background:#f6f3ee;border-radius:14px}.cbq{font-size:14.5px;font-weight:600;color:#25304a;line-height:1.3}.stp{display:flex;align-items:center;gap:4px;flex:none}.stp button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px rgba(50,70,120,.14);font:600 18px Figtree;color:#3d5a86;cursor:pointer;line-height:1}.stp b{min-width:72px;text-align:center;font-size:16px;color:#25304a}
+.wkr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:2px}.wkr>div{background:#eef3fb;border-radius:14px;padding:11px 13px}.wkr small{display:block;font-size:12.5px;font-weight:600;color:#5677a6;letter-spacing:.02em}.wkr b{display:block;font-size:16px;color:#25304a;margin-top:3px}.wkr span{display:block;font-size:12.5px;color:#7a8399;margin-top:1px}
 .cwk{background:#eef3fb;border-radius:14px;padding:12px 14px 10px;margin:12px 0 4px}
 .cwr{display:flex;align-items:center;gap:10px;margin-bottom:5px}.cwr>span{width:30px;font-size:12px;font-weight:600;color:#64708a}
 .cwt{flex:1;height:10px;border-radius:5px;background:#fff;position:relative}.cwt i{position:absolute;top:0;bottom:0;border-radius:5px;background:#5677a6}
@@ -458,7 +461,10 @@ tw = ("""<style>
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2½–4½ hrs', ''), ('Naps', '2 a day', '')], 'Typical guides, not rules.') +
  f'<div class="c5"><div class="hd5"><div><b>Is that last nap on its way out?</b><small>Look for a pattern, not just one difficult day.</small></div>{CV}</div>'
  f'<div class="sg"><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake<br>for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime<br>creeping later</b></div></div></div>'
- f'<div class="c5"><b class="calt">Can we put naps on the calendar now?</b><div class="cal"><span>Once his naps settle, yes. Regular times help his body expect sleep.</span></div>' + WEEK + f'<div class="lk">How to set his regular nap times {CV}</div></div>'
+ f'<div class="c5"><b class="calt">Can we put naps on the calendar now?</b><div class="cal"><span>Once his naps settle, yes. Regular times help his body expect sleep.</span></div>'
+ '<div class="cbs"><span class="cbq">Usually up at</span><div class="stp"><button onclick="wk(-30)" aria-label="Earlier">−</button><b id="wkv">7 am</b><button onclick="wk(30)" aria-label="Later">+</button></div></div>'
+ '<div class="wkr"><div><small>First nap, around</small><b id="wk1">9–9:30 am</b></div><div><small>Second nap, around</small><b id="wk2">1:30–2 pm</b></div></div>'
+ f'<div class="lk">How to set his regular nap times {CV}</div></div>'
  '<div class="c5"><div class="hd5"><div><b>Well, so much for the schedule.</b><small>Some days you’ll stick to it. Other days you’ll need a little wiggle room.</small></div></div>'
  '<div class="sw2 s3 tww"><button data-k="early" onclick="twn(this.dataset.k)">Early wake</button><button data-k="short" onclick="twn(this.dataset.k)">Short nap</button><button class="on" data-k="missed" onclick="twn(this.dataset.k)">Missed nap</button></div>'
  f'<div class="nzr"><img id="twi" src="{TW["missed"][0]}" style="object-position:50% 35%"><div><b id="twt">{TW["missed"][1]}</b><span id="twd">{TW["missed"][2]}</span></div></div>'
@@ -471,6 +477,9 @@ tw = ("""<style>
  '<script>'
  f'const TW={json.dumps(TW)},TWH={json.dumps(TW_HDR)};'
  """function twx(k){document.querySelectorAll('#tnh .sw5 div').forEach(e=>e.classList.toggle('on',e.dataset.k===k));document.querySelectorAll('#tnh .tvw').forEach(e=>e.classList.toggle('on',e.dataset.k===k));twb.textContent=TWH[k][0];tws.textContent=TWH[k][1];}
+let WK=7*60;const fa=m=>{let h=Math.floor(m/60),n=m%60,ap=h>=12?'pm':'am';h=h>12?h-12:h;return h+(n?':'+String(n).padStart(2,'0'):'')},fp=m=>(Math.floor(m/60)>=12?'pm':'am');
+function rg(a,b){return fa(a)+(fp(a)===fp(b)?'':' '+fp(a))+'–'+fa(b)+' '+fp(b)}
+function wk(d){WK=Math.min(8.5*60,Math.max(5.5*60,WK+d));wkv.textContent=fa(WK)+' '+fp(WK);wk1.textContent=rg(WK+120,WK+150);wk2.textContent=rg(WK+390,WK+420);}
 function twn(k){document.querySelectorAll('.tww button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));twi.src=TW[k][0];twt.textContent=TW[k][1];twd.textContent=TW[k][2];twl.firstChild.textContent=TW[k][3]+' ';}
 if(location.hash==='#three')twx('three');if(location.hash==='#early')twn('early');if(location.hash==='#short')twn('short');
 </script></body></html>""")
