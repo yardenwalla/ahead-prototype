@@ -146,7 +146,7 @@
     nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
     vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
-    bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'bhub9_combo' : 'bhub5_pump',
+    bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'topup' : 'bhub5_pump',
     milk: () => MILK()[pick.milk != null ? pick.milk : milkStage()],
     enough: 'enough2', store: 'store', bottlekeep: 'store_f', size: 'size',
     amount: () => feed() === 'Formula' ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
