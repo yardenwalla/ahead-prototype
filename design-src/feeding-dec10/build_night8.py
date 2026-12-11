@@ -26,6 +26,12 @@ CSS8 = '''<style>
 .hb{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #f1ebe8}.c5 h2+.hb{border-top:0;padding-top:8px}
 .hb .ib{flex:none;display:grid;place-items:center}.hb>div{flex:1}.hb b{display:block;font-size:15.5px;color:#2f2430}.hb span{display:block;font-size:13.5px;color:#7d6a72;margin-top:2px;line-height:1.4}
 .hb>svg{width:16px;height:16px;fill:none;stroke:#8f4a68;stroke-width:2.2;stroke-linecap:round;flex:none}
+.shk{background:linear-gradient(160deg,#f9dde7,#fcebf0 60%,#fdf0ea);border-radius:24px;margin-top:16px;padding:18px 14px 16px;text-align:center}
+.shk .row{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.shk .sk{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px}.shk .sk span{font-size:12.5px;color:#6d5a62}
+.shk .ar{font-style:normal;color:#a35a7a;font-size:18px;align-self:center;margin-bottom:20px}
+.shk .mn{height:52px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.shk .mn div{height:22px;border-radius:11px;background:#c46d92}.shk .mn small{font-size:12px;font-weight:700;color:#8f2f5a}
+.shk b{display:block;font-size:17px;margin-top:14px;color:#2f2430}.shk>span{display:block;font-size:14px;color:#6d5a62;margin-top:3px;line-height:1.4}
 .c5 .sub{font-size:14px;color:#7d6a72;margin:2px 0 2px;line-height:1.4}
 </style>'''
 CHEV = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
@@ -50,6 +56,23 @@ def dream(what):
           ('Feed him while he’s drowsy.', 'Many babies drink without fully waking.'),
           ('Put him straight back down.', 'Skip the diaper change unless it’s needed.')])) + '</div>'
       '<p class="hn">Some swear by it. Others see no difference.</p></div>')
+def shrink(kind):
+    labs = ['One night feed', 'A little less', 'And a little less']
+    if kind == 'bottle':
+        def btl(f):
+            h = 52 * f
+            return ('<svg viewBox="0 0 44 78" width="48" height="84"><rect x="17" y="2" width="10" height="7" rx="2" fill="#c497b0"/>'
+                    '<path d="M15 9h14v5l6 6v50a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V20l6-6z" fill="#fff" stroke="#a35a7a" stroke-width="2.2"/>'
+                    f'<rect x="10.2" y="{75-h:.1f}" width="23.6" height="{h:.1f}" rx="4" fill="#f2b5cf"/></svg>')
+        pics = [btl(f) for f in (.9, .6, .3)]
+    else:
+        def bar(m):
+            return (f'<div class="mn"><div style="width:{m*7}px"></div><small>{m} min</small></div>')
+        pics = [bar(m) for m in (10, 8, 6)]
+    cells = ''.join(f'<div class="sk">{p}<span>{l}</span></div>' + ('<i class="ar">→</i>' if i < 2 else '') for i, (p, l) in enumerate(zip(pics, labs)))
+    return ('<div class="shk"><div class="row">' + cells + '</div>'
+            '<b>A little less at night.<br>A little hungrier by day.</b>'
+            '<span>Each small step gives him a chance to make up that milk during the day.</span></div>')
 def page(kind, view='main'):
     if kind == 'bottle':
         lead = 'Wouldn’t it be nice if he drank some of that milk during the day instead?'
@@ -80,7 +103,7 @@ def page(kind, view='main'):
           + dream(dw).replace('<small>SOMETHING ELSE TO TRY</small><b>Ever heard of a dream feed?</b>', '<small>HOW IT WORKS</small><b>Feed him without waking him.</b>').replace(f'<p>{dw} one more time as you head to bed, without waking him. His longest stretch then starts when yours does.</p>', '') + end)
     if view == 'wean':
         return (hdr + '<div class="k">FEEDING AT NIGHT</div><h1>Cutting back at night.</h1><p class="lead">Once his doctor says he’s ready, go one small step at a time.</p>'
-          + '<div class="c5"><h2>Here’s how.</h2>' + rows(cut[1]) + '</div>'
+          + shrink(kind) + '<div class="c5"><h2>Here’s how.</h2>' + rows(cut[1]) + '</div>'
           + '<div class="gk2"><small>GOOD TO KNOW</small><b>Sick or teething? Just pause.</b><span>Pick it back up once he’s himself again.</span></div>' + end)
     hub = lambda ic, bg, t, d: (f'<div class="hb"><span class="ib" style="background:{bg}"><svg class="ic" viewBox="0 0 24 24">{IC[ic]}</svg></span>'
                                 f'<div><b>{t}</b><span>{d}</span></div>{CHEV}</div>')
