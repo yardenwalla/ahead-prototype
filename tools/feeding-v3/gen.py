@@ -481,9 +481,7 @@ SUBPAGES = [
         src_fixes=[('<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>',
                     '<div class="st"><span class="n" style="background:var(--t1)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M10 13h2M10 16h2"/></svg></span><div class="t"><div><b>Check how much to make.</b><span class="s">What to expect at his&nbsp;age.</span></div><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div>'
                     '<div class="st"><span class="n" style="background:var(--t2)"><svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1-10 0zM14 10l6-4"/></svg></span><div class="t"><div><b>Make a bottle.</b>')]),
-    subpage('bhub9_combo', 'bhub9_combo.html', {'Formula Make a bottle': 'formuladeck', 'Pumped milk Warm it up': 'ready',
-        'Bottle feed Step by step': 'bottledeck', 'Pumping At bottle times': 'pumpdeck', 'Pick the right nipple.': 'nipples', 'Wash up after.': 'clean'}, raw=('h1',)),
-    # Dec 9 (Yarden): topping up was a menu of 7 links. Now its own short path; the bottle routine stays on bhub9_combo.
+    # Dec 9/11 (Yarden): topping up replaces the old combo bottle page (bhub9_combo, removed).
     subpage('topup', 'topup.html', raw=('h1',), links={'Do I need to pump, too?': 'pumpdeck'}),
 ]
 
