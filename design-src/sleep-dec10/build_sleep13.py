@@ -289,9 +289,9 @@ sm = (css_sm := '<style>\n.smr .hd5{margin-bottom:2px}.smr .sflt:first-of-type{b
  f'<div class="an6" style="display:block"><b id="smbb">{SMS["now"][1]}</b><span id="smss">{SMS["now"][2]}</span><a>What’s changing and how to help {CV}</a></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '1¼–2½ hrs', ''), ('Naps', '3–4 a day', '')], '') +
  f'<div class="c5 smr"><div class="hd5"><div><b>Up again. And again.</b><small>And it’s not just happening at night.</small></div></div>'
- f'<div class="sflt"><img src="{S}sm-up.jpg"><div><b>More wake-ups at night?</b><span>When to give him time, feed or help him settle.</span></div>{CV}</div>'
+ f'<div class="sflt"><img src="{S}sm-up.jpg"><div><b>Waking up more often?</b><span>When to give him time, feed or help him settle.</span></div>{CV}</div>'
  f'<div class="sflt"><img src="{S}sm-nap.jpg"><div><b>And those short naps?</b><span>He may be waking after just one sleep cycle.</span></div>{CV}</div></div>'
- f'<div class="c5"><div class="hd5"><div><b>Could he fall back asleep on his own?</b><small>You can start practicing at bedtime, with a little less help from you.</small></div></div>'
+ f'<div class="c5"><div class="hd5"><div><b>Could he fall back asleep on his own?</b><small>At bedtime, help a little less so he gets to practice settling himself.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{S}sm-wind.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Wind him down</b><span>Same each night</span></figcaption></figure>'
  f'<figure><img src="{S}sm-drowsy.jpg" style="object-position:50% 45%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Drowsy but awake</span></figcaption></figure>'
  f'<figure><img src="{S}sm-moment.jpg" style="object-position:50% 45%"><span class="n">3</span><figcaption><b>Give him time</b><span>Help if needed</span></figcaption></figure></div>'
