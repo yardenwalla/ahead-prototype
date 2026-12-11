@@ -434,9 +434,9 @@ SG_CAL = "<rect x='4' y='5.5' width='16' height='14' rx='2.5'/><path d='M4 10h16
 tw = ("""<style>
 #tnh .trk.one i.gp{position:absolute;top:0;bottom:0;background:#f3dfae;color:#7a5a1c;font-size:11.5px;font-weight:700;display:grid;place-items:center;animation:tnIn .55s cubic-bezier(.3,.7,.3,1) both;transform-origin:left center}
 #tnh .tvw{display:none}#tnh .tvw.on{display:block}
-.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;text-align:center}
-.sg span.ib{width:44px!important;height:44px!important;border-radius:12px!important;display:grid!important;place-items:center;margin:0 auto 8px!important;background:#e7effc}
-.sg b{display:block;font-size:13.5px;line-height:1.3;color:#25304a;font-weight:600}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.sg>div{background:#f6f3ee;border-radius:14px;padding:12px 12px 13px;display:flex;flex-direction:column;gap:8px}
+.sg span.ib{width:36px!important;height:36px!important;border-radius:10px!important;display:grid!important;place-items:center;margin:0!important;background:#e7effc}
+.sg b{display:block;font-size:15px;line-height:1.3;color:#25304a;font-weight:600}
 .cgy{display:flex;gap:12px;align-items:center}.cgy img{width:92px;height:112px;border-radius:14px;object-fit:cover;flex:none}
 .cgy b{display:block;font-size:17px;color:#25304a;line-height:1.25}.cgy span{display:block;font-size:13.5px;color:#64708a;line-height:1.4;margin-top:4px}
 .c5 .pr{margin-top:14px}.age9{font-style:normal;font-weight:700;font-size:19px;color:#3d5a86}.calt{display:block;font-size:17px;color:#25304a;line-height:1.25;margin-bottom:4px;white-space:nowrap}.cal{display:flex;gap:12px;align-items:flex-start}.cal>div{flex:1}.cal b{display:block;font-size:17px;color:#25304a;line-height:1.25}.cal span{display:block;font-size:13.5px;color:#64708a;line-height:1.4;margin-top:4px}.cal span.ib{width:48px!important;height:48px!important;border-radius:12px!important;display:grid!important;place-items:center;flex:none;margin:2px 0 0!important}
@@ -450,8 +450,8 @@ tw = ("""<style>
  f'<div class="an6" style="display:block"><b id="twb">{TW_HDR["two"][0]}</b><span id="tws">{TW_HDR["two"][1]}</span></div></div>'
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '2½–4½ hrs', ''), ('Naps', '2 a day', '')], 'Typical guides, not rules.') +
  f'<div class="c5"><div class="hd5"><div><b>Is that last nap on its way out?</b><small>Look for a pattern, not just one difficult day.</small></div>{CV}</div>'
- f'<div class="sg"><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime creeping later</b></div></div></div>'
- f'<div class="c5"><b class="calt">Can we put naps on the calendar now?</b><div class="cal"><div><span>Once his naps settle into a pattern, yes. Similar times each day help his body expect sleep.</span></div><span class="ib" style="background:#e7effc">{svg(SG_CAL)}</span></div><div class="lk">How to set his regular nap times {CV}</div></div>'
+ f'<div class="sg"><div><span class="ib" style="background:#fff3dc">{svg(SG_SUN)}</span><b>Happy awake<br>for longer</b></div><div><span class="ib">{svg(SG_MOON)}</span><b>Bedtime<br>creeping later</b></div></div></div>'
+ f'<div class="c5"><b class="calt">Can we put naps on the calendar now?</b><div class="cal"><span>Once his naps settle, yes. Regular times help his body expect sleep.</span></div><div class="lk">How to set his regular nap times {CV}</div></div>'
  '<div class="c5"><div class="hd5"><div><b>Well, so much for the schedule.</b><small>Some days you’ll stick to it. Other days you’ll need a little wiggle room.</small></div></div>'
  '<div class="sw2 s3 tww"><button data-k="early" onclick="twn(this.dataset.k)">Early wake</button><button data-k="short" onclick="twn(this.dataset.k)">Short nap</button><button class="on" data-k="missed" onclick="twn(this.dataset.k)">Missed nap</button></div>'
  f'<div class="nzr"><img id="twi" src="{TW["missed"][0]}" style="object-position:50% 35%"><div><b id="twt">{TW["missed"][1]}</b><span id="twd">{TW["missed"][2]}</span></div></div>'
