@@ -290,14 +290,14 @@ sm = (css_sm := '<style>\n.hx+.hu5{margin-top:16px}.smr .hd5{margin-bottom:2px}.
  + glance('', [('Total sleep', '12–16 hrs', ''), ('Wake window', '1¼–2½ hrs', ''), ('Naps', '3–4 a day', '')], '') +
  f'<div class="c5 smr"><div class="hd5"><div><b>Up again. And again.</b><small>And it’s not just happening at night.</small></div></div>'
  f'<div class="sflt"><img src="{S}sm-up.jpg"><div><b>Waking up more often?</b><span>When to give him time, feed or help him settle.</span></div>{CV}</div>'
- f'<div class="sflt"><img src="{S}sm-nap.jpg"><div><b>And those short naps?</b><span>He may be waking after just one sleep cycle.</span></div>{CV}</div></div>'
+ f'<div class="sflt"><img src="{S}sm-nap.jpg"><div><b>And those short naps?</b><span>He may be waking after just one sleep cycle.</span></div>{CV}</div>'
+ f'<div class="sflt"><img src="{S}sm-evening.jpg" style="object-position:50% 30%"><div><b>And how are you holding up?</b><span>Take night shifts if you can, and say yes to help.</span></div>{CV}</div></div>'
  f'<div class="c5"><div class="hd5"><div><b>Could he fall back asleep on his own?</b><small>At bedtime, help a little less so he gets to practice settling himself.</small></div>{CV}</div>'
  f'<div class="ph3"><figure><img src="{S}sm-wind.jpg" style="object-position:50% 45%"><span class="n">1</span><figcaption><b>Wind him down</b><span>Same each night</span></figcaption></figure>'
  f'<figure><img src="{S}sm-drowsy.jpg" style="object-position:50% 45%"><span class="n">2</span><figcaption><b>Lay him down</b><span>Drowsy but awake</span></figcaption></figure>'
  f'<figure><img src="{S}sm-moment.jpg" style="object-position:50% 45%"><span class="n">3</span><figcaption><b>Give him time</b><span>Help if needed</span></figcaption></figure></div>'
  f'<div class="sfl"><span class="ib" style="background:#ece9f7">{svg(TRAIN)}</span><div><b>Thinking about sleep training?</b><span>Your options and when to start.</span></div>{CV}</div></div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Rolling changes the rules.</b><span>Start him on his back. If he rolls both ways, he can stay put.</span></div><img src="{S}hu-crib.svg">{CV}</div><div class="hxl">Keeping his sleep safe as he rolls {CV}</div></div>'
- f'<div class="hu5"><div><small>FOR YOU, TOO</small><b>It won’t last forever.</b><span>It often settles in a week or two. Take night shifts if you can.</span></div><img src="{S}hu-moon.svg">{CV}</div>'
  f'<div class="nx5"><div><small>Next · often from 4 months</small><b>Three naps</b><span>A more predictable day may be ahead.</span></div>{CV}</div>'
  + FOOT +
  '<script>'
