@@ -380,13 +380,14 @@
   // The track is as tall as the card in view (as in the mock), so the footer sits right under it.
   // Height changes wait until the swipe settles: changing it mid-swipe makes the browser re-snap to the wrong card.
   let settle = null;
-  window.__fv3Deck = (t, now) => { if (!now) { clearTimeout(settle); settle = setTimeout(() => __fv3Deck(t, true), 120); return; }
+  window.__fv3Deck = (t, now) => { if (!now) { clearTimeout(settle); settle = setTimeout(() => __fv3Deck(t, true), 90); return; }
     const w = t.closest('.fv3'), cs = [...t.children]; if (!cs.length) return;
     const step = cs[1] ? cs[1].offsetLeft - cs[0].offsetLeft : 0; if (!w || !step) return; // not laid out (page left)
     const i = Math.max(0, Math.min(cs.length - 1, Math.round(t.scrollLeft / step)));
-    // Dec 11 (Yarden): every card is as tall as the tallest one, so the page doesn't jump between steps.
-    if (!t.dataset.even) { cs.forEach(c => { c.style.minHeight = ''; }); const mx = Math.max(...cs.map(c => c.offsetHeight));
-      if (mx > 0) { cs.forEach(c => { c.style.minHeight = mx + 'px'; }); t.style.height = mx + 'px'; t.dataset.even = '1'; } }
+    // Dec 11 (Yarden): the track follows the card in view, but eases to its new height instead of snapping,
+    // so the links below glide rather than jump (equal-height cards left big empty gaps).
+    if (!t.style.transition) t.style.transition = 'height .32s cubic-bezier(.2,.7,.2,1)';
+    t.style.height = cs[i].offsetHeight + 'px';
     w.querySelectorAll('[data-jump]').forEach(p => p.classList.toggle('x-on', +p.dataset.jump === i));
     // On narrow phones the pill row scrolls sideways: keep the current step's pill in view.
     const on = w.querySelector('[data-jump].x-on'), row = on && on.parentElement;
@@ -404,7 +405,7 @@
       [...w.querySelectorAll('.x-hub .x-hr > .x-i')].filter(e => e.offsetParent).forEach((e, i) => { e.style.background = TINT[i % 5]; }); }
     const t = w.querySelector('[data-deck]');
     if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true);
-      t.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', () => { delete t.dataset.even; __fv3Deck(t, true); }, { once: true }); }); }
+      t.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', () => __fv3Deck(t, true), { once: true }); }); }
     // A food picker that scrolls sideways keeps the chosen food in view after a tap.
     const fon = w.querySelector('.x-fch > .x-on'), frow = fon && fon.parentElement;
     if (frow && frow.scrollWidth > frow.clientWidth) frow.scrollLeft = Math.max(0, fon.offsetLeft - frow.offsetLeft - (frow.clientWidth - fon.offsetWidth) / 2);

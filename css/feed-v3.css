@@ -315,13 +315,13 @@
 #main .fv3 .x-cau{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;margin-top:12px;font-size:13.5px;line-height:1.4;color:#3a3240}
 #main .fv3 .x-cau svg{width:17px;height:17px;stroke:var(--fi);fill:none;stroke-width:2;flex:none;margin-top:1px}
 #main .fv3 .x-hsub{margin:0 0 4px;font-size:13.5px;color:#7a6270}
-#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2>div{background:#fbf6f2;border-radius:16px;padding:14px 12px 12px}
-#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 .x-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:8px}
-#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 .x-i svg{width:20px;height:20px;fill:none;stroke:var(--fi);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 b{display:block;font-size:15px;line-height:1.25}
-#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 span.x-l{display:block;font-size:13.5px;color:#5d5560;margin-top:3px;line-height:1.4}
-#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 .x-or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:#8f2f5a}
+#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2{display:grid;grid-template-columns:1fr 22px 1fr;align-items:stretch;margin-top:14px}
+#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2>div{background:#fdf3f6;border-radius:18px;padding:16px 10px 14px;text-align:center}
+#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 .x-i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;background:#fff!important;box-shadow:0 1px 3px rgba(143,47,90,.12)}
+#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 .x-i svg{width:24px;height:24px;fill:none;stroke:#8f2f5a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 b{display:block;font-size:15.5px;line-height:1.25;color:#2a2430}
+#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 span.x-l{display:block;font-size:13.5px;color:#5d5560;margin-top:4px;line-height:1.4}
+#main :is(.fv3-vitd,.fv3-vitd_f,.fv3-vdi_b,.fv3-vdi_c,.fv3-vdi_f) .x-opt2 .x-or{align-self:center;justify-self:center;font-style:normal;font-size:12.5px;font-weight:700;color:#a07a8c}
 #main .fv3 .x-gkb{background:#eaf0fb!important}
 #main .fv3 .x-gkb small{color:#4a6aa6!important}
 #main .fv3 .x-sit{background:linear-gradient(170deg,#fbe2eb,#fdeef3);border-radius:26px;padding:6px 14px;margin-top:20px}
