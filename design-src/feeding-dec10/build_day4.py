@@ -65,7 +65,7 @@ build('day4_nursing.html', 'NURSING', 'Didn’t we just do this?', 'If it feels 
 PUMP = {
  'a': dict(b=[6.2, 8.6, 10.1, 12.4, 14.8, 16.4, 17.6, 18.9, 22, 1.2], p=[6.7, 9.4, 10.9, 13.1, 15.4, 17, 18.3, 19.6, 22.9, 2.2],
            c1='<b>8–12 feeds a day</b><span>Plus 8–12 pumps of your own, and they won’t always line up with his.</span>',
-           h2='One feed, three jobs.', t1='11 am · Next feed',
+           h2='Once he’s fed, you’re off to pump.', t1='11 am · Next feed',
            seg=[('Bottle', '20 min', 20), ('Burp & settle', '30 min', 30), ('Pump & wash', '25 min', 25), ('45 min', 'Until next feed', 45)],
            c2='By the time you’ve pumped and washed up, his next feed is only 45 minutes away.'),
  'b': dict(b=[7, 10, 13, 16, 19, 22, 2.5], p=[7.5, 10.5, 13.5, 16.5, 19.5, 22.5, 1.5, 4.5],
