@@ -31,28 +31,28 @@ def step(i, name, title, body, bridge=None):
     return f'<div class="stp"><span class="num">{i + 1}</span><div class="eb">{name}</div><h2>{title}</h2>{body}{b}</div>'
 steps = [
   step(0, 'Hungry', 'He’ll ask before he cries.',
-       pic_hungry + '<p class="tx">He might start stirring, smacking his lips or turning his head to look for milk. That’s your&nbsp;moment.</p>'
+       pic_hungry + '<p class="tx">Stirring or smacking his lips? That’s your&nbsp;moment.</p>'
        '<div class="cd"><b>Already crying?</b><span>He’s really hungry now. Try calming him a little before helping him&nbsp;latch.</span></div>',
        'Milk time. Let’s get comfy.'),
   step(1, 'Latch', 'Find a hold that works for you.',
-       holds + '<p class="tx">Bring him up to you with his body facing yours. A pillow can save you from hunching&nbsp;over.</p>'
+       holds + '<p class="tx">Bring him up to you, tummy to tummy. A pillow saves your&nbsp;back.</p>'
        '<h3>Now wait for that big yawn.</h3>'
-       f'<div class="tr">{nose}<div><b>Nose to nipple.</b><span>Let him tip his head back and open&nbsp;wide.</span></div></div>'
-       f'<div class="tr">{chin}<div><b>Chin first.</b><span>Bring him in close when his mouth opens&nbsp;wide.</span></div></div>'
-       '<div class="cd bl"><b>How does it feel?</b><span>A gentle tug is normal. If it pinches or hurts, break the suction with a clean finger and try&nbsp;again.</span>'
+       f'<div class="tr">{nose}<div><b>Nose to nipple.</b><span>He’ll tip his head back and open&nbsp;wide.</span></div></div>'
+       f'<div class="tr">{chin}<div><b>Chin first.</b><span>Then bring him in close,&nbsp;fast.</span></div></div>'
+       '<div class="cd bl"><b>How does it feel?</b><span>A gentle tug is normal. Pinching? Unlatch with a finger and try&nbsp;again.</span>'
        f'<a class="lk7">See a good latch up close{CH}</a><hr><b class="sm">Still not quite right?</b><a class="lk7">Common struggles and what helps{CH}</a></div>',
        'He’s on! Now, is he drinking?'),
   step(2, 'Drinking', 'Watch for a change in rhythm.',
        md3 + '<p class="tx">See that little pause at his chin? That’s a swallow. You might hear it,&nbsp;too.</p>'
        '<div class="cd rows">'
        f'<div class="rw"><span class="ri" style="background:#fdf0d6">{DROPI}</span><div><b>Other side leaking?</b><span>Keep a burp cloth or milk catcher&nbsp;handy.</span></div></div>'
-       f'<div class="rw"><span class="ri" style="background:#eceefa">{CLOCKI}</span><div><b>You might be here a while.</b><span>Newborn feeds take time. Watch his swallows and cues, not the&nbsp;clock.</span><a class="lk7">How long should a feed take?{CH}</a></div></div></div>'
-       '<h3>Time for a little intermission.</h3><p class="tx">When he finishes the first side, try a burp if he needs one, then offer the other&nbsp;breast.</p>'
-       + burps + '<p class="tx">He doesn’t have to take both sides every&nbsp;time.</p>',
+       f'<div class="rw"><span class="ri" style="background:#eceefa">{CLOCKI}</span><div><b>You might be here a while.</b><span>Watch his swallows and cues, not the&nbsp;clock.</span><a class="lk7">How long should a feed take?{CH}</a></div></div></div>'
+       '<h3>Time for a little intermission.</h3><p class="tx">Try a burp, then offer the other&nbsp;side.</p>'
+       + burps + '<p class="tx">He doesn’t have to take&nbsp;both.</p>',
        'And how do you know he’s done?'),
   step(3, 'Full', 'Hello, milk-drunk baby.',
-       pic_full + '<p class="tx">He may let go, turn away or close his mouth. His whole little body might&nbsp;relax.</p>'
-       f'<div class="cd bl"><b>Dozing off already?</b><span>Sleepy doesn’t always mean full. If he’s barely been drinking, try waking him with a diaper&nbsp;change.</span><a class="lk7">Is he getting enough?{CH}</a></div>'
+       pic_full + '<p class="tx">He may let go or turn&nbsp;away.</p>'
+       f'<div class="cd bl"><b>Dozing off already?</b><span>Sleepy doesn’t always mean full. A diaper change can wake him for&nbsp;more.</span><a class="lk7">Is he getting enough?{CH}</a></div>'
        f'<div class="cd gr"><b class="ih">{CHECK}That’s a feed!</b><span>Next time, start with the breast you offered second (or didn’t&nbsp;use).</span></div>'),
 ]
 pills = '<div class="jp">' + ''.join(f'<span>{n}</span>' for n in ['Hungry', 'Latch', 'Drinking', 'Full']) + '</div>'
