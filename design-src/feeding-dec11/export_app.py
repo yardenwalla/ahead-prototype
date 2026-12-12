@@ -2,6 +2,12 @@
 Both states stay stacked in the pink card (so it keeps one height); the file for state i shows state i."""
 import re
 from pathlib import Path
+def inset_markers(t, pad=14):
+    # Dec 12 (Yarden): dots, pump marks and bottles sat on the bar's rounded ends. Keep them inside the bar.
+    def fix(m):
+        x = float(m.group(2))
+        return f'{m.group(1)}left:calc({pad}px + (100% - {2*pad}px) * {x/100:.4f})'
+    return re.sub(r'(<(?:u|span class="bm")[^>]*?style="[^"]*?)left: ?([\d.]+)%', fix, t)
 D=Path(__file__).parent; OUT=D.parent/'feeding-dec5'
 for src,name in [('dayp_v4.html','dayp2'),('dayn_v5.html','dayn2'),('dayf_v7.html','exday2')]:
     s=(D/src).read_text()
@@ -22,5 +28,6 @@ for src,name in [('dayp_v4.html','dayp2'),('dayn_v5.html','dayn2'),('dayf_v7.htm
           f'<div class="sw3"><button{" class=\"on\"" if i==0 else ""}>These first weeks</button><button{" class=\"on\"" if i==1 else ""}>As he grows</button></div>',t)
         t=t.replace('<div class="st0">',f'<div class="st0{" off" if i==1 else ""}">').replace('<div class="st1 off">',f'<div class="st1{" off" if i==0 else ""}">')
         assert t.count('class="sw3"')==1
+        t=inset_markers(t)
         (OUT/f'{name}_{i}.html').write_text(t)
         print(name,i,len(t))
