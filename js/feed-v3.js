@@ -76,6 +76,7 @@
       '<span>They can spot what’s holding your supply back.</span>'],
     ['supmf', () => pumpOnly(), 'Softer breasts and shorter feeds.', 'A smaller session now and then.'],
     // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
+    ['hub3_nb', () => pumpOnly(), '<b>Nursing hurts</b>', '<b>Pumping hurts</b>'],
     ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
     // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
     ['hub3', () => days() >= 91, 'A fever of 100.4°F or higher', 'A fever of 101°F or higher'],
