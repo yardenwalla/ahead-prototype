@@ -48,9 +48,10 @@ CSS = '''<style>
 .mtp .i svg{width:21px;height:21px;fill:none;stroke:#8f3f66;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mtp b{display:block;font-size:17px;line-height:1.3;color:#2f2430}
 .mtp span{display:block;font-size:14.5px;line-height:1.45;color:#6d6570;margin-top:4px}
-.mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
-.mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc .lk,.mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
+.sc .lk svg,.mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ms .cof{margin-top:16px}
+.sc .lk{margin:16px 0 -6px}
 .sc p.why{margin:-4px 0 14px}
 .fx3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:stretch;gap:4px}
 .fx3 div{background:#f6e9ee;border-radius:16px;padding:12px 4px 10px;text-align:center;font-size:14px;line-height:1.25;color:#8f3f66;font-weight:600;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -112,8 +113,8 @@ def page(stage, how, here):
     elif stage == 1:
         top = pink(1, 'Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. Extra milk and swelling can feel surprisingly heavy.', here)
         if n:
-            card = f'<div class="sc"><h2>Too full for him to latch?</h2><p class="why">Very full breasts can flatten your nipple, so it’s harder for him to get a deep mouthful.</p>{SOFT}</div>'
-            t = tip('A little relief goes a long way.', 'A cold pack between feeds eases swelling. No need to pump to empty.', 'How to hand-express', 'handdeck')
+            card = f'<div class="sc"><h2>Too full for him to latch?</h2><p class="why">Very full breasts can flatten your nipple, so it’s harder for him to get a deep mouthful.</p>{SOFT}<div class="lk" data-go="handdeck">How to hand-express{chev}</div></div>'
+            t = tip('A little relief goes a long way.', 'A cold pack between feeds eases swelling. No need to pump to empty.')
         else:
             card = ('<div class="sc"><h2>Flange feeling tight?</h2><div class="ph1"><img src="../../assets/feeding_new/fl-sizes.png" alt=""></div>'
                     '<p>Swelling can change your size for a few days. With a good fit, more suction isn’t better.</p></div>')
