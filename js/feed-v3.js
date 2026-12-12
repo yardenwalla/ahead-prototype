@@ -79,6 +79,7 @@
     ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
     // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
     ['hub3', () => days() >= 91, 'A fever of 100.4°F or higher', 'A fever of 101°F or higher'],
+    ...['gas_n', 'gas_b'].flatMap(k => [[k, () => days() >= 91 && days() < 183, 'a 100.4°F fever', 'a 101°F fever'], [k, () => days() >= 183, 'a 100.4°F fever', 'a 103°F fever']]),
     // QA Dec 7, Yarden's picks: B microwave why, G nights why, H pumping line, I midnight snack (not nursing), J growth spurts; A as rows with icons
     /*A*/ ["cg_bm", () => true, "<p><b>Follow {p} lead, not the line on the bottle.</b> Pauses are fine. When {s’s} done, {s’s} done.</p>", "<div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t1)\"><svg viewbox=\"0 0 24 24\"><path d=\"M9.5 7v10M14.5 7v10\"></path></svg></span><div><b>Follow {p} lead, not the line on the bottle.</b><span>Give {o} breaks. When {s’s} done, {s’s} done.</span></div></div><div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t5)\"><svg viewbox=\"0 0 24 24\"><path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"></path></svg></span><div><b>Hold {o} close for every feed.</b><span>Never prop {p} bottle. Let {o} drink at {p} own pace.</span></div></div>"],
     /*A*/ ["cg_fm", () => true, "<p><b>Follow {p} lead, not the line on the bottle.</b> Pauses are fine. When {s’s} done, {s’s} done.</p>", "<div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t1)\"><svg viewbox=\"0 0 24 24\"><path d=\"M9.5 7v10M14.5 7v10\"></path></svg></span><div><b>Follow {p} lead, not the line on the bottle.</b><span>Give {o} breaks. When {s’s} done, {s’s} done.</span></div></div><div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t5)\"><svg viewbox=\"0 0 24 24\"><path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"></path></svg></span><div><b>Hold {o} close for every feed.</b><span>Never prop {p} bottle. Let {o} drink at {p} own pace.</span></div></div>"],
@@ -139,8 +140,8 @@
   const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
-    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: () => nurse() ? 'cluster' : 'cluster_b', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
-    pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', clog: 'clog',
+    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: () => nurse() ? 'cluster' : 'cluster_b', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: () => nurse() ? 'gas_n' : 'gas_b', allergy: 'tq5',
+    pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : ('pa_' + (nurse() ? 'n' : 'b') + (pick.pull || 0)), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     nipples: 'nip', flnurse: 'fl_nurse', nholds: 'nholds', flbottle: 'fl_bottle',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
