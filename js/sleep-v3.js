@@ -11,13 +11,20 @@
   const open = r => openPage(r.startsWith('stage:') ? 'chg:Sleep:s:' + r.slice(6) : 'chg:' + r);
   window.SV3 = {
     unesc,
-    page(view) {
+    page(view, cur, afterTop) {
       const p = PAGES[view] || PAGES[0], tpl = (window.SV3_TPL || {})[p] || '';
       // Switches, pickers and the header animation start once the page is in the document.
       setTimeout(() => { if (document.querySelector('#main .sv3-' + p)) { try { window.SZ[p] = window.SV3_INIT[p](); } catch (e) { console.error('sleep-v3', p, e); } } }, 0);
-      return `<div class="sv3 sv3-${p}">${tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<')}</div>`;
+      let html = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<');
+      // A due safety step (from hub.js) goes right under the top card.
+      if (afterTop) { const end = firstEnd(html); html = end > 0 ? html.slice(0, end) + afterTop + html.slice(end) : afterTop + html; }
+      return `<div class="sv3 sv3-${p}">${html}</div>`;
     }
   };
+  // Where the first top-level element of the template ends (a small tag walk, so it works without a DOM).
+  const VOID = /^(img|br|hr|input|meta|link|source|wbr|col|area)$/i;
+  const firstEnd = html => { let d = 0; const re = /<(\/?)([a-zA-Z][\w-]*)[^>]*?(\/?)>/g; let m;
+    while ((m = re.exec(html))) { if (m[1]) d--; else if (!m[3] && !VOID.test(m[2])) d++; if (d === 0) return re.lastIndex; } return -1; };
   const routeFor = el => {
     if (el.dataset.go) return el.dataset.go;
     const p = (el.closest('.sv3').className.match(/sv3-(\w+)/) || [])[1], t = el.textContent.replace(/\s+/g, ' ').trim();
