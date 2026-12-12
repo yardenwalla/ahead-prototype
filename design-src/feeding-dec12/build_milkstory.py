@@ -51,6 +51,9 @@ CSS = '''<style>
 .mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
 .mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ms .cof{margin-top:16px}
+.fx3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:center;gap:4px}
+.fx3 div{background:#f6e9ee;border-radius:16px;padding:12px 4px 10px;text-align:center;font-size:14px;line-height:1.25;color:#8f3f66;font-weight:600;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.fx3>svg{width:22px;height:14px;fill:none;stroke:#a35a7c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ms .call{margin-top:16px}
 .ph1 img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;display:block}
 </style>'''
@@ -89,6 +92,12 @@ MSG = (f'<div class="msg"><div>{dp()}Milk removed</div><svg viewBox="0 0 46 14">
        f'<div><span style="display:flex;justify-content:center;gap:2px">{dp().replace("<svg", "<svg style=margin:0")}{dp().replace("<svg", "<svg style=margin:0")}</span>More milk made</div></div>')
 NE = ('<div class="ne"><div style="background:#fdeef2"><svg viewBox="0 0 24 24"><path d="M12 3.5s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/></svg><b>Feeling full</b></div>'
       '<i>≠</i><div style="background:#e7effc"><svg viewBox="0 0 24 24"><path d="M3.5 16.5l5-5 4 3.5 7-7.5M14.5 7.5h5v5"/></svg><b>Making enough</b></div></div>')
+
+def ic(path): return f'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8f3f66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{path}</svg>'
+ARW = '<svg viewBox="0 0 22 14"><path d="M2 7h16M13 2l5 5-5 5"/></svg>'
+SOFT = ('<div class="fx3"><div>' + ic('<path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-14 0c0-4.9 7-12.5 7-12.5z" fill="#e7c3d3"/>') + 'Very full</div>' + ARW +
+        '<div>' + ic('<path d="M8 6.5s3 3.4 3 5.5a3 3 0 0 1-6 0c0-2.1 3-5.5 3-5.5zM17 11s2.2 2.5 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.5 2.2-4 2.2-4z"/>') + 'Express a little</div>' + ARW +
+        '<div>' + ic('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>') + 'Easier to latch</div></div>')
 PH2 = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cheek.jpg" alt=""><figcaption>Soft like your cheek</figcaption></figure>'
        '<figure><img src="../../assets/feeding_new/ms-forehead.jpg" alt=""><figcaption>Firm like your forehead</figcaption></figure></div>')
 
@@ -96,14 +105,14 @@ def page(stage, how, here):
     n = how == 'n'
     if stage == 0:
         top = pink(0, 'Colostrum', 'Liquid gold. Literally.', 'Your first milk is thick and golden. And yes, it really does come in tiny amounts.', here)
-        card = f'<div class="sc"><h2>A few drops go a long way.</h2><div class="ph1"><img src="../../assets/feeding_new/ms-colostrum.jpg" alt=""></div><div class="cap">Small amounts. Concentrated nutrition.</div><p>Those first little feeds also tell your body to start making more milk.</p></div>'
+        card = f'<div class="sc"><h2>A few drops go a long way.</h2><div class="ph1"><img src="../../assets/feeding_new/ms-spoon.jpg" alt=""></div><div class="cap">Small amounts. Concentrated nutrition.</div><p>Those first little feeds also tell your body to start making more milk.</p></div>'
         t = tip('Pumps can miss the good stuff.', 'Colostrum is so thick and sticky that it can be easier to collect by hand.', 'How to hand-express', 'handdeck')
         help_ = call('Very sleepy and not waking to feed? Call his pediatrician.')
     elif stage == 1:
         top = pink(1, 'Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. Extra milk and swelling can feel surprisingly heavy.', here)
         if n:
-            card = f'<div class="sc"><h2>Too full to latch?</h2>{PH2}<p>When you’re very full, the area around your nipple can get firm and hard for him to grip.</p></div>'
-            t = tip('A little relief goes a long way.', 'Express just a little before feeds to soften up. A cold pack helps in between.', 'How to hand-express', 'handdeck')
+            card = f'<div class="sc"><h2>Too full to latch?</h2>{SOFT}<p>The area around your nipple gets firm, so softening it first helps him grip.</p></div>'
+            t = tip('A little relief goes a long way.', 'A cold pack between feeds eases swelling. No need to pump to empty.', 'How to hand-express', 'handdeck')
         else:
             card = ('<div class="sc"><h2>Flange feeling tight?</h2><div class="ph1"><img src="../../assets/feeding_new/fl-sizes.png" alt=""></div>'
                     '<p>Swelling can change your size for a few days. With a good fit, more suction isn’t better.</p></div>')
