@@ -41,7 +41,7 @@ BOTTLE = lambda ang, c: (f'<svg viewBox="0 0 120 70"><g transform="rotate({ang} 
 hungry = step(1, 'Catch him before the cry.', 'He’ll usually give you a little heads-up that he’s ready to&nbsp;eat.',
     tiles([('assets/feeding_new/hungry-root.png', 'Searching', ''), ('assets/feeding/cue-2.jpg', 'Sucking hands', ''), ('assets/feeding/cue-1.jpg', 'Smacking lips', '')])
     + '<div class="inner"><b>Already crying?</b><span>Hold him close to calm him a little. Feeding is easier once he’s&nbsp;settled.</span></div>', 'hero')
-burp = lambda sub, extra: (f'<div class="inter"><div class="ey">A little intermission</div><h2>Time for a burp?</h2><p class="sb">{sub}</p>'
+burp = lambda sub, extra: (f'<div class="inter stp"><div class="ey">A little intermission</div><h2>Time for a burp?</h2><p class="sb">{sub}</p>'
     + tiles([('assets/feeding/nb-burp.jpg', 'Shoulder', ''), ('assets/feeding/burp-sitting.jpg', 'Sitting up', ''), ('assets/feeding/burp-tummy.jpg', 'Tummy down', '')], cls='big')
     + '<p class="nt cen">Support his head, then gently pat his&nbsp;back.</p>'
     + '<div class="okc"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg><span>No burp after a few minutes? That’s&nbsp;okay.</span></div>' + extra + '</div>')
@@ -150,17 +150,21 @@ CSS = ('<style>'
  '.tl.tall img{aspect-ratio:4/5;border-radius:14px}'
  '.fist{font-size:13.5px;color:#6c6875;margin:12px 0 0;text-align:center}'
  '.tm+.lk8{margin-top:14px}'
+ '.jp{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:#f7f2ec;padding:8px 0;margin:12px 0 0}'
+ '.jp span{flex:1;text-align:center;padding:8px 0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ebe3dd;font-size:13px;font-weight:600;color:#5d5560;cursor:pointer;white-space:nowrap}'
+ '.jp span.on{background:#8f2f5a;color:#fff;box-shadow:none}'
  '.soft{background:#f5f6fb;border-radius:16px;padding:12px;margin:14px 0 0}'
  '.wide{position:relative}.ptag{position:absolute;background:rgba(255,255,255,.94);border-radius:99px;padding:5px 10px 5px 8px;font-size:12.5px;font-weight:650;color:#2e2a38;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.10)}'
  '.ptag i{width:7px;height:7px;border-radius:50%;background:#8f2f5a;box-shadow:0 0 0 2.5px #f6d0de}'
  '</style>')
 TOP = '<div class="k">A feed, start to finish</div><h1>He’s hungry. Now what?</h1><p class="lead">Let’s go through a feed&nbsp;together.</p>'
-def page(name, parts, top=TOP):
-    out = HEAD.replace('</head>', CSS + '</head>', 1) + f'<section class="wph w3">{top}{"".join(parts)}</section></div></body></html>'
+def pills(*labels): return '<div class="jp">' + ''.join(f'<span{" class=\"on\"" if i == 0 else ""}>{l}</span>' for i, l in enumerate(labels)) + '</div>'
+def page(name, parts, top=TOP, jp=''):
+    out = HEAD.replace('</head>', CSS + '</head>', 1) + f'<section class="wph w3">{top}{jp}{"".join(parts)}</section></div></body></html>'
     open(name, 'w').write(out); print('ok', name, len(out))
-page('walk_nurse.html', NURSE)
-page('walk_bottle_f.html', bottle(False))
-page('walk_bottle_bm.html', bottle(True))
+page('walk_nurse.html', NURSE, jp=pills('Hungry', 'Comfy', 'Latch', 'Rhythm', 'Burp', 'Full'))
+page('walk_bottle_f.html', bottle(False), jp=pills('Hungry', 'Comfy', 'Lead', 'Rhythm', 'Burp', 'Full'))
+page('walk_bottle_bm.html', bottle(True), jp=pills('Hungry', 'Comfy', 'Lead', 'Rhythm', 'Burp', 'Full'))
 HOLDS = [('hold-cradle2', 'Cradle', 'His head rests in the bend of your&nbsp;arm.'),
          ('hold-crosscradle', 'Cross-cradle', 'Your other hand guides his head. Handy while&nbsp;learning.'),
          ('hold-laidback2', 'Laid-back', 'Lean back and let him lie tummy-down on&nbsp;you.'),

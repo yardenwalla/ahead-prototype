@@ -435,8 +435,8 @@ SUBPAGES = [
     # Dec 11 (Yarden's mock): a feed, start to finish as one scrolling page with a numbered rail (design-src/feeding-dec5/build_feed2.py).
     # Dec 11 evening (Yarden's two full-page mocks): a feed, start to finish, rebuilt (design-src/feeding-dec5/build_feed3.py).
     subpage('walk_nurse', 'walk_nurse.html', {'Other nursing positions': 'nholds', 'See a good latch up close': 'latchdeck', 'How long should a feed take?': 'flnurse', 'Feeding not going smoothly?': 'challenges'},
-        marks=[('.stp', {'data-step': '{i}'})]),
-    *[subpage(n, n + '.html', {'How long should a bottle take?': 'flbottle', 'Feeding not going smoothly?': 'challenges'}, marks=[('.stp', {'data-step': '{i}'})]) for n in ('walk_bottle_f', 'walk_bottle_bm')],
+        marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]),
+    *[subpage(n, n + '.html', {'How long should a bottle take?': 'flbottle', 'Feeding not going smoothly?': 'challenges'}, marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]) for n in ('walk_bottle_f', 'walk_bottle_bm')],
     subpage('nholds', 'nholds.html'),
     subpage('deck_feed2', 'deck_feed2.html', {'See a good latch up close': 'latchdeck', 'Still not quite right?': 'challenges',
         'How long should a feed take?': 'flnurse', 'Is he getting enough?': 'enough'},
