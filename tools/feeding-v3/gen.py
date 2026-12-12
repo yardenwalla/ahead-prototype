@@ -427,21 +427,19 @@ SUBPAGES = [
     # Cluster feeding and waking to feed, Dec 11 (design-src/feeding-dec11/build_cw.py from Yarden's mocks); bottle families get cluster_b
     subpage('cluster', 'cluster2.html', marks=[('.lkr', {'data-go': 'enough'})]), subpage('cluster_b', 'cluster2_b.html', marks=[('.lkr', {'data-go': 'enough'})]),
     subpage('wake', 'wake2.html'),
-    subpage('hub3_nb', 'hub3_nb.html', {
-        'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
-        'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
-        'Need to top up with formula?': 'topup', 'Feeding hurts': 'hurts', 'Clogged duct?': 'clog',
-        'Worried about your supply?': 'enough', 'Making too much milk?': 'toomuch'},
-        only={'Won’t take a bottle': 'nurse', 'Need to top up with formula?': 'breastonly', 'Feeding hurts': 'breast',
-              'Clogged duct?': 'breast', 'Worried about your supply?': 'breast', 'Making too much milk?': 'breast'},
-        # QA Dec 6: "if they: Is very hard to wake" didn't read for they; trouble breathing is a 911 call (AAP).
-        fixes={'before': [('Get help right away if he:', 'Get help right away if you see:'),
-                          ('Is very hard to wake, or too sleepy to feed', 'Very hard to wake, or too sleepy to feed'),
-                          ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
-                          ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
+    # Dec 12 (Yarden): regrouped by what the parent notices; her copy. 'Feeds seem to take forever' has no page of its own yet (Getting enough for now).
+    subpage('hub3_nb', 'hub3_nb2.html', {
+        'Pulling away or refusing': 'pullaway', 'Falling asleep mid-feed': 'wake', 'Feeds seem to take forever': 'enough', 'Won’t take a bottle': 'bottlerefuse',
+        'Not gaining enough weight': 'weight', 'Spitting up': 'spitup', 'Squirming, grunting or arching': 'gas', 'His poop looks different': 'poop',
+        'Could it be a milk allergy?': 'allergy', 'Nursing hurts': 'hurts', 'A tender lump in your breast': 'clog',
+        'Worried about your milk supply': 'enough', 'Making more milk than he needs': 'toomuch'},
+        only={'Won’t take a bottle': 'nurse'}, marks=[('.sec.you', {'data-only': 'breast'})]),
     subpage('spitup', 'spitup.html', {'Fussy or arching at feeds, too?': 'gas'}, fixes={'before': [('Worth a call.', 'Call his doctor.')]}),
     # Dec 9 (Yarden): Gassy or fussy became Gas or reflux (silent reflux too); arching and fast flow link through.
     subpage('tq0', 'tq0.html', {'Keep him upright after feeds.': 'spitup'}),
+    # Gas or reflux and pulling away (newborn), Dec 11 (design-src/feeding-dec11/build_gp.py from Yarden's mocks)
+    subpage('gas2_n', 'gas3_n.html', marks=[('.tr .lkr', {'data-go': 'latchdeck'})]), subpage('gas2_b', 'gas3_b.html', marks=[('.tr .lkr', {'data-go': 'nipples'})]),
+    *[subpage(f'pull2_{f}_{i}', f'pull3_{f}_{i}.html', marks=[('.lkr2', {'data-go': 'gas'}), ('.sgo', {'data-tab': 'pull:{i}'})]) for f in 'nb' for i in range(3)],
     subpage('tq1', 'tq1.html', {'Gulping, coughing or clicking?': 'toomuch', 'Arching and pulling off?': 'gas'}),
     subpage('tq1_b', 'tq1_b.html', {'Gulping, coughing or clicking?': 'nipples', 'Arching and pulling off?': 'gas'}, fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
     # Dec 9: which bottle, which nipple, and how to tell flow from shape (Mass General, Nationwide Children's, Pados 2016/2019).
