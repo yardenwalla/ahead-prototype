@@ -80,7 +80,7 @@ FOOT = ('<p class="nf5">Ages are typical. Every baby moves at their own pace.</p
 
 def glance(sub, tiles, note):
     t = ''.join(f'<div><small>{l}</small><b>{a}</b></div>' for l, a, b in tiles)
-    return (f'<div class="c5"><div class="hd5"><div><b>What sleep looks like now</b></div>{CV}</div>'
+    return (f'<div class="c5"><div class="hd5"><div><b>What sleep looks like now</b></div></div>'
             f'<div class="gs">{t}</div>' + (f'<p class="gn">{note}</p>' if note else '') + '</div>')
 
 def hub(sub, title='Not every night goes to plan.'):
@@ -474,7 +474,7 @@ tw = ("""<style>
  f'<div class="c5"><div class="cgy"><img src="../../assets/sleep/standing.jpg" style="object-position:50% 30%"><div><b>Apparently,<br>the crib is a gym.</b><span>Sometimes it’s not the timing at all. He’s just practicing his new moves.</span></div></div>'
  + hub('When goodnight gets a little harder.', 'Don’t go!') + '</div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Those new moves mean a lower mattress.</b><span>Lower it before he can sit up, and all the way down before he can stand.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Lowering his crib mattress {CV}</div></div>'
- f'<div class="nx5"><div><small>Next · often 12–18 months</small><b>One nap</b><span>More time for morning outings together.</span></div>{CV}</div>'
+ f'<div class="nx5"><div><small>Next · often 12–18 months</small><b>One nap</b><span>More time for morning outings together.</span></div></div>'
  + FOOT +
  '<script>'
  f'const TW={json.dumps(TW)},TWH={json.dumps(TW_HDR)};'
