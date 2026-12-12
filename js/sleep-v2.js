@@ -96,6 +96,18 @@
       vis('Wakings in one night', 'Normal now', tally('One waking', [['Newborn weeks', 4, 'Several a night', 2], ['Around 6 months', 2, 'Fewer, for many', 1]], [0, 5]))
       + rows('When {s} stirs', [['', 'Pause first', 'Grunts and whimpers are normal. Give it 1–2 minutes.'], ['', 'Then help if needed', 'Feed, change or settle, in low light.'], ['', 'Check {s}’s not too warm', 'A sweaty neck means too warm.']], true)
       + note('Hungry, or just stirring?', 'If {s} settles in a minute or two without a feed, it wasn’t hunger.')),
+    // Dec 12 (Sleep stage pages): Newborn's "A little trick for a gentler landing". Ohmura, Kuroda et al., Current Biology 2022:
+    // carrying while walking for about 5 minutes calms crying; sitting holding the sleeping baby 5–8 minutes more before laying down
+    // makes waking at the transfer less likely.
+    'd:transfer': () => page('Night sleep', 'Asleep in your arms. Wide awake in the bassinet?', 'A few extra minutes before you lay {o} down can help {o} stay asleep.',
+      vis('A gentler landing', 'About 15 minutes', photos([['../sleep_new/nb-close-b.jpg', 'Walk with {o}', 'About 5 minutes'], ['../sleep_new/sl-close.jpg', 'Sit together', '5–8 minutes more'], ['../sleep_new/sl-bottom.jpg', 'Lay {o} down', 'Gently, on {p} back']]))
+      + note('Why it works', 'Walking calms {o}, and a few more minutes in your arms lets {o} settle into deeper sleep before the move.')
+      + note('Getting sleepy holding {o}?', 'Put {o} in {p} crib, on {p} back. Never sleep with {o} on a sofa or armchair.', 'crib', 'is-safe') + foot('Some nights it still won’t work. That’s okay.')),
+    // Dec 12 (Three naps "Two hours and counting?"). Mayo Clinic: let babies nap as long as they want unless they have trouble
+    // falling asleep at night. The ~2½ hours awake before bed matches the Three naps catnap card (CHOC wake windows).
+    'd:napwake': () => page('Naps', 'Two hours and counting?', 'A long nap is fine. It’s okay to wake {o} if long naps make bedtime hard.',
+      rows('Should you wake {o}?', [['moon', 'Bedtime going smoothly?', 'Let {o} sleep. There’s no need to wake {o}.'], ['clock', 'Bedtime getting harder?', 'Wake {o} gently from the last nap of the day.']])
+      + note('Leave time before bed.', 'Around 2½ hours awake before bedtime gives {o} a chance to get sleepy again.', 'clock') + foot('Every baby moves at {p} own pace.')),
     'd:props': () => page('Night sleep', 'Only falls asleep on you?', 'That’s common now. Let {o} drift off on you, then move {o} to {p} crib.',
       vis('Step back, a few nights each', 'Go slowly', photos([['sleepy.jpg', 'Hold until sleepy', 'Drowsy or asleep'], ['down.jpg', 'Into the crib', 'Hand on {p} chest'], ['chair-1.jpg', 'Sit nearby', 'Then farther away']]))
       + rows('Two ways to lay {o} down', [['moon', 'Drowsy, then down', 'Easier over time: {s} {learn|learns} to finish falling asleep.'], ['heart', 'Deep asleep, then down', 'Wait for limp arms and slow breathing.']])
@@ -126,8 +138,8 @@
       vis('Wakings in one night', 'A few weeks', tally('One waking', [['Before', 2, 'Your usual nights'], ['During', 6, 'More wakings'], ['A few weeks later', 2, 'Back to usual']], [null, 3, 5.5]))
       + rows('What helps', [['clock', 'Wait a minute or two', 'Many cries settle on their own.'], ['moon', 'Dark and quiet', 'Keep visits brief.'], ['heart', 'A feed if hungry', 'Comfort the way you always do.']])
       + note('No need to sleep train.', 'Keep doing what works, and it passes.') + foot('Ages are typical. Every baby moves at {p} own pace.')),
-    'd:settle4': () => page('Bedtime', 'Try putting {o} down drowsy, once a day', 'From around 4 months, many babies can start practicing falling asleep on their own.',
-      vis('Practice, once a day', 'Often at bedtime', photos([['book.jpg', 'Your usual steps', 'Same order as always'], ['down.jpg', 'Down sleepy', 'But awake, on {p} back'], ['crib.jpg', 'Give {o} a moment', 'If {s’s} calm, give {o} a chance to settle. If {s’s} upset, help {o}.']]))
+    'd:settle4': () => page('Bedtime', 'Try putting {o} down drowsy at bedtime', 'From around 4 months, many babies can start practicing falling asleep on their own.',
+      vis('Practice at bedtime', 'When you can', photos([['book.jpg', 'Your usual steps', 'Same order as always'], ['down.jpg', 'Down sleepy', 'But awake, on {p} back'], ['crib.jpg', 'Give {o} a moment', 'If {s’s} calm, give {o} a chance to settle. If {s’s} upset, help {o}.']]))
       + note('It’s practice, not a test.', 'Helping {o} fall asleep, with a feed, rocking or a cuddle, is still okay.') + foot('Every baby moves at {p} own pace.')),
     'd:naphelp:fight': () => page('Naps', 'Fighting a nap?', 'You can’t make a baby sleep. Aim for rest: a fair try, a short break, then try again.',
       vis('A fair try, then a break', '', photos([['nap.jpg', 'Try 20–30 min', 'In a dark, calm room'], ['sleepy.jpg', 'Take a break', 'Up for a cuddle'], ['back.jpg', 'Try again', 'Or wait for the next nap']]))

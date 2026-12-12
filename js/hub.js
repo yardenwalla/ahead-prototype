@@ -694,7 +694,7 @@
   const nightCard = (key, isNow = true) => { const head = F(isNow && C().live() ? 'Sleep at a glance' : isNow ? 'Naps and sleep at this age' : 'Naps and sleep at this stage'); const ex = key === 'clock' || key === 'daynight' ? '' : `<button class="hub-card-cta" onclick="${go('chg:Sleep:d:day:' + SLEEP_KEYS.indexOf(key))}">${F('Example day')} ›</button>`; return `<section class="hub-card hub-glance is-static"><span class="hub-card-head"><b>${head}</b>${ex}</span><div class="hub-tiles">${sleepGlance(key).map(t => t[0] === 'Longest stretch' ? `<button class="hub-tile hub-tile-go" onclick="${go('chg:Sleep:d:stretch')}" aria-label="${F('Longest stretch')}: ${F(t[1])}. ${F('How long {s} can sleep at night')}"><small>${F(t[0])}</small><b>${F(t[1])} <i aria-hidden="true">›</i></b><span>${F(t[2])}</span></button>` : `<div><small>${F(t[0])}</small><b>${F(t[1])}</b><span>${F(t[2])}</span></div>`).join('')}</div>${key === 'rhythm' && isNow && C().live() && m() >= 5 && m() < 8 ? '' : `<span class="hub-card-note" id="sleep-night-note"><b>${F('At night')}</b> ${F(NIGHT[key])}</span>`}</section>`; };
   const swaddleRow = (r = row) => swaddleDue() ? r({ icon: 'sack', cat: 'Sleep', title: rolled() ? 'Stop swaddling now' : 'Stop swaddling at the first try to roll', sub: rolled() ? (answers.rollDirection === 'Trying to roll' ? 'Now that Maya’s trying to roll, use a sleep sack' : 'Now that Maya’s rolling, use a sleep sack') : 'Switch to a sleep sack that leaves the arms free', chipText: 'Safety step', chipTone: 'is-red', onclick: go('chg:Sleep:d:swaddleoff') }) : null;
   const mattressRow = (r = row) => mattressLowestDue() ? r({ icon: 'shield', cat: 'Sleep', title: 'Set the crib mattress to its lowest', sub: answers.pullUp === 'Yes' ? 'Now that Maya pulls up, use the lowest setting' : 'Before {s} {pull|pulls} up, use the lowest setting', chipText: 'Safety step', chipTone: 'is-red', onclick: go('chg:Sleep:d:mattress') })
-    : mattressDue() ? r({ icon: 'shield', cat: 'Sleep', title: 'Lower the crib mattress', sub: answers.sit === 'Yes' || answers.pullUp === 'Yes' || answers.crawl === 'Yes' ? (answers.pullUp === 'Yes' ? 'Now that Maya pulls up' : answers.crawl === 'Yes' ? 'Now that Maya crawls' : 'Now that Maya sits') + ', set it to the lowest setting' : 'Lower it before {s} can sit, and lowest before {s} pulls up', chipText: 'Safety step', chipTone: 'is-red', onclick: go('chg:Sleep:d:mattress') }) : null;
+    : mattressDue() ? r({ icon: 'shield', cat: 'Sleep', title: 'Lower the crib mattress', sub: answers.sit === 'Yes' || answers.pullUp === 'Yes' || answers.crawl === 'Yes' ? (answers.pullUp === 'Yes' ? 'Now that Maya pulls up, set it to the lowest setting' : (answers.crawl === 'Yes' ? 'Now that Maya crawls' : 'Now that Maya sits') + ', it’s time to lower it') : 'Lower it before {s} can sit, and lowest before {s} pulls up', chipText: 'Safety step', chipTone: 'is-red', onclick: go('chg:Sleep:d:mattress') }) : null;
   // One fixed name for the sleep-training page, whatever was picked inside it, so the row always says what's behind it.
   const teethCopy = () => answers.hasTooth === 'Yes' || m() >= 7 ? 'Now with brushing teeth after the last feed' : 'A few steps, the same every night';
   // How sleep changes across the four stages, one row per big change, cells spanning the stages they cover.
@@ -744,7 +744,7 @@
   // A typical age for each stage, so a stage tapped on the timeline reads the way it would for a baby in it.
   const SLEEP_REP_AGE = { clock: 0.5, daynight: 2, rhythm: 6, two: 10 };
   // Opened from a previewed stage? Then that stage's typical age; otherwise the baby's own.
-  const sleepViewAge = () => { const from = (typeof historyStack !== 'undefined' && historyStack[historyStack.length - 1]) || ''; const mm = /^chg:Sleep:s:(\d)$/.exec(from); if (!mm) return null; const v = +mm[1]; return v === C().CFG.Sleep.stage(m()) ? null : SLEEP_REP_AGE[SLEEP_KEYS[v]] ?? null; };
+  const sleepViewAge = () => { const from = (typeof historyStack !== 'undefined' && historyStack[historyStack.length - 1]) || ''; const mm = /^chg:Sleep:s:(\d)$/.exec(from); if (!mm) return null; const v = +mm[1]; return v === C().CFG.Sleep.stage(m()) ? null : [0.5, 2, 4, 6, 10][v] ?? null; };
   function sleepFour(key, now, view) {
     const cat = 'Sleep', age = now ? m() : SLEEP_REP_AGE[key];
     const cr = (label, o) => row({ cat, ...o }).replace('<span class="hub-row-copy">', `<span class="hub-row-copy"><small class="hub-row-eyebrow">${F(label)}</small>`);
@@ -823,7 +823,7 @@
     const G = [
       [['moon', 'Sleep, step by step', 'Spot the yawn, soothe, then down', 'Sleepy cues, and how to soothe', 'chg:Sleep:d:steps0'], ['sun', 'Days and nights', 'Bright days and dim nights set {p} clock', 'Helping {o} tell day from night', 'chg:Sleep:d:daynight'], ['sack', 'Swaddling', 'Swaddle snug at the arms, loose at the hips', 'How to swaddle, and when to stop', 'chg:Sleep:d:swaddle']],
       [['book', 'Bedtime', 'A short bedtime routine, the same every night', 'Four calm steps, 15–20 minutes', 'chg:Sleep:d:routine'], ['moon', 'The longer stretch', '{P} longest night sleep grows over months', 'From 2–4 hours to 10–12 by a year', 'chg:Sleep:d:stretch'], ['clock', 'Naps', 'Short, frequent naps are normal now', 'Arms, carrier and stroller naps all count', 'chg:Sleep:d:napsearly']],
-      [['moon', 'Waking again', 'Waking more is the 4-month sleep regression', 'Why it happens, and how to respond', 'chg:Sleep:d:regress'], ['heart', 'Falling asleep', 'Try putting {o} down drowsy, once a day', 'How to practice, if you want to', 'chg:Sleep:d:settle4'], ['clock', 'Naps', 'Naps start to settle into set times', 'How to find {p} nap times', 'chg:Sleep:d:predictable']],
+      [['moon', 'Waking again', 'Waking more is the 4-month sleep regression', 'Why it happens, and how to respond', 'chg:Sleep:d:regress'], ['heart', 'Falling asleep', 'Try putting {o} down drowsy at bedtime', 'How to practice, if you want to', 'chg:Sleep:d:settle4'], ['clock', 'Naps', 'Naps start to settle into set times', 'How to find {p} nap times', 'chg:Sleep:d:predictable']],
       [['crib', 'Where {s} sleeps', 'Share a room until at least 6 months', 'And setting up the room', 'chg:Sleep:d:where'], ['book', 'Sleep training', 'Sleep training is a choice, not a must', 'When to start, and the methods', 'chg:Sleep:settle'], ['book', 'Bedtime', 'A short bedtime routine, the same every night', 'Four calm steps in the same order', 'chg:Sleep:d:routine']],
       [answers.twoNaps === 'Yes' ? ['moon', 'The longer stretch', '{P} longest night sleep grows over months', 'What to expect by {p} first birthday', 'chg:Sleep:d:stretch'] : ['clock', 'Two naps', 'Three naps become two', 'Signs, and how to switch', 'chg:Sleep:d:catnap'], ['moon', 'Night feeds', 'Night feeds drop as days get fuller', 'When to drop one, and how', 'chg:Sleep:d:nightfeeds'], ['book', 'Bedtime', 'Move bedtime earlier, to 7–8 pm', 'Once naps settle', 'chg:Sleep:d:earlybed']],
       [['moon', 'Night waking', 'Night waking often comes back for a while', 'New skills, teeth, and missing you', 'chg:Sleep:d:nightwake'], ['heart', 'Bedtime goodbyes', 'Keep bedtime goodbyes short and the same', 'Separation, and bedtime protests', 'chg:Sleep:d:goodbye']]][st];
@@ -854,6 +854,11 @@
     let h = '';
     let B = browseLinks(cat, view, cur);
     // Browsing another sleep stage: label it, same as Feeding.
+    if (window.SV3 && window.SV3_TPL) {   // Dec 12: the five new Sleep stage pages (js/sleep-v3.js)
+      if (!now && C().live()) h += `<div class="hub-preview"><span>${view > cur ? 'Preview' : 'Looking back'} · ${F(STAGE_TABLE.Sleep.stages[view]?.age || '')}</span><button onclick="openPage('topic:Sleep')">${F('Back to where Maya is now')}</button></div>`;
+      // Yarden, Dec 12: the pages stay exactly as designed. Safety lives in each page's heads up; due steps show on Home.
+      return frame(cat, view, cur, h + window.SV3.page(view, cur));
+    }
     if (!now && C().live()) h += `<div class="hub-preview"><span>${view > cur ? 'Preview' : 'Looking back'} · ${F(STAGE_TABLE.Sleep.stages[view]?.age || '')}</span><button onclick="openPage('topic:Sleep')">${F('Back to where Maya is now')}</button></div>`;
     if (key === 'clock') {
       const n = safeDone(), all = SLEEP_TASKS;
@@ -878,7 +883,7 @@
   /* ---------- sleep detail screens ---------- */
   function sleepDetail(id, arg) {
     if (id === 'soothe') return soothePage();
-    const va = sleepViewAge(), cat = 'Sleep', age = va ?? m(), stage = (id === 'day' || id === 'naps') && /^[0-3]$/.test(String(arg ?? '')) ? +arg : C().CFG.Sleep.stage(age), C0 = C().DATA.Sleep.CH[stage], key = SLEEP_KEYS[stage];
+    const va = sleepViewAge(), cat = 'Sleep', age = va ?? m(), stage = (id === 'day' || id === 'naps') && /^[0-3]$/.test(String(arg ?? '')) ? +arg : window.sleepLegacy(C().CFG.Sleep.stage(age)), C0 = C().DATA.Sleep.CH[stage], key = SLEEP_KEYS[stage];
     // Nov 16 pilot: these Sleep pages are data on the shared templates (expect, howto, check, option).
     {
       const mo = age, sep = key === 'two' || mo >= 8 || answers.twoNaps === 'Yes';
@@ -983,7 +988,7 @@
           why: 'Newborns can sleep through hunger, so regular feeds come first. Most babies are back to birth weight by about 2 weeks.',
           normal: () => hubStageStrip({ title: '', items: [['bottle', 'You wake {o}', 'Every 3–4 hours, until birth weight'], ['moon', '{S} {wake|wakes} you', 'When hungry, after that']], nowIndex: va == null && days < 14 ? 0 : -1, cat, caption: 'Until back to birth weight, wake baby to feed every 3 to 4 hours. After that, baby wakes you when hungry.' }),
           do: 'Once your pediatrician says {s’s} back to birth weight, let {o} sleep and feed {o} when {s} {wake|wakes}.' }; },
-        settle4: () => ({ type: 'howto', label: 'Falling asleep', art: 'moon', title: 'Try putting {o} down drowsy, once a day',
+        settle4: () => ({ type: 'howto', label: 'Falling asleep', art: 'moon', title: 'Try putting {o} down drowsy at bedtime',
           why: 'From about 4 months, many babies can learn to fall asleep without being fed or rocked all the way.',
           steps: [['moon', 'Your usual steps', 'Often at bedtime'], ['crib', 'Down drowsy but awake', 'On {p} back'], ['clock', 'Fussing? Wait a minute first', 'Before going in'], ['heart', 'Still upset? Help {o}', 'And try again another day']],
           stepsNotes: [['', 'It’s practice, not a test', 'Feeding or rocking to sleep is still fine']] }),
@@ -1083,7 +1088,7 @@
         sw0: () => page('Swaddling', 'Swaddle snug at the arms, loose at the hips', [['swaddle', 'Swaddle', 'Newborn weeks'], ['roll', 'First try to roll', 'Stop that day'], ['sack', 'Sleep sack', 'Arms free']], 0,
           [[D, 'Wrap snugly around the arms and chest, with room for two fingers. Leave the hips and legs loose, so they can bend up and out.'], [K, 'Stop at the first try to roll, often around 2–4 months. Then a sleep sack, arms free.'], [Y, 'A swaddle can calm the startle reflex. Too tight at the hips can harm them, and once rolling starts, arms need to be free.']],
           tip('Keep it cool', 'Light layers under the swaddle, and nothing on {p} head.'), 'sack'),
-        settle4: () => page('Falling asleep', 'Try putting {o} down drowsy, once a day', null, -1,
+        settle4: () => page('Falling asleep', 'Try putting {o} down drowsy at bedtime', null, -1,
           [[W, 'From about 4 months, many babies can start learning to fall asleep without being fed or rocked all the way.'], [D, 'Once a day, often at bedtime, lay {o} down drowsy but awake after your usual steps. Fusses? Wait a minute or two before going in. If {s} needs you, help {o}, and try again another day.'], [Y, 'It’s practice, not a test. Feeding or rocking to sleep is still fine.']],
           more('Sleep training, if you choose it', "openPage('chg:Sleep:settle')"), 'heart'),
         goodbye: () => page('Bedtime goodbyes', 'Keep bedtime goodbyes short and the same', null, -1,
@@ -1438,7 +1443,7 @@
     if (cat === 'Feeding' && screen === 'allergy') return feedingDetail('allergens');
     if ((cat === 'Feeding' || cat === 'Sleep') && screen === 'help') return helpPage(cat);
     if (cat === 'Sleep' && screen === 'settle') return settlePage();
-    if (cat === 'Sleep' && screen === 's') { const cur = C().CFG.Sleep.stage(m()), v = Number(a); return sleepSummary(Number.isInteger(v) && C().DATA.Sleep.CH[v] ? v : cur, cur); }
+    if (cat === 'Sleep' && screen === 's') { const cur = C().CFG.Sleep.stage(m()), v = Number(a); return sleepSummary(Number.isInteger(v) && STAGE_TABLE.Sleep.stages[v] ? v : cur, cur); }
     if (cat === 'Sleep' && screen === 'd') return sleepDetail(a, b);
     if (cat === 'Sleep' && screen === 'safe') return sleepDetail('safe');
     if (cat === 'Sleep' && screen === 'e') return sleepDetail(Number(a) === 0 ? 'regress' : 'nightwake');

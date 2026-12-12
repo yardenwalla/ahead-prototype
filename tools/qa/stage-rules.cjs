@@ -43,7 +43,7 @@ for (let age = 0; age <= 12; age++) for (const cat of Object.keys(ROUTES)) {
 }
 
 // Change sticks, shows the same in Baby's details, and Undo puts it back.
-for (const [cat, age, i, label] of [['Sleep', 7, 3, 'Two naps'], ['Sleep', 10, 2, 'Three naps'], ['Sleep', 5, 1, 'Longer nights'], ['Feeding', 7, 3, 'First foods'], ['Feeding', 9, 2, 'Ready for solids'],
+for (const [cat, age, i, label] of [['Sleep', 7, 4, 'Two naps'], ['Sleep', 10, 3, 'Three naps'], ['Sleep', 5, 1, 'Longer nights'], ['Feeding', 7, 3, 'First foods'], ['Feeding', 9, 2, 'Ready for solids'],
   ['Feeding', 7, 1, 'Milk feeds'], ['Safety', 2, 2, 'Crawling'], ['Safety', 10, 1, 'Rolling']]) {
   const a = family(age); a.run(`openPage('topic:${cat}')`);
   const before = nowName(a);
@@ -60,12 +60,13 @@ for (const [cat, age, i, label] of [['Sleep', 7, 3, 'Two naps'], ['Sleep', 10, 2
 
 // Rule 1 and Rule 2: age guesses; the parent's answer wins and holds.
 {
-  // Nov 12: Sleep follows clear age windows — Longer nights to 5 months, Three naps 5–7, Two naps from 7.
-  let a = family(4); a.run("openPage('topic:Sleep')"); check(nowName(a) === 'Longer nights', 'Sleep at 4 months is Longer nights');
+  // Dec 12: five Sleep stages on sourced ages — Longer nights to 3½ months, Sleep matures to 5, Three naps to 8, then Two naps.
+  let a = family(3); a.run("openPage('topic:Sleep')"); check(nowName(a) === 'Longer nights', 'Sleep at 3 months is Longer nights');
+  a = family(4); a.run("openPage('topic:Sleep')"); check(nowName(a) === 'Sleep matures', 'Sleep at 4 months is Sleep matures');
   a = family(6); a.run("openPage('topic:Sleep')"); check(nowName(a) === 'Three naps', 'Sleep at 6 months is Three naps');
   a = family(8); a.run("openPage('topic:Sleep')"); check(nowName(a) === 'Two naps', 'Sleep at 8 months is Two naps, without asking');
   a = family(6, { twoNaps: 'Yes' }); a.run("openPage('topic:Sleep')"); check(nowName(a) === 'Two naps', 'A parent’s “two naps” wins before 7 months');
-  a = family(8); a.run("openPage('chg:Sleep:s:2');hubChangeStage('Sleep', 2);navigate('categories');openPage('topic:Sleep')"); check(nowName(a) === 'Three naps', 'Still on three naps after 7 months: picking it holds');
+  a = family(8); a.run("openPage('chg:Sleep:s:3');hubChangeStage('Sleep', 3);navigate('categories');openPage('topic:Sleep')"); check(nowName(a) === 'Three naps', 'Still on three naps after 8 months: picking it holds');
   a = family(6); a.run("openPage('topic:Feeding')"); check(nowName(a) === 'Ready for solids', 'Feeding with no solids answer waits on Ready for solids');
   a = family(8); a.run("openPage('topic:Feeding')"); check(['First foods', 'Meals'].includes(nowName(a)) && /Not started solids yet\?/.test(a.html()), 'From 7 months with no answer (87% have started), Feeding shows solids for the age and says so');
   a = family(10); a.run("openPage('topic:Feeding')"); check(['First foods', 'Meals'].includes(nowName(a)) && /Not started solids yet\?/.test(a.html()), 'At 10 months with no answer, Feeding shows solids for the age');
