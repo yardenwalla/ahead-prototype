@@ -146,7 +146,7 @@ def body_p(stage):
     else:
         card = f'<div class="sc"><h2>It’s the bigger picture that counts.</h2>{BOTTLES}<p>Mornings often bring more. One small session doesn’t mean your supply is dropping.</p></div>'
         t = tip('Sisters, not twins.', 'One side often makes more milk than the other. They don’t need to match.', 'Worried about your supply?', 'supply')
-        h = ''
+        h = call('Fewer wet diapers or slower weight gain? Call his pediatrician.')
     return card, t, h
 
 PINK_P = {
@@ -160,7 +160,7 @@ def page(stage, how, here):
     if stage == 0:
         top = pink(0, 'Colostrum', 'Liquid gold. Literally.', 'Your first milk is thick and golden. And yes, it really does come in tiny amounts.', here)
         card = f'<div class="sc"><h2>A few drops go a long way.</h2><div class="ph1"><img src="../../assets/feeding_new/ms-spoon.jpg" alt=""></div><div class="cap">Small amounts. Concentrated nutrition.</div><p>Those first little feeds also tell your body to start making more milk.</p></div>'
-        t = tip('Pumps can miss the good stuff.', 'Colostrum is so thick and sticky that it can be easier to collect by hand.', 'How to hand-express', 'handdeck')
+        t = tip('Get a pro to watch a feed.', 'Before you leave the hospital, ask for a lactation consultant.')
         help_ = call('Very sleepy and not waking to feed? Call his pediatrician.')
     elif stage == 1:
         top = pink(1, 'Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. Extra milk and swelling can feel surprisingly heavy.', here)
@@ -184,7 +184,7 @@ def page(stage, how, here):
                    'Softer breasts, fewer leaks? Your supply may just be settling in, not disappearing.', here)
         card = f'<div class="sc"><h2>Softer doesn’t mean empty.</h2>{NE}<p>Your breasts keep making milk, even when they don’t feel particularly full.</p></div>'
         t = tip('There’s a better way to tell.', 'His wet diapers and weight gain tell you much more than how full you feel.', 'Signs he’s getting enough', 'enough')
-        help_ = ''
+        help_ = call('Fewer wet diapers or slower weight gain? Call his pediatrician.')
     if not n:
         card, t, help_ = body_p(stage)
         if stage in PINK_P:
