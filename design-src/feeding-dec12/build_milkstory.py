@@ -95,32 +95,32 @@ PH2 = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cheek.jpg
 def page(stage, how, here):
     n = how == 'n'
     if stage == 0:
-        top = pink(0, 'Colostrum', 'Liquid gold. Literally.', 'Your first milk is thick, golden and packed with goodness. And yes, it really does come in tiny amounts.', here)
-        card = f'<div class="sc"><h2>A few drops go a long way.</h2>{SPOON}<div class="cap">Small amounts. Concentrated nutrition.</div><p>Those first little feeds also tell your body to start making more milk.</p></div>'
+        top = pink(0, 'Colostrum', 'Liquid gold. Literally.', 'Your first milk is thick and golden. And yes, it really does come in tiny amounts.', here)
+        card = f'<div class="sc"><h2>A few drops go a long way.</h2><div class="ph1"><img src="../../assets/feeding_new/ms-colostrum.jpg" alt=""></div><div class="cap">Small amounts. Concentrated nutrition.</div><p>Those first little feeds also tell your body to start making more milk.</p></div>'
         t = tip('Pumps can miss the good stuff.', 'Colostrum is so thick and sticky that it can be easier to collect by hand.', 'How to hand-express', 'handdeck')
         help_ = call('Very sleepy and not waking to feed? Call his pediatrician.')
     elif stage == 1:
-        top = pink(1, 'Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. More milk, extra blood flow and swelling can make your breasts feel surprisingly heavy.', here)
+        top = pink(1, 'Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. Extra milk and swelling can feel surprisingly heavy.', here)
         if n:
-            card = f'<div class="sc"><h2>More milk, trickier latch.</h2>{PH2}<p>When you’re really full, the area around your nipple can become too firm for him to latch onto easily.</p></div>'
-            t = tip('A little relief goes a long way.', 'Express a little before a feed to soften things up. Try a cold pack between feeds. No need to pump extra milk just to empty your breasts.', 'How to hand-express', 'handdeck')
+            card = f'<div class="sc"><h2>Too full to latch?</h2>{PH2}<p>When you’re very full, the area around your nipple can get firm and hard for him to grip.</p></div>'
+            t = tip('A little relief goes a long way.', 'Express just a little before feeds to soften up. A cold pack helps in between.', 'How to hand-express', 'handdeck')
         else:
-            card = ('<div class="sc"><h2>More milk, snugger fit.</h2><div class="ph1"><img src="../../assets/feeding_new/fl-sizes.png" alt=""></div>'
-                    '<div class="cap">Swelling can change your size</div><p>Pinching or rubbing? Check your fit. With a good fit, more suction isn’t better.</p></div>')
-            t = tip('A little relief goes a long way.', 'Try a cold pack between sessions. Keep pumping as often as he eats, but no need to pump extra just to empty.', 'Find your flange size', 'size')
+            card = ('<div class="sc"><h2>Flange feeling tight?</h2><div class="ph1"><img src="../../assets/feeding_new/fl-sizes.png" alt=""></div>'
+                    '<p>Swelling can change your size for a few days. With a good fit, more suction isn’t better.</p></div>')
+            t = tip('A little relief goes a long way.', 'Pump as often as he eats, not extra. A cold pack helps in between.', 'Find your flange size', 'size')
         help_ = call('Breasts not fuller by day 5, or a fever? Call your care team.')
     elif stage == 2:
         top = pink(2, 'Mature milk', 'Made to order.', 'Your body is learning how much milk he needs. And he’s the one placing the orders.', here)
         card = (f'<div class="sc"><h2>Every {"feed" if n else "pump"} is a little message.</h2>{MSG}<div class="cap">Supply meets demand</div>'
-                f'<p>Removing milk regularly tells your body to keep making it. That’s why frequent {"feeds" if n else "pumps"} matter so much right now.</p></div>')
-        t = (tip('Someone else can feed him, too.', 'If a bottle replaces a nursing session, try pumping around that time to keep the message going.', 'Getting started with pumping', 'pumpdeck') if n else
+                f"<p>Regular {'feeds tell' if n else 'pumps tell'} your body to keep making milk. That’s why they matter so much now.</p></div>")
+        t = (tip('Someone else can feed him, too.', 'If he has a bottle instead, pump around then to keep the message going.', 'Getting started with pumping', 'pumpdeck') if n else
              tip('Nights still count.', 'Pumping overnight helps protect your supply in these early weeks.', 'When can I drop the night pump?', 'nights'))
         help_ = call(('Pain all feed long' if n else 'Pumping hurts') + ', or a hot, painful breast with fever? Call your care team.')
     else:
         top = pink(3, 'Regulating supply', 'Where did that fullness go?',
-                   ('Softer breasts, fewer leaks, quicker feeds.' if n else 'Softer breasts, fewer leaks.') + ' It can feel like your milk is disappearing, but your supply may simply be settling in.', here)
+                   'Softer breasts, fewer leaks? Your supply may just be settling in, not disappearing.', here)
         card = f'<div class="sc"><h2>Softer doesn’t mean empty.</h2>{NE}<p>Your breasts keep making milk, even when they don’t feel particularly full.</p></div>'
-        t = tip('There’s a better way to tell.', 'His wet diapers and weight gain tell you much more about how much he’s getting than how full your breasts feel.', 'Signs he’s getting enough', 'enough')
+        t = tip('There’s a better way to tell.', 'His wet diapers and weight gain tell you much more than how full you feel.', 'Signs he’s getting enough', 'enough')
         help_ = ''
     return (HEAD.replace('</head>', CSS + '</head>', 1) +
             f'<body><section class="wph ms" id="M"><div class="k">The first 12 weeks</div><h1>Your milk has a story, too.</h1><p class="lead">And it’s a pretty clever one.</p>'
