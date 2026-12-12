@@ -30,7 +30,7 @@ EXTRA='''<style>
 .alarm .soon .i svg{width:16px;height:16px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hu{background:#fcecdf!important}
 .sg4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 2px}
-.sg4 div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fdf0f4;border-radius:16px;padding:12px 10px}
+.sg4 div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#fdf0f4;border-radius:16px;padding:12px 10px}
 .sg4 .i{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .sg4 .i svg{width:20px;height:20px;fill:none;stroke:#8f2f5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sg4 b{font-size:14px;line-height:1.2;color:#2f2430;font-weight:700}.gtk{display:block;background:#fff6e2;border-radius:20px;padding:14px 16px;margin-top:16px}.gtk small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e}.gtk b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.gtk span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.4}
@@ -67,7 +67,7 @@ def wake():
 <p class="cnt">Count from the start of the feed.</p>\n<div class="soon"><span class="i">{icon(I['drop'])}</span><span><b>Hungry before then?</b> Feed him sooner.</span></div></div>'''
     off=card('<h2 style="margin-bottom:2px">When can I turn off the alarm?</h2><div class="rows3">'+r3('scale','--t1','Back to birth weight and gaining?','Ask his pediatrician if you can let him wake on his own.')+r3('heart','--t2','Born early or gaining slowly?','He may need waking for longer.')+'</div>')
     tiles=w[w.index('<div class="tiles3"'):w.index('</div>',w.index('<div class="tiles3"'))+6]
-    snooze=f'<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:12px">'+H2('Still snoozing when it’s time to eat?','Try waking him gently.')+f'</div>{tiles}</div>'
+    snooze=f'<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:12px">'+H2('Still snoozing at feed time?','Try waking him gently.')+f'</div>{tiles}</div>'
     trick='<div class="gtk"><small>A LITTLE TRICK</small><b>Keep nights boring.</b><span>Dim lights, quiet voices. After feeding, back to his own flat, firm sleep space, on his back.</span></div>'
     call=f'<div class="call" style="margin-top:16px">{phone}<div><b>When to get help</b><span>Unusually hard to wake or too sleepy to feed? Get urgent medical care. Can’t wake him? Call 911.</span></div></div>'
     body=f'''<body><section class="wph" id="W">

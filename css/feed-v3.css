@@ -384,7 +384,7 @@
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-lkr svg{width:16px;height:16px;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-hu{background:#fcecdf!important}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 2px}
-#main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4 div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fdf0f4;border-radius:16px;padding:12px 10px}
+#main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4 div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:#fdf0f4;border-radius:16px;padding:12px 10px}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4 .x-i{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4 .x-i svg{width:20px;height:20px;fill:none;stroke:#8f2f5a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4 b{font-size:14px;line-height:1.2;color:#2f2430;font-weight:700}
