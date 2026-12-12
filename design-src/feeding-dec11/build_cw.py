@@ -52,7 +52,7 @@ def cluster(bottle):
     sg='<div class="sg4">'+''.join(f'<div><span class="i">{icon(I[k])}</span><b>{l}</b></div>' for k,l in [('drop','Swallowing milk'),('diaper','Wet diapers'),('trend','Steady growth')])+'</div>'
     head=H2('But is he getting enough?','Frequent feeds don’t mean something’s wrong. These signs tell you he’s doing well.') if bottle else H2('But am I making enough?','Frequent feeds alone don’t mean low supply. Nursing more often helps your body make more milk.')
     enough=card(head+sg+f'<div class="lkr">How to tell he’s getting enough{chev}</div>')
-    krows='<div class="rows3">'+r3('heart','--t2','A little break?','If he’s finished, hand him over for a cuddle or a diaper change.')+(r3('bottle','--t1','Bottle feeding?','Offer milk at his pace. No need to finish the bottle.') if bottle else '')+'</div>'
+    krows='<div class="rows3">'+r3('heart','--t2','A little break','If he’s finished, hand him over for a cuddle or a diaper change.')+(r3('bottle','--t1','Smaller bottles, more often','Let him drink at his pace. No need to finish the bottle.') if bottle else '')+'</div>'
     keep=card(H2('So I just keep feeding him?','Yes, if he’s showing hunger cues. Let him stop when he’s full.')+'<div style="height:4px"></div>'+krows)
     hu='<div class="hu"><svg class="spark" viewBox="0 0 28 28"><path d="M8 4l3 6M16 3v7M22 8l-5 4"/></svg><small>A LITTLE HEADS UP</small><b>Will every evening be like this?</b><span>These stretches often come and go, usually for a few evenings. A growth spurt can bring them back.</span></div>'
     call=f'<div class="call">{phone}<div><b>When to get help</b><span>Feeding nonstop all day, fewer wet diapers or poor weight gain? Call his pediatrician.</span></div></div>'
@@ -67,7 +67,7 @@ def wake():
 <p class="cnt">Count from the start of the feed.</p>\n<div class="soon"><span class="i">{icon(I['drop'])}</span><span><b>Hungry before then?</b> Feed him sooner.</span></div></div>'''
     off=card('<h2 style="margin-bottom:2px">When can I turn off the alarm?</h2><div class="rows3">'+r3('scale','--t1','Back to birth weight and gaining?','Ask his pediatrician if you can let him wake on his own.')+r3('heart','--t2','Born early or gaining slowly?','He may need waking for longer.')+'</div>')
     tiles=w[w.index('<div class="tiles3"'):w.index('</div>',w.index('<div class="tiles3"'))+6]
-    snooze=f'<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:12px">'+H2('Still snoozing when it’s time to eat?','Try waking him gently.')+f'</div>{tiles}<div class="mi" style="padding-top:0;padding-bottom:12px"><div class="lkr" style="margin-top:0">Falls asleep mid-feed?{chev}</div></div></div>'
+    snooze=f'<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:12px">'+H2('Still snoozing when it’s time to eat?','Try waking him gently.')+f'</div>{tiles}</div>'
     trick='<div class="gtk"><small>A LITTLE TRICK</small><b>Keep nights boring.</b><span>Dim lights, quiet voices. After feeding, back to his own flat, firm sleep space, on his back.</span></div>'
     call=f'<div class="call" style="margin-top:16px">{phone}<div><b>When to get help</b><span>Unusually hard to wake or too sleepy to feed? Get urgent medical care. Can’t wake him? Call 911.</span></div></div>'
     body=f'''<body><section class="wph" id="W">

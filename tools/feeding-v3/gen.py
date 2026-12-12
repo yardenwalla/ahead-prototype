@@ -424,7 +424,7 @@ SUBPAGES = [
     *[subpage(f'dayp_{i}', f'dayp2_{i}.html', marks=[('.lkr', {'data-go': 'amount'}), ('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     # Cluster feeding and waking to feed, Dec 11 (design-src/feeding-dec11/build_cw.py from Yarden's mocks); bottle families get cluster_b
     subpage('cluster', 'cluster2.html', marks=[('.lkr', {'data-go': 'enough'})]), subpage('cluster_b', 'cluster2_b.html', marks=[('.lkr', {'data-go': 'enough'})]),
-    subpage('wake', 'wake2.html', marks=[('.lkr', {'data-go': 'feeddeck'})]),
+    subpage('wake', 'wake2.html'),
     subpage('hub3_nb', 'hub3_nb.html', {
         'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',

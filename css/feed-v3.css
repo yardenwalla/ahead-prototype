@@ -270,8 +270,8 @@
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-cl .x-rowt .x-tlab{margin:0;background:rgba(255,255,255,.75);border-radius:20px;padding:7px 10px;font-size:13px}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-cl .x-rowt .x-track{margin:0}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-cl .x-thats.x-band b{font-size:17px}
-#main :is(.fv3-cluster,.fv3-cluster_b,.fv3-wake) .x-lkr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:10px;padding:12px 0 2px;font-size:15px;font-weight:700;color:#8f2f5a}
-#main :is(.fv3-cluster,.fv3-cluster_b,.fv3-wake) .x-lkr svg{width:16px;height:16px;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#main :is(.fv3-cluster,.fv3-cluster_b) .x-lkr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:10px;padding:12px 0 2px;font-size:15px;font-weight:700;color:#8f2f5a}
+#main :is(.fv3-cluster,.fv3-cluster_b) .x-lkr svg{width:16px;height:16px;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-hu{background:#fcecdf!important}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 2px}
 #main :is(.fv3-cluster,.fv3-cluster_b) .x-sg4 div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fdf0f4;border-radius:16px;padding:12px 10px}
