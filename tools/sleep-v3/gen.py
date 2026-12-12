@@ -213,6 +213,7 @@ def main():
             '#main .sv3 h1,#main .sv3 h2,#main .sv3 h3,#main .sv3 p,#main .sv3 small,#main .sv3 span,#main .sv3 a,#main .sv3 button{font-family:inherit;letter-spacing:normal;line-height:inherit;text-transform:none}',
             '#main .sv3 h1,#main .sv3 h2,#main .sv3 h3,#main .sv3 b{font-weight:700}#main .sv3 img{max-width:none}#main .sv3 a{text-decoration:none}',
             '#main :where(.sv3) svg{width:auto;height:auto}',
+            '#main .sv3 button{text-align:center}',   # the app left-aligns buttons; switch labels sit in the middle
             '#main .sv3 [data-go],#main .sv3 [data-link]{cursor:pointer}',
             '#main .sv3 [data-go]:focus-visible,#main .sv3 [data-link]:focus-visible{outline:2px solid #3d5a86;outline-offset:2px}']
     out_css = head + css + [f'@keyframes {n}{{{b}}}' for n, b in kfs.items()] + ['@media (prefers-reduced-motion:reduce){#main .sv3 *{animation:none!important;transition:none!important}}']
