@@ -41,15 +41,11 @@ CSS='''<style>
 .ans .rw{align-items:center;padding:7px 0}.ans .rw+.rw{border-top:0}
 .ans .rw img{flex:none;width:58px;height:58px;border-radius:12px;object-fit:cover}
 .ans .pfoot{font-size:13.5px;color:#6d5a62;margin:8px 0 0;line-height:1.4}
-.scene{position:relative;border-radius:20px;overflow:hidden;height:250px;margin-top:2px}
-.scene>img{width:100%;height:100%;object-fit:cover;display:block}
-.scene:after{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(40,20,30,.35));pointer-events:none}
-.dots{position:absolute;left:6px;right:6px;bottom:12px;display:flex;align-items:center;justify-content:space-between;z-index:1}
-.dots>i{flex:none;width:8px;height:8px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg);opacity:.9}
-.opt{flex:none;width:82px;height:82px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(40,20,30,.15)}
-.opt svg{width:19px;height:19px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
-.opt b{display:block;font-size:13.5px;line-height:1.15;color:#2f2430}.opt span{display:block;font-size:12px;line-height:1.2;color:#6d5a62;margin-top:1px}
-.opt.on{background:#8f2f5a}.opt.on svg{stroke:#fff}.opt.on b,.opt.on span{color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.55);border-radius:16px;padding:4px;margin-top:4px}
+.seg .opt{border-radius:12px;padding:10px 2px;text-align:center;font-size:14px;font-weight:600;color:#6d4a5a;cursor:pointer;white-space:nowrap}
+.seg .opt.on{background:#fff;color:#2f2430;box-shadow:0 1px 3px rgba(60,30,45,.12)}
+.two em{display:block;font-style:normal;font-size:13px;line-height:1.35;color:#8f2f5a;margin-top:8px;padding-top:8px;border-top:1px solid #f1e3e8}
+.pr .ph2i{width:88px;height:64px;border-radius:12px;object-fit:cover;flex:none}
 .gtop .ans{margin-top:12px}
 </style>'''
 A='assets/'
@@ -79,12 +75,12 @@ def pr2(img,t,l,link='',cls=''):
     lk=f'<a class="lk">{link} ›</a>' if link else ''
     return f'<div class="pr">{im}<div><b>{t}</b><span>{l}</span>{lk}</div></div>'
 def gas(nurse):
-    top=f'''<div class="gtop"><h2>What’s going on in there?</h2><div class="two"><div>{GAS}<b>Gas</b><span>Air bubbles stuck inside his tummy.</span></div><div>{REF}<b>Reflux</b><span>Milk coming back up from his tummy.</span></div></div>
-<div class="band"><b>Not always easy to tell apart.</b><span>Both can leave him squirmy and fussy around feeds. Reflux doesn’t always mean spit-up.</span></div></div>'''
-    comfy='<div class="wc"><h2>Let’s get him more comfortable.</h2>'+pr2('feeding/burp-sitting.jpg','Fussing mid-feed?','Pause for a burp, then offer milk again with him more upright.')+pr2('feeding/burp-shoulder.jpg','Uncomfortable after eating?','Hold him upright against your chest for 20–30 minutes.')+pr2('feeding_new/gr-bicycle.jpg','Squirming between feeds?','Try gently bicycling his legs or massaging his tummy.')+pr2('feeding_new/dropper.png','Gas drops or gripe water?','There’s little evidence they help. Ask his pediatrician first.',cls='ph')+'</div>'
+    top=f'''<div class="gtop"><h2>What’s going on in there?</h2><div class="two"><div>{GAS}<b>Gas</b><span>Air bubbles stuck inside his tummy.</span><em>Often pulls his legs up, then feels better after a burp or toot.</em></div><div>{REF}<b>Reflux</b><span>Milk coming back up from his tummy.</span><em>May arch his back, cough or gag during or after feeds.</em></div></div>
+<div class="band"><b>Not always easy to tell apart.</b><span>Both can make him fussy around feeds. And reflux doesn’t always mean spit-up.</span></div></div>'''
+    comfy='<div class="wc"><h2>Let’s get him more comfortable.</h2>'+pr2('feeding/burp-sitting.jpg','Fussing mid-feed?','Pause for a burp, then offer milk again with him more upright.')+pr2('feeding/burp-shoulder.jpg','Uncomfortable after eating?','Hold him upright against your chest for 20–30 minutes.')+pr2('feeding_new/gr-bicycle.jpg','Squirming between feeds?','Try gently bicycling his legs or massaging his tummy.')+pr2('feeding_new/dropper.png','Gas drops or gripe water?','Popular remedies, little proof. Ask his pediatrician first.',cls='ph')+'</div>'
     ease='<div class="wc"><h2>A little easier next time.</h2>'+(pr2('feeding/latch-thumb.jpg','Less gulping, less air.','A deep latch helps him drink comfortably.','See a deep latch') if nurse else pr2('feeding_new/bottle-paced.png','Less gulping, less air.','Paced feeding and a slower nipple help him drink comfortably.','Nipples and bottles'))+f'<div class="sl">{ic(I["moon"])}<span>Even with reflux, put him to sleep on his back on a firm, flat surface.</span></div></div>'
     gk='<div class="gk2"><small>GOOD TO KNOW</small><b>Such a noisy little digester.</b><span>Gurgles, gas and grunting before a soft poop are all part of newborn digestion.</span></div>'
-    return page('Gas or reflux','Oh, that little tummy.','Squirmy during or after feeds? His little digestive system is still figuring things out.',top+comfy+ease+gk+call('Often in pain after feeds or not gaining weight? Call his pediatrician.','Forceful or green vomit, a swollen tummy or a fever of 100.4°F or higher? Get care now. Struggling to breathe? Call 911.'))
+    return page('Gas or reflux','Oh, that little tummy.','Squirmy during or after feeds? His digestive system is still figuring things out.',top+comfy+ease+gk+call('Often in pain after feeds? Call his pediatrician.','Projectile or green vomit, swollen belly or 100.4°F fever? Get care now. Trouble breathing? Call 911.'))
 (S/'gas2_n.html').write_text(gas(True)); (S/'gas2_b.html').write_text(gas(False))
 # ---------- PULLING AWAY ----------
 OPTS=[('feeding/cue-3.jpg','feeding/cue-3.jpg','Before he’s even started','Won’t latch.','Won’t take the bottle.'),
@@ -99,14 +95,11 @@ def ans(i,nurse):
     return ('Maybe he just needs a little intermission.','A trapped burp or a change in milk flow can interrupt a perfectly good feed.',
         R('feeding/nb-burp.jpg','Start with a burp','Hold him upright for a moment.')+(R('feeding/fh-newborn.jpg','Still frustrated?','If his swallowing slows, try gentle breast compressions.') if nurse else R('feeding_new/flow-right.png','Still frustrated?','Check that milk is flowing and the nipple isn’t blocked.')))
 def pull(nurse,sel):
-    seen=f'''<div class="wc"><h2>Does he still seem hungry?</h2><div class="ph2"><div><img src="{A}feeding/distracted.jpg" style="object-position:40% 40%"><b>Calm, turning away</b><span>He may be full or need a breather.</span></div><div><img src="{A}feeding_new/pa-upset.jpg"><b>Upset, looking for milk</b><span>Something may be making it hard to eat.</span></div></div></div>'''
-    CI=[('cry','Before','the '+('latch' if nurse else 'bottle')),('milk','Milk comes','he gulps'),('pause','Mid-feed','he fusses')]
-    G={'cry':'<circle cx="12" cy="12" r="8.5"/><path d="M9 16c1.6-1.4 4.4-1.4 6 0M9 10h.01M15 10h.01"/>','milk':'<path d="M12 3.5C9 8 7 10.8 7 14a5 5 0 0 0 10 0c0-3.2-2-6-5-10.5z"/>','pause':'<path d="M9 6v12M15 6v12"/>'}
-    dots='<i></i>'.join(f'<div class="opt{" on" if i==sel else ""}"><svg viewBox="0 0 24 24">{G[k]}</svg><b>{t}</b><span>{st}</span></div>' for i,(k,t,st) in enumerate(CI))
+    seen=f'''<div class="wc"><h2>Does he still seem hungry?</h2><div class="ph2"><div><img src="{A}feeding/distracted.jpg" style="object-position:40% 40%"><b>Calm, turning away</b><span>He may be full or need a breather.</span></div><div><img src="{A}feeding_new/pa-upset.jpg"><b>Upset, wants milk</b><span>Something may be making it hard to eat.</span></div></div></div>'''
+    seg=''.join(f'<span class="opt{" on" if i==sel else ""}">{t}</span>' for i,t in enumerate(['Before','At first','Mid-feed']))
     h,p,rows=ans(sel,nurse)
-    bg='feeding/cradle-real.jpg' if nurse else 'feeding/newborn-bottle.jpg'
-    picker=f'<div class="gtop"><h2>When does it all go sideways?</h2><p class="sub">Tap the moment it happens. It can tell you a lot.</p><div class="scene"><img src="{A}{bg}"><div class="dots">{dots}</div></div><div class="ans"><h3>{h}</h3><p class="anl">{p}</p>{rows}<p class="pfoot">Calmer and looking for milk again? Give it another go.</p></div></div>'
-    luck='<div class="wc"><h2>Still no luck?</h2><div class="rows">'+f'<div class="rw"><span class="ib" style="background:#e6f5ec">{ic(I["nose"])}</span><div><b>A little stuffy?</b><span>It’s hard to drink with a blocked nose. Try saline drops and gentle suction.</span></div></div><div class="rw"><span class="ib" style="background:#fff3dc">{ic(I["arch"])}</span><div><b>Arching or squirming?</b><span>His tummy might be bothering him.</span><a class="lk">Gas or reflux ›</a></div></div></div></div>'
+    picker=f'<div class="gtop"><h2>When does it all go sideways?</h2><p class="sub">What happens just before he pulls away can tell you a lot.</p><div class="seg">{seg}</div><div class="ans"><h3>{h}</h3><p class="anl">{p}</p>{rows}<p class="pfoot">Calmer and looking for milk again? Give it another go.</p></div></div>'
+    luck='<div class="wc"><h2>Still no luck?</h2>'+pr2('feeding_new/pa-stuffy.jpg','A little stuffy?','Saline drops and gentle suction help him breathe and drink.')+pr2('feeding_new/pa-arch.jpg','Arching or squirming?','It might be his tummy.','Gas or reflux')+'</div>'
     gk='<div class="gk2"><small>GOOD TO KNOW</small><b>You can both take a break.</b><span>If he’s getting upset, pause instead of pushing more milk. Offer again once he’s calm.</span></div>'
     return page('Pulling away or refusing','Hungry, but won’t eat?','He seems to want milk but keeps pulling away? Let’s see what’s getting in the way.',seen+picker+luck+gk+call('Every feed a struggle? Ask his care team to watch one.','Fewer wet diapers or too sleepy to eat? Get care now. Can’t wake him? Call 911.'))
 for sel in range(3):
