@@ -51,6 +51,14 @@ CSS = '''<style>
 .sc .lk,.mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
 .sc .lk svg,.mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ms .cof{margin-top:16px}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp2 div{border-radius:16px;padding:14px 6px 12px;text-align:center}
+.cmp2 svg{display:block;margin:0 auto 6px}
+.cmp2 b{display:block;font-size:15px;color:#8f3f66}
+.cmp2 span{display:block;font-size:14px;color:#6d6570;margin-top:3px}
+.bts{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;text-align:center}
+.bt svg{display:block;margin:0 auto}
+.bt small{display:block;font-size:12.5px;color:#6d6570;margin-top:6px}
 .sc .lk{margin:16px 0 -6px}
 .sc p.why{margin:-4px 0 14px}
 .fx3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:stretch;gap:4px}
@@ -103,6 +111,50 @@ SOFT = ('<div class="fx3"><div>' + ic('<path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-1
 PH2 = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cheek.jpg" alt=""><figcaption>Soft like your cheek</figcaption></figure>'
        '<figure><img src="../../assets/feeding_new/ms-forehead.jpg" alt=""><figcaption>Firm like your forehead</figcaption></figure></div>')
 
+
+def gauge(angle, col):
+    import math
+    a = math.radians(angle); x = 32 + 20*math.cos(a); y = 36 - 20*math.sin(a)
+    return (f'<svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke-linecap="round"><path d="M8 36a24 24 0 0 1 48 0" stroke="{col}" stroke-opacity=".45" stroke-width="7"/>'
+            f'<path d="M32 36L{x:.1f} {y:.1f}" stroke="{col}" stroke-width="3.2"/><circle cx="32" cy="36" r="4" fill="{col}"/></svg>')
+SUCK = ('<div class="cmp2"><div style="background:#f6e9ee">' + gauge(30, '#8f3f66') + '<b>All the way up</b><span>Not necessarily better</span></div>'
+        '<div style="background:#e7effc">' + gauge(90, '#3d6fb4') + '<b style="color:#2f5d9e">Comfortable</b><span>What works for you</span></div></div>')
+def bottle(fill, label):
+    h = 56*fill
+    return (f'<div class="bt"><svg width="48" height="80" viewBox="0 0 48 80" fill="none"><rect x="15" y="2" width="18" height="8" rx="2" stroke="#9a6a85" stroke-width="2"/>'
+            f'<path d="M15 10l-9 9v55a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V19l-9-9z" stroke="#9a6a85" stroke-width="2"/>'
+            f'<rect x="10" y="{74-h:.1f}" width="28" height="{h:.1f}" rx="2" fill="#e8c9d8"/>'
+            + ''.join(f'<path d="M36 {y}h6" stroke="#9a6a85" stroke-width="1.5"/>' for y in (30, 40, 50, 60)) +
+            f'</svg><small>{label}</small></div>')
+BOTTLES = '<div class="bts">' + ''.join(bottle(f, l) for f, l in [(.9,'Morning'),(.62,'Midday'),(.52,'Afternoon'),(.36,'Evening'),(.58,'Night')]) + '</div>'
+PH2P = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-pumpparts.jpg" alt=""><figcaption>Left in pump parts</figcaption></figure>'
+        '<figure><img src="../../assets/feeding_new/ms-byhand.jpg" alt=""><figcaption>Collected by hand</figcaption></figure></div>')
+
+def body_p(stage):
+    if stage == 0:
+        card = f'<div class="sc"><h2>Pumps can miss the good stuff.</h2>{PH2P}<p>Colostrum is so thick and sticky that precious drops can stay behind in pump parts.</p></div>'
+        t = tip('Your hands come in handy.', 'Hand-express into a small, clean cup. Those first drops are easier to catch.', 'How to hand-express', 'handdeck')
+        h = call('Very sleepy and not waking to feed? Call his pediatrician.')
+    elif stage == 1:
+        card = f'<div class="sc"><h2>More suction ≠ more milk.</h2>{SUCK}<p>It’s tempting to crank it up when you’re this full. But pumping shouldn’t hurt.</p></div>'
+        t = tip('Comfort makes a difference.', 'Check your flange fit, and try a cold pack between sessions for swelling.', 'Getting comfortable with your pump', 'hurts')
+        h = call('Breasts not fuller by day 5, or a fever? Call your care team.')
+    elif stage == 2:
+        card = f'<div class="sc"><h2>Every pump is a little message.</h2>{MSG}<p>Regular pumping keeps your body making milk. Long gaps send the opposite message.</p></div>'
+        t = tip('Night pumps count, too.', 'While you’re building your supply, pump as often as he drinks, overnight too.', 'Finding your pumping rhythm', 'day')
+        h = call('Pumping hurts, or a hot, painful breast with fever? Call your care team.')
+    else:
+        card = f'<div class="sc"><h2>It’s the bigger picture that counts.</h2>{BOTTLES}<div class="cap">An example, not a target</div><p>Mornings often bring more. One small session doesn’t mean your supply is dropping.</p></div>'
+        t = tip('Meet your favorite boob.', 'One side often makes more milk than the other. They don’t need to match.', 'Worried about your supply?', 'supply')
+        h = ''
+    return card, t, h
+
+PINK_P = {
+    1: ('Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. Extra milk and swelling can feel surprisingly heavy.'),
+    2: ('Mature milk', 'Made to order.', 'Your body is figuring out how much milk to make. Your pump helps send that message.'),
+    3: ('Regulating supply', 'Every pump looks different.', 'Softer breasts, fewer leaks, and output that changes from one session to the next.'),
+}
+
 def page(stage, how, here):
     n = how == 'n'
     if stage == 0:
@@ -133,6 +185,10 @@ def page(stage, how, here):
         card = f'<div class="sc"><h2>Softer doesn’t mean empty.</h2>{NE}<p>Your breasts keep making milk, even when they don’t feel particularly full.</p></div>'
         t = tip('There’s a better way to tell.', 'His wet diapers and weight gain tell you much more than how full you feel.', 'Signs he’s getting enough', 'enough')
         help_ = ''
+    if not n:
+        card, t, help_ = body_p(stage)
+        if stage in PINK_P:
+            top = pink(stage, *PINK_P[stage], here)
     return (HEAD.replace('</head>', CSS + '</head>', 1) +
             f'<body><section class="wph ms" id="M"><div class="k">The first 12 weeks</div><h1>Your milk has a story, too.</h1><p class="lead">And it’s a pretty clever one.</p>'
             f'{top}{card}{t}{COF}{help_}</section></body></html>')
