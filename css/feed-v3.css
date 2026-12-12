@@ -206,7 +206,7 @@
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tl figcaption{margin-top:7px;font-size:14px;line-height:1.3}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tl figcaption b{display:block;font-weight:650}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tl figcaption span{display:block;color:#6c6875;margin-top:2px}
-#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-inner{background:#fdf6f8;border-radius:14px;padding:12px 13px;margin-top:14px}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-inner{border-top:1px solid rgba(143,47,90,.16);padding:14px 0 0;margin-top:16px}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-inner b,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-os b{display:block;font-size:15.5px}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-inner span,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-os>div>span{display:block;font-size:14.5px;color:#5d5560;margin-top:3px;line-height:1.45}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-wide img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;display:block}
@@ -226,8 +226,8 @@
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-ok2 .x-r b{color:#a3344f}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-ok2 figcaption span{display:block;color:#6c6875}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-nt,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tx{font-size:14.5px;color:#5d5560;line-height:1.45;margin:10px 0 0}
-#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm{display:flex;gap:12px;background:#f5efe9;border-radius:16px;padding:14px}
-#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm .x-ico{background:#fff}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm{display:flex;gap:12px;padding:2px 0 0}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm .x-ico{background:#fdeee6}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm .x-tl1{font-size:14.5px}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm .x-big{font-size:24px;font-weight:700;color:#8f2f5a;margin:2px 0 4px}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm>div>span{display:block;font-size:14px;color:#5d5560;line-height:1.45}
@@ -256,7 +256,7 @@
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-hrow .x-c{color:#8f2f5a}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-sf{font-size:13px;color:#6c6875;line-height:1.45;margin:12px 0 0;padding-top:12px;border-top:1px solid #f0e8e4}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tl.x-big img{aspect-ratio:1/1;border-radius:14px}
-#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-okc{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13.5px;color:#6a5a3a;background:#fff8ea;border-radius:999px;padding:7px 12px;width:max-content;max-width:100%}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-okc{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13.5px;color:#6a5a3a}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-okc svg{width:14px;height:14px;fill:none;stroke:#a8702a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tl.x-tall img{aspect-ratio:4/5;border-radius:14px}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm+.x-lk8{margin-top:14px}
@@ -266,7 +266,14 @@
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-deck_feed2) .x-jp span.x-on{background:#8f2f5a;color:#fff;box-shadow:none}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) h1,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) h2,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-tl figcaption span,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-ok2 figcaption span{text-wrap:balance}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-sb,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-lead,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-tx,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-nt,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-inner span,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-os span,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-ir span,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-nx p,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-hrow span,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-sf,#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-nholds) .x-tm span{text-wrap:pretty}
-#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-soft{background:#f5f6fb;border-radius:16px;padding:12px;margin:14px 0 0}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-soft{margin:0}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-fin{text-align:center;padding:34px 10px 10px}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-fin span{width:52px;height:52px;border-radius:50%;background:#e6f2e9;display:grid;place-items:center;margin:0 auto 12px}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-fin span svg{width:26px;height:26px;fill:none;stroke:#3f7a54;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-fin h2{font-size:22px}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-fin p{font-size:15px;color:#5d5560;margin:6px 0 0}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-open{margin-top:16px}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-open img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;display:block}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-wide{position:relative}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-ptag{position:absolute;background:rgba(255,255,255,.94);border-radius:99px;padding:5px 10px 5px 8px;font-size:12.5px;font-weight:650;color:#2e2a38;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.10)}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-ptag i{width:7px;height:7px;border-radius:50%;background:#8f2f5a;box-shadow:0 0 0 2.5px #f6d0de}
@@ -1050,7 +1057,7 @@
 #main .fv3-rfshome .x-bw img{aspect-ratio:1.7!important}
 #main .fv3-rfshome .x-sg .x-tk{border-color:#fff!important;background:rgba(60,30,45,.25)!important}
 #main .fv3-rfshome .x-sg .x-on .x-tk{background:#8f2f5a!important;border-color:#8f2f5a!important}
-#main .fv3-walk_nurse .x-os{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-top:16px}
+#main .fv3-walk_nurse .x-os{display:flex;gap:12px;align-items:center;border-top:1px solid #efdcbc;padding:14px 0 0;margin-top:16px}
 #main .fv3-walk_nurse .x-os .x-ico svg{stroke:#8f2f5a}
 #main .fv3-nholds .x-hold4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 #main .fv3-nholds .x-hold4 figure{margin:0;background:#fff;border-radius:18px;padding:8px 8px 12px}

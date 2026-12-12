@@ -71,7 +71,8 @@ NURSE = [
        '<div class="os"><span class="ico" style="background:#fff3dc"><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span><div><b>Then offer the other side.</b><span>He might want seconds. He doesn’t have to take&nbsp;both.</span></div></div>'),
   step(5, 'Hello, milk-drunk baby.', 'Let his cues, rather than the clock, tell you when he’s&nbsp;done.',
         tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
-        + '<div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'),
+        + '<hr><div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'),
+  '<div class="fin"><span><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><h2>That’s a feed!</h2><p>Every one gets a little easier, for both of&nbsp;you.</p></div>',
   nxt('Switch it up.', ey='Next feed', line= 'Start your next feed on the breast he took second, or the one he didn’t&nbsp;take.'),
   help_card('Sore nipples, a sleepy baby or a feed that seems to go on&nbsp;forever?',
             'Too sleepy to feed or hard to wake? Get urgent care. Can’t wake him? Call&nbsp;911.'),
@@ -99,7 +100,8 @@ def bottle(bm):
       burp('Try one of these holds when he takes a break or starts&nbsp;squirming.', ''),
       step(5, 'Hello, milk-drunk baby.', 'Milk left in the bottle? That’s okay. No need to coax him to&nbsp;finish.',
         tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
-        + '<div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'),
+        + '<hr><div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'),
+      '<div class="fin"><span><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><h2>That’s a feed!</h2><p>Every one gets a little easier, for both of&nbsp;you.</p></div>',
       nxt('A little milk left over?', ey='After the feed', line=left),
       help_card('Gulping, fussing or taking a long time to&nbsp;finish?',
                 'Too sleepy to feed or hard to wake? Get urgent care. Can’t wake him? Call&nbsp;911.'),
@@ -117,7 +119,7 @@ CSS = ('<style>'
  '.tl figure{margin:0}.tl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#f6e1e7}'
  '.tl figcaption{margin-top:7px;font-size:14px;line-height:1.3}.tl figcaption b{display:block;font-weight:650}.tl figcaption span{display:block;color:#6c6875;margin-top:2px}'
  '.tl.ctr figcaption{text-align:center}'
- '.inner{background:#fdf6f8;border-radius:14px;padding:12px 13px;margin-top:14px}.inner b,.os b{display:block;font-size:15.5px}.inner span,.os>div>span{display:block;font-size:14.5px;color:#5d5560;margin-top:3px;line-height:1.45}'
+ '.inner{border-top:1px solid rgba(143,47,90,.16);padding:14px 0 0;margin-top:16px}.inner b,.os b{display:block;font-size:15.5px}.inner span,.os>div>span{display:block;font-size:14.5px;color:#5d5560;margin-top:3px;line-height:1.45}'
  '.wide img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;display:block}'
  '.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{background:#f5efe9;border-radius:8px;padding:5px 9px;font-size:13px;color:#4f4a55}'
  'hr{border:0!important;border-top:1px solid #f0e8e4!important;height:0!important;background:none!important;margin:12px 0!important}'
@@ -130,7 +132,7 @@ CSS = ('<style>'
  '.ok2.sv2 figcaption{text-align:center}'
  '.nt,.tx{font-size:14.5px;color:#5d5560;line-height:1.45;margin:10px 0 0}.tx{font-size:15px;color:#4f4a55}'
  '.fn{font-size:13px;color:#7a7480;line-height:1.4;margin:10px 0 4px}'
- '.tm{display:flex;gap:12px;background:#f5efe9;border-radius:16px;padding:14px}.tm .ico{background:#fff}'
+ '.tm{display:flex;gap:12px;padding:2px 0 0}.tm .ico{background:#fdeee6}'
  '.tm .tl1{font-size:14.5px}.tm .big{font-size:24px;font-weight:700;color:#8f2f5a;margin:2px 0 4px}.tm>div>span{display:block;font-size:14px;color:#5d5560;line-height:1.45}.tm .tl2{display:block;font-size:14px;margin-top:6px}'
  '.ico{width:34px;height:34px;border-radius:50%;background:#f7e6ec;display:grid;place-items:center;flex:none}'
  '.ico svg{width:18px;height:18px;fill:none;stroke:#8f2f5a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
@@ -144,9 +146,9 @@ CSS = ('<style>'
  '.hold4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.hold4 figure{margin:0;background:#fff;border-radius:18px;padding:8px 8px 12px}'
  '.hold4 img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}.hold4 b{display:block;font-size:15px;margin:8px 2px 0}.hold4 span{display:block;font-size:14px;color:#5d5560;line-height:1.4;margin:2px 2px 0}'
  '.tl.big img{aspect-ratio:1/1;border-radius:14px}.tl.ctr figcaption b{font-size:14px}.nt.cen{text-align:center;margin-top:14px}'
- '.okc{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13.5px;color:#6a5a3a;background:#fff8ea;border-radius:999px;padding:7px 12px;width:max-content;max-width:100%}'
+ '.okc{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13.5px;color:#6a5a3a}'
  '.okc svg{width:14px;height:14px;fill:none;stroke:#a8702a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}'
- '.os{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-top:16px}.os .ico svg{stroke:#8f2f5a}'
+ '.os{display:flex;gap:12px;align-items:center;border-top:1px solid #efdcbc;padding:14px 0 0;margin-top:16px}.os .ico svg{stroke:#8f2f5a}'
  '.tl.tall img{aspect-ratio:4/5;border-radius:14px}'
  '.fist{font-size:13.5px;color:#6c6875;margin:12px 0 0;text-align:center}'
  '.tm+.lk8{margin-top:14px}.tm{margin-bottom:2px}'
@@ -154,18 +156,21 @@ CSS = ('<style>'
  '.jp span{flex:1 1 auto;text-align:center;padding:8px 6px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ebe3dd;font-size:12.5px;font-weight:600;color:#5d5560;cursor:pointer;white-space:nowrap}'
  '.jp span.on{background:#8f2f5a;color:#fff;box-shadow:none}'
  'h1,h2,.tl figcaption span,.ok2 figcaption span{text-wrap:balance}.sb,.lead,.tx,.nt,.inner span,.os span,.ir span,.nx p,.hrow span,.sf,.tm span{text-wrap:pretty}'
- '.soft{background:#f5f6fb;border-radius:16px;padding:12px;margin:14px 0 0}'
+ '.soft{margin:0}'
+ '.fin{text-align:center;padding:34px 10px 10px}.fin span{width:52px;height:52px;border-radius:50%;background:#e6f2e9;display:grid;place-items:center;margin:0 auto 12px}'
+ '.fin span svg{width:26px;height:26px;fill:none;stroke:#3f7a54;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fin h2{font-size:22px}.fin p{font-size:15px;color:#5d5560;margin:6px 0 0}'
+ '.open{margin-top:16px}.open img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;display:block}'
  '.wide{position:relative}.ptag{position:absolute;background:rgba(255,255,255,.94);border-radius:99px;padding:5px 10px 5px 8px;font-size:12.5px;font-weight:650;color:#2e2a38;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.10)}'
  '.ptag i{width:7px;height:7px;border-radius:50%;background:#8f2f5a;box-shadow:0 0 0 2.5px #f6d0de}'
  '</style>')
 TOP = '<div class="k">A feed, start to finish</div><h1>He’s hungry. Now what?</h1><p class="lead">Let’s go through a feed&nbsp;together.</p>'
 def pills(*labels): return '<div class="jp">' + ''.join(f'<span{" class=\"on\"" if i == 0 else ""}>{l}</span>' for i, l in enumerate(labels)) + '</div>'
-def page(name, parts, top=TOP, jp=''):
-    out = HEAD.replace('</head>', CSS + '</head>', 1) + f'<section class="wph w3">{top}{jp}{"".join(parts)}</section></div></body></html>'
+def page(name, parts, top=TOP, jp='', hero=''):
+    out = HEAD.replace('</head>', CSS + '</head>', 1) + f'<section class="wph w3">{top}{hero}{jp}{"".join(parts)}</section></div></body></html>'
     open(name, 'w').write(out); print('ok', name, len(out))
-page('walk_nurse.html', NURSE, jp=pills('Cues', 'Set up', 'Latch', 'Drinking', 'Burp', 'Full'))
-page('walk_bottle_f.html', bottle(False), jp=pills('Cues', 'Set up', 'Start', 'Drinking', 'Burp', 'Full'))
-page('walk_bottle_bm.html', bottle(True), jp=pills('Cues', 'Set up', 'Start', 'Drinking', 'Burp', 'Full'))
+page('walk_nurse.html', NURSE, hero='<div class="open"><img src="assets/feeding/cradle-real.jpg" style="object-position:50% 60%"></div>', jp=pills('Cues', 'Set up', 'Latch', 'Drinking', 'Burp', 'Full'))
+page('walk_bottle_f.html', bottle(False), hero='<div class="open"><img src="assets/feeding/nb-pause.jpg" style="object-position:50% 55%"></div>', jp=pills('Cues', 'Set up', 'Start', 'Drinking', 'Burp', 'Full'))
+page('walk_bottle_bm.html', bottle(True), hero='<div class="open"><img src="assets/feeding/nb-pause.jpg" style="object-position:50% 55%"></div>', jp=pills('Cues', 'Set up', 'Start', 'Drinking', 'Burp', 'Full'))
 HOLDS = [('hold-cradle2', 'Cradle', 'His head rests in the bend of your&nbsp;arm.'),
          ('hold-crosscradle', 'Cross-cradle', 'Your other hand guides his head. Handy while&nbsp;learning.'),
          ('hold-laidback2', 'Laid-back', 'Lean back and let him lie tummy-down on&nbsp;you.'),
