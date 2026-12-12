@@ -49,22 +49,27 @@ def tummy(kind):
     return f'<svg class="t2tum" viewBox="0 0 140 112">{BODY}{GUT}{TUBE}{inside}</svg>'
 
 def gas(nurse):
+    def tile(kind, name, what, see):
+        return f'<div class="t2tile">{tummy(kind)}<b>{name}</b><span>{what}</span><p class="t2see">{see}</p></div>'
     hero = ('<div class="t2hero"><h2>What’s going on in there?</h2><div class="t2two">'
-            f'<div class="t2tile">{tummy("gas")}<b>Gas</b><span>Air bubbles stuck inside his&nbsp;tummy.</span><small>Look for</small><p>Legs pulled up. Burps and toots&nbsp;help.</p></div>'
-            f'<div class="t2tile">{tummy("reflux")}<b>Reflux</b><span>Milk coming back up from his&nbsp;tummy.</span><small>Look for</small><p>Arching, coughing or gagging at&nbsp;feeds.</p></div></div>'
-            '<div class="t2foot"><b>Not always easy to tell apart.</b><span>Both can make him fussy around feeds. And reflux doesn’t always mean&nbsp;spit-up.</span></div></div>')
-    comfy = card('Let’s get him more comfortable.', rows([
-        ('pause', 'Fussing mid-feed?', 'Pause for a burp, then offer milk again with him more&nbsp;upright.'),
-        ('up', 'Uncomfortable after eating?', 'Hold him upright against your chest for 20–30&nbsp;minutes.'),
-        ('cycle', 'Squirming between feeds?', 'Try gently bicycling his legs or massaging his&nbsp;tummy.')])
-        + '<p class="t2note"><b>Gas drops or gripe water?</b> Popular, but there’s little proof they&nbsp;work. Ask his pediatrician&nbsp;first.</p>')
-    nxt = card('A little easier next time.', rows([
-        ('eye', 'Less gulping, less air', 'A deep latch helps him drink&nbsp;comfortably.', 1) if nurse else
-        ('bottle', 'Less gulping, less air', 'Paced feeding and a slower nipple&nbsp;help.', 1),
-        ('moon', 'Flat on his back, even with reflux', 'Wedges and inclined sleepers aren’t&nbsp;safe.')]))
+            + tile('gas', 'Gas', 'Air bubbles stuck in his&nbsp;tummy.', 'Legs pulled up, then burps and&nbsp;toots.')
+            + tile('reflux', 'Reflux', 'Milk coming back&nbsp;up.', 'Arching, coughing or gagging at&nbsp;feeds.')
+            + '</div><p class="t2foot">Both can make him fussy, and reflux doesn’t always mean&nbsp;spit-up.</p></div>')
+    def step(n, when, k, t, b, link=0):
+        inner = f'{ico(k, TINT[n])}<div><small>{when}</small><b>{t}</b><span>{b}</span></div>'
+        return f'<a class="t2r t2go">{inner}{CH}</a>' if link else f'<div class="t2r">{inner}</div>'
+    steps = [
+        step(0, 'As he drinks', 'eye', 'Less gulping, less air', 'A deep latch keeps air&nbsp;out.', 1) if nurse else
+        step(0, 'As he drinks', 'bottle', 'Less gulping, less air', 'Paced feeding and a slower&nbsp;nipple.', 1),
+        step(1, 'If he fusses', 'pause', 'Pause for a burp', 'Then keep going with him more&nbsp;upright.'),
+        step(2, 'After the feed', 'up', 'Hold him upright', 'Against your chest for 20–30&nbsp;minutes.'),
+        step(3, 'Between feeds', 'cycle', 'Bicycle his legs', 'Or gently massage his&nbsp;tummy.')]
+    comfy = card('Let’s get him more comfortable.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
+    sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>Flat on his back, even with&nbsp;reflux</b>'
+             '<span>Wedges and inclined sleepers aren’t safe for&nbsp;sleep.</span></div></div>')
     return ('<div class="k">Gas or reflux</div><h1>Oh, that little tummy.</h1><p class="lead">Squirmy during or after feeds? His digestive system is still figuring things&nbsp;out.</p>'
-            + hero + comfy + nxt
-            + gtk('Such a noisy little digester.', 'Grunts and gurgles are often just newborn&nbsp;digestion.')
+            + hero + comfy + sleep
+            + gtk('Gas drops or gripe water?', 'Popular, but there’s little proof they work. Ask his pediatrician&nbsp;first.')
             + help_(['Often in pain after feeds? Call his&nbsp;pediatrician.', 'Projectile or green vomit, a swollen belly or a 100.4°F fever? Get care now. Trouble breathing? Call&nbsp;911.']))
 
 TABS = ['Before', 'At first', 'Mid-feed']
@@ -111,7 +116,9 @@ CSS = '''<style>
 .t2tile b{display:block;font-size:15px;color:#2f2430;line-height:1.25}.t2tile span{display:block;font-size:13.5px;color:#6d5a62;margin-top:2px;line-height:1.35}
 .t2tile small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#8d8590;margin-top:10px}
 .t2tile p{font-size:13.5px;color:#2f2430;margin:2px 0 0;line-height:1.35}
-.t2foot{margin:14px 4px 0}.t2foot b{display:block;font-size:15.5px;color:#2f2430}.t2foot span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
+.t2foot{margin:12px 4px 0;font-size:14px;color:#5d5560;line-height:1.4}.t2tile:not(.ph) span{min-height:2.7em}.t2tile p.t2see{border-top:1px solid #f3e6eb;padding-top:8px;margin-top:8px;color:#6d5a62}
+.t2r small{display:block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#9b5577;margin-bottom:1px}
+.t2safe{display:flex;gap:12px;align-items:center;background:#fff3dc;border-radius:20px;padding:14px 16px;margin-top:14px}.t2safe b{display:block;font-size:15.5px;color:#2f2430}.t2safe>div>span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
 .t2card{background:#fff;border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
 .t2card h2{margin:0 0 4px}.t2sub{font-size:14.5px;color:#6d6570;margin:0 0 12px;line-height:1.4}
 .t2card h3{font-size:17px;line-height:1.25;color:#2f2430;margin:16px 0 0}.t2s2{font-size:14px;color:#6d6570;margin:4px 0 4px;line-height:1.4}
