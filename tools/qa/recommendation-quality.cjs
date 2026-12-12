@@ -64,14 +64,14 @@ for(const experience of ['preparing','new','established']) {
   const a=family(4,{swaddleStopped:'Yes'});
   a.run("saveJourneySkill('sits-without-support',{date:iso(NOW)});navigate('home')");
   check(clean(a.html()).includes('Now that Ari sits, lower the crib mattress'),'Saved sitting changes Home');
-  a.run("openPage('topic:Sleep')");
-  check(clean(a.html()).includes('Now that Ari sits'),'Saved sitting changes Sleep');
+  // Dec 12 (Yarden): the new Sleep stage pages keep their agreed design, with no due-step row; Home carries it (above).
   a.run("setAnswer('mattressLowered','Yes')");
   check(!clean(a.html()).includes('Sitting means the crib mattress goes down'),'Completed mattress work stops being an action');
   a.run("saveJourneySkill('pulls-up-to-stand',{date:iso(NOW)});openPage('topic:Safety')");
   check(a.run("safetyStageNow()==='pulling'"),'Saved pulling-up changes Safety');
   check(a.run("monthlyPlayActivities(developmentMonth(),currentSafetyMovementStage()).some(x=>x.id==='standing-play')"),'Saved pulling-up changes the play selection');
-  a.run("openPage('topic:Sleep')");check(clean(a.html()).includes('Set the crib mattress to its lowest'),'Saved pulling-up changes Sleep');
+  // Dec 12 (Yarden): the Sleep stage pages keep their agreed design; the mattress step shows on Home and in Safety.
+  a.run("navigate('home')");check(/crib mattress/i.test(clean(a.html())),'Saved pulling-up keeps the mattress step on Home');
 }
 {
   const a=family(9,{swaddleStopped:'Yes',mattressLowest:'Yes',crawl:'Yes'});
@@ -100,7 +100,8 @@ for(const experience of ['preparing','new','established']) {
   check(!clean(a.html()).includes('6 of 6 checked'),'Completed newborn setup stops being promoted');
   // Dec 12: on the new Newborn Sleep page the checklist opens from "A safe little spot to sleep".
   check(clean(a.html()).includes('Safe sleep checklist')||a.html().includes('data-go="Sleep:safe"'),'Safe sleep reference remains accessible');
-  a.run("setAnswer('rollDirection','Trying to roll')");check(clean(a.html()).includes('Stop swaddling now'),'Reported rolling attempts override the generic newborn setup');
+  // Dec 12 (Yarden): the Sleep stage pages keep their agreed design; a due swaddle step shows on Home.
+  a.run("setAnswer('rollDirection','Trying to roll');openPage('chg:Sleep:s:1')");check(/stop swaddling/i.test(clean(a.html())),'The Sleep pages say to stop swaddling once a baby tries to roll');
 }
 {
   const a=family(12,{twoNaps:'Yes',swaddleStopped:'Yes',mattressLowest:'Yes'});

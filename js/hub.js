@@ -856,9 +856,8 @@
     // Browsing another sleep stage: label it, same as Feeding.
     if (window.SV3 && window.SV3_TPL) {   // Dec 12: the five new Sleep stage pages (js/sleep-v3.js)
       if (!now && C().live()) h += `<div class="hub-preview"><span>${view > cur ? 'Preview' : 'Looking back'} · ${F(STAGE_TABLE.Sleep.stages[view]?.age || '')}</span><button onclick="openPage('topic:Sleep')">${F('Back to where Maya is now')}</button></div>`;
-      // A safety step that's due for this baby (stop swaddling, lower the mattress) stays on the page, under the top card.
-      const due = now && C().live() ? [swaddleRow(), mattressRow()].filter(Boolean) : [];
-      return frame(cat, view, cur, h + window.SV3.page(view, cur, due.length ? `<div class="hub-list sl-safe-list sv3-due">${due.join('')}</div>` : ''));
+      // Yarden, Dec 12: the pages stay exactly as designed. Safety lives in each page's heads up; due steps show on Home.
+      return frame(cat, view, cur, h + window.SV3.page(view, cur));
     }
     if (!now && C().live()) h += `<div class="hub-preview"><span>${view > cur ? 'Preview' : 'Looking back'} · ${F(STAGE_TABLE.Sleep.stages[view]?.age || '')}</span><button onclick="openPage('topic:Sleep')">${F('Back to where Maya is now')}</button></div>`;
     if (key === 'clock') {
