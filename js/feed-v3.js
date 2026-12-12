@@ -98,8 +98,7 @@
     ['ff_amount', () => feed() !== 'Formula', '<b>Still about 24–32 oz a day.</b><span>Formula still covers most of {p} needs.</span>', () => feed() === 'Both' ? '<b>Bottles about as often as before.</b><span>Breast milk and formula still cover most of {p} needs.</span>' : '<b>Bottles about as often as before.</b><span>Breast milk still covers most of {p} needs.</span>'],
     ['ff_amount_n', () => feed() === 'Both', '<span>Breast milk still covers most of {p} needs.</span>', '<span>Breast milk and formula still cover most of {p} needs.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
-    ['cluster', () => !breast(), 'It’s not low supply. Feed {o} when {s} {ask|asks}. Nursing? It helps you make more.',
-      'It doesn’t mean anything’s wrong. Feed {o} when {s} {ask|asks}.'],
+    // cluster: bottle families have their own page (cluster_b) since Dec 11
     ['tq5', () => feed() === 'Formula', 'Before changing formula or cutting out dairy.', 'Before changing formula.'],
     // Main page: the problems link names the parent's own aches too (QA Dec 7; one line only)
     // Bottles & formula: the amount for his age, right on the step (Dec 7)
@@ -140,7 +139,7 @@
   const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
-    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
+    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: () => nurse() ? 'cluster' : 'cluster_b', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle',
