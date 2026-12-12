@@ -44,6 +44,7 @@ CSS='''<style>
 .ss{background:#fff6e2;border-radius:20px;padding:14px 16px;margin-top:16px}.ss small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e}
 .ss b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.ss span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.4}
 .call .tier{display:block;margin-top:2px}
+.eqh{font-size:15px;font-weight:700;color:#2f2430;margin:0 2px 10px}.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;text-align:center}.eq>div{background:#fbf1f4;border-radius:14px;padding:10px 4px}.eq>div.res{background:#8f2f5a}.eq b{display:block;font-size:19px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.eq span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}.eq .res b,.eq .res span{color:#fff}.eq i{font-style:normal;font-size:16px;font-weight:700;color:#b98aa0}.one{display:flex;align-items:center;justify-content:center;gap:12px;background:#fbf1f4;border-radius:14px;padding:12px}.one b{font-size:26px;font-weight:800;color:#8f2f5a;letter-spacing:-.4px}.one span{font-size:14px;color:#2f2430;line-height:1.3}.dgc{text-align:center;font-size:12.5px;color:#7d6a72;margin:10px 0 0}
 .k+h1{font-size:25px;line-height:1.18}
 </style>'''
 A='assets/'
@@ -67,11 +68,10 @@ chart='''<div class="chart"><svg viewBox="0 0 320 120"><defs><linearGradient id=
 <path d="M22 34 C40 60 60 68 80 70 C140 66 190 52 232 34 C260 24 280 18 300 10" fill="none" stroke="#9b5577" stroke-width="2.6" stroke-linecap="round"/>
 <circle cx="22" cy="34" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/><circle cx="80" cy="70" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/><circle cx="232" cy="34" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/>
 <text x="132" y="27" font-size="11" fill="#9a9096" font-family="Figtree,sans-serif">Birth weight</text>
+<text x="306" y="60" text-anchor="end" font-size="11.5" font-weight="700" fill="#8f2f5a" font-family="Figtree,sans-serif">then ~1 oz a day</text>
 <text x="10" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">Birth</text><text x="56" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">First days</text><text x="210" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">~2 weeks</text></svg></div>'''
 grow=clue(3,'Over the weeks','Is all that milk helping him grow?')+f'''
-<div class="wc gw">{chart}<b class="t">A little dip, then up we go.</b><p>Most full-term babies regain their birth weight by about two weeks.</p><div class="div"></div>
-<small class="lb">HOW GROWTH CHANGES · PER DAY</small><div class="gb"><div><i style="height:30px"></i><b>~1 oz</b><span>First months</span></div><div><i style="height:20px"></i><b>~⅔ oz</b><span>At 4 months</span></div><div><i style="height:10px"></i><b>~⅓ oz</b><span>At 6 months</span></div></div>
-<p class="fine">Typical full-term growth. His own curve matters more than how he compares.</p></div>'''
+<div class="wc gw">{chart}<b class="t">A little dip, then up we go.</b><p>Most full-term babies are back to birth weight by about two weeks.</p></div>'''
 sleepy='<div class="ss"><small>FOR BABIES NEEDING EXTRA FEEDING SUPPORT</small><b>Sleepy doesn’t always mean full.</b><span>Babies who tire easily may stop before they’ve had enough. Follow his feeding plan.</span></div>'
 phone='<span class="i"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>'
 help_=f'<div class="call" style="margin-top:16px">{phone}<div><b>Something not adding up?</b><span>Fewer wet diapers or weight worries? Call his pediatrician.</span><span class="tier">Can’t wake him? Call 911.</span></div></div>'
@@ -82,9 +82,9 @@ nurse_top=clue(1,'During a feed','Watch his little jaw.',first=True)+f'''<div cl
 <p class="note">Look for a little pause in his jaw as he swallows.</p><div class="div"></div>
 <div class="wrow"><img src="{A}{WEIGH}"><div><b>Want to know how much he drank?</b><span>A lactation consultant can weigh him before and after a feed.</span></div></div></div>'''
 form_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.55,'3–4 oz','By 1 month'),(.72,'4–5 oz','By 2 months')],'Typical formula amounts per feed')+'''<div class="div"></div>
-<div class="dg"><small>A DAILY GUIDE · AFTER THE EARLY DAYS</small><div class="r"><b>2½ oz</b><span>Per pound, per day.<em>E.g. 8 lb → about 20 oz</em></span></div><p>Some feeds are bigger. It’s a guide, not a target.</p></div></div>'''
+<p class="eqh">How much in a day?</p><div class="eq"><div><b>8 lb</b><span>his weight</span></div><i>×</i><div><b>2½ oz</b><span>per pound</span></div><i>=</i><div class="res"><b>~20 oz</b><span>a day</span></div></div><p class="dgc">After the early weeks. A guide, not a target.</p></div>'''
 pump_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.42,'2–3 oz','Weeks 2–3'),(.6,'3–4 oz','1–6 months')],'Typical breast milk amounts per feed')+'''<div class="div"></div>
-<div class="dg"><small>A DAILY GUIDE · 1–6 MONTHS</small><div class="r"><b>19–30 oz</b><span>Of breast milk per day.<em>Daily needs tend to level off.</em></span></div><p>Some feeds are bigger. It’s a guide, not a target.</p></div></div>'''
+<p class="eqh">How much in a day?</p><div class="one"><b>19–30 oz</b><span>of breast milk a day,<br>from 1 to 6 months</span></div><p class="dgc">Daily needs level off. A guide, not a target.</p></div>'''
 (S/'enough3_n.html').write_text(page('If only you could see the ounces.','You can’t see how much he’s drinking, but you can see signs that milk is going in.',nurse_top))
 (S/'enough3_f.html').write_text(page('Every little ounce adds up.','Knowing how much he’s drinking is one thing. Knowing whether it’s enough is another.',form_top))
 (S/'enough3_p.html').write_text(page('Every little ounce adds up.','Knowing how much he’s drinking is one thing. Knowing whether it’s enough is another.',pump_top))
