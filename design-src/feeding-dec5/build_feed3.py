@@ -39,7 +39,7 @@ BOTTLE = lambda ang, c: (f'<svg viewBox="0 0 120 70"><g transform="rotate({ang} 
                          f'<path d="M26 28c-6 0-11 3-12 7 1 4 6 7 12 7z" fill="#f2c6b8" stroke="{c}" stroke-width="2"/></g></svg>')
 
 hungry = step(1, 'Catch him before the cry.', 'He’ll usually give you a little heads-up that he’s ready to&nbsp;eat.',
-    tiles([('assets/feeding_new/hungry-root.png', 'Searching', ''), ('assets/feeding/cue-2.jpg', 'Sucking hands', ''), ('cue-lips', 'Smacking lips', '')])
+    tiles([('assets/feeding_new/hungry-root.png', 'Searching', ''), ('cue-hands', 'Sucking hands', ''), ('cue-lips', 'Smacking lips', '')])
     + '<div class="inner"><b>Already crying?</b><span>Hold him close to calm him a little. Feeding is easier once he’s&nbsp;settled.</span></div>', 'hero')
 burp = lambda sub, extra: (f'<div class="inter stp"><div class="ey">A little intermission</div><h2>Time for a burp?</h2><p class="sb">{sub}</p>'
     + tiles([('assets/feeding/nb-burp.jpg', 'Shoulder', ''), ('assets/feeding/burp-sitting.jpg', 'Sitting up', ''), ('assets/feeding/burp-tummy.jpg', 'Tummy down', '')], cls='big')
@@ -70,7 +70,7 @@ NURSE = [
   burp('Try one of these holds when he comes off the first breast or seems&nbsp;uncomfortable.',
        '<div class="os"><span class="ico" style="background:#fff3dc"><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg></span><div><b>Then offer the other side.</b><span>He might want seconds. He doesn’t have to take&nbsp;both.</span></div></div>'),
   step(5, 'Hello, milk-drunk baby.', 'Let his cues, rather than the clock, tell you when he’s&nbsp;done.',
-        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
+        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('full-relax2', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
         + '<div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'),
   nxt('Switch it up.', ey='Next feed', line= 'Start your next feed on the breast he took second, or the one he didn’t&nbsp;take.'),
   help_card('Sore nipples, a sleepy baby or a feed that seems to go on&nbsp;forever?',
@@ -86,7 +86,7 @@ def bottle(bm):
         wide('assets/feeding_new/bottle-paced.png', '50% 45%', [('Slightly upright', 'left:10px;top:10px'), ('Face in view', 'right:10px;top:10px'), ('Head supported', 'left:10px;bottom:10px')])
         + '<hr><p class="nt">Always hold him and his bottle during a feed. Never prop the&nbsp;bottle.</p>'),
       step(3, 'Let him take the lead.', 'His own pace helps him notice when he’s&nbsp;full.',
-        tiles([('assets/feeding/fw/real-offer.jpg', 'Offer', 'Brush his top lip.'), ('assets/feeding/fw/real-wait.jpg', 'Wait', 'Let him open wide.'), ('assets/feeding/newborn-bottle.jpg', 'Tilt', 'Bottle nearly horizontal.')])
+        tiles([('assets/feeding/fw/real-offer.jpg', 'Offer', 'Brush his top lip.'), ('assets/feeding/fw/real-wait.jpg', 'Wait', 'Let him open wide.'), ('bottle-tilt2', 'Tilt', 'Bottle nearly horizontal.')])
         + '<hr><h3>A little tilt is all you need.</h3><div class="ok2 sv2">'
           '<figure class="g"><img src="assets/feeding_new/flow-right.png" style="object-position:40% 50%"><figcaption><b>✓ Nice and level</b></figcaption></figure>'
           '<figure class="r"><img src="assets/feeding_new/flow-steep2.png" style="object-position:45% 50%"><figcaption><b>× Too steep</b></figcaption></figure></div>'
@@ -98,7 +98,7 @@ def bottle(bm):
         + row('nip', 'Working hard but barely drinking?', 'Check for a blocked nipple. He may need a faster&nbsp;flow.')),
       burp('Try one of these holds when he takes a break or starts&nbsp;squirming.', ''),
       step(5, 'Hello, milk-drunk baby.', 'Milk left in the bottle? That’s okay. No need to coax him to&nbsp;finish.',
-        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
+        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('full-relax2', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
         + '<div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'),
       nxt('A little milk left over?', ey='After the feed', line=left),
       help_card('Gulping, fussing or taking a long time to&nbsp;finish?',
@@ -160,8 +160,20 @@ CSS = ('<style>'
  '</style>')
 TOP = '<div class="k">A feed, start to finish</div><h1>He’s hungry. Now what?</h1><p class="lead">Let’s go through a feed&nbsp;together.</p>'
 def pills(*labels): return '<div class="jp">' + ''.join(f'<span{" class=\"on\"" if i == 0 else ""}>{l}</span>' for i, l in enumerate(labels)) + '</div>'
+import sys as _sys; _sys.path.insert(0, '../../tools/feeding-v3')
+def _graded(html):
+    try:
+        from grade_photos import grade
+    except Exception:
+        return html  # grading script not available: keep originals
+    import re
+    for src in sorted(set(re.findall(r'src="(assets/feeding[^"?]*\.(?:jpg|png))', html))):
+        if '/fw/g/' in src: continue
+        html = html.replace(f'src="{src}', f'src="{grade(src)}')
+    return html
 def page(name, parts, top=TOP, jp=''):
     out = HEAD.replace('</head>', CSS + '</head>', 1) + f'<section class="wph w3">{top}{jp}{"".join(parts)}</section></div></body></html>'
+    if name.startswith('walk_'): out = _graded(out)
     open(name, 'w').write(out); print('ok', name, len(out))
 page('walk_nurse.html', NURSE, jp=pills('Cues', 'Set up', 'Latch', 'Drinking', 'Burp', 'Full'))
 page('walk_bottle_f.html', bottle(False), jp=pills('Cues', 'Set up', 'Start', 'Drinking', 'Burp', 'Full'))
