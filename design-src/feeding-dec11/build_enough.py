@@ -86,6 +86,6 @@ form_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'
 <p class="eqh">How much in a day?</p><div class="eq"><div><b>8 lb</b><span>his weight</span></div><i>×</i><div><b>2½ oz</b><span>per pound</span></div><i>=</i><div class="res"><b>~20 oz</b><span>a day</span></div></div><p class="dgc">After the early weeks. A guide, not a target.</p></div>'''
 pump_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.42,'2–3 oz','Weeks 2–3'),(.6,'3–4 oz','1–6 months')],'Typical breast milk amounts per feed')+'''<div class="div"></div>
 <p class="eqh">How much in a day?</p><div class="one"><b>19–30 oz</b><span>of breast milk a day,<br>from 1 to 6 months</span></div><p class="dgc">Daily needs level off. A guide, not a target.</p></div>'''
-(S/'enough3_n.html').write_text(page('If only you could see the ounces.','You can’t see the ounces, but three clues tell you milk is going&nbsp;in.',nurse_top))
+(S/'enough3_n.html').write_text(page('If only you could see the ounces.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',nurse_top))
 (S/'enough3_f.html').write_text(page('Every little ounce adds up.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',form_top))
 (S/'enough3_p.html').write_text(page('Every little ounce adds up.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',pump_top))
