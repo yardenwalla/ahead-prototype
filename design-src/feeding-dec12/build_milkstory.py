@@ -33,10 +33,10 @@ CSS = '''<style>
 .ph2 figure{margin:0;text-align:center}
 .ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
 .ph2 figcaption{font-size:14px;color:#4f4a55;margin-top:7px;font-weight:600}
-.msg{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;gap:6px}
+.msg{display:grid;grid-template-columns:1fr 46px 1fr;align-items:stretch;gap:6px}
 .msg div{background:#f6e9ee;border-radius:16px;padding:12px 6px 10px;text-align:center;font-size:14px;color:#8f3f66;font-weight:600}
 .msg div svg{display:block;margin:0 auto 4px}
-.msg>svg{width:46px;height:14px;fill:none;stroke:#a35a7c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.msg>svg{align-self:center;width:46px;height:14px;fill:none;stroke:#a35a7c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ne{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:6px}
 .ne div{border-radius:16px;padding:14px 8px;text-align:center}
 .ne div svg{width:28px;height:28px;fill:none;stroke:#8f3f66;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 8px}
@@ -51,6 +51,13 @@ CSS = '''<style>
 .sc .lk,.mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
 .sc .lk svg,.mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ms .cof{margin-top:16px}
+.f3 .dr4{grid-template-columns:repeat(3,1fr)}
+.f3 .dr4 .bx{height:84px}
+.f3 .dr4 small{white-space:normal;text-align:center;line-height:1.25}
+.f3 .tx .ey{margin-bottom:2px}
+.ph1.bra img{aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
+.nt{display:flex;gap:10px;align-items:flex-start;margin:18px 6px 0;font-size:15px;line-height:1.45;color:#6d6570;font-style:italic}
+.nt svg{flex:none;width:20px;height:20px;fill:none;stroke:#b0718f;stroke-width:1.8;stroke-linejoin:round;margin-top:2px}
 .cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cmp2 div{border-radius:16px;padding:14px 6px 12px;text-align:center}
 .cmp2 svg{display:block;margin:0 auto 6px}
@@ -193,8 +200,55 @@ def page(stage, how, here):
             f'<body><section class="wph ms" id="M"><div class="k">The first 12 weeks</div><h1>Your milk has a story, too.</h1><p class="lead">And it’s a pretty clever one.</p>'
             f'{top}{card}{t}{COF}{help_}</section></body></html>')
 
+# ---------------- Formula families: "Your body's adjusting, too." (Yarden's mock, Dec 12) ----------------
+F_LABELS = ['Days 2–5', 'Next week', 'Gradually settles']
+F_DROPS = [('#e8d3a3', '#d9c08c', 56), ('#f3e6c6', '#e0d0ac', 44), ('#fbf3e3', '#e3d8c4', 32)]
+def fdrop(fill, stroke, sw, h):
+    w = int(h*0.8)
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 40 50"><path d="M20 3C26 14 35 22 35 32a15 15 0 0 1-30 0C5 22 14 14 20 3z" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+            '<path d="M13 27c-1.6 1.6-2 4-1.2 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/></svg>')
+def fpink(stage, title, lead, here):
+    tabs = ''.join(f'<a class="{"on" if i == stage else ""}" data-tab="body:{i}"><span class="bx">{fdrop(f, "#8f3f66" if i == stage else s, 2 if i == stage else 1.4, h)}</span><small>{l}</small></a>'
+                   for i, ((f, s, h), l) in enumerate(zip(F_DROPS, F_LABELS)))
+    tag = '<div class="ey"><span class="here">You are here</span></div>' if here else ''
+    return f'<div class="mk2 f3"><div class="dr4">{tabs}</div><div class="tx">{tag}<h3>{title}</h3><p>{lead}</p></div></div>'
+snow = '<svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>'
+heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>'
+def ftip(icon, title, line, link=None, go=None):
+    return tip(title, line, link, go).replace(bulb, icon)
+def note(t):
+    return f'<p class="nt">{heart}<span>{t}</span></p>'
+LESS = (f'<div class="msg"><div>{dp(30)}Milk stays in</div><svg viewBox="0 0 46 14"><path d="M2 7h40M36 2l6 5-6 5"/></svg>'
+        f'<div>{dp(18)}Less milk made</div></div>')
+LEAK = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cry.jpg" alt=""><figcaption>Hearing him cry</figcaption></figure>'
+        '<figure><img src="../../assets/feeding_new/ms-shower.jpg" alt=""><figcaption>A warm shower</figcaption></figure></div>')
+HELP_F = 'A hot, painful breast, worsening pain, fever or chills? Call your doctor today.'
+
+def fpage(stage, here):
+    if stage == 0:
+        top = fpink(0, 'Surprise. Your milk came in.', 'Even if you never breastfeed, hormones after birth can tell your body to make milk.', here)
+        card = '<div class="sc"><h2>Hello, heavy boobs.</h2><div class="ph1 bra"><img src="../../assets/feeding_new/hu-bra.png" alt=""></div><p>That sudden fullness? It’s a mix of milk, extra blood flow and swelling.</p></div>'
+        t = ftip(snow, 'Let’s get you comfortable.', 'A supportive (not tight) bra and a cloth-wrapped cold pack can help a lot.')
+        end = note('The good news? You shouldn’t feel this full for long.') + call(HELP_F)
+    elif stage == 1:
+        top = fpink(1, 'Your body gets the message.', 'Without nursing or pumping, your body learns it doesn’t need to keep making milk.', here)
+        card = f'<div class="sc"><h2>Less out. Less made.</h2>{LESS}<p>It’s the same system that builds a milk supply, just working in reverse.</p></div>'
+        t = ftip(dp(20).replace('fill="#b0718f"', 'fill="none" stroke="#8f3f66" stroke-width="3"'), 'Just take the edge off.',
+                 'Still painfully full? Hand-express until you feel comfortable, no more.', 'How to hand-express', 'handdeck')
+        end = note('As your milk slows down, that heavy feeling should ease.') + call(HELP_F)
+    else:
+        top = fpink(2, 'Almost back to yourself.', 'Your breasts may feel softer and comfier, even if a drop of milk still shows up.', here)
+        card = f'<div class="sc"><h2>Leaks can catch you by surprise.</h2>{LEAK}<p>Both can still get milk flowing, even when you’re not breastfeeding.</p></div>'
+        t = ftip(heart, 'Keep the breast pads handy.', 'Tuck a couple in your diaper bag. Leaks can take a few weeks to stop.')
+        end = note('Your body’s been through a lot. Give it time.')
+    return (HEAD.replace('</head>', CSS + '</head>', 1) +
+            f'<body><section class="wph ms" id="M"><div class="k">A little about you</div><h1>Your body’s adjusting, too.</h1><p class="lead">Even if milk isn’t on your to-do list.</p>'
+            f'{top}{card}{t}{end}</section></body></html>')
+
 if __name__ == '__main__':
     for st in range(4):
         for how in 'np':
             (S / f'ms_{st}_{how}.html').write_text(page(st, how, here=(st == 1)))
+    for st in range(3):
+        (S / f'ms_f{st}.html').write_text(fpage(st, here=(st == 0)))
     print('ok')

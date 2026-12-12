@@ -480,7 +480,7 @@
   // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.
   // Past the newborn weeks (looking back at this stage), it drops "happening now".
   const headsUp = () => { const b = X().isBreast ? X().isBreast() : true, k = days() > 42 ? 'The first weeks' : 'Happening now · First weeks';
-    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Feeling full and sore?', 'Your body is still adjusting.']; };
+    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Your milk might still come in.', 'Even when you’re formula feeding.']; };
 
   function nbHome() {
     const x = X(), f = feed(), nurse = x.nurses ? x.nurses() : true, bottleOnly = !nurse;
