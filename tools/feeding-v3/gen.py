@@ -461,9 +461,11 @@ SUBPAGES = [
                           ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
     subpage('spitup', 'spitup.html', {'Fussy or arching at feeds, too?': 'gas'}, fixes={'before': [('Worth a call.', 'Call his doctor.')]}),
     # Dec 9 (Yarden): Gassy or fussy became Gas or reflux (silent reflux too); arching and fast flow link through.
-    subpage('tq0', 'tq0.html', {'Keep him upright after feeds.': 'spitup'}),
-    subpage('tq1', 'tq1.html', {'Gulping, coughing or clicking?': 'toomuch', 'Arching and pulling off?': 'gas'}),
-    subpage('tq1_b', 'tq1_b.html', {'Gulping, coughing or clicking?': 'nipples', 'Arching and pulling off?': 'gas'}, fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
+    # Dec 12 (Yarden's mocks): Gas or reflux and newborn Pulling away, nursing and bottle versions (design-src/feeding-dec12/build_tummy.py).
+    subpage('gas_n', 'gas2_n.html', {'Less gulping, less air': 'latch'}),
+    subpage('gas_b', 'gas2_b.html', {'Less gulping, less air': 'nipples'}),
+    *[subpage(f'pa_{m}{i}', f'pa2_{m}_{i}.html', {**(({'Lean back a little': 'toomuch'} if m == 'n' else {'Try a slower nipple': 'nipples'}) if i == 1 else {}), 'Arching or squirming': 'gas'},
+              marks=[('.t2seg > span', {'data-tab': 'pull:{i}'})]) for m in ('n', 'b') for i in range(3)],
     # Dec 9: which bottle, which nipple, and how to tell flow from shape (Mass General, Nationwide Children's, Pados 2016/2019).
     subpage('nip', 'nipples.html', {'Won’t take it at all?': 'bottlerefuse'}),
     # How long feeds take (Yarden, Dec 9): nursing by age, bottles by pace. Opened from the feed walkthroughs.

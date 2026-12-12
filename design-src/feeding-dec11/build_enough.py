@@ -67,6 +67,7 @@ chart='''<div class="chart"><svg viewBox="0 0 320 120"><defs><linearGradient id=
 <line x1="22" y1="34" x2="310" y2="34" stroke="#bfb3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
 <path d="M22 34 C40 60 60 68 80 70 C140 66 190 52 232 34 C260 24 280 18 300 10" fill="none" stroke="#9b5577" stroke-width="2.6" stroke-linecap="round"/>
 <circle cx="22" cy="34" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/><circle cx="80" cy="70" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/><circle cx="232" cy="34" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/>
+<text x="80" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#8f2f5a" font-family="Figtree,sans-serif">Normal dip</text>
 <text x="132" y="27" font-size="11" fill="#9a9096" font-family="Figtree,sans-serif">Birth weight</text>
 <text x="306" y="60" text-anchor="end" font-size="11.5" font-weight="700" fill="#8f2f5a" font-family="Figtree,sans-serif">then ~1 oz a day</text>
 <text x="10" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">Birth</text><text x="56" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">First days</text><text x="210" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">~2 weeks</text></svg></div>'''
@@ -85,6 +86,6 @@ form_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'
 <p class="eqh">How much in a day?</p><div class="eq"><div><b>8 lb</b><span>his weight</span></div><i>×</i><div><b>2½ oz</b><span>per pound</span></div><i>=</i><div class="res"><b>~20 oz</b><span>a day</span></div></div><p class="dgc">After the early weeks. A guide, not a target.</p></div>'''
 pump_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.42,'2–3 oz','Weeks 2–3'),(.6,'3–4 oz','1–6 months')],'Typical breast milk amounts per feed')+'''<div class="div"></div>
 <p class="eqh">How much in a day?</p><div class="one"><b>19–30 oz</b><span>of breast milk a day,<br>from 1 to 6 months</span></div><p class="dgc">Daily needs level off. A guide, not a target.</p></div>'''
-(S/'enough3_n.html').write_text(page('If only you could see the ounces.','You can’t see how much he’s drinking, but you can see signs that milk is going in.',nurse_top))
-(S/'enough3_f.html').write_text(page('Every little ounce adds up.','Knowing how much he’s drinking is one thing. Knowing whether it’s enough is another.',form_top))
-(S/'enough3_p.html').write_text(page('Every little ounce adds up.','Knowing how much he’s drinking is one thing. Knowing whether it’s enough is another.',pump_top))
+(S/'enough3_n.html').write_text(page('If only you could see the ounces.','You can’t see the ounces, but three clues tell you milk is going&nbsp;in.',nurse_top))
+(S/'enough3_f.html').write_text(page('Every little ounce adds up.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',form_top))
+(S/'enough3_p.html').write_text(page('Every little ounce adds up.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',pump_top))
