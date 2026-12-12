@@ -442,6 +442,9 @@ SUBPAGES = [
     subpage('spitup', 'spitup.html', {'Fussy or arching at feeds, too?': 'gas'}, fixes={'before': [('Worth a call.', 'Call his doctor.')]}),
     # Dec 9 (Yarden): Gassy or fussy became Gas or reflux (silent reflux too); arching and fast flow link through.
     subpage('tq0', 'tq0.html', {'Keep him upright after feeds.': 'spitup'}),
+    # Gas or reflux and pulling away (newborn), Dec 11 (design-src/feeding-dec11/build_gp.py from Yarden's mocks)
+    subpage('gas2_n', 'gas2_n.html', {'See a deep latch': 'latchdeck'}), subpage('gas2_b', 'gas2_b.html', {'Nipples and bottles': 'nipples'}),
+    *[subpage(f'pull2_{f}_{i}', f'pull2_{f}_{i}.html', {'Gas or reflux': 'gas'}, marks=[('.opt', {'data-tab': 'pull:{i}'})]) for f in 'nb' for i in range(3)],
     subpage('tq1', 'tq1.html', {'Gulping, coughing or clicking?': 'toomuch', 'Arching and pulling off?': 'gas'}),
     subpage('tq1_b', 'tq1_b.html', {'Gulping, coughing or clicking?': 'nipples', 'Arching and pulling off?': 'gas'}, fixes={'before': [('Crying before he latches?', 'Crying before the bottle?')]}),
     # Dec 9: which bottle, which nipple, and how to tell flow from shape (Mass General, Nationwide Children's, Pados 2016/2019).
