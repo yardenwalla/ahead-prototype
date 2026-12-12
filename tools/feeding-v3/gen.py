@@ -383,6 +383,8 @@ DECKS = [
     deck('deck_formula_r', 'deck_formula_r.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
 ]
 
+# Getting enough, Dec 11 (design-src/feeding-dec11/build_enough.py from Yarden's mocks): nursing, formula, pumping
+ENOUGH3 = [subpage(f'enough3_{k}', f'enough3_{k}.html') for k in 'nfp']
 ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight', 'How much milk should he have?': 'amount'},
     fixes={'before': [('How much milk should he have?', 'How much per feed?')]},
     marks=[('.who2', {'data-slot': 'who'}), ('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
@@ -572,7 +574,7 @@ ML = [
     subpage('rfs_cups', 'rfs_cups.html'),
 ]
 
-PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + [mlhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF + ML
+PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + [mlhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH] + ENOUGH3 + [STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF + ML
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write
