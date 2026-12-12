@@ -39,8 +39,9 @@ hungry = step(1, 'Catch him before the cry.', 'He’ll usually give you a little
     tiles([('assets/feeding_new/hungry-root.png', 'Looking for milk', ''), ('assets/feeding/cue-2.jpg', 'Hands to mouth', ''), ('assets/feeding/cue-1.jpg', 'Smacking lips', '')])
     + '<div class="inner"><b>Already crying?</b><span>Hold him close to calm him a little. Feeding is easier once he’s&nbsp;settled.</span></div>', 'hero')
 burp = lambda sub, extra: (f'<div class="inter"><div class="ey">A little intermission</div><h2>Time for a burp?</h2><p class="sb">{sub}</p>'
-    + tiles([('assets/feeding/nb-burp.jpg', 'Over your shoulder', ''), ('assets/feeding/burp-sitting.jpg', 'Sitting on your lap', ''), ('assets/feeding/burp-tummy.jpg', 'Across your lap', '')], cls='ctr')
-    + '<p class="nt">Support his head and neck. Gently rub or pat his back. No burp after a few minutes? That’s&nbsp;okay.</p>' + extra + '</div>')
+    + tiles([('assets/feeding/nb-burp.jpg', 'Shoulder', ''), ('assets/feeding/burp-sitting.jpg', 'Sitting up', ''), ('assets/feeding/burp-tummy.jpg', 'Tummy down', '')], cls='ctr big')
+    + '<p class="nt cen">Support his head, then gently pat hisSupport his head, then gently rub or pat his&nbsp;back.nbsp;back.</p>'
+    + '<div class="okc"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg><span>No burp after a few minutes? That’s&nbsp;okay.</span></div>' + extra + '</div>')
 def help_card(sub, safety):
     return (f'<div class="hc"><a class="hrow">{ic("heart")}<div><b>Feeding not going smoothly?</b><span>{sub}</span></div>{CH}</a>'
             f'<p class="sf">{safety}</p></div>')
@@ -64,12 +65,11 @@ NURSE = [
     + row('pause', 'Pulling off or coughing?', 'Pause and let him settle. Milk may be flowing too&nbsp;quickly.') + '<hr>'
     + row('leak', 'The other side is leaking.', 'Keep a burp cloth&nbsp;handy.')),
   burp('Try when he comes off the first breast, or if he seems&nbsp;uncomfortable.',
-       '<hr><div class="os"><b>Offer the other side.</b><span>He might be ready for seconds. He doesn’t have to take&nbsp;both.</span></div>'),
-  step(5, 'Hello, milk-drunk baby.', '',
-    tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands. Tight fists often mean&nbsp;hungry.')], n=2)
-    + '<p class="tx">Let his cues, rather than the clock, tell you when he’s&nbsp;done.</p><hr>'
-    + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change, then offer again. Especially if he was born&nbsp;early.')
-    + '<hr>' + link('Is he getting enough?')),
+       '<div class="os"><span class="ico" style="background:#fff3dc"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg></span><div><b>Then offer the other side.</b><span>He might want seconds. He doesn’t have to take&nbsp;both.</span></div></div>'),
+  step(5, 'Hello, milk-drunk baby.', 'Let his cues, rather than the clock, tell you when he’s&nbsp;done.',
+        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
+        + '<div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'
+        + link('Is he getting enough?')),
   nxt('Switch it up.', 'Start your next feed on the breast he took second, or the one he didn’t&nbsp;take.'),
   help_card('Sore nipples, a sleepy baby or a feed that seems to go on&nbsp;forever?',
             'Too sleepy to feed or hard to wake? Get urgent care. Can’t wake him? Call&nbsp;911.'),
@@ -95,11 +95,10 @@ def bottle(bm):
         + row('pause', 'Gulping or spilling milk?', 'Lower the bottle to pause the flow. He may need a slower&nbsp;nipple.') + '<hr>'
         + row('nip', 'Working hard but barely drinking?', 'Check for a blocked nipple. He may need a faster&nbsp;flow.')),
       burp('Try when he takes a break or starts&nbsp;squirming.', ''),
-      step(5, 'Hello, milk-drunk baby.', '',
-        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands. Tight fists often mean&nbsp;hungry.')], n=2)
-        + '<p class="tx">Still milk in the bottle? That’s okay. No need to persuade him to&nbsp;finish.</p><hr>'
-        + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change, then offer again. Especially if he was born&nbsp;early.')
-        + '<hr>' + link('Is he getting enough?')),
+      step(5, 'Hello, milk-drunk baby.', 'Milk left in the bottle? That’s okay. No need to coax him to&nbsp;finish.',
+        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands, not tight&nbsp;fists.')], n=2, cls='tall')
+        + '<div class="soft">' + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change. Early babies often need&nbsp;this.') + '</div>'
+        + link('Is he getting enough?')),
       nxt('A little milk left over?', left),
       help_card('Gulping, fussing or taking a long time to&nbsp;finish?',
                 'Too sleepy to feed or hard to wake? Get urgent care. Can’t wake him? Call&nbsp;911.'),
@@ -117,7 +116,7 @@ CSS = ('<style>'
  '.tl figure{margin:0}.tl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#f6e1e7}'
  '.tl figcaption{margin-top:7px;font-size:14px;line-height:1.3}.tl figcaption b{display:block;font-weight:650}.tl figcaption span{display:block;color:#6c6875;margin-top:2px}'
  '.tl.ctr figcaption{text-align:center}'
- '.inner{background:#fdf6f8;border-radius:14px;padding:12px 13px;margin-top:14px}.inner b,.os b{display:block;font-size:15.5px}.inner span,.os span{display:block;font-size:14.5px;color:#5d5560;margin-top:3px;line-height:1.45}'
+ '.inner{background:#fdf6f8;border-radius:14px;padding:12px 13px;margin-top:14px}.inner b,.os b{display:block;font-size:15.5px}.inner span,.os>div>span{display:block;font-size:14.5px;color:#5d5560;margin-top:3px;line-height:1.45}'
  '.wide img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;display:block}'
  '.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{background:#f5efe9;border-radius:8px;padding:5px 9px;font-size:13px;color:#4f4a55}'
  'hr{border:0!important;border-top:1px solid #f0e8e4!important;height:0!important;background:none!important;margin:12px 0!important}'
@@ -143,6 +142,13 @@ CSS = ('<style>'
  '.sf{font-size:13px;color:#6c6875;line-height:1.45;margin:12px 0 0;padding-top:12px;border-top:1px solid #f0e8e4}'
  '.hold4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.hold4 figure{margin:0;background:#fff;border-radius:18px;padding:8px 8px 12px}'
  '.hold4 img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}.hold4 b{display:block;font-size:15px;margin:8px 2px 0}.hold4 span{display:block;font-size:14px;color:#5d5560;line-height:1.4;margin:2px 2px 0}'
+ '.tl.big img{aspect-ratio:1/1;border-radius:14px}.tl.ctr figcaption b{font-size:14px}.nt.cen{text-align:center;margin-top:14px}'
+ '.okc{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;font-size:13.5px;color:#6a5a3a;background:#fff8ea;border-radius:999px;padding:7px 12px;width:max-content;max-width:100%}'
+ '.okc svg{width:14px;height:14px;fill:none;stroke:#a8702a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}'
+ '.os{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-top:16px}.os .ico svg{stroke:#8f2f5a}'
+ '.tl.tall img{aspect-ratio:4/5;border-radius:14px}'
+ '.fist{font-size:13.5px;color:#6c6875;margin:12px 0 0;text-align:center}'
+ '.soft{background:#f5f6fb;border-radius:16px;padding:12px;margin:14px 0 12px}'
  '</style>')
 TOP = '<div class="k">A feed, start to finish</div><h1>He’s hungry. Now what?</h1><p class="lead">Let’s go through a feed&nbsp;together.</p>'
 def page(name, parts, top=TOP):
