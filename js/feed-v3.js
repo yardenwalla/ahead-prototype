@@ -98,8 +98,7 @@
     ['ff_amount', () => feed() !== 'Formula', '<b>Still about 24–32 oz a day.</b><span>Formula still covers most of {p} needs.</span>', () => feed() === 'Both' ? '<b>Bottles about as often as before.</b><span>Breast milk and formula still cover most of {p} needs.</span>' : '<b>Bottles about as often as before.</b><span>Breast milk still covers most of {p} needs.</span>'],
     ['ff_amount_n', () => feed() === 'Both', '<span>Breast milk still covers most of {p} needs.</span>', '<span>Breast milk and formula still cover most of {p} needs.</span>'],
     ['enough2', () => !nurse(), 'Two other clues to look for.', 'One more clue to look for.'],
-    ['cluster', () => !breast(), 'It’s not low supply. Feed {o} when {s} {ask|asks}. Nursing? It helps you make more.',
-      'It doesn’t mean anything’s wrong. Feed {o} when {s} {ask|asks}.'],
+    // cluster: bottle families have their own page (cluster_b) since Dec 11
     ['tq5', () => feed() === 'Formula', 'Before changing formula or cutting out dairy.', 'Before changing formula.'],
     // Main page: the problems link names the parent's own aches too (QA Dec 7; one line only)
     // Bottles & formula: the amount for his age, right on the step (Dec 7)
@@ -140,7 +139,7 @@
   const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
-    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: 'cluster', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
+    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: () => nurse() ? 'cluster' : 'cluster_b', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     nipples: 'nip', flnurse: 'fl_nurse', nholds: 'nholds', flbottle: 'fl_bottle',
@@ -148,7 +147,7 @@
     vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'topup' : 'bhub5_pump',
     milk: () => MILK()[pick.milk != null ? pick.milk : milkStage()],
-    enough: 'enough2', store: 'store', bottlekeep: 'store_f', size: 'size',
+    enough: () => nurse() ? 'enough3_n' : feed() === 'Formula' ? 'enough3_f' : 'enough3_p', store: 'store', bottlekeep: 'store_f', size: 'size',
     amount: () => feed() === 'Formula' ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
     // Walkthroughs. Bottle families get the bottle feed; breast milk bottles keep for 2 hours, formula for 1.
     feeddeck: () => nurse() ? 'walk_nurse' : (feed() === 'Breast milk' ? 'walk_bottle_bm' : 'walk_bottle_f'), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
@@ -207,6 +206,21 @@
     const bar = w.querySelector('.x-albar i'); if (bar) bar.style.width = (t.length / 9 * 100) + '%';
     w.querySelectorAll('[data-fftry]').forEach(b => { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); b.setAttribute('onclick', `__fv3Tried(this,'${b.dataset.fftry}')`); b.setAttribute('onkeydown', kb); }); };
   const CTRL = {
+    // Getting enough (Dec 11): diapers by day (Day 1, 3, 5, 6+ pills) and the bottle tile for his age.
+    enough3: { init: (w, st) => { const d = days(); st.day = st.day != null ? st.day : d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; st.real = d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; },
+      apply: (w, st) => { const fm = feed() === 'Formula', D = [
+          { l: 'Day 1', n: 1, wet: '1+', poop: '1+', c: ['#3b3430', 'Black, sticky'] }, { l: 'Day 3', n: 3, wet: '3+', poop: '3+', c: ['#6b7335', 'Greenish'] },
+          { l: 'Day 5', n: 5, wet: '5+', poop: fm ? '1+' : '3+', c: fm ? ['#c9a25a', 'Tan to yellow'] : ['#d6a235', 'Yellow'] },
+          { l: 'Day 6+', n: 6, wet: '6+', poop: fm ? '1+' : '3+', c: fm ? ['#b8955a', 'Yellow to tan'] : ['#e2b43c', 'Yellow, seedy'] }][st.day];
+        const q = s => w.querySelector(s);
+        const who = q('.x-who4'); if (who) who.textContent = st.day === st.real ? `${nm()} today` : D.l;
+        const wet = q('.x-wet b'), po = q('.x-poo b'); if (wet) wet.textContent = D.wet; if (po) po.textContent = D.poop;
+        const mini = q('.x-mini4'); if (mini) { const one = mini.querySelector('svg'); mini.innerHTML = ''; for (let i = 0; i < D.n; i++) mini.appendChild(one.cloneNode(true)); }
+        const pc = q('.x-pc4'); if (pc) pc.innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`;
+        w.querySelectorAll('.x-seg > span').forEach((s, i) => { s.classList.toggle('x-on', i === st.day); s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0');
+          s.setAttribute('onclick', `__fv3Set(this,'day',${i})`); s.setAttribute('onkeydown', kb); });
+        const d = days(), age = feed() === 'Formula' ? (d < 21 ? 0 : d < 50 ? 1 : 2) : (d < 8 ? 0 : d < 28 ? 1 : 2);
+        w.querySelectorAll('.x-bt3 > div').forEach((t, i) => { t.classList.toggle('x-now', i === age); const sm = t.querySelector('small'); if (sm) sm.textContent = i === age ? `${nm()} now` : ''; }); } },
     // Is he getting enough: wet diapers and poops by day of life (slider: Day 1, 3, 5, 6+).
     enough2: { init: (w, st) => { const d = days(); st.day = st.day != null ? st.day : d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; st.real = d <= 1 ? 0 : d <= 3 ? 1 : d <= 5 ? 2 : 3; },
       apply: (w, st) => { const fm = feed() === 'Formula', D = [
@@ -364,6 +378,7 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done('Copied. Paste it in a message.'), () => {}); };
   const states = {};
   ALG.forEach(k => ['', '_t'].forEach(t => { CTRL['ffal_' + k + t] = { init: algPaint, apply() {} }; }));
+  ['enough3_n', 'enough3_f', 'enough3_p'].forEach(t => { CTRL[t] = CTRL.enough3; });
   // Meal ideas: Breakfast / Lunch / Dinner / Snacks, filled from the recipe library (feedback-1130.js).
   const IDEAS = [['breakfast', ['pancakes', 'omelet', 'eggybread', 'tofuscramble']], ['lunch', ['lentil', 'pasta', 'fritters', 'shrimprice']],
     ['dinner', ['chili', 'salmon', 'meatballs', 'cottagepie']], ['a snack', ['yogurt', 'eggbites', 'muffins', 'tahinibites']]];

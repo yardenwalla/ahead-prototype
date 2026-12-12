@@ -247,6 +247,7 @@ def ffhome_variant(n):
             ('.an6 a', {'data-go': 'foodlist'}), ('.c5:has(.ph3) .hd5', {'data-go': 'ffface'}), ('.c5:has(.ph3) .pr', {'data-go': 'ffhub'}),
             ('.c5:has(.gs) .hd5', {'data-go': 'ffamount'}), ('.rw:nth-of-type(1)', {'data-go': 'ffallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'fftextures'}),
             ('.c5:not(:has(.ph3)):not(:has(.gs)) .pr', {'data-go': 'rfsgag'}), ('.hu5', {'data-go': 'recipes'}), ('.nx5', {'data-go': 'next4'}),
+            ('.c5:has(.gs) .an6 a', {'data-go': 'ffday'}),  # Dec 11 (Yarden): under the milk line, like Meals' "His day of meals and milk"
         ])
         personalize(sec, f'ffhome_{n}', {})
         return f'ffhome_{n}', sec, [('', css_text)]
@@ -394,9 +395,10 @@ DECKS = [
     deck('deck_formula_r', 'deck_formula_r.html', {'Which formula?': 'whichformula', 'Can I still use this bottle?': 'bottlekeep'}),
 ]
 
-# Dec 11 (Yarden): no "Leo · day 6+" eyebrow on the slider card, and no "How much per feed?" row under the clues.
-ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight'}, drop=('.who2',),
-    marks=[('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
+# Getting enough, Dec 11 (design-src/feeding-dec11/build_enough.py from Yarden's mocks): nursing, formula, pumping
+ENOUGH3 = [subpage(f'enough3_{k}', f'enough3_{k}.html') for k in 'nfp']
+ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight'},
+    marks=[('.who2', {'data-slot': 'who'}), ('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
            ('.duo2 .tl:nth-of-type(2) b', {'data-slot': 'poops'}), ('.duo2 .tl:nth-of-type(2) .pc', {'data-slot': 'poopc'}),
            ('.scale .fill', {'data-slot': 'fill'}), ('.scale .kn', {'data-slot': 'knob'}), ('.sl > span', {'data-day': '{i}'})])
 # The time tiles are gone from both storage pages (Yarden, Dec 6): they read as a second answer and looked tappable.
@@ -428,7 +430,8 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
-    *[subpage(f'exday_{i}', f'exday_{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    # A day of feeds, Dec 11 (design-src/feeding-dec11, export_app.py): the toggle only changes the pink card; both states stay stacked so it keeps one height
+    *[subpage(f'exday_{i}', f'exday2_{i}.html', marks=[('.lkr', {'data-go': 'amount'}), ('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     # Dec 11 (Yarden's mock): a feed, start to finish as one scrolling page with a numbered rail (design-src/feeding-dec5/build_feed2.py).
     # Dec 11 evening (Yarden's two full-page mocks): a feed, start to finish, rebuilt (design-src/feeding-dec5/build_feed3.py).
     subpage('walk_nurse', 'walk_nurse.html', {'Other nursing positions': 'nholds', 'See a good latch up close': 'latchdeck', 'How long should a feed take?': 'flnurse', 'Is he getting enough?': 'enough', 'Feeding not going smoothly?': 'challenges'},
@@ -439,10 +442,11 @@ SUBPAGES = [
         'How long should a feed take?': 'flnurse', 'Is he getting enough?': 'enough'},
         marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]),
     # A day of feeds, Dec 10 (design-src/feeding-dec10, export_v3.py): nursing and exclusively pumping versions; formula keeps exday_*
-    *[subpage(f'dayn_{i}', f'dayn_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
-    *[subpage(f'dayp_{i}', f'dayp_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
-    subpage('cluster', 'cluster.html'),
-    subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),
+    *[subpage(f'dayn_{i}', f'dayn2_{i}.html', {'Make nursing more comfortable': 'hurts'}, marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    *[subpage(f'dayp_{i}', f'dayp2_{i}.html', marks=[('.lkr', {'data-go': 'amount'}), ('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    # Cluster feeding and waking to feed, Dec 11 (design-src/feeding-dec11/build_cw.py from Yarden's mocks); bottle families get cluster_b
+    subpage('cluster', 'cluster2.html', marks=[('.lkr', {'data-go': 'enough'})]), subpage('cluster_b', 'cluster2_b.html', marks=[('.lkr', {'data-go': 'enough'})]),
+    subpage('wake', 'wake2.html'),
     subpage('hub3_nb', 'hub3_nb.html', {
         'Spitting up': 'spitup', 'Gas or reflux': 'gas', 'Poop looks different': 'poop', 'Could it be a milk allergy?': 'allergy',
         'Pulling away or refusing': 'pullaway', 'Won’t take a bottle': 'bottlerefuse', 'Worried about weight gain': 'weight',
@@ -589,7 +593,7 @@ ML = [
     subpage('rfs_cups', 'rfs_cups.html'),
 ]
 
-PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + [mlhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH, STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF + ML
+PAGES = [build_nbhome, build_mfhome, build_rfshome] + [ffhome_variant(n) for n in range(3)] + [mlhome_variant(n) for n in range(3)] + SUBPAGES + DECKS + [ENOUGH] + ENOUGH3 + [STORE, STORE_F, SIZE] + AMOUNTS + MILKFEEDS + RFS + FF + ML
 RUNTIME_CLASSES = {'on'}  # classes the app toggles at runtime, so their rules are kept
 
 # ---------------------------------------------------------------- write

@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Figtree;font-weight:400;src:url(../feeding-dec5/fonts/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:500;src:url(../feeding-dec5/fonts/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(../feeding-dec5/fonts/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(../feeding-dec5/fonts/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:800;src:url(../feeding-dec5/fonts/figtree-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ece6df;font-family:Figtree,sans-serif;color:#2f2430;-webkit-font-smoothing:antialiased}
+#P{width:390px;margin:0 auto;background:#f7f4ee;padding:0 20px 28px;min-height:100vh}
+.apb{display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px}
+.logo{font-weight:800;font-size:27px;letter-spacing:-1px;color:#2b2732}.logo i{font-style:normal;color:#c08a5a}
+.av{width:40px;height:40px;border-radius:50%;background:#efe9e1;display:grid;place-items:center;font-weight:600;color:#3a3542}
+.aph{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;margin:6px 0 16px}
+.aph svg{width:20px;height:20px;fill:none;stroke:#302d3c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aph div{text-align:center}.aph b{display:block;font-size:19px;font-weight:700;color:#2b2732}.aph small{font-size:13.5px;color:#6d666d}
+.k{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#9b4766}
+h1{font-size:25px;line-height:1.18;letter-spacing:-.4px;margin:6px 0 6px;color:#2f2430}
+.lead{font-size:15px;color:#6d666d;line-height:1.4}
+.top{background:linear-gradient(160deg,#f9dde7,#fcebf0 60%,#fdf0ea);border-radius:24px;margin-top:16px;padding:10px 10px 14px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sw button{border:0;border-radius:14px;padding:10px 0;font:700 14.5px Figtree;color:#3c1f2e;background:rgba(255,255,255,.45);cursor:pointer}
+.sw button.on{background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.08)}
+.cy{padding:14px 6px 0}
+.cy .tm{display:flex;justify-content:space-between;font-size:12.5px;color:#7d6a72;margin-bottom:6px}
+.strip{display:flex;height:72px;border-radius:14px;overflow:hidden;background:#fff}
+.strip div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 3px;line-height:1.15;transition:flex-grow .6s cubic-bezier(.5,0,.2,1);flex:1 1 0;min-width:62px;overflow:hidden}
+.strip b{font-size:12.5px;font-weight:700;line-height:1.1}.strip span{font-size:11.5px;white-space:nowrap;margin-top:1px}
+.s1{background:#8f4a68;color:#fff}.s2{background:#f3c9d8;color:#3c1f2e}.s3{background:#b8708f;color:#fff}.s4{background:#fff;color:#3c1f2e}
+.dl{margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 12px 10px}
+.dl .lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#3c1f2e;margin-bottom:8px}.dl .lb span{color:#8f2f5a}
+.dt{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,#e3e2f3 0%,#fbf0d9 30%,#fdf3e1 60%,#f3dfe8 78%,#e3e2f3 100%)}
+.dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.dl .ax2{display:flex;justify-content:space-between;font-size:11.5px;color:#7d6a72;margin-top:5px}
+.st{margin-top:10px}
+.st{display:grid;grid-template-columns:1fr 1fr;margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 0}
+.st.one{grid-template-columns:1fr}.st div{text-align:center}.st div+div{border-left:1px solid #f1d6dd}
+.st b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.st span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}
+.cap{padding:14px 8px 2px}.cap b{display:block;font-size:17px;color:#2f2430}.cap span{display:block;font-size:14px;color:#7d6a72;margin-top:3px;line-height:1.4}
+.c5{background:#fff;border-radius:22px;padding:16px 16px 6px;margin-top:14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
+.c5 h2{font-size:19px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin-bottom:4px}
+.rw{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.rw+.rw{border-top:1px solid #f1ebe8}
+.ib{width:36px;height:36px;border-radius:50%;display:grid!important;place-items:center;flex:none;margin:0!important}
+.ib svg{width:19px;height:19px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rw b{display:block;font-size:15.5px;color:#2f2430}.rw span{display:block;font-size:13.5px;color:#7d6a72;margin-top:2px;line-height:1.4}
+.gk{background:#e9effb;border-radius:20px;padding:14px 16px;margin-top:14px}
+.gk small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#3d5a86}.gk b{display:block;font-size:17px;margin-top:4px;color:#25304a}.gk span{display:block;font-size:14px;color:#5d6478;margin-top:2px;line-height:1.4}
+.nf{text-align:center;font-size:12.5px;color:#8d8590;margin:14px 0 0}
+</style>
+<style>
+.sw3{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.6);border-radius:16px;padding:4px}
+.sw3 button{border:0;border-radius:13px;padding:10px 0;width:100%;text-align:center;font:700 14.5px Figtree,system-ui,sans-serif;color:#8f2f5a;background:transparent;cursor:pointer}
+.sw3 button.on{background:#8f2f5a;color:#fff}
+.h3{font-size:18px;font-weight:800;letter-spacing:-.2px;color:#2f2430;margin:18px 6px 0}
+.ac{display:grid;grid-template-columns:62px 1fr;gap:10px 8px;align-items:center;margin:0 6px}.ac.one{grid-template-columns:1fr}
+.ac em{font-style:normal;font-size:13px;font-weight:700;color:#2f2430}
+.ac .dt{position:relative;height:32px;border-radius:15px;background:linear-gradient(90deg,#fbf0d9 0%,#fdf3e1 30%,#f6dbe4 58%,#e3e2f3 78%,#e3e2f3 92%,#f3e6ea 100%)}
+.ac .dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.ac .dt u.p{background:#c497b0;border-radius:4px;width:8px;height:16px;margin:-8px 0 0 -4px}
+.ac .dt u.k{border-radius:4px;width:8px;height:16px;margin:-8px 0 0 -4px}
+.ax4{display:flex;justify-content:space-between;font-size:12px;color:#7d6a72;margin:6px 6px 0}
+.sm{position:relative;height:20px;margin:12px 6px 4px}.sm span{position:absolute;top:0;transform:translateX(-50%)}.sm svg{width:17px;height:17px;fill:none;stroke:#a35a7a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tot{background:rgba(255,255,255,.8);border-radius:16px;margin:16px 6px 0;padding:12px 12px 11px;text-align:center}
+.tot b{display:block;font-size:26px;font-weight:800;color:#8f2f5a;letter-spacing:-.4px;line-height:1.1}
+.tot span{display:block;font-size:14px;font-weight:600;color:#2f2430;margin-top:2px}.tot small{display:block;font-size:13px;color:#7d6a72;margin:6px auto 0;line-height:1.4}
+.dv{height:1px;background:#efc9d6;margin:18px 6px 0}
+.cy{padding:8px 6px 0}
+.fn3{font-size:13px;color:#6d5a62;margin:10px 6px 0;line-height:1.4}
+.ex{font-size:12px;color:#8d8590;text-align:center;margin:12px 6px 0}
+.top{padding:10px 10px 14px}.strip div{min-width:72px}.strip b{font-size:12px}.cy .tm{margin-top:2px}
+</style>
+<style>
+.c1{background:rgba(255,255,255,.8);border-radius:16px;margin:16px 6px 0;padding:13px 14px}.c1 b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.c1 span{display:block;font-size:15px;line-height:1.42;color:#2f2430;margin-top:3px}
+.c2{font-size:15px;line-height:1.42;color:#2f2430;margin:12px 6px 0}.c2 b{display:block;font-size:17px;margin-bottom:2px}
+.strip div{min-width:64px}.strip div.s4 b{font-size:15px}.strip div.s4 span{font-size:12.5px}
+</style><style>
+.top{padding:10px 10px 16px}
+.c1{display:flex;gap:14px;align-items:center}
+.c1 .pi{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(143,47,90,.08)}
+.c1 .pi svg{width:34px;height:34px;fill:none;stroke:#8f4a68;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.c1 b{font-size:20px;line-height:1.2;font-weight:700}.c1 span{font-size:14.5px;margin-top:2px}
+.c5 .sub{font-size:14px;color:#7d6a72;margin:0 0 12px;line-height:1.4}
+.fl{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;gap:4px;align-items:start;padding-bottom:12px}
+.fl .ar{padding-top:40px;text-align:center}.fl .ar svg{width:14px;height:14px;fill:none;stroke:#b8708f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl figure{text-align:center}
+.fl img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.fl b{display:block;font-size:15px;color:#2f2430;margin-top:8px}
+.fl span{display:block;font-size:14px;color:#7d6a72;margin-top:2px;line-height:1.3}
+.tr{background:#fff6e2;border-radius:20px;padding:14px 10px 14px;margin-top:14px}
+.tr small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e;margin-left:4px}
+.tr h2{font-size:19px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:4px 4px 12px}
+.tg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tg div{background:#fff;border-radius:14px;padding:14px 4px 14px;text-align:center}
+.tg .ib{margin:0 auto 8px!important}
+.tg b{display:block;font-size:14.5px;font-weight:700;color:#2f2430;line-height:1.25}
+.tg span{display:block;font-size:14px;color:#7d6a72;margin-top:4px;line-height:1.3}
+</style><style>
+.top .fp{background:rgba(255,255,255,.8);border-radius:16px;margin:12px 6px 0;padding:14px 8px 4px}
+.top .fp h2,.top .fp .sub{margin-left:4px;margin-right:4px}
+.top .fl{grid-template-columns:1fr 8px 1fr 8px 1fr!important;gap:3px!important}.top .fl .ar svg{width:9px!important;height:9px!important}
+.top .fp h2{font-size:17px;line-height:1.25;color:#2f2430;margin-bottom:2px}
+.top .fp .sub{font-size:13.5px;color:#7d6a72;margin:0 0 12px;line-height:1.4}
+.top .fp .rw{border-top:1px solid #f1e2e7!important}
+.top .ex{margin-top:12px}
+</style></head><body><section id="P">
+<div class="apb"><span class="logo">ahead<i>.</i></span><span class="av"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#302d3c;stroke-width:1.6"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span></div>
+<div class="aph"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 1 week</small></div><span></span></div>
+<div class="k">EXCLUSIVELY PUMPING</div><h1>Feed. Pump. Wash. Repeat.</h1><p class="lead">No wonder feeding feels like a full-time job.</p>
+<div class="top"><div class="sw3"><button class="on" data-k="a">These first weeks</button><button data-k="b">As he grows</button></div><div class="h3">Two routines, one day.</div><div class="sm" style="margin-left:76px"><span style="left:25%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></span><span style="left:75%"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></span></div><div class="ac"><em>Bottles</em><div class="dt"><u id="b0" class="" style="opacity: 1; left: 0.833333%;"></u><u id="b1" class="" style="opacity: 1; left: 10.8333%;"></u><u id="b2" class="" style="opacity: 1; left: 17.0833%;"></u><u id="b3" class="" style="opacity: 1; left: 26.6667%;"></u><u id="b4" class="" style="opacity: 1; left: 36.6667%;"></u><u id="b5" class="" style="opacity: 1; left: 43.3333%;"></u><u id="b6" class="" style="opacity: 1; left: 48.3333%;"></u><u id="b7" class="" style="opacity: 1; left: 53.75%;"></u><u id="b8" class="" style="opacity: 1; left: 66.6667%;"></u><u id="b9" class="" style="opacity: 1; left: 80%;"></u></div><em>Pumps</em><div class="dt"><u id="p0" class="p" style="opacity: 1; left: 2.91667%;"></u><u id="p1" class="p" style="opacity: 1; left: 14.1667%;"></u><u id="p2" class="p" style="opacity: 1; left: 20.4167%;"></u><u id="p3" class="p" style="opacity: 1; left: 29.5833%;"></u><u id="p4" class="p" style="opacity: 1; left: 39.1667%;"></u><u id="p5" class="p" style="opacity: 1; left: 45.8333%;"></u><u id="p6" class="p" style="opacity: 1; left: 51.25%;"></u><u id="p7" class="p" style="opacity: 1; left: 56.6667%;"></u><u id="p8" class="p" style="opacity: 1; left: 70.4167%;"></u><u id="p9" class="p" style="opacity: 1; left: 84.1667%;"></u></div></div><div class="ax4" style="margin-left:76px"><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span><span>6 am</span></div><div class="c1" id="c1"><span class="pi"><svg viewBox="1.5 1 21 22"><ellipse cx="4.2" cy="7" rx="1.6" ry="4.5"/><path d="M4.2 2.5 10 5.6h3.2V10M4.2 11.5 10 8.4h0.8V10"/><path d="M9.3 10h5.4v1.6H9.3z"/><path d="M9.6 11.6h4.8v8.4a1.6 1.6 0 0 1-1.6 1.6h-1.6a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M11.8 15h2.6M11.8 18h2.6"/></svg></span><div><b>8–12 pumps a day</b><span>About as often as he drinks, even if the times don’t match.</span></div></div><div class="fp"><h2>So, how do you fit it all in?</h2><p class="sub">On your own with him? Try this order.</p>
+<div class="fl"><figure><img src="../../assets/feeding_new/bottle-paced.png" style="object-position:62% 50%"><b>Feed him</b><span>He eats first.</span></figure><div class="ar"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></div>
+<figure><img src="../../assets/sleep/bassinetnap.jpg"><b>Settle him</b><span>Awake or asleep.</span></figure><div class="ar"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></div>
+<figure><img src="../../assets/feeding/pump-3.jpg" style="object-position:40% 50%"><b>Pump</b><span>Then wash up.</span></figure></div></div>
+<p class="ex">An example, not a schedule.</p></div>
+<div class="c5"><h2>Of course, he has other plans.</h2>
+<div class="rw"><span class="ib" style="background:#e6f5ec"><svg viewBox="0 0 24 24"><path d="M10 2.5h4v3h-4zM9 5.5h6l1.5 3v11a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-11z"></path><path d="M7.5 12h5M7.5 15.5h5"></path></svg></span><div><b>It’s pump time, but he’s still eating.</b><span>Finish his feed, then pump. You can leave a shorter gap before your next pump.</span></div></div>
+<div class="rw"><span class="ib" style="background:#e7effc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M9 15.5a4 4 0 0 1 6 0M9.5 10h0M14.5 10h0"></path></svg></span><div><b>He fusses while you pump.</b><span>Nearly done? Talk to him or offer a pacifier. Still upset or just starting? Settle him first.</span></div></div>
+<div class="rw"><span class="ib" style="background:#fff3dc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span><div><b>Your next pump is already due.</b><span>Pump now rather than skip it, then space today’s other pumps a little closer.</span></div></div></div>
+<div class="tr"><small>A LITTLE TRICK</small><h2>A few ways to get time back.</h2><div class="tg">
+<div><span class="ib" style="background:#fdeee6"><svg viewBox="0 0 24 24"><path d="M4 9h7v11H4zM5 9V6h5v3M13 9h7v11h-7zM14 9V6h5v3"></path></svg></span><b>Spare parts</b><span>A clean, dry set ready to go.</span></div>
+<div><span class="ib" style="background:#e7effc"><svg viewBox="0 0 24 24"><path d="M6 11V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"></path><path d="M4 11a2 2 0 0 1 2 2v2h12v-2a2 2 0 1 1 4 0v4H2v-4a2 2 0 0 1 2-2zM5 17v3M19 17v3"></path></svg></span><b>A pump spot</b><span>Everything within reach.</span></div>
+<div><span class="ib" style="background:#fdeef2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9.5" r="2.5"></circle><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15 14.5c3 0 5.5 1.5 5.5 4.5"></path></svg></span><b>Split the jobs</b><span>They feed.<br>You pump.</span></div></div></div>
+<div class="gk"><small>GOOD TO KNOW</small><b>Regular, not perfect.</b><span>Times can shift day to day. What matters most is keeping up the number of pumps.</span></div>
+</section></body></html>

@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Figtree;font-weight:400;src:url(../feeding-dec5/fonts/figtree-latin-400-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:500;src:url(../feeding-dec5/fonts/figtree-latin-500-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:600;src:url(../feeding-dec5/fonts/figtree-latin-600-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(../feeding-dec5/fonts/figtree-latin-700-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:800;src:url(../feeding-dec5/fonts/figtree-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ece6df;font-family:Figtree,sans-serif;color:#2f2430;-webkit-font-smoothing:antialiased}
+#P{width:390px;margin:0 auto;background:#f7f4ee;padding:0 20px 28px;min-height:100vh}
+.apb{display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px}
+.logo{font-weight:800;font-size:27px;letter-spacing:-1px;color:#2b2732}.logo i{font-style:normal;color:#c08a5a}
+.av{width:40px;height:40px;border-radius:50%;background:#efe9e1;display:grid;place-items:center;font-weight:600;color:#3a3542}
+.aph{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;margin:6px 0 16px}
+.aph svg{width:20px;height:20px;fill:none;stroke:#302d3c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aph div{text-align:center}.aph b{display:block;font-size:19px;font-weight:700;color:#2b2732}.aph small{font-size:13.5px;color:#6d666d}
+.k{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#9b4766}
+h1{font-size:25px;line-height:1.18;letter-spacing:-.4px;margin:6px 0 6px;color:#2f2430}
+.lead{font-size:15px;color:#6d666d;line-height:1.4}
+.top{background:linear-gradient(160deg,#f9dde7,#fcebf0 60%,#fdf0ea);border-radius:24px;margin-top:16px;padding:10px 10px 14px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sw button{border:0;border-radius:14px;padding:10px 0;font:700 14.5px Figtree;color:#3c1f2e;background:rgba(255,255,255,.45);cursor:pointer}
+.sw button.on{background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.08)}
+.cy{padding:14px 6px 0}
+.cy .tm{display:flex;justify-content:space-between;font-size:12.5px;color:#7d6a72;margin-bottom:6px}
+.strip{display:flex;height:72px;border-radius:14px;overflow:hidden;background:#fff}
+.strip div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 3px;line-height:1.15;transition:flex-grow .6s cubic-bezier(.5,0,.2,1);flex:1 1 0;min-width:62px;overflow:hidden}
+.strip b{font-size:12.5px;font-weight:700;line-height:1.1}.strip span{font-size:11.5px;white-space:nowrap;margin-top:1px}
+.s1{background:#8f4a68;color:#fff}.s2{background:#f3c9d8;color:#3c1f2e}.s3{background:#b8708f;color:#fff}.s4{background:#fff;color:#3c1f2e}
+.dl{margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 12px 10px}
+.dl .lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#3c1f2e;margin-bottom:8px}.dl .lb span{color:#8f2f5a}
+.dt{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,#e3e2f3 0%,#fbf0d9 30%,#fdf3e1 60%,#f3dfe8 78%,#e3e2f3 100%)}
+.dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.dl .ax2{display:flex;justify-content:space-between;font-size:11.5px;color:#7d6a72;margin-top:5px}
+.st{margin-top:10px}
+.st{display:grid;grid-template-columns:1fr 1fr;margin:14px 6px 0;background:rgba(255,255,255,.7);border-radius:16px;padding:12px 0}
+.st.one{grid-template-columns:1fr}.st div{text-align:center}.st div+div{border-left:1px solid #f1d6dd}
+.st b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.st span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}
+.cap{padding:14px 8px 2px}.cap b{display:block;font-size:17px;color:#2f2430}.cap span{display:block;font-size:14px;color:#7d6a72;margin-top:3px;line-height:1.4}
+.c5{background:#fff;border-radius:22px;padding:16px 16px 6px;margin-top:14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
+.c5 h2{font-size:19px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin-bottom:4px}
+.rw{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.rw+.rw{border-top:1px solid #f1ebe8}
+.ib{width:36px;height:36px;border-radius:50%;display:grid!important;place-items:center;flex:none;margin:0!important}
+.ib svg{width:19px;height:19px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rw b{display:block;font-size:15.5px;color:#2f2430}.rw span{display:block;font-size:13.5px;color:#7d6a72;margin-top:2px;line-height:1.4}
+.gk{background:#e9effb;border-radius:20px;padding:14px 16px;margin-top:14px}
+.gk small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#3d5a86}.gk b{display:block;font-size:17px;margin-top:4px;color:#25304a}.gk span{display:block;font-size:14px;color:#5d6478;margin-top:2px;line-height:1.4}
+.nf{text-align:center;font-size:12.5px;color:#8d8590;margin:14px 0 0}
+</style>
+<style>
+.sw3{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.6);border-radius:16px;padding:4px}
+.sw3 button{border:0;border-radius:13px;padding:10px 0;width:100%;text-align:center;font:700 14.5px Figtree,system-ui,sans-serif;color:#8f2f5a;background:transparent;cursor:pointer}
+.sw3 button.on{background:#8f2f5a;color:#fff}
+.h3{font-size:18px;font-weight:800;letter-spacing:-.2px;color:#2f2430;margin:18px 6px 0}
+.ac{display:grid;grid-template-columns:62px 1fr;gap:10px 8px;align-items:center;margin:0 6px}.ac.one{grid-template-columns:1fr}
+.ac em{font-style:normal;font-size:13px;font-weight:700;color:#2f2430}
+.ac .dt{position:relative;height:32px;border-radius:15px;background:linear-gradient(90deg,#fbf0d9 0%,#fdf3e1 30%,#f6dbe4 58%,#e3e2f3 78%,#e3e2f3 92%,#f3e6ea 100%)}
+.ac .dt u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#8f4a68;border:2px solid #fff;transition:left .6s cubic-bezier(.5,0,.2,1),opacity .4s}
+.ac .dt u.p{background:#c497b0;border-radius:4px;width:8px;height:16px;margin:-8px 0 0 -4px}
+.ac .dt u.k{border-radius:4px;width:8px;height:16px;margin:-8px 0 0 -4px}
+.ax4{display:flex;justify-content:space-between;font-size:12px;color:#7d6a72;margin:6px 6px 0}
+.sm{position:relative;height:20px;margin:12px 6px 4px}.sm span{position:absolute;top:0;transform:translateX(-50%)}.sm svg{width:17px;height:17px;fill:none;stroke:#a35a7a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tot{background:rgba(255,255,255,.8);border-radius:16px;margin:16px 6px 0;padding:12px 12px 11px;text-align:center}
+.tot b{display:block;font-size:26px;font-weight:800;color:#8f2f5a;letter-spacing:-.4px;line-height:1.1}
+.tot span{display:block;font-size:14px;font-weight:600;color:#2f2430;margin-top:2px}.tot small{display:block;font-size:13px;color:#7d6a72;margin:6px auto 0;line-height:1.4}
+.dv{height:1px;background:#efc9d6;margin:18px 6px 0}
+.cy{padding:8px 6px 0}
+.fn3{font-size:13px;color:#6d5a62;margin:10px 6px 0;line-height:1.4}
+.ex{font-size:12px;color:#8d8590;text-align:center;margin:12px 6px 0}
+.top{padding:10px 10px 14px}.strip div{min-width:72px}.strip b{font-size:12px}.cy .tm{margin-top:2px}
+</style>
+<style>
+.c1{background:rgba(255,255,255,.8);border-radius:16px;margin:16px 6px 0;padding:13px 14px}.c1 b{display:block;font-size:22px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.c1 span{display:block;font-size:15px;line-height:1.42;color:#2f2430;margin-top:3px}
+.c2{font-size:15px;line-height:1.42;color:#2f2430;margin:12px 6px 0}.c2 b{display:block;font-size:17px;margin-bottom:2px}
+.strip div{min-width:64px}.strip div.s4 b{font-size:15px}.strip div.s4 span{font-size:12.5px}
+</style><style>
+.top{padding:10px 10px 16px}
+.c1{display:flex;gap:14px;align-items:center}
+.c1 .pi{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(143,47,90,.08)}
+.c1 .pi svg{width:34px;height:34px;fill:none;stroke:#8f4a68;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.c1 b{font-size:20px;line-height:1.2;font-weight:700}.c1 span{font-size:14.5px;margin-top:2px}
+.c5 .sub{font-size:14px;color:#7d6a72;margin:0 0 12px;line-height:1.4}
+.fl{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;gap:4px;align-items:start;padding-bottom:12px}
+.fl .ar{padding-top:40px;text-align:center}.fl .ar svg{width:14px;height:14px;fill:none;stroke:#b8708f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl figure{text-align:center}
+.fl img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.fl b{display:block;font-size:15px;color:#2f2430;margin-top:8px}
+.fl span{display:block;font-size:14px;color:#7d6a72;margin-top:2px;line-height:1.3}
+.tr{background:#fff6e2;border-radius:20px;padding:14px 10px 14px;margin-top:14px}
+.tr small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e;margin-left:4px}
+.tr h2{font-size:19px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:4px 4px 12px}
+.tg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tg div{background:#fff;border-radius:14px;padding:14px 4px 14px;text-align:center}
+.tg .ib{margin:0 auto 8px!important}
+.tg b{display:block;font-size:14.5px;font-weight:700;color:#2f2430;line-height:1.25}
+.tg span{display:block;font-size:14px;color:#7d6a72;margin-top:4px;line-height:1.3}
+</style><style>
+.top .fp{background:rgba(255,255,255,.8);border-radius:16px;margin:12px 6px 0;padding:14px 8px 4px}
+.top .fp h2,.top .fp .sub{margin-left:4px;margin-right:4px}
+.top .fl{grid-template-columns:1fr 8px 1fr 8px 1fr!important;gap:3px!important}.top .fl .ar svg{width:9px!important;height:9px!important}
+.top .fp h2{font-size:17px;line-height:1.25;color:#2f2430;margin-bottom:2px}
+.top .fp .sub{font-size:13.5px;color:#7d6a72;margin:0 0 12px;line-height:1.4}
+.top .fp .rw{border-top:1px solid #f1e2e7!important}
+.top .ex{margin-top:12px}
+</style><style>.stk{display:grid}.stk>div{grid-area:1/1;transition:opacity .35s ease;display:flex;flex-direction:column}.stk>div.off{opacity:0;visibility:hidden}.stk .fp{flex:1}</style>
+<script>function T(n){document.querySelectorAll('.sw3 button').forEach((b,i)=>b.classList.toggle('on',i==n));document.querySelectorAll('.stk>div').forEach((d,i)=>d.classList.toggle('off',i!=n))}</script><style>
+.nx{display:grid;grid-template-columns:1fr 72px 1fr;align-items:stretch;gap:6px;padding:4px 0 12px}
+.nx .t{background:#fdf0f4;border-radius:14px;text-align:center;padding:12px 4px;display:flex;flex-direction:column;justify-content:center}
+.nx .t b{display:block;font-size:20px;font-weight:700;color:#8f2f5a}.nx .t span{display:block;font-size:13px;color:#6d5a62;margin-top:1px}
+.nx .gap{display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:14px;font-weight:700;color:#2f2430}
+.nx .gap svg{display:block;width:68px;height:12px;margin:3px auto 0;fill:none;stroke:#8f4a68;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.out{display:flex;gap:14px;align-items:center;padding:4px 0 16px}.out img{width:112px;height:84px;object-fit:cover;border-radius:14px;flex:none}.out p{font-size:14px;line-height:1.42;color:#5d5560}
+.c5 .lkr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;padding:12px 0 12px;font-size:15px;font-weight:700;color:#8f2f5a}
+.c5 .lkr svg{width:16px;height:16px;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c5 p.body{font-size:14px;line-height:1.42;color:#5d5560;margin:2px 0 12px}
+.tr .lkr{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;margin-top:8px;padding:12px 12px;font-size:15px;font-weight:700;color:#8f2f5a}
+.tr .lkr svg{width:16px;height:16px;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt i{position:absolute;top:50%;transform:translate(-50%,-50%);width:13px;height:20px}
+.dt i svg{width:13px;height:20px;fill:#fff;stroke:#8f4a68;stroke-width:1.5;stroke-linejoin:round}
+.oz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.oz div{background:#faf6f3;border-radius:14px;text-align:center;padding:12px 4px 10px;position:relative}
+.oz div.now{background:#fdf0f4;box-shadow:inset 0 0 0 2px #8f2f5a}
+.oz small{display:block;font-size:13px;color:#6d5a62}.oz b{display:block;font-size:22px;font-weight:700;color:#8f2f5a;margin-top:2px}
+.oz div:not(.now) b{color:#9a8790}
+.oz em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#8f2f5a;color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.ch div{background:#faf6f3;border-radius:14px;padding:12px}
+.ch b{display:block;font-size:15px;color:#2f2430;line-height:1.25}.ch span{display:block;font-size:13.5px;color:#7d6a72;margin-top:4px;line-height:1.4}
+.ch svg{width:26px;height:34px;display:block;margin-bottom:6px;fill:none;stroke:#8f4a68;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.h4{font-size:15.5px;font-weight:700;color:#2f2430;margin:12px 0 2px}
+.hu5w{margin-top:14px;background:#fcecdf;border-radius:22px}
+.hu5{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px}.hu5>div{flex:1}
+.hu5 small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#a3601f}
+.hu5 b{display:block;font-size:19px;color:#3c1f2e;margin:4px 0 3px;letter-spacing:-.2px}
+.hu5 span{display:block;font-size:13.5px;color:#6d5a62;line-height:1.4}
+.hu5 img{width:76px;height:76px;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent);mask-image:radial-gradient(closest-side,#000 65%,transparent);flex:none}
+.hub{display:flex;align-items:center;justify-content:space-between;margin:0 14px 0 16px;padding:11px 0 13px;border-top:1px solid rgba(163,96,31,.18)}
+.hub b{font-size:15.5px;color:#8f2f5a;font-weight:700}.hub svg{width:16px;height:16px;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx.oz2 .t{padding:12px 4px 10px}.nx.oz2 .t:not(.now){background:#faf6f3}
+.nx.oz2 .bt{width:26px;height:40px;margin:0 auto 4px;display:block;fill:none;stroke:#8f4a68;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.nx.oz2 .t b{font-size:21px}.nx.oz2 .gap{padding-top:0}
+.rw.lr{align-items:center}.rw.lr>svg{width:16px;height:16px;flex:none;fill:none;stroke:#8f2f5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.rw.lr>div{flex:1}
+</style></head><body><section id="P"><div class="apb"><span class="logo">ahead<i>.</i></span><span class="av"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#302d3c;stroke-width:1.6"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span></div>
+<div class="aph"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><div><b>Feeding</b><small>Leo · 1 week</small></div><span></span></div>
+<div class="k">NURSING</div><h1>Didn’t we just do this?</h1><p class="lead">It can feel like you’re nursing all day. You’re not imagining it.</p><div class="top"><div class="sw3"><button class="on" onclick="T(0)">These first weeks</button><button onclick="T(1)">As he grows</button></div><div class="stk"><div class="st0"><div class="h3">Milk, around the clock.</div><div class="sm" style="margin-left:6px"><span style="left:25%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></span><span style="left:75%"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></span></div>
+<div class="ac one"><div class="dt"><u style="left:0.8%"></u><u style="left:10.8%"></u><u style="left:17.1%"></u><u style="left:26.7%"></u><u style="left:36.7%"></u><u style="left:43.3%"></u><u style="left:48.3%"></u><u style="left:53.8%"></u><u style="left:66.7%"></u><u style="left:80%"></u></div></div><div class="ax4" style="margin-left:6px"><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span><span>6 am</span></div><div class="c1" id="c1"><span class="pi"><svg viewBox="1 1 22 22"><circle cx="12" cy="12.5" r="8"/><path d="M12 8.5v4l2.8 1.8M9.5 2.8h5"/></svg></span><div><b>8–12 feeds a day</b><span>About every 2–3 hours, day and night. Sometimes even closer.</span></div></div><p class="ex">An example, not a schedule.</p><div class="fp"><h2>So, when’s his next feed?</h2><p class="sub">Count from the start of a feed, not the end.</p><div class="nx"><div class="t"><b>9 am</b><span>Starts nursing</span></div><div class="gap">~2 hours<svg viewBox="0 0 68 12"><path d="M2 6h62M58 1.5 64 6l-6 4.5"/></svg></div><div class="t"><b>11 am</b><span>Next feed, maybe</span></div></div></div></div><div class="st1 off"><div class="h3">Milk, around the clock.</div><div class="sm" style="margin-left:6px"><span style="left:25%"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg></span><span style="left:75%"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></span></div>
+<div class="ac one"><div class="dt"><u style="left:2%"></u><u style="left:14%"></u><u style="left:26.5%"></u><u style="left:39%"></u><u style="left:51.5%"></u><u style="left:63.5%"></u><u style="left:78.5%"></u><u style="left:92%"></u></div></div><div class="ax4" style="margin-left:6px"><span>6 am</span><span>Noon</span><span>6 pm</span><span>Midnight</span><span>6 am</span></div><div class="c1" id="c1"><span class="pi"><svg viewBox="1 1 22 22"><circle cx="12" cy="12.5" r="8"/><path d="M12 8.5v4l2.8 1.8M9.5 2.8h5"/></svg></span><div><b>About 7–9 feeds a day</b><span>Around every 3 hours now, and he’s getting quicker at it.</span></div></div><p class="ex">An example, not a schedule.</p><div class="fp"><h2>So, when’s his next feed?</h2><p class="sub">Count from the start of a feed, not the end.</p><div class="nx"><div class="t"><b>9 am</b><span>Starts nursing</span></div><div class="gap">~3 hours<svg viewBox="0 0 68 12"><path d="M2 6h62M58 1.5 64 6l-6 4.5"/></svg></div><div class="t"><b>Noon</b><span>Next feed, maybe</span></div></div></div></div></div></div><div class="c5"><h2>That’s a lot of nursing.</h2><div class="rw lr"><span class="ib" style="background:#fdeef2"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><b>Making nursing more comfortable</b><span>Some tenderness at first is common. You shouldn’t have to grit your teeth every feed.</span></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div></div><div class="c5"><h2>Of course, he has other plans.</h2><div class="rw"><span class="ib" style="background:#e6f5ec"><svg viewBox="0 0 24 24"><path d="M12 3.5s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/></svg></span><div><b>Hungry again already?</b><span>Feed him again. Close-together feeds are part of these early weeks.</span></div></div><div class="rw"><span class="ib" style="background:#e7effc"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><div><b>Fell asleep, then wants more?</b><span>Offer another feed if he shows hungry cues.</span></div></div><div class="rw"><span class="ib" style="background:#fff3dc"><svg viewBox="0 0 24 24"><path d="M3.5 16.5l5-5 4 3.5 7-7.5M14.5 7.5h5v5"/></svg></span><div><b>Hungrier than usual?</b><span>Growth spurts can bring a few extra-hungry days, often at 6 weeks and 3 months.</span></div></div></div><div class="c5"><h2>Can we actually leave the house?</h2><div class="out"><img src="../../assets/outings/town.jpg" style="object-position:45% 50%"><p>Yes! Head out after a feed. If he gets hungry, you can nurse him wherever you go.</p></div></div><div class="tr"><small>A LITTLE TRICK</small><h2>Get comfy. You might be here a while.</h2><div class="tg"><div><span class="ib" style="background:#fdeee6"><svg viewBox="0 0 24 24"><path d="M7 7h10l-1.2 13H8.2z"/><path d="M9.5 7V4.5h5V7"/></svg></span><b>Snacks & water</b><span>Keep them nearby.</span></div><div><span class="ib" style="background:#e7effc"><svg viewBox="0 0 24 24"><path d="M6 11V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/><path d="M4 11a2 2 0 0 1 2 2v2h12v-2a2 2 0 1 1 4 0v4H2v-4a2 2 0 0 1 2-2zM5 17v3M19 17v3"/></svg></span><b>A comfy spot</b><span>Support your arms.</span></div><div><span class="ib" style="background:#fdeef2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9.2v4.6l4-2.3z"/><path d="M8 20.5h8"/></svg></span><b>A show queued up</b><span>Long feeds go faster.</span></div></div></div><div class="gk"><small>GOOD TO KNOW</small><b>You don’t have to do it all.</b><span>Feeding is a lot right now. Let others take the diapers, burps and dinner.</span></div></section></body></html>
