@@ -65,8 +65,8 @@ def gas(nurse):
         step(2, 'After the feed', 'up', 'Hold him upright', 'Against your chest for 20–30&nbsp;minutes.'),
         step(3, 'Between feeds', 'cycle', 'Bicycle his legs', 'Or gently massage his&nbsp;tummy.')]
     comfy = card('Let’s get him more comfortable.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
-    sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>Flat on his back, even with&nbsp;reflux</b>'
-             '<span>Wedges and inclined sleepers aren’t safe for&nbsp;sleep.</span></div></div>')
+    sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s&nbsp;asleep?</b>'
+             '<span>Flat on his back, even with reflux. Odd as it feels, it’s still&nbsp;safest.</span></div></div>')
     return ('<div class="k">Gas or reflux</div><h1>Oh, that little tummy.</h1><p class="lead">Squirmy during or after feeds? His digestive system is still figuring things&nbsp;out.</p>'
             + hero + comfy + sleep
             + gtk('Gas drops or gripe water?', 'Popular, but there’s little proof they work. Ask his pediatrician&nbsp;first.')
