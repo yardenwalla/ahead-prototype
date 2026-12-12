@@ -24,7 +24,7 @@
     feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:3', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
     // Still today's pages: the shared poop page, Who can help and Which formula.
-    poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1',
+    poop: 'v3:poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1',
     // Milk feeds (6 weeks to about 4 months)
     mfday: 'v3:mfday', nights: 'v3:nights', ryb: 'v3:ryb', hungry: 'v3:hungry', mfchallenges: 'v3:mfchallenges', supply: 'v3:supply',
     firstbottle: 'v3:firstbottle', pack: 'v3:pack', packf: 'v3:packf', cheat: 'v3:cheat', next2: 'dirD:2', sleep: '!topic:Sleep',
@@ -66,15 +66,6 @@
       '<b>Your milk might look different.</b><span>It starts thin and turns creamy. Both are good.</span>'],
     ['stage_n3', () => pumpOnly(), '<span>Often with extra immune cells.</span>', '<span>It carries antibodies that help protect {o}.</span>'],
     // Supply, pumping only (Dec 7): her pump, not a nursing baby
-    ['supmf', () => pumpOnly(), '<b>Nurse more often.</b><span>Milk is made on demand, so more feeds mean more milk.</span>',
-      '<b>Pump more often.</b><span>Milk is made on demand, so more sessions mean more milk.</span>'],
-    ['supmf', () => pumpOnly(), '<b>Offer the second side too.</b><span>Once {s} {finish|finishes} the first. {S} {get|gets} more, and your body makes more.</span>',
-      '<b>Check your flange and parts.</b><span>A poor fit or worn valves can lower what you get.</span>'],
-    ['supmf', () => pumpOnly(), '<b>Pump after a feed or two.</b><span>Even 5 minutes helps. ½–2 oz is normal.</span>',
-      '<b>Pump a few minutes longer.</b><span>Keep going 2 minutes after it slows, to empty a bit more.</span>'],
-    ['supmf', () => pumpOnly(), '<span>They can weigh {o} before and after a feed to see how much {s} {get|gets}.</span>',
-      '<span>They can spot what’s holding your supply back.</span>'],
-    ['supmf', () => pumpOnly(), 'Softer breasts and shorter feeds.', 'A smaller session now and then.'],
     // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
     ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
     // QA Dec 7: fever by age (AAP). Milk feeds runs past 3 months, where the call-now line is 101°F.
@@ -85,7 +76,6 @@
     /*A*/ ["cg_fm", () => true, "<p><b>Follow {p} lead, not the line on the bottle.</b> Pauses are fine. When {s’s} done, {s’s} done.</p>", "<div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t1)\"><svg viewbox=\"0 0 24 24\"><path d=\"M9.5 7v10M14.5 7v10\"></path></svg></span><div><b>Follow {p} lead, not the line on the bottle.</b><span>Give {o} breaks. When {s’s} done, {s’s} done.</span></div></div><div class=\"x-lr\"><span class=\"x-i\" style=\"background:var(--t5)\"><svg viewbox=\"0 0 24 24\"><path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"></path></svg></span><div><b>Hold {o} close for every feed.</b><span>Never prop {p} bottle. Let {o} drink at {p} own pace.</span></div></div>"],
     /*B*/ ["cg_bm", () => true, "Use a bottle warmer or warm water.", "Use a bottle warmer or warm water. Microwaves can create hot spots."],
     /*G*/ ["nt", () => true, "Low lights, soft voices, a diaper change only if needed. Then back down on {p} back, in {p} own firm, flat space.", "Low lights, soft voices, diapers only if needed. Then back to bed, on {p} back."],
-    /*H*/ ["supmf", () => true, "Even 5 minutes helps. ½–2 oz is normal.", "Even 5 minutes helps your body make more."],
     /*I*/ ["nt", () => !nurse(), "Others are still regulars at the midnight milk bar.", "Others still want a midnight snack."],
     /*J*/ ["hd_nurse", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months, with a few extra-hungry days."],
     /*J*/ ["hd_bottle", () => true, "Just when you thought you knew {p} rhythm! Some days {s} {want|wants} a lot more milk.", "Growth spurts often hit around 6 weeks and 3 months, with a few extra-hungry days."],
@@ -140,8 +130,8 @@
   const pick = {};
   // Which template a page id opens, by how the family feeds.
   const PICK = {
-    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: () => nurse() ? 'cluster' : 'cluster_b', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: () => nurse() ? 'gas_n' : 'gas_b', allergy: 'tq5',
-    pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : ('pa_' + (nurse() ? 'n' : 'b') + (pick.pull || 0)), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', clog: 'clog',
+    exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: () => nurse() ? 'cluster' : 'cluster_b', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', poop: () => feed() === 'Formula' ? 'poop_f' : 'poop_n', gas: () => nurse() ? 'gas_n' : 'gas_b', allergy: 'tq5',
+    pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : ('pa_' + (nurse() ? 'n' : 'b') + (pick.pull || 0)), bottlerefuse: 'tq3', weight: () => nurse() ? 'wt_n' : 'wt_b', topup: 'topup', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     nipples: 'nip', flnurse: 'fl_nurse', nholds: 'nholds', flbottle: 'fl_bottle',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
@@ -169,7 +159,7 @@
     mlallergens: () => algTried().length < 9 ? PICK.ffallergens() : 'mlal_' + ALG[pick.mlal || 0],
     ffallergens: () => { const k = ALG[pick.ffal != null ? pick.ffal : Math.max(0, ALG.findIndex(x => !algTried().includes(x)))] || 'peanut'; return 'ffal_' + k + (algTried().includes(k) ? '_t' : ''); },
     vdi: () => feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b',
-    mfchallenges: 'hub3', supply: 'supmf', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
+    mfchallenges: 'hub3', supply: () => pumpOnly() ? 'sup_p' : 'sup_n', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
   };
   // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
   const MILK = () => !breast() ? ['milk_formula', 'stage_f1', 'stage_f2'] : ['stage_n0', nurse() ? 'milk_nurse' : 'milk_pump', 'stage_n2', 'stage_n3'];

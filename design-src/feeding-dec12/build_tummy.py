@@ -140,6 +140,7 @@ h1,h2,h3,.t2tile span,.t2tile p{text-wrap:balance}.lead,.t2r>div>span,.t2foot sp
 def page(name, body):
     (S / name).write_text(HEAD.replace('</head>', CSS + '</head>', 1) + f'<body><section class="wph" id="T">{body}</section></body></html>')
     print('ok', name)
-page('gas2_n.html', gas(True)); page('gas2_b.html', gas(False))
-for i in range(3):
-    page(f'pa2_n_{i}.html', pull(True, i)); page(f'pa2_b_{i}.html', pull(False, i))
+if __name__ == '__main__':
+    page('gas2_n.html', gas(True)); page('gas2_b.html', gas(False))
+    for i in range(3):
+        page(f'pa2_n_{i}.html', pull(True, i)); page(f'pa2_b_{i}.html', pull(False, i))
