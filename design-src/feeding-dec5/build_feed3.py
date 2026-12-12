@@ -10,7 +10,7 @@ I = {
  'clock': '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
  'drop': '<path d="M12 4s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>',
  'pause': '<path d="M9.5 7v10M14.5 7v10"/>',
- 'leak': '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M5 15l10-10M9 19l10-10"/>',
+ 'leak': '<path d="M9 4s3.5 4 3.5 6.8a3.5 3.5 0 0 1-7 0C5.5 8 9 4 9 4z"/><path d="M16 11s2.5 2.9 2.5 4.9a2.5 2.5 0 0 1-5 0c0-2 2.5-4.9 2.5-4.9z"/>',
  'moon': '<path d="M18 14.5A7 7 0 0 1 9.5 6a7 7 0 1 0 8.5 8.5z"/>',
  'heart': '<path d="M12 19s-7-4.3-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 1.8C19 14.7 12 19 12 19z"/>',
  'nip': '<path d="M10 4h4l1 4H9zM8 8h8v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M8 13h8"/>',
@@ -51,21 +51,21 @@ NURSE = [
     '<div class="wide"><img src="assets/feeding/hold-cradle2.jpg" style="object-position:50% 45%"></div>' + chips('Tummy facing you', 'Head &amp; body aligned', 'Shoulders supported')
     + '<hr>' + link('Other nursing positions')),
   step(3, 'Wait for that big yawn.', '',
-    tiles([('latch-line', 'Line him up', 'Nose to nipple.'), ('latch-wide', 'Open wide', 'Brush his top lip.'), ('latch-in', 'Bring him in', 'Chin first.')])
+    tiles([('latch-line', 'Line him up', 'Nose to nipple.'), ('latch-wide', 'Open wide', 'Brush his top lip.'), ('latch-in', 'Bring him in', 'Chin first, nose clear.')])
     + '<hr><h3>How does that feel?</h3><div class="ok2">'
       f'<figure class="g"><img src="{IMG}latch-good.jpg"><figcaption><b>Comfortable pulling</b><span>Rounded cheeks. Deep latch.</span></figcaption></figure>'
       f'<figure class="r"><img src="{IMG}latch-pinch.jpg"><figcaption><b>Pinching or pain</b><span>Break the seal and try again.</span></figcaption></figure></div>'
-    + '<p class="nt">Slip a clean finger into the corner of his mouth to release the&nbsp;suction.</p>'),
+    + '<p class="nt">Slip a clean finger into the corner of his mouth to release the&nbsp;suction.</p><hr>' + link('See a good latch up close')),
   step(4, 'Found your rhythm?', 'Look for deeper sucks and little swallows. That’s milk going&nbsp;in.',
     timer('Still going?', '20–45 min', 'Many newborn feeds take this long. He’ll often get quicker as he&nbsp;grows.', 'Watch his swallows, not the clock.')
-    + '<p class="fn">If he has a feeding plan, follow his care team’s timing&nbsp;guidance.</p>'
+    + '<p class="fn">If he has a feeding plan, follow his care team’s timing&nbsp;guidance.</p>' + link('How long should a feed take?') + '<hr>'
     + row('drop', 'Slowing down already?', 'Gently squeeze your breast to help milk flow&nbsp;again.') + '<hr>'
     + row('pause', 'Pulling off or coughing?', 'Pause and let him settle. Milk may be flowing too&nbsp;quickly.') + '<hr>'
     + row('leak', 'The other side is leaking.', 'Keep a burp cloth&nbsp;handy.')),
   burp('Try when he comes off the first breast, or if he seems&nbsp;uncomfortable.',
        '<hr><div class="os"><b>Offer the other side.</b><span>He might be ready for seconds. He doesn’t have to take&nbsp;both.</span></div>'),
   step(5, 'Hello, milk-drunk baby.', '',
-    tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', ''), ('assets/feeding/full.jpg', 'Relaxes his little body', '')], n=2)
+    tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands. Tight fists often mean&nbsp;hungry.')], n=2)
     + '<p class="tx">Let his cues, rather than the clock, tell you when he’s&nbsp;done.</p><hr>'
     + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change, then offer again. Especially if he was born&nbsp;early.')
     + '<hr>' + link('Is he getting enough?')),
@@ -82,20 +82,20 @@ def bottle(bm):
       step(2, 'Get yourselves comfy.', 'Hold him close, with his head supported and his body slightly&nbsp;upright.',
         '<div class="wide"><img src="assets/feeding_new/bottle-paced.png" style="object-position:50% 45%"></div>' + chips('Head supported', 'Slightly upright', 'Face in view')
         + '<hr><p class="nt">Always hold him and his bottle during a feed. Never prop the&nbsp;bottle.</p>'),
-      step(3, 'Let him take the lead.', '',
-        tiles([('assets/feeding/fw/real-offer.jpg', 'Offer', 'Brush his top lip.'), ('assets/feeding/fw/real-wait.jpg', 'Wait', 'Let him open wide.'), ('assets/feeding_new/flow-right.png', 'Tilt', 'Bottle nearly horizontal.')])
-        + '<hr><h3>A little tilt is all you need.</h3><div class="ok2 sv">'
-          f'<figure class="g">{BOTTLE(-8, "#c98ea6")}<figcaption><b>✓ Nice and level</b></figcaption></figure>'
-          f'<figure class="r">{BOTTLE(-52, "#c98ea6")}<figcaption><b>× Too steep</b></figcaption></figure></div>'
+      step(3, 'Let him take the lead.', 'His own pace helps him notice when he’s&nbsp;full.',
+        tiles([('assets/feeding/fw/real-offer.jpg', 'Offer', 'Brush his top lip.'), ('assets/feeding/fw/real-wait.jpg', 'Wait', 'Let him open wide.'), ('assets/feeding/newborn-bottle.jpg', 'Tilt', 'Bottle nearly horizontal.')])
+        + '<hr><h3>A little tilt is all you need.</h3><div class="ok2 sv2">'
+          '<figure class="g"><img src="assets/feeding_new/flow-right.png" style="object-position:40% 50%"><figcaption><b>✓ Nice and level</b></figcaption></figure>'
+          '<figure class="r"><img src="assets/feeding_new/flow-steep2.png" style="object-position:45% 50%"><figcaption><b>× Too steep</b></figcaption></figure></div>'
         + '<p class="tx">Tip it just enough for milk to flow, so he can drink at his own&nbsp;pace.</p>'),
       step(4, 'Sip, pause, repeat.', 'Give him time to suck, swallow and breathe. Let him take little&nbsp;breaks.',
         timer('No rush.', '15–20 min', 'A paced bottle often takes this long. Give him time for little&nbsp;breaks.', 'Let him tell you when he’s done.')
-        + '<p class="fn">If he has a feeding plan, follow his care team’s timing&nbsp;guidance.</p>'
-        + row('pause', 'Gulping or spilling milk?', 'Pause the flow. He may need a slower-flow&nbsp;nipple.') + '<hr>'
+        + '<p class="fn">If he has a feeding plan, follow his care team’s timing&nbsp;guidance.</p>' + link('How long should a bottle take?') + '<hr>'
+        + row('pause', 'Gulping or spilling milk?', 'Lower the bottle to pause the flow. He may need a slower&nbsp;nipple.') + '<hr>'
         + row('nip', 'Working hard but barely drinking?', 'Check for a blocked nipple. He may need a faster&nbsp;flow.')),
       burp('Try when he takes a break or starts&nbsp;squirming.', ''),
       step(5, 'Hello, milk-drunk baby.', '',
-        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', ''), ('assets/feeding/full.jpg', 'Relaxes his little body', '')], n=2)
+        tiles([('assets/feeding/fw/real-turn.jpg', 'Lets go or turns away', 'Or closes his mouth.'), ('assets/feeding/full.jpg', 'Relaxes his little body', 'Open hands. Tight fists often mean&nbsp;hungry.')], n=2)
         + '<p class="tx">Still milk in the bottle? That’s okay. No need to persuade him to&nbsp;finish.</p><hr>'
         + row('moon', 'Dozing off before he’s finished?', 'Try a burp or diaper change, then offer again. Especially if he was born&nbsp;early.')
         + '<hr>' + link('Is he getting enough?')),
@@ -126,19 +126,19 @@ CSS = ('<style>'
  '.ok2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ok2 figure{margin:0;border-radius:14px;padding:8px 8px 10px}'
  '.ok2 .g{background:#e8f0e6}.ok2 .r{background:#f8e5e8}.ok2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}'
  '.ok2 figcaption{margin-top:8px;font-size:13.5px;line-height:1.35}.ok2 figcaption b{display:block;font-weight:650}.ok2 .g b{color:#3f6b4a}.ok2 .r b{color:#a3344f}.ok2 figcaption span{display:block;color:#6c6875}'
- '.ok2.sv svg{width:100%;height:72px;display:block}.ok2.sv figcaption{text-align:center}'
+ '.ok2.sv2 figcaption{text-align:center}'
  '.nt,.tx{font-size:14.5px;color:#5d5560;line-height:1.45;margin:10px 0 0}.tx{font-size:15px;color:#4f4a55}'
  '.fn{font-size:13px;color:#7a7480;line-height:1.4;margin:10px 0 4px}'
  '.tm{display:flex;gap:12px;background:#f5efe9;border-radius:16px;padding:14px}.tm .ico{background:#fff}'
- '.tm .tl1{font-size:14.5px}.tm .big{font-size:24px;font-weight:700;color:#8f2f5a;margin:2px 0 4px}.tm span{display:block;font-size:14px;color:#5d5560;line-height:1.45}.tm .tl2{display:block;font-size:14px;margin-top:6px}'
+ '.tm .tl1{font-size:14.5px}.tm .big{font-size:24px;font-weight:700;color:#8f2f5a;margin:2px 0 4px}.tm>div>span{display:block;font-size:14px;color:#5d5560;line-height:1.45}.tm .tl2{display:block;font-size:14px;margin-top:6px}'
  '.ico{width:34px;height:34px;border-radius:50%;background:#f7e6ec;display:grid;place-items:center;flex:none}'
- '.ico svg{width:17px;height:17px;fill:none;stroke:#8f2f5a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
- '.ir{display:flex;gap:12px;align-items:flex-start}.ir b{display:block;font-size:15.5px}.ir span{display:block;font-size:14.5px;color:#5d5560;margin-top:2px;line-height:1.45}'
+ '.ico svg{width:18px;height:18px;fill:none;stroke:#8f2f5a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
+ '.ir{display:flex;gap:12px;align-items:flex-start}.ir b{display:block;font-size:15.5px}.ir>div>span{display:block;font-size:14.5px;color:#5d5560;margin-top:2px;line-height:1.45}'
  '.inter{background:#fbf1e1;border-radius:22px;padding:16px 14px;margin-top:24px}.inter hr{border-top-color:#f0e2cc!important}'
  '.ey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a8702a}.inter h2{margin-top:6px}.inter .tl{margin-top:12px}'
  '.nx{background:#e8ecf7;border-radius:22px;padding:16px 16px 18px;margin-top:24px}.nx .ey{color:#4a5f93}.nx h2{margin-top:6px}.nx p{font-size:15px;color:#4f4a55;line-height:1.45;margin:6px 0 0}'
  '.hc{background:#fff;border-radius:20px;padding:14px;margin:14px 0 8px}'
- '.hrow{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}.hrow>div{flex:1}.hrow b{display:block;font-size:16px}.hrow span{display:block;font-size:14.5px;color:#5d5560;margin-top:2px;line-height:1.4}.hrow .c{color:#8f2f5a}'
+ '.hrow{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}.hrow>div{flex:1}.hrow b{display:block;font-size:16px}.hrow>div>span{display:block;font-size:14.5px;color:#5d5560;margin-top:2px;line-height:1.4}.hrow .c{color:#8f2f5a}'
  '.sf{font-size:13px;color:#6c6875;line-height:1.45;margin:12px 0 0;padding-top:12px;border-top:1px solid #f0e8e4}'
  '.hold4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.hold4 figure{margin:0;background:#fff;border-radius:18px;padding:8px 8px 12px}'
  '.hold4 img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}.hold4 b{display:block;font-size:15px;margin:8px 2px 0}.hold4 span{display:block;font-size:14px;color:#5d5560;line-height:1.4;margin:2px 2px 0}'
