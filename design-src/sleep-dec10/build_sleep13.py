@@ -426,9 +426,9 @@ def bars(naps, gap=None):
     return b + f'<i class="bed" style="left:{tq(19.5)};animation-delay:{.25+len(naps)*.45+.3:.2f}s"></i>'
 TW_HDR = {'three': ('Three naps, short gaps.', 'The catnap bridges the late afternoon to bedtime.'),
           'two':   ('Lunch with a friend? Why not.', 'There’s a little more room for life between naps.')}
-TW = {'early': (S+'tn-happy.jpg', 'Up with the sun?', 'Try his first nap a little earlier, before he gets fussy.', 'When he wakes up too early'),
-      'short': (S+'tn-long.jpg', 'Nap cut short?', 'Wait a few minutes. Then try the next nap earlier.', 'What to do after a short nap'),
-      'missed': (S+'tn-tired.jpg', 'Now that’s a long afternoon.', 'Try again after a break, or bring bedtime forward.', 'What if he misses his second nap?')}
+TW = {'early': (S+'tw-early.jpg', 'Up with the sun?', 'Try his first nap a little earlier, before he gets fussy.', 'When he wakes up too early'),
+      'short': (S+'tw-short.jpg', 'Nap cut short?', 'Wait a few minutes. Then try the next nap earlier.', 'What to do after a short nap'),
+      'missed': (S+'tw-missed.jpg', 'Now that’s a long afternoon.', 'Try again after a break, or bring bedtime forward.', 'What if he misses his second nap?')}
 SG_CLOUD = "<path d='M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5 4.25 4.25 0 0 0 7 18z'/>"
 SG_MOON = "<path d='M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z'/>"
 SG_SUN = "<circle cx='12' cy='12' r='4'/><path d='M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4'/>"
@@ -471,7 +471,7 @@ tw = ("""<style>
  '<div class="sw2 s3 tww"><button data-k="early" onclick="twn(this.dataset.k)">Early wake</button><button data-k="short" onclick="twn(this.dataset.k)">Short nap</button><button class="on" data-k="missed" onclick="twn(this.dataset.k)">Missed nap</button></div>'
  f'<div class="nzr"><img id="twi" src="{TW["missed"][0]}" style="object-position:50% 35%"><div><b id="twt">{TW["missed"][1]}</b><span id="twd">{TW["missed"][2]}</span></div></div>'
  f'<div class="lk" id="twl">{TW["missed"][3]} {CV}</div></div>'
- f'<div class="c5"><div class="cgy"><img src="../../assets/sleep/standing.jpg" style="object-position:50% 30%"><div><b>Apparently,<br>the crib is a gym.</b><span>Sometimes it’s not the timing at all. He’s just practicing his new moves.</span></div></div>'
+ f'<div class="c5"><div class="cgy"><img src="{S}tw-gym.jpg" style="object-position:50% 25%"><div><b>Apparently,<br>the crib is a gym.</b><span>Sometimes it’s not the timing at all. He’s just practicing his new moves.</span></div></div>'
  + hub('When goodnight gets a little harder.', 'Don’t go!') + '</div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Those new moves mean a lower mattress.</b><span>Lower it before he can sit up, and all the way down before he can stand.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Lowering his crib mattress {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · often 12–18 months</small><b>One nap</b><span>More time for morning outings together.</span></div></div>'
