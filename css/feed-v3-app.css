@@ -42,3 +42,5 @@
 
 /* How-to cards (Yarden, Dec 9): the photo follows the card's rounded top, so top and bottom corners match. */
 .fv3 .x-dk>:first-child{border-top-left-radius:inherit;border-top-right-radius:inherit;overflow:hidden}
+/* Dec 11: the app shell hides overflow, which stops the walkthrough pills sticking; clip does the same job without breaking sticky. */
+#shell:has(.fv3 .x-jp){overflow:clip!important}

@@ -19,9 +19,9 @@
     day: 'v3:exday', cluster: 'v3:cluster', wake: 'v3:wake', challenges: 'v3:challenges', milk: 'v3:milk', bottles: 'v3:bottles',
     vitd: 'v3:vitd', food: 'v3:food', spitup: 'v3:spitup', gas: 'v3:gas', pullaway: 'v3:pullaway', bottlerefuse: 'v3:bottlerefuse',
     weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
-    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples', flnurse: 'v3:flnurse', flbottle: 'v3:flbottle',
+    ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples', flnurse: 'v3:flnurse', nholds: 'v3:nholds', flbottle: 'v3:flbottle',
     enough: 'v3:enough', store: 'v3:store', bottlekeep: 'v3:bottlekeep', size: 'v3:size', amount: 'v3:amount',
-    feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:2', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
+    feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:3', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
     // Still today's pages: the shared poop page, Who can help and Which formula.
     poop: 'x_poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1',
@@ -142,7 +142,7 @@
     exday: () => (nurse() ? 'dayn_' : pumpOnly() ? 'dayp_' : 'exday_') + (pick.exd || 0), cluster: () => nurse() ? 'cluster' : 'cluster_b', wake: 'wake', challenges: 'hub3_nb', spitup: 'spitup', gas: 'tq0', allergy: 'tq5',
     pullaway: () => (window.__fdStage || 0) >= 1 ? (nurse() ? 'tq1_mf' : 'tq1_mf_b') : (nurse() ? 'tq1' : 'tq1_b'), bottlerefuse: 'tq3', weight: () => (window.__fdStage || 0) >= 1 ? 'gr_mf' : 'gr_nb', topup: 'topup', clog: 'clog',
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
-    nipples: 'nip', flnurse: 'fl_nurse', flbottle: 'fl_bottle',
+    nipples: 'nip', flnurse: 'fl_nurse', nholds: 'nholds', flbottle: 'fl_bottle',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
     vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'topup' : 'bhub5_pump',
@@ -150,7 +150,7 @@
     enough: () => nurse() ? 'enough3_n' : feed() === 'Formula' ? 'enough3_f' : 'enough3_p', store: 'store', bottlekeep: 'store_f', size: 'size',
     amount: () => feed() === 'Formula' ? 'amount_f' : feed() === 'Both' ? 'amount_b_combo' : 'amount_b',
     // Walkthroughs. Bottle families get the bottle feed; breast milk bottles keep for 2 hours, formula for 1.
-    feeddeck: () => nurse() ? 'deck_feed' : PICK.bottledeck(), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
+    feeddeck: () => nurse() ? 'walk_nurse' : (feed() === 'Breast milk' ? 'walk_bottle_bm' : 'walk_bottle_f'), bottledeck: () => feed() === 'Breast milk' ? 'deck_bottle_bm' : 'deck_bottle',
     latchdeck: 'deck_latch', handdeck: 'deck_hand', pumpdeck: () => pumpOnly() ? 'deck_pumpe' : 'deck_pump',
     // Formula: powder (water step for under 2 months, or from 2 months), concentrate, ready-to-feed.
     formuladeck: () => [days() < 61 ? 'deck_formula' : 'deck_formula_b', 'deck_formula_c', 'deck_formula_r'][pick.formula || 0],
@@ -228,11 +228,16 @@
           { l: 'Day 5', n: 5, wet: '5+', poop: fm ? '1+' : '3+', c: fm ? ['#c9a25a', 'Tan to yellow'] : ['#d6a235', 'Yellow'] },
           { l: 'Day 6+', n: 6, wet: '6+', poop: fm ? '1+' : '3+', c: fm ? ['#b8955a', 'Tan, firmer'] : ['#e2b43c', 'Yellow, seedy'] }][st.day];
         const q = s => w.querySelector(`[data-slot="${s}"]`);
-        q('who').textContent = st.day === st.real ? `${nm()} · ${D.l.toLowerCase()}` : D.l;
         q('wet').textContent = D.wet; q('poops').textContent = D.poop;
         const mini = q('minis'), one = mini.querySelector('svg'); mini.innerHTML = ''; for (let i = 0; i < D.n; i++) mini.appendChild(one.cloneNode(true));
         const pc = q('poopc'); pc.innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`;
         q('fill').style.width = (st.day * 100 / 3) + '%'; q('knob').style.left = (st.day * 100 / 3) + '%';
+        // Dec 11 (Yarden): drag the dot along the line; it snaps to Day 1, 3, 5 or 6+.
+        const sc = q('knob').parentElement;
+        if (sc && !sc.dataset.drag) { sc.dataset.drag = '1'; sc.style.touchAction = 'none'; sc.style.cursor = 'pointer';
+          const at = e => { const r = sc.getBoundingClientRect(); const d = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 3); if (d !== st.day) { st.day = d; CTRL.enough2.apply(w, st); } };
+          sc.addEventListener('pointerdown', e => { sc.setPointerCapture(e.pointerId); at(e); });
+          sc.addEventListener('pointermove', e => { if (sc.hasPointerCapture(e.pointerId)) at(e); }); }
         w.querySelectorAll('[data-day]').forEach(s => { s.classList.toggle('x-on', +s.dataset.day === st.day); s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0');
           s.setAttribute('onclick', `__fv3Set(this,'day',${s.dataset.day})`); s.setAttribute('onkeydown', kb); });
       } },
@@ -390,15 +395,27 @@
   // The track is as tall as the card in view (as in the mock), so the footer sits right under it.
   // Height changes wait until the swipe settles: changing it mid-swipe makes the browser re-snap to the wrong card.
   let settle = null;
-  window.__fv3Deck = (t, now) => { if (!now) { clearTimeout(settle); settle = setTimeout(() => __fv3Deck(t, true), 120); return; }
+  window.__fv3Deck = (t, now) => { if (!now) { clearTimeout(settle); settle = setTimeout(() => __fv3Deck(t, true), 90); return; }
     const w = t.closest('.fv3'), cs = [...t.children]; if (!cs.length) return;
     const step = cs[1] ? cs[1].offsetLeft - cs[0].offsetLeft : 0; if (!w || !step) return; // not laid out (page left)
     const i = Math.max(0, Math.min(cs.length - 1, Math.round(t.scrollLeft / step)));
+    // Dec 11 (Yarden): the track follows the card in view, but eases to its new height instead of snapping,
+    // so the links below glide rather than jump (equal-height cards left big empty gaps).
+    if (!t.style.transition) t.style.transition = 'height .32s cubic-bezier(.2,.7,.2,1)';
     t.style.height = cs[i].offsetHeight + 'px';
     w.querySelectorAll('[data-jump]').forEach(p => p.classList.toggle('x-on', +p.dataset.jump === i));
     // On narrow phones the pill row scrolls sideways: keep the current step's pill in view.
     const on = w.querySelector('[data-jump].x-on'), row = on && on.parentElement;
     if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2); };
+  // Scrolling walkthroughs (Dec 11): pills and the berry hand-off lines jump to a step; the pill follows the scroll.
+  window.__fv3To = (el, i) => { const w = el.closest('.fv3'), s = w && w.querySelector(`[data-step="${i}"]`); if (!s) return;
+    const pill = w.querySelector('.x-jp'), off = (pill ? pill.offsetHeight : 0) + 12;
+    window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' }); };
+  const spy = () => { const w = document.querySelector('#main .fv3'); if (!w) return; const ss = [...w.querySelectorAll('[data-step]')]; if (!ss.length) return;
+    const pill = w.querySelector('.x-jp'), line = Math.max(0, pill ? pill.getBoundingClientRect().bottom : 0) + 90;
+    let cur = 0; ss.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) cur = i; });
+    w.querySelectorAll('[data-to]').forEach(p => { if (p.parentElement && p.parentElement.classList.contains('x-jp')) p.classList.toggle('x-on', +p.dataset.to === cur); }); };
+  addEventListener('scroll', spy, { passive: true });
   window.__fv3Seg = (el, i) => { const w = el.closest('.fv3'); if (!w) return; pick.formula = i; w.outerHTML = subBody(w.dataset.v3); wake(); };
 
   // After the page is in the document: draw the interactive parts, jump to a step if the link asked for one.
@@ -411,10 +428,12 @@
       const TINT = ['var(--t1)', 'var(--t2)', 'var(--t3)', 'var(--t4)', 'var(--t5)'];
       [...w.querySelectorAll('.x-hub .x-hr > .x-i')].filter(e => e.offsetParent).forEach((e, i) => { e.style.background = TINT[i % 5]; }); }
     const t = w.querySelector('[data-deck]');
-    if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true); }
+    if (t) { if (jumpTo != null && t.children[jumpTo]) t.scrollLeft = t.children[jumpTo].offsetLeft - t.children[0].offsetLeft; __fv3Deck(t, true);
+      t.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', () => __fv3Deck(t, true), { once: true }); }); }
     // A food picker that scrolls sideways keeps the chosen food in view after a tap.
     const fon = w.querySelector('.x-fch > .x-on'), frow = fon && fon.parentElement;
     if (frow && frow.scrollWidth > frow.clientWidth) frow.scrollLeft = Math.max(0, fon.offsetLeft - frow.offsetLeft - (frow.clientWidth - fon.offsetWidth) / 2);
+    if (w.querySelector('[data-step]')) { if (jumpTo != null) { const j = jumpTo; setTimeout(() => __fv3To(w.querySelector('[data-step]'), j), 60); } spy(); }
     jumpTo = null; }
   window.__fv3Wake = wake;
 
@@ -428,6 +447,8 @@
         el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-jump]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Jump(this,${el.dataset.jump})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-deck]').forEach(el => el.setAttribute('onscroll', '__fv3Deck(this)'));
+      root.querySelectorAll('[data-next]').forEach(el => el.setAttribute('data-to', el.dataset.next));
+      root.querySelectorAll('[data-to]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3To(this,${el.dataset.to})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-tab]').forEach(el => { const [k, i] = el.dataset.tab.split(':'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
         el.setAttribute('aria-pressed', el.classList.contains('x-on')); el.setAttribute('onclick', `__fv3Tab(this,'${k}',${+i})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-seg]').forEach(el => { const i = +el.dataset.seg; el.classList.toggle('x-on', i === (pick.formula || 0)); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Seg(this,${i})`); el.setAttribute('onkeydown', kb); });

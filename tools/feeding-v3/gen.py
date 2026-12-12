@@ -356,17 +356,29 @@ def deck(pid, file, links=None, only=None, fixes=None):
         for i, el in enumerate(sec.select('.jump > span')):
             el['data-jump'] = str(i); el['class'] = [c for c in el.get('class', []) if c] or []
         for i, el in enumerate(sec.select('.seg > *')): el['data-seg'] = str(i)
+        # Dec 11 (Yarden): the links under a walkthrough were loose cards that looked thrown in. They become
+        # one rows card (the formula deck's endrows pattern), so every deck ends the same way.
+        loose = [el for el in sec.find_all('div', class_='help2', recursive=False)]
+        if loose:
+            card = soup.new_tag('div', attrs={'class': 'mo endrows'})
+            loose[0].insert_before(card)
+            for el in loose:
+                el.extract(); el['class'] = ['foot']; el.attrs.pop('style', None); card.append(el)
         for text, key in (links or {}).items(): tap_target(sec, text)['data-go'] = key
         for text, cond in (only or {}).items(): tap_target(sec, text)['data-only'] = cond
         strip_dead_chevrons(sec)
         personalize(sec, pid, fixes or {})
         missed = [a for a, _ in (fixes or {}).get('before', []) if (pid, a) not in FIX_USED]
         if missed: sys.exit(f'{pid}: copy fix found nothing: {missed}')
-        return pid, sec, [('', styles(soup))]
+        return pid, sec, [('', styles(soup) + (ENDROWS_CSS if loose else ''))]
     build.__name__ = f'build_{pid}'
     return build
 
-TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl', 'lr2', 'rw', 'pr3', 'rl', 'lk6', 'lr'])
+ENDROWS_CSS = ('.foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.foot b{display:block;font-size:15px;color:#2a2430}'
+               '.foot small{display:block;font-size:13.5px;color:#6d6570;margin-top:1px}.foot svg{width:18px;height:18px;flex:none;stroke:#a8a1a6;fill:none;stroke-width:2}'
+               '.endrows{margin-top:18px;padding:2px 16px}.endrows .foot{margin:0;padding:14px 0;border-top:1px solid var(--line)}.endrows .foot:first-child{border-top:0}')
+
+TAPPABLE.extend(['help2', 'foot', 'lnk', 'fl', 'lr2', 'rw', 'pr3', 'rl', 'lk6', 'lr', 'mlk', 'lk7', 'lk8', 'hrow'])
 FEED_LINKS = {'Is he getting enough?': 'enough'}
 DECKS = [
     deck('deck_feed', 'deck_feed.html', {'Is he getting enough?': 'enough', 'See it up close': 'latchdeck', 'Feeding hurts or not going smoothly?': 'challenges', 'How long should a feed take?': 'flnurse'}),
@@ -385,8 +397,7 @@ DECKS = [
 
 # Getting enough, Dec 11 (design-src/feeding-dec11/build_enough.py from Yarden's mocks): nursing, formula, pumping
 ENOUGH3 = [subpage(f'enough3_{k}', f'enough3_{k}.html') for k in 'nfp']
-ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight', 'How much milk should he have?': 'amount'},
-    fixes={'before': [('How much milk should he have?', 'How much per feed?')]},
+ENOUGH = subpage('enough2', 'enough2.html', {'What to listen for': 'listen', 'How his weight changes': 'weight'},
     marks=[('.who2', {'data-slot': 'who'}), ('.duo2 .tl:nth-of-type(1) b', {'data-slot': 'wet'}), ('.duo2 .tl:nth-of-type(1) .mini3', {'data-slot': 'minis'}),
            ('.duo2 .tl:nth-of-type(2) b', {'data-slot': 'poops'}), ('.duo2 .tl:nth-of-type(2) .pc', {'data-slot': 'poopc'}),
            ('.scale .fill', {'data-slot': 'fill'}), ('.scale .kn', {'data-slot': 'knob'}), ('.sl > span', {'data-day': '{i}'})])
@@ -415,12 +426,21 @@ AMOUNT_DROP = ('.mad', '.tri')
 # "How much should she drink?" leaves "drink?" alone on line 2 for she/they; "How much per feed?" fits for everyone.
 AMOUNT_FIX = {'before': [('How much should he drink?', 'How much per feed?')]}
 AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX), subpage('amount_b', 'amount_b.html', marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX),
-           subpage('amount_b_combo', 'amount_b_combo.html', {'Topping up with formula?': 'topup'}, marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX)]
+           subpage('amount_b_combo', 'amount_b_combo.html', marks=AMOUNT_MARKS, drop=AMOUNT_DROP, fixes=AMOUNT_FIX)]
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
     # A day of feeds, Dec 11 (design-src/feeding-dec11, export_app.py): the toggle only changes the pink card; both states stay stacked so it keeps one height
     *[subpage(f'exday_{i}', f'exday2_{i}.html', marks=[('.lkr', {'data-go': 'amount'}), ('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    # Dec 11 (Yarden's mock): a feed, start to finish as one scrolling page with a numbered rail (design-src/feeding-dec5/build_feed2.py).
+    # Dec 11 evening (Yarden's two full-page mocks): a feed, start to finish, rebuilt (design-src/feeding-dec5/build_feed3.py).
+    subpage('walk_nurse', 'walk_nurse.html', {'Other nursing positions': 'nholds', 'See a good latch up close': 'latchdeck', 'How long should a feed take?': 'flnurse', 'Feeding not going smoothly?': 'challenges'},
+        marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]),
+    *[subpage(n, n + '.html', {'How long should a bottle take?': 'flbottle', 'Feeding not going smoothly?': 'challenges'}, marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]) for n in ('walk_bottle_f', 'walk_bottle_bm')],
+    subpage('nholds', 'nholds.html'),
+    subpage('deck_feed2', 'deck_feed2.html', {'See a good latch up close': 'latchdeck', 'Still not quite right?': 'challenges',
+        'How long should a feed take?': 'flnurse', 'Is he getting enough?': 'enough'},
+        marks=[('.jp > span', {'data-to': '{i}'}), ('.stp', {'data-step': '{i}'})]),
     # A day of feeds, Dec 10 (design-src/feeding-dec10, export_v3.py): nursing and exclusively pumping versions; formula keeps exday_*
     *[subpage(f'dayn_{i}', f'dayn2_{i}.html', {'Make nursing more comfortable': 'hurts'}, marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     *[subpage(f'dayp_{i}', f'dayp2_{i}.html', marks=[('.lkr', {'data-go': 'amount'}), ('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
@@ -474,8 +494,7 @@ SUBPAGES = [
     subpage('vitd_f', 'vitd.html', fixes={'before': [
         ('Breast milk does a lot, but it needs a little help with vitamin D. That’s what these drops are for.',
          'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'), ('Check your bottle.', 'Check the label.'),
-        ('Give it in a little milk first.', 'Give it in a little formula first.'),
-        ('Mix into about 1 oz of milk in its own bottle.', 'Mix into about 1 oz of formula in its own bottle.')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
+        ('In a little milk', 'In a little formula')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
         'Pick the right nipple.': 'nipples', 'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean', 'Ready to stop pumping?': 'wean'},
@@ -543,7 +562,7 @@ RFS = [subpage(f'rd_{i}', f'rd_{i}.html', marks=[('.tb3 > span', {'data-tab': 'r
 # First foods (Dec 7 designs, see claude/first-foods-brief.md)
 FF = [
     subpage('ff_face', 'ff_face.html'),
-    subpage('ff_amount', 'ff_amount.html', marks=[('.mlk', {'data-go': 'ffday'})]), subpage('ff_amount_n', 'ff_amount_n.html', marks=[('.mlk', {'data-go': 'ffday'})]),
+    subpage('ff_amount', 'ff_amount.html', {'How milk and meals fit together': 'ffday'}), subpage('ff_amount_n', 'ff_amount_n.html', {'How milk and meals fit together': 'ffday'}),
     # Dec 8 (meals brief): textures by path. "Starting with Purées | Finger foods" switch; each path has its own 3 tabs.
     *[subpage(f'ff_lumps_{b}{i}', f'ff_lumps_{b}{i}.html', marks=[('.tb3 > span', {'data-tab': 'lumps:{i}'}), ('.sg > span', {'data-tab': 'lpath:{i}'}), ('.mlk', {'data-go': 'rfsgag'})]) for b in ('', 'blw_') for i in range(3)],
     *[subpage(f'ffal_{k}{t}', f'ff_al_{k}{t}.html', marks=[('.alg > figure', {'data-tab': 'ffal:{i}'})] + ([('.lkr', {'data-go': 'srv' + food})] if t else [('.altry', {'data-fftry': k})]))
