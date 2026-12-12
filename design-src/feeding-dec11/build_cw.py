@@ -6,7 +6,7 @@ ch=c[:c.index('<body')]; wh=w[:w.index('<body')]
 wstyles=''.join(re.findall(r'<style>.*?</style>',wh,flags=re.S))
 EXTRA='''<style>
 .cl .h3x{font-size:20px;font-weight:800;letter-spacing:-.3px;color:#2f2430;margin:2px 2px 12px;line-height:1.2}
-.cl .thats.band{background:none;box-shadow:none;padding:12px 2px 0}
+.cl .thats.band{background:none;box-shadow:none;padding:12px 2px 0;margin:0}\n.cl .rowt{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;margin:6px 0}.cl .rowt .tlab{margin:0;background:rgba(255,255,255,.75);border-radius:20px;padding:7px 10px;font-size:13px}.cl .rowt .track{margin:0}
 .cl .thats.band b{font-size:17px}
 .sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
 .sg3 div{background:#faf6f3;border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
@@ -28,7 +28,7 @@ EXTRA='''<style>
 .alarm .soon b{color:#8f2f5a}
 .alarm .soon .i{flex:none;width:30px;height:30px;border-radius:50%;background:#fbe3ea;display:grid;place-items:center}
 .alarm .soon .i svg{width:16px;height:16px;fill:none;stroke:#8f4a68;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gtk{display:block;background:#fff6e2;border-radius:20px;padding:14px 16px;margin-top:16px}.gtk small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e}.gtk b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.gtk span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.4}
+.hu{background:#fcecdf!important}.gtk{display:block;background:#fff6e2;border-radius:20px;padding:14px 16px;margin-top:16px}.gtk small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e}.gtk b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.gtk span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.4}
 </style>'''
 def icon(p): return f'<svg viewBox="0 0 24 24">{p}</svg>'
 I=dict(drop='<path d="M12 3.5s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/>',diaper='<path d="M3 7h18v3a9 9 0 0 1-18 0z"/><path d="M8 7v2M16 7v2"/>',trend='<path d="M3.5 16.5l5-5 4 3.5 7-7.5M14.5 7.5h5v5"/>',
@@ -40,29 +40,27 @@ def r3(k,tint,t,l): return f'<div class="r3"><span class="i" style="background:v
 def card(inner): return f'<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:14px">{inner}</div></div>'
 H2=lambda t,p: f'<h2 style="margin-bottom:4px">{t}</h2><p style="margin:0;font-size:14.5px;color:#6d6570;line-height:1.4">{p}</p>'
 def cluster(bottle):
-    top=c[c.index('<div class="cl">'):c.index('<div class="thats">')]
-    top=top.replace('<div class="cl">','<div class="cl"><div class="h3x">Little feeds, close together.</div>')
-    top+='<div class="thats band"><b>That’s cluster feeding.</b><span>It’s common in the early months. It can happen during the day, too.</span></div>\n </div>'
+    tracks=c[c.index('<div class="tlab">'):c.index('<div class="thats">')]
+    parts=re.findall(r'(<div class="tlab">.*?</div>)(<div class="track">.*?</div>)',tracks,flags=re.S)
+    rows=''.join(f'<div class="rowt">{a}{b}</div>' for a,b in parts).replace('During the day','Day').replace('In the evening','Evening')
+    band='Feed on cue. Smaller bottles are fine.' if bottle else 'Feed on cue. He’ll stop when he’s full.'
+    top=f'<div class="cl"><div class="h3x">Little feeds, close together.</div>{rows}<div class="thats band"><b>That’s cluster feeding.</b><span>{band}</span></div></div>'
     sg='<div class="sg3">'+''.join(f'<div><span class="i" style="background:var({t})">{icon(I[k])}</span><b>{l}</b></div>' for k,t,l in [('drop','--t1','Swallowing milk'),('diaper','--t2','Wet diapers'),('trend','--t3','Steady growth')])+'</div>'
-    enough=card(H2('But is he getting enough?','Frequent feeds don’t mean something’s wrong. These signs tell you he’s doing well.') if bottle else H2('But am I making enough?','Frequent feeds don’t mean low supply. Nursing often helps your body make more.'))
-    enough=enough.replace('</div></div>',sg+f'<div class="lkr">How to tell he’s getting enough{chev}</div></div></div>',1)
-    rows='<div class="rows3">'+(r3('bottle','--t1','Smaller bottles, more often?','That’s okay. Let him drink at his pace. No need to finish the bottle.') if bottle else '')+r3('heart','--t2','A little break?','If he’s finished, hand him over for a cuddle or a diaper change.')+'</div>'
-    keep=card(H2('So I just keep feeding him?','Yes, if he’s showing hunger cues. Let him stop when he’s full.')+'<div style="height:6px"></div>'+rows)
-    settle=c[c.index('<div class="mo" style="margin-top:16px">'):c.index('<div class="hu">')]
-    settle=re.sub(r'<div class="mi" style="padding-top:6px">.*?</div></div></div>','<div style="height:14px"></div></div>',settle,flags=re.S)
-    hu='<div class="hu"><svg class="spark" viewBox="0 0 28 28"><path d="M8 4l3 6M16 3v7M22 8l-5 4"/></svg><small>A LITTLE HEADS UP</small><b>Will every evening be like this?</b><span>Bursts usually last a few hours, a few evenings in a row. Growth spurts, around 2–3 weeks, 6 weeks and 3 months, can bring them back.</span></div>'
+    head=H2('But is he getting enough?','Frequent feeds don’t mean a problem.') if bottle else H2('But am I making enough?','Frequent feeds don’t mean low supply.')
+    enough=card(head+sg+f'<div class="lkr">How to tell he’s getting enough{chev}</div>')
+    trick='<div class="gtk"><small>A LITTLE TRICK</small><b>Tag someone in.</b><span>Once he’s finished, hand him over for a cuddle or a diaper change.</span></div>'
+    hu='<div class="hu"><svg class="spark" viewBox="0 0 28 28"><path d="M8 4l3 6M16 3v7M22 8l-5 4"/></svg><small>A LITTLE HEADS UP</small><b>Will every evening be like this?</b><span>Usually a few hours, a few evenings in a row. Growth spurts can bring it back.</span></div>'
     call=f'<div class="call">{phone}<div><b>When to get help</b><span>Nonstop all day, fewer wet diapers or slow gain? Call his pediatrician.</span></div></div>'
     body=f'''<body><section class="wph" id="C">
  <div class="k">Cluster feeding</div><h1>And… he’s hungry again.</h1><p class="lead">Some evenings, one feed rolls straight into the next.</p>
- {top}{enough}{keep}{settle}{hu}{call}</section></body></html>'''
-    return ch.replace('</head>',EXTRA+'</head>')+body
+ {top}{enough}{trick}{hu}{call}</section></body></html>'''
+    return ch.replace('</head>',wstyles+EXTRA+'</head>')+body
 def wake():
     arrow='<svg viewBox="0 0 62 12"><path d="M2 6h56M52 1.5 58 6l-6 4.5"/></svg>'
-    alarm=f'''<div class="alarm"><h2>So, when do I set my alarm?</h2><p class="sub">Early on, feed at least every 2–3 hours by day, and wake him by 4 hours at night.</p>
+    alarm=f'''<div class="alarm"><h2>So, when do I set my alarm?</h2><p class="sub">Feed at least every 2–3 hours by day. At night, wake him by 4 hours.</p>
 <div class="nx2"><div class="t"><b>11 pm</b><span>Feed starts</span></div><div class="gap">4 hours{arrow}</div><div class="t"><b>3 am</b><span>Wake to feed</span></div></div>
-<p class="cnt">Count from the start of the feed.</p>
 <div class="soon"><span class="i">{icon(I['drop'])}</span><span><b>Hungry before then?</b> Feed him.</span></div></div>'''
-    off=card(H2('When can the alarm stop?','Once he’s back to birth weight, usually by about 2 weeks.')+'<div style="height:6px"></div><div class="rows3">'+r3('scale','--t1','Gaining steadily?','Ask his pediatrician if you can let him wake on his own.')+r3('heart','--t2','Born early or slow to gain?','He may need waking for longer. Follow his feeding plan.')+'</div>')
+    off=card('<h2 style="margin-bottom:2px">When can the alarm stop?</h2><div class="rows3">'+r3('scale','--t1','Back to birth weight?','Often by 2 weeks. Ask if he can wake on his own.')+r3('heart','--t2','Born early or slow to gain?','He may need waking for longer.')+'</div>')
     tiles=w[w.index('<div class="tiles3"'):w.index('</div>',w.index('<div class="tiles3"'))+6]
     snooze=f'<div class="mo" style="margin-top:16px"><div class="mi" style="padding-bottom:12px">'+H2('Still fast asleep?','Try waking him gently.')+f'</div>{tiles}<div class="mi" style="padding-top:0;padding-bottom:12px"><div class="lkr" style="margin-top:0">Falls asleep mid-feed?{chev}</div></div></div>'
     trick='<div class="gtk"><small>A LITTLE TRICK</small><b>Keep nights boring.</b><span>Dim lights, quiet voices. After feeding, back to his own flat, firm sleep space, on his back.</span></div>'
