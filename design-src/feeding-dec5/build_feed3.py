@@ -1,6 +1,6 @@
 # Dec 11 evening (Yarden's two full-page mocks): "A feed, start to finish", rebuilt from scratch.
 # Numbered steps, one card per step, a burp intermission, an "until next time" card and a help card.
-# Photos everywhere, as in the rest of the app. Illustrations (assets/feeding/fw/latch-*.jpg) only for the latch close-ups, since we don't show breasts.
+# Photos everywhere, as in the rest of the app. Latch close-ups (assets/feeding/fw/latch-*.jpg) are Canva photos with the mother covered by a muslin cloth, since we don't show breasts.
 # Builds walk_nurse.html, walk_bottle_f.html, walk_bottle_bm.html, plus nholds.html (other nursing positions).
 SRC = open('deck_feed.html').read()
 HEAD = SRC[:SRC.index('<section')]
@@ -15,9 +15,10 @@ I = {
  'heart': '<path d="M12 19s-7-4.3-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 1.8C19 14.7 12 19 12 19z"/>',
  'nip': '<path d="M10 4h4l1 4H9zM8 8h8v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M8 13h8"/>',
 }
-def ic(k): return f'<span class="ico"><svg viewBox="0 0 24 24">{I[k]}</svg></span>'
+TINT = {'drop': '#e7effc', 'pause': '#fff3dc', 'leak': '#e6f5ec', 'nip': '#e7effc', 'moon': '#e7effc', 'heart': '#fdeef2', 'clock': '#fff'}
+def ic(k): return f'<span class="ico" style="background:{TINT[k]}"><svg viewBox="0 0 24 24">{I[k]}</svg></span>'
 def tiles(items, n=3, cls=''):
-    out = ''.join(f'<figure><img src="{f if '/' in f else IMG + f + '.jpg'}"><figcaption><b>{t}</b>{f"<span>{s}</span>" if s else ""}</figcaption></figure>' for f, t, s in items)
+    out = ''.join(f'<figure><img src="{f if '/' in f else IMG + f + '.jpg?v=2'}"><figcaption><b>{t}</b>{f"<span>{s}</span>" if s else ""}</figcaption></figure>' for f, t, s in items)
     return f'<div class="tl t{n} {cls}">{out}</div>'
 def step(n, title, sub, body, cls='cd'):
     sub = f'<p class="sb">{sub}</p>' if sub else ''
@@ -36,7 +37,7 @@ BOTTLE = lambda ang, c: (f'<svg viewBox="0 0 120 70"><g transform="rotate({ang} 
 
 hungry = step(1, 'Catch him before the cry.', 'He’ll usually give you a little heads-up that he’s ready to&nbsp;eat.',
     tiles([('assets/feeding_new/hungry-root.png', 'Looking for milk', ''), ('assets/feeding/cue-2.jpg', 'Hands to mouth', ''), ('assets/feeding/cue-1.jpg', 'Smacking lips', '')])
-    + '<div class="inner"><b>Already crying?</b><span>Hold him close and help him calm down a little. It’s easier to start feeding when he’s&nbsp;settled.</span></div>', 'hero')
+    + '<div class="inner"><b>Already crying?</b><span>Hold him close to calm him a little. Feeding is easier once he’s&nbsp;settled.</span></div>', 'hero')
 burp = lambda sub, extra: (f'<div class="inter"><div class="ey">A little intermission</div><h2>Time for a burp?</h2><p class="sb">{sub}</p>'
     + tiles([('assets/feeding/nb-burp.jpg', 'Over your shoulder', ''), ('assets/feeding/burp-sitting.jpg', 'Sitting on your lap', ''), ('assets/feeding/burp-tummy.jpg', 'Across your lap', '')], cls='ctr')
     + '<p class="nt">Support his head and neck. Gently rub or pat his back. No burp after a few minutes? That’s&nbsp;okay.</p>' + extra + '</div>')
@@ -53,8 +54,8 @@ NURSE = [
   step(3, 'Wait for that big yawn.', '',
     tiles([('latch-line', 'Line him up', 'Nose to nipple.'), ('latch-wide', 'Open wide', 'Brush his top lip.'), ('latch-in', 'Bring him in', 'Chin first, nose clear.')])
     + '<hr><h3>How does that feel?</h3><div class="ok2">'
-      f'<figure class="g"><img src="{IMG}latch-good.jpg"><figcaption><b>Comfortable pulling</b><span>Rounded cheeks. Deep latch.</span></figcaption></figure>'
-      f'<figure class="r"><img src="{IMG}latch-pinch.jpg"><figcaption><b>Pinching or pain</b><span>Break the seal and try again.</span></figcaption></figure></div>'
+      f'<figure class="g"><img src="{IMG}latch-good.jpg?v=2"><figcaption><b>Comfortable pulling</b><span>Rounded cheeks. Deep latch.</span></figcaption></figure>'
+      f'<figure class="r"><img src="{IMG}latch-pinch.jpg?v=2"><figcaption><b>Pinching or pain</b><span>Break the seal and try again.</span></figcaption></figure></div>'
     + '<p class="nt">Slip a clean finger into the corner of his mouth to release the&nbsp;suction.</p><hr>' + link('See a good latch up close')),
   step(4, 'Found your rhythm?', 'Look for deeper sucks and little swallows. That’s milk going&nbsp;in.',
     timer('Still going?', '20–45 min', 'Many newborn feeds take this long. He’ll often get quicker as he&nbsp;grows.', 'Watch his swallows, not the clock.')
@@ -71,7 +72,7 @@ NURSE = [
     + '<hr>' + link('Is he getting enough?')),
   nxt('Switch it up.', 'Start your next feed on the breast he took second, or the one he didn’t&nbsp;take.'),
   help_card('Sore nipples, a sleepy baby or a feed that seems to go on&nbsp;forever?',
-            'Persistent pain or trouble feeding? Ask a lactation consultant or his pediatrician for help. Too sleepy to feed or unusually hard to wake? Seek urgent care. Can’t wake him? Call&nbsp;911.'),
+            'Too sleepy to feed or hard to wake? Get urgent care. Can’t wake him? Call&nbsp;911.'),
 ]
 
 def bottle(bm):
@@ -101,7 +102,7 @@ def bottle(bm):
         + '<hr>' + link('Is he getting enough?')),
       nxt('A little milk left over?', left),
       help_card('Gulping, fussing or taking a long time to&nbsp;finish?',
-                'Persistent feeding trouble or tiring before he’s had enough? Call his pediatrician. Too sleepy to feed or unusually hard to wake? Seek urgent care. Can’t wake him? Call&nbsp;911.'),
+                'Too sleepy to feed or hard to wake? Get urgent care. Can’t wake him? Call&nbsp;911.'),
     ]
 
 CSS = ('<style>'
