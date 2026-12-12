@@ -395,7 +395,7 @@ tn = (header('Three naps', '6 months', ('Sleep matures', 'Three naps', 'Two naps
  
  '<div class="cnb"><div class="t"><i class="c"></i><i class="m"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg></i></div>'
  '<div class="l"><span>Catnap<small id="cbe">Ends by 5 pm</small></span><span>About 2½ hours<small>awake</small></span><span>Bedtime<small id="cbt">7:30 pm</small></span></div></div>'
-  f'<div class="sflt"><img src="{S}tn-catnap.jpg" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"><div><b>And if he skips it?</b><span>Bedtime can come earlier tonight.</span></div>{CV}</div></div>'
+  f'<div class="sflt"><img src="{S}tn-catnap.jpg" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"><div><b>And if he skips it?</b><span>Bedtime can come <span style="white-space:nowrap">earlier tonight.</span></span></div>{CV}</div></div>'
  f'<div class="hu5 hx"><div class="hxt"><div><small>A LITTLE HEADS UP</small><b>Ready for his own room?</b><span>Room-share for at least 6 months. Safe-sleep rules move with him.</span></div><img src="{S}hu-crib.svg"></div><div class="hxl">Moving him to his own room {CV}</div></div>'
  f'<div class="nx5"><div><small>Next · usually 6–9 months</small><b>Two naps</b><span>Once that catnap fades, his day stretches out.</span></div>{CV}</div>'
  + FOOT +
