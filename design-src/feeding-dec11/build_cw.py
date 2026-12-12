@@ -52,7 +52,7 @@ def cluster(bottle):
     sg='<div class="sg4">'+''.join(f'<div><span class="i">{icon(I[k])}</span><b>{l}</b></div>' for k,l in [('drop','Swallowing milk'),('diaper','Wet diapers'),('trend','Steady growth')])+'</div>'
     head=H2('But is he getting enough?','Frequent feeds don’t mean something’s wrong. These signs tell you he’s doing well.') if bottle else H2('But am I making enough?','Frequent feeds alone don’t mean low supply. Nursing more often helps your body make more milk.')
     enough=card(head+sg+f'<div class="lkr">How to tell he’s getting enough{chev}</div>')
-    krows='<div class="rows3">'+r3('heart','--t2','A little break','If he’s finished, hand him over for a cuddle or a diaper change.')+(r3('bottle','--t1','Smaller bottles, more often','Let him drink at his pace. No need to finish the bottle.') if bottle else '')+'</div>'
+    krows='<div class="rows3">'+r3('heart','--t2','Give yourself little breaks.','When he’s done, hand him over for a cuddle or a diaper change.')+(r3('bottle','--t1','It doesn’t have to be a full bottle.','Sometimes he just wants a little more milk to tide him over.') if bottle else '')+'</div>'
     keep=card(H2('So I just keep feeding him?','Yes, if he’s showing hunger cues. Let him stop when he’s full.')+'<div style="height:4px"></div>'+krows)
     hu='<div class="hu"><svg class="spark" viewBox="0 0 28 28"><path d="M8 4l3 6M16 3v7M22 8l-5 4"/></svg><small>A LITTLE HEADS UP</small><b>Will every evening be like this?</b><span>These stretches often come and go, usually for a few evenings. A growth spurt can bring them back.</span></div>'
     call=f'<div class="call">{phone}<div><b>When to get help</b><span>Feeding nonstop all day, fewer wet diapers or poor weight gain? Call his pediatrician.</span></div></div>'
