@@ -552,15 +552,12 @@
 #main .fv3 .x-se .x-sl{display:block;font-size:14px;color:#6d6570;font-weight:400;line-height:1.4;margin-top:2px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gtop{background:linear-gradient(160deg,#f9dde7,#fcebf0 60%,#fdf0ea);border-radius:24px;padding:18px 14px 14px;margin-top:16px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gtop h2{margin:0 2px 12px;font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430}
-#main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gtop .x-note{font-size:14.5px;color:#2f2430;margin:12px 2px 0;line-height:1.4}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gtop .x-div{height:1px;background:#efc9d6;margin:14px 2px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-sec{margin:22px 2px 10px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-sec h2{font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:0}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-sec p{font-size:14.5px;color:#6d6570;margin:4px 0 0;line-height:1.4}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-wc{background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
-#main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-who3{font-size:13px;font-weight:700;color:#6d5a62}
-#main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-who3 i{font-style:normal;font-weight:500;color:#8d8590}
-#main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-dp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
+#main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-dp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 2px 2px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-dp b{display:block;font-size:32px;font-weight:800;color:#8f2f5a;letter-spacing:-.5px;line-height:1.1}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-dp strong{display:block;font-size:15.5px;color:#2f2430;margin:2px 0 6px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-mini4{display:flex;gap:4px;flex-wrap:wrap}
@@ -581,7 +578,7 @@
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gb i{display:block;background:#d7aac0;border-radius:6px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gb b{display:block;font-size:20px;font-weight:800;color:#8f2f5a;margin-top:6px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gb span{display:block;font-size:12.5px;color:#7d6a72;line-height:1.35}
-#main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gw .x-fine{font-size:12.5px;color:#8d8590;margin-top:8px}
+#main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-gw .x-fine{font-size:13px;color:#7d6a72;margin-top:10px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-ss{background:#fff6e2;border-radius:20px;padding:14px 16px;margin-top:16px}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-ss small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e}
 #main :is(.fv3-enough3_n,.fv3-enough3_f,.fv3-enough3_p) .x-ss b{display:block;font-size:17px;color:#2f2430;margin-top:4px}
@@ -1121,6 +1118,7 @@
 #main .fv3-enough3_n .x-jaw svg.x-wv{display:block;width:100%;height:40px;margin:6px 0 10px;fill:none;stroke:#8f4a68;stroke-width:2;stroke-linecap:round}
 #main .fv3-enough3_n .x-jaw b{display:block;font-size:15px;color:#2f2430;line-height:1.25;margin:0 2px}
 #main .fv3-enough3_n .x-jaw span{display:block;font-size:13.5px;color:#6d5a62;margin:2px 2px 0}
+#main .fv3-enough3_n .x-gtop .x-note{font-size:14.5px;color:#2f2430;margin:12px 2px 0;line-height:1.4}
 #main .fv3-enough3_n .x-wrow{display:flex;gap:12px;align-items:center}
 #main .fv3-enough3_n .x-wrow img{width:72px;height:60px;object-fit:cover;border-radius:12px;flex:none}
 #main .fv3-enough3_n .x-wrow b{display:block;font-size:15.5px;color:#2f2430}
