@@ -462,8 +462,8 @@ SUBPAGES = [
     subpage('spitup', 'spitup.html', {'Fussy or arching at feeds, too?': 'gas'}, fixes={'before': [('Worth a call.', 'Call his doctor.')]}),
     # Dec 9 (Yarden): Gassy or fussy became Gas or reflux (silent reflux too); arching and fast flow link through.
     # Dec 12 (Yarden's mocks): Gas or reflux and newborn Pulling away, nursing and bottle versions (design-src/feeding-dec12/build_tummy.py).
-    subpage('gas_n', 'gas2_n.html', {'Less gulping, less air': 'latch'}),
-    subpage('gas_b', 'gas2_b.html', {'Less gulping, less air': 'nipples'}),
+    subpage('gas_n', 'gas2_n.html', {'Check his latch': 'latch'}),
+    subpage('gas_b', 'gas2_b.html', {'Slow the bottle down': 'nipples'}),
     *[subpage(f'pa_{m}{i}', f'pa2_{m}_{i}.html', {**(({'Lean back a little': 'toomuch'} if m == 'n' else {'Try a slower nipple': 'nipples'}) if i == 1 else {}), 'Arching or squirming': 'gas'},
               marks=[('.t2seg > span', {'data-tab': 'pull:{i}'})]) for m in ('n', 'b') for i in range(3)],
     # Dec 9: which bottle, which nipple, and how to tell flow from shape (Mass General, Nationwide Children's, Pados 2016/2019).

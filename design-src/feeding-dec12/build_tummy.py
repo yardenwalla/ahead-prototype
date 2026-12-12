@@ -59,8 +59,8 @@ def gas(nurse):
         inner = f'{ico(k, TINT[n])}<div><small>{when}</small><b>{t}</b><span>{b}</span></div>'
         return f'<a class="t2r t2go">{inner}{CH}</a>' if link else f'<div class="t2r">{inner}</div>'
     steps = [
-        step(0, 'As he drinks', 'eye', 'Less gulping, less air', 'A deep latch keeps air&nbsp;out.', 1) if nurse else
-        step(0, 'As he drinks', 'bottle', 'Less gulping, less air', 'Paced feeding and a slower&nbsp;nipple.', 1),
+        step(0, 'As he drinks', 'eye', 'Check his latch', 'A deep latch lets in less&nbsp;air.', 1) if nurse else
+        step(0, 'As he drinks', 'bottle', 'Slow the bottle down', 'Pace it, with a slower&nbsp;nipple.', 1),
         step(1, 'If he fusses', 'pause', 'Pause for a burp', 'Then keep going with him more&nbsp;upright.'),
         step(2, 'After the feed', 'up', 'Hold him upright', 'Against your chest for 20–30&nbsp;minutes.'),
         step(3, 'Between feeds', 'cycle', 'Bicycle his legs', 'Or gently massage his&nbsp;tummy.')]
