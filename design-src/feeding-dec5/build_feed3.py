@@ -28,6 +28,9 @@ def step(n, title, sub, body, cls='cd'):
     return f'<div class="stp">{head}{sub}<div class="cd">{body}</div></div>'
 def row(icon, t, s): return f'<div class="ir">{ic(icon)}<div><b>{t}</b><span>{s}</span></div></div>'
 def link(t): return f'<a class="lk8"><b>{t}</b>{CH}</a>'
+def wide(src, pos, labels):
+    tags = ''.join(f'<span class="ptag" style="{st}"><i></i>{t}</span>' for t, st in labels)
+    return f'<div class="wide"><img src="{src}" style="object-position:{pos}">{tags}</div>'
 def chips(*c): return '<div class="chips">' + ''.join(f'<span>{x}</span>' for x in c) + '</div>'
 def timer(lab, num, l1, l2): return (f'<div class="tm">{ic("clock")}<div><b class="tl1">{lab}</b><div class="big">{num}</div>'
                                      f'<span>{l1}</span><b class="tl2">{l2}</b></div></div>')
@@ -50,7 +53,7 @@ def nxt(title, line): return f'<div class="nx"><div class="ey">Until next time</
 NURSE = [
   hungry,
   step(2, 'Get yourselves comfy.', 'Bring him up to you, rather than leaning down to&nbsp;him.',
-    '<div class="wide"><img src="assets/feeding/hold-cradle2.jpg" style="object-position:50% 45%"></div>' + chips('Tummy facing you', 'Head &amp; body aligned', 'Shoulders supported')
+    wide('assets/feeding/hold-cradle2.jpg', '50% 45%', [('Shoulders supported', 'left:10px;top:10px'), ('Tummy facing you', 'right:10px;top:44%'), ('Head &amp; body aligned', 'left:10px;bottom:10px')])
     + '<hr>' + link('Other nursing positions')),
   step(3, 'Wait for that big yawn.', '',
     tiles([('latch-line', 'Line him up', 'Nose to nipple.'), ('latch-wide', 'Open wide', 'Brush his top lip.'), ('latch-in', 'Bring him in', 'Chin first, nose clear.')])
@@ -81,7 +84,7 @@ def bottle(bm):
     return [
       hungry,
       step(2, 'Get yourselves comfy.', 'Hold him close, with his head supported and his body slightly&nbsp;upright.',
-        '<div class="wide"><img src="assets/feeding_new/bottle-paced.png" style="object-position:50% 45%"></div>' + chips('Head supported', 'Slightly upright', 'Face in view')
+        wide('assets/feeding_new/bottle-paced.png', '50% 45%', [('Slightly upright', 'left:10px;top:10px'), ('Face in view', 'right:10px;top:10px'), ('Head supported', 'left:10px;bottom:10px')])
         + '<hr><p class="nt">Always hold him and his bottle during a feed. Never prop the&nbsp;bottle.</p>'),
       step(3, 'Let him take the lead.', 'His own pace helps him notice when he’s&nbsp;full.',
         tiles([('assets/feeding/fw/real-offer.jpg', 'Offer', 'Brush his top lip.'), ('assets/feeding/fw/real-wait.jpg', 'Wait', 'Let him open wide.'), ('assets/feeding/newborn-bottle.jpg', 'Tilt', 'Bottle nearly horizontal.')])
@@ -149,6 +152,8 @@ CSS = ('<style>'
  '.tl.tall img{aspect-ratio:4/5;border-radius:14px}'
  '.fist{font-size:13.5px;color:#6c6875;margin:12px 0 0;text-align:center}'
  '.soft{background:#f5f6fb;border-radius:16px;padding:12px;margin:14px 0 12px}'
+ '.wide{position:relative}.ptag{position:absolute;background:rgba(255,255,255,.94);border-radius:99px;padding:5px 10px 5px 8px;font-size:12.5px;font-weight:650;color:#2e2a38;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.10)}'
+ '.ptag i{width:7px;height:7px;border-radius:50%;background:#8f2f5a;box-shadow:0 0 0 2.5px #f6d0de}'
  '</style>')
 TOP = '<div class="k">A feed, start to finish</div><h1>He’s hungry. Now what?</h1><p class="lead">Let’s go through a feed&nbsp;together.</p>'
 def page(name, parts, top=TOP):
