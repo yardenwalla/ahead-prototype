@@ -3,19 +3,19 @@ from pathlib import Path
 S=Path('../feeding-dec5')
 c=(S/'cluster2.html').read_text(); head=c[:c.index('<body')]
 CSS='''<style>
-.gtop{background:linear-gradient(160deg,#f9dde7,#fcebf0 60%,#fdf0ea);border-radius:24px;padding:18px 14px 14px;margin-top:16px}
+.gtop{background:#fff;border-radius:22px;padding:14px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
 .gtop h2{margin:0 2px 12px;font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430}
 .jaw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.jaw>div{background:rgba(255,255,255,.85);border-radius:16px;padding:14px 10px 14px}
+.jaw>div{background:#fbf1f4;border-radius:16px;padding:14px 10px 14px}
 .jaw img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
 .jaw svg.wv{display:block;width:100%;height:40px;margin:6px 0 10px;fill:none;stroke:#8f4a68;stroke-width:2;stroke-linecap:round}
 .jaw b{display:block;font-size:15px;color:#2f2430;line-height:1.25;margin:0 2px}.jaw span{display:block;font-size:13.5px;color:#6d5a62;margin:2px 2px 0}
 .gtop .note{font-size:14.5px;color:#2f2430;margin:12px 2px 0;line-height:1.4}
-.gtop .div{height:1px;background:#efc9d6;margin:14px 2px}
+.gtop .div{height:1px;background:#f1e2e7;margin:14px 2px}
 .wrow{display:flex;gap:12px;align-items:center}.wrow img{width:72px;height:60px;object-fit:cover;border-radius:12px;flex:none}
 .wrow b{display:block;font-size:15.5px;color:#2f2430}.wrow span{display:block;font-size:13.5px;color:#6d5a62;margin-top:2px;line-height:1.4}
 .bt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
-.bt3>div{border-radius:16px;padding:8px 4px 10px}.bt3>div.now{background:rgba(255,255,255,.9)}
+.bt3>div{border-radius:16px;padding:8px 4px 10px}.bt3>div.now{background:#fbf1f4}
 .bt3 small{display:block;height:15px;font-size:11px;font-weight:800;letter-spacing:.6px;color:#9b4766}
 .bt3 svg{width:42px;height:62px;display:block;margin:4px auto 6px}
 .bt3 b{display:block;font-size:20px;font-weight:800;color:#8f2f5a}.bt3 span{display:block;font-size:13px;color:#6d5a62}
@@ -24,7 +24,7 @@ CSS='''<style>
 .dg .r{display:flex;gap:12px;align-items:center;margin:0 2px}.dg b{font-size:30px;font-weight:800;color:#8f2f5a;letter-spacing:-.5px;white-space:nowrap}
 .dg .r span{font-size:14.5px;color:#2f2430;line-height:1.3;display:flex;flex-direction:column;justify-content:center}.dg .r em{display:block;font-style:normal;font-size:13px;color:#7d6a72;margin-top:2px}
 .dg p{font-size:12.5px;color:#7d6a72;margin:8px 2px 0}
-.sec{margin:22px 2px 10px}.sec h2{font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:0}.sec p{font-size:14.5px;color:#6d6570;margin:4px 0 0;line-height:1.4}
+.clue{position:relative;display:grid;grid-template-columns:26px 1fr;column-gap:10px;margin:0 2px 12px;padding-top:30px}.clue.first{padding-top:22px}.clue:not(.first)::before{content:'';position:absolute;left:12px;top:4px;height:20px;border-left:2px dotted #dcb3c4}.clue .cnum{grid-row:1/3;width:26px;height:26px;border-radius:50%;background:#8f2f5a;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}.clue small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9b4766;line-height:1.2}.clue h2{font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:3px 0 0}.clue p{grid-column:2;font-size:14.5px;color:#6d6570;margin:4px 0 0;line-height:1.4}.sec{margin:22px 2px 10px}.sec h2{font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:0}.sec p{font-size:14.5px;color:#6d6570;margin:4px 0 0;line-height:1.4}
 .wc{background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
 .who3{font-size:13px;font-weight:700;color:#6d5a62}.who3 i{font-style:normal;font-weight:500;color:#8d8590}
 .dp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 2px 2px}
@@ -44,18 +44,21 @@ CSS='''<style>
 .ss{background:#fff6e2;border-radius:20px;padding:14px 16px;margin-top:16px}.ss small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e}
 .ss b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.ss span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.4}
 .call .tier{display:block;margin-top:2px}
+.eqh{font-size:15px;font-weight:700;color:#2f2430;margin:0 2px 10px}.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;text-align:center}.eq>div{background:#fbf1f4;border-radius:14px;padding:10px 4px}.eq>div.res{background:#8f2f5a}.eq b{display:block;font-size:19px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.eq span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}.eq .res b,.eq .res span{color:#fff}.eq i{font-style:normal;font-size:16px;font-weight:700;color:#b98aa0}.one{display:flex;align-items:center;justify-content:center;gap:12px;background:#fbf1f4;border-radius:14px;padding:12px}.one b{font-size:26px;font-weight:800;color:#8f2f5a;letter-spacing:-.4px}.one span{font-size:14px;color:#2f2430;line-height:1.3}.dgc{text-align:center;font-size:12.5px;color:#7d6a72;margin:10px 0 0}
 .k+h1{font-size:25px;line-height:1.18}
 </style>'''
 A='assets/'
 wv1='<svg class="wv" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M4 9 Q12 1 20 9 T36 9 T52 9 T68 9 T84 9 T100 9 T116 9 T132 9 T148 9 T164 9 T180 9 T196 9"/></svg>'
 wv2='<svg class="wv" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M4 4 Q20 22 36 4 L52 4 Q68 22 84 4 L100 4 Q116 22 132 4 L148 4 Q164 22 180 4 L196 4"/></svg>'
+def clue(n,when,title,sub='',first=False):
+    return f'<div class="clue{" first" if first else ""}"><span class="cnum">{n}</span><div><small>{when}</small><h2>{title}</h2></div>{f"<p>{sub}</p>" if sub else ""}</div>'
 def bottle(level):
     fy=22+34*(1-level)
     return f'<svg viewBox="0 0 42 62"><path d="M15 2h12v6H15z" fill="#d7aac0" stroke="#8f4a68" stroke-width="1.3"/><path d="M13 8h16v6H13z" fill="#c8869f" stroke="#8f4a68" stroke-width="1.3"/><path d="M9 14h24a2 2 0 0 1 2 2v40a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V16a2 2 0 0 1 2-2z" fill="#fff" stroke="#8f4a68" stroke-width="1.4"/><path d="M8 {fy:.1f}h26v{56-fy:.1f}a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#ead5b0"/><path d="M9 14h24a2 2 0 0 1 2 2v40a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V16a2 2 0 0 1 2-2z" fill="none" stroke="#8f4a68" stroke-width="1.4"/><path d="M8 26h5M8 34h5M8 42h5M8 50h5" stroke="#b98aa0" stroke-width="1.1"/></svg>'
 def bottles(tiles,cap):
     return '<div class="bt3">'+''.join(f'<div data-age="{i}"{" class=\"now\"" if i==0 else ""}><small>{"Leo now" if i==0 else ""}</small>{bottle(lv)}{f"<b>{oz}</b>" if oz else ""}<span>{lab}</span></div>' for i,(lv,oz,lab) in enumerate(tiles))+f'</div><p class="cap">{cap}</p>'
 drop='<svg viewBox="0 0 16 20"><path d="M8 1.5s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>'
-diapers=f'''<div class="sec"><h2>His diapers fill in the blanks.</h2><p>Between checkups, they’re your best clue.</p></div>
+diapers=clue(2,'Through the day','His diapers fill in the blanks.','Between checkups, they’re your best clue.')+f'''
 <div class="wc"><div class="seg"><span>Day 1</span><span>Day 3</span><span>Day 5</span><span class="on">Day 6+</span></div>
 <div class="dp"><div class="wet"><b>6+</b><strong>Wet diapers a day</strong><div class="mini4">{drop*6}</div></div><div class="poo"><b>3+</b><strong>Poops a day</strong><div class="pc4"><i style="background:#e2b43c"></i>Yellow, seedy</div></div></div>
 <div class="bulb"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Not sure what wet feels like? Pour a little water into a clean diaper.</span></div></div>'''
@@ -65,24 +68,23 @@ chart='''<div class="chart"><svg viewBox="0 0 320 120"><defs><linearGradient id=
 <path d="M22 34 C40 60 60 68 80 70 C140 66 190 52 232 34 C260 24 280 18 300 10" fill="none" stroke="#9b5577" stroke-width="2.6" stroke-linecap="round"/>
 <circle cx="22" cy="34" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/><circle cx="80" cy="70" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/><circle cx="232" cy="34" r="4.5" fill="#9b5577" stroke="#fff" stroke-width="1.6"/>
 <text x="132" y="27" font-size="11" fill="#9a9096" font-family="Figtree,sans-serif">Birth weight</text>
+<text x="306" y="60" text-anchor="end" font-size="11.5" font-weight="700" fill="#8f2f5a" font-family="Figtree,sans-serif">then ~1 oz a day</text>
 <text x="10" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">Birth</text><text x="56" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">First days</text><text x="210" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">~2 weeks</text></svg></div>'''
-grow=f'''<div class="sec"><h2>Is all that milk helping him grow?</h2></div>
-<div class="wc gw">{chart}<b class="t">A little dip, then up we go.</b><p>Most full-term babies regain their birth weight by about two weeks.</p><div class="div"></div>
-<small class="lb">HOW GROWTH CHANGES · PER DAY</small><div class="gb"><div><i style="height:30px"></i><b>~1 oz</b><span>First months</span></div><div><i style="height:20px"></i><b>~⅔ oz</b><span>At 4 months</span></div><div><i style="height:10px"></i><b>~⅓ oz</b><span>At 6 months</span></div></div>
-<p class="fine">Typical full-term growth. His own curve matters more than how he compares.</p></div>'''
+grow=clue(3,'Over the weeks','Is all that milk helping him grow?')+f'''
+<div class="wc gw">{chart}<b class="t">A little dip, then up we go.</b><p>Most full-term babies are back to birth weight by about two weeks.</p></div>'''
 sleepy='<div class="ss"><small>FOR BABIES NEEDING EXTRA FEEDING SUPPORT</small><b>Sleepy doesn’t always mean full.</b><span>Babies who tire easily may stop before they’ve had enough. Follow his feeding plan.</span></div>'
 phone='<span class="i"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>'
 help_=f'<div class="call" style="margin-top:16px">{phone}<div><b>Something not adding up?</b><span>Fewer wet diapers or weight worries? Call his pediatrician.</span><span class="tier">Can’t wake him? Call 911.</span></div></div>'
 def page(h1,lead,top):
     return head.replace('</head>',CSS+'</head>')+f'<body><section class="wph" id="E"><div class="k">Getting enough</div><h1>{h1}</h1><p class="lead">{lead}</p>{top}{diapers}{grow}{sleepy}{help_}</section></body></html>'
 JAW1,JAW2,WEIGH='feeding_new/en-quick.jpg','feeding_new/en-deep.jpg','feeding_new/en-weigh.jpg'
-nurse_top=f'''<div class="gtop"><h2>Watch his little jaw.</h2><div class="jaw"><div>{wv1}<b>Quick, light sucks</b><span>Getting milk flowing.</span></div><div>{wv2}<b>Deep sucks &amp; swallows</b><span>He’s drinking milk.</span></div></div>
+nurse_top=clue(1,'During a feed','Watch his little jaw.',first=True)+f'''<div class="gtop"><div class="jaw"><div>{wv1}<b>Quick, light sucks</b><span>Getting milk flowing.</span></div><div>{wv2}<b>Deep sucks &amp; swallows</b><span>He’s drinking milk.</span></div></div>
 <p class="note">Look for a little pause in his jaw as he swallows.</p><div class="div"></div>
 <div class="wrow"><img src="{A}{WEIGH}"><div><b>Want to know how much he drank?</b><span>A lactation consultant can weigh him before and after a feed.</span></div></div></div>'''
-form_top='<div class="gtop"><h2>Little bottles won’t stay little.</h2>'+bottles([(.22,'1–2 oz','First week'),(.55,'3–4 oz','By 1 month'),(.72,'4–5 oz','By 2 months')],'Typical formula amounts per feed')+'''<div class="div"></div>
-<div class="dg"><small>A DAILY GUIDE · AFTER THE EARLY DAYS</small><div class="r"><b>2½ oz</b><span>Per pound, per day.<em>E.g. 8 lb → about 20 oz</em></span></div><p>Some feeds are bigger. It’s a guide, not a target.</p></div></div>'''
-pump_top='<div class="gtop"><h2>Little bottles won’t stay little.</h2>'+bottles([(.22,'1–2 oz','First week'),(.42,'2–3 oz','Weeks 2–3'),(.6,'3–4 oz','1–6 months')],'Typical breast milk amounts per feed')+'''<div class="div"></div>
-<div class="dg"><small>A DAILY GUIDE · 1–6 MONTHS</small><div class="r"><b>19–30 oz</b><span>Of breast milk per day.<em>Daily needs tend to level off.</em></span></div><p>Some feeds are bigger. It’s a guide, not a target.</p></div></div>'''
+form_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.55,'3–4 oz','By 1 month'),(.72,'4–5 oz','By 2 months')],'Typical formula amounts per feed')+'''<div class="div"></div>
+<p class="eqh">How much in a day?</p><div class="eq"><div><b>8 lb</b><span>his weight</span></div><i>×</i><div><b>2½ oz</b><span>per pound</span></div><i>=</i><div class="res"><b>~20 oz</b><span>a day</span></div></div><p class="dgc">After the early weeks. A guide, not a target.</p></div>'''
+pump_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.42,'2–3 oz','Weeks 2–3'),(.6,'3–4 oz','1–6 months')],'Typical breast milk amounts per feed')+'''<div class="div"></div>
+<p class="eqh">How much in a day?</p><div class="one"><b>19–30 oz</b><span>of breast milk a day,<br>from 1 to 6 months</span></div><p class="dgc">Daily needs level off. A guide, not a target.</p></div>'''
 (S/'enough3_n.html').write_text(page('If only you could see the ounces.','You can’t see how much he’s drinking, but you can see signs that milk is going in.',nurse_top))
 (S/'enough3_f.html').write_text(page('Every little ounce adds up.','Knowing how much he’s drinking is one thing. Knowing whether it’s enough is another.',form_top))
 (S/'enough3_p.html').write_text(page('Every little ounce adds up.','Knowing how much he’s drinking is one thing. Knowing whether it’s enough is another.',pump_top))
