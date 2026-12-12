@@ -417,10 +417,11 @@ AMOUNTS = [subpage('amount_f', 'amount_f.html', marks=AMOUNT_MARKS, drop=AMOUNT_
 
 MILK_ROWS = {'cof': 'food'}
 SUBPAGES = [
-    *[subpage(f'exday_{i}', f'exday_{i}.html', marks=[('.tb3 > span', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    # A day of feeds, Dec 11 (design-src/feeding-dec11, export_app.py): the toggle only changes the pink card; both states stay stacked so it keeps one height
+    *[subpage(f'exday_{i}', f'exday2_{i}.html', marks=[('.lkr', {'data-go': 'amount'}), ('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     # A day of feeds, Dec 10 (design-src/feeding-dec10, export_v3.py): nursing and exclusively pumping versions; formula keeps exday_*
-    *[subpage(f'dayn_{i}', f'dayn_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
-    *[subpage(f'dayp_{i}', f'dayp_{i}.html', marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    *[subpage(f'dayn_{i}', f'dayn2_{i}.html', {'Make nursing more comfortable': 'hurts'}, marks=[('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
+    *[subpage(f'dayp_{i}', f'dayp2_{i}.html', marks=[('.lkr', {'data-go': 'amount'}), ('.sw3 > button', {'data-tab': 'exd:{i}'})]) for i in range(2)],
     subpage('cluster', 'cluster.html'),
     subpage('wake', 'wake.html', fixes={'before': [('Ask his pediatrician if he can wake\u00a0you.', 'Ask if he can wake on his own.')]}),
     subpage('hub3_nb', 'hub3_nb.html', {
