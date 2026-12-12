@@ -51,9 +51,10 @@ CSS = '''<style>
 .mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
 .mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ms .cof{margin-top:16px}
-.fx3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:center;gap:4px}
+.sc p.why{margin:-4px 0 14px}
+.fx3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:stretch;gap:4px}
 .fx3 div{background:#f6e9ee;border-radius:16px;padding:12px 4px 10px;text-align:center;font-size:14px;line-height:1.25;color:#8f3f66;font-weight:600;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.fx3>svg{width:22px;height:14px;fill:none;stroke:#a35a7c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx3>svg{align-self:center;width:22px;height:14px;fill:none;stroke:#a35a7c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ms .call{margin-top:16px}
 .ph1 img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;display:block}
 </style>'''
@@ -95,7 +96,7 @@ NE = ('<div class="ne"><div style="background:#fdeef2"><svg viewBox="0 0 24 24">
 
 def ic(path): return f'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8f3f66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{path}</svg>'
 ARW = '<svg viewBox="0 0 22 14"><path d="M2 7h16M13 2l5 5-5 5"/></svg>'
-SOFT = ('<div class="fx3"><div>' + ic('<path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-14 0c0-4.9 7-12.5 7-12.5z" fill="#e7c3d3"/>') + 'Very full</div>' + ARW +
+SOFT = ('<div class="fx3"><div>' + ic('<path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-14 0c0-4.9 7-12.5 7-12.5z" fill="#e7c3d3"/>') + 'Full and firm</div>' + ARW +
         '<div>' + ic('<path d="M8 6.5s3 3.4 3 5.5a3 3 0 0 1-6 0c0-2.1 3-5.5 3-5.5zM17 11s2.2 2.5 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.5 2.2-4 2.2-4z"/>') + 'Express a little</div>' + ARW +
         '<div>' + ic('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>') + 'Easier to latch</div></div>')
 PH2 = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cheek.jpg" alt=""><figcaption>Soft like your cheek</figcaption></figure>'
@@ -111,7 +112,7 @@ def page(stage, how, here):
     elif stage == 1:
         top = pink(1, 'Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. Extra milk and swelling can feel surprisingly heavy.', here)
         if n:
-            card = f'<div class="sc"><h2>Too full to latch?</h2>{SOFT}<p>The area around your nipple gets firm, so softening it first helps him grip.</p></div>'
+            card = f'<div class="sc"><h2>Too full for him to latch?</h2><p class="why">Very full breasts can flatten your nipple, so it’s harder for him to get a deep mouthful.</p>{SOFT}</div>'
             t = tip('A little relief goes a long way.', 'A cold pack between feeds eases swelling. No need to pump to empty.', 'How to hand-express', 'handdeck')
         else:
             card = ('<div class="sc"><h2>Flange feeling tight?</h2><div class="ph1"><img src="../../assets/feeding_new/fl-sizes.png" alt=""></div>'
@@ -120,7 +121,7 @@ def page(stage, how, here):
         help_ = call('Breasts not fuller by day 5, or a fever? Call your care team.')
     elif stage == 2:
         top = pink(2, 'Mature milk', 'Made to order.', 'Your body is learning how much milk he needs. And he’s the one placing the orders.', here)
-        card = (f'<div class="sc"><h2>Every {"feed" if n else "pump"} is a little message.</h2>{MSG}<div class="cap">Supply meets demand</div>'
+        card = (f'<div class="sc"><h2>Every {"feed" if n else "pump"} is a little message.</h2>{MSG}'
                 f"<p>Regular {'feeds tell' if n else 'pumps tell'} your body to keep making milk. That’s why they matter so much now.</p></div>")
         t = (tip('Someone else can feed him, too.', 'If he has a bottle instead, pump around then to keep the message going.', 'Getting started with pumping', 'pumpdeck') if n else
              tip('Nights still count.', 'Pumping overnight helps protect your supply in these early weeks.', 'When can I drop the night pump?', 'nights'))
