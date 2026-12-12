@@ -151,7 +151,7 @@ CSS = ('<style>'
  '.fist{font-size:13.5px;color:#6c6875;margin:12px 0 0;text-align:center}'
  '.tm+.lk8{margin-top:14px}'
  '.jp{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:#f7f2ec;padding:8px 0;margin:12px 0 0}'
- '.jp span{flex:1;text-align:center;padding:8px 0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ebe3dd;font-size:13px;font-weight:600;color:#5d5560;cursor:pointer;white-space:nowrap}'
+ '.jp span{flex:1 1 auto;text-align:center;padding:8px 6px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ebe3dd;font-size:12.5px;font-weight:600;color:#5d5560;cursor:pointer;white-space:nowrap}'
  '.jp span.on{background:#8f2f5a;color:#fff;box-shadow:none}'
  '.soft{background:#f5f6fb;border-radius:16px;padding:12px;margin:14px 0 0}'
  '.wide{position:relative}.ptag{position:absolute;background:rgba(255,255,255,.94);border-radius:99px;padding:5px 10px 5px 8px;font-size:12.5px;font-weight:650;color:#2e2a38;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.10)}'
@@ -162,9 +162,9 @@ def pills(*labels): return '<div class="jp">' + ''.join(f'<span{" class=\"on\"" 
 def page(name, parts, top=TOP, jp=''):
     out = HEAD.replace('</head>', CSS + '</head>', 1) + f'<section class="wph w3">{top}{jp}{"".join(parts)}</section></div></body></html>'
     open(name, 'w').write(out); print('ok', name, len(out))
-page('walk_nurse.html', NURSE, jp=pills('Hungry', 'Comfy', 'Latch', 'Rhythm', 'Burp', 'Full'))
-page('walk_bottle_f.html', bottle(False), jp=pills('Hungry', 'Comfy', 'Lead', 'Rhythm', 'Burp', 'Full'))
-page('walk_bottle_bm.html', bottle(True), jp=pills('Hungry', 'Comfy', 'Lead', 'Rhythm', 'Burp', 'Full'))
+page('walk_nurse.html', NURSE, jp=pills('Cues', 'Set up', 'Latch', 'Drinking', 'Burp', 'Full'))
+page('walk_bottle_f.html', bottle(False), jp=pills('Cues', 'Set up', 'Start', 'Drinking', 'Burp', 'Full'))
+page('walk_bottle_bm.html', bottle(True), jp=pills('Cues', 'Set up', 'Start', 'Drinking', 'Burp', 'Full'))
 HOLDS = [('hold-cradle2', 'Cradle', 'His head rests in the bend of your&nbsp;arm.'),
          ('hold-crosscradle', 'Cross-cradle', 'Your other hand guides his head. Handy while&nbsp;learning.'),
          ('hold-laidback2', 'Laid-back', 'Lean back and let him lie tummy-down on&nbsp;you.'),

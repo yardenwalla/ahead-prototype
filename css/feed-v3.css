@@ -262,7 +262,7 @@
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tl.x-tall img{aspect-ratio:4/5;border-radius:14px}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-tm+.x-lk8{margin-top:14px}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-jp{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:#f7f2ec;padding:8px 0;margin:12px 0 0}
-#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-jp span{flex:1;text-align:center;padding:8px 0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ebe3dd;font-size:13px;font-weight:600;color:#5d5560;cursor:pointer;white-space:nowrap}
+#main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-jp span{flex:1 1 auto;text-align:center;padding:8px 6px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ebe3dd;font-size:12.5px;font-weight:600;color:#5d5560;cursor:pointer;white-space:nowrap}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm,.fv3-deck_feed2) .x-jp span.x-on{background:#8f2f5a;color:#fff;box-shadow:none}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-soft{background:#f5f6fb;border-radius:16px;padding:12px;margin:14px 0 0}
 #main :is(.fv3-walk_nurse,.fv3-walk_bottle_f,.fv3-walk_bottle_bm) .x-wide{position:relative}
