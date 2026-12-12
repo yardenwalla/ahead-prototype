@@ -54,9 +54,9 @@ CSS = '''<style>
 .cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cmp2 div{border-radius:16px;padding:14px 6px 12px;text-align:center}
 .cmp2 svg{display:block;margin:0 auto 6px}
-.cmp2 b{display:block;font-size:15px;color:#8f3f66}
-.cmp2 span{display:block;font-size:14px;color:#6d6570;margin-top:3px}
-.bts{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;text-align:center}
+.cmp2 b{display:block;font-size:14.5px;white-space:nowrap;color:#8f3f66}
+.cmp2 span{display:block;font-size:13.5px;color:#6d6570;margin-top:3px}
+.bts{margin-bottom:2px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;text-align:center}
 .bt svg{display:block;margin:0 auto}
 .bt small{display:block;font-size:12.5px;color:#6d6570;margin-top:6px}
 .sc .lk{margin:16px 0 -6px}
@@ -117,8 +117,8 @@ def gauge(angle, col):
     a = math.radians(angle); x = 32 + 20*math.cos(a); y = 36 - 20*math.sin(a)
     return (f'<svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke-linecap="round"><path d="M8 36a24 24 0 0 1 48 0" stroke="{col}" stroke-opacity=".45" stroke-width="7"/>'
             f'<path d="M32 36L{x:.1f} {y:.1f}" stroke="{col}" stroke-width="3.2"/><circle cx="32" cy="36" r="4" fill="{col}"/></svg>')
-SUCK = ('<div class="cmp2"><div style="background:#f6e9ee">' + gauge(30, '#8f3f66') + '<b>All the way up</b><span>Not necessarily better</span></div>'
-        '<div style="background:#e7effc">' + gauge(90, '#3d6fb4') + '<b style="color:#2f5d9e">Comfortable</b><span>What works for you</span></div></div>')
+SUCK = ('<div class="cmp2"><div style="background:#f6e9ee">' + gauge(30, '#8f3f66') + '<b>Maximum suction</b><span>Can be painful</span></div>'
+        '<div style="background:#e7effc">' + gauge(90, '#3d6fb4') + '<b style="color:#2f5d9e">Comfortable suction</b><span>As high as feels good</span></div></div>')
 def bottle(fill, label):
     h = 56*fill
     return (f'<div class="bt"><svg width="48" height="80" viewBox="0 0 48 80" fill="none"><rect x="15" y="2" width="18" height="8" rx="2" stroke="#9a6a85" stroke-width="2"/>'
@@ -144,8 +144,8 @@ def body_p(stage):
         t = tip('Night pumps count, too.', 'While you’re building your supply, pump as often as he drinks, overnight too.', 'Finding your pumping rhythm', 'day')
         h = call('Pumping hurts, or a hot, painful breast with fever? Call your care team.')
     else:
-        card = f'<div class="sc"><h2>It’s the bigger picture that counts.</h2>{BOTTLES}<div class="cap">An example, not a target</div><p>Mornings often bring more. One small session doesn’t mean your supply is dropping.</p></div>'
-        t = tip('Meet your favorite boob.', 'One side often makes more milk than the other. They don’t need to match.', 'Worried about your supply?', 'supply')
+        card = f'<div class="sc"><h2>It’s the bigger picture that counts.</h2>{BOTTLES}<p>Mornings often bring more. One small session doesn’t mean your supply is dropping.</p></div>'
+        t = tip('Sisters, not twins.', 'One side often makes more milk than the other. They don’t need to match.', 'Worried about your supply?', 'supply')
         h = ''
     return card, t, h
 
