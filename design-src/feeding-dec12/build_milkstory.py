@@ -51,6 +51,9 @@ CSS = '''<style>
 .sc .lk,.mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
 .sc .lk svg,.mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ms .cof{margin-top:16px}
+.msg.fx div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 6px}
+.msg.fx .ib{height:40px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.msg.fx .ib svg{margin:0}
 .f3 .dr4{grid-template-columns:repeat(3,1fr)}
 .f3 .dr4 .bx{height:84px}
 .f3 .dr4 small{white-space:normal;text-align:center;line-height:1.25}
@@ -218,8 +221,8 @@ def ftip(icon, title, line, link=None, go=None):
     return tip(title, line, link, go).replace(bulb, icon)
 def note(t):
     return f'<p class="nt">{heart}<span>{t}</span></p>'
-LESS = (f'<div class="msg"><div>{dp(30)}Milk stays in</div><svg viewBox="0 0 46 14"><path d="M2 7h40M36 2l6 5-6 5"/></svg>'
-        f'<div>{dp(18)}Less milk made</div></div>')
+LESS = (f'<div class="msg fx"><div><span class="ib">{dp(30)}</span>Milk stays in</div><svg viewBox="0 0 46 14"><path d="M2 7h40M36 2l6 5-6 5"/></svg>'
+        f'<div><span class="ib">{dp(18)}</span>Body makes less</div></div>')
 LEAK = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cry.jpg" alt=""><figcaption>Hearing him cry</figcaption></figure>'
         '<figure><img src="../../assets/feeding_new/ms-shower.jpg" alt=""><figcaption>A warm shower</figcaption></figure></div>')
 HELP_F = 'A hot, painful breast, worsening pain, fever or chills? Call your doctor today.'
@@ -227,19 +230,19 @@ HELP_F = 'A hot, painful breast, worsening pain, fever or chills? Call your doct
 def fpage(stage, here):
     if stage == 0:
         top = fpink(0, 'Surprise. Your milk came in.', 'Even if you never breastfeed, hormones after birth can tell your body to make milk.', here)
-        card = '<div class="sc"><h2>Hello, heavy boobs.</h2><div class="ph1 bra"><img src="../../assets/feeding_new/hu-bra.png" alt=""></div><p>That sudden fullness? It’s a mix of milk, extra blood flow and swelling.</p></div>'
+        card = '<div class="sc"><h2>Hello, heavy boobs.</h2><div class="ph1"><img src="../../assets/feeding_new/ms-heavy.jpg" alt=""></div><p>That sudden fullness? It’s a mix of milk, extra blood flow and swelling.</p></div>'
         t = ftip(snow, 'Let’s get you comfortable.', 'A supportive (not tight) bra and a cloth-wrapped cold pack can help a lot.')
         end = note('The good news? You shouldn’t feel this full for long.') + call(HELP_F)
     elif stage == 1:
         top = fpink(1, 'Your body gets the message.', 'Without nursing or pumping, your body learns it doesn’t need to keep making milk.', here)
-        card = f'<div class="sc"><h2>Less out. Less made.</h2>{LESS}<p>It’s the same system that builds a milk supply, just working in reverse.</p></div>'
+        card = f'<div class="sc"><h2>Your milk slows down on its own.</h2>{LESS}<p>It’s the same system that builds a milk supply, just working in reverse.</p></div>'
         t = ftip(dp(20).replace('fill="#b0718f"', 'fill="none" stroke="#8f3f66" stroke-width="3"'), 'Just take the edge off.',
                  'Still painfully full? Hand-express until you feel comfortable, no more.', 'How to hand-express', 'handdeck')
-        end = note('As your milk slows down, that heavy feeling should ease.') + call(HELP_F)
+        end = note('As it does, that heavy feeling should ease.') + call(HELP_F)
     else:
         top = fpink(2, 'Almost back to yourself.', 'Your breasts may feel softer and comfier, even if a drop of milk still shows up.', here)
-        card = f'<div class="sc"><h2>Leaks can catch you by surprise.</h2>{LEAK}<p>Both can still get milk flowing, even when you’re not breastfeeding.</p></div>'
-        t = ftip(heart, 'Keep the breast pads handy.', 'Tuck a couple in your diaper bag. Leaks can take a few weeks to stop.')
+        card = f'<div class="sc"><h2>Leaks can catch you by surprise.</h2>{LEAK}<p>Both can trigger a letdown, the reflex that releases milk, even if you never breastfed.</p></div>'
+        t = ftip(heart, 'Breast pads save your shirts.', 'Wear them in your bra until leaking stops. It can take a few weeks.')
         end = note('Your body’s been through a lot. Give it time.')
     return (HEAD.replace('</head>', CSS + '</head>', 1) +
             f'<body><section class="wph ms" id="M"><div class="k">A little about you</div><h1>Your body’s adjusting, too.</h1><p class="lead">Even if milk isn’t on your to-do list.</p>'
