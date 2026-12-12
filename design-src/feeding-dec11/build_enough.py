@@ -21,8 +21,8 @@ CSS='''<style>
 .bt3 b{display:block;font-size:20px;font-weight:800;color:#8f2f5a}.bt3 span{display:block;font-size:13px;color:#6d5a62}
 .gtop .cap{text-align:center;font-size:12.5px;color:#7d6a72;margin:8px 0 0}
 .dg small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.8px;color:#9b4766;margin:0 2px 6px}
-.dg .r{display:flex;gap:12px;align-items:baseline;margin:0 2px}.dg b{font-size:30px;font-weight:800;color:#8f2f5a;letter-spacing:-.5px;white-space:nowrap}
-.dg .r span{font-size:14.5px;color:#2f2430;line-height:1.35}.dg .r em{display:block;font-style:normal;font-size:13px;color:#7d6a72;margin-top:2px}
+.dg .r{display:flex;gap:12px;align-items:center;margin:0 2px}.dg b{font-size:30px;font-weight:800;color:#8f2f5a;letter-spacing:-.5px;white-space:nowrap}
+.dg .r span{font-size:14.5px;color:#2f2430;line-height:1.3;display:flex;flex-direction:column;justify-content:center}.dg .r em{display:block;font-style:normal;font-size:13px;color:#7d6a72;margin-top:2px}
 .dg p{font-size:12.5px;color:#7d6a72;margin:8px 2px 0}
 .sec{margin:22px 2px 10px}.sec h2{font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:0}.sec p{font-size:14.5px;color:#6d6570;margin:4px 0 0;line-height:1.4}
 .wc{background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 2px rgba(60,30,45,.04),0 4px 14px rgba(60,30,45,.05)}
@@ -43,7 +43,7 @@ CSS='''<style>
 .gw .fine{font-size:13px;color:#7d6a72;margin-top:10px}
 .ss{background:#fff6e2;border-radius:20px;padding:14px 16px;margin-top:16px}.ss small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;color:#9a6a1e}
 .ss b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.ss span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.4}
-.call .tier{display:block;margin-top:6px}
+.call .tier{display:block;margin-top:2px}
 .k+h1{font-size:25px;line-height:1.18}
 </style>'''
 A='assets/'
@@ -72,7 +72,7 @@ grow=f'''<div class="sec"><h2>Is all that milk helping him grow?</h2></div>
 <p class="fine">Typical full-term growth. His own curve matters more than how he compares.</p></div>'''
 sleepy='<div class="ss"><small>FOR BABIES NEEDING EXTRA FEEDING SUPPORT</small><b>Sleepy doesn’t always mean full.</b><span>Babies who tire easily may stop before they’ve had enough. Follow his feeding plan.</span></div>'
 phone='<span class="i"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>'
-help_=f'<div class="call" style="margin-top:16px">{phone}<div><b>Something not adding up?</b><span>Fewer wet diapers, poor feeding or weight worries? Call his pediatrician.</span><span class="tier">Too sleepy to feed or hard to wake? Get urgent care. Can’t wake him? Call 911.</span></div></div>'
+help_=f'<div class="call" style="margin-top:16px">{phone}<div><b>Something not adding up?</b><span>Fewer wet diapers or weight worries? Call his pediatrician.</span><span class="tier">Can’t wake him? Call 911.</span></div></div>'
 def page(h1,lead,top):
     return head.replace('</head>',CSS+'</head>')+f'<body><section class="wph" id="E"><div class="k">Getting enough</div><h1>{h1}</h1><p class="lead">{lead}</p>{top}{diapers}{grow}{sleepy}{help_}</section></body></html>'
 JAW1,JAW2,WEIGH='feeding_new/en-quick.jpg','feeding_new/en-deep.jpg','feeding_new/en-weigh.jpg'
