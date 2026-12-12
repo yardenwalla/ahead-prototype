@@ -229,10 +229,10 @@
       out.push({ topic: 'Safety', key: 'steps-soon', title: 'First steps are on the way',
         body: `Cruising and walking bring table edges, stairs and low shelves into reach. A quick walk-through of each room helps.`,
         link: link("openPage('topic:Safety')", 'See what to check') });
-    if (live() && [7, 8].includes(m) && !['Yes', 'Stay'].includes(answers.twoNaps) && chgStageIndex('Sleep') === 2)
+    if (live() && [7, 8].includes(m) && !['Yes', 'Stay'].includes(answers.twoNaps) && chgStageIndex('Sleep') === 3)
       out.push({ topic: 'Sleep', key: 'two-naps-soon', title: 'Two naps are on the way',
         body: `Usually between 6 and 9 months, once the late-afternoon nap stops fitting.`,
-        link: link("openPage('chg:Sleep:s:3')", 'See what changes') });
+        link: link("openPage('chg:Sleep:s:4')", 'See what changes') });
     return freshFirst(out).filter(i => !taken.some(t => t.topic === i.topic && t.key.split(':')[0] === i.key.split(':')[0])).slice(0, 2);
   }
 

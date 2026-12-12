@@ -20,7 +20,7 @@
   };
   // One line per stage: what changes there. Kept to what each stage page already says.
   const ONE = {
-    Sleep: ['Short sleeps around the clock, waking to feed', 'Days and nights sort out, and one sleep stretches longer', 'Naps settle into set times, with a regular bedtime', 'A morning and an afternoon nap, and longer nights'],
+    Sleep: ['Short sleeps around the clock, waking to feed', 'Days and nights sort out, and one sleep stretches longer', 'Sleep cycles mature, and night wakings come back for a while', 'Naps settle into three a day, with a regular bedtime', 'A morning and an afternoon nap, and longer nights'],
     Feeding: ['Lots of feeds, day and night, while Maya learns to eat', 'Feeds get quicker and further apart', 'Milk is still everything, and the signs for solids show up', 'First tastes, textures and lots of mess', 'Three meals a day, and milk still matters'],
     Safety: ['Car seat, crib and changing spot, set up once', 'Swaddle off, and small things off the floor', 'Gates, locks and covers before Maya moves', 'Furniture anchored, and water and the stove out of reach'],
     Development: ['First looks and smiles', 'Smiles, little sounds and swiping at toys', 'Reaching, laughing and rolling', 'Sitting up, babbling and finding things', 'Waving, copying and pulling up'],
@@ -29,7 +29,7 @@
   };
   ONE.Childcare = ['Kinds of care, costs and when to start looking', 'Getting ready for day one, and a backup plan', 'Settling in, each day, and when to speak up'];
   const CHANGEABLE = ['Sleep', 'Feeding', 'Safety', 'Childcare'];
-  const PILLS = ['Feeding', 'Safety', 'Daily rhythm'];
+  const PILLS = ['Feeding', 'Safety', 'Daily rhythm', 'Sleep'];
   const PILL_LABEL = {};
   const fill = s => String(s).replace(/Maya/g, typeof name === 'function' ? name() : 'your baby');
   const ageOf = it => it.age && !/^By |months?$|^Newborn$|^First week$/.test(it.label) ? it.age : '';

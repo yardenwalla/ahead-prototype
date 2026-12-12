@@ -30,8 +30,9 @@
 
   /* Copy for each stage, written to the content skill: verb-first, one line, no jargon. */
   const SLEEP_ROW = [
-    ['Round-the-clock sleep', 'Recognize sleepy cues and understand short sleeps around the clock.'],
+    ['Newborn', 'Recognize sleepy cues and understand short sleeps around the clock.'],
     ['Longer nights', 'Use daylight and a short evening routine as nights begin to take shape.'],
+    ['Sleep matures', 'See why night wakings come back, and how to practice falling asleep.'],
     ['Three naps', 'Find awake-time guidance and a sample day for this stage.'],
     ['Two naps', 'See how the day can fit around two naps, and what helps during the transition.']
   ];
