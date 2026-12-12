@@ -40,7 +40,7 @@ hungry = step(1, 'Catch him before the cry.', 'He’ll usually give you a little
     + '<div class="inner"><b>Already crying?</b><span>Hold him close to calm him a little. Feeding is easier once he’s&nbsp;settled.</span></div>', 'hero')
 burp = lambda sub, extra: (f'<div class="inter"><div class="ey">A little intermission</div><h2>Time for a burp?</h2><p class="sb">{sub}</p>'
     + tiles([('assets/feeding/nb-burp.jpg', 'Shoulder', ''), ('assets/feeding/burp-sitting.jpg', 'Sitting up', ''), ('assets/feeding/burp-tummy.jpg', 'Tummy down', '')], cls='ctr big')
-    + '<p class="nt cen">Support his head, then gently pat hisSupport his head, then gently rub or pat his&nbsp;back.nbsp;back.</p>'
+    + '<p class="nt cen">Support his head, then gently pat his&nbsp;back.</p>'
     + '<div class="okc"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg><span>No burp after a few minutes? That’s&nbsp;okay.</span></div>' + extra + '</div>')
 def help_card(sub, safety):
     return (f'<div class="hc"><a class="hrow">{ic("heart")}<div><b>Feeding not going smoothly?</b><span>{sub}</span></div>{CH}</a>'
@@ -163,3 +163,10 @@ HOLDS = [('hold-cradle2', 'Cradle', 'His head rests in the bend of your&nbsp;arm
          ('hold-sidelying', 'Side-lying', 'Lie facing each other. Dozing off? Move him to his own bed&nbsp;after.')]
 page('nholds.html', ['<div class="hold4">' + ''.join(f'<figure><img src="assets/feeding/{f}.jpg"><b>{t}</b><span>{s}</span></figure>' for f, t, s in HOLDS) + '</div>'],
      top='<div class="k">Nursing positions</div><h1>Find the hold that fits.</h1><p class="lead">Any hold works if he’s close and comfortable. Try a few and see what feels&nbsp;best.</p>')
+# Guard (Dec 11): a bad edit once glued two sentences together ("...pat hisSupport his head... back.nbsp;back.").
+import re as _re
+from bs4 import BeautifulSoup as _BS
+for _f in ('walk_nurse.html', 'walk_bottle_f.html', 'walk_bottle_bm.html', 'nholds.html'):
+    _t = _BS(open(_f).read(), 'lxml').select_one('section').get_text(' ', strip=True)
+    _bad = _re.findall(r'nbsp|[a-z][A-Z][a-z]|[a-z]\.[a-z]', _t)
+    assert not _bad, f'{_f}: garbled text {_bad}'
