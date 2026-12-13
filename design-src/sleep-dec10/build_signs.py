@@ -31,6 +31,9 @@ css = """<style>
 .sgl{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8f2;border-radius:20px;padding:12px 14px;margin-top:14px}
 .sgl img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
 .sgl>div{flex:1}.sgl b{display:block;font-size:15.5px;color:#25304a;line-height:1.3}.sgl>div>span{display:block;font-size:13.5px;color:#64708a;margin-top:2px}
+.sgs{background:rgba(255,255,255,.6);margin:0 0 12px}.sgs button{font-size:14px}
+.sgp{position:relative}.sgp img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:18px;display:block}
+.sgp span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:#25304a}
 </style>"""
 
 head = ('<body><div><section class="ph" id="P">'
@@ -44,10 +47,9 @@ body = (
  '<div class="sg"><div class="k">SLEEPY SIGNS</div>'
  '<h1>Tired? He just woke up!</h1>'
  f'<p>Newborns run out of steam fast, sometimes right after {nw("a feed.")}</p></div>'
- '<div class="sgc"><b>Little signs come first.</b><div class="sgt">'
- f'<div><img src="{S}sg-away.jpg"><b>Looking away</b><span>Less interested in your face</span></div>'
- f'<div><img src="{S}sg-stare.jpg"><b>Going quiet</b><span>A faraway stare</span></div>'
- f'<div><img src="{S}sg-yawn.jpg"><b>Heavy eyes</b><span>Slow blinks or yawns</span></div></div>'
+ '<div class="sgc"><b>Little signs come first.</b>'
+ '<div class="sw2 s3 sgs"><button class="on" data-k="away" onclick="sgx(this.dataset.k)">Looking away</button><button data-k="stare" onclick="sgx(this.dataset.k)">Going quiet</button><button data-k="yawn" onclick="sgx(this.dataset.k)">Heavy eyes</button></div>'
+ f'<div class="sgp"><img id="sgi" src="{S}sg-away.jpg"><span id="sgn">Less interested in your face</span></div>'
  f'<div class="sgcap"><b>Spot one? Time to wind down.</b><span>You don’t need to wait for him {nw("to cry.")}</span></div></div>'
  '<div class="sgw"><b>So how do I help him sleep?</b><p>Keep it calm and simple.</p>'
  f'<div class="sgr"><span class="ib" style="background:#e6edfb">{svg(QUIET)}</span><div><b>Make it quieter.</b><span>Pause play, dim the lights and lower your voice so he can {nw("settle.")}</span></div></div>'
@@ -57,9 +59,10 @@ body = (
  + '<div class="clk"><div class="mid">Many newborns are sleepy again after about 45–60 minutes</div><div class="bar"><i style="left:3%"></i><i style="left:97%"></i></div>'
  '<div class="lb"><span><b>Wakes up</b></span><span><b>Sleepy again</b></span></div></div>'
  '<div class="sep"></div>'
- f'<div class="sgr"><span class="ib" style="background:#fbeee6">{svg(CRY)}</span><div><b>Already crying?</b><span>Check if he’s hungry or uncomfortable, then help him settle. You haven’t missed {nw("your chance.")}</span></div></div></div>'
- f'<div class="sgl"><img src="{S}nb-close-b.jpg"><div><b>Asleep in your arms.<br>Wide awake in the bassinet?</b><span>A little trick for a gentler landing.</span></div>{CV}</div>'
- '</section></div>')
+ f'<div class="sgr"><span class="ib" style="background:#fbeee6">{svg(CRY)}</span><div><b>Already crying? That’s okay.</b><span>Check what he needs, then {nw("help him settle.")}</span></div></div></div>'
+ '</section></div>'
+ '<script>const SG={"away":["' + S + 'sg-away.jpg","Less interested in your face"],"stare":["' + S + 'sg-stare.jpg","A faraway stare"],"yawn":["' + S + 'sg-yawn.jpg","Slow blinks or yawns"]};'
+ 'function sgx(k){document.querySelectorAll(".sgs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));sgi.src=SG[k][0];sgn.textContent=SG[k][1];}</script>')
 
 open('sleep13_signs.html', 'w').write(B.page + css + head + body)
 print('signs ok')
