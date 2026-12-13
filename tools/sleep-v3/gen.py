@@ -27,7 +27,7 @@ fg = importlib.util.module_from_spec(spec); spec.loader.exec_module(fg)
 css_rules, keyframes, agree, PRON = fg.css_rules, fg.keyframes, fg.agree, fg.PRON
 
 PFX, IPFX = 'z-', 'sz-'
-PAGES = ['nb', 'ln', 'sm', 'tn', 'tw']
+PAGES = ['nb', 'ln', 'sm', 'tn', 'tw', 'signs']   # stage pages, then the new-style subpages
 
 # Every tappable row, by the words it starts with (Leo/he wording, before personalizing) -> chg:Sleep route.
 # "stage:N" opens another Sleep stage. Audit: claude/sleep-merge-links-dec12.md.
@@ -52,6 +52,7 @@ LINKS = {
            ('How to set his regular nap times', 'Sleep:d:day:3'), ('When he wakes up too early', 'Sleep:d:hiccup:early'),
            ('What to do after a short nap', 'Sleep:d:shortnap'), ('What if he misses his second nap?', 'Sleep:d:naphelp:skip'),
            ('Don’t go!', 'Sleep:d:goodbye'), ('Lowering his crib mattress', 'Sleep:d:mattress')],
+    'signs': [('Asleep in your arms, awake in the bassinet?', 'Sleep:d:transfer')],
 }
 # Links whose words change with a switch (element id in the page).
 DYNAMIC = {'nb': ['nbl'], 'ln': ['dnl'], 'sm': ['sul'], 'tn': ['npl'], 'tw': ['twl']}
