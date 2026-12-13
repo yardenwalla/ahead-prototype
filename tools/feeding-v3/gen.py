@@ -487,12 +487,9 @@ SUBPAGES = [
     # Breast milk: 4 stages x nursing/pumping; formula: 3 stages. Drops switch stage (data-tab milk:i); [data-here] marks his stage.
     *[subpage(f'ms_{i}_{h}', f'ms_{i}_{h}.html') for i in range(4) for h in 'np'],
     *[subpage(f'ms_f{i}', f'ms_f{i}.html') for i in range(3)],
-    subpage('vitd', 'vitd.html', fixes={'before': [('Check your bottle.', 'Check the label.')]}),
-    # Formula families: AAP says babies drinking less than about 32 oz of formula a day need 400 IU too (every newborn).
-    subpage('vitd_f', 'vitd.html', fixes={'before': [
-        ('Breast milk does a lot, but it needs a little help with vitamin D. That’s what these drops are for.',
-         'Formula has vitamin D, but not enough until he drinks about 32 oz a day.'), ('Check your bottle.', 'Check the label.'),
-        ('In a little milk', 'In a little formula')]}), subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
+    # Vitamin D and Vitamin D & iron (Dec 12, Yarden's mocks; design-src/feeding-dec12/build_vit.py writes vd3_*, vdi3_*).
+    *[subpage(f'vd3_{k}', f'vd3_{k}.html') for k in 'npf'], *[subpage(f'vdi3_{k}', f'vdi3_{k}.html') for k in 'bcf'],
+    subpage('food', 'food.html'), subpage('ep', 'ep.html'), subpage('clean', 'clean.html'),
     subpage('ready2', 'ready2.html', {'Can I still use this milk?': 'store'}),
     subpage('bhub5_pump', 'bhub5_pump.html', {'Pump in comfort.': 'pumpdeck', 'Store it safely.': 'store', 'Get it ready.': 'ready',
         'Pick the right nipple.': 'nipples', 'Give him the bottle.': 'bottledeck', 'Wash up after.': 'clean', 'Ready to stop pumping?': 'wean'},
