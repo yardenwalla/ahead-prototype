@@ -54,7 +54,7 @@ def gas(nurse):
         return f'<div class="t2tile">{tummy(kind)}<b>{name}</b><span>{what}</span><p class="t2see">{see}</p></div>'
     hero = ('<div class="t2hero"><h2>What’s going on in there?</h2><div class="t2two">'
             + tile('gas', 'Gas', 'Air bubbles stuck in his&nbsp;tummy.', 'Legs pulled up, then burps and&nbsp;toots.')
-            + tile('reflux', 'Reflux', 'Milk coming back&nbsp;up.', 'Arching, coughing or gagging at&nbsp;feeds.')
+            + tile('reflux', 'Reflux', 'Milk coming back up from his tummy.', 'Arching, coughing or gagging at&nbsp;feeds.')
             + '</div><p class="t2foot">Both can make him fussy, and reflux doesn’t always mean&nbsp;spit-up.</p></div>')
     def step(n, when, k, t, b, link=0):
         inner = f'{ico(k, TINT[n])}<div><small>{when}</small><b>{t}</b><span>{b}</span></div>'
@@ -64,7 +64,7 @@ def gas(nurse):
         step(0, 'As he drinks', 'bottle', 'Slow the bottle down', 'Pace it, with a slower&nbsp;nipple.', 1),
         step(1, 'If he fusses', 'pause', 'Pause for a burp', 'Then keep going with him more&nbsp;upright.'),
         step(2, 'After the feed', 'up', 'Hold him upright', 'Against your chest for 20–30&nbsp;minutes.'),
-        step(3, 'Between feeds', 'cycle', 'Bicycle his legs', 'Or gently massage his&nbsp;tummy.')]
+        step(3, 'Between feeds', 'cycle', 'Bicycle his legs', 'Or give his tummy a gentle rub.')]
     comfy = card('Let’s get him more comfortable.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
     sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s&nbsp;asleep?</b>'
              '<span>Flat on his back, even with reflux. Odd as it feels, it’s still&nbsp;safest.</span></div></div>')
@@ -81,7 +81,7 @@ def pull(nurse, tab):
     STATES = [
         ('Maybe he’s too upset to start.', 'Crying is a late hunger cue. It’s hard to eat mid-cry.',
          [('calm', 'Calm him first', 'Hold him close, sway and shush until he&nbsp;settles.'),
-          ('hand', 'Catch the early cues', 'Rooting or hands to mouth? Offer milk&nbsp;then.')]),
+          ('hand', 'Catch the early cues', 'Rooting or hands to mouth? That’s the moment to offer.')]),
         ('Maybe the milk is coming too fast.', 'A rush of milk at the start can make him gulp and pull&nbsp;away.',
          [('drop', 'Lean back a little', 'Gravity slows a fast letdown, so he can keep&nbsp;up.', 1),
           ('pause', 'Let the first rush pass', 'Unlatch, catch the spray in a cloth, then try&nbsp;again.')] if nurse else

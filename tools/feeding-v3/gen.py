@@ -460,7 +460,7 @@ SUBPAGES = [
                           ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
                           ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
     # Dec 12 (Yarden's mocks): Spitting up, Weight gain and Low supply rebuilt (design-src/feeding-dec12/build_worry.py).
-    subpage('spitup', 'spit2.html', {'Fussy at feeds, too? Gas or reflux': 'gas'}),
+    subpage('spitup', 'spit2.html', {'Fussy at feeds, too? See gas or reflux': 'gas'}),
     subpage('wt_n', 'wt2_n.html'), subpage('wt_b', 'wt2_b.html'),
     subpage('poop_n', 'poop2_n.html', {'Is he getting enough?': 'enough'}), subpage('poop_f', 'poop2_f.html', {'Is he getting enough?': 'enough'}),
     # Dec 9 (Yarden): Gassy or fussy became Gas or reflux (silent reflux too); arching and fast flow link through.
