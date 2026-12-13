@@ -1,3 +1,4 @@
+import re
 # Dec 12 (Yarden's mocks): "Gas or reflux" and "Pulling away or refusing", nursing and bottle versions.
 # Writes into design-src/feeding-dec5: gas2_n/gas2_b and pa2_n_{0,1,2}/pa2_b_{0,1,2} (one file per tab: Before, At first, Mid-feed).
 # Class names start with t2 so the app's shared rules can't restyle them.
@@ -75,8 +76,8 @@ def gas(nurse):
 TABS = ['Before', 'At first', 'Mid-feed']
 def pull(nurse, tab):
     hero = ('<div class="t2hero"><h2>Does he still seem hungry?</h2><div class="t2two">'
-            '<div class="t2tile ph"><img src="assets/feeding/pa-calm.jpg"><b>Calm, turning away</b><span>He may be full or need a&nbsp;breather.</span></div>'
-            '<div class="t2tile ph"><img src="assets/feeding/pa-upset.jpg"><b>Upset, still looking for milk</b><span>Something may be making it hard to&nbsp;eat.</span></div></div></div>')
+            '<div class="t2tile ph"><img src="assets/feeding/pa-calm.jpg"><b>Calm, looks away</b><span>He may be full or need a&nbsp;breather.</span></div>'
+            '<div class="t2tile ph"><img src="assets/feeding/pa-upset.jpg"><b>Upset, still hungry</b><span>Something may be making it hard to&nbsp;eat.</span></div></div></div>')
     STATES = [
         ('Maybe he’s too upset to start.', 'Crying is a late hunger cue. It’s hard to eat mid-cry.',
          [('calm', 'Calm him first', 'Hold him close, sway and shush until he&nbsp;settles.'),
@@ -135,9 +136,10 @@ CSS = '''<style>
 .t2gtk{background:#e8ecf7;border-radius:20px;padding:14px 16px;margin-top:14px}.t2gtk small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#4a5f93}
 .t2gtk b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.t2gtk span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
 .call{margin-top:14px}.call .tier{display:block;margin-top:2px}
-h1,h2,h3,.t2tile span,.t2tile p{text-wrap:balance}.lead,.t2r>div>span,.t2foot span,.t2gtk span,.t2sub,.t2s2,.call span{text-wrap:pretty}
+.t2tile span,.t2tile p{text-wrap:pretty}.lead,.t2r>div>span,.t2foot span,.t2gtk span,.t2sub,.t2s2,.call span{text-wrap:pretty}
 </style>'''
 def page(name, body):
+    body = re.sub(r'<(h1|h2|h3|b)([^>]*)>(.*?)</\1>', lambda m: f'<{m[1]}{m[2]}>' + m[3].replace('&nbsp;', ' ') + f'</{m[1]}>', body)
     (S / name).write_text(HEAD.replace('</head>', CSS + '</head>', 1) + f'<body><section class="wph" id="T">{body}</section></body></html>')
     print('ok', name)
 if __name__ == '__main__':
