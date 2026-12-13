@@ -27,9 +27,9 @@ def top(sub, keep):
             '<div><b>½ or 1 mL</b><span>Other brands</span></div></div></div>'
             f'<p class="vdkeep">{keep}</p></div>')
 
-def ways(tiles, foot, title='Getting those drops in.', sub='Depending on the brand, there are a few ways to give them.', extra=''):
+def ways(tiles, foot, title='Getting those drops in.', sub='', extra=''):
     t = ''.join(f'<div class="vdway"><img src="{B}{img}"><b>{n}</b><span>{line}</span></div>' for img, n, line in tiles)
-    return card(title, f'<div class="t2two">{t}</div>{extra}<p class="t2note">{foot}</p>', sub=sub)
+    return card(title, f'<div class="t2two">{t}</div>{extra}' + (f'<p class="t2note">{foot}</p>' if foot else ''), sub=sub)
 
 NIPPLE = ('vd-nipple.jpg', 'On your nipple', 'For drops made for this, right before he latches.')
 MILK = ('vd-milk.jpg', 'In a little milk', 'About 1 oz in its own bottle, before his feed.')
@@ -43,8 +43,8 @@ I.update({'pin': '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/>
 def trick(tiles, title='One less thing to remember.'):
     t = ''.join(f'<div><span class="ib" style="background:{TINT[n]}"><svg viewBox="0 0 24 24">{I[k]}</svg></span><b>{a}</b><span>{b}</span></div>' for n, k, a, b in tiles)
     return f'<div class="tr"><small>A LITTLE TRICK</small><h2>{title}</h2><div class="tg">{t}</div></div>'
-TRICK_D = trick([(3, 'pin', 'Same spot', 'Where you feed him.'), (2, 'sun', 'Same time', 'His first morning feed.'), (1, 'redo', 'Missed one?', 'No need to double up.')])
-TRICK_I = trick([(2, 'sun', 'Vitamin D', 'With his first morning feed.'), (3, 'cal', 'Iron', 'When his doctor says.'), (1, 'redo', 'Missed one?', 'No need to double up.')], 'Make it part of your day.')
+TRICK_D = trick([(3, 'pin', 'Same spot', 'Where you feed him.'), (2, 'sun', 'Same time', 'His first morning feed.'), (1, 'redo', 'Forgot one?', 'Skip it. Next one as usual.')])
+TRICK_I = trick([(2, 'sun', 'Vitamin D', 'With his first morning feed.'), (3, 'cal', 'Iron', 'When his doctor says.'), (1, 'redo', 'Forgot one?', 'Skip it. Next one as usual.')], 'Make it part of your day.')
 
 def vitd(kind):  # n: nursing, p: breast milk by bottle, f: formula
     if kind == 'f':
@@ -87,8 +87,8 @@ def vdi(kind):  # b: breast milk, c: breast milk + formula, f: formula
     if kind != 'f':
         body += why
         body += ('<div class="t2warm"><small>A little heads up</small><h2>His poop might look darker.</h2>'
-                 '<p class="t2foot2">Iron can make his poop darker or firmer.</p></div>')
-        body += ways([CHEEK, MILK], 'Use each bottle’s own dropper.', extra='<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[2])
+                 '<p class="vdwl">Iron can make his poop darker or firmer.</p></div>')
+        body += ways([CHEEK, MILK], '', extra='<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[2])
                      + '<div><b>Iron can be a tougher sell.</b><span>It absorbs best between feeds. If he refuses, a little milk works too.</span></div></div></div>')
         body += TRICK_I
         body += '<p class="vdnote">Born early? Follow his care team’s iron plan. Keep all supplements out of reach.</p>'
@@ -114,7 +114,7 @@ CSS3 = CSS2.replace('</style>', '''
 .vdfor .t2two{margin-top:12px}.vdft{background:#fff;border-radius:16px;padding:14px 10px}
 .vdl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f3e2ea;color:#8f2f5a;font-size:15px;font-weight:800;margin-bottom:10px}
 .vdft small{display:block;font-size:13px;color:#7d6a72}.vdft b{display:block;font-size:16.5px;font-weight:700;color:#2f2430;margin-top:1px}
-.vdft .vdw{display:block;font-style:normal;font-size:13px;letter-spacing:-.1px;font-weight:600;color:#8f4a68;margin-top:2px}.vdft .vds{display:block;font-size:13.5px;color:#6d6570;margin-top:4px;line-height:1.35}
+.t2card h2+.t2two{margin-top:12px}.t2warm .vdwl{font-size:15px;color:#5d5560;margin:2px 0 0;line-height:1.4}.vdft .vdw{display:block;font-style:normal;font-size:13px;letter-spacing:-.1px;font-weight:600;color:#8f4a68;margin-top:2px}.vdft .vds{display:block;font-size:13.5px;color:#6d6570;margin-top:4px;line-height:1.35}
 .vbats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .vbat{background:#f8f2f4;border-radius:16px;padding:12px 6px 10px;text-align:center}.vbat svg{width:30px;height:46px;display:block;margin:0 auto 8px}
 .vbat b{display:block;font-size:14px;font-weight:700;color:#2f2430}
