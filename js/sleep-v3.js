@@ -25,11 +25,13 @@
       const tpl = (window.SV3_TPL || {})[p]; if (!tpl) return null;
       setTimeout(() => { if (document.querySelector('#main .sv3-' + p) && window.SV3_INIT[p]) { try { window.SZ[p] = window.SV3_INIT[p](); } catch (e) { console.error('sleep-v3', p, e); } } }, 0);
       const html = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<');
-      return `<div class="quiet-category hub-page hub-detail sv3-page" data-overview="Sleep" style="${typeof yearTheme === 'function' ? yearTheme('Sleep') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Sleep') : ''}<div class="sv3 sv3-${p}">${html}</div></div>`;
+      return `<div class="quiet-category hub-page hub-detail sv3-page" data-overview="Sleep" style="${typeof yearTheme === 'function' ? yearTheme('Sleep') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Sleep') : ''}<div class="sv3 sv3-${p}${nurses() ? ' is-nurse' : ''}">${html}</div></div>`;
     }
   };
+  // Families who nurse (breast milk at the breast, or both) see the parts marked data-only="nurse".
+  function nurses() { try { return /breast|nurs|both/i.test((JSON.parse(localStorage.getItem('ahead-v2-profile') || '{}').feed) || ''); } catch (e) { return false; } }
   // Older Sleep routes that now have a new-style page.
-  const SUBS = { 'd:steps0': 'signs' };
+  const SUBS = { 'd:steps0': 'signs', 'd:yoursleep': 'yoursleep' };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
     const m = String(r).match(/^chg:Sleep:(.+)$/), sub = m && SUBS[m[1]];
