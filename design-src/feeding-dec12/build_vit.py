@@ -3,6 +3,7 @@
 # Sources: AAP (400 IU vitamin D a day from the first few days for breastfed and partly breastfed babies, and for formula-fed
 # babies until about 32 oz/1 L a day; iron 1 mg/kg/day from 4 months for breastfed babies until iron-rich foods; formula
 # babies get enough iron from iron-fortified formula). Missed dose: don't double (product labels). Iron out of reach (FDA).
+from build_tummy import gtk
 from build_worry import S, HEAD, CSS2, card, ico, TINT, CH, I, page as _page
 B = 'assets/feeding_new/'
 I.update({'bulb': '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.2 1 2V16h5v-.1c0-.8.4-1.6 1-2A6 6 0 0 0 12 3z"/>',
@@ -88,9 +89,8 @@ def vdi(kind):  # b: breast milk, c: breast milk + formula, f: formula
         body += why
         body += ways([CHEEK, MILK], '', extra='<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[2])
                      + '<div><b>Iron can be a tougher sell.</b><span>Milk can block some of it, so try between feeds. If he refuses, a little milk is fine.</span></div></div></div>')
-        body += ('<div class="t2warm"><small>A little heads up</small><h2>His poop might look darker.</h2>'
-                 '<p class="vdwl">Iron can make his poop darker or firmer.</p></div>')
         body += TRICK_I
+        body += gtk('His poop might look darker.', 'That’s just the iron. It can make poop a little firmer, too.')
         body += '<p class="vdnote">Born early? Follow his care team’s iron plan. Keep all supplements out of reach.</p>'
     else:
         body += ways([CHEEK, FORM], '', title='Getting his vitamin D in.')
