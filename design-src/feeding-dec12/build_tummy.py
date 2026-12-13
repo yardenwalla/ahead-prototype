@@ -53,19 +53,18 @@ def gas(nurse):
     def tile(kind, name, what, see):
         return f'<div class="t2tile">{tummy(kind)}<b>{name}</b><span>{what}</span><p class="t2see">{see}</p></div>'
     hero = ('<div class="t2hero"><h2>What’s going on in there?</h2><div class="t2two">'
-            + tile('gas', 'Gas', 'Air bubbles stuck in his&nbsp;tummy.', 'Legs pulled up, then burps and&nbsp;toots.')
+            + tile('gas', 'Gas', 'Air moving through his tummy.', 'Legs pulled up, then burps and&nbsp;toots.')
             + tile('reflux', 'Reflux', 'Milk coming back up from his tummy.', 'Arching, coughing or gagging at&nbsp;feeds.')
-            + '</div><p class="t2foot">Both can make him fussy, and reflux doesn’t always mean&nbsp;spit-up.</p></div>')
+            + '</div><p class="t2foot">Both can make him uncomfortable, and it’s not always easy to tell them apart.</p></div>')
     def step(n, when, k, t, b, link=0):
         inner = f'{ico(k, TINT[n])}<div><small>{when}</small><b>{t}</b><span>{b}</span></div>'
         return f'<a class="t2r t2go">{inner}{CH}</a>' if link else f'<div class="t2r">{inner}</div>'
     steps = [
-        step(0, 'As he drinks', 'eye', 'Check his latch', 'A deep latch lets in less&nbsp;air.', 1) if nurse else
-        step(0, 'As he drinks', 'bottle', 'Slow the bottle down', 'Pace it, with a slower&nbsp;nipple.', 1),
-        step(1, 'If he fusses', 'pause', 'Pause for a burp', 'Then keep going with him more&nbsp;upright.'),
-        step(2, 'After the feed', 'up', 'Hold him upright', 'Against your chest for 20–30&nbsp;minutes.'),
-        step(3, 'Between feeds', 'cycle', 'Bicycle his legs', 'Or give his tummy a gentle rub.')]
-    comfy = card('Let’s get him more comfortable.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
+        step(0, 'As he drinks', 'eye' if nurse else 'bottle', 'Help him swallow less air.', 'Check his latch or bottle nipple.', 1),
+        step(1, 'If he gets fussy', 'pause', 'Give him a little breather.', 'Pause for a burp before offering more milk.'),
+        step(2, 'After the feed', 'up', 'Keep him upright for a while.', 'Hold him against your chest for 20–30 minutes while awake.'),
+        step(3, 'Between feeds', 'cycle', 'Help move those little bubbles.', 'Try bicycle legs or a gentle tummy rub.')]
+    comfy = card('Either way, here’s what might help.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
     sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s&nbsp;asleep?</b>'
              '<span>Flat on his back, even with reflux. Odd as it feels, it’s still&nbsp;safest.</span></div></div>')
     return ('<div class="k">Gas or reflux</div><h1>Oh, that little tummy.</h1><p class="lead">Squirmy during or after feeds? His digestive system is still figuring things&nbsp;out.</p>'

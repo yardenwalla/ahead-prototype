@@ -33,24 +33,27 @@ def chart(kind):
             f'<path d="{line}" fill="none" stroke="{col}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>{dots}</svg>')
 
 def weight(nurse):
-    hero = ('<div class="t2hero"><h2>Little doesn’t mean not&nbsp;growing.</h2><div class="t2two">'
-            f'<div class="t2tile">{chart("ok")}<b>Growing steadily</b><span>Right along his own curve.</span></div>'
+    hero = ('<div class="t2hero"><h2>Being small isn’t the same as growing slowly.</h2><div class="t2two">'
+            f'<div class="t2tile">{chart("ok")}<b>Growing steadily</b><span>Following his growth curve.</span></div>'
             f'<div class="t2tile">{chart("slow")}<b>Slowing down</b><span>Worth a closer look with his pediatrician.</span></div></div>'
-            '<p class="t2foot">What matters isn’t how big he is, but how he grows over time.</p>'
-            f'<div class="t2mini">{ico("heart", "#fff")}<div><b>Arrived a little early?</b><span>His chart and goals may look&nbsp;different.</span></div></div></div>')
+            '<p class="t2foot">It’s not just how much he weighs. It’s how his weight changes over time.</p>'
+            f'<div class="t2mini">{ico("heart", "#fff")}<div><b>Arrived a little early?</b><span>His growth chart and goals may look different.</span></div></div></div>')
     help_rows = card('But he eats all the&nbsp;time.', prows([
-        ('fw/g/latch-good.jpg' if nurse else 'milk-bottle.jpg', 'Is he getting enough&nbsp;milk?',
-         'He may need help with his latch, extra milk or more&nbsp;feeds.' if nurse else 'He may need a little more milk, or more&nbsp;feeds.'),
-        ('fw/g/real-turn.jpg', 'Is feeding tiring him&nbsp;out?', 'A feeding specialist can make drinking&nbsp;easier.'),
-        ('formula-scoop.jpg', 'Does he need more&nbsp;calories?', 'Some babies need extra-calorie milk for a while.')])
-        + '<p class="t2note">Only change how milk is mixed if his care team tells you&nbsp;to.</p>',
-        sub='Sometimes growing takes a little extra help. Here’s what his care team may look at.')
+        ('fw/g/latch-good.jpg' if nurse else 'milk-bottle.jpg', 'Getting more milk',
+         'He may need help with his latch or a little extra milk.' if nurse else 'He may need a little extra milk.'),
+        ('fw/g/real-turn.jpg', 'Making feeds easier', 'If drinking wears him out, a feeding specialist can help.'),
+        ('formula-scoop.jpg', 'Getting more from his milk', 'Some babies need extra calories for a while.')])
+        + '<p class="t2note">Only change how his milk is mixed if his care team tells you to.</p>',
+        sub='Sometimes, even with frequent feeds, babies need a little extra help growing.')
     def q(n, k, t, b): return f'<div class="t2r">{ico(k, TINT[n])}<div><b>{t}</b><span>{b}</span></div></div>'
+    import os
+    def tq(n, k, t, b): return f'<div class="t2sq">{ico(k, TINT[n])}<b>{t}</b><span>{b}</span></div>'
+    inner = ('<div class="t2three">' + tq(2, 'scale', 'His growth', 'How much to gain') + tq(1, 'bottle', 'His feeds', 'How much, how often')
+             + tq(4, 'cal', 'Weigh-ins', 'When to check again') + '</div>') if os.environ.get('GOAL_ROWS') != '1' else (
+             '<div class="t2rows">' + q(2, 'scale', 'His growth', 'How much should he be gaining?') + '<hr>' + q(1, 'bottle', 'His feeds', 'How much should he eat, and how often?')
+             + '<hr>' + q(0, 'cal', 'His next weigh-in', 'When should you check again?') + '</div>')
     goals = ('<div class="t2card"><h2>Know what you’re aiming for.</h2>'
-             '<p class="t2sub">Ask his care team to help you get clear on three things.</p><div class="t2rows">'
-             + q(2, 'scale', 'His growth', 'How much should he be gaining?') + '<hr>' + q(1, 'bottle', 'His feeds', 'How much should he eat, and how often?')
-             + '<hr>' + q(0, 'cal', 'His next weigh-in', 'When should you check again?')
-             + '</div><p class="t2note">Often falling short of his feeds? Tell his care team rather than pushing him to finish.</p></div>')
+             '<p class="t2sub">Ask his care team to help you get clear on three things.</p>' + inner + '<p class="t2note">Often falling short of his feeds? Tell his care team rather than pushing him to finish.</p></div>')
     return (head('Worried about weight gain', 'Watching every ounce?', 'Of course you are, after all the work you put into feeding him.')
             + hero + help_rows + goals
             + help_(['Worried? Don’t wait for his next checkup. Call his&nbsp;pediatrician.',
@@ -114,17 +117,17 @@ def spit():
             '<p class="t2same">Same amount of milk. Really.</p>'
             '<div class="t2why"><b>Why does it come up so&nbsp;easily?</b><span>The little muscle that keeps milk in his tummy is still&nbsp;developing.</span></div></div>')
     look = card('Look at him, not the&nbsp;puddle.', '<div class="t2two">'
-                f'<div class="t2tone ok">{ico("drop", "#fff")}<b>A little dribble</b><span>Comes up easily, often with a&nbsp;burp.</span><em>Usually&nbsp;fine.</em></div>'
-                f'<div class="t2tone bad">{ico("burst", "#fff")}<b>Milk shoots out</b><span>With real force, not a dribble.</span><em>Call his pediatrician.</em></div></div>'
+                f'<div class="t2tone ok">{ico("drop", "#fff")}<b>Spit-up</b><span>Dribbles out easily, often with a burp.</span><em>Usually fine.</em></div>'
+                f'<div class="t2tone bad">{ico("burst", "#fff")}<b>Forceful vomit</b><span>Milk shoots out with real force.</span><em>Call his pediatrician.</em></div></div>'
                 '<p class="t2s2">Comfortable, feeding well and gaining? Spit-up is usually nothing to worry&nbsp;about.</p>' + linkrow('Fussy at feeds, too? See gas or reflux'))
     again = card('Do I need to feed him&nbsp;again?', prows([
-        ('spit-happy.jpg', 'Happy as can be?', 'Clean him up and carry&nbsp;on.'),
-        ('fw/g/hungry-root.jpg', 'Still looking for milk?', 'Let him settle, then offer more if he’s&nbsp;hungry.')]),
+        ('spit-happy.jpg', 'Happy as can be.', 'Clean him up and carry on.'),
+        ('fw/g/hungry-root.jpg', 'Still hungry.', 'Let him settle, then offer more milk.')]),
         sub='Not just because he spit up. Follow his cues.')
     def t3(img, t, b): return f'<div class="t2p3"><img src="{B}{img}"><b>{t}</b><span>{b}</span></div>'
     less = ('<div class="t2card"><h2>A little less laundry next&nbsp;time.</h2><div class="t2three">'
-            + t3('fw/g/burp-sitting.jpg', 'Pause to burp', 'Whenever he slows down.') + t3('fw/g/real-turn.jpg', 'Let him stop', 'He doesn’t have to finish.')
-            + t3('nb-burp.jpg', 'Stay upright', 'For 20–30 minutes after.') + '</div>'
+            + t3('fw/g/burp-sitting.jpg', 'Pause for a burp.', 'Whenever he slows down.') + t3('fw/g/real-turn.jpg', 'Let him stop.', 'He doesn’t have to finish.')
+            + t3('nb-burp.jpg', 'Hold him upright.', 'For 20–30 minutes after.') + '</div>'
             '</div>' + f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s asleep?</b><span>Flat on his back, even if he spits up. It’s still safest.</span></div></div>')
     link = ('<div class="t2card t2one"><a class="t2r t2go">' + ico('wave', TINT[3])
             + '<div><b>Fussy or arching at feeds, too?</b><span>It could be gas or&nbsp;reflux.</span></div>' + CH + '</a></div>')
@@ -150,12 +153,12 @@ def poop(breastfed):
           + sw('#c9a43f', 'Mustard') + sw('#7b8045', 'Green') + sw('#a9825a', 'Tan or brown') + '</div>'
           + ('<p class="t2s2">Breast milk tends to make it yellow. Green is common&nbsp;too.</p>' if breastfed else
              '<p class="t2s2">Formula tends to make it tan or brown. Green is common&nbsp;too.</p>') + '</div>')
-    call = ('<div class="t2box"><p class="t2lab bad">' + ico('phone', '#fbeef2') + 'Call his pediatrician</p><div class="t2three">'
+    call = ('<div class="t2box"><p class="t2lab bad">' + ico('phone', '#fbeef2') + 'Call his pediatrician promptly</p><div class="t2three">'
             + sw('#e6e1d4', 'White or pale') + sw('#a8463c', 'Red or bloody') + sw('#2f2a26', 'Black*') + '</div>'
-            '<p class="t2s2">*Black and sticky is expected in the first few days. After that, give his pediatrician a call.</p></div>')
-    hero = ('<div class="t2hero"><h2>What are you&nbsp;seeing?</h2>' + ok + call
+            '<p class="t2s2">*Black, sticky poop is normal in the first few days. After that, call his pediatrician.</p></div>')
+    hero = ('<div class="t2hero"><h2>Let’s start with the color.</h2>' + ok + call
             + f'<div class="t2mini">{ico("camera", "#fff")}<div><span>Not sure about a color? Snap a photo to show his&nbsp;pediatrician.</span></div></div></div>')
-    runny = card('It’s pretty runny. Is that&nbsp;okay?', '<div class="t2two">'
+    runny = card('Now, about that runny texture.', '<div class="t2two">'
                  f'<div class="t2tone ok">{diaper("#c9a43f", "seedy")}<b>Soft or seedy</b><span>Loose or pasty? That’s expected.</span></div>'
                  f'<div class="t2tone bad">{diaper("#8a6a45", "pebble")}<b>Hard or pebbly</b><span>That can mean he’s constipated.</span></div></div>'
                  '<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[1])
@@ -167,9 +170,9 @@ def poop(breastfed):
                  f'<div class="t2num"><small>These first weeks</small><div><em>{num}</em><div><b>Poops a day</b><span>{what}</span></div></div><p>{later}</p></div>'
                  '<div class="t2r t2gap2">' + ico('clock', TINT[2]) + '<div><b>Haven’t seen much poop&nbsp;lately?</b><span>Early on, that can be a sign he needs more milk. Call his pediatrician.</span></div></div>'
                  + linkrow('Is he getting enough?'),
-                 sub='Milk going in gets things moving, so he may poop right after a&nbsp;feed.')
+                 sub='Milk going in gets things moving.')
     effort = ('<div class="t2card"><h2>So much effort for a little&nbsp;poop.</h2>'
-              f'<div class="t2gph"><img src="{B}poop-strain.jpg"><div><span class="t2plain">Grunting, going red and pushing? He’s still figuring it out. If it comes out soft, it’s not constipation.</span></div></div>'
+              f'<div class="t2gph"><img src="{B}poop-strain.jpg"><div><span class="t2plain">Grunting and going red don’t necessarily mean he’s constipated.</span></div></div>'
               '<div class="t2why"><b>Actually constipated?</b><span>Check with his pediatrician. Meanwhile, gently bicycling his legs can help.</span></div>'
               '</div>' + f'<div class="t2safe">{ico("drop", "#fff")}<div><b>Water or juice to help?</b><span>Not unless his doctor says so. The same goes for laxatives.</span></div></div>')
     return (head('Poop looks different', 'Well, that’s a new&nbsp;color.', 'Who knew you’d study poop this closely?')
@@ -187,7 +190,7 @@ CSS2 = CSS.replace('</style>', '''
 .t2three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .t2q,.t2sq{background:#fff;border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .t2sq{background:#fbf6f7}.t2q .t2i,.t2sq .t2i{margin-bottom:8px}
-.t2q b,.t2sq b{display:block;font-size:14.5px;color:#2f2430;line-height:1.25}.t2q>span:not(.t2i){display:block;font-size:14px;color:#6d6570;margin-top:3px;line-height:1.3}
+.t2q b,.t2sq b{display:block;font-size:14.5px;color:#2f2430;line-height:1.25}.t2sq>span:not(.t2i){display:block;font-size:13.5px;color:#6d6570;margin-top:3px;line-height:1.3}.t2q>span:not(.t2i){display:block;font-size:14px;color:#6d6570;margin-top:3px;line-height:1.3}
 .t2foot2{font-size:14px;color:#5d5560;margin:12px 2px 0;line-height:1.4}
 .t2link{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #f0e8e4;text-decoration:none;font-size:15px;font-weight:600;color:#8f2f5a}
 .t2loop{display:block;width:100%;height:auto;margin:4px 0 0}
