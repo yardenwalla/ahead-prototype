@@ -13,10 +13,12 @@
   // setFrom / setUntil: safety limits only. Outside them, Change isn't offered (the stage can still be read).
   window.STAGE_TABLE = {
     Sleep: { kind: 'pattern', stages: [
-      { label: 'Round-the-clock sleep', age: '0–6 weeks', setUntil: 3 },   // swaddling advice: not once a baby can roll
-      { label: 'Longer nights', age: '6 weeks–5 months' },
-      { label: 'Three naps', age: '5–7 months' },
-      { label: 'Two naps', age: '6–12 months' }   // Nov 12: clear age windows (Taking Cara Babies' nap guide), so Sleep moves on by age
+      // Dec 12: five stages, matching the new Sleep stage pages (claude/sleep-sources-dec11.md for every age).
+      { label: 'Newborn', age: '0–6 weeks', setUntil: 3 },   // swaddling advice: not once a baby can roll
+      { label: 'Longer nights', age: '6 weeks–4 months' },                  // KidsHealth: longer night stretches from 1–3 months
+      { label: 'Sleep matures', age: 'Around 4 months' },                   // sleep cycles mature (Cleveland Clinic, Cincinnati Children's)
+      { label: 'Three naps', age: '4–9 months' },                           // St. Luke's: 3 naps at 4–8 months
+      { label: 'Two naps', age: 'Usually from 6–9 months' }                 // CU Anschutz: the 3-to-2 switch happens at 6–9 months
     ] },
     Feeding: { kind: 'pattern', stages: [
       { label: 'Newborn', age: '0–6 weeks', setUntil: 3 },

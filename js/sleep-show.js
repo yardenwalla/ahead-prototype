@@ -115,7 +115,7 @@
 
   // Stage tabs (like Development's month tabs) and a photo of a baby that age beside the headline.
   const STAGES = [['Newborn', /round-the-clock/i, 'hero-0.jpg'], ['Longer nights', /longer nights/i, 'hero-1.jpg'], ['Three naps', /three naps/i, 'hero-2.jpg'], ['Two naps', /two naps/i, 'standing.jpg']];
-  const stageNow = () => { try { return C().CFG.Sleep.stage(m()); } catch (e) { return -1; } };
+  const stageNow = () => { try { return window.sleepLegacy(C().CFG.Sleep.stage(m())); } catch (e) { return -1; } };
   const tabs = view => { const cur = stageNow(), live = (() => { try { return C().live(); } catch (e) { return true; } })();
     return `<nav class="ssw-tabs" aria-label="${F('Sleep stages')}">${STAGES.map(([l], i) => `<button class="${i === view ? 'is-on' : ''} ${live && i === cur ? 'is-now' : ''}" onclick="${i === cur && live ? `openPage('topic:Sleep')` : `chgGo('chg:Sleep:s:${i}')`}" ${i === view ? 'aria-current="step"' : ''}>${F(l)}</button>`).join('')}</nav>`; };
 
@@ -383,7 +383,7 @@
       ['d:day:3', 5, '8–12 months', 'An example day with two naps', 'Naps, awake time and bedtime', 'notepad']] },
     bed: { name: 'Bedtime', art: 'book', lead: 'The routine, falling asleep, and bedtime as {s} {grow|grows}.', items: [
       ['d:routine', 1, 'From 6 weeks', 'A short bedtime routine, the same every night', 'Four calm steps, 15–20 minutes', 'book'],
-      ['d:settle4', 2, '3–5 months', 'Try putting {o} down drowsy, once a day', 'How to practice, if you want to', 'moon'],
+      ['d:settle4', 2, '3–5 months', 'Try putting {o} down drowsy at bedtime', 'How to practice, if you want to', 'moon'],
       ['settle', 3, 'From 4–6 months', 'Sleep training is a choice, not a must', 'When to start, and the methods', 'idea'],
       ['d:earlybed', 4, '7–8 months', 'Move bedtime earlier, to 7–8 pm', 'Once naps settle', 'clock'],
       ['d:goodbye', 5, '8–12 months', 'Keep bedtime goodbyes short and the same', 'Separation, and bedtime protests', 'heart']] },
@@ -519,7 +519,7 @@
       // Dec 1 (Yarden): this page is Safe sleep at every stage, so it leads with what's new at the stage the parent came
       // from (a previewed stage counts), matching that stage's Safe sleep row.
       { const from = (typeof historyStack !== 'undefined' && historyStack[historyStack.length - 1]) || '', mm = /^chg:Sleep:s:(\d)$/.exec(from);
-        const v = mm ? +mm[1] : stageNow(), live = !mm || +mm[1] === stageNow(), a = live ? m() : [0.5, 2, 5, 9][v] ?? m();
+        const v = mm ? window.sleepLegacy(+mm[1]) : stageNow(), live = !mm || window.sleepLegacy(+mm[1]) === stageNow(), a = live ? m() : [0.5, 2, 5, 9][v] ?? m();
         const low = live ? (answers.mattressLowered === 'Yes' || answers.mattressLowest === 'Yes') : a >= 8, lowest = live && answers.mattressLowest === 'Yes';
         const N = v <= 0 ? ['Swaddle until the first try to roll', 'How to swaddle, and when to stop', 'swaddle']
           : v === 1 ? (live && answers.swaddleStopped === 'Yes' ? ['Rolling onto {p} tummy?', 'What to do before and after {s} can roll back', 'rolling'] : ['Stop swaddling at the first try to roll', 'Then a sleep sack, arms free', 'swaddleoff'])
@@ -684,7 +684,7 @@
         () => A < 8 ? [['night', 'd:nightfeeds'], ['naps', 'd:catnap'], ['bed', 'd:earlybed']] : [['night', 'd:nightwake'], ['bed', 'd:goodbye']]];
       const SHORT = { 'd:daynight': 'Days and nights', 'd:stretch': 'Longer stretches at night', 'd:regress': 'The 4-month sleep regression', 'd:wakes': 'Waking often at night', 'd:nightfeeds': 'Dropping night feeds', 'd:nightwake': 'Night waking comes back',
         'd:steps0': 'Spot sleepy cues, then soothe', 'd:napsearly': 'Short naps are normal', 'd:predictable': 'Finding nap times', 'd:shortnap': 'A short nap changes the day', 'd:catnap': 'Three naps to two', 'd:day:3': 'A day with two naps',
-        'd:routine': 'A short bedtime routine', 'd:settle4': 'Down drowsy, once a day', 'settle': 'Sleep training, if you want', 'd:earlybed': 'An earlier bedtime', 'd:goodbye': 'Short, steady goodbyes',
+        'd:routine': 'A short bedtime routine', 'd:settle4': 'Down drowsy at bedtime', 'settle': 'Sleep training, if you want', 'd:earlybed': 'An earlier bedtime', 'd:goodbye': 'Short, steady goodbyes',
         'd:swaddle': 'How to swaddle', 'd:where': 'Share a room', 'd:swaddleoff': 'Stop swaddling', 'd:rolling': 'Rolling in {p} sleep', 'd:mattress': 'Lower the mattress' };
       const SUB = { 'd:daynight': 'Help {p} body clock set', 'd:steps0': 'Before {s} gets overtired', 'd:swaddle': 'Snug arms, loose hips', 'd:where': '{P} own sleep space, near you',
         'd:stretch': 'What helps them come', 'd:napsearly': '30–45 minutes is common now', 'd:routine': 'Same steps, same order', 'd:regress': 'Why {s}’s waking more',
@@ -798,7 +798,7 @@
     const ROWS = [
       [['Naps', 'd:steps0', 'Spot sleepy cues, then soothe', 'yawn.jpg'], ['Safe sleep', 'd:swaddle', 'How to swaddle', 'swaddle-3.jpg'], ['Sleep space', 'd:where', 'A bare crib, close to your bed', 'room.jpg']],
       // Nov 28 (Yarden): the whole stage shows from its first day, with the timing on the row, so nothing appears later by age.
-      [['Night sleep', 'd:stretch', 'Longer stretches at night', 'night.jpg'], ['Naps', 'd:napsearly', 'Short naps are common', 'bassinetnap.jpg'], ['Bedtime', 'd:settle4', 'Try putting {o} down sleepy but awake, once a day', 'down.jpg'], ['Safe sleep', 'd:swaddleoff', 'Stop swaddling at the first try to roll', 'swaddle-after.jpg']],
+      [['Night sleep', 'd:stretch', 'Longer stretches at night', 'night.jpg'], ['Naps', 'd:napsearly', 'Short naps are common', 'bassinetnap.jpg'], ['Bedtime', 'd:settle4', 'Try putting {o} down sleepy but awake at bedtime', 'down.jpg'], ['Safe sleep', 'd:swaddleoff', 'Stop swaddling at the first try to roll', 'swaddle-after.jpg']],
       [['Night sleep', 'd:wakes', 'Waking often at night', 'night.jpg'], ['Bedtime', 'settle', 'Sleep training, if you want', 'book.jpg'], ['Safe sleep', 'd:mattress', 'Lower the mattress', 'mattress.jpg', 1]],
       A < 8 ? [['Night sleep', 'd:nightfeeds', 'Dropping night feeds', nurse ? 'feed-nurse.jpg' : 'feed.jpg'], ['Bedtime', 'd:earlybed', 'An earlier bedtime', 'book.jpg'], ['Safe sleep', 'd:mattress', 'Lower the mattress', 'mattress.jpg', 1]]
         : [['Night sleep', 'd:nightwake', 'Night waking comes back', 'nightwake.jpg'], ['Bedtime', 'd:goodbye', 'Short, steady goodbyes', 'goodbye.jpg'], A >= 12 ? ['Safe sleep', 'd:lovey', 'A small lovey, after 1', 'mattress.jpg', 1] : ['Safe sleep', 'd:mattress', 'Mattress at its lowest', 'mattress.jpg', 1]]][v];

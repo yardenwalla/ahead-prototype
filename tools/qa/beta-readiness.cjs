@@ -82,7 +82,8 @@ for (const early of [false,true]) for (let age=0; age<=12; age++) {
       check(a.run('page')===route,route+': bookmark opens exact view');
     }
   }
-  a.run("openSection('Sleep','sleep-night-feeds')");check(a.html().includes('id="sleep-night-feeds"'),'Night-feeds link lands at current age reference');
+  // Dec 12: the new Sleep stage pages have no night-feeds list, so the link opens the night-feeds page itself.
+  a.run("openSection('Sleep','sleep-night-feeds')");check(a.run('page')==='chg:Sleep:d:nightfeeds'&&/Night feeds/.test(a.html()),'Night-feeds link lands on the night-feeds page');
   a.run("openSection('Feeding','bottle-handling')");check(a.run("page==='chg:Feeding:milk'"),'Milk handling opens its reference');
   a.run("openPage('chg:Sleep:settle')");inspect(a,'settling page');
   check(['Bedtime fading','Pick up, put down','Chair method','Timed check-ins','Cry it out'].every(n=>a.html().includes(n))&&!a.html().includes('settling-guide'),'Sleep training shows every method, with no picker');

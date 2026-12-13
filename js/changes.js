@@ -22,6 +22,9 @@
   let local = freshState();
   try { local = Object.assign(local, JSON.parse(localStorage.getItem(STORE)) || {}); } catch (e) {}
   function save() { try { localStorage.setItem(STORE, JSON.stringify(local)); } catch (e) {} }
+  // Dec 12: Sleep went from four stages to five (Sleep matures is new at index 2). A saved pick moves with its stage.
+  if (!local.sleep5) { const o = local.override && local.override.Sleep, mp = [0, 1, 3, 4];
+    if (o) { o.i = mp[o.i] ?? o.i; o.g = mp[o.g] ?? o.g; } local.sleep5 = 1; save(); }
   window.resetBabyChanges = function () { local = freshState(); save(); };
   window.chgSafeRemaining = cat => DATA[cat].SAFE.filter((_, i) => !local.safe[cat][i]).length;
   window.chgSafeTotal = cat => DATA[cat].SAFE.length;
@@ -54,13 +57,16 @@
   window.chgSetOverride = (cat, o) => { local.override = Object.assign({}, local.override); if (o) local.override[cat] = o; else delete local.override[cat]; save(); };
   function sleepComputed(m) {
     if (inFirstSixWeeks(m)) return 0;
-    // Nov 12: clear age windows, so Sleep moves on as time passes without asking: Longer nights to 5 months,
-    // Three naps 5–7 months, Two naps from 7 (Taking Cara Babies' nap guide). A baby who's different: All stages, This fits.
-    if (m < 5) return 1;
+    // Dec 12: five stages (Newborn, Longer nights, Sleep matures, Three naps, Two naps), on sourced ages
+    // (claude/sleep-sources-dec11.md). Age moves Sleep on; a parent's answer or pick still wins.
+    if (m < 3.5) return 1;
     const said = live() ? answers.twoNaps : null;
-    if (said === 'Yes') return 3;                       // told us two naps already (from Profile)
-    return m >= 7 ? 3 : 2;
+    if (said === 'Yes' && m >= 4) return 4;             // told us two naps already (from Profile or Change)
+    if (m < 5) return 2;
+    return m >= 8 ? 4 : 3;                              // CU Anschutz: two naps at 6–9 months; by 8 most families are there
   }
+  // The older Sleep pages (sleep-v2, sleep-show, hub detail screens) still think in the four Nov stages.
+  window.sleepLegacy = i => [0, 1, 1, 2, 3][i] ?? i;
   function sleepStage(m) {
     return overridden('Sleep', sleepComputed(m));
   }
@@ -71,7 +77,7 @@
     const k = profile.id || profile.dob; if (!local.autoSeen[k]) { local.autoSeen[k] = t; save(); }
     return t - local.autoSeen[k] <= 21 * 864e5;
   }
-  window.chgSleepAuto = function () { const m = ageNow(); return live() && sleepComputed(m) === 3 && answers.twoNaps !== 'Yes' && m >= 7; };
+  window.chgSleepAuto = function () { const m = ageNow(); return live() && sleepComputed(m) === 4 && answers.twoNaps !== 'Yes' && m >= 8; };
   function sleepEvents(m) { return m >= 3 && m < 6 ? [0] : m >= 8 && m <= 11 ? [1] : []; }
   // Feeding never moves into solids on age alone: a parent answer moves it.
   function feedStage(m) { return overridden('Feeding', feedComputed(m)); }
@@ -321,7 +327,8 @@
 
   /* ---------- the category page ---------- */
   function mainPage(cat, view, ev, onlyRhythm) {
-    const D = DATA[cat], cfg = CFG[cat], m = ageNow(), cur = cfg.stage(m);
+    // Sleep's older guide pages use the four Nov stages (window.sleepLegacy); the main page is js/sleep-v3.js.
+    const D = DATA[cat], cfg = CFG[cat], m = ageNow(), cur = cat === 'Sleep' ? window.sleepLegacy(cfg.stage(m)) : cfg.stage(m);
     if (view == null) view = cur;
     const isEv = ev != null, original = isEv ? D.EV[ev] : D.CH[view], N = isEv ? null : D.CH[view + 1];
     const establishedTwoNaps = cat === 'Sleep' && !isEv && view === 3 && m >= 10;
@@ -348,7 +355,7 @@
       h += feedingCheckinMarkup();
 
     if (cat === 'Sleep' && !isEv && view === cur && chgSleepAuto() && autoNoticeFresh())
-      h += headsUp('Updated for this age', 'Showing two-nap guidance', '', `<button class="textlink chg-headsup-link" onclick="chgSetStage('Sleep',2)">Still on three naps? Show Three naps →</button>`);
+      h += headsUp('Updated for this age', 'Showing two-nap guidance', '', `<button class="textlink chg-headsup-link" onclick="chgSetStage('Sleep',3)">Still on three naps? Show Three naps →</button>`);
     // Parents can explore any age. Only an appropriate, observable change
     // offers an update; reading a future age guide is not a stage selection.
     const canUpdate = cat === 'Feeding' ? m >= 4 && view >= 2 : m >= 5 && [2,3].includes(view);
@@ -587,7 +594,7 @@
     local.override = Object.assign({}, local.override); delete local.override[cat];
     if (cat === 'Sleep') {
       // Two naps early is an answer; anything else (still three naps after 7 months, say) is a pick that stays put.
-      if (i === 3 && m >= 4) { answers.twoNaps = 'Yes'; persist(); }
+      if (i === 4 && m >= 4) { answers.twoNaps = 'Yes'; persist(); }
       else { if (answers.twoNaps === 'Yes') { delete answers.twoNaps; persist(); } local.override.Sleep = { i, g: sleepComputed(m) }; }
     }
     if (cat === 'Feeding') {
@@ -626,11 +633,11 @@
   window.canonicalSavedRoute = function (data) {
     const p = data.route, m = developmentMonth(data.month);
     if (p.startsWith('sleep-phase:')) {
-      const i = {newborn:0,daynight:1,maturing:2,naps:2,twonaps:3}[p.split(':')[1]];
-      return 'chg:Sleep:s:' + (i == null ? m < 2 ? 0 : m < 4 ? 1 : m < 9 ? 2 : 3 : i);
+      const i = {newborn:0,daynight:1,maturing:2,naps:3,twonaps:4}[p.split(':')[1]];
+      return 'chg:Sleep:s:' + (i == null ? m < 2 ? 0 : m < 3.5 ? 1 : m < 5 ? 2 : m < 8 ? 3 : 4 : i);
     }
     if (p.startsWith('sleep-stage:')) return 'chg:Sleep:settle';
-    if (p.startsWith('sleep-age')) return 'chg:Sleep:s:' + (m < 2 ? 0 : m < 4 ? 1 : m < 9 ? 2 : 3);
+    if (p.startsWith('sleep-age')) return 'chg:Sleep:s:' + (m < 2 ? 0 : m < 3.5 ? 1 : m < 5 ? 2 : m < 8 ? 3 : 4);
     if (p.startsWith('feeding-guide:')) {
       const i = {milk:m < 2 ? 0 : 1,preparing:2,new:3,established:m < 10 ? 4 : 5}[p.split(':')[1]];
       return 'chg:Feeding:s:' + (i == null ? 2 : i);
@@ -655,6 +662,8 @@
   const previousSection = openSection;
   window.openSection = openSection = function (topic, id) {
     if (topic === 'Sleep') {
+      // Dec 12: the new Sleep stage pages (js/sleep-v3.js) have no night-feeds list, so its own page opens.
+      if (id === 'sleep-night-feeds' && window.SV3) { openPage('chg:Sleep:d:nightfeeds'); return; }
       const part = ['sleep-setup','sleep-rolling','sleep-crib-height'].includes(id) ? 'safe' :
         id === 'sleep-training' ? 'settle' : id === 'sleep-help' ? 'help' : null;
       openPage(part ? 'chg:Sleep:' + part : 'topic:Sleep');

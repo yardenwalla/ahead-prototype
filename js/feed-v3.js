@@ -56,15 +56,7 @@
   const SWAP = [
     ['clog', () => pumpOnly(), '<b>Keep nursing on both sides.</b><span>Feed as often as usual. No need to pump extra to drain it.</span>',
       '<b>Keep pumping on both sides.</b><span>Pump as often as usual. No need to add extra sessions.</span>'],
-    ['stage_n2', () => pumpOnly(), '<b>Keep feeding on cue.</b><span>Your supply is learning {p} appetite.</span>',
-      '<b>Keep pumping 8–12 times a day.</b><span>Your supply follows how often you pump.</span>'],
-    ['stage_n2', () => pumpOnly(), 'Pain all feed long', 'Pain all session long'],
-    // Pumping, weeks 6–12 (Yarden, Dec 7): her own observations, not a nursing baby's
-    ['stage_n3', () => pumpOnly(), '<b>Remember those marathon feeds?</b><span>Shorter feeds can still be full ones if {s’s} gaining at checkups.</span>',
-      '<b>Not every session looks the same.</b><span>More in the morning is normal. Watch the daily total.</span>'],
-    ['stage_n3', () => pumpOnly(), '<b>It gets creamier as {s} {drink|drinks}.</b><span>That extra fat helps {o} grow. Let {o} finish one side before switching.</span>',
-      '<b>Your milk might look different.</b><span>It starts thin and turns creamy. Both are good.</span>'],
-    ['stage_n3', () => pumpOnly(), '<span>Often with extra immune cells.</span>', '<span>It carries antibodies that help protect {o}.</span>'],
+    // (Your milk: the Dec 12 story pages have their own pumping versions, ms_*_p, so no swaps are needed there.)
     // Supply, pumping only (Dec 7): her pump, not a nursing baby
     // QA Dec 7: a pumping parent's pain row is about the pump (it opens Pumping hurts)
     ['hub3', () => pumpOnly(), "<b>Feeding hurts</b><span>A tug is okay. A pinch isn't.</span>", '<b>Pumping hurts</b><span>A pull is okay. A pinch isn’t.</span>'],
@@ -162,7 +154,7 @@
     mfchallenges: 'hub3', supply: () => pumpOnly() ? 'sup_p' : 'sup_n', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
   };
   // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
-  const MILK = () => !breast() ? ['milk_formula', 'stage_f1', 'stage_f2'] : ['stage_n0', nurse() ? 'milk_nurse' : 'milk_pump', 'stage_n2', 'stage_n3'];
+  const MILK = () => !breast() ? ['ms_f0', 'ms_f1', 'ms_f2'] : [0, 1, 2, 3].map(i => `ms_${i}_${nurse() ? 'n' : 'p'}`);
   const milkStage = () => { const d = days(); return !breast() ? (d <= 6 ? 0 : d <= 13 ? 1 : 2) : (d <= 1 ? 0 : d <= 5 ? 1 : d <= 41 ? 2 : 3); };
   // Rows shown only to some families (the challenges hub).
   const ONLY = { nurse: () => nurse(), breast: () => breast(), breastonly: () => feed() === 'Breast milk' };
@@ -434,6 +426,8 @@
       root.querySelectorAll('[data-only]').forEach(el => { const ok = ONLY[el.dataset.only]; if (ok && !ok()) el.remove(); });
       // A section whose rows were all for other families goes too, heading and all (formula: "Your body").
       root.querySelectorAll('.x-gh').forEach(h => { const n = h.nextElementSibling; if (n && n.classList.contains('x-hub') && !n.children.length) { n.remove(); h.remove(); } });
+      // Your milk: "You are here" only on the stage that fits his age.
+      root.querySelectorAll('[data-here]').forEach(el => el.classList.toggle('x-off', +el.dataset.here !== milkStage()));
       root.querySelectorAll('[data-stage-btn]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
         el.setAttribute('onclick', `__fv3Stage(this,${el.dataset.stageBtn})`); el.setAttribute('onkeydown', kb); });
       root.querySelectorAll('[data-jump]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('onclick', `__fv3Jump(this,${el.dataset.jump})`); el.setAttribute('onkeydown', kb); });
@@ -470,7 +464,7 @@
   // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.
   // Past the newborn weeks (looking back at this stage), it drops "happening now".
   const headsUp = () => { const b = X().isBreast ? X().isBreast() : true, k = days() > 42 ? 'The first weeks' : 'Happening now · First weeks';
-    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Feeling full and sore?', 'Your body is still adjusting.']; };
+    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Your milk might still come in.', 'Even when you’re formula feeding.']; };
 
   function nbHome() {
     const x = X(), f = feed(), nurse = x.nurses ? x.nurses() : true, bottleOnly = !nurse;

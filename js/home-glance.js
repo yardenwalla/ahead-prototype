@@ -445,7 +445,7 @@
     Health: k => k === 'First week' ? 'First checkup' : k.replace(/ months?$/, '-month') + ' checkup',
     Safety: { 'First setup': 'First setup', Rolling: 'Rolling', Crawling: 'Before crawling', 'Pulling up': 'Pulling up' },
     Feeding: { Newborn: 'Newborn feeds', 'Milk feeds': 'Milk feeds', 'Ready for solids': 'Ready for solids', new: 'First tastes', textures: 'Thicker textures', established: 'Three meals' },
-    Sleep: { 'Round-the-clock sleep': 'Newborn sleep', 'Longer nights': 'Longer nights', 'Three naps': 'Three naps', 'Two naps': 'Two naps' },
+    Sleep: { Newborn: 'Newborn sleep', 'Longer nights': 'Longer nights', 'Sleep matures': 'Sleep matures', 'Three naps': 'Three naps', 'Two naps': 'Two naps' },
     Development: k => k.replace(/^By (\d+) months$/, '$1-month skills'),
     'Daily rhythm': { Newborn: 'Newborn care', '1–3 months': 'Baths & routine', '4–6 months': 'Drool & teething', '6–12 months': 'First teeth' }
   };
@@ -453,7 +453,7 @@
   // Guides tab lines (Nov 17): say what's inside the guide right now, as topics, never as something she's already doing.
   const TILE = {
     Feeding: { Newborn: 'Hunger cues, feeds and diapers', 'Milk feeds': 'Feeds, spit-up and growth', 'Ready for solids': 'Signs of readiness, and what you need', new: 'First tastes and allergens', textures: 'Lumps, finger foods and cups', established: 'Meals, finger foods and milk' },
-    Sleep: { 'Round-the-clock sleep': 'Safe sleep and newborn rhythms', 'Longer nights': 'Day vs. night, and a first bedtime', 'Three naps': 'Naps, bedtime and night waking', 'Two naps': 'Nap changes, bedtime and nights' },
+    Sleep: { Newborn: 'Safe sleep and newborn rhythms', 'Longer nights': 'Day vs. night, and a first bedtime', 'Sleep matures': 'Night wakings, and falling back asleep', 'Three naps': 'Naps, bedtime and night waking', 'Two naps': 'Nap changes, bedtime and nights' },
     Development: { 'By 2 months': 'Smiles, sounds and tummy time', 'By 4 months': 'Grabbing, cooing and play ideas', 'By 6 months': 'Reaching, rolling and games to try', 'By 9 months': 'Sitting, babbling and peekaboo', 'By 12 months': 'First words, standing and games' },
     Safety: { 'First setup': 'Car seat, crib and home setup', Rolling: 'Swaddle, floor and changing table', Crawling: 'Gates, locks and covers', 'Pulling up': 'Furniture, the stove and water' },
     Health: k => { if (k === 'First week') return 'The first-week checkup'; const a = parseInt(k, 10), past = !isNaN(a) && addMonths(parse(profile.dob), a) < NOW, rec = !isNaN(a) && typeof healthRecord === 'function' && healthRecord(a); return `The ${k.replace(/ months?$/, '-month')} checkup ${rec && rec.status === 'attended' ? 'is done' : past ? 'is due now' : 'is next'}`; },
