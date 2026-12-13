@@ -162,19 +162,22 @@ def poop(breastfed):
                  '<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[1])
                  + '<div><b>Suddenly much more watery?</b><span>Going more often too? It could be diarrhea, so call his pediatrician.</span></div></div></div>',
                  sub='He’s on an all-liquid diet, after&nbsp;all.')
-    if breastfed:
-        t1, t2 = ('3+', 'poops a day'), ('Fewer', 'Some go days between. Soft is what counts.')
-    else:
-        t1, t2 = ('1+', 'poop a day, though some skip a day'), ('Fewer', 'Once a day or every few days can both be fine.')
-    def nt(when, big, line): return f'<div class="t2nt"><small>{when}</small><em>{big}</em><span>{line}</span></div>'
+    # Two matching tiles: same parts in the same order (diapers drawn to the count, bold amount, when).
+    dia = '<svg viewBox="0 0 24 24"><path d="M3.5 6.5h17l-1.6 7.2c-.8 3.4-3.8 5.8-6.9 5.8s-6.1-2.4-6.9-5.8z"/><path d="M8.5 6.5v3.5M15.5 6.5v3.5"/></svg>'
+    def nt(n, amount, when, faded=0):
+        icons = ''.join(f'<i{" class=f" if k >= n - faded else ""}>{dia}</i>' for k in range(n))
+        return f'<div class="t2nt"><div class="t2dd">{icons}</div><b>{amount}</b><span>{when}</span></div>'
+    first = nt(3, '3+ a day', 'First weeks') if breastfed else nt(1, '1+ a day', 'First weeks')
+    later = nt(3, 'Every few days', 'After 6 weeks', faded=2)
     often = card('Another dirty diaper already?!',
-                 '<div class="t2two">' + nt('First weeks', *t1) + nt('After 6 weeks', *t2) + '</div>'
+                 '<div class="t2two">' + first + later + '</div><p class="t2s2 t2ctr">Some babies slow down, some don’t. Soft is what counts.</p>'
                  '<div class="t2rows t2gap"><div class="t2r">' + ico('clock', TINT[2]) + '<div><b>Not much poop early on?</b><span>He may need more milk. Call his pediatrician.</span></div></div></div>'
                  + linkrow('Is he getting enough?'),
                  sub='Milk going in gets things moving.')
     effort = ('<div class="t2card"><h2>So much effort for a little poop.</h2>'
-              f'<img class="t2ban" src="{B}poop-strain.jpg"><p class="t2s2">Grunting and going red don’t necessarily mean he’s constipated.</p>'
-              '<div class="t2rows t2gap"><div class="t2r">' + ico('soft', TINT[1]) + '<div><b>Actually constipated?</b><span>Check with his pediatrician. Gently bicycling his legs can help.</span></div></div></div></div>'
+              '<p class="t2sub">Grunting and going red don’t necessarily mean he’s constipated.</p><div class="t2rows">'
+              + '<div class="t2r">' + ico('heart', TINT[4]) + '<div><b>He’s still learning.</b><span>Pushing while relaxing his bottom takes practice. Soft poop means it’s working.</span></div></div><hr>'
+              + '<div class="t2r">' + ico('soft', TINT[1]) + '<div><b>Actually constipated?</b><span>Check with his pediatrician. Gently bicycling his legs can help.</span></div></div></div></div>'
               f'<div class="t2safe">{ico("drop", "#fff")}<div><b>Water or juice to help?</b><span>Not unless his doctor says so. The same goes for laxatives.</span></div></div>')
     return (head('Poop looks different', 'Well, that’s a new&nbsp;color.', 'Who knew you’d study poop this closely?')
             + hero + runny + often + effort
@@ -219,8 +222,11 @@ CSS2 = CSS.replace('</style>', '''
 .t2q b,.t2sq b,.t2p3 span,.t2q>span{text-wrap:balance}.t2tone>span:not(.t2i){text-wrap:pretty}
 .t2three+.t2s2,.t2two+.t2s2{margin-top:12px}
 .t2r.t2pr{align-items:center}
-.t2nt{background:#f6f1ec;border-radius:16px;padding:12px 12px 14px}.t2nt small{display:block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8d8590}
-.t2nt em{display:block;font-style:normal;font-size:28px;font-weight:700;color:#8f2f5a;letter-spacing:-.5px;margin:4px 0 2px}.t2nt span{display:block;font-size:13.5px;color:#5d5560;line-height:1.35}
+.t2nt{background:#f8f2f4;border-radius:16px;padding:14px 10px 12px;text-align:center}
+.t2dd{display:flex;justify-content:center;gap:4px;height:28px;margin-bottom:8px}.t2dd i{display:block;width:28px;height:28px}
+.t2dd svg{width:28px;height:28px;fill:#fff;stroke:#8f2f5a;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.t2dd i.f svg{stroke:#d9bccb;fill:none;stroke-dasharray:2 2.2}
+.t2nt b{display:block;font-size:17px;font-weight:700;color:#8f2f5a}.t2nt span{display:block;font-size:13.5px;color:#6d6570;margin-top:2px}
+.t2ctr{text-align:center}
 .t2ban{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin-top:4px}
 </style>''')
 def page(name, body):

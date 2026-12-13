@@ -415,7 +415,7 @@
 #main :is(.fv3-spitup,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2) .x-t2tile small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#8d8590;margin-top:10px}
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2) .x-t2tile p{font-size:13.5px;color:#2f2430;margin:2px 0 0;line-height:1.35}
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2) .x-t2tile:not(.x-ph) span{min-height:2.7em}
-#main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2r small{display:block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#9b5577;margin-bottom:1px}
+#main :is(.fv3-spitup,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2r small{display:block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#9b5577;margin-bottom:1px}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b) .x-t2safe{display:flex;gap:12px;align-items:center;background:#fff3dc;border-radius:20px;padding:14px 16px;margin-top:14px}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b) .x-t2safe b{display:block;font-size:15.5px;color:#2f2430}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b) .x-t2safe>div>span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
@@ -424,7 +424,7 @@
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-poop_n,.fv3-poop_f,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2) .x-t2sub{font-size:14.5px;color:#6d6570;margin:0 0 12px;line-height:1.4}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2s2{font-size:14px;color:#6d6570;margin:4px 0 4px;line-height:1.4}
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2rows{margin-top:10px}
-#main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2rows hr{border:0!important;border-top:1px solid #f0e8e4!important;height:0!important;margin:12px 0!important;background:none!important}
+#main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2rows hr{border:0!important;border-top:1px solid #f0e8e4!important;height:0!important;margin:12px 0!important;background:none!important}
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2r{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit}
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2r>div{flex:1}
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-poop_n,.fv3-poop_f,.fv3-gas_n,.fv3-gas_b,.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2,.fv3-sup_n,.fv3-sup_p) .x-t2r b{display:block;font-size:15.5px;color:#2f2430}
@@ -451,7 +451,6 @@
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f) .x-t2tone.x-bad b,#main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f) .x-t2tone.x-bad em{color:#8f2f5a}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f) .x-t2tone .x-t2i{margin-bottom:8px}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f) .x-t2tone>span:not(.x-t2i){display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}
-#main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f) .x-t2tone em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:10px;padding-top:9px;border-top:1px solid rgba(47,36,48,.12)}
 #main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-sup_n,.fv3-sup_p) .x-t2q b,#main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-sup_n,.fv3-sup_p) .x-t2sq b,#main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-sup_n,.fv3-sup_p) .x-t2p3 span,#main :is(.fv3-spitup,.fv3-wt_n,.fv3-wt_b,.fv3-sup_n,.fv3-sup_p) .x-t2q>span{text-wrap:balance}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f) .x-t2tone>span:not(.x-t2i){text-wrap:pretty}
 #main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f,.fv3-sup_n,.fv3-sup_p) .x-t2three+.x-t2s2,#main :is(.fv3-spitup,.fv3-poop_n,.fv3-poop_f,.fv3-sup_n,.fv3-sup_p) .x-t2two+.x-t2s2{margin-top:12px}
@@ -480,11 +479,14 @@
 #main :is(.fv3-poop_n,.fv3-poop_f) .x-t2sw b{font-size:14px;font-weight:600;color:#2f2430;line-height:1.25;display:block}
 #main :is(.fv3-poop_n,.fv3-poop_f) .x-t2tone .x-t2dia{width:70%;margin:0 0 8px}
 #main :is(.fv3-poop_n,.fv3-poop_f) .x-t2gap{margin-top:14px;padding-top:14px;border-top:1px solid #f0e8e4}
-#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2nt{background:#f6f1ec;border-radius:16px;padding:12px 12px 14px}
-#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2nt small{display:block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8d8590}
-#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2nt em{display:block;font-style:normal;font-size:28px;font-weight:700;color:#8f2f5a;letter-spacing:-.5px;margin:4px 0 2px}
-#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2nt span{display:block;font-size:13.5px;color:#5d5560;line-height:1.35}
-#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2ban{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin-top:4px}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2nt{background:#f8f2f4;border-radius:16px;padding:14px 10px 12px;text-align:center}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2dd{display:flex;justify-content:center;gap:4px;height:28px;margin-bottom:8px}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2dd i{display:block;width:28px;height:28px}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2dd svg{width:28px;height:28px;fill:#fff;stroke:#8f2f5a;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2dd i.x-f svg{stroke:#d9bccb;fill:none;stroke-dasharray:2 2.2}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2nt b{display:block;font-size:17px;font-weight:700;color:#8f2f5a}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2nt span{display:block;font-size:13.5px;color:#6d6570;margin-top:2px}
+#main :is(.fv3-poop_n,.fv3-poop_f) .x-t2ctr{text-align:center}
 #main :is(.fv3-gas_n,.fv3-gas_b) .x-t2tile .x-t2tum{display:block;width:100%;height:auto;margin:0 0 6px}
 #main :is(.fv3-gas_n,.fv3-gas_b) .x-t2tile p.x-t2see{border-top:1px solid #f3e6eb;padding-top:8px;margin-top:8px;color:#6d5a62}
 #main :is(.fv3-pa_n0,.fv3-pa_n1,.fv3-pa_n2,.fv3-pa_b0,.fv3-pa_b1,.fv3-pa_b2) .x-t2card h3{font-size:17px;line-height:1.25;color:#2f2430;margin:16px 0 0}
@@ -1226,6 +1228,7 @@
 #main .fv3-spitup .x-t2why{margin:12px 4px 0;padding-top:12px;border-top:1px solid rgba(143,47,90,.14)}
 #main .fv3-spitup .x-t2why b{display:block;font-size:15px;color:#2f2430}
 #main .fv3-spitup .x-t2why span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
+#main .fv3-spitup .x-t2tone em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:10px;padding-top:9px;border-top:1px solid rgba(47,36,48,.12)}
 #main .fv3-spitup .x-t2p3 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:8px}
 #main .fv3-spitup .x-t2p3 b{display:block;font-size:14.5px;color:#2f2430}
 #main .fv3-spitup .x-t2p3 span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.3}
