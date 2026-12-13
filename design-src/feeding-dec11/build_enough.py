@@ -46,6 +46,8 @@ CSS='''<style>
 .call .tier{display:block;margin-top:2px}
 .eqh{font-size:15px;font-weight:700;color:#2f2430;margin:0 2px 10px}.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;text-align:center}.eq>div{background:#fbf1f4;border-radius:14px;padding:10px 4px}.eq>div.res{background:#8f2f5a}.eq b{display:block;font-size:19px;font-weight:800;color:#8f2f5a;letter-spacing:-.3px}.eq span{display:block;font-size:12.5px;color:#6d5a62;margin-top:1px}.eq .res b,.eq .res span{color:#fff}.eq i{font-style:normal;font-size:16px;font-weight:700;color:#b98aa0}.one{display:flex;align-items:center;justify-content:center;gap:12px;background:#fbf1f4;border-radius:14px;padding:12px}.one b{font-size:26px;font-weight:800;color:#8f2f5a;letter-spacing:-.4px}.one span{font-size:14px;color:#2f2430;line-height:1.3}.dgc{text-align:center;font-size:12.5px;color:#7d6a72;margin:10px 0 0}
 .k+h1{font-size:25px;line-height:1.18}
+.clue.in{margin:0 0 14px;padding-top:0}.clue.in h2{font-size:19px}.clue.in::before{display:none}
+.gtop,.wc{margin-top:16px}
 </style>'''
 A='assets/'
 wv1='<svg class="wv" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M4 9 Q12 1 20 9 T36 9 T52 9 T68 9 T84 9 T100 9 T116 9 T132 9 T148 9 T164 9 T180 9 T196 9"/></svg>'
@@ -58,7 +60,7 @@ def bottle(level):
 def bottles(tiles,cap):
     return '<div class="bt3">'+''.join(f'<div data-age="{i}"{" class=\"now\"" if i==0 else ""}><small>{"Leo now" if i==0 else ""}</small>{bottle(lv)}{f"<b>{oz}</b>" if oz else ""}<span>{lab}</span></div>' for i,(lv,oz,lab) in enumerate(tiles))+f'</div><p class="cap">{cap}</p>'
 drop='<svg viewBox="0 0 16 20"><path d="M8 1.5s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>'
-diapers=clue(2,'Through the day','His diapers fill in the blanks.','Between checkups, they’re your best clue.')+f'''
+diapers=clue(2,'Throughout the day','His diapers tell you how it’s adding up.','What to look for as he gets a little older.')+f'''
 <div class="wc"><div class="seg"><span>Day 1</span><span>Day 3</span><span>Day 5</span><span class="on">Day 6+</span></div>
 <div class="dp"><div class="wet"><b>6+</b><strong>Wet diapers a day</strong><div class="mini4">{drop*6}</div></div><div class="poo"><b>3+</b><strong>Poops a day</strong><div class="pc4"><i style="background:#e2b43c"></i>Yellow, seedy</div></div></div>
 <div class="bulb"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Not sure what wet feels like? Pour a little water into a clean diaper.</span></div></div>'''
@@ -71,21 +73,31 @@ chart='''<div class="chart"><svg viewBox="0 0 320 120"><defs><linearGradient id=
 <text x="132" y="27" font-size="11" fill="#9a9096" font-family="Figtree,sans-serif">Birth weight</text>
 <text x="306" y="60" text-anchor="end" font-size="11.5" font-weight="700" fill="#8f2f5a" font-family="Figtree,sans-serif">then ~1 oz a day</text>
 <text x="10" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">Birth</text><text x="56" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">First days</text><text x="210" y="118" font-size="11.5" fill="#7d6a72" font-family="Figtree,sans-serif">~2 weeks</text></svg></div>'''
-grow=clue(3,'Over the weeks','Is all that milk helping him grow?')+f'''
+grow=clue(3,'Over the weeks','His weight tells you how well he’s growing.')+f'''
 <div class="wc gw">{chart}<b class="t">A little dip, then up we go.</b><p>Most full-term babies are back to birth weight by about two weeks.</p></div>'''
 sleepy='<div class="ss"><small>FOR BABIES NEEDING EXTRA FEEDING SUPPORT</small><b>Sleepy doesn’t always mean full.</b><span>Babies who tire easily may stop before they’ve had enough. Follow his feeding plan.</span></div>'
 phone='<span class="i"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>'
 help_=f'<div class="call" style="margin-top:16px">{phone}<div><b>Something not adding up?</b><span>Fewer wet diapers or weight worries? Call his pediatrician.</span><span class="tier">Can’t wake him? Call 911.</span></div></div>'
+def inside(html):
+    """Dec 12 (Yarden): each step's number, kicker and title sit inside the card with its visual."""
+    from bs4 import BeautifulSoup
+    soup=BeautifulSoup(html,'html.parser')
+    for c in soup.select('.clue'):
+        card=c.find_next_sibling()
+        if card is None: continue
+        c['class']=c.get('class',[])+['in']; c.extract(); card.insert(0,c)
+    return str(soup)
 def page(h1,lead,top):
-    return head.replace('</head>',CSS+'</head>')+f'<body><section class="wph" id="E"><div class="k">Getting enough</div><h1>{h1}</h1><p class="lead">{lead}</p>{top}{diapers}{grow}{sleepy}{help_}</section></body></html>'
+    body=inside(f'{top}{diapers}{grow}')
+    return head.replace('</head>',CSS+'</head>')+f'<body><section class="wph" id="E"><div class="k">Getting enough</div><h1>{h1}</h1><p class="lead">{lead}</p>{body}{sleepy}{help_}</section></body></html>'
 JAW1,JAW2,WEIGH='feeding_new/en-quick.jpg','feeding_new/en-deep.jpg','feeding_new/en-weigh.jpg'
-nurse_top=clue(1,'During a feed','Watch his little jaw.',first=True)+f'''<div class="gtop"><div class="jaw"><div>{wv1}<b>Quick, light sucks</b><span>Getting milk flowing.</span></div><div>{wv2}<b>Deep sucks &amp; swallows</b><span>He’s drinking milk.</span></div></div>
+nurse_top=clue(1,'During a feed','Those little swallows tell you he’s drinking.',first=True)+f'''<div class="gtop"><div class="jaw"><div>{wv1}<b>Quick, light sucks</b><span>Getting milk flowing.</span></div><div>{wv2}<b>Deep sucks &amp; swallows</b><span>He’s drinking milk.</span></div></div>
 <p class="note">Look for a little pause in his jaw as he swallows.</p><div class="div"></div>
 <div class="wrow"><img src="{A}{WEIGH}"><div><b>Want to know how much he drank?</b><span>A lactation consultant can weigh him before and after a feed.</span></div></div></div>'''
-form_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.55,'3–4 oz','By 1 month'),(.72,'4–5 oz','By 2 months')],'Typical formula amounts per feed')+'''<div class="div"></div>
-<p class="eqh">How much in a day?</p><div class="eq"><div><b>8 lb</b><span>his weight</span></div><i>×</i><div><b>2½ oz</b><span>per pound</span></div><i>=</i><div class="res"><b>~20 oz</b><span>a day</span></div></div><p class="dgc">After the early weeks. A guide, not a target.</p></div>'''
-pump_top=clue(1,'Every feed','Little bottles won’t stay little.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.42,'2–3 oz','Weeks 2–3'),(.6,'3–4 oz','1–6 months')],'Typical breast milk amounts per feed')+'''<div class="div"></div>
-<p class="eqh">How much in a day?</p><div class="one"><b>19–30 oz</b><span>of breast milk a day,<br>from 1 to 6 months</span></div><p class="dgc">Daily needs level off. A guide, not a target.</p></div>'''
-(S/'enough3_n.html').write_text(page('If only you could see the ounces.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',nurse_top))
-(S/'enough3_f.html').write_text(page('Every little ounce adds up.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',form_top))
-(S/'enough3_p.html').write_text(page('Every little ounce adds up.','Three clues tell you if it’s enough, from every feed to every&nbsp;week.',pump_top))
+form_top=clue(1,'During a feed','How much he’d typically drink.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.55,'3–4 oz','By 1 month'),(.72,'4–5 oz','By 2 months')],'Typical formula amounts per feed')+'''<div class="div"></div>
+<p class="eqh">And over a whole day?</p><div class="eq"><div><b>8 lb</b><span>his weight</span></div><i>×</i><div><b>2½ oz</b><span>per pound</span></div><i>=</i><div class="res"><b>~20 oz</b><span>a day</span></div></div><p class="dgc">After the early weeks. A guide, not a target.</p></div>'''
+pump_top=clue(1,'During a feed','How much he’d typically drink.',first=True)+'<div class="gtop">'+bottles([(.22,'1–2 oz','First week'),(.42,'2–3 oz','Weeks 2–3'),(.6,'3–4 oz','1–6 months')],'Typical breast milk amounts per feed')+'''<div class="div"></div>
+<p class="eqh">And over a whole day?</p><div class="one"><b>19–30 oz</b><span>of breast milk a day,<br>from 1 to 6 months</span></div><p class="dgc">Daily needs level off. A guide, not a target.</p></div>'''
+(S/'enough3_n.html').write_text(page('If only you could see the ounces.','You don’t need exact amounts to know he’s getting enough. Look for these three things.',nurse_top))
+(S/'enough3_f.html').write_text(page('Every little ounce adds up.','Some bottles will be bigger than others. The bigger picture shows he’s getting enough.',form_top))
+(S/'enough3_p.html').write_text(page('Every little ounce adds up.','Some bottles will be bigger than others. The bigger picture shows he’s getting enough.',pump_top))

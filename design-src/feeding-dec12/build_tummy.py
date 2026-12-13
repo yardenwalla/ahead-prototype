@@ -1,3 +1,4 @@
+import re
 # Dec 12 (Yarden's mocks): "Gas or reflux" and "Pulling away or refusing", nursing and bottle versions.
 # Writes into design-src/feeding-dec5: gas2_n/gas2_b and pa2_n_{0,1,2}/pa2_b_{0,1,2} (one file per tab: Before, At first, Mid-feed).
 # Class names start with t2 so the app's shared rules can't restyle them.
@@ -52,35 +53,34 @@ def gas(nurse):
     def tile(kind, name, what, see):
         return f'<div class="t2tile">{tummy(kind)}<b>{name}</b><span>{what}</span><p class="t2see">{see}</p></div>'
     hero = ('<div class="t2hero"><h2>What’s going on in there?</h2><div class="t2two">'
-            + tile('gas', 'Gas', 'Air bubbles stuck in his&nbsp;tummy.', 'Legs pulled up, then burps and&nbsp;toots.')
-            + tile('reflux', 'Reflux', 'Milk coming back&nbsp;up.', 'Arching, coughing or gagging at&nbsp;feeds.')
-            + '</div><p class="t2foot">Both can make him fussy, and reflux doesn’t always mean&nbsp;spit-up.</p></div>')
+            + tile('gas', 'Gas', 'Air moving through his tummy.', 'Legs pulled up, then burps and&nbsp;toots.')
+            + tile('reflux', 'Reflux', 'Milk coming back up from his tummy.', 'Arching, coughing or gagging at&nbsp;feeds.')
+            + '</div><p class="t2foot">Both can make him uncomfortable, and it’s not always easy to tell them apart.</p></div>')
     def step(n, when, k, t, b, link=0):
         inner = f'{ico(k, TINT[n])}<div><small>{when}</small><b>{t}</b><span>{b}</span></div>'
         return f'<a class="t2r t2go">{inner}{CH}</a>' if link else f'<div class="t2r">{inner}</div>'
     steps = [
-        step(0, 'As he drinks', 'eye', 'Check his latch', 'A deep latch lets in less&nbsp;air.', 1) if nurse else
-        step(0, 'As he drinks', 'bottle', 'Slow the bottle down', 'Pace it, with a slower&nbsp;nipple.', 1),
-        step(1, 'If he fusses', 'pause', 'Pause for a burp', 'Then keep going with him more&nbsp;upright.'),
-        step(2, 'After the feed', 'up', 'Hold him upright', 'Against your chest for 20–30&nbsp;minutes.'),
-        step(3, 'Between feeds', 'cycle', 'Bicycle his legs', 'Or gently massage his&nbsp;tummy.')]
-    comfy = card('Let’s get him more comfortable.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
-    sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>Flat on his back, even with&nbsp;reflux</b>'
-             '<span>Wedges and inclined sleepers aren’t safe for&nbsp;sleep.</span></div></div>')
+        step(0, 'As he drinks', 'eye' if nurse else 'bottle', 'Help him swallow less air.', 'Check his latch or bottle nipple.', 1),
+        step(1, 'If he gets fussy', 'pause', 'Give him a little breather.', 'Pause for a burp before offering more milk.'),
+        step(2, 'After the feed', 'up', 'Keep him upright for a while.', 'Hold him against your chest for 10–15 minutes while awake.'),
+        step(3, 'Between feeds', 'cycle', 'Help move those little bubbles.', 'Try bicycle legs or a gentle tummy rub.')]
+    comfy = card('Either way, here’s what might help.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
+    sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s&nbsp;asleep?</b>'
+             '<span>Flat on his back, even with reflux. Odd as it feels, it’s still&nbsp;safest.</span></div></div>')
     return ('<div class="k">Gas or reflux</div><h1>Oh, that little tummy.</h1><p class="lead">Squirmy during or after feeds? His digestive system is still figuring things&nbsp;out.</p>'
             + hero + comfy + sleep
             + gtk('Gas drops or gripe water?', 'Popular, but there’s little proof they work. Ask his pediatrician&nbsp;first.')
-            + help_(['Often in pain after feeds? Call his&nbsp;pediatrician.', 'Projectile or green vomit, a swollen belly or a 100.4°F fever? Get care now. Trouble breathing? Call&nbsp;911.']))
+            + help_(['Often in pain after feeds? Call his pediatrician.', 'Forceful or green vomit, or a fever? Get care now.']))
 
 TABS = ['Before', 'At first', 'Mid-feed']
 def pull(nurse, tab):
     hero = ('<div class="t2hero"><h2>Does he still seem hungry?</h2><div class="t2two">'
-            '<div class="t2tile ph"><img src="assets/feeding/pa-calm.jpg"><b>Calm, turning away</b><span>He may be full or need a&nbsp;breather.</span></div>'
-            '<div class="t2tile ph"><img src="assets/feeding/pa-upset.jpg"><b>Upset, still looking for milk</b><span>Something may be making it hard to&nbsp;eat.</span></div></div></div>')
+            '<div class="t2tile ph"><img src="assets/feeding/pa-calm.jpg"><b>Calm, looks away</b><span>He may be full or need a&nbsp;breather.</span></div>'
+            '<div class="t2tile ph"><img src="assets/feeding/pa-upset.jpg"><b>Upset, still hungry</b><span>Something may be making it hard to&nbsp;eat.</span></div></div></div>')
     STATES = [
         ('Maybe he’s too upset to start.', 'Crying is a late hunger cue. It’s hard to eat mid-cry.',
          [('calm', 'Calm him first', 'Hold him close, sway and shush until he&nbsp;settles.'),
-          ('hand', 'Catch the early cues', 'Rooting or hands to mouth? Offer milk&nbsp;then.')]),
+          ('hand', 'Catch the early cues', 'Rooting or hands to mouth? That’s the moment to offer.')]),
         ('Maybe the milk is coming too fast.', 'A rush of milk at the start can make him gulp and pull&nbsp;away.',
          [('drop', 'Lean back a little', 'Gravity slows a fast letdown, so he can keep&nbsp;up.', 1),
           ('pause', 'Let the first rush pass', 'Unlatch, catch the spray in a cloth, then try&nbsp;again.')] if nurse else
@@ -135,11 +135,13 @@ CSS = '''<style>
 .t2gtk{background:#e8ecf7;border-radius:20px;padding:14px 16px;margin-top:14px}.t2gtk small{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#4a5f93}
 .t2gtk b{display:block;font-size:17px;color:#2f2430;margin-top:4px}.t2gtk span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
 .call{margin-top:14px}.call .tier{display:block;margin-top:2px}
-h1,h2,h3,.t2tile span,.t2tile p{text-wrap:balance}.lead,.t2r>div>span,.t2foot span,.t2gtk span,.t2sub,.t2s2,.call span{text-wrap:pretty}
+.t2tile span,.t2tile p{text-wrap:pretty}.lead,.t2r>div>span,.t2foot span,.t2gtk span,.t2sub,.t2s2,.call span{text-wrap:pretty}
 </style>'''
 def page(name, body):
+    body = re.sub(r'<(h1|h2|h3|b)([^>]*)>(.*?)</\1>', lambda m: f'<{m[1]}{m[2]}>' + m[3].replace('&nbsp;', ' ') + f'</{m[1]}>', body)
     (S / name).write_text(HEAD.replace('</head>', CSS + '</head>', 1) + f'<body><section class="wph" id="T">{body}</section></body></html>')
     print('ok', name)
-page('gas2_n.html', gas(True)); page('gas2_b.html', gas(False))
-for i in range(3):
-    page(f'pa2_n_{i}.html', pull(True, i)); page(f'pa2_b_{i}.html', pull(False, i))
+if __name__ == '__main__':
+    page('gas2_n.html', gas(True)); page('gas2_b.html', gas(False))
+    for i in range(3):
+        page(f'pa2_n_{i}.html', pull(True, i)); page(f'pa2_b_{i}.html', pull(False, i))

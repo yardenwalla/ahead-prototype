@@ -459,11 +459,14 @@ SUBPAGES = [
                           ('Is very hard to wake, or too sleepy to feed', 'Very hard to wake, or too sleepy to feed'),
                           ('Has trouble breathing', 'Trouble breathing. Call 911.'), ('Vomits green, or with force', 'Green vomit, or vomiting with force'),
                           ('Has a fever of 100.4°F or higher', 'A fever of 100.4°F or higher')]}),
-    subpage('spitup', 'spitup.html', {'Fussy or arching at feeds, too?': 'gas'}, fixes={'before': [('Worth a call.', 'Call his doctor.')]}),
+    # Dec 12 (Yarden's mocks): Spitting up, Weight gain and Low supply rebuilt (design-src/feeding-dec12/build_worry.py).
+    subpage('spitup', 'spit2.html', {'Fussy at feeds, too? See gas or reflux': 'gas'}),
+    subpage('wt_n', 'wt2_n.html'), subpage('wt_b', 'wt2_b.html'),
+    subpage('poop_n', 'poop2_n.html', {'Is he getting enough?': 'enough'}), subpage('poop_f', 'poop2_f.html', {'Is he getting enough?': 'enough'}),
     # Dec 9 (Yarden): Gassy or fussy became Gas or reflux (silent reflux too); arching and fast flow link through.
     # Dec 12 (Yarden's mocks): Gas or reflux and newborn Pulling away, nursing and bottle versions (design-src/feeding-dec12/build_tummy.py).
-    subpage('gas_n', 'gas2_n.html', {'Check his latch': 'latch'}),
-    subpage('gas_b', 'gas2_b.html', {'Slow the bottle down': 'nipples'}),
+    subpage('gas_n', 'gas2_n.html', {'Help him swallow less air.': 'latch'}),
+    subpage('gas_b', 'gas2_b.html', {'Help him swallow less air.': 'nipples'}),
     *[subpage(f'pa_{m}{i}', f'pa2_{m}_{i}.html', {**(({'Lean back a little': 'toomuch'} if m == 'n' else {'Try a slower nipple': 'nipples'}) if i == 1 else {}), 'Arching or squirming': 'gas'},
               marks=[('.t2seg > span', {'data-tab': 'pull:{i}'})]) for m in ('n', 'b') for i in range(3)],
     # Dec 9: which bottle, which nipple, and how to tell flow from shape (Mass General, Nationwide Children's, Pados 2016/2019).
@@ -537,7 +540,8 @@ MILKFEEDS = [
     # Caregiver cheat sheet: the parent sets amount, interval and temperature; the rows follow (CTRL.cg).
     subpage('cg_bm', 'cg_bm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.sec .lr:nth-of-type(1)', {'data-warm': '1'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
     # Worried about your supply (6 weeks+, Yarden Dec 7): what feels like low milk vs what tells you more, and what helps.
-    subpage('supmf', 'supply_mf.html'),
+    subpage('sup_n', 'sup2_n.html', {'How to tell he’s getting enough': 'enough', 'Make feeds count': 'latch'}),
+    subpage('sup_p', 'sup2_p.html', {'How to tell he’s getting enough': 'enough', 'Make each session count': 'size'}),
     subpage('cg_fm', 'cg_fm.html', marks=[('.who', {'data-slot': 'who'}), ('.mad .ch', {'data-pick': '{i}'}), ('.shr', {'data-share': '1'})], raw=('h1',)),
 ]
 
