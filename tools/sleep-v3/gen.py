@@ -52,7 +52,7 @@ LINKS = {
            ('How to set his regular nap times', 'Sleep:d:day:3'), ('When he wakes up too early', 'Sleep:d:hiccup:early'),
            ('What to do after a short nap', 'Sleep:d:shortnap'), ('What if he misses his second nap?', 'Sleep:d:naphelp:skip'),
            ('Don’t go!', 'Sleep:d:goodbye'), ('Lowering his crib mattress', 'Sleep:d:mattress')],
-    'signs': [('Asleep in your arms, awake in the bassinet?', 'Sleep:d:transfer')],
+    'signs': [('Asleep in your arms.', 'Sleep:d:transfer')],
 }
 # Links whose words change with a switch (element id in the page).
 DYNAMIC = {'nb': ['nbl'], 'ln': ['dnl'], 'sm': ['sul'], 'tn': ['npl'], 'tw': ['twl']}
