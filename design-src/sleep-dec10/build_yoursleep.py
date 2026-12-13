@@ -9,6 +9,8 @@ nw = lambda t: f'<span style="white-space:nowrap">{t}</span>'
 MOON = B.I['moon']
 BABY = '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 10.5h.01M14.5 10.5h.01M9.5 14.5c1.4 1.2 3.6 1.2 5 0M11 3.6c.3 1 1.7 1 2 0"/>'
 PHONE = '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>'
+DROP = '<path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5z"/>'
+SOLO = '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6"/>'
 DOWN = '<svg viewBox="0 0 24 24" class="dn"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
 
 css = """<style>
@@ -36,6 +38,10 @@ css = """<style>
 .tb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 .sgw{background:#fff;border:1px solid #e3e8f2;border-radius:24px;padding:18px 16px 16px;margin-top:14px}
 .sgw>b{display:block;font-size:19px;color:#25304a}.sgw>p{margin:4px 0 0;font-size:15px;line-height:1.45;color:#5d6478}
+.sgr{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.sgr>div{flex:1}.sgr b{display:block;font-size:15.5px;color:#25304a}.sgr>div>span{display:block;font-size:14.5px;color:#64708a;line-height:1.4;margin-top:2px}
+.yhu{margin-top:14px}.yhu>div>span{display:block;line-height:1.4}.yhu img{width:56px!important;height:56px!important}
+.yh{border-radius:22px!important}
 .ys{display:flex;gap:10px;align-items:flex-start;background:#fdf3d6;border-radius:18px;padding:14px 16px;margin-top:14px}
 .ys svg{width:20px;height:20px;fill:none;stroke:#9a6b12;stroke-width:1.8;flex:none;margin-top:1px}
 .ys p{margin:0;font-size:14.5px;line-height:1.42;color:#5b4a2a}.ys p b{color:#4a3a1c}
@@ -65,10 +71,11 @@ body = (
  '<div class="sw2 sgs"><button class="on" data-k="turns" onclick="ytx(this.dataset.k)">Take turns</button><button data-k="team" onclick="ytx(this.dataset.k)">Team up</button></div>'
  + turns + team +
  '<div class="sgcap"><b id="ytb">Fewer wake-ups for each of you.</b><span id="yts">Split the night, or let the night owl take the evening and the early bird {}</span></div></div>'.format(nw('the morning.'))
- + '<div class="sgw" data-only="nurse"><b>But I’m breastfeeding…</b><p>You may still wake to nurse, but someone else can handle everything around {}</p></div>'.format(nw('the feed.'))
- + '<div class="sgw"><b>Just you at night?</b><p>Even an hour of help during the day gives you a chance to catch up {}</p></div>'.format(nw('on sleep.'))
- + f'<div class="ys">{svg(MOON)}<p><b>Can’t keep your eyes open?</b> Put him in his bassinet, on his back. Never doze off with him on a sofa {nw("or armchair.")}</p></div>'
- + f'<div class="yh"><span class="ib" style="background:#e6edfb">{svg(PHONE)}</span><div><b>Feeling low for more than 2 weeks?</b><span>Call or text <span style="white-space:nowrap">1-833-852-6262</span>, any time. In a crisis, call {nw("or text 988.")}</span></div></div>'
+ + '<div class="sgw"><b>Your nights, your way.</b>'
+ + f'<div class="sgr" data-only="nurse"><span class="ib" style="background:#f3eafa">{svg(DROP)}</span><div><b>Breastfeeding?</b><span>You may still nurse, but someone else can handle {nw("the rest.")}</span></div></div>'
+ + f'<div class="sgr"><span class="ib" style="background:#e5f1f4">{svg(SOLO)}</span><div><b>Just you at night?</b><span>Even an hour of help during the day lets you catch up {nw("on sleep.")}</span></div></div></div>'
+ + f'<div class="hu5 yhu"><div><small>A LITTLE HEADS UP</small><b>Can’t keep your eyes open?</b><span>Lay him on his back in his bassinet. Sofas and armchairs {nw("aren’t safe.")}</span></div><img src="{S}hu-crib.svg"></div>'
+ + f'<div class="yh"><span class="ib" style="background:#e6edfb">{svg(PHONE)}</span><div><b>When to get help</b><span>Feeling low for more than 2 weeks? Call or text <span style="white-space:nowrap">1-833-852-6262</span>. In a crisis, call or {nw("text 988.")}</span></div></div>'
  '</section></div>'
  '<script>const YT={"turns":["Fewer wake-ups for each of you.","Split the night, or let the night owl take the evening and the early bird the morning."],'
  '"team":["Less time awake at each wake-up.","Each of you does one part, so you’re both back asleep sooner."]};'
