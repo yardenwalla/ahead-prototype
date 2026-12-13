@@ -27,7 +27,7 @@ def top(sub, keep):
             '<div><b>½ or 1 mL</b><span>Other brands</span></div></div></div>'
             f'<p class="vdkeep">{keep}</p></div>')
 
-def ways(tiles, foot, title='Getting those drops in.', sub='', extra=''):
+def ways(tiles, foot, title='Getting those drops in.', sub='Pick whichever he takes best.', extra=''):
     t = ''.join(f'<div class="vdway"><img src="{B}{img}"><b>{n}</b><span>{line}</span></div>' for img, n, line in tiles)
     return card(title, f'<div class="t2two">{t}</div>{extra}' + (f'<p class="t2note">{foot}</p>' if foot else ''), sub=sub)
 
@@ -44,7 +44,7 @@ def trick(tiles, title='One less thing to remember.'):
     t = ''.join(f'<div><span class="ib" style="background:{TINT[n]}"><svg viewBox="0 0 24 24">{I[k]}</svg></span><b>{a}</b><span>{b}</span></div>' for n, k, a, b in tiles)
     return f'<div class="tr"><small>A LITTLE TRICK</small><h2>{title}</h2><div class="tg">{t}</div></div>'
 TRICK_D = trick([(3, 'pin', 'Same spot', 'Where you feed him.'), (2, 'sun', 'Same time', 'His first morning feed.'), (1, 'redo', 'Forgot one?', 'Skip it. Next one as usual.')])
-TRICK_I = trick([(2, 'sun', 'Vitamin D', 'With his first morning feed.'), (3, 'cal', 'Iron', 'When his doctor says.'), (1, 'redo', 'Forgot one?', 'Skip it. Next one as usual.')], 'Make it part of your day.')
+TRICK_I = trick([(2, 'sun', 'Vitamin D', 'With his first morning feed.'), (3, 'cal', 'Iron too?', 'Between feeds is best.'), (1, 'redo', 'Forgot one?', 'Skip it. Next one as usual.')], 'Make it part of your day.')
 
 def vitd(kind):  # n: nursing, p: breast milk by bottle, f: formula
     if kind == 'f':
@@ -55,7 +55,7 @@ def vitd(kind):  # n: nursing, p: breast milk by bottle, f: formula
         tiles = [CHEEK, MILK]
     return (head('Tiny drops, big job.', lead)
             + top(sub, 'Once he’s regularly drinking 32 oz of formula a day, his formula has it covered.' if kind == 'f' else 'Helps his bones grow strong. Keep it up through his first birthday.')
-            + ways(tiles, 'Follow the directions on your bottle.')
+            + ways(tiles, '')
             + TRICK_D)
 
 def battery(level, label):
@@ -89,11 +89,11 @@ def vdi(kind):  # b: breast milk, c: breast milk + formula, f: formula
         body += ('<div class="t2warm"><small>A little heads up</small><h2>His poop might look darker.</h2>'
                  '<p class="vdwl">Iron can make his poop darker or firmer.</p></div>')
         body += ways([CHEEK, MILK], '', extra='<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[2])
-                     + '<div><b>Iron can be a tougher sell.</b><span>It absorbs best between feeds. If he refuses, a little milk works too.</span></div></div></div>')
+                     + '<div><b>Iron can be a tougher sell.</b><span>It doesn’t taste great. If he refuses, a little milk works too.</span></div></div></div>')
         body += TRICK_I
         body += '<p class="vdnote">Born early? Follow his care team’s iron plan. Keep all supplements out of reach.</p>'
     else:
-        body += ways([CHEEK, FORM], 'Follow the directions on your bottle.', title='Getting his vitamin D in.')
+        body += ways([CHEEK, FORM], '', title='Getting his vitamin D in.')
         body += TRICK_D
     return body
 
