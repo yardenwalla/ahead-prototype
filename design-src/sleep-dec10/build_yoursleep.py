@@ -11,6 +11,7 @@ BABY = '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 10.5h.01M14.5 10.5h.01M9.
 PHONE = '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>'
 DROP = '<path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5z"/>'
 SOLO = '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6 7-6s7 2.1 7 6"/>'
+BED = '<path d="M3 19V8M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="12" r="1.8"/>'
 DOWN = '<svg viewBox="0 0 24 24" class="dn"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
 
 css = """<style>
@@ -80,8 +81,8 @@ body = (
  '<div class="sgcap"><b id="ytb">Fewer wake-ups for each of you.</b><span id="yts">Split the night, or let the night owl take the evening and the early bird {}</span></div>'.format(nw('the morning.'))
  + f'<div class="ynu" data-only="nurse"><span class="ib" style="background:#f3eafa">{svg(DROP)}</span><div><b>But what if I’m nursing?</b><span>Wake to feed him. Let your partner handle everything else during {nw("their shift.")}</span></div></div></div>'
  + f'<div class="sgw yjc"><b>Sleep doesn’t have to {nw("happen at night.")}</b>'
- + f'<div class="yjr"><img src="{S}yt-visit.jpg"><div><b>Someone coming over?</b><span>Let them hold him while you nap. You don’t need to {nw("entertain them.")}</span></div></div>'
- + f'<div class="yjr"><img src="{S}yt-nap.jpg"><div><b>Just the two of you?</b><span>Pick one of his naps to lie down yourself. The other naps can still be yours {nw("to enjoy.")}</span></div></div></div>'
+ + f'<div class="sgr"><span class="ib" style="background:#ece9f7">{svg(B.I["people"])}</span><div><b>Someone coming over?</b><span>Let them hold him while you nap. You don’t need to {nw("entertain them.")}</span></div></div>'
+ + f'<div class="sgr"><span class="ib" style="background:#e6edfb">{svg(BED)}</span><div><b>Just the two of you?</b><span>Pick one of his naps to lie down yourself. The other naps can still be yours {nw("to enjoy.")}</span></div></div></div>'
  + f'<div class="hu5 yhu"><div><small>A LITTLE HEADS UP</small><b>Can’t keep your eyes open?</b><span>Lay him on his back in his bassinet. Avoid dozing off with him on a sofa {nw("or armchair.")}</span></div></div>'
  + f'<div class="yh"><span class="ib" style="background:#e6edfb">{svg(PHONE)}</span><div><b>When to get help</b><span>Feeling low for more than 2 weeks? Call or text <span style="white-space:nowrap">1-833-852-6262</span>. In a crisis, call or {nw("text 988.")}</span></div></div>'
  '</section></div>'
