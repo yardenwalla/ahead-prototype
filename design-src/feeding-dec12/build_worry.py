@@ -15,7 +15,7 @@ I.update({
 B = 'assets/feeding/'
 def prow(img, t, b, link=0):
     inner = f'<img class="t2ph" src="{B}{img}"><div><b>{t}</b><span>{b}</span></div>'
-    return f'<a class="t2r t2go">{inner}{CH}</a>' if link else f'<div class="t2r">{inner}</div>'
+    return f'<a class="t2r t2pr t2go">{inner}{CH}</a>' if link else f'<div class="t2r t2pr">{inner}</div>'
 def prows(items): return '<div class="t2rows">' + '<hr>'.join(prow(*x) for x in items) + '</div>'
 def head(k, h1, lead): return f'<div class="k">{k}</div><h1>{h1}</h1><p class="lead">{lead}</p>'
 def linkrow(t): return f'<a class="t2link t2go"><span>{t}</span>{CH}</a>'
@@ -56,8 +56,7 @@ def weight(nurse):
              '<p class="t2sub">Ask his care team to help you get clear on three things.</p>' + inner + '<p class="t2note">Often falling short of his feeds? Tell his care team rather than pushing him to finish.</p></div>')
     return (head('Worried about weight gain', 'Watching every ounce?', 'Of course you are, after all the work you put into feeding him.')
             + hero + help_rows + goals
-            + help_(['Worried? Don’t wait for his next checkup. Call his&nbsp;pediatrician.',
-                     'Fewer wet diapers, feeding poorly or too sleepy to eat? Get care now. Can’t wake him? Call&nbsp;911.']))
+            + help_(['Worried? Call his pediatrician, even between checkups.', 'Fewer wet diapers or too sleepy to eat? Get care now.']))
 
 # ---------- Low supply ----------
 def loop():
@@ -127,15 +126,14 @@ def spit():
     def t3(img, t, b): return f'<div class="t2p3"><img src="{B}{img}"><b>{t}</b><span>{b}</span></div>'
     less = ('<div class="t2card"><h2>A little less laundry next&nbsp;time.</h2><div class="t2three">'
             + t3('fw/g/burp-sitting.jpg', 'Pause for a burp.', 'Whenever he slows down.') + t3('fw/g/real-turn.jpg', 'Let him stop.', 'He doesn’t have to finish.')
-            + t3('nb-burp.jpg', 'Hold him upright.', 'For 20–30 minutes after.') + '</div>'
+            + t3('nb-burp.jpg', 'Hold him upright.', 'For 10–15 minutes after.') + '</div>'
             '</div>' + f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s asleep?</b><span>Flat on his back, even if he spits up. It’s still safest.</span></div></div>')
     link = ('<div class="t2card t2one"><a class="t2r t2go">' + ico('wave', TINT[3])
             + '<div><b>Fussy or arching at feeds, too?</b><span>It could be gas or&nbsp;reflux.</span></div>' + CH + '</a></div>')
     return (head('Spitting up', 'Did it all come back up?', 'It probably looks like more milk than it really&nbsp;is.')
             + hero + look + again + less
             + gtk('The burp cloth won’t last&nbsp;forever.', 'Spit-up often peaks around 4 months. Most babies outgrow it by age&nbsp;1.')
-            + help_(['Spitting up and not gaining, or vomiting with force? Call his&nbsp;pediatrician.',
-                     'Bloody vomit or a swollen belly? Get care now. Green vomit? Go to the&nbsp;ER.']))
+            + help_(['Forceful vomiting, or not gaining? Call his pediatrician.', 'Green or bloody vomit? Get care now.']))
 
 
 # ---------- Poop looks different ----------
@@ -164,21 +162,23 @@ def poop(breastfed):
                  '<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[1])
                  + '<div><b>Suddenly much more watery?</b><span>Going more often too? It could be diarrhea, so call his pediatrician.</span></div></div></div>',
                  sub='He’s on an all-liquid diet, after&nbsp;all.')
-    num, what = ('3+', 'Common for breastfed newborns once milk comes&nbsp;in.') if breastfed else ('1+', 'Common for formula-fed newborns, though some skip a&nbsp;day.')
-    later = 'After about 6 weeks, some babies go days between poops. Soft is what counts.' if breastfed else 'Later, once a day or every few days can both be&nbsp;fine.'
-    often = card('Another dirty diaper&nbsp;already?!',
-                 f'<div class="t2num"><small>These first weeks</small><div><em>{num}</em><div><b>Poops a day</b><span>{what}</span></div></div><p>{later}</p></div>'
-                 '<div class="t2r t2gap2">' + ico('clock', TINT[2]) + '<div><b>Haven’t seen much poop&nbsp;lately?</b><span>Early on, that can be a sign he needs more milk. Call his pediatrician.</span></div></div>'
+    if breastfed:
+        t1, t2 = ('3+', 'poops a day'), ('Fewer', 'Some go days between. Soft is what counts.')
+    else:
+        t1, t2 = ('1+', 'poop a day, though some skip a day'), ('Fewer', 'Once a day or every few days can both be fine.')
+    def nt(when, big, line): return f'<div class="t2nt"><small>{when}</small><em>{big}</em><span>{line}</span></div>'
+    often = card('Another dirty diaper already?!',
+                 '<div class="t2two">' + nt('First weeks', *t1) + nt('After 6 weeks', *t2) + '</div>'
+                 '<div class="t2rows t2gap"><div class="t2r">' + ico('clock', TINT[2]) + '<div><b>Not much poop early on?</b><span>He may need more milk. Call his pediatrician.</span></div></div></div>'
                  + linkrow('Is he getting enough?'),
                  sub='Milk going in gets things moving.')
-    effort = ('<div class="t2card"><h2>So much effort for a little&nbsp;poop.</h2>'
-              f'<div class="t2gph"><img src="{B}poop-strain.jpg"><div><span class="t2plain">Grunting and going red don’t necessarily mean he’s constipated.</span></div></div>'
-              '<div class="t2why"><b>Actually constipated?</b><span>Check with his pediatrician. Meanwhile, gently bicycling his legs can help.</span></div>'
-              '</div>' + f'<div class="t2safe">{ico("drop", "#fff")}<div><b>Water or juice to help?</b><span>Not unless his doctor says so. The same goes for laxatives.</span></div></div>')
+    effort = ('<div class="t2card"><h2>So much effort for a little poop.</h2>'
+              f'<img class="t2ban" src="{B}poop-strain.jpg"><p class="t2s2">Grunting and going red don’t necessarily mean he’s constipated.</p>'
+              '<div class="t2rows t2gap"><div class="t2r">' + ico('soft', TINT[1]) + '<div><b>Actually constipated?</b><span>Check with his pediatrician. Gently bicycling his legs can help.</span></div></div></div></div>'
+              f'<div class="t2safe">{ico("drop", "#fff")}<div><b>Water or juice to help?</b><span>Not unless his doctor says so. The same goes for laxatives.</span></div></div>')
     return (head('Poop looks different', 'Well, that’s a new&nbsp;color.', 'Who knew you’d study poop this closely?')
             + hero + runny + often + effort
-            + help_(['Constipated before 1 month, or white, red or black poop? Call his&nbsp;pediatrician.',
-                     'Diarrhea and fewer wet diapers? Get care now. Can’t wake him? Call&nbsp;911.']))
+            + help_(['White, red or black poop? Call his pediatrician.', 'Diarrhea and fewer wet diapers? Get care now.']))
 
 CSS2 = CSS.replace('</style>', '''
 .t2ph{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
@@ -202,7 +202,7 @@ CSS2 = CSS.replace('</style>', '''
 .t2tone{border-radius:16px;padding:10px 12px 12px}.t2tone.ok{background:#e7effc}.t2tone.bad{background:#fbeef2}
 .t2flow{display:block;width:100%;height:auto;margin-bottom:6px}
 .t2tone b{display:block;font-size:15px}.t2tone.ok b,.t2tone.ok em{color:#2f5d9e}.t2tone.bad b,.t2tone.bad em{color:#8f2f5a}
-.t2tone .t2i{margin-bottom:8px}.t2tone>span:not(.t2i){display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}.t2tone em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:8px}
+.t2tone .t2i{margin-bottom:8px}.t2tone>span:not(.t2i){display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}.t2tone em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:10px;padding-top:9px;border-top:1px solid rgba(47,36,48,.12)}
 .t2p3 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:8px}.t2p3 b{display:block;font-size:14.5px;color:#2f2430}.t2p3 span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.3}
 .t2one{padding:14px 16px}
 .t2box{background:#fff;border-radius:16px;padding:12px;margin-top:10px}.t2box:first-of-type{margin-top:0}
@@ -218,6 +218,10 @@ CSS2 = CSS.replace('</style>', '''
 .t2mini>div>span{display:block;font-size:14px;color:#5d5560;line-height:1.4}
 .t2q b,.t2sq b,.t2p3 span,.t2q>span{text-wrap:balance}.t2tone>span:not(.t2i){text-wrap:pretty}
 .t2three+.t2s2,.t2two+.t2s2{margin-top:12px}
+.t2r.t2pr{align-items:center}
+.t2nt{background:#f6f1ec;border-radius:16px;padding:12px 12px 14px}.t2nt small{display:block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#8d8590}
+.t2nt em{display:block;font-style:normal;font-size:28px;font-weight:700;color:#8f2f5a;letter-spacing:-.5px;margin:4px 0 2px}.t2nt span{display:block;font-size:13.5px;color:#5d5560;line-height:1.35}
+.t2ban{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin-top:4px}
 </style>''')
 def page(name, body):
     body = re.sub(r'<(h1|h2|h3|b)([^>]*)>(.*?)</\1>', lambda m: f'<{m[1]}{m[2]}>' + m[3].replace('&nbsp;', ' ') + f'</{m[1]}>', body)

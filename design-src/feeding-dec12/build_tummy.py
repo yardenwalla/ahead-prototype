@@ -62,7 +62,7 @@ def gas(nurse):
     steps = [
         step(0, 'As he drinks', 'eye' if nurse else 'bottle', 'Help him swallow less air.', 'Check his latch or bottle nipple.', 1),
         step(1, 'If he gets fussy', 'pause', 'Give him a little breather.', 'Pause for a burp before offering more milk.'),
-        step(2, 'After the feed', 'up', 'Keep him upright for a while.', 'Hold him against your chest for 20–30 minutes while awake.'),
+        step(2, 'After the feed', 'up', 'Keep him upright for a while.', 'Hold him against your chest for 10–15 minutes while awake.'),
         step(3, 'Between feeds', 'cycle', 'Help move those little bubbles.', 'Try bicycle legs or a gentle tummy rub.')]
     comfy = card('Either way, here’s what might help.', '<div class="t2rows">' + '<hr>'.join(steps) + '</div>')
     sleep = (f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s&nbsp;asleep?</b>'
@@ -70,7 +70,7 @@ def gas(nurse):
     return ('<div class="k">Gas or reflux</div><h1>Oh, that little tummy.</h1><p class="lead">Squirmy during or after feeds? His digestive system is still figuring things&nbsp;out.</p>'
             + hero + comfy + sleep
             + gtk('Gas drops or gripe water?', 'Popular, but there’s little proof they work. Ask his pediatrician&nbsp;first.')
-            + help_(['Often in pain after feeds? Call his&nbsp;pediatrician.', 'Projectile or green vomit, a swollen belly or a 100.4°F fever? Get care now. Trouble breathing? Call&nbsp;911.']))
+            + help_(['Often in pain after feeds? Call his pediatrician.', 'Forceful or green vomit, or a fever? Get care now.']))
 
 TABS = ['Before', 'At first', 'Mid-feed']
 def pull(nurse, tab):
