@@ -752,6 +752,7 @@
 #main .sv3-yoursleep .z-ynu b{display:block;font-size:15.5px;color:#25304a}
 #main .sv3-yoursleep .z-ynu>div>span{display:block;font-size:14px;color:#5d6478;line-height:1.4;margin-top:2px}
 #main .sv3-yoursleep .z-yjc>b{margin-bottom:2px}
+#main .sv3-yoursleep .z-yjc .z-sgr+.z-sgr{border-top:1px solid #eceff5;margin-top:14px;padding-top:14px}
 #main .sv3-yoursleep .z-yh{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #c9d7ef;border-radius:20px;padding:14px 16px;margin-top:14px}
 #main .sv3-yoursleep .z-yh>div{flex:1}
 #main .sv3-yoursleep .z-yh b{display:block;font-size:15.5px;color:#25304a}
