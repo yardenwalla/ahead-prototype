@@ -24,9 +24,9 @@ def linkrow(t): return f'<a class="t2link t2go"><span>{t}</span>{CH}</a>'
 def chart(kind):
     grid = '<path d="M14 50 L126 14" /><path d="M14 74 L126 38"/><path d="M14 98 L126 62"/>'
     if kind == 'ok':
-        pts = [(16, 92), (52, 80), (88, 68), (124, 56)]; col = '#6f9a7e'
+        pts = [(16, 92), (52, 80), (88, 68), (124, 56)]; col = '#3d6fb4'
     else:
-        pts = [(16, 54), (52, 44), (88, 42), (124, 40)]; col = '#b8894a'
+        pts = [(16, 54), (52, 44), (88, 42), (124, 40)]; col = '#8f3f66'
     line = 'M' + ' L'.join(f'{x} {y}' for x, y in pts)
     dots = ''.join(f'<circle cx="{x}" cy="{y}" r="4.2" fill="{col}" stroke="#fff" stroke-width="1.6"/>' for x, y in pts)
     return (f'<svg class="t2chart" viewBox="0 0 140 108"><g fill="none" stroke="#e6dcdf" stroke-width="2" stroke-linecap="round">{grid}</g>'
@@ -46,11 +46,11 @@ def weight(nurse):
         + '<p class="t2note">Only change how milk is mixed if his care team tells you&nbsp;to.</p>',
         sub='Sometimes growing takes a little extra help. Here’s what his care team may look at.')
     def q(n, k, t, b): return f'<div class="t2r">{ico(k, TINT[n])}<div><b>{t}</b><span>{b}</span></div></div>'
-    goals = ('<div class="t2warm"><small>A little peace of mind</small><h2>Know what you’re aiming for.</h2>'
-             '<p class="t2sub">Ask his care team to help you get clear on three things.</p><div class="t2box t2rows">'
+    goals = ('<div class="t2card"><h2>Know what you’re aiming for.</h2>'
+             '<p class="t2sub">Ask his care team to help you get clear on three things.</p><div class="t2rows">'
              + q(2, 'scale', 'His growth', 'How much should he be gaining?') + '<hr>' + q(1, 'bottle', 'His feeds', 'How much should he eat, and how often?')
              + '<hr>' + q(0, 'cal', 'His next weigh-in', 'When should you check again?')
-             + '</div><p class="t2foot2">Often falling short of his feeds? Let his care team know, rather than pushing him to finish.</p></div>')
+             + '</div><p class="t2note">Often falling short of his feeds? Tell his care team rather than pushing him to finish.</p></div>')
     return (head('Worried about weight gain', 'Watching every ounce?', 'Of course you are, after all the work you put into feeding him.')
             + hero + help_rows + goals
             + help_(['Worried? Don’t wait for his next checkup. Call his&nbsp;pediatrician.',
@@ -122,10 +122,10 @@ def spit():
         ('fw/g/hungry-root.jpg', 'Still looking for milk?', 'Let him settle, then offer more if he’s&nbsp;hungry.')]),
         sub='Not just because he spit up. Follow his cues.')
     def t3(img, t, b): return f'<div class="t2p3"><img src="{B}{img}"><b>{t}</b><span>{b}</span></div>'
-    less = ('<div class="t2warm"><h2>A little less laundry next&nbsp;time.</h2><div class="t2three">'
+    less = ('<div class="t2card"><h2>A little less laundry next&nbsp;time.</h2><div class="t2three">'
             + t3('fw/g/burp-sitting.jpg', 'Pause to burp', 'Whenever he slows down.') + t3('fw/g/real-turn.jpg', 'Let him stop', 'He doesn’t have to finish.')
             + t3('nb-burp.jpg', 'Stay upright', 'For 20–30 minutes after.') + '</div>'
-            f'<div class="t2tip w">{ico("moon", "#fff")}<span>For sleep, always on his back, even if he spits&nbsp;up.</span></div></div>')
+            '</div>' + f'<div class="t2safe">{ico("moon", "#fff")}<div><b>What about when he’s asleep?</b><span>Flat on his back, even if he spits up. It’s still safest.</span></div></div>')
     link = ('<div class="t2card t2one"><a class="t2r t2go">' + ico('wave', TINT[3])
             + '<div><b>Fussy or arching at feeds, too?</b><span>It could be gas or&nbsp;reflux.</span></div>' + CH + '</a></div>')
     return (head('Spitting up', 'Did it all come back up?', 'It probably looks like more milk than it really&nbsp;is.')
@@ -146,32 +146,32 @@ def diaper(col, tex=''):
 
 def poop(breastfed):
     def sw(col, name, tex=''): return f'<div class="t2sw">{diaper(col, tex)}<b>{name}</b></div>'
-    ok = ('<div class="t2box"><p class="t2lab ok">' + ico('check', '#eef4ef') + 'Usually normal</p><div class="t2three">'
+    ok = ('<div class="t2box"><p class="t2lab ok">' + ico('check', '#e7effc') + 'Usually fine</p><div class="t2three">'
           + sw('#c9a43f', 'Mustard') + sw('#7b8045', 'Green') + sw('#a9825a', 'Tan or brown') + '</div>'
-          + ('<p class="t2s2">Breast milk tends to make it yellow. Green can be normal&nbsp;too.</p>' if breastfed else
-             '<p class="t2s2">Formula tends to make it tan or brown. Green can be normal&nbsp;too.</p>') + '</div>')
+          + ('<p class="t2s2">Breast milk tends to make it yellow. Green is common&nbsp;too.</p>' if breastfed else
+             '<p class="t2s2">Formula tends to make it tan or brown. Green is common&nbsp;too.</p>') + '</div>')
     call = ('<div class="t2box"><p class="t2lab bad">' + ico('phone', '#fbeef2') + 'Call his pediatrician</p><div class="t2three">'
             + sw('#e6e1d4', 'White or pale') + sw('#a8463c', 'Red or bloody') + sw('#2f2a26', 'Black*') + '</div>'
-            '<p class="t2s2">*Black and sticky is normal in the first few days. After that, give his pediatrician a call.</p></div>')
+            '<p class="t2s2">*Black and sticky is expected in the first few days. After that, give his pediatrician a call.</p></div>')
     hero = ('<div class="t2hero"><h2>What are you&nbsp;seeing?</h2>' + ok + call
             + f'<div class="t2mini">{ico("camera", "#fff")}<div><span>Not sure about a color? Snap a photo to show his&nbsp;pediatrician.</span></div></div></div>')
     runny = card('It’s pretty runny. Is that&nbsp;okay?', '<div class="t2two">'
-                 f'<div class="t2tone ok">{diaper("#c9a43f", "seedy")}<b>Soft or seedy</b><span>Loose or pasty? That’s normal.</span></div>'
+                 f'<div class="t2tone ok">{diaper("#c9a43f", "seedy")}<b>Soft or seedy</b><span>Loose or pasty? That’s expected.</span></div>'
                  f'<div class="t2tone bad">{diaper("#8a6a45", "pebble")}<b>Hard or pebbly</b><span>That can mean he’s constipated.</span></div></div>'
                  '<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[1])
                  + '<div><b>Suddenly much more watery?</b><span>Going more often too? It could be diarrhea, so call his pediatrician.</span></div></div></div>',
                  sub='He’s on an all-liquid diet, after&nbsp;all.')
     num, what = ('3+', 'Common for breastfed newborns once milk comes&nbsp;in.') if breastfed else ('1+', 'Common for formula-fed newborns, though some skip a&nbsp;day.')
-    later = 'After about 6 weeks, some babies go days between poops. Soft is what counts.' if breastfed else 'Later, once a day or every few days can both be&nbsp;normal.'
+    later = 'After about 6 weeks, some babies go days between poops. Soft is what counts.' if breastfed else 'Later, once a day or every few days can both be&nbsp;fine.'
     often = card('Another dirty diaper&nbsp;already?!',
                  f'<div class="t2num"><small>These first weeks</small><div><em>{num}</em><div><b>Poops a day</b><span>{what}</span></div></div><p>{later}</p></div>'
                  '<div class="t2r t2gap2">' + ico('clock', TINT[2]) + '<div><b>Haven’t seen much poop&nbsp;lately?</b><span>Early on, that can be a sign he needs more milk. Call his pediatrician.</span></div></div>'
                  + linkrow('Is he getting enough?'),
                  sub='Milk going in gets things moving, so he may poop right after a&nbsp;feed.')
-    effort = ('<div class="t2warm"><h2>So much effort for a little&nbsp;poop.</h2>'
+    effort = ('<div class="t2card"><h2>So much effort for a little&nbsp;poop.</h2>'
               f'<div class="t2gph"><img src="{B}poop-strain.jpg"><div><span class="t2plain">Grunting, going red and pushing? He’s still figuring it out. If it comes out soft, it’s not constipation.</span></div></div>'
               '<div class="t2why"><b>Actually constipated?</b><span>Check with his pediatrician. Meanwhile, gently bicycling his legs can help.</span></div>'
-              f'<div class="t2tip w">{ico("drop", "#fbf1e1")}<span>No water, juice or laxatives unless his doctor says&nbsp;so.</span></div></div>')
+              '</div>' + f'<div class="t2safe">{ico("drop", "#fff")}<div><b>Water or juice to help?</b><span>Not unless his doctor says so. The same goes for laxatives.</span></div></div>')
     return (head('Poop looks different', 'Well, that’s a new&nbsp;color.', 'Who knew you’d study poop this closely?')
             + hero + runny + often + effort
             + help_(['Constipated before 1 month, or white, red or black poop? Call his&nbsp;pediatrician.',
@@ -196,14 +196,14 @@ CSS2 = CSS.replace('</style>', '''
 .t2gph{display:flex;gap:12px;align-items:center}.t2gph img{width:76px;height:76px;border-radius:14px;object-fit:cover;flex:none}
 .t2same{text-align:center;font-size:15.5px;font-weight:700;color:#8f2f5a;margin:12px 0 0}
 .t2why{margin:12px 4px 0;padding-top:12px;border-top:1px solid rgba(143,47,90,.14)}.t2why b{display:block;font-size:15px;color:#2f2430}.t2why span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
-.t2tone{border-radius:16px;padding:10px 12px 12px}.t2tone.ok{background:#eef4ef}.t2tone.bad{background:#fbeef2}
+.t2tone{border-radius:16px;padding:10px 12px 12px}.t2tone.ok{background:#e7effc}.t2tone.bad{background:#fbeef2}
 .t2flow{display:block;width:100%;height:auto;margin-bottom:6px}
-.t2tone b{display:block;font-size:15px}.t2tone.ok b,.t2tone.ok em{color:#3f6b4e}.t2tone.bad b,.t2tone.bad em{color:#8f2f5a}
+.t2tone b{display:block;font-size:15px}.t2tone.ok b,.t2tone.ok em{color:#2f5d9e}.t2tone.bad b,.t2tone.bad em{color:#8f2f5a}
 .t2tone .t2i{margin-bottom:8px}.t2tone>span:not(.t2i){display:block;font-size:13.5px;color:#5d5560;margin-top:2px;line-height:1.35}.t2tone em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:8px}
 .t2p3 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:8px}.t2p3 b{display:block;font-size:14.5px;color:#2f2430}.t2p3 span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.3}
 .t2one{padding:14px 16px}
 .t2box{background:#fff;border-radius:16px;padding:12px;margin-top:10px}.t2box:first-of-type{margin-top:0}
-.t2lab{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;margin:0 0 2px}.t2lab.ok{color:#3f6b4e}.t2lab.bad{color:#8f2f5a}.t2lab .t2i{width:28px;height:28px}
+.t2lab{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;margin:0 0 2px}.t2lab.ok{color:#2f5d9e}.t2lab.bad{color:#8f2f5a}.t2lab .t2i{width:28px;height:28px}
 .t2sw{text-align:center}.t2dia{display:block;width:100%;height:auto;margin-bottom:4px}.t2sw b{font-size:14px;font-weight:600;color:#2f2430;line-height:1.25;display:block}
 .t2tone .t2dia{width:70%;margin:0 0 8px}
 .t2gap{margin-top:14px;padding-top:14px;border-top:1px solid #f0e8e4}.t2gap2{margin-top:14px}
