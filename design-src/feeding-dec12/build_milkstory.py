@@ -9,8 +9,8 @@ HEAD = base[:base.index('<body')]
 
 CSS = '''<style>
 .ms .k{margin-top:14px}
-.ms h1{font-size:28px}
-.mk2{background:#f3e4ea;border-radius:24px;padding:14px 14px 18px;margin-top:20px}
+.ms h1{font-size:25px;letter-spacing:-.3px}
+.mk2{background:#f3e4ea;border-radius:24px;padding:14px 12px 18px;margin-top:20px}
 .dr4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-bottom:14px;border-bottom:1px solid #e2cbd4}
 .dr4 a{display:flex;flex-direction:column;align-items:center;text-decoration:none;cursor:pointer}
 .dr4 .bx{width:100%;height:84px;border-radius:18px;display:grid;place-items:center}
@@ -18,14 +18,14 @@ CSS = '''<style>
 .dr4 small{font-size:13.5px;color:#6d6570;font-weight:500;margin-top:8px;white-space:nowrap}
 .dr4 .on small{color:#8f3f66;font-weight:700}
 .dr4 .on small:after{content:"";display:block;width:26px;height:3px;border-radius:2px;background:#8f3f66;margin:5px auto 0}
-.mk2 .tx{padding:16px 10px 0}
+.mk2 .tx{padding:16px 4px 0}
 .mk2 .ey{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.8px;color:#8f3f66;text-transform:uppercase}
 .mk2 .here{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:0;text-transform:none;font-weight:600}
 .mk2 .here:before{content:"";width:9px;height:9px;border-radius:50%;background:#8f3f66}
-.mk2 h3{font-size:23px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.2px}
+.mk2 h3{font-size:22px;line-height:1.2;margin:8px 0 6px;letter-spacing:-.2px}
 .mk2 p{margin:0;font-size:15.5px;line-height:1.45;color:#5d5560}
-.sc{background:#fff;border-radius:22px;padding:18px 18px 18px;margin-top:16px}
-.sc h2{font-size:20px;line-height:1.2;margin:0 0 14px;letter-spacing:-.2px}
+.sc{background:#fff;border-radius:22px;padding:18px 16px 18px;margin-top:16px}
+.sc h2{font-size:19px;line-height:1.2;margin:0 0 14px;letter-spacing:-.2px}
 .sc p{margin:12px 0 0;font-size:15px;line-height:1.45;color:#6d6570}
 .cap{text-align:center;font-size:14px;color:#8a7466;margin-top:8px}
 .spn{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 0 0}
@@ -51,6 +51,9 @@ CSS = '''<style>
 .sc .lk,.mtp .lk{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1ebe8;margin-top:16px;padding:14px 0;font-size:15.5px;font-weight:600;color:#8f3f66;cursor:pointer}
 .sc .lk svg,.mtp .lk svg{width:18px;height:18px;fill:none;stroke:#8f3f66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ms .cof{margin-top:16px}
+.here.off{display:none}
+h1.fh{font-size:25px;letter-spacing:-.3px}
+.mk2 .ey .ek{text-transform:uppercase}
 .msg.fx div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:12px 6px}
 .msg.fx .ib{height:40px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
 .msg.fx .ib svg{margin:0}
@@ -89,8 +92,8 @@ bulb = '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.
 def pink(stage, eyebrow, title, lead, here):
     tabs = ''.join(f'<a class="{"on" if i == stage else ""}" data-tab="milk:{i}"><span class="bx">{drop(f, "#8f3f66" if i == stage else s, 2 if i == stage else 1.4)}</span><small>{l}</small></a>'
                    for i, ((f, s), l) in enumerate(zip(DROPS, LABELS)))
-    tag = '<span class="here">You are here</span>' if here else ''
-    return f'<div class="mk2"><div class="dr4">{tabs}</div><div class="tx"><div class="ey"><span>{eyebrow}</span>{tag}</div><h3>{title}</h3><p>{lead}</p></div></div>'
+    tag = f'<span class="here{"" if here else " off"}" data-here="{stage}">You are here</span>'
+    return f'<div class="mk2"><div class="dr4">{tabs}</div><div class="tx"><div class="ey"><span class="ek">{eyebrow}</span>{tag}</div><h3>{title}</h3><p>{lead}</p></div></div>'
 
 def tip(title, line, link=None, go=None):
     lk = f'<div class="lk" data-go="{go}">{link}{chev}</div>' if link else '<div style="height:14px"></div>'
@@ -118,8 +121,8 @@ ARW = '<svg viewBox="0 0 22 14"><path d="M2 7h16M13 2l5 5-5 5"/></svg>'
 SOFT = ('<div class="fx3"><div>' + ic('<path d="M12 2.5s7 7.6 7 12.5a7 7 0 0 1-14 0c0-4.9 7-12.5 7-12.5z" fill="#e7c3d3"/>') + 'Full and firm</div>' + ARW +
         '<div>' + ic('<path d="M8 6.5s3 3.4 3 5.5a3 3 0 0 1-6 0c0-2.1 3-5.5 3-5.5zM17 11s2.2 2.5 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.5 2.2-4 2.2-4z"/>') + 'Express a little</div>' + ARW +
         '<div>' + ic('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>') + 'Easier to latch</div></div>')
-PH2 = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cheek.jpg" alt=""><figcaption>Soft like your cheek</figcaption></figure>'
-       '<figure><img src="../../assets/feeding_new/ms-forehead.jpg" alt=""><figcaption>Firm like your forehead</figcaption></figure></div>')
+PH2 = ('<div class="ph2"><figure><img src="assets/feeding_new/ms-cheek.jpg" alt=""><figcaption>Soft like your cheek</figcaption></figure>'
+       '<figure><img src="assets/feeding_new/ms-forehead.jpg" alt=""><figcaption>Firm like your forehead</figcaption></figure></div>')
 
 
 def gauge(angle, col):
@@ -137,12 +140,12 @@ def bottle(fill, label):
             + ''.join(f'<path d="M36 {y}h6" stroke="#9a6a85" stroke-width="1.5"/>' for y in (30, 40, 50, 60)) +
             f'</svg><small>{label}</small></div>')
 BOTTLES = '<div class="bts">' + ''.join(bottle(f, l) for f, l in [(.9,'Morning'),(.62,'Midday'),(.52,'Afternoon'),(.36,'Evening'),(.58,'Night')]) + '</div>'
-PH2P = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-pumpparts.jpg" alt=""><figcaption>Left in pump parts</figcaption></figure>'
-        '<figure><img src="../../assets/feeding_new/ms-byhand.jpg" alt=""><figcaption>Collected by hand</figcaption></figure></div>')
+PH2P = ('<div class="ph2"><figure><img src="assets/feeding_new/ms-pumpparts.jpg" alt=""><figcaption>Left in pump parts</figcaption></figure>'
+        '<figure><img src="assets/feeding_new/ms-byhand.jpg" alt=""><figcaption>Collected by hand</figcaption></figure></div>')
 
 def body_p(stage):
     if stage == 0:
-        card = f'<div class="sc"><h2>Pumps can miss the good stuff.</h2>{PH2P}<p>Colostrum is so thick and sticky that precious drops can stay behind in pump parts.</p></div>'
+        card = f'<div class="sc"><h2>Pumps can miss the good stuff.</h2>{PH2P}<p>Colostrum is so sticky that precious drops can stay in pump parts.</p></div>'
         t = tip('Your hands come in handy.', 'Hand-express into a small, clean cup. Those first drops are easier to catch.', 'How to hand-express', 'handdeck')
         h = call('Very sleepy and not waking to feed? Call his pediatrician.')
     elif stage == 1:
@@ -151,17 +154,17 @@ def body_p(stage):
         h = call('Breasts not fuller by day 5, or a fever? Call your care team.')
     elif stage == 2:
         card = f'<div class="sc"><h2>Every pump is a little message.</h2>{MSG}<p>Regular pumping keeps your body making milk. Long gaps send the opposite message.</p></div>'
-        t = tip('Night pumps count, too.', 'While you’re building your supply, pump as often as he drinks, overnight too.', 'Finding your pumping rhythm', 'day')
+        t = tip('Night pumps count, too.', 'While building your supply, pump as often as he drinks, nights too.', 'Finding your pumping rhythm', 'day')
         h = call('Pumping hurts, or a hot, painful breast with fever? Call your care team.')
     else:
-        card = f'<div class="sc"><h2>It’s the bigger picture that counts.</h2>{BOTTLES}<p>Mornings often bring more. One small session doesn’t mean your supply is dropping.</p></div>'
+        card = f'<div class="sc"><h2>It’s the bigger picture that counts.</h2>{BOTTLES}<p>Mornings often bring more. One small session isn’t a sign of low supply.</p></div>'
         t = tip('Sisters, not twins.', 'One side often makes more milk than the other. They don’t need to match.', 'Worried about your supply?', 'supply')
         h = call('Fewer wet diapers or slower weight gain? Call his pediatrician.')
     return card, t, h
 
 PINK_P = {
     1: ('Transitional milk', 'Hello, new bra size.', 'Your milk is coming in. Extra milk and swelling can feel surprisingly heavy.'),
-    2: ('Mature milk', 'Made to order.', 'Your body is figuring out how much milk to make. Your pump helps send that message.'),
+    2: ('Mature milk', 'Made to order.', 'Your body is learning how much milk to make. Your pump sends the message.'),
     3: ('Regulating supply', 'Every pump looks different.', 'Softer breasts, fewer leaks, and output that changes from one session to the next.'),
 }
 
@@ -169,7 +172,7 @@ def page(stage, how, here):
     n = how == 'n'
     if stage == 0:
         top = pink(0, 'Colostrum', 'Liquid gold. Literally.', 'Your first milk is thick and golden. And yes, it really does come in tiny amounts.', here)
-        card = f'<div class="sc"><h2>A few drops go a long way.</h2><div class="ph1"><img src="../../assets/feeding_new/ms-spoon.jpg" alt=""></div><div class="cap">Small amounts. Concentrated nutrition.</div><p>Those first little feeds also tell your body to start making more milk.</p></div>'
+        card = f'<div class="sc"><h2>A few drops go a long way.</h2><div class="ph1"><img src="assets/feeding_new/ms-spoon.jpg" alt=""></div><div class="cap">Small amounts. Concentrated nutrition.</div><p>Those first little feeds also tell your body to start making more milk.</p></div>'
         t = tip('Get a pro to watch a feed.', 'Before you leave the hospital, ask for a lactation consultant.')
         help_ = call('Very sleepy and not waking to feed? Call his pediatrician.')
     elif stage == 1:
@@ -178,15 +181,15 @@ def page(stage, how, here):
             card = f'<div class="sc"><h2>Too full for him to latch?</h2><p class="why">Very full breasts can flatten your nipple, so it’s harder for him to get a deep mouthful.</p>{SOFT}<div class="lk" data-go="handdeck">How to hand-express{chev}</div></div>'
             t = tip('A little relief goes a long way.', 'A cold pack between feeds eases swelling. No need to pump to empty.')
         else:
-            card = ('<div class="sc"><h2>Flange feeling tight?</h2><div class="ph1"><img src="../../assets/feeding_new/fl-sizes.png" alt=""></div>'
+            card = ('<div class="sc"><h2>Flange feeling tight?</h2><div class="ph1"><img src="assets/feeding_new/fl-sizes.png" alt=""></div>'
                     '<p>Swelling can change your size for a few days. With a good fit, more suction isn’t better.</p></div>')
             t = tip('A little relief goes a long way.', 'Pump as often as he eats, not extra. A cold pack helps in between.', 'Find your flange size', 'size')
         help_ = call('Breasts not fuller by day 5, or a fever? Call your care team.')
     elif stage == 2:
-        top = pink(2, 'Mature milk', 'Made to order.', 'Your body is learning how much milk he needs. And he’s the one placing the orders.', here)
+        top = pink(2, 'Mature milk', 'Made to order.', 'Your body is learning how much milk he needs. He’s placing the orders.', here)
         card = (f'<div class="sc"><h2>Every {"feed" if n else "pump"} is a little message.</h2>{MSG}'
                 f"<p>Regular {'feeds tell' if n else 'pumps tell'} your body to keep making milk. That’s why they matter so much now.</p></div>")
-        t = (tip('Someone else can feed him, too.', 'If he has a bottle instead, pump around then to keep the message going.', 'Getting started with pumping', 'pumpdeck') if n else
+        t = (tip('Someone else can feed him.', 'If he has a bottle, pump around then to keep the message going.', 'Getting started with pumping', 'pumpdeck') if n else
              tip('Nights still count.', 'Pumping overnight helps protect your supply in these early weeks.', 'When can I drop the night pump?', 'nights'))
         help_ = call(('Pain all feed long' if n else 'Pumping hurts') + ', or a hot, painful breast with fever? Call your care team.')
     else:
@@ -211,9 +214,9 @@ def fdrop(fill, stroke, sw, h):
     return (f'<svg width="{w}" height="{h}" viewBox="0 0 40 50"><path d="M20 3C26 14 35 22 35 32a15 15 0 0 1-30 0C5 22 14 14 20 3z" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
             '<path d="M13 27c-1.6 1.6-2 4-1.2 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/></svg>')
 def fpink(stage, title, lead, here):
-    tabs = ''.join(f'<a class="{"on" if i == stage else ""}" data-tab="body:{i}"><span class="bx">{fdrop(f, "#8f3f66" if i == stage else s, 2 if i == stage else 1.4, h)}</span><small>{l}</small></a>'
+    tabs = ''.join(f'<a class="{"on" if i == stage else ""}" data-tab="milk:{i}"><span class="bx">{fdrop(f, "#8f3f66" if i == stage else s, 2 if i == stage else 1.4, h)}</span><small>{l}</small></a>'
                    for i, ((f, s, h), l) in enumerate(zip(F_DROPS, F_LABELS)))
-    tag = '<div class="ey"><span class="here">You are here</span></div>' if here else ''
+    tag = f'<div class="ey"><span class="here{"" if here else " off"}" data-here="{stage}">You are here</span></div>'
     return f'<div class="mk2 f3"><div class="dr4">{tabs}</div><div class="tx">{tag}<h3>{title}</h3><p>{lead}</p></div></div>'
 snow = '<svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>'
 heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>'
@@ -223,15 +226,15 @@ def note(t):
     return f'<p class="nt">{heart}<span>{t}</span></p>'
 LESS = (f'<div class="msg fx"><div><span class="ib">{dp(30)}</span>Milk stays in</div><svg viewBox="0 0 46 14"><path d="M2 7h40M36 2l6 5-6 5"/></svg>'
         f'<div><span class="ib">{dp(18)}</span>Body makes less</div></div>')
-LEAK = ('<div class="ph2"><figure><img src="../../assets/feeding_new/ms-cry.jpg" alt=""><figcaption>Hearing him cry</figcaption></figure>'
-        '<figure><img src="../../assets/feeding_new/ms-shower.jpg" alt=""><figcaption>A warm shower</figcaption></figure></div>')
+LEAK = ('<div class="ph2"><figure><img src="assets/feeding_new/ms-cry.jpg" alt=""><figcaption>Hearing him cry</figcaption></figure>'
+        '<figure><img src="assets/feeding_new/ms-shower.jpg" alt=""><figcaption>A warm shower</figcaption></figure></div>')
 HELP_F = 'A hot, painful breast, worsening pain, fever or chills? Call your doctor today.'
 
 def fpage(stage, here):
     if stage == 0:
         top = fpink(0, 'Surprise. Your milk came in.', 'Even if you never breastfeed, hormones after birth can tell your body to make milk.', here)
-        card = '<div class="sc"><h2>Hello, heavy boobs.</h2><div class="ph1"><img src="../../assets/feeding_new/ms-heavy.jpg" alt=""></div><p>That sudden fullness? It’s a mix of milk, extra blood flow and swelling.</p></div>'
-        t = ftip(snow, 'Let’s get you comfortable.', 'A supportive (not tight) bra and a cloth-wrapped cold pack can help a lot.')
+        card = '<div class="sc"><h2>Hello, heavy boobs.</h2><div class="ph1"><img src="assets/feeding_new/ms-heavy.jpg" alt=""></div><p>That sudden fullness? It’s a mix of milk, extra blood flow and swelling.</p></div>'
+        t = ftip(snow, 'Let’s get you comfortable.', 'A supportive bra (not tight) and a wrapped cold pack help a lot.')
         end = note('The good news? You shouldn’t feel this full for long.') + call(HELP_F)
     elif stage == 1:
         top = fpink(1, 'Your body gets the message.', 'Without nursing or pumping, your body learns it doesn’t need to keep making milk.', here)
@@ -243,9 +246,9 @@ def fpage(stage, here):
         top = fpink(2, 'Almost back to yourself.', 'Your breasts may feel softer and comfier, even if a drop of milk still shows up.', here)
         card = f'<div class="sc"><h2>Leaks can catch you by surprise.</h2>{LEAK}<p>Both can trigger a letdown, the reflex that releases milk, even if you never breastfed.</p></div>'
         t = ftip(heart, 'Breast pads save your shirts.', 'Wear them in your bra until leaking stops. It can take a few weeks.')
-        end = note('Your body’s been through a lot. Give it time.')
+        end = note('Your body’s done a lot. Give it time.')
     return (HEAD.replace('</head>', CSS + '</head>', 1) +
-            f'<body><section class="wph ms" id="M"><div class="k">A little about you</div><h1>Your body’s adjusting, too.</h1><p class="lead">Even if milk isn’t on your to-do list.</p>'
+            f'<body><section class="wph ms" id="M"><div class="k">A little about you</div><h1 class="fh">Your body’s adjusting, too.</h1><p class="lead">Even if milk isn’t on your to-do list.</p>'
             f'{top}{card}{t}{end}</section></body></html>')
 
 if __name__ == '__main__':

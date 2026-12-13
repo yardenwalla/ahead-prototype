@@ -1,7 +1,7 @@
 {
   "states": 312,
   "destinations": 804,
-  "checks": 8157,
+  "checks": 8156,
   "status": "passed",
   "limits": "Editorial review is documented separately; these checks verify observable recommendation contracts."
 }
