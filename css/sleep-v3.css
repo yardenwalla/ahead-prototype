@@ -686,15 +686,26 @@
 #main .sv3-yoursleep .z-ic{width:22px;height:22px;stroke:var(--fi);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #main .sv3-yoursleep .z-ic{width:19px;height:19px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #main .sv3-yoursleep .z-ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+#main .sv3-yoursleep .z-hu5{display:flex;align-items:center;gap:10px;background:#fcecdf;border-radius:22px;padding:14px 14px 14px 16px}
+#main .sv3-yoursleep .z-hu5>div{flex:1}
+#main .sv3-yoursleep .z-hu5 small{font-size:11px;font-weight:800;letter-spacing:.8px;color:#a3601f;white-space:nowrap}
+#main .sv3-yoursleep .z-hu5 b{display:block;font-size:19px;color:#25304a;margin:4px 0 2px}
+#main .sv3-yoursleep .z-hu5 span{font-size:13.5px;color:#5d6478}
+#main .sv3-yoursleep .z-hu5 img{width:74px;height:74px;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent);mask-image:radial-gradient(closest-side,#000 65%,transparent)}
 #main .sv3-yoursleep .z-ib{width:42px!important;height:42px;border-radius:13px;display:grid!important;place-items:center;margin:0!important;flex:none}
 #main .sv3-yoursleep .z-ib .z-ic{width:23px;height:23px;stroke:#5677a6}
 #main .sv3-yoursleep .z-sw2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3fb;border-radius:14px;padding:4px;margin-top:12px}
 #main .sv3-yoursleep .z-sw2 button{border:0;background:transparent;font:600 14.5px Figtree,system-ui,sans-serif;color:#5d6478;padding:9px 0;border-radius:11px;cursor:pointer}
 #main .sv3-yoursleep .z-sw2 button.z-on{background:#fff;color:#25304a;box-shadow:0 2px 8px rgba(50,70,120,.08)}
+#main .sv3-yoursleep .z-hu5 img{-webkit-mask-image:none;mask-image:none;width:56px;height:56px;object-fit:contain;flex:none}
+#main .sv3-yoursleep .z-hu5>div{min-width:0}
 #main .sv3-yoursleep .z-ib{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;margin:0}
 #main .sv3-yoursleep .z-ib .z-ic{width:22px;height:22px;stroke:#5677a6;stroke-width:1.7}
+#main .sv3-yoursleep .z-hu5 img{width:46px!important;height:46px!important}
 #main .sv3-yoursleep .z-ib{width:36px!important;height:36px!important;border-radius:50%!important}
 #main .sv3-yoursleep .z-ib .z-ic{width:19px!important;height:19px!important;stroke-width:1.8!important}
+#main .sv3-yoursleep .z-hu5 img{width:78px!important;height:78px!important}
+#main .sv3-yoursleep .z-hu5 b{font-size:18px!important;letter-spacing:-.2px}
 #main .sv3-yoursleep .z-ib{width:38px!important;height:38px!important;border-radius:50%!important}
 #main .sv3-yoursleep .z-ib .z-ic{width:19px!important;height:19px!important;stroke-width:1.8!important}
 #main .sv3-yoursleep .z-sg{padding:4px 0 6px}
@@ -728,10 +739,14 @@
 #main .sv3-yoursleep .z-sgw{background:#fff;border:1px solid #e3e8f2;border-radius:24px;padding:18px 16px 16px;margin-top:14px}
 #main .sv3-yoursleep .z-sgw>b{display:block;font-size:19px;color:#25304a}
 #main .sv3-yoursleep .z-sgw>p{margin:4px 0 0;font-size:15px;line-height:1.45;color:#5d6478}
-#main .sv3-yoursleep .z-ys{display:flex;gap:10px;align-items:flex-start;background:#fdf3d6;border-radius:18px;padding:14px 16px;margin-top:14px}
-#main .sv3-yoursleep .z-ys svg{width:20px;height:20px;fill:none;stroke:#9a6b12;stroke-width:1.8;flex:none;margin-top:1px}
-#main .sv3-yoursleep .z-ys p{margin:0;font-size:14.5px;line-height:1.42;color:#5b4a2a}
-#main .sv3-yoursleep .z-ys p b{color:#4a3a1c}
+#main .sv3-yoursleep .z-sgr{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+#main .sv3-yoursleep .z-sgr>div{flex:1}
+#main .sv3-yoursleep .z-sgr b{display:block;font-size:15.5px;color:#25304a}
+#main .sv3-yoursleep .z-sgr>div>span{display:block;font-size:14.5px;color:#64708a;line-height:1.4;margin-top:2px}
+#main .sv3-yoursleep .z-yhu{margin-top:14px}
+#main .sv3-yoursleep .z-yhu>div>span{display:block;line-height:1.4}
+#main .sv3-yoursleep .z-yhu img{width:56px!important;height:56px!important}
+#main .sv3-yoursleep .z-yh{border-radius:22px!important}
 #main .sv3-yoursleep .z-yh{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #c9d7ef;border-radius:20px;padding:14px 16px;margin-top:14px}
 #main .sv3-yoursleep .z-yh>div{flex:1}
 #main .sv3-yoursleep .z-yh b{display:block;font-size:15.5px;color:#25304a}
