@@ -604,10 +604,11 @@
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c) .x-t2warm h2{font-size:20px;line-height:1.22;letter-spacing:-.3px;color:#2f2430;margin:0 0 4px}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c) .x-t2foot2{font-size:14px;color:#5d5560;margin:12px 2px 0;line-height:1.4}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdfor .x-t2two{margin-top:12px}
-#main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdft{background:#fff;border-radius:16px;padding:14px 12px}
+#main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdft{background:#fff;border-radius:16px;padding:14px 10px}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f3e2ea;color:#8f2f5a;font-size:15px;font-weight:800;margin-bottom:10px}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdft small{display:block;font-size:13px;color:#7d6a72}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdft b{display:block;font-size:16.5px;font-weight:700;color:#2f2430;margin-top:1px}
+#main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdft .x-vdw{display:block;font-style:normal;font-size:13px;letter-spacing:-.1px;font-weight:600;color:#8f4a68;margin-top:2px}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c,.fv3-vdi3_f) .x-vdft .x-vds{display:block;font-size:13.5px;color:#6d6570;margin-top:4px;line-height:1.35}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c) .x-vbats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 #main :is(.fv3-vdi3_b,.fv3-vdi3_c) .x-vbat{background:#f8f2f4;border-radius:16px;padding:12px 6px 10px;text-align:center}

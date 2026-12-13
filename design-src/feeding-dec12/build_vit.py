@@ -23,13 +23,13 @@ SYRINGE = ('<svg class="vt" viewBox="0 0 60 70"><rect x="20" y="2" width="20" he
 def top(sub, keep):
     return ('<div class="t2hero vdtop"><div class="vdrow"><div class="vdtx"><small>For Leo</small><em>400 IU</em>'
             f'<b>{sub}</b></div><img class="vdph" src="{B}vd-hero.jpg"></div>'
-            '<div class="vdamt"><p>How much is 400 IU? Check your bottle.</p><div class="vdch"><div><b>1 drop</b><span>Some brands</span></div>'
+            '<div class="vdamt"><p>How much is 400 IU?</p><div class="vdch"><div><b>1 drop</b><span>Some brands</span></div>'
             '<div><b>½ or 1 mL</b><span>Other brands</span></div></div></div>'
             f'<p class="vdkeep">{keep}</p></div>')
 
-def ways(tiles, foot, title='Getting those drops in.', sub='Depending on the brand, there are a few ways to give them.'):
+def ways(tiles, foot, title='Getting those drops in.', sub='Depending on the brand, there are a few ways to give them.', extra=''):
     t = ''.join(f'<div class="vdway"><img src="{B}{img}"><b>{n}</b><span>{line}</span></div>' for img, n, line in tiles)
-    return card(title, f'<div class="t2two">{t}</div><p class="t2note">{foot}</p>', sub=sub)
+    return card(title, f'<div class="t2two">{t}</div>{extra}<p class="t2note">{foot}</p>', sub=sub)
 
 NIPPLE = ('vd-nipple.jpg', 'On your nipple', 'For drops made for this, right before he latches.')
 MILK = ('vd-milk.jpg', 'In a little milk', 'About 1 oz in its own bottle, before his feed.')
@@ -43,18 +43,18 @@ I.update({'pin': '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/>
 def trick(tiles, title='One less thing to remember.'):
     t = ''.join(f'<div><span class="ib" style="background:{TINT[n]}"><svg viewBox="0 0 24 24">{I[k]}</svg></span><b>{a}</b><span>{b}</span></div>' for n, k, a, b in tiles)
     return f'<div class="tr"><small>A LITTLE TRICK</small><h2>{title}</h2><div class="tg">{t}</div></div>'
-TRICK_D = trick([(3, 'pin', 'Same spot', 'Where you feed him.'), (2, 'sun', 'Same time', 'His first morning feed.'), (1, 'redo', 'Missed one?', 'No need to double.')])
-TRICK_I = trick([(2, 'sun', 'Vitamin D', 'At his first morning feed.'), (3, 'cal', 'Iron', 'As directed.'), (1, 'redo', 'Missed one?', 'No need to double.')])
+TRICK_D = trick([(3, 'pin', 'Same spot', 'Where you feed him.'), (2, 'sun', 'Same time', 'His first morning feed.'), (1, 'redo', 'Missed one?', 'No need to double up.')])
+TRICK_I = trick([(2, 'sun', 'Vitamin D', 'With his first morning feed.'), (3, 'cal', 'Iron', 'When his doctor says.'), (1, 'redo', 'Missed one?', 'No need to double up.')], 'Make it part of your day.')
 
 def vitd(kind):  # n: nursing, p: breast milk by bottle, f: formula
     if kind == 'f':
-        lead, sub = 'Formula has some vitamin D, but not enough until he drinks about 32 oz a day.', 'Every day, until he drinks 32 oz a day.'
+        lead, sub = 'Formula has some vitamin D, but not enough until he drinks about 32 oz a day.', 'Every day, for now.'
         tiles = [CHEEK, FORM]
     else:
         lead, sub = 'Your milk has almost everything he needs. Vitamin D just needs a little help.', 'Every day, starting now.'
         tiles = [CHEEK, MILK]
     return (head('Tiny drops, big job.', lead)
-            + top(sub, 'Helps his bones grow strong. Keep it up until his first birthday.')
+            + top(sub, 'Once he’s regularly drinking 32 oz of formula a day, his formula has it covered.' if kind == 'f' else 'Helps his bones grow strong. Keep it up through his first birthday.')
             + ways(tiles, 'Follow the directions on your bottle.')
             + TRICK_D)
 
@@ -66,29 +66,30 @@ def battery(level, label):
 ARROW = ''
 
 def foryou(rows):
-    t = ''.join(f'<div class="vdft"><span class="vdl">{l}</span><small>{k}</small><b>{t}</b><span class="vds">{x}</span></div>' for l, k, t, x in rows)
+    t = ''.join(f'<div class="vdft"><span class="vdl">{l}</span><small>{k}</small><b>{t}</b><em class="vdw">{w}</em><span class="vds">{x}</span></div>' for l, k, t, w, x in rows)
     return f'<div class="t2hero vdfor"><p class="vdk">For Leo</p><div class="t2two">{t}</div></div>'
 
 def vdi(kind):  # b: breast milk, c: breast milk + formula, f: formula
-    D = ('D', 'Vitamin D', '400 IU daily', 'Through his first birthday.' if kind == 'b' else 'Until he drinks 32 oz a day.')
+    D = ('D', 'Vitamin D', '400 IU daily', 'For strong bones.', 'Through his first birthday.' if kind == 'b' else 'Until he drinks 32 oz a day.')
     if kind == 'f':
         lead = 'His formula already covers iron. Vitamin D drops fill the one gap.'
-        Fe = ('Fe', 'Iron', 'Covered', 'Iron-fortified formula has plenty.')
+        Fe = ('Fe', 'Iron', 'Covered', 'For his growing brain.', 'Iron-fortified formula has plenty.')
     elif kind == 'c':
         lead = 'Around four months, it’s time to ask about a little iron, too.'
-        Fe = ('Fe', 'Iron', 'Ask about drops', 'If most feeds are breast milk.')
+        Fe = ('Fe', 'Iron', 'Ask about drops', 'For his growing brain.', 'If most feeds are breast milk.')
     else:
         lead = 'Remember those vitamin D drops? Around four months, it’s time to ask about a little iron, too.'
-        Fe = ('Fe', 'Iron', 'Ask about drops', 'His dose depends on his weight.')
-    why = ('<div class="t2card"><h2>Why iron all of a sudden?</h2><p class="t2sub">He was born with a little iron saved up. As he grows, it runs low.</p><div class="vbats">'
+        Fe = ('Fe', 'Iron', 'Ask about drops', 'For his growing brain.', 'His dose depends on his weight.')
+    why = ('<div class="t2card"><h2>Why iron all of a sudden?</h2><p class="t2sub">He was born with a little iron saved up for later. All that growing is starting to use it up.</p><div class="vbats">'
            + battery(1, 'At birth') + battery(.55, '2 months') + battery(.15, '4–6 months') + '</div>'
-           '<div class="t2rows t2gap"><div class="t2r">' + ico('heart', TINT[3]) + '<div><b>Eventually, food takes over.</b><span>With enough iron-rich foods, he can stop the drops.</span></div></div></div></div>')
+           '<div class="t2rows t2gap"><div class="t2r">' + ico('heart', TINT[3]) + '<div><b>Eventually, food takes over.</b><span>Once he’s eating enough iron-rich foods, ask his pediatrician when to stop.</span></div></div></div></div>')
     body = head('A little extra for all that growing.', lead, 'Vitamin D & iron') + foryou([D, Fe])
     if kind != 'f':
         body += why
         body += ('<div class="t2warm"><small>A little heads up</small><h2>His poop might look darker.</h2>'
-                 '<p class="t2foot2">Iron can do that, or make poop harder. Uncomfortable? Ask his pediatrician.</p></div>')
-        body += ways([CHEEK, MILK], 'Use each bottle’s own dropper. Ask your pharmacist before mixing iron into milk.')
+                 '<p class="t2foot2">Iron can make his poop darker or firmer.</p></div>')
+        body += ways([CHEEK, MILK], 'Use each bottle’s own dropper.', extra='<div class="t2rows t2gap"><div class="t2r">' + ico('drop', TINT[2])
+                     + '<div><b>Iron can be a tougher sell.</b><span>It absorbs best between feeds. If he refuses, a little milk works too.</span></div></div></div>')
         body += TRICK_I
         body += '<p class="vdnote">Born early? Follow his care team’s iron plan. Keep all supplements out of reach.</p>'
     else:
@@ -110,10 +111,10 @@ CSS3 = CSS2.replace('</style>', '''
 .vdway b{display:block;font-size:15.5px;color:#2f2430}.vdway span{display:block;font-size:14px;color:#6d6570;margin-top:2px;line-height:1.4}
 .vdtrick{display:block}.vdtr{display:flex;gap:12px;align-items:center}.vdtr b{display:block;font-size:15.5px;color:#2f2430}.vdtr span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
 .vdforgot{margin-top:12px;padding-top:12px;border-top:1px solid rgba(154,116,51,.2)}.vdforgot b{display:block;font-size:15px;color:#2f2430}.vdforgot span{display:block;font-size:14px;color:#5d5560;margin-top:2px;line-height:1.4}
-.vdfor .t2two{margin-top:12px}.vdft{background:#fff;border-radius:16px;padding:14px 12px}
+.vdfor .t2two{margin-top:12px}.vdft{background:#fff;border-radius:16px;padding:14px 10px}
 .vdl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f3e2ea;color:#8f2f5a;font-size:15px;font-weight:800;margin-bottom:10px}
 .vdft small{display:block;font-size:13px;color:#7d6a72}.vdft b{display:block;font-size:16.5px;font-weight:700;color:#2f2430;margin-top:1px}
-.vdft .vds{display:block;font-size:13.5px;color:#6d6570;margin-top:4px;line-height:1.35}
+.vdft .vdw{display:block;font-style:normal;font-size:13px;letter-spacing:-.1px;font-weight:600;color:#8f4a68;margin-top:2px}.vdft .vds{display:block;font-size:13.5px;color:#6d6570;margin-top:4px;line-height:1.35}
 .vbats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .vbat{background:#f8f2f4;border-radius:16px;padding:12px 6px 10px;text-align:center}.vbat svg{width:30px;height:46px;display:block;margin:0 auto 8px}
 .vbat b{display:block;font-size:14px;font-weight:700;color:#2f2430}
