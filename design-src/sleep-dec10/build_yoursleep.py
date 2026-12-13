@@ -42,6 +42,13 @@ css = """<style>
 .sgr>div{flex:1}.sgr b{display:block;font-size:15.5px;color:#25304a}.sgr>div>span{display:block;font-size:14.5px;color:#64708a;line-height:1.4;margin-top:2px}
 .yhu{margin-top:14px}.yhu>div>span{display:block;line-height:1.4}.yhu img{width:56px!important;height:56px!important}
 .yh{border-radius:22px!important}
+.ynu{display:flex;gap:12px;align-items:flex-start;border-top:1px solid rgba(61,90,134,.14);margin:14px 2px 0;padding-top:14px}
+.ynu .ic{width:20px;height:20px;stroke:#5677a6;flex:none;margin-top:2px}
+.ynu b{display:block;font-size:16px;color:#25304a}.ynu>div>span{display:block;font-size:14.5px;color:#5d6478;line-height:1.4;margin-top:2px}
+.yjh{font-size:20px;font-weight:700;color:#25304a;margin:24px 0 4px}
+.yjr{display:flex;gap:14px;align-items:center;margin-top:12px}
+.yjr img{width:92px;height:92px;border-radius:18px;object-fit:cover;flex:none}
+.yjr>div{flex:1}.yjr b{display:block;font-size:16px;color:#25304a}.yjr>div>span{display:block;font-size:14.5px;color:#64708a;line-height:1.4;margin-top:2px}
 .ys{display:flex;gap:10px;align-items:flex-start;background:#fdf3d6;border-radius:18px;padding:14px 16px;margin-top:14px}
 .ys svg{width:20px;height:20px;fill:none;stroke:#9a6b12;stroke-width:1.8;flex:none;margin-top:1px}
 .ys p{margin:0;font-size:14.5px;line-height:1.42;color:#5b4a2a}.ys p b{color:#4a3a1c}
@@ -70,11 +77,12 @@ body = (
  '<div class="sgc"><b>Two ways to share the night.</b>'
  '<div class="sw2 sgs"><button class="on" data-k="turns" onclick="ytx(this.dataset.k)">Take turns</button><button data-k="team" onclick="ytx(this.dataset.k)">Team up</button></div>'
  + turns + team +
- '<div class="sgcap"><b id="ytb">Fewer wake-ups for each of you.</b><span id="yts">Split the night, or let the night owl take the evening and the early bird {}</span></div></div>'.format(nw('the morning.'))
- + '<div class="sgw"><b>Your nights, your way.</b>'
- + f'<div class="sgr" data-only="nurse"><span class="ib" style="background:#f3eafa">{svg(DROP)}</span><div><b>Breastfeeding?</b><span>You may still nurse, but someone else can handle {nw("the rest.")}</span></div></div>'
- + f'<div class="sgr"><span class="ib" style="background:#e5f1f4">{svg(SOLO)}</span><div><b>Just you at night?</b><span>Even an hour of help during the day lets you catch up {nw("on sleep.")}</span></div></div></div>'
- + f'<div class="hu5 yhu"><div><small>A LITTLE HEADS UP</small><b>Can’t keep your eyes open?</b><span>Lay him on his back in his bassinet. Sofas and armchairs {nw("aren’t safe.")}</span></div><img src="{S}hu-crib.svg"></div>'
+ '<div class="sgcap"><b id="ytb">Fewer wake-ups for each of you.</b><span id="yts">Split the night, or let the night owl take the evening and the early bird {}</span></div>'.format(nw('the morning.'))
+ + f'<div class="ynu" data-only="nurse">{svg(DROP)}<div><b>But what if I’m nursing?</b><span>Wake to feed him. Let your partner handle everything else during {nw("their shift.")}</span></div></div></div>'
+ + f'<div class="yjh">Sleep doesn’t have to {nw("happen at night.")}</div>'
+ + f'<div class="yjr"><img src="{S}yt-visit.jpg"><div><b>Someone coming over?</b><span>Let them hold him while you nap. You don’t need to {nw("entertain them.")}</span></div></div>'
+ + f'<div class="yjr"><img src="{S}yt-nap.jpg"><div><b>Just the two of you?</b><span>Pick one of his naps to lie down yourself. The other naps can still be yours {nw("to enjoy.")}</span></div></div>'
+ + f'<div class="hu5 yhu"><div><small>A LITTLE HEADS UP</small><b>Can’t keep your eyes open?</b><span>Lay him on his back in his bassinet. Avoid dozing off with him on a sofa {nw("or armchair.")}</span></div></div>'
  + f'<div class="yh"><span class="ib" style="background:#e6edfb">{svg(PHONE)}</span><div><b>When to get help</b><span>Feeling low for more than 2 weeks? Call or text <span style="white-space:nowrap">1-833-852-6262</span>. In a crisis, call or {nw("text 988.")}</span></div></div>'
  '</section></div>'
  '<script>const YT={"turns":["Fewer wake-ups for each of you.","Split the night, or let the night owl take the evening and the early bird the morning."],'
