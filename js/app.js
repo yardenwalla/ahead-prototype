@@ -1683,11 +1683,11 @@ return `<div class="parent-guide feeding-focus" data-overview="Feeding"><div cla
 function displayTopic(t){return t==='Daily rhythm'?'Play & everyday activities':t}
 const YEAR_STORIES={
 Development:[
- {lo:0,hi:2,m:2,label:'By 2 months',title:'Faces, sounds and first strength',body:'Smiles back, makes sounds, watches movement and lifts the head during tummy time.'},
- {lo:3,hi:4,m:4,label:'By 4 months',title:'More back-and-forth',body:'Chuckles, coos back, studies hands and holds the head steady.'},
- {lo:5,hi:6,m:6,label:'By 6 months',title:'Reaching, laughing and rolling',body:'Laughs, takes turns with sounds, reaches for toys and rolls from tummy to back.'},
- {lo:7,hi:9,m:9,label:'By 9 months',title:'Sitting and finding things',body:'Responds to their name, repeats babbles, looks for dropped things and sits without support.'},
- {lo:10,hi:12,m:12,label:'By 12 months',title:'Gestures and new ways to move',body:'Plays shared games, waves, puts objects in containers and pulls up to stand.'}
+ {lo:0,hi:1,m:2,label:'By 2 months',title:'Faces, sounds and first strength',body:'Smiles back, makes sounds, watches movement and lifts the head during tummy time.'},
+ {lo:2,hi:3,m:4,label:'By 4 months',title:'More back-and-forth',body:'Chuckles, coos back, studies hands and holds the head steady.'},
+ {lo:4,hi:5,m:6,label:'By 6 months',title:'Reaching, laughing and rolling',body:'Laughs, takes turns with sounds, reaches for toys and rolls from tummy to back.'},
+ {lo:6,hi:8,m:9,label:'By 9 months',title:'Sitting and finding things',body:'Responds to their name, repeats babbles, looks for dropped things and sits without support.'},
+ {lo:9,hi:12,m:12,label:'By 12 months',title:'Gestures and new ways to move',body:'Plays shared games, waves, puts objects in containers and pulls up to stand.'}
 ],
 Feeding:[
  {lo:0,hi:3,m:0,label:'Newborn–3 months',title:'Getting milk feeds established',body:'Learn hunger and fullness cues, and find support if feeding is difficult.'},
@@ -2118,11 +2118,11 @@ function submitJourneySkill(e,key){e.preventDefault();if(saveJourneySkill(key,{d
 
 // Stage guides describe emerging abilities; records describe only what a parent explicitly noticed.
 const DEV_STAGES={
-2:{rail:'0–2 mo',title:'First looks and smiles',body:'Watching your face, calming at your voice and, around 6–8 weeks, smiling back.',summaries:{Social:'Settling with you, watching your face and early smiles.',Talking:'Sounds beyond crying and responses to sound.',Thinking:'Watching you move and looking at a toy.',Movement:'Early head lifting, active arms and legs, and opening hands.'}},
-4:{rail:'3–4 mo',title:'More back-and-forth',body:'Play starts to feel like a conversation: smiles, little sounds back and swiping at toys.',summaries:{Social:'Smiles, chuckles and ways of getting your attention.',Talking:'Coos, answering sounds and turning toward your voice.',Thinking:'Discovering hands and anticipating a milk feed.',Movement:'A steadier head, swiping at toys and pushing onto elbows.'}},
-6:{rail:'5–6 mo',title:'Reaching, laughing and rolling',body:'Reaching for everything, laughing out loud and taking turns making sounds. Rolling often shows up too.',summaries:{Social:'Knowing familiar people, loving the mirror and laughing out loud.',Talking:'Sound exchanges, raspberries and squeals.',Thinking:'Reaching, mouthing and showing when a feed is done.',Movement:'Tummy-to-back rolls, straight-arm pushes and supported sitting.'}},
-9:{rail:'7–9 mo',title:'Sitting up and finding things',body:'Sitting frees both hands. Expect babbling, looking for dropped toys and protest when you leave.',summaries:{Social:'Recognizing people, responding to their name and peekaboo.',Talking:'Repeated babbles and raising arms to be picked up.',Thinking:'Looking for dropped things and bringing objects together.',Movement:'Getting into sitting, moving toys between hands and finger raking.'}},
-12:{rail:'10–12 mo',title:'Waving, copying and pulling up',body:'Waving, joining in familiar games and pulling up to stand.',summaries:{Social:'Joining a familiar game with you.',Talking:'Waving, names for parents and responding to “no.”',Thinking:'Putting things in and looking for something hidden.',Movement:'Pulling up, supported steps, cup use and a thumb-and-finger grasp.'}}
+2:{rail:'Newborn',title:'Getting stronger',body:'Watching your face, calming at your voice and, around 6–8 weeks, smiling back.',summaries:{Social:'Settling with you, watching your face and early smiles.',Talking:'Sounds beyond crying and responses to sound.',Thinking:'Watching you move and looking at a toy.',Movement:'Early head lifting, active arms and legs, and opening hands.'}},
+4:{rail:'2–3 mo',title:'Starting to play',body:'Play starts to feel like a conversation: smiles, little sounds back and swiping at toys.',summaries:{Social:'Smiles, chuckles and ways of getting your attention.',Talking:'Coos, answering sounds and turning toward your voice.',Thinking:'Discovering hands and anticipating a milk feed.',Movement:'A steadier head, swiping at toys and pushing onto elbows.'}},
+6:{rail:'4–5 mo',title:'Finding balance',body:'Reaching for everything, laughing out loud and taking turns making sounds. Rolling often shows up too.',summaries:{Social:'Knowing familiar people, loving the mirror and laughing out loud.',Talking:'Sound exchanges, raspberries and squeals.',Thinking:'Reaching, mouthing and showing when a feed is done.',Movement:'Tummy-to-back rolls, straight-arm pushes and supported sitting.'}},
+9:{rail:'6–8 mo',title:'Exploring the world',body:'Sitting frees both hands. Expect babbling, looking for dropped toys and protest when you leave.',summaries:{Social:'Recognizing people, responding to their name and peekaboo.',Talking:'Repeated babbles and raising arms to be picked up.',Thinking:'Looking for dropped things and bringing objects together.',Movement:'Getting into sitting, moving toys between hands and finger raking.'}},
+12:{rail:'9–11 mo',title:'Getting up and around',body:'Waving, joining in familiar games and pulling up to stand.',summaries:{Social:'Joining a familiar game with you.',Talking:'Waving, names for parents and responding to “no.”',Thinking:'Putting things in and looking for something hidden.',Movement:'Pulling up, supported steps, cup use and a thumb-and-finger grasp.'}}
 };
 const DEV_DOMAINS={Social:{title:'Social',icon:'health'},Talking:{title:'Talking',icon:'rhythm'},Thinking:{title:'Thinking',icon:'spark'},Movement:{title:'Movement',icon:'dev'}};
 const DEV_EXAMPLES={
@@ -2186,7 +2186,7 @@ const DEV_EXAMPLES={
 'Drinks from an open cup you hold':'Baby sips from an open cup while you hold it.',
 'Picks up small things with thumb and finger':'At meals, baby picks up a small piece of food between thumb and finger.'
 };
-function devRef(age=developmentMonth()){return age<=2?2:age<=4?4:age<=6?6:age<=9?9:12;}
+function devRef(age=developmentMonth()){return age<2?2:age<4?4:age<6?6:age<9?9:12;}
 function devSource(ref){return 'https://www.cdc.gov/act-early/milestones-in-action/'+(ref===12?'1-year':ref+'-months')+'.html';}
 function devClinicalSourceLinks(ref){return (ref===6?'<a href="https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx" target="_blank" rel="noopener">AAP · Rolling and sitting ↗</a>':'')+(profile.early&&profile.due?'<a href="https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx" target="_blank" rel="noopener">AAP · Adjusted age ↗</a>':'');}
 function devStageRail(ref){const relevant=devRef(developmentMonth(actualMonth()));return `<nav class="journey-stage-rail development-stage-rail" aria-label="Development stage guides">${Object.entries(DEV_STAGES).map(([age,stage])=>`<button class="journey-stage ${Number(age)===ref?'is-current':''} ${Number(age)===relevant?'is-relevant':''}" ${Number(age)===relevant?'data-relevant="true"':''} aria-label="By ${age} months${Number(age)===relevant?', your current guide':''}" onclick="openPage('development-stage:${age}')" ${Number(age)===ref?'aria-current="step"':''}>${timelineMarker('Development',Number(age)===ref)}<span>${age} mo</span></button>`).join('')}</nav>`;}
