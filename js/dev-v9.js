@@ -102,7 +102,7 @@
       next: ['9–11 months', 'Pulling {r} up.', 'Everything at {p} height is fair game.']
     },
     12: {
-      kick: 'Getting up and around · 9–11 months', title: ['Look who’s getting', 'up in the world.'],
+      kick: 'Getting up and around · 9–11 months', title: ['Look who’s getting up in the world.'],
       lead: 'Pulling up turns into cruising, and those first steps may be getting close.',
       states: [
         { tab: 'Pulling to stand', img: D + 'walk-pull.jpg', pos: '50% 0%', alt: 'A baby pulling up on the sofa', b: 'Using the couch or a table.', s: 'Getting back down takes a little longer to learn.', l: ['How standing develops', area(12, 'Movement')] },
@@ -136,6 +136,36 @@
     return w < 1 ? 'a newborn' : w === 1 ? '1 week' : w + ' weeks';
   };
 
+
+  /* ---------- One line each (Dec 14, Yarden): never wrap a title, caption or tip. ----------
+     A line that's a little too long gets slightly smaller type (never below 12px), the same size for
+     every line of its kind in the same card, so the copy stays as written. Only a line too long even
+     at 12px goes onto a second line. */
+  const FIT = [['.x-ph3 figcaption b', '.x-ph3'], ['.x-ph3 figcaption span', '.x-ph3'], ['.dv-row > div > b', '.x-c5'], ['.dv-row > div > span', '.x-c5'],
+    ['.x-pr:not(.dv-row) > div > b'], ['.x-pr:not(.dv-row) > div > span'], ['.x-hd5 b'], ['.x-hd5 small'], ['.dv-nzr b', '.dv-nzr'], ['.dv-nzr span', '.dv-nzr'],
+    ['.x-an6 b'], ['.x-an6 > span'], ['.x-nx5 b'], ['.x-nx5 span'], ['.dv-signs b', '.dv-signs'], ['.dv-signs span', '.dv-signs'], ['.dv-sw > div', '.dv-sw']];
+  window.dvFit = function () {
+    const root = document.querySelector('#main .dvp'); if (!root) return;
+    FIT.forEach(([sel, grp]) => {
+      const groups = new Map();
+      root.querySelectorAll(sel).forEach(el => {
+        if (!el.offsetParent) return;
+        el.style.fontSize = ''; el.style.whiteSpace = 'nowrap'; el.style.display = el.matches('.dv-sw > div') ? '' : 'block';
+        const base = parseFloat(getComputedStyle(el).fontSize); let size = base;
+        while (el.scrollWidth > el.clientWidth + 1 && size > 12) { size -= 0.5; el.style.fontSize = size + 'px'; }
+        const fits = el.scrollWidth <= el.clientWidth + 1;
+        if (!fits) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
+        const key = grp ? el.closest(grp) : el;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push([el, fits ? size : null]);
+      });
+      groups.forEach(list => { const sizes = list.map(x => x[1]).filter(x => x != null); if (!sizes.length) return; const m = Math.min(...sizes);
+        list.forEach(([el, sz]) => { if (sz != null) el.style.fontSize = m + 'px'; }); });
+    });
+  };
+  const fitSoon = () => requestAnimationFrame(() => { dvFit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(dvFit); });
+  addEventListener('resize', () => { if (document.querySelector('#main .dvp')) dvFit(); });
+
   /* ---------- Hero toggles ---------- */
   window.dvHeroSet = function (btn, i) {
     const hero = btn.closest('.x-tp6'), ref = Number(hero.dataset.ref), st = STAGES[ref];
@@ -145,6 +175,7 @@
       hero.querySelectorAll('.dv-stats > div').forEach((el, j) => { el.querySelector('b').textContent = d.st[j][0]; el.querySelector('span').textContent = d.st[j][1]; });
       hero.querySelector('.dv-trk').innerHTML = track(d);
       hero.querySelector('.dv-an b').textContent = d.b;
+      dvFit();
       return;
     }
     const s = st.states[i], img = hero.querySelector('.dv-heroph img');
@@ -152,6 +183,7 @@
     hero.querySelector('.dv-an b').innerHTML = F(s.b);
     hero.querySelector('.dv-an > span').innerHTML = F(s.s);
     const a = hero.querySelector('.dv-an a'); a.setAttribute('onclick', go(s.l[1])); a.querySelector('i').innerHTML = F(s.l[0]);
+    dvFit();
   };
   const track = d => { let x = 0; const W = v => v / 30 * 100;
     return (d.band ? `<em style="left:${W(d.band[0])}%;width:${W(d.band[1] - d.band[0])}%"></em>` : '')
@@ -223,6 +255,7 @@
       : `<button class="dv-reset x-nx5" onclick="openPage('development-stage:${nextRef}')"><div><small>${F('Next · ' + nx[0])}${soon ? `<i class="dv-soon">${F('Starting soon')}</i>` : ''}</small><b>${T(nx[1])}</b><span>${T(nx[2])}</span></div>${chev}</button>`;
     const foot = `<p class="x-nf5">${T('Every baby develops at their own pace. If {s’s} missing milestones for {p} age, {lose|loses} a skill or something concerns you, talk to {p} pediatrician.')}</p>`;
 
+    fitSoon();
     const body = `<div class="fv3 dvp">${hero}${strip}${moment}${firsts}${signs}${ways}${nextCard}${foot}</div>`;
     return `<div class="quiet-category hub-page" data-overview="Development" style="${yearTheme('Development')}" data-development-guide="${ref}">${monthlyPageHeader('Development')}${pills}${ahead}${ageNote}${body}</div>`;
   };
