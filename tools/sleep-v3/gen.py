@@ -27,7 +27,7 @@ fg = importlib.util.module_from_spec(spec); spec.loader.exec_module(fg)
 css_rules, keyframes, agree, PRON = fg.css_rules, fg.keyframes, fg.agree, fg.PRON
 
 PFX, IPFX = 'z-', 'sz-'
-PAGES = ['nb', 'ln', 'sm', 'tn', 'tw', 'signs', 'yoursleep']   # stage pages, then the new-style subpages
+PAGES = ['nb', 'ln', 'sm', 'tn', 'tw', 'signs', 'yoursleep', 'safe']   # stage pages, then the new-style subpages
 
 # Every tappable row, by the words it starts with (Leo/he wording, before personalizing) -> chg:Sleep route.
 # "stage:N" opens another Sleep stage. Audit: claude/sleep-merge-links-dec12.md.
@@ -54,6 +54,7 @@ LINKS = {
            ('Don’t go!', 'Sleep:d:goodbye'), ('Lowering his crib mattress', 'Sleep:d:mattress')],
     'signs': [],
     'yoursleep': [],
+    'safe': [('How to swaddle safely', 'Sleep:d:swaddle'), ('As he grows', 'Sleep:d:safegrow')],
 }
 # Links whose words change with a switch (element id in the page).
 DYNAMIC = {'nb': ['nbl'], 'ln': ['dnl'], 'sm': ['sul'], 'tn': ['npl'], 'tw': ['twl']}
@@ -216,7 +217,8 @@ def main():
             '#main .sv3 h1,#main .sv3 h2,#main .sv3 h3,#main .sv3 b{font-weight:700}#main .sv3 img{max-width:none}#main .sv3 a{text-decoration:none}',
             '#main :where(.sv3) svg{width:auto;height:auto}',
             '#main .sv3 button{text-align:center}',
-            '#main .sv3:not(.is-nurse) [data-only=nurse]{display:none}',   # shown only to families who nurse   # the app left-aligns buttons; switch labels sit in the middle
+            '#main .sv3:not(.is-nurse) [data-only=nurse]{display:none}',
+            '#main .sv3:not(.is-young) [data-only=young],#main .sv3.is-young [data-only=older]{display:none}',   # swaddling vs moving, by Sleep stage   # shown only to families who nurse   # the app left-aligns buttons; switch labels sit in the middle
             '#main .sv3 [data-go],#main .sv3 [data-link]{cursor:pointer}',
             '#main .sv3 [data-go]:focus-visible,#main .sv3 [data-link]:focus-visible{outline:2px solid #3d5a86;outline-offset:2px}']
     out_css = head + css + [f'@keyframes {n}{{{b}}}' for n, b in kfs.items()] + ['@media (prefers-reduced-motion:reduce){#main .sv3 *{animation:none!important;transition:none!important}}']

@@ -24,14 +24,19 @@
     sub(p) {
       const tpl = (window.SV3_TPL || {})[p]; if (!tpl) return null;
       setTimeout(() => { if (document.querySelector('#main .sv3-' + p) && window.SV3_INIT[p]) { try { window.SZ[p] = window.SV3_INIT[p](); } catch (e) { console.error('sleep-v3', p, e); } } }, 0);
-      const html = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<');
-      return `<div class="quiet-category hub-page hub-detail sv3-page" data-overview="Sleep" style="${typeof yearTheme === 'function' ? yearTheme('Sleep') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Sleep') : ''}<div class="sv3 sv3-${p}${nurses() ? ' is-nurse' : ''}">${html}</div></div>`;
+      const y = young();
+      // Section targets other guides link to (Safety → rolling, crib height): only the version this baby sees gets the id.
+      const html = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<')
+        .replace(/data-anchor-([yo])=\\?"([^"\\]+)\\?"/g, (m, k, id) => ((k === 'y') === y ? `id="${id}"` : ''));
+      return `<div class="quiet-category hub-page hub-detail sv3-page" data-overview="Sleep" style="${typeof yearTheme === 'function' ? yearTheme('Sleep') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Sleep') : ''}<div class="sv3 sv3-${p}${nurses() ? ' is-nurse' : ''}${y ? ' is-young' : ''}">${html}</div></div>`;
     }
   };
   // Families who nurse (breast milk at the breast, or both) see the parts marked data-only="nurse".
   function nurses() { try { return /breast|nurs|both/i.test((JSON.parse(localStorage.getItem('ahead-v2-profile') || '{}').feed) || ''); } catch (e) { return false; } }
+  // Newborn and Longer nights: swaddling still applies. From Sleep matures on, the moving version shows.
+  function young() { try { return (window.chgComputedIndex ? window.chgComputedIndex('Sleep') : 0) <= 1; } catch (e) { return true; } }
   // Older Sleep routes that now have a new-style page.
-  const SUBS = { 'd:steps0': 'signs', 'd:yoursleep': 'yoursleep' };
+  const SUBS = { 'd:steps0': 'signs', 'd:yoursleep': 'yoursleep', 'safe': 'safe' };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
     const m = String(r).match(/^chg:Sleep:(.+)$/), sub = m && SUBS[m[1]];
