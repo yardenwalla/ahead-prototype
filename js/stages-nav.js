@@ -23,7 +23,7 @@
     Sleep: ['Short sleeps around the clock, waking to feed', 'Days and nights sort out, and one sleep stretches longer', 'Sleep cycles mature, and night wakings come back for a while', 'Naps settle into three a day, with a regular bedtime', 'A morning and an afternoon nap, and longer nights'],
     Feeding: ['Lots of feeds, day and night, while Maya learns to eat', 'Feeds get quicker and further apart', 'Milk is still everything, and the signs for solids show up', 'First tastes, textures and lots of mess', 'Three meals a day, and milk still matters'],
     Safety: ['Car seat, crib and changing spot, set up once', 'Swaddle off, and small things off the floor', 'Gates, locks and covers before Maya moves', 'Furniture anchored, and water and the stove out of reach'],
-    Development: ['First looks and smiles', 'Smiles, little sounds and swiping at toys', 'Reaching, laughing and rolling', 'Sitting up, babbling and finding things', 'Waving, copying and pulling up'],
+    Development: ['Head lifts, first smiles and little sounds', 'Chats, swiping at toys and that first chuckle', 'Rolling, reaching and early sitting', 'Sitting on their own, babbling and moving around', 'Pulling up, cruising and first words'],
     'Daily rhythm': ['The cord, diapers and first sponge baths', 'Tub baths start, and care settles into a rhythm', 'Drool, teething and more fun at bath time', 'Brushing starts with the first tooth'],
     Health: ['Feeding, weight and a jaundice check', 'Growth, feeding and how you’re doing', 'The first main round of vaccines', 'Movement, feeding and sleep questions, and vaccines', 'First foods and teeth, and vaccines', 'A short development questionnaire', 'Anemia and lead checks, milk and cups, and vaccines']
   };
@@ -70,7 +70,7 @@
     baseRender.apply(this, arguments);
     if (!last || !m) return;
     const { cat, items } = last;
-    if (cat === 'Childcare') return;   // Childcare shows its own stage pills (Nov 20)
+    if (cat === 'Childcare' || cat === 'Development') return;   // Childcare (Nov 20) and Development (Dec 14) show their own stage pills and "Looking ahead" line
     const pg = m.querySelector('.hub-page') || m;
     const kids = [...pg.children].filter(e => !e.matches('.monthly-page-header, .hub-preview, nav, .hub-agebasis'));
     const hero = kids.find(e => e.matches('.hub-hero, .dev-hero, header')) || kids[0];   // the top card (skip the born-early age switch)
