@@ -41,10 +41,10 @@
       photo: [D + 'play-chest-chat.jpg', '50% 30%', 'A dad lying back with his newborn on his chest, face to face'],
       tummy: {
         start: { tab: 'Start small', st: [['3–5 min', 'each time'], ['2–3 times', 'a day']], b: 'Little and often is the way to go.', bl: [4, 3, 4] },
-        build: { tab: 'By 7 weeks', st: [['15–30 min', 'a day, in total'], ['Bit by bit', 'short bursts count']], b: 'No need to do it all at once.', bl: [3, 4, 2, 5, 3, 4, 3], band: [15, 30] },
+        build: { tab: 'By 7 weeks', st: [['15–30 min', 'a day, in total'], ['3–5 min', 'still fine each time']], b: 'No need to do it all at once.', bl: [3, 4, 2, 5, 3, 4, 3], band: [15, 30] },
         s: 'When {s’s} awake and you’re right there with {o}.', l: ['Making tummy time easier', 'chg:Development:d:idea:2:tummy-picture']
       },
-      card: ['When do you fit it in?', 'A minute here, a minute there.'],
+      card: ['When do you fit it in?', 'Moments that are already part of your day.'],
       tiles: [['assets/feeding/hold-laidback2.jpg', 'On your chest', 'Face to face'], [D + 'play-change-chat.jpg', 'After a change', 'On the mat'], ['assets/feeding/burp-tummy.jpg', 'On your lap', 'Belly down']],
       hard: ['heart', 'Not {p} favorite thing?', 'Even a few seconds counts.', 'chg:Development:d:idea:2:tummy-picture'],
       moment: ['Then one day, {s’ll} lift that little head!', 'Just for a second at first. Then a little longer.', D + 'ms/m2-head.jpg', 'Most by 2 months', 'Chin off the floor.', 'Look for it in tummy time.', 'See how {p} head control develops', area(2, 'Movement')],
@@ -57,12 +57,12 @@
       kick: 'Starting to play · 2–3 months', title: ['Playtime is becoming a two-way thing.'],
       lead: '{S’s} not just watching anymore. {S’s} starting to answer you and reach for things.',
       states: [
-        { tab: '{P} first little chats', img: D + 'hero-2.jpg?v=3', pos: '60% 50%', alt: 'A mom face to face with her baby', b: 'You talk. Then it’s {p} turn.', s: 'A coo or a look can be {p} way of taking a turn.', l: ['More ways to chat with {o}', 'chg:Development:d:idea:4:sound-answer'] },
-        { tab: 'A swipe at a toy', img: D + 'play-easy-grip.jpg', pos: '50% 85%', alt: 'A baby on a play mat reaching up for a toy', b: '{S’s} finding out what hands can do.', s: 'First a swipe, then a grab. Misses count too.', l: ['How reaching develops', area(4, 'Movement')] }],
+        { tab: '{P} first little chats', img: D + 'hero-2.jpg?v=3', pos: '60% 50%', alt: 'A mom face to face with her baby', b: 'You talk. Then it’s {p} turn.', s: 'A coo, a look or a wiggle is {p} reply.', l: ['More ways to chat with {o}', 'chg:Development:d:idea:4:sound-answer'] },
+        { tab: 'A swipe at a toy', img: D + 'play-easy-grip.jpg', pos: '50% 85%', alt: 'A baby on a play mat reaching up for a toy', b: '{S’s} batting at what {s} {see|sees}.', s: 'Hit or miss, every swipe is practice.', l: ['How reaching develops', area(4, 'Movement')] }],
       card: ['See what catches {p} attention.', 'Give those little eyes and hands something to explore.'],
       tiles: [[D + 'toy-gym.jpg', 'Toys overhead', 'To look at and swipe'], [D + 'toy-rattle.jpg', 'A light rattle', 'To practice holding'], [D + 'toy-mirror.jpg', 'A baby mirror', 'A face to study']],
       hard: ['eye', 'Looking away? Take a break.', '{S’ll} let you know when {s’s} ready.', area(4, 'Social')],
-      moment: ['Wait… {s’s} holding onto it!', 'Hands that open, close and hold on.', D + 'play-follow-toy.jpg', 'Most by 4 months', '{S’s} got a grip!', 'Soon {s’ll} reach for it {r}.', 'How grasping develops', area(4, 'Movement')],
+      moment: ['Wait… {s’s} holding onto it!', 'Those swipes turn into grabs.', D + 'play-follow-toy.jpg', 'Most by 4 months', '{S’s} got a grip!', 'Soon {s’ll} reach for it {r}.', 'How grasping develops', area(4, 'Movement')],
       rows: [['move', 'A steadier little head', 'Watch it when you carry {o} upright.', 'Movement', /head steady/i],
         ['smile', 'That first chuckle', 'Silly faces and gentle tickles help.', 'Social', /chuckle/i],
         ['hand', 'Looking at {p} hands', 'Imagine discovering you have hands!', 'Thinking', /hands/i]],
@@ -73,11 +73,11 @@
       lead: 'All that tummy time is paying off. {S’s} building the strength to roll and sit.',
       states: [
         { tab: 'Learning to roll', img: D + 'roll-tummy-back.jpg', pos: '45% 60%', alt: 'A baby rolling from tummy to back', b: 'Turning toward something interesting.', s: 'Often tummy to back first, then back to tummy.', l: ['How rolling develops', area(6, 'Movement')] },
-        { tab: 'Learning to sit', img: D + 'sit-support.jpg', pos: '50% 8%', alt: 'A baby sitting with a parent’s hands at the hips', b: 'Finding {p} balance, with your help.', s: 'Hands at {p} hips while {s} {practice|practices}.', l: ['Practicing sitting safely', area(6, 'Movement')] }],
+        { tab: 'Learning to sit', img: D + 'sit-support.jpg', pos: '50% 8%', alt: 'A baby sitting with a parent’s hands at the hips', b: 'Sitting up, with your help.', s: 'Propped at first, then steadier week by week.', l: ['Practicing sitting safely', area(6, 'Movement')] }],
       card: ['Give {o} a reason to move.', 'A favorite toy can turn playtime into a little workout.'],
       tiles: [[D + 'play-roll-interest.jpg', 'Toy at {p} side', 'To practice rolling'], [D + 'reaching-6.jpg', 'Toy out front', 'To practice reaching'], [D + 'play-toy-beside-knee.jpg', 'Sitting with you', 'To practice balance']],
       hard: ['heart', 'Still a little wobbly?', 'Support {p} body as needed while {s} {sit|sits} with you on the floor.', area(6, 'Movement')],
-      moment: ['Those little hands are helping {o} sit.', 'Before {s} can sit hands-free, {s’ll} use {p} hands to prop {r} up.', D + 'm6-leans-on-hands.jpg', 'Most by 6 months', 'That’s tripod sitting.', 'A normal step before sitting solo.', 'How sitting develops', area(6, 'Movement')],
+      moment: ['Those little hands are helping {o} sit.', 'It’s how most babies start sitting.', D + 'm6-leans-on-hands.jpg', 'Most by 6 months', 'That’s tripod sitting.', 'Hands down in front, holding {r} up.', 'How sitting develops', area(6, 'Movement')],
       rows: [['ear', 'Blowing raspberries', 'Blow one back. To {o}, it’s a real chat.', 'Talking', /raspberr/i],
         ['smile', 'Laughing out loud', 'Peekaboo and silly sounds are big hits.', 'Social', /^laughs/i],
         ['foot', 'Finding {p} feet', 'Toes are fun to grab. Bare feet help.', 'Movement', null]],
@@ -85,18 +85,18 @@
     },
     9: {
       kick: 'Exploring {p} world · 6–8 months', title: ['A whole new way to play.'],
-      lead: 'Once {s} {find|finds} {p} balance, those little hands will be free to explore.',
+      lead: 'Sitting up changes how {s} {play|plays}.',
       states: [
         { tab: 'Finding {p} balance', img: D + 'sit-own.jpg', pos: '50% 0%', alt: 'A baby sitting up without help', b: 'A little less help from you.', s: '{S} may stay upright for longer before reaching for support.', l: ['How sitting develops', area(9, 'Movement')] },
-        { tab: 'Both hands free', img: D + 'play-bang-two.jpg', pos: '50% 25%', alt: 'A baby tapping two blocks together', b: 'Passing, banging, exploring.', s: 'Two toys at once is a big deal now.', l: ['Play ideas for those hands', 'chg:Development:d:more:9'] }],
-      card: ['Look what {s} can do with those hands.', 'As sitting gets steadier, playtime gets a lot more interesting.'],
+        { tab: 'Both hands free', img: D + 'sit-hands.jpg', pos: '50% 30%', alt: 'A baby sitting up holding a toy in both hands', b: 'Now {p} hands are free.', s: '{S’ll} pick things up just to see what they do.', l: ['Play ideas for those hands', 'chg:Development:d:more:9'] }],
+      card: ['Look what {s} can do with those hands.', 'A few easy things to offer while {s} {sit|sits}.'],
       tiles: [[D + 'play-two-hands.jpg', 'Two toys', 'One in each hand'], [D + 'play-empty-basket.jpg', 'A toy basket', 'Let {o} explore'], [D + 'toy-woodblocks.jpg', 'Two blocks', 'Try tapping them together']],
       hard: ['shield', 'Time to babyproof.', '{S’ll} be on the move soon.', 'topic:Safety'],
-      moment: ['Getting from here to there.', 'Rolling, scooting, crawling… babies have their own ways of getting around.', D + 'crawl-go.jpg', 'Watch for it', 'Scooting counts too.', 'Some babies skip crawling. That’s okay.', 'How babies get moving', area(9, 'Movement')],
+      moment: ['Getting from here to there.', 'Rolling, scooting, crawling… babies have their own ways of getting around.', D + 'crawl-go.jpg', 'Watch for it', 'No crawling yet? That’s okay.', 'Some babies go straight to pulling up.', 'How babies get moving', area(9, 'Movement')],
       rows: [['ear', 'Bababa, mamama', 'Babble back. {S’s} learning to chat.', 'Talking', /babble/i],
         ['heart', 'Looking when you call {p} name', 'Call {o} from across the room.', 'Social', /call their name/i],
         ['eye', 'Searching for a dropped toy', '{S’s} learning hidden things still exist.', 'Thinking', /(dropped|out of sight|look)/i]],
-      signs: ['What if {s} could tell you?', 'Long before first words, those little hands can do the talking.',
+      signs: ['What if {s} could tell you?', 'Long before first words, a few simple signs can help.',
         [['milk', 'Milk', 'Squeeze a fist'], ['more', 'More', 'Tap fingertips'], ['done', 'All done', 'Twist hands']],
         'Start with a few signs you use every day. Say the word as you sign it.', 'Get started with baby signs'],
       next: ['9–11 months', 'Pulling {r} up.', 'Everything at {p} height is fair game.']
@@ -110,14 +110,14 @@
       card: ['A little encouragement goes a long way.', 'Give {o} something worth getting up for.'],
       tiles: [[D + 'play-cruise-toy.jpg', 'Toy on the sofa', 'To practice pulling up'], [D + 'gen/cruise-to-you.png', 'Come get me!', 'Cruise along the sofa'], [D + 'toy-push.jpg', 'A push toy', 'When {s’s} ready to step']],
       hard: ['feet', 'Not steady yet?', 'Bare feet and a clear floor help.', area(12, 'Movement')],
-      moment: ['And then {s’ll} let go.', '{S} may stand for a second before {s} {realize|realizes} it.', D + 'walk-steps.jpg', 'Watch for it', 'Standing alone.', 'Then, a first step.', 'How first steps usually start', area(12, 'Movement')],
+      moment: ['And then {s’ll} let go.', '{S} may stand for a second before {s} {realize|realizes} it.', D + 'walk-steps.jpg', 'Watch for it', 'Standing alone.', 'Stay close for the wobbles.', 'How first steps usually start', area(12, 'Movement')],
       rows: [['ear', 'Mama, dada or a name for you', 'Keep naming the people {s} {love|loves}.', 'Talking', /(mama|name for)/i],
         ['wave', 'Waving bye-bye', 'Wave at every hello and goodbye.', 'Talking', /wave/i],
         ['hand', 'Pincer grasp', 'Picking up tiny bits with two fingers.', 'Movement', /(thumb|pincer|finger)/i]],
       signs: ['{P} hands have something to say.', 'Some babies start using a sign or two on their own around now.',
         [['eat', 'Eat', 'Fingers to lips'], ['water', 'Water', '“W” to chin'], ['help', 'Help', 'Lift on palm']],
         'Keep using the signs {s} {know|knows}, and add a few new ones.', 'More baby signs'],
-      next: ['from 12 months', 'On the move.', 'First steps, then everywhere.', true]
+      next: ['from 12 months', 'On the move.', 'Walking, climbing and getting into everything.', true]
     }
   };
   window.DEV_V9 = STAGES;
