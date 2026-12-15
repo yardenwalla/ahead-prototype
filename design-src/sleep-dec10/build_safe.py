@@ -156,7 +156,7 @@ body = (
  + hs('empty', 'left:12px', 'top:46%', 'Nothing else in his bed')
  + hs('flat', 'right:12px', 'bottom:12%', 'Firm, flat mattress')
  + '</div>'
- '<div class="sswhy"><small>TAP A SPOT TO SEE WHY</small><b id="ssb">Every sleep, naps too.</b><span id="sst">Back sleeping is the safest position, from day one until his first birthday.</span></div>'
+ '<div class="sswhy"><small>TAP A SPOT TO SEE WHY</small><b id="ssb">Every sleep, naps too.</b><span id="sst">It’s the position with the lowest risk of SIDS, until his first birthday.</span></div>'
  # 2 · what stays out
  '<div class="ssout"><b>That’s it. Just him and a fitted sheet.</b><div class="sslos">'
  + out(PILLOW, 'Pillows') + out(BLANKET, 'Blankets') + out(BUMPER, 'Bumpers') + out(TEDDY, 'Toys') + out(NEST, 'Nests')
@@ -188,9 +188,9 @@ body = (
  + f'<div class="grw" data-go="chg:Sleep:d:safegrow" data-anchor-y="sleep-crib-height"><div><small>As he grows</small><b>His little bed grows with him.</b><span>Swaddles, rolling and crib changes.</span></div>{CV}</div>'
  '<p class="src">Based on pediatricians’ safe sleep guidance.</p>'
  '</section></div>'
- '<script>const SH={"back":["Every sleep, naps too.","Back sleeping is the safest position, from day one until his first birthday."],'
- '"empty":["Soft things stay out.","Anything soft can cover his face, even a small blanket or toy."],'
- '"flat":["Firm, flat and level.","It shouldn’t dip when he lies on it, and never tilt. A fitted sheet is all it needs."]};'
+ '<script>const SH={"back":["Every sleep, naps too.","It’s the position with the lowest risk of SIDS, until his first birthday."],'
+ '"empty":["Soft things stay out.","They can block his nose and mouth, and he can’t push them away yet."],'
+ '"flat":["Firm, flat and level.","On a soft or tilted bed, his face can sink in or his chin can drop to his chest."]};'
  'function ssh(k){document.querySelectorAll(".hs").forEach(b=>b.classList.toggle("on",b.dataset.k===k));ssb.textContent=SH[k][0];sst.textContent=SH[k][1];}'
  'const SF={"cool":["cold","Footed pajamas","Warm sleep sack"],"mild":["mild","Light pajamas","Light sleep sack"],"warm":["hot","Bodysuit","Thin sleep sack"]};'
  'function sfx(k){document.querySelectorAll(".rt button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));ssw.dataset.t=k;'
