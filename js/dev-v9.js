@@ -80,7 +80,7 @@
       moment: ['Those little hands are helping {o} sit.', 'Before {s} can sit hands-free, {s} {lean|leans} on them.', D + 'm6-leans-on-hands.jpg', 'Most by 6 months', 'That’s tripod sitting.', 'Look for hands down in front.', 'How sitting develops', area(6, 'Movement')],
       rows: [['ear', 'Blowing raspberries', 'Blow one back. To {o}, it’s a real chat.', 'Talking', /raspberr/i],
         ['smile', 'Laughing out loud', 'Peekaboo and silly sounds are big hits.', 'Social', /^laughs/i],
-        ['foot', 'Finding {p} feet', 'Watch for it at diaper changes.', 'Movement', null]],
+        ['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null]],
       next: ['6–8 months', 'Sitting all on {p} own.', 'Then both hands are free to explore.']
     },
     9: {
