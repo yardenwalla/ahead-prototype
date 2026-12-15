@@ -84,7 +84,7 @@ css = """<style>
 .hs{position:absolute;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.88);border:0;border-radius:999px;padding:8px 14px 8px 9px;font:inherit;font-size:14px;font-weight:700;color:#25304a;box-shadow:0 3px 10px rgba(30,40,70,.14);cursor:pointer;transition:transform .2s,background .2s}
 .hs i{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #5677a6;flex:none}
 .hs.on{background:#25304a;color:#fff;transform:scale(1.04)}.hs.on i{border-color:#9fb8e0;background:#25304a}
-@media (prefers-reduced-motion:no-preference){.hs:not(.on) i{animation:sspulse 2.2s ease-out infinite}}
+.hs:not(.on) i{animation:sspulse 2.2s ease-out infinite}
 @keyframes sspulse{0%{box-shadow:0 0 0 0 rgba(86,119,166,.45)}70%{box-shadow:0 0 0 9px rgba(86,119,166,0)}100%{box-shadow:0 0 0 0 rgba(86,119,166,0)}}
 .sswhy{background:#fff;border-radius:20px;margin:-26px 14px 0;position:relative;padding:14px 16px;box-shadow:0 6px 18px rgba(30,40,70,.09)}
 .sswhy small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#8a97b0}.sswhy b{display:block;font-size:17px;color:#25304a;margin-top:4px}.sswhy>span{display:block;font-size:14.5px;color:#5d6478;line-height:1.42;margin-top:2px}
