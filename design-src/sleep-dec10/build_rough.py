@@ -57,6 +57,8 @@ css = """<style>
 .brk{display:flex;gap:12px;align-items:flex-start;background:#f3eafa;border-radius:22px;padding:14px 16px;margin-top:14px}
 .brk small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7a5a94;text-transform:uppercase;margin-bottom:2px}
 .hr{display:flex;gap:12px;align-items:center;margin-top:10px}.hr>.ib{flex:none}.hr>span:last-child{font-size:14px;color:#5d6478;line-height:1.4}.hr b{color:#25304a}
+.gk{background:#e9effb;border-radius:22px;padding:14px 16px;margin-top:14px}
+.gk small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#4f6a94;text-transform:uppercase}.gk b{display:block;font-size:16px;color:#25304a;margin-top:3px}.gk>span{display:block;font-size:14.5px;color:#5d6478;line-height:1.42;margin-top:2px}
 .nw{font-size:20px;font-weight:800;color:#25304a;margin:26px 0 4px}
 .nwp{font-size:15px;color:#5d6478;line-height:1.45;margin:0}
 .yh{display:block;background:#fff;border:1.5px solid #c9d7ef;border-radius:22px;padding:14px 16px;margin-top:14px}
@@ -124,8 +126,7 @@ body = (
  + item('bedtime', CLOCK, '#ece9f7', 'He’s fighting bedtime', bedtime, '1')
  + '</div>'
  f'<div class="tv"><span class="ib" style="background:#e6edfb">{svg(PLANE)}</span><div><b>Traveling, or the clocks changed?</b><span>Bring his sleep sack and keep your usual routine, then follow his cues.</span></div></div>'
- f'<div class="brk"><span class="ib" style="background:#fff">{svg(PAUSE)}</span><div><small>when nothing works</small><b>It’s okay to step away.</b>'
- '<span>Lay him on his back in his sleep space and take a few minutes. He’s safe, and you’ll both reset.</span></div></div>'
+ '<div class="gk"><small>good to know</small><b>It’s okay to step away.</b><span>Lay him on his back in his sleep space. A few minutes away helps you both reset.</span></div>'
  '<div class="yh"><b>When to get help</b>'
  f'<div class="hr"><span class="ib" style="background:#fbeee6">{svg(THERM)}</span><span><b>100.4°F or higher?</b> Under 3 months, call his pediatrician right away.</span></div>'
  f'<div class="hr"><span class="ib" style="background:#e6edfb">{svg(PHONE)}</span><span><b>Seems unwell or won’t calm?</b> Call his pediatrician.</span></div>'

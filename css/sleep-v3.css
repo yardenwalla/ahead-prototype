@@ -991,12 +991,14 @@
 #main .sv3-rough .z-tv>div,#main .sv3-rough .z-brk>div{flex:1}
 #main .sv3-rough .z-tv b,#main .sv3-rough .z-brk b{display:block;font-size:15.5px;color:#25304a}
 #main .sv3-rough .z-tv>div>span,#main .sv3-rough .z-brk>div>span{display:block;font-size:14px;color:#5d6478;line-height:1.4;margin-top:2px}
-#main .sv3-rough .z-brk{display:flex;gap:12px;align-items:flex-start;background:#f3eafa;border-radius:22px;padding:14px 16px;margin-top:14px}
-#main .sv3-rough .z-brk small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7a5a94;text-transform:uppercase;margin-bottom:2px}
 #main .sv3-rough .z-hr{display:flex;gap:12px;align-items:center;margin-top:10px}
 #main .sv3-rough .z-hr>.z-ib{flex:none}
 #main .sv3-rough .z-hr>span:last-child{font-size:14px;color:#5d6478;line-height:1.4}
 #main .sv3-rough .z-hr b{color:#25304a}
+#main .sv3-rough .z-gk{background:#e9effb;border-radius:22px;padding:14px 16px;margin-top:14px}
+#main .sv3-rough .z-gk small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#4f6a94;text-transform:uppercase}
+#main .sv3-rough .z-gk b{display:block;font-size:16px;color:#25304a;margin-top:3px}
+#main .sv3-rough .z-gk>span{display:block;font-size:14.5px;color:#5d6478;line-height:1.42;margin-top:2px}
 #main .sv3-rough .z-yh{display:block;background:#fff;border:1.5px solid #c9d7ef;border-radius:22px;padding:14px 16px;margin-top:14px}
 #main .sv3-rough .z-yh>div{flex:1}
 #main .sv3-rough .z-yh b{display:block;font-size:15.5px;color:#25304a}
