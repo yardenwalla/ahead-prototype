@@ -75,16 +75,16 @@ css = """<style>
 .rt button b{display:block;font-size:15px;color:#25304a}.rt button span{display:block;font-size:12.5px;color:#64708a;margin-top:1px}
 .rt button.on{background:#dbe5f6;border-color:#5677a6}
 .ot{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;align-items:center;margin-top:12px}
-.ot img{width:100%;aspect-ratio:1/0.85;object-fit:cover;border-radius:14px;display:block}
+.ot img{width:100%;aspect-ratio:1/0.85;object-fit:cover;border-radius:14px;display:block;border:4px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px rgba(30,40,70,.08)}
 .ot b{display:block;text-align:center;font-size:14px;color:#25304a;margin-top:6px}.ot i{font-style:normal;font-size:18px;color:#8a97b0;text-align:center;margin-top:-20px}
 .wi{border-top:1px solid rgba(61,90,134,.14);margin-top:14px;padding-top:14px}
 .wi b{display:block;font-size:16px;color:#25304a}.wi span{display:block;font-size:14.5px;color:#5d6478;line-height:1.4;margin-top:2px}.wi small{display:block;font-size:13px;color:#64708a;margin-top:6px}
 .wl{display:flex;align-items:center;gap:8px}.wl>div{flex:1}
-.ssbed{position:relative;margin-top:16px}.ssbed img{width:100%;aspect-ratio:1/0.86;object-fit:cover;border-radius:24px;display:block}
+.ssbed{position:relative;margin-top:16px}.ssbed img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:24px;display:block}
 .hs{position:absolute;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.88);border:0;border-radius:999px;padding:8px 14px 8px 9px;font:inherit;font-size:14px;font-weight:700;color:#25304a;box-shadow:0 3px 10px rgba(30,40,70,.14);cursor:pointer;transition:transform .2s,background .2s}
 .hs i{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #5677a6;flex:none}
 .hs.on{background:#25304a;color:#fff;transform:scale(1.04)}.hs.on i{border-color:#9fb8e0;background:#25304a}
-@media (prefers-reduced-motion:no-preference){.hs:not(.on) i{animation:sspulse 2.2s ease-out infinite}}
+.hs:not(.on) i{animation:sspulse 2.2s ease-out infinite}
 @keyframes sspulse{0%{box-shadow:0 0 0 0 rgba(86,119,166,.45)}70%{box-shadow:0 0 0 9px rgba(86,119,166,0)}100%{box-shadow:0 0 0 0 rgba(86,119,166,0)}}
 .sswhy{background:#fff;border-radius:20px;margin:-26px 14px 0;position:relative;padding:14px 16px;box-shadow:0 6px 18px rgba(30,40,70,.09)}
 .sswhy small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#8a97b0}.sswhy b{display:block;font-size:17px;color:#25304a;margin-top:4px}.sswhy>span{display:block;font-size:14.5px;color:#5d6478;line-height:1.42;margin-top:2px}
@@ -107,7 +107,7 @@ css = """<style>
 .sstk small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#9a6b12}.sstk b{display:block;font-size:16px;color:#4a3a1c;margin-top:3px}.sstk>span{display:block;font-size:14.5px;color:#5b4a2a;line-height:1.42;margin-top:2px}
 .sselw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .sselw>div{background:#fff;border:1px solid #e3e8f2;border-radius:20px;overflow:hidden}
-.sselw img{width:100%;aspect-ratio:1/0.9;object-fit:cover;display:block}
+.sselw img{width:100%;aspect-ratio:1/0.85;object-fit:cover;display:block}
 .sselw b{display:block;font-size:15.5px;color:#25304a;margin:10px 12px 0}.sselw>div>span{display:block;font-size:13.5px;color:#64708a;line-height:1.38;margin:2px 12px 12px}
 .nb{font-size:14.5px;color:#5d6478;line-height:1.42;margin:12px 2px 0}
 .ssxp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -152,9 +152,9 @@ body = (
  '<p>The good news? He needs a lot less in his bed than you might think.</p></div>'
  # 1 · the bed: tap a spot on the photo to see why
  f'<div class="ssbed"><img src="{SP}back.jpg">'
- + hs('back', 'right:12px', 'top:18%', 'On his back', ' on')
- + hs('empty', 'left:12px', 'top:46%', 'Nothing else in his bed')
- + hs('flat', 'right:12px', 'bottom:12%', 'Firm, flat mattress')
+ + hs('back', 'right:12px', 'top:10%', 'On his back', ' on')
+ + hs('empty', 'left:12px', 'top:38%', 'Nothing else in his bed')
+ + hs('flat', 'right:12px', 'bottom:24%', 'Firm, flat mattress')
  + '</div>'
  '<div class="sswhy"><small>TAP A SPOT TO SEE WHY</small><b id="ssb">Every sleep, naps too.</b><span id="sst">It’s the position with the lowest risk of SIDS, until his first birthday.</span></div>'
  # 2 · what stays out
@@ -171,7 +171,7 @@ body = (
  f'<button data-k="warm" onclick="sfx(this.dataset.k)">{svg(SUN)}<b>Warm</b><span>Over 72°F</span></button></div>'
  f'<div class="ot"><div><img id="sfi1" src="{N}dr-mild-a.jpg"><b id="sfa">Light pajamas</b></div><i>+</i><div><img id="sfi2" src="{N}dr-mild-b.jpg"><b id="sfb">Light sleep sack</b></div></div>'
  '<p class="ftn">An example outfit. Follow his sleep sack’s temperature guide.</p>'
- f'<div class="wi wl" data-only="young" data-anchor-y="sleep-rolling" data-go="chg:Sleep:d:swaddle"><div><b>Swaddling him instead?</b><span>How to wrap him safely, and when to stop.</span></div>{CV}</div>'
+ f'<div class="wi wl" data-only="young" data-anchor-y="sleep-rolling" data-go="chg:Sleep:d:swaddle"><div><b>Swaddling him instead?</b><span>It can calm his startle reflex. Here’s how, and when to stop.</span></div>{CV}</div>'
  f'<div class="wi wl" data-only="older" data-anchor-o="sleep-rolling" data-go="chg:Sleep:d:rolling"><div><b>Rolling or sitting up?</b><span data-anchor-o="sleep-crib-height">Swaddles are done. Here’s what changes.</span></div>{CV}</div>'
  '</div>'
  f'<div class="sstk"><small>A LITTLE TRICK</small><b>Cold little hands are normal.</b><span>Feel his chest instead. Hot or sweaty? Take off a layer. Skip hats indoors.</span></div>'

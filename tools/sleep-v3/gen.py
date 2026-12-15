@@ -27,7 +27,7 @@ fg = importlib.util.module_from_spec(spec); spec.loader.exec_module(fg)
 css_rules, keyframes, agree, PRON = fg.css_rules, fg.keyframes, fg.agree, fg.PRON
 
 PFX, IPFX = 'z-', 'sz-'
-PAGES = ['nb', 'ln', 'sm', 'tn', 'tw', 'signs', 'yoursleep', 'safe']   # stage pages, then the new-style subpages
+PAGES = ['nb', 'ln', 'sm', 'tn', 'tw', 'signs', 'yoursleep', 'safe', 'transfer']   # stage pages, then the new-style subpages
 
 # Every tappable row, by the words it starts with (Leo/he wording, before personalizing) -> chg:Sleep route.
 # "stage:N" opens another Sleep stage. Audit: claude/sleep-merge-links-dec12.md.
@@ -35,7 +35,7 @@ LINKS = {
     'nb': [('Spot his sleepy signs', 'Sleep:d:steps0'), ('Ways to get more sleep', 'Sleep:d:yoursleep'),
            ('When can I stop waking him?', 'Feeding:mock:v3:wake'), ('Asleep in your arms.', 'Sleep:d:transfer'),
            ('A safe little spot to sleep', 'Sleep:safe'), ('Not every night goes to plan.', 'Sleep:d:rough'),
-           ('HAPPENING NOW', 'Sleep:d:yoursleep'), ('Next', 'stage:1')],
+           ('HAPPENING NOW', 'Sleep:d:yoursleep'), ('How to swaddle safely', 'Sleep:d:swaddle'), ('Next', 'stage:1')],
     'ln': [('When will he sleep through the night?', 'Sleep:d:stretch'), ('Day and night.', 'Sleep:d:daynight'),
            ('See how his awake time grows', 'Sleep:d:daynight'), ('Help him back to sleep at night', 'Sleep:d:wakes'),
            ('Bedtime can have a rhythm, too.', 'Sleep:d:routine'), ('Not every night goes to plan.', 'Sleep:d:rough'),
@@ -54,6 +54,7 @@ LINKS = {
            ('Don’t go!', 'Sleep:d:goodbye'), ('Lowering his crib mattress', 'Sleep:d:mattress')],
     'signs': [],
     'yoursleep': [],
+    'transfer': [],
     'safe': [('Swaddling him instead?', 'Sleep:d:swaddle'), ('Rolling or sitting up?', 'Sleep:d:rolling'), ('As he grows', 'Sleep:d:safegrow')],
 }
 # Links whose words change with a switch (element id in the page).
@@ -217,7 +218,7 @@ def main():
             '#main .sv3 h1,#main .sv3 h2,#main .sv3 h3,#main .sv3 b{font-weight:700}#main .sv3 img{max-width:none}#main .sv3 a{text-decoration:none}',
             '#main :where(.sv3) svg{width:auto;height:auto}',
             '#main .sv3 button{text-align:center}',
-            '#main .sv3:not(.is-nurse) [data-only=nurse]{display:none}',
+            '#main .sv3:not(.is-nurse) [data-only=nurse],#main .sv3.is-nurse [data-only=bottle]{display:none}',
             '#main .sv3:not(.is-young) [data-only=young],#main .sv3.is-young [data-only=older]{display:none}',   # swaddling vs moving, by Sleep stage   # shown only to families who nurse   # the app left-aligns buttons; switch labels sit in the middle
             '#main .sv3 [data-go],#main .sv3 [data-link]{cursor:pointer}',
             '#main .sv3 [data-go]:focus-visible,#main .sv3 [data-link]:focus-visible{outline:2px solid #3d5a86;outline-offset:2px}']
