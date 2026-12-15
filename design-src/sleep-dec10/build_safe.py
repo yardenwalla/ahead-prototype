@@ -75,7 +75,7 @@ css = """<style>
 .rt button b{display:block;font-size:15px;color:#25304a}.rt button span{display:block;font-size:12.5px;color:#64708a;margin-top:1px}
 .rt button.on{background:#dbe5f6;border-color:#5677a6}
 .ot{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;align-items:center;margin-top:12px}
-.ot img{width:100%;aspect-ratio:1/0.8;object-fit:cover;border-radius:14px;display:block}
+.ot img{width:100%;aspect-ratio:1/0.85;object-fit:cover;border-radius:14px;display:block}
 .ot b{display:block;text-align:center;font-size:14px;color:#25304a;margin-top:6px}.ot i{font-style:normal;font-size:18px;color:#8a97b0;text-align:center;margin-top:-20px}
 .wi{border-top:1px solid rgba(61,90,134,.14);margin-top:14px;padding-top:14px}
 .wi b{display:block;font-size:16px;color:#25304a}.wi span{display:block;font-size:14.5px;color:#5d6478;line-height:1.4;margin-top:2px}.wi small{display:block;font-size:13px;color:#64708a;margin-top:6px}
@@ -178,8 +178,8 @@ body = (
  # 5 · elsewhere: sselw photo cards side by side
  '<h2 class="h2">He won’t always nap there.</h2>'
  '<div class="sselw">'
- f'<div><img src="{N}nb-close-b.jpg"><b>Asleep on you?</b><span>Stay awake, and keep his face clear.</span></div>'
- f'<div><img src="{N}sf-go.jpg"><b>Asleep on the go?</b><span>Move him to his bed once you can.</span></div></div>'
+ f'<div><img src="{N}nb-close-b.jpg" style="object-position:50% 22%"><b>Asleep on you?</b><span>Stay awake, and keep his face clear.</span></div>'
+ f'<div><img src="{N}sf-go.jpg" style="object-position:50% 45%"><b>Asleep on the go?</b><span>Move him to his bed once you can.</span></div></div>'
  f'<p class="nb">Getting sleepy yourself? Lay him down first. Sofas and armchairs aren’t safe for sleep.</p>'
  # 6 · extra protection: sselw soft tiles
  '<h2 class="h2">A little extra protection.</h2><div class="ssxp">'
