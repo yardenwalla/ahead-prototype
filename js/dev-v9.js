@@ -48,10 +48,10 @@
       tiles: [['assets/feeding/hold-laidback2.jpg', 'On your chest', 'Face to face'], [D + 'play-change-chat.jpg', 'After a change', 'On the mat'], ['assets/feeding/burp-tummy.jpg', 'On your lap', 'Belly down']],
       hard: ['heart', 'Not {p} favorite thing?', 'Even a few seconds counts.', 'chg:Development:d:idea:2:tummy-picture'],
       moment: ['Then one day, {s’ll} lift that little head!', 'Just for a second at first. Then a little longer.', D + 'ms/m2-head.jpg', 'Most by 2 months', 'Chin off the floor.', 'Look for it in tummy time.', 'See how {p} head control develops', area(2, 'Movement')],
-      rows: [['ear', 'Sounds besides crying', 'Make a sound back. See what {s} {do|does}.', 'Talking', /sounds beyond crying/i],
+      rows: [['ear', 'Those first little coos', 'Coo back and see what {s} {do|does}.', 'Talking', /sounds beyond crying/i],
         ['heart', 'That first real smile', 'Smile, then give {o} time to smile back.', 'Social', /smiles back/i],
         ['eye', 'Watching your face', 'Get close. Your face is {p} favorite.', 'Social', /looks at your face/i]],
-      next: ['2–3 months', '{S’s} going to start playing with you.', 'Swiping, cooing and that first chuckle.']
+      next: ['2–3 months', '{S’s} going to start playing with you.', 'Swiping, chatting and that first chuckle.']
     },
     4: {
       kick: 'Starting to play · 2–3 months', title: ['Playtime is becoming a two‑way thing.'],
@@ -80,7 +80,7 @@
       moment: ['Those little hands are helping {o} sit.', 'Before {s} can sit hands-free, {s} {lean|leans} on them.', D + 'm6-leans-on-hands.jpg', 'Most by 6 months', 'That’s tripod sitting.', 'Look for hands down in front.', 'How sitting develops', area(6, 'Movement')],
       rows: [['ear', 'Blowing raspberries', 'Blow one back. To {o}, it’s a real chat.', 'Talking', /raspberr/i],
         ['smile', 'Laughing out loud', 'Peekaboo and silly sounds are big hits.', 'Social', /^laughs/i],
-        ['foot', 'Finding {p} feet', 'Toes are fun to grab. Bare feet help.', 'Movement', null]],
+        ['foot', 'Finding {p} feet', 'Watch for it at diaper changes.', 'Movement', null]],
       next: ['6–8 months', 'Sitting all on {p} own.', 'Then both hands are free to explore.']
     },
     9: {
