@@ -190,7 +190,7 @@ body = (
  '</section></div>'
  '<script>const SH={"back":["Every sleep, naps too.","It’s the position with the lowest risk of SIDS, until his first birthday."],'
  '"empty":["Soft things stay out.","They can block his nose and mouth, and he can’t push them away yet."],'
- '"flat":["Firm, flat and level.","On a soft or tilted bed, his face can sink in or his chin can drop to his chest."]};'
+ '"flat":["Firm, flat and level.","His face can sink into a soft bed and block his breathing. A tilt can too."]};'
  'function ssh(k){document.querySelectorAll(".hs").forEach(b=>b.classList.toggle("on",b.dataset.k===k));ssb.textContent=SH[k][0];sst.textContent=SH[k][1];}'
  'const SF={"cool":["cold","Footed pajamas","Warm sleep sack"],"mild":["mild","Light pajamas","Light sleep sack"],"warm":["hot","Bodysuit","Thin sleep sack"]};'
  'function sfx(k){document.querySelectorAll(".rt button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));ssw.dataset.t=k;'
