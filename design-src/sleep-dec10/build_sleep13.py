@@ -120,10 +120,10 @@ page += '''<style>
 .tp6 .chart{background:transparent;padding:6px 6px 2px}.tp6 .trk.one{background:rgba(255,255,255,.55)}.tp6 .band{padding:10px 10px 8px}
 .rn{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-size:13px;letter-spacing:-.1px;font-weight:600;color:#3d5a86}.rn .ic{width:17px;height:17px;stroke:#5677a6;flex:none}
 .gn+.lk,.c5 .lk{margin-top:8px}
-.st2x{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.st2x figure{margin:0}
-.st2x img{width:100%;aspect-ratio:1/0.85;object-fit:cover;border-radius:16px;display:block}
-.st2x figcaption b{display:block;font-size:15px;color:#25304a;margin-top:8px}.st2x figcaption span{display:block;font-size:13.5px;color:#64708a;line-height:1.38;margin-top:1px}
-.stc .stl{margin-top:12px}.stn{border-top:1px solid #eceff5;margin:12px 0 0;padding-top:12px;font-size:14px;color:#5d6478;line-height:1.42}
+.st2x{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.st2x figure{margin:0;text-align:center}
+.st2x img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.st2x figcaption b{display:block;font-size:14.5px;color:#25304a;margin-top:6px}.st2x figcaption span{display:block;font-size:12.5px;color:#64708a;margin-top:1px}
+.stc .stl2{margin-top:10px}
 .pc{display:flex;gap:14px;align-items:flex-start}.pc>img{width:96px;height:112px;border-radius:14px;object-fit:cover;flex:none}.pc>div{flex:1;min-width:0}
 .pc .hd5 b{font-size:16.5px}.pc small{display:block;font-size:13.5px;color:#64708a;line-height:1.4;margin-top:4px}.pc .lk{margin-top:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
@@ -156,6 +156,7 @@ HIS = [(1, 3), (4, 6), (7, 9), (10, 12), (13, 15), (16, 18), (19, 21), (22, 24)]
 YOU = [1.5, 1.25, 0, 1.0, 0, 0.75, 0, 1.5]
 bars = ''.join(f'<i class="h" style="left:{pct(a+.06)};width:{pct(b-a-.12)}"></i>' for a, b in HIS)
 bars += ''.join(f'<i class="y" data-a="{a+.06}" data-b="{b-.06}" data-y="{y}" style="left:{pct(b-.06)};width:0"></i>' for (a, b), y in zip(HIS, YOU))
+SWADDLE_IC = '<path d="M9 3h6l1 4v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V7z"/><path d="M8 9l8 4M16 9l-8 4"/>'
 NBS = {'his': ('16 hrs', 'Little sleeps, all around the clock.', 'He feeds, then he’s sleepy again in no time.', 'Spot his sleepy signs'),
        'you': ('6 hrs', 'Turns out, you need to eat, too.', 'Meals, maybe a shower. No wonder you’re tired.', 'Ways to get more sleep')}
 NOISY = {'still': ('He’s still asleep. Really.', 'Grunts and funny faces are normal. See if he settles.', A + 'bassinetnap.jpg'),
@@ -179,11 +180,10 @@ nb = (header('Newborn', '3 weeks') +
  '<div class="sw2"><button class="on" data-k="still" onclick="nz(this.dataset.k)">Still asleep</button><button data-k="needs" onclick="nz(this.dataset.k)">Needs you</button></div>'
  f'<div class="nzr"><img id="nzi" src="{NOISY["still"][2]}" style="object-position:50% 45%"><div><b id="nzb">{NOISY["still"][0]}</b><span id="nzs">{NOISY["still"][1]}</span></div></div>'
  + hub('Only sleeps on you, or won’t settle?') + '</div>'
- '<div class="c5 stc"><div class="hd5"><div><b>Did he just wake himself up?</b><small>Those sudden flying arms are his startle reflex. It’s normal, but it can wake him from sleep.</small></div></div>'
- f'<div class="st2x"><figure><img src="{S}nb-startle.jpg" style="object-position:50% 45%"><figcaption><b>Those little startles</b><span>A newborn instinct.</span></figcaption></figure>'
- f'<figure><img src="{S}nb-swaddle.jpg" style="object-position:50% 45%"><figcaption><b>Snug in a swaddle</b><span>May keep him calm.</span></figcaption></figure></div>'
- f'<div class="lk stl">How to swaddle safely and when to stop {CV}</div>'
- '<p class="stn">It fades over the next few months. Stop swaddling once he tries to roll.</p></div>'
+ '<div class="c5 stc"><div class="hd5"><div><b>Did he just wake himself up?</b><small>Those sudden flying arms are his startle reflex. It’s normal, but it can wake him.</small></div></div>'
+ f'<div class="st2x"><figure><img src="{S}nb-startle.jpg" style="object-position:50% 40%"><figcaption><b>Those little startles</b><span>A newborn instinct</span></figcaption></figure>'
+ f'<figure><img src="{S}nb-swaddle.jpg" style="object-position:50% 40%"><figcaption><b>Snug in a swaddle</b><span>May keep him calm</span></figcaption></figure></div>'
+ f'<div class="sfl stl2"><span class="ib" style="background:#f3eafa">{svg(SWADDLE_IC)}</span><div><b>How to swaddle safely</b><span>And when to stop, as he starts to roll.</span></div>{CV}</div></div>'
  '<h2 class="s5">Now, let’s get you some rest.</h2>'
  f'<div class="hu5"><div><small>HAPPENING NOW · THESE FIRST WEEKS</small><b>Make his next stretch yours, too.</b><span>Take turns, say yes to help and make a little time for yourself.</span></div><img src="{S}hu-moon.svg">{CV}</div>'
  f'<div class="nx5"><div><small>Next · usually 1–3 months</small><b>Longer nights are ahead.</b><span>Little by little, sleep starts to stretch.</span></div>{CV}</div>'
