@@ -28,19 +28,22 @@
       // Section targets other guides link to (Safety → rolling, crib height): only the version this baby sees gets the id.
       const html = tpl.replace(/>([^<]+)</g, (m, s) => '>' + F(unesc(s)) + '<')
         .replace(/data-anchor-([yo])=\\?"([^"\\]+)\\?"/g, (m, k, id) => ((k === 'y') === y ? `id="${id}"` : ''));
-      return `<div class="quiet-category hub-page hub-detail sv3-page" data-overview="Sleep" style="${typeof yearTheme === 'function' ? yearTheme('Sleep') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Sleep') : ''}<div class="sv3 sv3-${p}${nurses() ? ' is-nurse' : ''}${y ? ' is-young' : ''}">${html}</div></div>`;
+      return `<div class="quiet-category hub-page hub-detail sv3-page" data-overview="Sleep" style="${typeof yearTheme === 'function' ? yearTheme('Sleep') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Sleep') : ''}<div class="sv3 sv3-${p}${nurses() ? ' is-nurse' : ''}${y ? ' is-young' : ''} st-${stageIdx()}">${html}</div></div>`;
     }
   };
   // Families who nurse (breast milk at the breast, or both) see the parts marked data-only="nurse".
   function nurses() { try { return /breast|nurs|both/i.test((JSON.parse(localStorage.getItem('ahead-v2-profile') || '{}').feed) || ''); } catch (e) { return false; } }
   // Newborn and Longer nights: swaddling still applies. From Sleep matures on, the moving version shows.
+  function stageIdx() { try { return window.chgComputedIndex ? window.chgComputedIndex('Sleep') : 0; } catch (e) { return 0; } }
   function young() { try { return (window.chgComputedIndex ? window.chgComputedIndex('Sleep') : 0) <= 1; } catch (e) { return true; } }
   // Older Sleep routes that now have a new-style page.
-  const SUBS = { 'd:steps0': 'signs', 'd:yoursleep': 'yoursleep', 'safe': 'safe', 'd:transfer': 'transfer' };
+  const SUBS = { 'd:steps0': 'signs', 'd:yoursleep': 'yoursleep', 'safe': 'safe', 'd:transfer': 'transfer', 'd:rough': 'rough' };
+  // Pages built for only some stages so far: older stages keep the older page.
+  const ONLY_YOUNG = { rough: true };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
     const m = String(r).match(/^chg:Sleep:(.+)$/), sub = m && SUBS[m[1]];
-    if (sub) { const h = window.SV3.sub(sub); if (h) return h; }
+    if (sub && !(ONLY_YOUNG[sub] && !young())) { const h = window.SV3.sub(sub); if (h) return h; }
     return base.call(this, r, ...a);
   };
   // Where the first top-level element of the template ends (a small tag walk, so it works without a DOM).
