@@ -36,7 +36,7 @@
   // Newborn and Longer nights: swaddling still applies. From Sleep matures on, the moving version shows.
   function young() { try { return (window.chgComputedIndex ? window.chgComputedIndex('Sleep') : 0) <= 1; } catch (e) { return true; } }
   // Older Sleep routes that now have a new-style page.
-  const SUBS = { 'd:steps0': 'signs', 'd:yoursleep': 'yoursleep', 'safe': 'safe' };
+  const SUBS = { 'd:steps0': 'signs', 'd:yoursleep': 'yoursleep', 'safe': 'safe', 'd:transfer': 'transfer' };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
     const m = String(r).match(/^chg:Sleep:(.+)$/), sub = m && SUBS[m[1]];
