@@ -55,7 +55,7 @@ LINKS = {
     'signs': [],
     'yoursleep': [],
     'transfer': [],
-    'rough': [('How to make the move', 'Sleep:d:transfer')],
+    'rough': [('Try the bassinet again', 'Sleep:d:transfer')],
     'safe': [('Swaddling him instead?', 'Sleep:d:swaddle'), ('Rolling or sitting up?', 'Sleep:d:rolling'), ('As he grows', 'Sleep:d:safegrow')],
 }
 # Links whose words change with a switch (element id in the page).
