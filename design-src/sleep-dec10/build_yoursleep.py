@@ -32,7 +32,7 @@ css = """<style>
 .yt .ln>span svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .yt .r{background:#5677a6;color:#fff}.yt .d{background:#f4efe6;color:#6b5d4a}
 .tu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tu img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block}
+.tu img{width:100%;aspect-ratio:1/0.85;object-fit:cover;border-radius:16px;display:block}
 .tu small{display:block;font-size:12.5px;font-weight:700;color:#4f6a94;margin:8px 2px 0;letter-spacing:.04em}
 .tu b{display:block;font-size:14.5px;color:#25304a;margin:1px 2px 0;line-height:1.3}
 .tb{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;background:#fff;border-radius:12px;padding:10px;font-size:14.5px;font-weight:600;color:#3d5a86}
@@ -68,8 +68,8 @@ lane = lambda who, a, b: (f'<div class="ln"><b>{who}</b>' + ''.join(
 turns = ('<div class="yt" id="ytt"><div class="sc"><i></i><div><span style="left:0">9 pm</span><span style="left:50%;transform:translateX(-50%)">2 am</span><span style="right:0">7 am</span></div></div>'
          + lane('You', 'r', 'd') + lane('Partner', 'd', 'r') + '</div>')
 team = ('<div id="ytm" style="display:none"><div class="tu">'
-        f'<div><img src="{S}sl-night.jpg" style="object-position:50% 40%"><small>YOU</small><b>Feed him</b></div>'
-        f'<div><img src="{S}yt-burp.jpg" style="object-position:50% 35%"><small>YOUR PARTNER</small><b>Burp, change {nw("and settle")}</b></div></div>'
+        f'<div><img src="{S}sl-night.jpg" style="object-position:50% 40%"><small data-only="nurse">YOU</small><small data-only="bottle">ONE OF YOU</small><b>Feed him</b></div>'
+        f'<div><img src="{S}yt-burp.jpg" style="object-position:50% 35%"><small data-only="nurse">YOUR PARTNER</small><small data-only="bottle">THE OTHER</small><b>Burp, change {nw("and settle")}</b></div></div>'
         f'<div class="tb">{svg(MOON)}Then you both go back to bed</div></div>')
 
 body = (
@@ -90,7 +90,7 @@ body = (
  '<script>const YT={"turns":["Fewer wake-ups for each of you.","Split the night, or let the night owl take the evening and the early bird the morning."],'
  '"team":["Less time awake at each wake-up.","Each of you does one part, so you’re both back asleep sooner."]};'
  'function ytx(k){document.querySelectorAll(".sgs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));'
- 'ytt.style.display=k==="turns"?"":"none";ytm.style.display=k==="team"?"":"none";ytb.textContent=YT[k][0];yts.textContent=YT[k][1];}</script>')
+ 'ytt.style.display=k==="turns"?"":"none";document.querySelectorAll(".ynu").forEach(e=>e.style.display=k==="turns"?"":"none");ytm.style.display=k==="team"?"":"none";ytb.textContent=YT[k][0];yts.textContent=YT[k][1];}</script>')
 
 open('sleep13_yoursleep.html', 'w').write(B.page + css + head + body)
 print('yoursleep ok')
