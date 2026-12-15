@@ -54,12 +54,12 @@
       next: ['2–3 months', '{S’s} going to start playing with you.', 'Swiping, cooing and that first chuckle.']
     },
     4: {
-      kick: 'Starting to play · 2–3 months', title: ['Playtime is becoming a two-way thing.'],
+      kick: 'Starting to play · 2–3 months', title: ['Playtime is becoming a two‑way thing.'],
       lead: '{S’s} not just watching anymore. {S’s} starting to answer you and reach for things.',
       states: [
         { tab: '{P} first little chats', img: D + 'hero-2.jpg?v=3', pos: '60% 50%', alt: 'A mom face to face with her baby', b: 'You talk. Then it’s {p} turn.', s: 'A coo or a wiggle might be {p} answer.', l: ['More ways to chat with {o}', 'chg:Development:d:idea:4:sound-answer'] },
         { tab: 'A swipe at a toy', img: D + 'play-easy-grip.jpg', pos: '50% 85%', alt: 'A baby on a play mat reaching up for a toy', b: '{S’s} taking a swipe at those toys.', s: 'Hit or miss, every swipe is practice.', l: ['How reaching develops', area(4, 'Movement')] }],
-      card: ['See what catches {p} attention.', 'You only need a few simple toys.'],
+      card: ['See what catches {p} attention.', 'Give those little eyes and hands something to explore.'],
       tiles: [[D + 'toy-gym.jpg', 'Toys overhead', 'Look and swipe'], [D + 'toy-rattle.jpg', 'A light rattle', 'Just to hold'], [D + 'toy-mirror.jpg', 'A baby mirror', 'A face to study']],
       hard: ['eye', 'Looking away? Take a break.', '{S’ll} let you know.', area(4, 'Social')],
       moment: ['Wait… {s’s} holding onto it!', 'Those little hands are learning to grab.', D + 'play-follow-toy.jpg', 'Most by 4 months', '{S’s} got a grip!', 'For now, put it in {p} hand.', 'How grasping develops', area(4, 'Movement')],
@@ -112,7 +112,7 @@
       hard: ['feet', 'Not steady yet?', 'Bare feet and a clear floor help.', area(12, 'Movement')],
       moment: ['And then {s’ll} let go.', '{S} may stand for a second before {s} {realize|realizes} it.', D + 'walk-steps.jpg', 'Watch for it', 'Standing alone.', 'Stay close for the wobbles.', 'How first steps usually start', area(12, 'Movement')],
       rows: [['ear', 'Mama, dada or a name for you', 'Those sounds are starting to mean you.', 'Talking', /(mama|name for)/i],
-        ['eye', 'Putting things in', 'In and out, again and again.', 'Thinking', /(container|puts? )/i],
+        ['wave', 'Waving bye-bye', 'Wave at every hello and goodbye.', 'Talking', /wave/i],
         ['hand', 'Pincer grasp', 'Picking up food with two fingers.', 'Movement', /(thumb|pincer|finger)/i]],
       signs: ['{P} hands have something to say.', 'Not signing back yet? Keep going.',
         [['eat', 'Eat', 'Fingers to lips'], ['water', 'Water', '“W” to chin'], ['help', 'Help', 'Lift on palm']],

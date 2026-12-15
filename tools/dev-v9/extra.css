@@ -5,7 +5,7 @@
 #main .dvp .x-an6{background:#ebe6fb;display:block}
 #main .dvp .x-an6 a{color:#625084}
 #main .dvp .x-hd5 small{display:block}
-#main .dvp .x-ib{color:#625084}
+#main .dvp .x-ib,#main .dvp .x-pr .x-ib{color:#625084}
 #main .dvp .x-ib svg{width:20px;height:20px}
 #main .dvp .x-pr{background:#f3f0fc}
 #main .dvp .x-pr > div > span{display:block}
