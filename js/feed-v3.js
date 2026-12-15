@@ -127,7 +127,7 @@
     hurts: () => pumpOnly() ? 'tq8' : 'tq2', toomuch: () => pumpOnly() ? 'tq7' : 'tq6',
     nipples: 'nip', flnurse: 'fl_nurse', nholds: 'nholds', flbottle: 'fl_bottle',
     // From about 3½ months the Vitamin D page becomes Vitamin D & iron (ready-for-solids-brief: iron from 4 months, AAP)
-    vitd: () => days() >= 105 ? (feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b') : feed() === 'Formula' ? 'vitd_f' : 'vitd', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
+    vitd: () => days() >= 105 ? PICK.vdi() : feed() === 'Formula' ? 'vd3_f' : nurse() ? 'vd3_n' : 'vd3_p', food: 'food', ep: 'ep', clean: 'clean', ready: 'ready2',
     bottles: () => feed() === 'Formula' ? 'bhub5_formula' : feed() === 'Both' ? 'topup' : 'bhub5_pump',
     milk: () => MILK()[pick.milk != null ? pick.milk : milkStage()],
     enough: () => nurse() ? 'enough3_n' : feed() === 'Formula' ? 'enough3_f' : 'enough3_p', store: 'store', bottlekeep: 'store_f', size: 'size',
@@ -150,7 +150,7 @@
     // Meals allergens assume all 9 are going; until then, the First foods tracker (with first-taste steps) is the right page.
     mlallergens: () => algTried().length < 9 ? PICK.ffallergens() : 'mlal_' + ALG[pick.mlal || 0],
     ffallergens: () => { const k = ALG[pick.ffal != null ? pick.ffal : Math.max(0, ALG.findIndex(x => !algTried().includes(x)))] || 'peanut'; return 'ffal_' + k + (algTried().includes(k) ? '_t' : ''); },
-    vdi: () => feed() === 'Formula' ? 'vdi_f' : feed() === 'Both' ? 'vdi_c' : 'vdi_b',
+    vdi: () => feed() === 'Formula' ? 'vdi3_f' : feed() === 'Both' ? 'vdi3_c' : 'vdi3_b',
     mfchallenges: 'hub3', supply: () => pumpOnly() ? 'sup_p' : 'sup_n', firstbottle: 'fb', pack: 'pk', packf: 'pkf', cheat: () => feed() === 'Formula' ? 'cg_fm' : 'cg_bm'
   };
   // Your milk: one template per stage, opening on the stage that fits his age. Tapping a drop switches stage in place.
