@@ -27,7 +27,7 @@ css = """<style>
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .vs>div{background:#fff;border-radius:18px;overflow:hidden}
 .vs .ph{position:relative}.vs img{width:100%;aspect-ratio:1/0.85;object-fit:cover;display:block}
-.vs .chip{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;font-weight:700;color:#25304a;display:flex;align-items:center;gap:6px}
+.vs .chip{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;font-weight:700;color:#25304a;display:flex;align-items:center;gap:6px}
 .vs .chip i{width:8px;height:8px;border-radius:50%}
 .vs .ok{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(30,40,70,.15)}
 .vs .ok .ic{width:17px;height:17px;stroke:#2f8a5b;stroke-width:2.4}
@@ -79,7 +79,7 @@ body = (
  # 2 · the move: two numbered photo steps
  '<h2 class="h2">Make the move a gentle one.</h2>'
  '<div class="st2">'
- f'<div><div class="ph"><img src="{S}sl-bottom.jpg" style="object-position:40% 50%"><span class="n">1</span></div><b>Keep him close</b><span>Lower him onto his back, head supported.</span></div>'
+ f'<div><div class="ph"><img src="{S}sl-bottom.jpg" style="object-position:40% 50%"><span class="n">1</span></div><b>Bottom first</b><span>Then his head. Going slow keeps him calm.</span></div>'
  f'<div><div class="ph"><img src="{SP}down.jpg" style="object-position:50% 40%"><span class="n">2</span></div><b>Leave a little touch</b><span>A hand on his chest, then slowly lift it.</span></div></div>'
  # 3 · stirring
  '<h2 class="h2">Oh no. He’s stirring.</h2>'
