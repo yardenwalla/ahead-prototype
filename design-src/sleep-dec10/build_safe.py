@@ -172,7 +172,7 @@ body = (
  f'<div class="ot"><div><img id="sfi1" src="{N}dr-mild-a.jpg"><b id="sfa">Light pajamas</b></div><i>+</i><div><img id="sfi2" src="{N}dr-mild-b.jpg"><b id="sfb">Light sleep sack</b></div></div>'
  '<p class="ftn">An example outfit. Follow his sleep sack’s temperature guide.</p>'
  f'<div class="wi wl" data-only="young" data-anchor-y="sleep-rolling" data-go="chg:Sleep:d:swaddle"><div><b>Swaddling him instead?</b><span>How to wrap him safely, and when to stop.</span></div>{CV}</div>'
- f'<div class="wi wl" data-only="older" data-anchor-o="sleep-rolling" data-go="chg:Sleep:d:rolling"><div><b>Rolling or sitting up?</b><span>Swaddles are done. Here’s what changes.</span></div>{CV}</div>'
+ f'<div class="wi wl" data-only="older" data-anchor-o="sleep-rolling" data-go="chg:Sleep:d:rolling"><div><b>Rolling or sitting up?</b><span data-anchor-o="sleep-crib-height">Swaddles are done. Here’s what changes.</span></div>{CV}</div>'
  '</div>'
  f'<div class="sstk"><small>A LITTLE TRICK</small><b>Cold little hands are normal.</b><span>Feel his chest instead. Hot or sweaty? Take off a layer. Skip hats indoors.</span></div>'
  # 5 · elsewhere: sselw photo cards side by side
