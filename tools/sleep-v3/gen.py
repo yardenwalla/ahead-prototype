@@ -218,7 +218,7 @@ def main():
             '#main .sv3 h1,#main .sv3 h2,#main .sv3 h3,#main .sv3 b{font-weight:700}#main .sv3 img{max-width:none}#main .sv3 a{text-decoration:none}',
             '#main :where(.sv3) svg{width:auto;height:auto}',
             '#main .sv3 button{text-align:center}',
-            '#main .sv3:not(.is-nurse) [data-only=nurse]{display:none}',
+            '#main .sv3:not(.is-nurse) [data-only=nurse],#main .sv3.is-nurse [data-only=bottle]{display:none}',
             '#main .sv3:not(.is-young) [data-only=young],#main .sv3.is-young [data-only=older]{display:none}',   # swaddling vs moving, by Sleep stage   # shown only to families who nurse   # the app left-aligns buttons; switch labels sit in the middle
             '#main .sv3 [data-go],#main .sv3 [data-link]{cursor:pointer}',
             '#main .sv3 [data-go]:focus-visible,#main .sv3 [data-link]:focus-visible{outline:2px solid #3d5a86;outline-offset:2px}']

@@ -32,7 +32,7 @@ css = """<style>
 .sgl img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
 .sgl>div{flex:1}.sgl b{display:block;font-size:15.5px;color:#25304a;line-height:1.3}.sgl>div>span{display:block;font-size:13.5px;color:#64708a;margin-top:2px}
 .sgs{background:rgba(255,255,255,.6);margin:0 0 12px}.sgs button{font-size:14px}
-.sgp{position:relative}.sgp img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:18px;display:block}
+.sgp{position:relative}.sgp img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;border-radius:18px;display:block}
 .sgp span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:#25304a}
 </style>"""
 
