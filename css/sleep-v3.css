@@ -122,13 +122,12 @@
 #main .sv3-nb .z-tp6 .z-trk.z-one{background:rgba(255,255,255,.55)}
 #main .sv3-nb .z-tp6 .z-band{padding:10px 10px 8px}
 #main .sv3-nb .z-gn+.z-lk,#main .sv3-nb .z-c5 .z-lk{margin-top:8px}
-#main .sv3-nb .z-st2x{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-#main .sv3-nb .z-st2x figure{margin:0}
-#main .sv3-nb .z-st2x img{width:100%;aspect-ratio:1/0.85;object-fit:cover;border-radius:16px;display:block}
-#main .sv3-nb .z-st2x figcaption b{display:block;font-size:15px;color:#25304a;margin-top:8px}
-#main .sv3-nb .z-st2x figcaption span{display:block;font-size:13.5px;color:#64708a;line-height:1.38;margin-top:1px}
-#main .sv3-nb .z-stc .z-stl{margin-top:12px}
-#main .sv3-nb .z-stn{border-top:1px solid #eceff5;margin:12px 0 0;padding-top:12px;font-size:14px;color:#5d6478;line-height:1.42}
+#main .sv3-nb .z-st2x{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#main .sv3-nb .z-st2x figure{margin:0;text-align:center}
+#main .sv3-nb .z-st2x img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+#main .sv3-nb .z-st2x figcaption b{display:block;font-size:14.5px;color:#25304a;margin-top:6px}
+#main .sv3-nb .z-st2x figcaption span{display:block;font-size:12.5px;color:#64708a;margin-top:1px}
+#main .sv3-nb .z-stc .z-stl2{margin-top:10px}
 #main .sv3-nb .z-hu5 b{font-size:18px!important;letter-spacing:-.2px}
 #main .sv3-nb .z-ib{width:38px!important;height:38px!important;border-radius:50%!important}
 #main .sv3-nb .z-ib .z-ic{width:19px!important;height:19px!important;stroke-width:1.8!important}

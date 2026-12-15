@@ -35,7 +35,7 @@ LINKS = {
     'nb': [('Spot his sleepy signs', 'Sleep:d:steps0'), ('Ways to get more sleep', 'Sleep:d:yoursleep'),
            ('When can I stop waking him?', 'Feeding:mock:v3:wake'), ('Asleep in your arms.', 'Sleep:d:transfer'),
            ('A safe little spot to sleep', 'Sleep:safe'), ('Not every night goes to plan.', 'Sleep:d:rough'),
-           ('HAPPENING NOW', 'Sleep:d:yoursleep'), ('How to swaddle safely and when to stop', 'Sleep:d:swaddle'), ('Next', 'stage:1')],
+           ('HAPPENING NOW', 'Sleep:d:yoursleep'), ('How to swaddle safely', 'Sleep:d:swaddle'), ('Next', 'stage:1')],
     'ln': [('When will he sleep through the night?', 'Sleep:d:stretch'), ('Day and night.', 'Sleep:d:daynight'),
            ('See how his awake time grows', 'Sleep:d:daynight'), ('Help him back to sleep at night', 'Sleep:d:wakes'),
            ('Bedtime can have a rhythm, too.', 'Sleep:d:routine'), ('Not every night goes to plan.', 'Sleep:d:rough'),
