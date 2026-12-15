@@ -152,4 +152,6 @@
 #main .dvp .x-an6 b,#main .dvp .x-an6 > span{display:block}
 /* Text columns can shrink to the card, so long lines are measured against the real width */
 #main .dvp .x-hd5 > div,#main .dvp .dv-nzr > div,#main .dvp .x-pr > div,#main .dvp .x-nx5 > div,#main .dvp .x-an6,#main .dvp .x-ph3 figure,#main .dvp .dv-signs figure{min-width:0}
+/* Section headers at the same size as Sleep and Feeding's card titles (Dec 14, Yarden) */
+#main .dvp h2.x-s5{font-size:17.5px;font-weight:700}
 
