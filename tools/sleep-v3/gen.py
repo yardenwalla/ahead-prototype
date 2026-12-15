@@ -54,7 +54,7 @@ LINKS = {
            ('Don’t go!', 'Sleep:d:goodbye'), ('Lowering his crib mattress', 'Sleep:d:mattress')],
     'signs': [],
     'yoursleep': [],
-    'safe': [('How to swaddle safely', 'Sleep:d:swaddle'), ('As he grows', 'Sleep:d:safegrow')],
+    'safe': [('Swaddling him instead?', 'Sleep:d:swaddle'), ('Rolling or sitting up?', 'Sleep:d:rolling'), ('As he grows', 'Sleep:d:safegrow')],
 }
 # Links whose words change with a switch (element id in the page).
 DYNAMIC = {'nb': ['nbl'], 'ln': ['dnl'], 'sm': ['sul'], 'tn': ['npl'], 'tw': ['twl']}
