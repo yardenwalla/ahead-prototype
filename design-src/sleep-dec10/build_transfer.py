@@ -65,30 +65,30 @@ def row(icon, tint, title, line):
 body = (
  '<div class="sg"><div class="k">SETTLING TO SLEEP</div>'
  '<h1>The trick is in the timing.</h1>'
- '<p>When Leo first falls asleep, he may wake at the slightest movement. Give him a few more minutes to settle into sleep before moving him.</p></div>'
+ '<p>Right after Leo falls asleep, the slightest move can wake him. So wait a little.</p></div>'
  # 1 · active vs quiet sleep, side by side
  '<div class="ra"><b>How to know when he’s ready.</b>'
  '<div class="vs">'
  f'<div><div class="ph"><img src="{S}sl-close.jpg" style="object-position:40% 30%"><span class="chip"><i style="background:#e0a458"></i>Active sleep</span></div>'
- '<b>Just drifting off</b><span>Fluttering eyelids, little twitches and funny faces.</span></div>'
+ '<b>Just drifting off</b><span>Fluttering eyes, twitches.</span></div>'
  f'<div class="pick"><div class="ph"><img src="{S}tr-deep.jpg" style="object-position:50% 35%"><span class="chip"><i style="background:#5677a6"></i>Quiet sleep</span><span class="ok">{svg(CHECK)}</span></div>'
- '<b>More settled</b><span>A relaxed face, still body and steadier breathing.</span></div></div>'
+ '<b>More settled</b><span>Still body, steady breathing.</span></div></div>'
  '<div class="tm"><div class="rg"><svg viewBox="0 0 62 62"><circle class="rgb" cx="31" cy="31" r="25"/><circle class="rgf" cx="31" cy="31" r="25"/></svg><b>5–8<small>MIN</small></b></div>'
- '<p><b>Already asleep in your arms?</b> Skip the walking. Try waiting 5–8 minutes from when he fell asleep.</p></div>'
- '<p class="clue">These are clues, not a test. You don’t need to time it perfectly.</p></div>'
+ '<p><b>Give it 5–8 minutes.</b> Count from when he fell asleep in your arms.</p></div>'
+ '<p class="clue">Clues, not a test. No need to time it perfectly.</p></div>'
  # 2 · the move: two numbered photo steps
  '<h2 class="h2">Make the move a gentle one.</h2>'
  '<div class="st2">'
- f'<div><div class="ph"><img src="{S}sl-bottom.jpg" style="object-position:40% 50%"><span class="n">1</span></div><b>Keep him close</b><span>Support his head and neck as you lower him onto his back.</span></div>'
- f'<div><div class="ph"><img src="{SP}down.jpg" style="object-position:50% 40%"><span class="n">2</span></div><b>Leave a little touch</b><span>Rest your hand gently on his chest, then slowly lift it away.</span></div></div>'
+ f'<div><div class="ph"><img src="{S}sl-bottom.jpg" style="object-position:40% 50%"><span class="n">1</span></div><b>Keep him close</b><span>Lower him onto his back, head supported.</span></div>'
+ f'<div><div class="ph"><img src="{SP}down.jpg" style="object-position:50% 40%"><span class="n">2</span></div><b>Leave a little touch</b><span>A hand on his chest, then slowly lift it.</span></div></div>'
  # 3 · stirring
  '<h2 class="h2">Oh no. He’s stirring.</h2>'
  '<div class="sgw">'
- + row(WIGGLE, '#e6edfb', 'A little wiggle or grunt?', 'Give him a moment. He may still be asleep.')
- + row(CRY, '#fbeee6', 'Waking up and getting upset?', 'Try soothing him where he is first. If he’s crying, pick him up and comfort him.')
+ + row(WIGGLE, '#e6edfb', 'A little wiggle or grunt?', 'Pause. He may still be asleep.')
+ + row(CRY, '#fbeee6', 'Waking up and getting upset?', 'Soothe him where he is. Crying? Pick him up.')
  + '</div>'
- '<div class="gk"><small>GOOD TO KNOW</small><b>Some transfers just won’t work.</b><span>It’s normal for him to want to fall asleep on you right now. You don’t need to teach him to fall asleep on his own yet.</span></div>'
- f'<div class="hu5 yhu"><div><small>A LITTLE HEADS UP</small><b>Getting sleepy yourself?</b><span>Skip the wait. Lay him on his back in his own firm, flat, empty bassinet.</span></div><img src="{S}hu-crib.svg"></div>'
+ '<div class="gk"><small>GOOD TO KNOW</small><b>Some transfers just won’t work.</b><span>Wanting to sleep on you is normal right now. Learning to settle on his own can wait.</span></div>'
+ f'<div class="hu5 yhu"><div><small>A LITTLE HEADS UP</small><b>Getting sleepy yourself?</b><span>Skip the wait. Lay him on his back in his empty bassinet.</span></div><img src="{S}hu-crib.svg"></div>'
  '</section></div>')
 
 open('sleep13_transfer.html', 'w').write(B.page + css + head + body)
