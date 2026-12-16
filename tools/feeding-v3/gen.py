@@ -172,14 +172,15 @@ def build_nbhome():
         card.append(a2)
     # Dec 15 (Yarden): vitamin D moves into the "getting enough" card as a photo row, so it leaves the help list below.
     glance = sec.select_one('.c5:has(.gs)')
-    glance.append(BeautifulSoup('<div class="vd5"><img src="assets/feeding/vitd-drop.jpg" style="object-position:38% 40%"/>'
+    glance.append(BeautifulSoup('<div class="vd5"><span class="ib"><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"></path></svg></span>'
         '<div><b>A little extra vitamin D.</b><span>Breast milk alone doesn’t provide enough. Daily drops fill the gap.</span></div>'
         '<svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>', 'html.parser'))
     sec.select('.rr')[1].decompose()
-    # Styled like the hard-moments row (.pr): a soft inset tile, warm sunshine tint for the "sunshine vitamin" (Dec 15)
-    css.append(('', '.vd5{display:flex;align-items:stretch;gap:11px;background:#fdf3e3;border-radius:16px;margin-top:14px;padding:0 10px 0 0;overflow:hidden}'
-        '.vd5 img{width:58px;min-height:64px;object-fit:cover;flex:none;display:block}.vd5>div{flex:1;padding:10px 0}.vd5 .cv{align-self:center}'
-        '.vd5 b{display:block;font-size:15.5px;color:#3c1f2e}.vd5 span{display:block;font-size:13px;color:#6d5a62;line-height:1.35;margin-top:2px}'))
+    # Styled like the hard-moments row (.pr) right below it: soft tile, white icon circle (Dec 15: icon, not a photo;
+    # rows use icons, and a thumbnail cut the baby's face in half). Warm tint for the "sunshine vitamin".
+    css.append(('', '.vd5{display:flex;align-items:center;gap:12px;background:#fdf3e3;border-radius:16px;margin-top:14px;padding:11px 12px}'
+        '.vd5 .ib{background:#fff}.vd5>div{flex:1}'
+        '.vd5 b{display:block;font-size:15.5px;color:#3c1f2e}.vd5>div span{display:block;font-size:13px;color:#6d5a62;line-height:1.35;margin-top:2px}'))
     # Switch: tappable, and the "on" state comes from data-tod, not a class.
     for el, st in zip(card.select('.sw5 > div'), ('day', 'eve', 'night')):
         el['data-tod-btn'] = st; el['role'] = 'button'; el['tabindex'] = '0'
@@ -188,7 +189,7 @@ def build_nbhome():
         ('.tp6 .k', {'data-slot': 'kicker'}),
         ('.an6[data-s=day] a', {'data-go': 'day'}), ('.an6[data-s=eve] a', {'data-go': 'cluster'}), ('.an6[data-s=night] a', {'data-go': 'wake'}),
         ('.c5:has(.gs) .hd5', {'data-go': 'enough'}), ('.c5:has(.gs) .gs', {'data-go': 'enough'}), ('.c5:has(.gs) .hd5 small', {'data-slot': 'day-label'}),
-        ('.vd5', {'data-go': 'vitd'}), ('.vd5 span', {'data-slot': 'vitd-s'}),
+        ('.vd5', {'data-go': 'vitd'}), ('.vd5 > div span', {'data-slot': 'vitd-s'}),
         ('.gs > div:nth-of-type(1) b', {'data-slot': 'feeds'}), ('.gs > div:nth-of-type(2) b', {'data-slot': 'wet'}), ('.gs > div:nth-of-type(3) b', {'data-slot': 'poops'}),
         ('.c5:has(.ph3)', {'data-go': 'feedwalk'}), ('.ph3 figure:nth-of-type(2) img', {'data-slot': 'drink-img'}),
         ('.pr', {'data-go': 'challenges'}),
