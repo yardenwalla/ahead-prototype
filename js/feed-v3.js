@@ -494,7 +494,7 @@
     const g1 = n ? ['Steady', 'Weight gain'] : f === 'Formula' ? [d < 91 ? '4–5 oz' : '4–6 oz', 'A feed, every 3–4 hrs'] : ['3–5 oz', 'A bottle of breast milk'];
     // Bottle families: bottles get bigger rather than feeds shorter (AAP: follow hunger cues, not a set amount).
     const gt = n ? 'Less time feeding. Enough milk?' : 'Bigger bottles. Enough milk?';
-    const gsub = n ? 'Shorter feeds don’t necessarily mean less milk. Look at the bigger picture.' : 'Let {p} cues set the amount, not the bottle. Look at the bigger picture.';
+    const gsub = n ? 'Shorter feeds don’t always mean less milk.' : 'Let {p} cues set the amount, not the bottle.';
     // The first row changes by family; formula families already reach "how much" from the enough card, so theirs goes.
     const mfa = f === 'Formula' ? '' : f === 'Both' ? 'Topping up with formula' : pumpOnly() ? 'Pumping & bottles' : 'His first bottle';
     const mfas = f === 'Both' ? 'A little extra milk, after nursing.' : pumpOnly() ? 'The whole routine, start to finish.' : 'A little practice, no pressure.';

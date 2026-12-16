@@ -205,23 +205,27 @@ def build_mfhome():
     the two feed strips as one switch (Those early weeks / As he grows), a bottle version of the "enough" card (runtime),
     every link the older page had (mfm7) kept. Rows and photos change at runtime by how the family feeds."""
     soup, sec = section('mf_dec15.html')
-    css = [('', styles(soup)),
-           ('[data-mf="0"]', '.mq .fy[data-s="1"]{visibility:hidden}'), ('[data-mf="1"]', '.mq .fy[data-s="0"]{visibility:hidden}'),
-           ('[data-mf="0"]', '.mq .sw span[data-mf-btn="0"]{background:#8f2f5a;color:#fff}'), ('[data-mf="1"]', '.mq .sw span[data-mf-btn="1"]{background:#8f2f5a;color:#fff}')]
+    css = [('', styles(soup))]
+    for st in ('0', '1'):
+        o = '1' if st == '0' else '0'
+        css.append((f'[data-mf="{st}"]', f'.fy[data-s="{o}"]{{visibility:hidden}}.an6[data-s="{o}"]{{visibility:hidden}}'
+                    f'.tp6 .sw5 div[data-mf-btn="{st}"]{{background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.08)}}'))
     for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
     for el in sec.select('[data-mf-btn]'): el['role'] = 'button'; el['tabindex'] = '0'
+    # The answer under the switch is a pair, like Newborn's Day/Evening/Night answers; data-mf shows one.
     mark(sec, [
-        ('.mq .lk', {'data-go': 'mfday'}),
-        ('.ge h2', {'data-slot': 'gt'}), ('.ge .sb', {'data-slot': 'gsub'}),
-        ('.ge .gt', {'data-go': 'mfglance'}), ('.ge .lk', {'data-go': 'mfglance'}),
-        ('.gt > div:nth-of-type(1) b', {'data-slot': 'g1'}), ('.gt > div:nth-of-type(1) span', {'data-slot': 'g1s'}),
-        ('.nf .np', {'data-go': 'nights'}), ('.nf .lk', {'data-go': 'nights'}),
+        ('.an6 a', {'data-go': 'mfday'}),
+        ('.ge .hd5', {'data-go': 'mfglance'}), ('.ge .gs', {'data-go': 'mfglance'}),
+        ('.ge .hd5 b', {'data-slot': 'gt'}), ('.ge .hd5 small', {'data-slot': 'gsub'}),
+        ('.gs > div:nth-of-type(1) b', {'data-slot': 'g1'}), ('.gs > div:nth-of-type(1) span', {'data-slot': 'g1s'}),
+        ('.nf .hd5', {'data-go': 'nights'}), ('.nf .np', {'data-go': 'nights'}),
         ('.tw figure:nth-of-type(1)', {'data-go': 'ryb'}), ('.tw figure:nth-of-type(1) img', {'data-slot': 'img-away'}),
         ('.tw figure:nth-of-type(2)', {'data-go': 'hungry'}), ('.tw figure:nth-of-type(2) img', {'data-slot': 'img-hungry'}),
-        ('.pr3', {'data-go': 'mfchallenges'}),
-        ('.cf .ra', {'data-go': 'mfa', 'data-row': 'a'}), ('.cf .ra b', {'data-slot': 'mfa'}), ('.cf .ra > div span', {'data-slot': 'mfa-s'}),
-        ('.cf .rb', {'data-go': 'mftime'}), ('.cf .rb > div span', {'data-slot': 'mftime-s'}),
-        ('.cf .rc', {'data-go': 'cheat'}),
+        ('.pr', {'data-go': 'mfchallenges'}),
+        ('.hu5', {'data-go': 'mftime'}),
+        ('.rows .ra', {'data-go': 'mfa', 'data-row': 'a'}), ('.rows .ra b', {'data-slot': 'mfa'}), ('.rows .ra > div span', {'data-slot': 'mfa-s'}),
+        ('.rows .rb', {'data-go': 'mftime'}), ('.rows .rb > div span', {'data-slot': 'mftime-s'}),
+        ('.rows .rc', {'data-go': 'cheat'}),
         ('.nx5', {'data-go': 'next2'}),
     ])
     personalize(sec, 'mfhome', {})
