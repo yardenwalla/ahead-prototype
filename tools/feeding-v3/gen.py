@@ -228,11 +228,27 @@ def build_rfshome():
     css_text = styles(soup)
     for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
     for i, f in enumerate(sec.select('.sg figure')): f['class'] = [c for c in f.get('class', []) if c != 'on']; f['data-sign'] = str(i)
+    # Dec 15 (Yarden's mock): the closing card shows milk + first tastes instead of "Milk isn't going anywhere."
+    # Kept: its link to the milk-and-solids page and the "Milk feeds not going to plan?" row.
+    huw = sec.select_one('.hu5w'); huw.select_one('.hu5').replace_with(BeautifulSoup(
+        '<div class="sm7"><h2>Same milk. Something new.</h2>'
+        '<div class="eq7"><figure><img src="assets/feeding_new/tu-nurse.jpg" style="object-position:50% 0%"/><figcaption>His usual milk</figcaption></figure>'
+        '<span class="pl7">+</span><figure><img src="assets/feeding_new/menu-6.jpg"/><figcaption>First tastes</figcaption></figure></div>'
+        '<p>No need to rearrange his day. A little food joins his usual feeds.</p>'
+        '<a>Fitting food into his day <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>', 'html.parser'))
+    css_text += ('.sm7{padding:16px 16px 12px}.sm7 h2{font-size:20px;line-height:1.2;margin:0;color:#3c1f2e}'
+        '.eq7{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:8px;margin-top:12px}'
+        '.eq7 figure{margin:0}.eq7 img{width:100%;height:112px;object-fit:cover;border-radius:14px;display:block}'
+        '.eq7 figcaption{font-size:13px;font-weight:600;color:#6d5a62;margin-top:6px}'
+        '.pl7{font-size:22px;font-weight:700;color:#8f2f5a;line-height:112px}'
+        '.sm7 p{margin:12px 0 0;font-size:14.5px;line-height:1.38;color:#4f4248}'
+        '.sm7 a{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14.5px;font-weight:700;color:#8f2f5a}')
     mark(sec, [
 ('.an6 b', {'data-slot': 'signs'}), ('.an6 span', {'data-slot': 'signs-s'}), ('.an6 a', {'data-go': 'rfsready'}),
         ('.c5:has(.ph3)', {'data-go': 'rfssetup'}), ('.c5:has(.bw)', {'data-go': 'rfsways'}),
         ('.rw:nth-of-type(1)', {'data-go': 'rfsallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'rfswaiton'}), ('.pr', {'data-go': 'rfsgag'}),
-        ('.hu5', {'data-go': 'rfsmilk'}), ('.hub', {'data-go': 'mfchallenges'}), ('.nx5', {'data-go': 'next3'}),
+        ('.sm7 .eq7', {'data-go': 'rfsmilk'}), ('.sm7 a', {'data-go': 'rfsmilk'}), ('.eq7 figure:nth-of-type(1) img', {'data-slot': 'rfs-milk-img'}),
+        ('.hub', {'data-go': 'mfchallenges'}), ('.nx5', {'data-go': 'next3'}),
     ])
     personalize(sec, 'rfshome', {'before': [('2 of 3 signs. Getting close!', 'SIGNS_B'), ('Look for all three together, around 6 months.', 'SIGNS_S')]})
     return 'rfshome', sec, [('', css_text)]

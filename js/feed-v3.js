@@ -509,7 +509,9 @@
   // Still getting ready past 7 months: most babies have started by now, so point to the pediatrician (kept from the older page).
   function rfsHome() { const on = signsGet(), t = signsText(on.length), b = t[0], sp = days() >= 213 ? 'Most start around 6 months. Bring your feeding questions to the checkup.' : t[1];
     // Filled by text, not slots, so the page reads right wherever it's rendered.
-    return `<div class="fv3 fv3-rfshome">${render('rfshome', {}, root => root.querySelectorAll('[data-sign]').forEach(f => { const y = on.includes(+f.dataset.sign);
+    // Bottle-fed babies see a bottle in the "His usual milk" photo, not nursing (Dec 15).
+    const milkImg = nurse() ? null : { src: 'assets/feeding_new/tu-bottle.jpg', style: 'object-position:50% 5%' };
+    return `<div class="fv3 fv3-rfshome">${render('rfshome', { 'rfs-milk-img': milkImg }, root => root.querySelectorAll('[data-sign]').forEach(f => { const y = on.includes(+f.dataset.sign);
       f.classList.toggle('x-on', y); f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', y);
       f.setAttribute('aria-label', f.textContent.trim()); f.setAttribute('onclick', '__fv3Sign(this)'); f.setAttribute('onkeydown', kb); })).replace('SIGNS_B', F(b)).replace('SIGNS_S', F(sp))}</div>`;
   }
