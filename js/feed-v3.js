@@ -47,7 +47,9 @@
     // Rows that depend on how the family feeds (see mfHome)
     mfglance: () => nurse() ? 'v3:weight' : 'v3:amount',
     mfa: () => feed() === 'Formula' ? 'v3:packf' : feed() === 'Both' ? 'v3:bottles' : pumpOnly() ? 'v3:bottles' : 'v3:firstbottle',
-    mfb: () => feed() === 'Formula' ? 'v3:amount' : 'v3:pack'
+    mfb: () => feed() === 'Formula' ? 'v3:amount' : 'v3:pack',
+    // Dec 15: "Getting ready for time apart" opens the time-apart page (what to leave, what to pack; it links the cheat sheet)
+    mftime: () => feed() === 'Formula' ? 'v3:packf' : 'v3:pack'
   };
   const goAttr = key => { const v = typeof GO[key] === 'function' ? GO[key]() : GO[key]; if (!v) return ''; const r = v[0] === '!' ? v.slice(1) : route(v);
     return ` onclick="event.stopPropagation();openPage('${r}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0"`; };
@@ -485,11 +487,25 @@
   /* ---------------- Milk feeds main page ---------------- */
   // What the glance tile shows: nursing families can't count ounces, so steady weight gain sits beside wet diapers;
   // bottle families get the amount for his age. (Outside review, Dec 5: a feed interval isn't an intake sign.)
-  function mfHome() { const f = feed(), d = days();
-    const g1 = nurse() ? ['Steady', 'Weight gain'] : f === 'Formula' ? [d < 91 ? '4–5 oz' : '4–6 oz', 'A feed, every 3–4 hrs'] : ['3–5 oz', 'A bottle of breast milk'];
-    const mfa = f === 'Formula' ? 'Packing formula to go' : f === 'Both' ? 'Topping up with formula' : pumpOnly() ? 'Pumping & bottles' : 'Getting started with bottles';
-    const mfb = f === 'Formula' ? 'How much per bottle' : 'How much milk to leave';
-    return `<div class="fv3 fv3-mfhome">${render('mfhome', { g1: g1[0], g1s: g1[1], mfa, mfb })}</div>`;
+  // Dec 15 story: the switch opens on "As he grows" (the parent is in this stage now) and changes only the strip in the top card.
+  window.__fv3Mf = (el, st) => { const w = el.closest('.fv3-mfhome'); if (!w) return; w.dataset.mf = st;
+    w.querySelectorAll('[data-mf-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mfBtn === st)); };
+  function mfHome() { const f = feed(), d = days(), n = nurse();
+    const g1 = n ? ['Steady', 'Weight gain'] : f === 'Formula' ? [d < 91 ? '4–5 oz' : '4–6 oz', 'A feed, every 3–4 hrs'] : ['3–5 oz', 'A bottle of breast milk'];
+    // Bottle families: bottles get bigger rather than feeds shorter (AAP: follow hunger cues, not a set amount).
+    const gt = n ? 'Wait, was that a whole feed?' : 'Bigger bottles. Enough milk?';
+    const gsub = n ? '{S’s} getting better at drinking. A shorter feed doesn’t necessarily mean {s’s} getting less milk.' : 'Let {p} cues set the amount, not the bottle.';
+    // The first row changes by family; formula families already reach "how much" from the enough card, so theirs goes.
+    const mfa = f === 'Formula' ? '' : f === 'Both' ? 'Topping up with formula' : pumpOnly() ? 'Pumping & bottles' : 'His first bottle';
+    const mfas = f === 'Both' ? 'A little extra milk, after nursing.' : pumpOnly() ? 'The whole routine, start to finish.' : 'A little practice, no pressure.';
+    const slots = { g1: g1[0], g1s: g1[1], gt, gsub, mfa, 'mfa-s': mfas,
+      'mftime-s': f === 'Formula' ? 'How many bottles to pack.' : 'What to leave and what to pack.',
+      'img-away': n ? null : { src: 'assets/feeding_new/ryb-away.png', style: 'object-position:50% 30%' },
+      'img-hungry': n ? null : { src: 'assets/feeding_new/ryb-fast.png', style: 'object-position:50% 40%' } };
+    const html = render('mfhome', slots, root => { if (!mfa) root.querySelectorAll('[data-row="a"]').forEach(r => r.remove());
+      root.querySelectorAll('[data-mf-btn]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.mfBtn === '1');
+        b.setAttribute('onclick', `__fv3Mf(this,'${b.dataset.mfBtn}')`); b.setAttribute('onkeydown', kb); }); });
+    return `<div class="fv3 fv3-mfhome" data-mf="1">${html}</div>`;
   }
   /* ---------------- Ready for solids main page ---------------- */
   // The sign tiles record what the parent has noticed. They never certify readiness or move the stage (stage pattern, Dec 4).
