@@ -32,7 +32,7 @@ FLOWS = [
  ('Seen it: small skill', P(6), ["openPage('development-domain:6:Thinking')", "CLICK:Seen it"]),
  ('Seen it: big first, See it in Memories', P(6), ["openPage('development-domain:6:Movement')", "CLICK:Seen it", "TOAST:See it in Memories"]),
  # Checkups: these live in Health, never Memories
- ('Checkup past due: Mark it as done', P(5), ["openPage('health-visit:2')", "CLICK:Mark it done", "CLICK:Mark it done"]),
+ ('Checkup past due: Mark it as done', P(5), ["openPage('health-visit:2')", "CLICK:We’ve been to this checkup"]),   # Dec 16: Health's new checkup pages
  ('Checkup date saved, 4 days out', P(5.85), ["openPage('visit-form:plan-6')", f"document.querySelector('#main input[type=date]').value='{day(4)}'", "CLICK:Save the date"]),
  ('Checkup date saved, 2 days out, then Home', P(8.5), ["navigate('home')", f"saveJourneyVisit(9,{{date:'{day(2)}',status:'planned'}})", "navigate('home')"]),
  ('Home checkup: Yes, it’s done', P(4.6), ["navigate('home')", "CLICK:Yes, it’s done"]),
