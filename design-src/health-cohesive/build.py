@@ -32,7 +32,7 @@ ART = {
  'crawl': svg('<circle cx="24" cy="30" r="12" fill="#e3f0e6"/><circle cx="21" cy="29" r="1.5" fill="'+G+'"/><path d="M19 35q4 3 8 0"/><path fill="#fff" d="M36 34c8-6 26-6 34 2 6 6 4 16-4 18H44c-8 0-12-6-10-12"/><path d="M42 54l-4 14h-8M62 54l6 14h8"/><path d="M30 40l-4 12"/>'),
  'blocks': svg('<rect x="12" y="44" width="28" height="28" rx="4" fill="#fdeee6"/><rect x="46" y="44" width="28" height="28" rx="4" fill="#e7ebf8"/><rect x="29" y="14" width="28" height="28" rx="4" fill="#e3f0e6" transform="rotate(-6 43 28)"/><path d="M22 58h8M56 52v12M38 22l6 12 6-12"/>'),
  'tooth': svg('<path fill="#fff" d="M26 14c-8 0-14 7-12 18 2 9 6 13 7 24 1 9 3 16 8 16 6 0 5-14 9-20 2-3 5-3 7 0 4 6 3 20 9 20 5 0 7-7 8-16 1-11 5-15 7-24 2-11-4-18-12-18-7 0-10 4-16 4s-9-4-15-4Z"/><path d="M26 24q4-4 9-3"/>'),
- 'video': svg('<rect x="10" y="16" width="60" height="44" rx="8" fill="#fff"/><path d="M34 29v18l15-9Z" fill="#e3f0e6"/><path d="M70 30l14-8v32l-14-8"/><path d="M22 66h36"/>'),
+ 'video': svg('<g transform="translate(-6 8)"><rect x="10" y="16" width="60" height="44" rx="8" fill="#fff"/><path d="M34 29v18l15-9Z" fill="#e3f0e6"/><path d="M70 30l14-8v32l-14-8"/><path d="M22 66h36"/></g>'),
  'eye': svg('<path fill="#fff6dc" d="M8 41s14-22 36-22 36 22 36 22-14 22-36 22S8 41 8 41Z"/><circle cx="44" cy="41" r="11" fill="#fff"/><circle cx="44" cy="41" r="4.5" fill="'+G+'"/>'),
  'steth': svg('<path d="M24 10v18a16 16 0 0 0 32 0V10"/><path d="M40 44v8a17 17 0 0 0 34 0v-6"/><circle cx="74" cy="40" r="7" fill="#e7ebf8"/><path d="M20 10h8M52 10h8"/>'),
  'face': svg('<circle cx="44" cy="42" r="28" fill="#fdeee6"/><circle cx="35" cy="38" r="2.6" fill="'+G+'"/><circle cx="53" cy="38" r="2.6" fill="'+G+'"/><path d="M34 52q10 6 20 0"/><path d="M14 22q6-6 12-6"/>'),
