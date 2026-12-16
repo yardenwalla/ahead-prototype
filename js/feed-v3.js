@@ -460,7 +460,7 @@
   const glance = () => { const d = days(), n = Math.max(1, d), fmOnly = feed() === 'Formula';
     return { 'day-label': d <= 42 ? `What to look for today · Day ${n}` : 'What to look for each day',
       // AAP: breastfed and partly breastfed babies need 400 IU a day; formula covers it only from about 32 oz a day.
-      'vitd-s': fmOnly ? 'Formula has some, but not enough yet. Daily drops help fill the gap.' : 'Breast milk alone doesn’t provide enough. Daily drops help fill the gap.',
+      'vitd-s': fmOnly ? 'Formula has some, but not enough yet. Daily drops help fill the gap.' : 'Breast milk alone doesn’t provide enough. Daily drops fill the gap.',
       feeds: '8–12', wet: (n >= 6 ? 6 : n) + '+', poops: fmOnly && n >= 5 ? '1+' : Math.min(n, 3) + '+' }; };
 
   // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.

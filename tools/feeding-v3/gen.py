@@ -173,12 +173,13 @@ def build_nbhome():
     # Dec 15 (Yarden): vitamin D moves into the "getting enough" card as a photo row, so it leaves the help list below.
     glance = sec.select_one('.c5:has(.gs)')
     glance.append(BeautifulSoup('<div class="vd5"><img src="assets/feeding/vitd-drop.jpg" style="object-position:38% 40%"/>'
-        '<div><b>A little extra vitamin D.</b><span>Breast milk alone doesn’t provide enough. Daily drops help fill the gap.</span></div>'
+        '<div><b>A little extra vitamin D.</b><span>Breast milk alone doesn’t provide enough. Daily drops fill the gap.</span></div>'
         '<svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>', 'html.parser'))
     sec.select('.rr')[1].decompose()
-    css.append(('', '.vd5{display:flex;align-items:center;gap:10px;border-top:1px solid #f1ebe8;margin-top:12px;padding-top:12px}'
-        '.vd5 img{width:46px;height:42px;object-fit:cover;border-radius:10px;flex:none}.vd5>div{flex:1}'
-        '.vd5 b{display:block;font-size:15.5px;color:#3c1f2e}.vd5 span{display:block;font-size:13px;color:#7d7580;line-height:1.35;margin-top:1px}'))
+    # Styled like the hard-moments row (.pr): a soft inset tile, warm sunshine tint for the "sunshine vitamin" (Dec 15)
+    css.append(('', '.vd5{display:flex;align-items:stretch;gap:11px;background:#fdf3e3;border-radius:16px;margin-top:14px;padding:0 10px 0 0;overflow:hidden}'
+        '.vd5 img{width:58px;min-height:64px;object-fit:cover;flex:none;display:block}.vd5>div{flex:1;padding:10px 0}.vd5 .cv{align-self:center}'
+        '.vd5 b{display:block;font-size:15.5px;color:#3c1f2e}.vd5 span{display:block;font-size:13px;color:#6d5a62;line-height:1.35;margin-top:2px}'))
     # Switch: tappable, and the "on" state comes from data-tod, not a class.
     for el, st in zip(card.select('.sw5 > div'), ('day', 'eve', 'night')):
         el['data-tod-btn'] = st; el['role'] = 'button'; el['tabindex'] = '0'
