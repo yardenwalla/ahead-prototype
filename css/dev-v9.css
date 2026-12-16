@@ -84,12 +84,10 @@
 #main .dvp .x-band{background:#ddd5f6}
 #main .dvp .x-an6{background:#ebe6fb;display:block}
 #main .dvp .x-an6 a{color:#625084}
-#main .dvp h1{text-wrap:balance}
 #main .dvp .x-hd5 small{display:block}
-#main .dvp .x-ib{color:#625084}
+#main .dvp .x-ib,#main .dvp .x-pr .x-ib{color:#625084}
 #main .dvp .x-ib svg{width:20px;height:20px}
 #main .dvp .x-pr{background:#f3f0fc}
-#main .dvp .x-pr > div > b,#main .dvp .x-pr > div > span,#main .dvp .x-hd5 b{text-wrap:balance}
 #main .dvp .x-pr > div > span{display:block}
 #main .dvp .x-nx5{border-color:#c9bbe8}
 #main .dvp .x-nx5 small{color:#625084}
@@ -117,11 +115,10 @@
 #main .dvp .dv-ax{display:flex;justify-content:space-between;font-size:12.5px;color:#6d6380;margin-top:6px}
 /* Photo tiles: square photos, captions on even lines */
 #main .dvp .x-ph3 img{aspect-ratio:1/1;height:auto;object-position:50% 50%}
-#main .dvp .x-ph3 figcaption b,#main .dvp .x-ph3 figcaption span{display:block;text-wrap:balance}
-#main .dvp .x-ph3 figcaption span{min-height:2.7em}
+#main .dvp .x-ph3 figcaption b,#main .dvp .x-ph3 figcaption span{display:block}
 /* Moment card */
-#main .dvp .dv-nzr{display:flex;gap:16px;align-items:center;margin-top:12px}
-#main .dvp .dv-nzr img{width:132px;height:132px;object-fit:cover;border-radius:14px;flex:none}
+#main .dvp .dv-nzr{display:flex;gap:14px;align-items:center;margin-top:12px}
+#main .dvp .dv-nzr img{width:108px;height:108px;object-fit:cover;border-radius:14px;flex:none}
 #main .dvp .dv-nzr b{display:block;font-size:15.5px;color:#2f2430}
 #main .dvp .dv-nzr span{display:block;font-size:14px;color:#6d6570;margin-top:3px;line-height:1.35}
 #main .dvp .dv-chip{display:inline-block;white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.3px;color:#625084;background:#ece6fb;border-radius:20px;padding:3px 9px;margin-bottom:8px}
@@ -152,7 +149,9 @@
 #main .dv-pills .on .dv-dot{background:#fff}
 #main .dv-ahead{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #ebe6df;border-radius:14px;padding:10px 14px;margin:-4px 0 12px;font:500 14px Figtree,Inter,sans-serif;color:#6d6570}
 #main .dv-ahead button{all:unset;cursor:pointer;color:#625084;font-weight:650}
-/* No word left alone on a line */
-#main .dvp .x-an6 b,#main .dvp .x-an6 > span{display:block;text-wrap:balance}
-#main .dvp .x-tx p,#main .dvp .x-hd5 small,#main .dvp .dv-nzr span,#main .dvp .x-nx5 span,#main .dvp .x-nf5,#main .dvp .dv-signtip{text-wrap:pretty}
+#main .dvp .x-an6 b,#main .dvp .x-an6 > span{display:block}
+/* Text columns can shrink to the card, so long lines are measured against the real width */
+#main .dvp .x-hd5 > div,#main .dvp .dv-nzr > div,#main .dvp .x-pr > div,#main .dvp .x-nx5 > div,#main .dvp .x-an6,#main .dvp .x-ph3 figure,#main .dvp .dv-signs figure{min-width:0}
+/* Section headers at the same size as Sleep and Feeding's card titles (Dec 14, Yarden) */
+#main .dvp h2.x-s5{font-size:17.5px;font-weight:700}
 
