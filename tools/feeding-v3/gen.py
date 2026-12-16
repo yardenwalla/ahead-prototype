@@ -216,7 +216,7 @@ def build_mfhome():
     mark(sec, [
         ('.an6 a', {'data-go': 'mfday'}),
         ('.ge .hd5', {'data-go': 'mfglance'}), ('.ge .gs', {'data-go': 'mfglance'}),
-        ('.ge .hd5 b', {'data-slot': 'gt'}), ('.ge .hd5 small', {'data-slot': 'gsub'}),
+        ('.ge .hd5 b', {'data-slot': 'gt'}), ('.ge .gsb', {'data-slot': 'gsub'}),
         ('.gs > div:nth-of-type(1) b', {'data-slot': 'g1'}), ('.gs > div:nth-of-type(1) span', {'data-slot': 'g1s'}),
         ('.nf .hd5', {'data-go': 'nights'}), ('.nf .np', {'data-go': 'nights'}),
         ('.tw figure:nth-of-type(1)', {'data-go': 'ryb'}), ('.tw figure:nth-of-type(1) img', {'data-slot': 'img-away'}),

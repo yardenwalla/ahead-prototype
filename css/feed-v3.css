@@ -1135,6 +1135,8 @@
 #main .fv3-mfhome .x-fy[data-s="1"] .x-fx i{flex:0 0 26%}
 #main .fv3-mfhome .x-fx em.x-w{flex:2.4}
 #main .fv3-mfhome .x-fy[data-s="1"] .x-fx em:not(.x-w){flex:.5}
+#main .fv3-mfhome .x-gsb{margin:4px 0 0;font-size:13.5px;line-height:1.38;color:#7d7580}
+#main .fv3-mfhome .x-tw b{white-space:nowrap}
 #main .fv3-mfhome .x-gs2c{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #main .fv3-mfhome .x-np{background:#f8f2ee;border-radius:16px;padding:12px 12px 10px;margin-top:12px}
 #main .fv3-mfhome .x-nr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
