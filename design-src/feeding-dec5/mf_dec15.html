@@ -144,15 +144,15 @@ body{margin:0;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoot
 /* mf_dec15 (design pass): Yarden's Milk feeds story on the Newborn page's own components */
 .tp6 h1{max-width:230px}
 .tp6 .tt{padding-bottom:0}.tp6 .ld6{margin:-4px 16px 12px;font-size:14px;line-height:1.38;color:#7d6a72}
-.cf{margin-top:16px}
+
 .anz{display:grid}.anz .an6{grid-area:1/1;padding-bottom:0}.an6.anl{padding-top:0}
 .sw2{grid-template-columns:1fr 1fr!important}
 .tp6 .band .fz{display:grid;margin-top:8px}
 .tp6 .band .fy{grid-area:1/1}
 .fx{display:flex;gap:5px;height:34px}
-.fx i{flex:3;display:grid;place-items:center;background:#fff;border-radius:10px;font-style:normal;font-size:13px;font-weight:700;color:#8f2f5a}
+.fx i{flex:2;display:grid;place-items:center;background:#fff;border-radius:10px;font-style:normal;font-size:13px;font-weight:700;color:#8f2f5a}
 .fx em{flex:1;background:rgba(255,255,255,.35);border:1.5px dashed rgba(143,74,104,.25);border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:12.5px;color:#7d6a72;white-space:nowrap}
-.fy[data-s="1"] .fx i{flex:0 0 18%}.fx em.w{flex:2.4}
+.fy[data-s="0"] .fx em{flex:.45}.fy[data-s="1"] .fx i{flex:0 0 26%}.fx em.w{flex:2.4}.fy[data-s="1"] .fx em:not(.w){flex:.5}
 .gs2c{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .np{background:#f8f2ee;border-radius:16px;padding:12px 12px 10px;margin-top:12px}
 .nr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -163,8 +163,9 @@ body{margin:0;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoot
 .lg span{display:flex;align-items:center;gap:5px}.lg .ic{width:15px;height:15px}
 .tw{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .tw img{aspect-ratio:1.6!important}
+.tw .cvi{display:inline-block!important;width:13px;height:13px;margin-left:3px;vertical-align:-1.5px;stroke-width:2.6}
 .cf small{white-space:nowrap}.hu5.cf img{width:62px;height:62px}.hu5.cf{gap:8px}
-.rows .rr>div{flex:1}.rows .rr b{display:block}.rows .rr span{display:block;font-size:13px;color:#7d6a72}
+.cfw{background:#fcecdf;border-radius:22px;margin-top:16px;padding:0 0 10px}.cfw .hu5.cf{background:none;margin:0;padding-bottom:6px}.rows{background:#fff;border-radius:16px;margin:0 10px;padding:2px 12px}.rows .rr>div{flex:1}.rows .rr>div b{display:block}.rows .rr>div span{display:block;font-size:13px;color:#7d6a72}
 .nx7{display:block;padding:14px 16px}.nx7 small{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#a04a6a}
 .nx7 b{font-size:17px;letter-spacing:-.1px;margin-top:5px}.nx7 span{display:block;font-size:14px;color:#6d5a62;margin-top:3px}
 .nx7 a{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14.5px;font-weight:700;color:#8f2f5a}
@@ -203,7 +204,7 @@ body{margin:0;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoot
 <div class="fz"><div class="fy" data-s="0"><div class="fx"><i>Milk</i><em></em><i>Milk</i><em></em><i>Milk</i><em></em><i>Milk</i></div></div>
 <div class="fy" data-s="1"><div class="fx"><i>Milk</i><em class="w">Time in between</em><i>Milk</i><em></em></div></div></div></div>
 <div class="anz"><div class="an6" data-s="0"><b>Little feeds, close together.</b><span>That tiny tummy needed topping up often.</span></div>
-<div class="an6" data-s="1"><b>Often, more time between feeds.</b><span>He may drink more efficiently, leaving a little more time for everything else.</span></div></div><div class="an6 anl"><a>A day of feeds <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>
+<div class="an6" data-s="1"><b>Often, more time between feeds.</b><span>His tummy holds more now, so he drinks more at once and can go longer between feeds.</span></div></div><div class="an6 anl"><a>A day of feeds <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>
 </div>
 <div class="c5 ge"><div class="hd5"><div><b>Less time feeding. Enough milk?</b><small>Shorter feeds don’t always mean less milk.</small></div><svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>
 <div class="gs gs2c"><div><b>Steady</b><span>Weight gain</span></div><div><b>6+</b><span>Wet diapers a day</span></div></div>
@@ -213,15 +214,15 @@ body{margin:0;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoot
 <div class="nr"><small>Later</small><span class="nb"><i style="width:82%"></i></span></div>
 <div class="lg"><span><svg class="ic" style="stroke:#e39a3a" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg>Daytime milk</span><span><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>Nighttime milk</span></div></div></div>
 <div class="c5 fo"><div class="hd5"><div><b>Just when you had him figured out.</b></div></div>
-<div class="ph3 tw"><figure><img src="assets/feeding_new/ryb-away-n.jpg" style="object-position:50% 30%"/><figcaption><b>Easily distracted?</b><span>Busy looking around</span></figcaption></figure>
-<figure><img src="assets/feeding/hold-crosscradle.jpg" style="object-position:55% 60%"/><figcaption><b>Back for more?</b><span>Some days are hungrier</span></figcaption></figure></div>
+<div class="ph3 tw"><figure><img src="assets/feeding_new/ryb-away-n.jpg" style="object-position:50% 30%"/><figcaption><b>Easily distracted?<svg class="cv cvi" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></b><span>Busy looking around</span></figcaption></figure>
+<figure><img src="assets/feeding/hold-crosscradle.jpg" style="object-position:55% 60%"/><figcaption><b>Back for more?<svg class="cv cvi" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></b><span>Some days are hungrier</span></figcaption></figure></div>
 <div class="pr"><span class="ib" style="background:#fbdbe5"><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></span><div><b>Not every feed goes to plan.</b><span>Frustrated, fussy or refusing milk?</span></div><svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div></div>
-<div class="hu5 cf"><div><b>Go get that coffee.</b><span>Ready for a little time away? His next feed doesn’t have to be yours.</span></div><img src="assets/feeding_new/bottle-dad.png"/><svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>
-<div class="c5 rows" style="padding:6px 14px">
+<div class="cfw"><div class="hu5 cf"><div><b>Go get that coffee.</b><span>Ready for a little time away? His next feed doesn’t have to be yours.</span></div><img src="assets/feeding_new/bottle-dad.png"/></div>
+<div class="rows">
 <div class="rr ra"><span class="ib" style="background:#fbe3ea"><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><path d="M9 3h6M10 3v3l-2 3v11h8V9l-2-3V3M8 13h8"></path></svg></span><div><b>His first bottle</b><span>A little practice, no pressure.</span></div><svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>
 <div class="rr rb"><span class="ib" style="background:#fff3dc"><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><div><b>Getting ready for time apart</b><span>What to leave and what to pack.</span></div><svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>
 <div class="rr rc"><span class="ib" style="background:#ece9f7"><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg></span><div><b>His caregiver’s cheat sheet</b><span>Something to share before you go.</span></div><svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>
-</div>
+</div></div>
 <div class="nx5 nx7"><small>COMING UP NEXT</small><b>Someone’s been eyeing your dinner.</b><span>Milk won’t be his only food for much longer.</span><a>Ready for solids <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>
 <p class="nf5">Ages are typical. Every baby moves at their own pace.</p>
 </section></div></body></html>

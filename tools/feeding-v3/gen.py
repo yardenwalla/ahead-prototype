@@ -222,7 +222,6 @@ def build_mfhome():
         ('.tw figure:nth-of-type(1)', {'data-go': 'ryb'}), ('.tw figure:nth-of-type(1) img', {'data-slot': 'img-away'}),
         ('.tw figure:nth-of-type(2)', {'data-go': 'hungry'}), ('.tw figure:nth-of-type(2) img', {'data-slot': 'img-hungry'}),
         ('.pr', {'data-go': 'mfchallenges'}),
-        ('.hu5', {'data-go': 'mftime'}),
         ('.rows .ra', {'data-go': 'mfa', 'data-row': 'a'}), ('.rows .ra b', {'data-slot': 'mfa'}), ('.rows .ra > div span', {'data-slot': 'mfa-s'}),
         ('.rows .rb', {'data-go': 'mftime'}), ('.rows .rb > div span', {'data-slot': 'mftime-s'}),
         ('.rows .rc', {'data-go': 'cheat'}),
