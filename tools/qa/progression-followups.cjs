@@ -70,7 +70,8 @@ for(let family=0;family<100;family++) {
   { const r=f.run('feverRule(actualMonth())'), m=f.run('actualMonth()'); check(new RegExp(m<6?'101°F':'103°F').test(r) && /more than a day/.test(r),'From 3 months: the fever rule follows the age band (101°F at 3–6 months, 103°F from 6, or more than a day)'); }
   const l=boot({name:'Lila',dob:'2026-04-02',feed:'Both',pronouns:'she'},{},{},'2026-10-27T12:00:00Z');
   l.run("navigate('categories');openPage('topic:Health')");
-  check(l.run("((stageItemsLast()||{}).items||[]).some(x => x.now && x.nowLabel === 'Next')"),'A checkup months away is marked Next, not Now');
+  // Dec 16: Health's checkup pages have no Now/Next pill; the top card says "COMING UP" for the next checkup (never "now").
+  check(l.run("window.__hcOld ? ((stageItemsLast()||{}).items||[]).some(x => x.now && x.nowLabel === 'Next') : /COMING UP/.test(healthJourneyOverview()) && !/· NOW/.test(healthJourneyOverview())"),'A checkup months away is marked as coming up, not now');
 }
 const result={families:100,monthlyCheckpoints:checkpoints,prominentFollowups:followups,checks,status:'passed',limits:'Persisted template/handler journeys; not human usability or clinical review.'};
 fs.writeFileSync(path.join(__dirname,'out/progression-followups.json'),JSON.stringify(result,null,2)+'\n');
