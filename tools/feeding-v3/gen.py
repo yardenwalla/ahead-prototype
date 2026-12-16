@@ -232,15 +232,15 @@ def build_rfshome():
     # Kept: its link to the milk-and-solids page and the "Milk feeds not going to plan?" row.
     huw = sec.select_one('.hu5w'); huw.select_one('.hu5').replace_with(BeautifulSoup(
         '<div class="sm7"><h2>Same milk. Something new.</h2>'
-        '<div class="eq7"><figure><img src="assets/feeding_new/tu-nurse.jpg" style="object-position:50% 0%"/><figcaption>His usual milk</figcaption></figure>'
-        '<span class="pl7">+</span><figure><img src="assets/feeding_new/menu-6.jpg"/><figcaption>First tastes</figcaption></figure></div>'
+        '<div class="eq7"><figure><img src="assets/feeding_new/tu-nurse.jpg" style="object-position:50% 30%"/><figcaption><b>His usual milk</b><span>Still the main event</span></figcaption></figure>'
+        '<span class="pl7">+</span><figure><img src="assets/feeding_new/rs-spoon-use.jpg" style="object-position:50% 35%"/><figcaption><b>First tastes</b><span>A spoonful or two</span></figcaption></figure></div>'
         '<p>No need to rearrange his day. A little food joins his usual feeds.</p>'
         '<a>Fitting food into his day <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>', 'html.parser'))
     css_text += ('.sm7{padding:16px 16px 12px}.sm7 h2{font-size:20px;line-height:1.2;margin:0;color:#3c1f2e}'
-        '.eq7{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:8px;margin-top:12px}'
-        '.eq7 figure{margin:0}.eq7 img{width:100%;height:112px;object-fit:cover;border-radius:14px;display:block}'
-        '.eq7 figcaption{font-size:13px;font-weight:600;color:#6d5a62;margin-top:6px}'
-        '.pl7{font-size:22px;font-weight:700;color:#8f2f5a;line-height:112px}'
+        '.eq7{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}'
+        '.eq7 figure{margin:0}.eq7 img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:14px;display:block}'
+        '.eq7 figcaption{text-align:center;margin-top:7px}.eq7 b{display:block;font-size:14.5px;color:#3c1f2e}.eq7 figcaption span{display:block;font-size:13px;color:#7d6a72;margin-top:1px}'
+        '.pl7{position:absolute;left:50%;top:0;aspect-ratio:auto;transform:translate(-50%,0);margin-top:calc((100% - 10px) / 2 / 1.7 / 2 - 15px);width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.14);display:grid;place-items:center;font-size:19px;font-weight:700;color:#8f2f5a;line-height:1}'
         '.sm7 p{margin:12px 0 0;font-size:14.5px;line-height:1.38;color:#4f4248}'
         '.sm7 a{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14.5px;font-weight:700;color:#8f2f5a}')
     mark(sec, [
