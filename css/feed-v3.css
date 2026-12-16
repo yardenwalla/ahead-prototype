@@ -1121,7 +1121,7 @@
 #main .fv3-mfhome .x-rows{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 #main .fv3-mfhome .x-tp6 h1{max-width:230px}
 #main .fv3-mfhome .x-tp6 .x-tt{padding-bottom:0}
-#main .fv3-mfhome .x-tp6 .x-ld6{max-width:235px;margin:-4px 16px 12px;font-size:14px;line-height:1.38;color:#7d6a72}
+#main .fv3-mfhome .x-tp6 .x-ld6{margin:-4px 16px 12px;font-size:14px;line-height:1.38;color:#7d6a72}
 #main .fv3-mfhome .x-anz{display:grid}
 #main .fv3-mfhome .x-anz .x-an6{grid-area:1/1;padding-bottom:0}
 #main .fv3-mfhome .x-an6.x-anl{padding-top:0}
