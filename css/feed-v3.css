@@ -1187,13 +1187,12 @@
 #main .fv3-rfshome .x-bw img{aspect-ratio:1.7!important}
 #main .fv3-rfshome .x-sg .x-tk{border-color:#fff!important;background:rgba(60,30,45,.25)!important}
 #main .fv3-rfshome .x-sg .x-on .x-tk{background:#8f2f5a!important;border-color:#8f2f5a!important}
-#main .fv3-rfshome .x-eq7{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-#main .fv3-rfshome .x-eq7 figure{margin:0}
-#main .fv3-rfshome .x-eq7 img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:14px;display:block}
-#main .fv3-rfshome .x-eq7 figcaption{text-align:center;margin-top:7px}
-#main .fv3-rfshome .x-eq7 b{display:block;font-size:14.5px;color:#3c1f2e}
-#main .fv3-rfshome .x-eq7 figcaption span{display:block;font-size:13px;color:#7d6a72;margin-top:1px}
-#main .fv3-rfshome .x-pl7{position:absolute;left:50%;top:0;transform:translate(-50%,0);margin-top:calc((100% - 10px) / 2 / 1.7 / 2 - 15px);width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.14);display:grid;place-items:center;font-size:19px;font-weight:700;color:#8f2f5a;line-height:1}
+#main .fv3-rfshome .x-eq7{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border-radius:16px;overflow:hidden}
+#main .fv3-rfshome .x-eq7 figure{position:relative;margin:0}
+#main .fv3-rfshome .x-eq7 img{width:100%;height:150px;object-fit:cover;display:block}
+#main .fv3-rfshome .x-eq7 figure+figure{border-left:2px solid #fff}
+#main .fv3-rfshome .x-eq7 figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:#3c1f2e}
+#main .fv3-rfshome .x-pl7{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.18);display:grid;place-items:center;font-size:19px;font-weight:700;color:#8f2f5a;line-height:1}
 #main .fv3-rfshome .x-sm7 .x-hd5 b{letter-spacing:-.1px}
 #main .fv3-rfshome .x-lk7{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14.5px;font-weight:700;color:#8f2f5a}
 #main .fv3-rfshome .x-nx7{display:block;padding:14px 16px}

@@ -235,17 +235,18 @@ def build_rfshome():
     sec.select_one('.tp6').insert_after(BeautifulSoup(
         '<div class="c5 sm7"><div class="hd5"><div><b>So, what happens when he’s ready?</b>'
         '<small>Not much changes at first.</small></div></div>'
-        '<div class="eq7"><figure><img src="assets/feeding_new/tu-nurse.jpg" style="object-position:50% 30%"/><figcaption><b>His usual milk</b><span>Still the main event</span></figcaption></figure>'
-        '<span class="pl7">+</span><figure><img src="assets/feeding_new/rs-spoon-use.jpg" style="object-position:50% 35%"/><figcaption><b>First tastes</b><span>A spoonful or two</span></figcaption></figure></div>'
+        '<div class="eq7"><figure><img src="assets/feeding_new/tu-nurse.jpg" style="object-position:50% 30%"/><figcaption>His usual milk</figcaption></figure>'
+        '<span class="pl7">+</span><figure><img src="assets/feeding_new/rs-spoon-use.jpg" style="object-position:50% 35%"/><figcaption>First tastes</figcaption></figure></div>'
         '<a class="lk7">Fitting food into his day <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>', 'html.parser'))
     # Dec 15 (Yarden): the next card teases First foods
     sec.select_one('.nx5').replace_with(BeautifulSoup(
         '<div class="nx5 nx7"><small>NEXT · FIRST FOODS</small><b>Now for the fun part.</b><span>Let’s pick something for him to try.</span>'
         '<a>Explore first foods <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>', 'html.parser'))
-    css_text += ('.eq7{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}'
-        '.eq7 figure{margin:0}.eq7 img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:14px;display:block}'
-        '.eq7 figcaption{text-align:center;margin-top:7px}.eq7 b{display:block;font-size:14.5px;color:#3c1f2e}.eq7 figcaption span{display:block;font-size:13px;color:#7d6a72;margin-top:1px}'
-        '.pl7{position:absolute;left:50%;top:0;transform:translate(-50%,0);margin-top:calc((100% - 10px) / 2 / 1.7 / 2 - 15px);width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.14);display:grid;place-items:center;font-size:19px;font-weight:700;color:#8f2f5a;line-height:1}'
+    css_text += ('.eq7{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border-radius:16px;overflow:hidden}'
+        '.eq7 figure{position:relative;margin:0}.eq7 img{width:100%;height:150px;object-fit:cover;display:block}'
+        '.eq7 figure+figure{border-left:2px solid #fff}'
+        '.eq7 figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:#3c1f2e}'
+        '.pl7{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.18);display:grid;place-items:center;font-size:19px;font-weight:700;color:#8f2f5a;line-height:1}'
         '.sm7 .hd5 b{letter-spacing:-.1px}.lk7{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14.5px;font-weight:700;color:#8f2f5a}'
         '.mp7{display:flex;align-items:center;gap:10px;background:#fdeef2;border-radius:16px;padding:11px 10px;margin-top:12px}.mp7>div{flex:1}.mp7 .ib{width:32px;height:32px}'
         '.mp7 b{display:block;font-size:15.5px;color:#3c1f2e}.mp7>div span{display:block;font-size:13px;color:#7d6a72}'
