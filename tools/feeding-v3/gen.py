@@ -170,6 +170,17 @@ def build_nbhome():
         scene.append(g)
         a2 = BeautifulSoup(str(sec2.select_one('.an6')), 'html.parser').select_one('.an6'); a2['data-s'] = st
         card.append(a2)
+    # Dec 15 (Yarden): vitamin D moves into the "getting enough" card as a photo row, so it leaves the help list below.
+    glance = sec.select_one('.c5:has(.gs)')
+    glance.append(BeautifulSoup('<div class="vd5"><span class="ib"><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"></path></svg></span>'
+        '<div><b>A little extra vitamin D.</b><span>Breast milk alone doesn’t provide enough. Daily drops fill the gap.</span></div>'
+        '<svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>', 'html.parser'))
+    sec.select('.rr')[1].decompose()
+    # Styled like the hard-moments row (.pr) right below it: soft tile, white icon circle (Dec 15: icon, not a photo;
+    # rows use icons, and a thumbnail cut the baby's face in half). Warm tint for the "sunshine vitamin".
+    css.append(('', '.vd5{display:flex;align-items:center;gap:12px;background:#fdf3e3;border-radius:16px;margin-top:14px;padding:11px 12px}'
+        '.vd5 .ib{background:#fff}.vd5>div{flex:1}'
+        '.vd5 b{display:block;font-size:15.5px;color:#3c1f2e}.vd5>div span{display:block;font-size:13px;color:#6d5a62;line-height:1.35;margin-top:2px}'))
     # Switch: tappable, and the "on" state comes from data-tod, not a class.
     for el, st in zip(card.select('.sw5 > div'), ('day', 'eve', 'night')):
         el['data-tod-btn'] = st; el['role'] = 'button'; el['tabindex'] = '0'
@@ -177,13 +188,13 @@ def build_nbhome():
     mark(sec, [
         ('.tp6 .k', {'data-slot': 'kicker'}),
         ('.an6[data-s=day] a', {'data-go': 'day'}), ('.an6[data-s=eve] a', {'data-go': 'cluster'}), ('.an6[data-s=night] a', {'data-go': 'wake'}),
-        ('.c5:has(.gs)', {'data-go': 'enough'}), ('.c5:has(.gs) .hd5 small', {'data-slot': 'day-label'}),
+        ('.c5:has(.gs) .hd5', {'data-go': 'enough'}), ('.c5:has(.gs) .gs', {'data-go': 'enough'}), ('.c5:has(.gs) .hd5 small', {'data-slot': 'day-label'}),
+        ('.vd5', {'data-go': 'vitd'}), ('.vd5 > div span', {'data-slot': 'vitd-s'}),
         ('.gs > div:nth-of-type(1) b', {'data-slot': 'feeds'}), ('.gs > div:nth-of-type(2) b', {'data-slot': 'wet'}), ('.gs > div:nth-of-type(3) b', {'data-slot': 'poops'}),
         ('.c5:has(.ph3)', {'data-go': 'feedwalk'}), ('.ph3 figure:nth-of-type(2) img', {'data-slot': 'drink-img'}),
         ('.pr', {'data-go': 'challenges'}),
         ('.hu5', {'data-go': 'milk'}), ('.hu5 small', {'data-slot': 'hu-k'}), ('.hu5 b', {'data-slot': 'hu-b'}), ('.hu5 span', {'data-slot': 'hu-s'}),
         ('.rr:nth-of-type(1)', {'data-go': 'bottles'}), ('.rr:nth-of-type(1) b', {'data-slot': 'bottles-label'}),
-        ('.rr:nth-of-type(2)', {'data-go': 'vitd'}),
         ('.nx5', {'data-go': 'next'}),
     ])
     personalize(sec, 'nbhome', {})
@@ -217,11 +228,37 @@ def build_rfshome():
     css_text = styles(soup)
     for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
     for i, f in enumerate(sec.select('.sg figure')): f['class'] = [c for c in f.get('class', []) if c != 'on']; f['data-sign'] = str(i)
+    # Dec 15 (Yarden): "what happens when he's ready?" comes straight after the signs, as a white card like its siblings
+    # (it replaces the closing "Milk isn't going anywhere." heads up). Its header opens the milk-and-solids page;
+    # "Milk feeds not going to plan?" was dropped here (Yarden, Dec 15); it stays on the Milk feeds page.
+    sec.select_one('.hu5w').decompose()
+    sec.select_one('.tp6').insert_after(BeautifulSoup(
+        '<div class="c5 sm7"><div class="hd5"><div><b>So, what happens when he’s ready?</b>'
+        '<small>Not much changes at first.</small></div></div>'
+        '<div class="eq7"><figure><img src="assets/feeding_new/tu-nurse.jpg" style="object-position:50% 30%"/><figcaption>His usual milk</figcaption></figure>'
+        '<span class="pl7">+</span><figure><img src="assets/feeding_new/rs-spoon-use.jpg" style="object-position:50% 35%"/><figcaption>First tastes</figcaption></figure></div>'
+        '<a class="lk7">Fitting food into his day <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>', 'html.parser'))
+    # Dec 15 (Yarden): the next card teases First foods
+    sec.select_one('.nx5').replace_with(BeautifulSoup(
+        '<div class="nx5 nx7"><small>NEXT · FIRST FOODS</small><b>Now for the fun part.</b><span>Let’s pick something for him to try.</span>'
+        '<a>Explore first foods <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>', 'html.parser'))
+    css_text += ('.eq7{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border-radius:16px;overflow:hidden}'
+        '.eq7 figure{position:relative;margin:0}.eq7 img{width:100%;height:150px;object-fit:cover;display:block}'
+        '.eq7 figure+figure{border-left:2px solid #fff}'
+        '.eq7 figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:#3c1f2e}'
+        '.pl7{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(120,60,60,.18);display:grid;place-items:center;font-size:19px;font-weight:700;color:#8f2f5a;line-height:1}'
+        '.sm7 .hd5 b{letter-spacing:-.1px}.lk7{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14.5px;font-weight:700;color:#8f2f5a}'
+        '.mp7{display:flex;align-items:center;gap:10px;background:#fdeef2;border-radius:16px;padding:11px 10px;margin-top:12px}.mp7>div{flex:1}.mp7 .ib{width:32px;height:32px}'
+        '.mp7 b{display:block;font-size:15.5px;color:#3c1f2e}.mp7>div span{display:block;font-size:13px;color:#7d6a72}'
+        '.nx7{display:block;padding:14px 16px}.nx7 small{font-size:11.5px;font-weight:800;letter-spacing:1px;color:#a04a6a}'
+        '.nx7 b{font-size:19px;margin-top:5px}.nx7 span{display:block;font-size:14px;color:#6d5a62;margin-top:3px}'
+        '.nx7 a{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14.5px;font-weight:700;color:#8f2f5a}')
     mark(sec, [
 ('.an6 b', {'data-slot': 'signs'}), ('.an6 span', {'data-slot': 'signs-s'}), ('.an6 a', {'data-go': 'rfsready'}),
         ('.c5:has(.ph3)', {'data-go': 'rfssetup'}), ('.c5:has(.bw)', {'data-go': 'rfsways'}),
         ('.rw:nth-of-type(1)', {'data-go': 'rfsallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'rfswaiton'}), ('.pr', {'data-go': 'rfsgag'}),
-        ('.hu5', {'data-go': 'rfsmilk'}), ('.hub', {'data-go': 'mfchallenges'}), ('.nx5', {'data-go': 'next3'}),
+        ('.sm7 .eq7', {'data-go': 'rfsmilk'}), ('.sm7 .lk7', {'data-go': 'rfsmilk'}), ('.eq7 figure:nth-of-type(1) img', {'data-slot': 'rfs-milk-img'}),
+        ('.nx5', {'data-go': 'next3'}),
     ])
     personalize(sec, 'rfshome', {'before': [('2 of 3 signs. Getting close!', 'SIGNS_B'), ('Look for all three together, around 6 months.', 'SIGNS_S')]})
     return 'rfshome', sec, [('', css_text)]

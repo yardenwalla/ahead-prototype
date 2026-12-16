@@ -459,6 +459,8 @@
   // Poops: about one per day of life up to 3+. Formula-fed babies often go less once the first days are over.
   const glance = () => { const d = days(), n = Math.max(1, d), fmOnly = feed() === 'Formula';
     return { 'day-label': d <= 42 ? `What to look for today · Day ${n}` : 'What to look for each day',
+      // AAP: breastfed and partly breastfed babies need 400 IU a day; formula covers it only from about 32 oz a day.
+      'vitd-s': fmOnly ? 'Formula has some, but not enough yet. Daily drops fill the gap.' : 'Breast milk alone doesn’t provide enough. Daily drops fill the gap.',
       feeds: '8–12', wet: (n >= 6 ? 6 : n) + '+', poops: fmOnly && n >= 5 ? '1+' : Math.min(n, 3) + '+' }; };
 
   // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.
@@ -507,7 +509,9 @@
   // Still getting ready past 7 months: most babies have started by now, so point to the pediatrician (kept from the older page).
   function rfsHome() { const on = signsGet(), t = signsText(on.length), b = t[0], sp = days() >= 213 ? 'Most start around 6 months. Bring your feeding questions to the checkup.' : t[1];
     // Filled by text, not slots, so the page reads right wherever it's rendered.
-    return `<div class="fv3 fv3-rfshome">${render('rfshome', {}, root => root.querySelectorAll('[data-sign]').forEach(f => { const y = on.includes(+f.dataset.sign);
+    // Bottle-fed babies see a bottle in the "His usual milk" photo, not nursing (Dec 15).
+    const milkImg = nurse() ? null : { src: 'assets/feeding_new/tu-bottle.jpg', style: 'object-position:50% 18%' };
+    return `<div class="fv3 fv3-rfshome">${render('rfshome', { 'rfs-milk-img': milkImg }, root => root.querySelectorAll('[data-sign]').forEach(f => { const y = on.includes(+f.dataset.sign);
       f.classList.toggle('x-on', y); f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', y);
       f.setAttribute('aria-label', f.textContent.trim()); f.setAttribute('onclick', '__fv3Sign(this)'); f.setAttribute('onkeydown', kb); })).replace('SIGNS_B', F(b)).replace('SIGNS_S', F(sp))}</div>`;
   }
