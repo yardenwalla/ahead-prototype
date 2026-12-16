@@ -87,8 +87,8 @@
     // Bottles & formula: the amount for his age, right on the step (Dec 7)
     ['bhub5_formula', () => true, 'What to expect at {p} age.', () => { const d = days();
       return 'About ' + (d <= 4 ? '1–2' : d < 30 ? '2–3' : d < 183 ? '4' : '6–8') + ' oz a feed for now.'; }],
-    ['nbhome', () => breast(), 'Fussy, sleepy, sore or spitting up?', 'Spit-up, sore nipples or low supply?'],
-    ['nbhome', () => !breast(), 'Fussy, sleepy, sore or spitting up?', 'Spit-up, gas or bottle fussing?'],
+    // Yarden's Dec 15 line for nursing and pumping families; bottle families can't have feeds that hurt
+    ['nbhome', () => !breast(), 'Sleepy, fussy or feeding that hurts?', 'Sleepy, fussy or spitting up?'],
     ['tq5', () => feed() === 'Breast milk', 'Before changing formula or cutting out dairy.', 'Before cutting out dairy.'],
   ];
   // Rows a family doesn't need, found by their words: [template, when, words in the row, row selector]
@@ -457,21 +457,25 @@
 
   // What to look for today. Wet diapers: about one per day of life, then 6+ from day 6.
   // Poops: about one per day of life up to 3+. Formula-fed babies often go less once the first days are over.
+  // The label also names how they feed, since the numbers and the vitamin D line depend on it (Dec 15 mock).
+  const howFeed = () => { const f = feed(); return f === 'Formula' ? 'Formula' : f === 'Both' ? 'Combo feeding' : pumpOnly() ? 'Pumping' : 'Nursing'; };
   const glance = () => { const d = days(), n = Math.max(1, d), fmOnly = feed() === 'Formula';
-    return { 'day-label': d <= 42 ? `What to look for today · Day ${n}` : 'What to look for each day',
+    return { 'day-label': (d <= 42 ? `What to look for today · Day ${n}` : 'What to look for each day') + ' · ' + howFeed(),
+      // AAP: breastfed and partly breastfed babies need 400 IU a day; formula covers it only from about 32 oz a day.
+      'vitd-s': fmOnly ? 'Formula has some, but not enough yet. Daily drops help fill the gap.' : 'Breast milk alone doesn’t provide enough. Daily drops help fill the gap.',
       feeds: '8–12', wet: (n >= 6 ? 6 : n) + '+', poops: fmOnly && n >= 5 ? '1+' : Math.min(n, 3) + '+' }; };
 
   // The heads up stays the same for the whole Newborn stage: milk doesn't settle until around 2 months.
   // Past the newborn weeks (looking back at this stage), it drops "happening now".
-  const headsUp = () => { const b = X().isBreast ? X().isBreast() : true, k = days() > 42 ? 'The first weeks' : 'Happening now · First weeks';
-    return b ? [k, 'Hello, new bra size.', 'Your milk changes every week.'] : [k, 'Your milk might still come in.', 'Even when you’re formula feeding.']; };
+  const headsUp = () => { const b = X().isBreast ? X().isBreast() : true;
+    return b ? ['Hello, new bra size.', 'Your milk is changing, too. Here’s what to expect in the first few weeks.']
+      : ['Your milk might still come in.', 'Even with formula. Here’s what to expect in the first few weeks.']; };
 
   function nbHome() {
     const x = X(), f = feed(), nurse = x.nurses ? x.nurses() : true, bottleOnly = !nurse;
-    const [k, b, s] = headsUp(), st = todNow();
+    const [b, s] = headsUp(), st = todNow();
     const slots = Object.assign(glance(), {
-      'hu-k': k.toUpperCase(), 'hu-b': b, 'hu-s': s,
-      'bottles-label': f === 'Formula' ? 'Bottles & formula' : f === 'Both' ? 'Topping up with formula' : 'Pumping & bottles',
+      'hu-b': b, 'hu-s': s,
       // Bottle-fed babies see a bottle in the "Drinking" photo, not nursing.
       'drink-img': bottleOnly ? { src: 'assets/feeding_new/bottle-paced.png', style: 'object-position:50% 45%' } : null
     });
