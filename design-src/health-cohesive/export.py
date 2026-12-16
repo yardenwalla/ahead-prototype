@@ -1,5 +1,5 @@
 import re, json, os, shutil
-SITE='/home/claude/cohesive/site'; REPO='/home/claude/yardenwalla/ahead-prototype'
+SITE=os.environ.get('HC_SITE','/home/claude/cohesive/site'); REPO=os.environ.get('HC_REPO','/home/claude/ahead-prototype')
 PAGES={0:'week-1',1:'month-1',2:'month-2',4:'month-4',6:'month-6',9:'month-9',12:'month-12'}
 def pron(html):
     # pronoun tokens in text only (not inside tags)
@@ -62,7 +62,7 @@ for fn in os.listdir(f'{SITE}/img'):
     if fn.startswith('checkup-') or fn=='hu-therm.svg': shutil.copy(f'{SITE}/img/{fn}',f'{REPO}/assets/health/cohesive/{fn}')
 open(f'{REPO}/js/health-cohesive-data.js','w').write('/* Ahead · Health, Dec 16 (cohesive): page bodies generated from the approved 390px mocks. Edit copy in the mock generator, then re-export. */\nwindow.HC_DATA='+json.dumps(data,ensure_ascii=False)+';\n')
 # CSS: scope every rule under #main .hc
-css=open('/home/claude/cohesive/style.css').read()
+css=open(os.path.dirname(os.path.abspath(__file__))+'/style.css').read()
 css=re.sub(r'/\*.*?\*/','',css,flags=re.S)
 out=[]
 for m in re.finditer(r'([^{}]+)\{([^{}]*)\}',css):

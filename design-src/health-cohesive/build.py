@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds the seven Health checkup pages in the approved 9-month visual direction."""
 import os, shutil
-OUT = os.path.dirname(os.path.abspath(__file__)) + '/site'
+OUT = os.environ.get('HC_SITE','/home/claude/cohesive/site')
 os.makedirs(OUT + '/img', exist_ok=True)
-ASSETS = '/home/claude/yardenwalla/ahead-prototype/assets/health/'
+ASSETS = os.environ.get('HC_REPO','/home/claude/ahead-prototype') + '/assets/health/cohesive/'
 for n in ['checkup-0', 'checkup-1', 'checkup-4', 'checkup-2', 'checkup-6', 'checkup-9', 'checkup-12']:
     shutil.copy(ASSETS + n + '.jpg', OUT + '/img/' + n + '.jpg')
 
@@ -19,41 +19,41 @@ ART = {
              '<circle cx="22" cy="32" r="2.4" fill="'+G+'" stroke="none"/><circle cx="31" cy="32" r="2.4" fill="'+G+'" stroke="none"/><circle cx="40" cy="32" r="2.4" fill="'+G+'" stroke="none"/>'
              '<path fill="#fff" d="M44 30c0-11 9-18 21-18s21 7 21 18-9 18-21 18c-3 0-5 0-8-1l-8 6 2-8c-5-3-7-9-7-15Z"/>'
              '<path d="M65 39c-6-4-9-7-9-10 0-3 2-5 5-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 5 2 5 5 0 3-3 6-9 10Z"/>'
-             '<path d="M78 6l3-5M85 11l6-3M87 19l6 0" stroke-width="2.2"/>', 100, 60),
- 'heartchat': svg('<path fill="#e3f0e6" d="M14 28c0-11 9-18 21-18s21 7 21 18-9 18-21 18c-3 0-5 0-8-1l-8 6 2-8c-5-3-7-9-7-15Z"/><path d="M35 37c-6-4-9-7-9-10 0-3 2-5 5-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 5 2 5 5 0 3-3 6-9 10Z"/>'+'<path d="M60 8l3-5M66 13l6-3M68 21l6 0" stroke-width="2.2"/>', 80, 56),
- 'scale': svg('<rect x="14" y="26" width="62" height="44" rx="12" fill="#e3f0e6"/><path d="M28 44a17 17 0 0 1 34 0"/><path d="M45 44l6-8"/><circle cx="45" cy="44" r="2.6" fill="'+G+'"/><path d="M30 70v4M60 70v4"/>'+SPARK),
- 'bottle': svg('<path d="M38 8h14v8H38Z" fill="#fff"/><path d="M34 16h22v8H34Z" fill="#fdeee6"/><path fill="#fff" d="M33 24h24l3 9v32a7 7 0 0 1-7 7H37a7 7 0 0 1-7-7V33Z"/><path d="M30 40h13M30 50h10M30 60h13"/><path fill="#e3f0e6" stroke="none" d="M32 54h26v11a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6Z" opacity=".9"/>'+SPARK),
- 'heart': svg('<path fill="#e3f0e6" d="M43 70C33 64 8 48 9 29 10 10 34 9 43 27 53 8 78 12 79 31c1 18-25 33-36 39Z"/><path d="M22 29q1-7 8-9"/><path d="M76 8l4-7M83 15l8-3" stroke-width="2.4"/>'),
- 'syringe': svg('<g transform="rotate(40 46 41)"><rect x="34" y="20" width="22" height="34" rx="2" fill="#e3f0e6"/><path d="M40 6h10v14M33 6h24M30 20h30M45 54v22M34 30h8M34 38h7M34 46h8"/></g>'+SPARK),
- 'drop': svg('<path fill="#e7ebf8" d="M44 8C34 25 18 43 18 56a26 26 0 0 0 52 0C70 43 54 25 44 8Z"/><path d="M29 56q0 10 10 13"/>'+SPARK),
+             '', 100, 60),
+ 'heartchat': svg('<path fill="#e3f0e6" d="M14 28c0-11 9-18 21-18s21 7 21 18-9 18-21 18c-3 0-5 0-8-1l-8 6 2-8c-5-3-7-9-7-15Z"/><path d="M35 37c-6-4-9-7-9-10 0-3 2-5 5-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 5 2 5 5 0 3-3 6-9 10Z"/>', 80, 56),
+ 'scale': svg('<rect x="14" y="26" width="62" height="44" rx="12" fill="#e3f0e6"/><path d="M28 44a17 17 0 0 1 34 0"/><path d="M45 44l6-8"/><circle cx="45" cy="44" r="2.6" fill="'+G+'"/><path d="M30 70v4M60 70v4"/>'),
+ 'bottle': svg('<path d="M38 8h14v8H38Z" fill="#fff"/><path d="M34 16h22v8H34Z" fill="#fdeee6"/><path fill="#fff" d="M33 24h24l3 9v32a7 7 0 0 1-7 7H37a7 7 0 0 1-7-7V33Z"/><path d="M30 40h13M30 50h10M30 60h13"/><path fill="#e3f0e6" stroke="none" d="M32 54h26v11a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6Z" opacity=".9"/>'),
+ 'heart': svg('<path fill="#fff" d="M43 70C33 64 8 48 9 29 10 10 34 9 43 27 53 8 78 12 79 31c1 18-25 33-36 39Z"/><path d="M22 29q1-7 8-9"/>'),
+ 'syringe': svg('<g transform="rotate(40 46 41)"><rect x="34" y="20" width="22" height="34" rx="2" fill="#e3f0e6"/><path d="M40 6h10v14M33 6h24M30 20h30M45 54v22M34 30h8M34 38h7M34 46h8"/></g>'),
+ 'drop': svg('<path fill="#e7ebf8" d="M44 8C34 25 18 43 18 56a26 26 0 0 0 52 0C70 43 54 25 44 8Z"/><path d="M29 56q0 10 10 13"/>'),
  'shield': svg('<path fill="#e3f0e6" d="M44 8 72 18v20c0 18-12 30-28 36C28 68 16 56 16 38V18Z"/><path d="M44 30v20M34 40h20"/>'),
  'moon': svg('<path fill="#e7ebf8" d="M52 10C27 6 12 25 16 46c4 22 33 31 52 15-27 5-43-28-16-51Z"/><path d="M62 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm14 20 2 4 4 1-4 2-2 5-1-5-5-1 5-2Z" fill="#fff"/><path d="M70 10h7l-7 7h7" stroke-width="2.2"/>'),
  'bowl': svg('<path fill="#fdeee6" d="M14 40h62a31 25 0 0 1-62 0Z"/><path d="M30 72h30"/><path d="M58 40 78 10"/><ellipse cx="80" cy="8" rx="5" ry="3" transform="rotate(-55 80 8)" fill="#fff"/><path d="M24 50q4 6 10 8"/>'),
- 'crawl': svg('<circle cx="24" cy="30" r="12" fill="#e3f0e6"/><circle cx="21" cy="29" r="1.5" fill="'+G+'"/><path d="M19 35q4 3 8 0"/><path fill="#fff" d="M36 34c8-6 26-6 34 2 6 6 4 16-4 18H44c-8 0-12-6-10-12"/><path d="M42 54l-4 14h-8M62 54l6 14h8"/><path d="M30 40l-4 12"/><path d="M8 20l-4-4M12 13l-2-6" stroke-width="2.2"/>'),
- 'blocks': svg('<rect x="12" y="44" width="28" height="28" rx="4" fill="#fdeee6"/><rect x="46" y="44" width="28" height="28" rx="4" fill="#e7ebf8"/><rect x="29" y="14" width="28" height="28" rx="4" fill="#e3f0e6" transform="rotate(-6 43 28)"/><path d="M22 58h8M56 52v12M38 22l6 12 6-12"/>'+SPARK),
- 'tooth': svg('<path fill="#fff" d="M26 14c-8 0-14 7-12 18 2 9 6 13 7 24 1 9 3 16 8 16 6 0 5-14 9-20 2-3 5-3 7 0 4 6 3 20 9 20 5 0 7-7 8-16 1-11 5-15 7-24 2-11-4-18-12-18-7 0-10 4-16 4s-9-4-15-4Z"/><path d="M26 24q4-4 9-3"/>'+SPARK),
- 'video': svg('<rect x="10" y="16" width="60" height="44" rx="8" fill="#e3f0e6"/><path d="M34 29v18l15-9Z" fill="#fff"/><path d="M70 30l14-8v32l-14-8"/><path d="M22 66h36"/>'+SPARK),
+ 'crawl': svg('<circle cx="24" cy="30" r="12" fill="#e3f0e6"/><circle cx="21" cy="29" r="1.5" fill="'+G+'"/><path d="M19 35q4 3 8 0"/><path fill="#fff" d="M36 34c8-6 26-6 34 2 6 6 4 16-4 18H44c-8 0-12-6-10-12"/><path d="M42 54l-4 14h-8M62 54l6 14h8"/><path d="M30 40l-4 12"/>'),
+ 'blocks': svg('<rect x="12" y="44" width="28" height="28" rx="4" fill="#fdeee6"/><rect x="46" y="44" width="28" height="28" rx="4" fill="#e7ebf8"/><rect x="29" y="14" width="28" height="28" rx="4" fill="#e3f0e6" transform="rotate(-6 43 28)"/><path d="M22 58h8M56 52v12M38 22l6 12 6-12"/>'),
+ 'tooth': svg('<path fill="#fff" d="M26 14c-8 0-14 7-12 18 2 9 6 13 7 24 1 9 3 16 8 16 6 0 5-14 9-20 2-3 5-3 7 0 4 6 3 20 9 20 5 0 7-7 8-16 1-11 5-15 7-24 2-11-4-18-12-18-7 0-10 4-16 4s-9-4-15-4Z"/><path d="M26 24q4-4 9-3"/>'),
+ 'video': svg('<g transform="translate(-6 8)"><rect x="10" y="16" width="60" height="44" rx="8" fill="#fff"/><path d="M34 29v18l15-9Z" fill="#e3f0e6"/><path d="M70 30l14-8v32l-14-8"/><path d="M22 66h36"/></g>'),
  'eye': svg('<path fill="#fff6dc" d="M8 41s14-22 36-22 36 22 36 22-14 22-36 22S8 41 8 41Z"/><circle cx="44" cy="41" r="11" fill="#fff"/><circle cx="44" cy="41" r="4.5" fill="'+G+'"/>'),
  'steth': svg('<path d="M24 10v18a16 16 0 0 0 32 0V10"/><path d="M40 44v8a17 17 0 0 0 34 0v-6"/><circle cx="74" cy="40" r="7" fill="#e7ebf8"/><path d="M20 10h8M52 10h8"/>'),
  'face': svg('<circle cx="44" cy="42" r="28" fill="#fdeee6"/><circle cx="35" cy="38" r="2.6" fill="'+G+'"/><circle cx="53" cy="38" r="2.6" fill="'+G+'"/><path d="M34 52q10 6 20 0"/><path d="M14 22q6-6 12-6"/>'),
  'cup': svg('<path fill="#e7ebf8" d="M26 24h36l-4 44a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5Z"/><path d="M62 34h6a8 8 0 0 1 0 16h-8M30 40h28"/><path d="M38 24v-8h12v8"/>'),
  'cake': svg('<rect x="16" y="42" width="58" height="28" rx="6" fill="#fdeee6"/><path d="M16 52q7 6 14 0t15 0 15 0 14 0"/><path d="M45 42V28" /><path fill="#fff6dc" d="M45 18c-4 4-4 8 0 10 4-2 4-6 0-10Z"/><path d="M24 28l-4-6M68 28l4-6M45 10V4" stroke-width="2.2"/>'),
- 'growth': svg('<rect x="10" y="12" width="70" height="56" rx="10" fill="#e3f0e6"/><path d="M20 56c14-4 26-10 36-20 6-6 11-12 16-14"/><circle cx="34" cy="51" r="3.4" fill="#fff"/><circle cx="52" cy="40" r="3.4" fill="#fff"/><circle cx="70" cy="24" r="4" fill="'+G+'"/>'+SPARK),
+ 'growth': svg('<rect x="10" y="12" width="70" height="56" rx="10" fill="#e3f0e6"/><path d="M20 56c14-4 26-10 36-20 6-6 11-12 16-14"/><circle cx="34" cy="51" r="3.4" fill="#fff"/><circle cx="52" cy="40" r="3.4" fill="#fff"/><circle cx="70" cy="24" r="4" fill="'+G+'"/>'),
  'sofa': svg('<path fill="#e7ebf8" d="M14 44a8 8 0 0 1 16 0v4h36v-4a8 8 0 0 1 16 0v18H14Z"/><path d="M22 44V32a10 10 0 0 1 10-10h32a10 10 0 0 1 10 10v12M20 62v6M76 62v6"/><path d="M66 14h6l-6 6h6" stroke-width="2.2"/>'),
- 'bunny': svg('<path fill="#fff" d="M30 52c-7 5-9 16-4 23h40c5-7 3-18-4-23"/>'
-              '<ellipse cx="33" cy="76" rx="8" ry="5" fill="#fff"/><ellipse cx="59" cy="76" rx="8" ry="5" fill="#fff"/>'
-              '<path d="M36 62q-2 6 2 9M56 62q2 6-2 9"/>'
-              '<path fill="#fff" d="M30 22C20 14 8 18 9 30c1 10 8 20 16 22 6 1 7-6 5-12Z"/><path fill="#fff" d="M62 22c10-8 22-4 21 8-1 10-8 20-16 22-6 1-7-6-5-12Z"/>'
-              '<path d="M16 30q2 8 8 14M76 30q-2 8-8 14" stroke="#f3bfae" stroke-width="3"/>'
-              '<ellipse cx="46" cy="36" rx="20" ry="18" fill="#fff"/>'
-              '<circle cx="39" cy="35" r="2.3" fill="'+G+'" stroke="none"/><circle cx="53" cy="35" r="2.3" fill="'+G+'" stroke="none"/>'
-              '<path d="M44 41h4l-2 2Z" fill="'+G+'"/><path d="M42 45q4 3 8 0"/><circle cx="34" cy="41" r="2.6" fill="#f8d3c6" stroke="none"/><circle cx="58" cy="41" r="2.6" fill="#f8d3c6" stroke="none"/>', 92, 84),
+ 'arms': svg('<path fill="#fff" d="M28 78c0-14 9-24 20-24s20 10 20 24Z"/><circle cx="48" cy="31" r="20" fill="#fdeee6"/>'
+             '<circle cx="44" cy="32" r="2.3" fill="'+G+'" stroke="none"/><circle cx="56" cy="32" r="2.3" fill="'+G+'" stroke="none"/>'
+             '<path d="M39 25.5l6-2M57 23.5l6 2" stroke-width="2.2"/><path d="M47 42h5"/>'
+             '<path fill="#fff" d="M4 58c18 7 42 9 62 5h10a7 7 0 0 1 0 14H64c-22 3-44 0-60-7Z"/><path d="M64 63v14"/>'
+             '<circle cx="38" cy="62.5" r="4.6" fill="#fdeee6"/><circle cx="52" cy="63.5" r="4.6" fill="#fdeee6"/>'),
+ 'shieldok': svg('<path fill="#e3f0e6" d="M44 8 72 18v20c0 18-12 30-28 36C28 68 16 56 16 38V18Z"/><path d="M33 41l8 8 15-16"/>'),
  'info': svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', 24, 24),
  'pen': svg('<path d="m17 64 7-21L60 7q5-5 11 1l5 5q6 6 1 11L40 61l-23 3Zm9-22 15 15M55 14l15 15"/>', 96, 82),
  'paper': svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>', 24, 24),
  'save': '<svg class="save" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1.5h10v15l-5-3.6-5 3.6Z"/></svg>',
 }
 TINT = ['c0', 'c1', 'c2']
+def sparkle(name):
+    return ART[name].replace('</svg>', SPARK + '</svg>')
 
 def link(text, icon=None):
     ic = ART[icon].replace('class=""', 'class="linkart"') if icon else ''
@@ -64,14 +64,12 @@ def bubbles(items):
         out += (f'<button class="prompt" aria-pressed="false"><span class="qicon {TINT[i % 3]}">{ART[ic]}</span>'
                 f'<span class="bubble">{t}</span></button>')
     return out + '</div>'
-def card(h, p, inner='', corner=None, cls=''):
-    c = f'<div class="corner">{ART[corner]}</div>' if corner else ''
-    if cls == 'sparkc':
-        c = f'<svg class="cspark" viewBox="0 0 30 30" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"><path d="M6 4l5 8M16 3l1 9M22 12l7-3"/></svg>'
+def card(h, p, inner='', corner=None, cls='', spark=False):
+    c = f'<div class="corner">{sparkle(corner) if spark else ART[corner]}</div>' if corner else ''
     return f'<section class="card {cls}"><h2>{h}</h2>{c}<p>{p}</p>{inner}</section>'
-def feature(label, h, p, art):
+def feature(label, h, p, art, spark=False):
     lab = f'<div class="eyebrow">{label}</div>' if label else ''
-    return f'<section class="card mint feature"><div class="spot">{ART[art]}</div><div class="copy">{lab}<h2>{h}</h2><p>{p}</p></div></section>'
+    return f'<section class="card mint feature"><div class="spot">{sparkle(art) if spark else ART[art]}</div><div class="copy">{lab}<h2>{h}</h2><p>{p}</p></div></section>'
 def note(icon, text):
     return f'<div class="note">{ART[icon]}<p>{text}</p></div>'
 def pair(items):
@@ -101,7 +99,7 @@ PAGES = {
  'month-1': dict(age='1 month', img='checkup-1', pos='50% 10%', k='1-MONTH CHECKUP · COMING UP', h='All those feeds add up.',
    p='A month of feeds, diapers and not much sleep. Now you get to see how he’s growing.',
    body=[
-    card('This time, there’s a little history.', 'They’ll weigh and measure him to see how he’s growing over time.', link('How to read his growth chart'), 'growth'),
+    card('This time, there’s a little history.', 'They’ll weigh and measure him to see how he’s growing over time.', link('How to read his growth chart'), 'growth', spark=True),
     card('Now for all those little questions.', 'After the exam, bring up whatever’s on your mind.',
          bubbles([('moon', 'Can he sleep longer at night?'), ('face', 'Is this much fussiness normal?'), ('bottle', 'Is he eating enough?')]) + NOTES, 'heartchat'),
     feature('', 'And how are you doing?', 'Feeding struggles, worry, feeling overwhelmed: it’s all fair game.', 'heart'),
@@ -123,7 +121,7 @@ PAGES = {
    body=[
     card('And what’s been on your mind?', 'By now, you’ve probably got a few questions of your own.',
          bubbles([('moon', 'Why has his sleep changed?'), ('bowl', 'When should we start solids?'), ('blocks', 'Should he be rolling yet?')]) + NOTES, 'heartchat'),
-    feature('A LITTLE TIP', 'Show them what he’s been up to.', 'A short video from home can show what you’re wondering about.', 'video'),
+    feature('A LITTLE TIP', 'Show them what he’s been up to.', 'A short video from home can show what you’re wondering about.', 'video', spark=True),
     card('Remember those shots?', 'Mostly second doses. This time, you know what to expect.',
          link('What he’s getting &amp; why') + link('After his shots: when to call'), 'syringe'),
     note('info', 'Mostly breastfed? Ask about iron. Babies born early may have a different plan.'),
@@ -134,7 +132,7 @@ PAGES = {
     card('So, has he tried food yet?', 'Expect this question. It’s okay if you haven’t started yet.',
          bubbles([('bottle', 'How much milk does he still need?'), ('drop', 'Does he need extra iron?'), ('bowl', 'When do we try allergens?')]) + NOTES, 'bowl'),
     card('Show off his new tricks.', 'Tell the doctor what he does at home. No performing needed.', '', 'blocks'),
-    feature('GOOD TO KNOW', 'A little tooth already?', 'Mention it. They may brush on a quick fluoride coating to protect it.', 'tooth'),
+    feature('GOOD TO KNOW', 'A little tooth already?', 'Mention it. They may brush on a quick fluoride coating to protect it.', 'tooth', spark=True),
     card('Another round, plus flu.', 'He can now get flu and COVID. A first flu season is two doses.',
          link('What he’s getting &amp; why') + link('After his shots: when to call'), 'syringe'),
    ], next=('at 9 months', 'A lot’s happened since last time.', 'Three months is a long time in baby world.', 'month-9.html')),
@@ -143,8 +141,8 @@ PAGES = {
    body=[
     card('So, how are things going?', 'You’ll have the usual weigh-in and exam, plus plenty to talk about.',
          bubbles([('crawl', 'Should he be crawling by now?'), ('bowl', 'Is he eating enough actual food?'), ('moon', 'Why is he waking up again?')]) + NOTES, 'chat'),
-    feature('GOOD TO KNOW', 'He might not love the doctor this time.', 'He may have stronger opinions now, and want to stay in your arms.', 'bunny'),
-    card('And the good news?', 'If he’s up to date on his vaccines, you might get a break from shots this time.', link('Vaccines &amp; screenings', 'shield'), None, 'sparkc'),
+    feature('GOOD TO KNOW', 'He might not love the doctor this time.', 'He may have stronger opinions now, and want to stay in your arms.', 'arms'),
+    card('And the good news?', 'If he’s up to date on his vaccines, you might get a break from shots this time.', link('Vaccines &amp; screenings', 'shield'), 'shieldok', spark=True),
     note('info', 'You may fill out a short questionnaire. Just answer from what you see at home.'),
    ], next=('at 12 months', 'A whole year of growing.', 'The next visit is a step into toddlerhood.', 'month-12.html')),
  'month-12': dict(age='12 months', img='checkup-12', pos='50% 55%', k='12-MONTH CHECKUP · COMING UP', h='A whole year of growing.',
@@ -193,7 +191,7 @@ ART.update({
  'tummy': svg('<path fill="#fff" d="M38 10v10c0 6 6 9 14 9 12 0 22 8 22 20 0 14-12 22-26 22-12 0-20-7-20-15 0-7 5-11 11-11 6 0 9 4 9 8"/>'),
  'pulse': svg('<path fill="#fff" d="M44 72C33 66 8 50 9 30 10 10 35 9 44 27 54 8 79 12 80 31c1 19-25 35-36 41Z"/><path d="M14 40h16l6-10 8 20 6-14 4 4h20" stroke="#c4553f"/>'),
  'phone': svg('<path fill="#e3f0e6" d="M30 14l10 14-7 7c4 9 10 15 19 19l7-7 14 10-6 12c-24 2-50-24-49-49Z"/><path d="M60 14a20 20 0 0 1 14 14M58 4a30 30 0 0 1 24 24" stroke-width="2.4"/>'),
- 'kit': svg('<rect x="12" y="26" width="66" height="44" rx="8" fill="#e3f0e6"/><path d="M34 26v-8h22v8M45 38v20M35 48h20"/><path d="M76 12l4-7M83 20l8-3" stroke-width="2.2"/>'),
+ 'kit': svg('<rect x="12" y="26" width="66" height="44" rx="8" fill="#fff"/><path d="M34 26v-8h22v8M45 38v20M35 48h20"/>'),
  'sickbunny': svg('<path fill="#e3f0e6" stroke="none" d="M6 124c10-30 40-44 74-44s64 14 74 44Z"/><path d="M6 124c10-30 40-44 74-44s64 14 74 44"/>'
      '<ellipse cx="50" cy="50" rx="28" ry="13" transform="rotate(-28 50 50)" fill="#fff"/><ellipse cx="106" cy="50" rx="28" ry="13" transform="rotate(28 106 50)" fill="#fff"/>'
      '<path d="M36 52q10-8 22-6M120 52q-10-8-22-6" stroke="#f3bfae" stroke-width="3"/>'
@@ -230,12 +228,12 @@ print('built sick-days')
 
 # ---------------- Sick days v2: new styling, original content ----------------
 ART.update({
- 'therm2': svg('<g transform="rotate(30 46 40)"><rect x="38" y="6" width="16" height="50" rx="8" fill="#fff"/><circle cx="46" cy="62" r="11" fill="#fff"/><path d="M46 22v38" stroke="#c4553f" stroke-width="5"/><circle cx="46" cy="62" r="6" fill="#c4553f" stroke="none"/><path d="M54 18h6M54 28h6M54 38h6" stroke-width="2"/></g><path d="M72 10l4-7M80 18l7-3" stroke-width="2.4"/>'),
- 'tissue': svg('<path fill="#fff" d="M14 40h62v28H14Z"/><path d="M30 40c0-10 6-16 15-20 9 4 15 10 15 20"/><path d="M14 52h62"/><path d="M14 22l-5-6M20 16l-2-7" stroke-width="2.2"/>'),
- 'tummy2': svg('<path fill="#fff" d="M30 12c-4 16-16 22-16 38 0 14 12 22 30 22s30-8 30-22c0-16-12-22-16-38"/><circle cx="36" cy="46" r="1.6" fill="'+G+'"/><circle cx="52" cy="46" r="1.6" fill="'+G+'"/><path d="M40 56q4-3 8 0"/><path d="M72 18l5-5M76 28h7" stroke-width="2.2"/>'),
+ 'therm2': svg('<g transform="rotate(30 46 40)"><rect x="38" y="6" width="16" height="50" rx="8" fill="#fff"/><circle cx="46" cy="62" r="11" fill="#fff"/><path d="M46 22v38" stroke="#c4553f" stroke-width="5"/><circle cx="46" cy="62" r="6" fill="#c4553f" stroke="none"/><path d="M54 18h6M54 28h6M54 38h6" stroke-width="2"/></g>'),
+ 'tissue': svg('<path fill="#fff" d="M14 40h62v28H14Z"/><path d="M30 40c0-10 6-16 15-20 9 4 15 10 15 20"/><path d="M14 52h62"/>'),
+ 'tummy2': svg('<path fill="#fff" d="M30 12c-4 16-16 22-16 38 0 14 12 22 30 22s30-8 30-22c0-16-12-22-16-38"/><circle cx="36" cy="46" r="1.6" fill="'+G+'"/><circle cx="52" cy="46" r="1.6" fill="'+G+'"/><path d="M40 56q4-3 8 0"/>'),
  'rash': svg('<path fill="#fff" d="M44 70C33 64 10 49 11 30 12 12 35 11 44 28 54 10 77 14 78 32c1 18-23 32-34 38Z"/><circle cx="32" cy="32" r="2.6" fill="#c4553f" stroke="none"/><circle cx="46" cy="40" r="2.6" fill="#c4553f" stroke="none"/><circle cx="58" cy="30" r="2.4" fill="#c4553f" stroke="none"/><circle cx="40" cy="52" r="2.4" fill="#c4553f" stroke="none"/><circle cx="56" cy="48" r="2.2" fill="#c4553f" stroke="none"/>'),
  'moon2': svg('<path fill="#fff" d="M50 10C26 8 12 28 17 48c5 20 32 28 50 14-26 4-40-30-17-52Z"/><path d="M64 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm12 22 2 4 4 1-4 2-2 4-1-4-5-2 5-1Z" fill="'+G+'" stroke="none"/>'),
- 'bottle2': svg('<path d="M38 8h14v8H38Z" fill="#fff"/><path d="M34 16h22v8H34Z" fill="#fff"/><path fill="#fff" d="M33 24h24l3 9v32a7 7 0 0 1-7 7H37a7 7 0 0 1-7-7V33Z"/><path d="M30 42h12M30 52h9M30 62h12"/><path d="M66 18l5-5M70 28h7" stroke-width="2.2"/>'),
+ 'bottle2': svg('<path d="M38 8h14v8H38Z" fill="#fff"/><path d="M34 16h22v8H34Z" fill="#fff"/><path fill="#fff" d="M33 24h24l3 9v32a7 7 0 0 1-7 7H37a7 7 0 0 1-7-7V33Z"/><path d="M30 42h12M30 52h9M30 62h12"/>'),
  'shieldsm': svg('<path fill="#fff" d="M12 2 20 5v6c0 5-3 9-8 11-5-2-8-6-8-11V5Z"/><path d="M12 8v7M8.5 11.5h7"/>', 24, 24),
  'bunnypeek': svg('<ellipse cx="50" cy="44" rx="28" ry="13" transform="rotate(-28 50 44)" fill="#fff"/><ellipse cx="106" cy="44" rx="28" ry="13" transform="rotate(28 106 44)" fill="#fff"/>'
      '<path d="M36 46q10-8 22-6M120 46q-10-8-22-6" stroke="#f3bfae" stroke-width="3"/>'

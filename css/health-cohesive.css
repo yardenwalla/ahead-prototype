@@ -34,11 +34,10 @@
 #main .hc .link span{flex:1}
 #main .hc .link b{font:20px/1 Arial;color:#316e53}
 #main .hc .link svg{width:20px;height:18px;flex:none}
-#main .hc .prompts{display:flex;flex-direction:column;gap:9px;margin-top:13px;clear:both;padding-left:10px;position:relative}
+#main .hc .prompts{display:flex;flex-direction:column;gap:9px;margin-top:13px;clear:both;padding-left:0;position:relative}
 #main .hc .prompt:nth-child(1){padding-left:8px}
 #main .hc .prompt:nth-child(2){padding-left:18px}
 #main .hc .prompt:nth-child(3){padding-left:10px}
-#main .hc .prompts:before{content:'';position:absolute;left:0;top:6px;width:10px;height:14px;background:linear-gradient(#205c45,#205c45) 0 0/2.4px 7px no-repeat,linear-gradient(#205c45,#205c45) 6px 7px/2.4px 6px no-repeat;transform:rotate(-30deg);border-radius:2px;opacity:.9}
 #main .hc .prompt{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;padding:0;width:100%;cursor:pointer;color:var(--ink);font:inherit}
 #main .hc .qicon{width:44px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
 #main .hc .qicon svg{width:30px;height:28px;transform:rotate(6deg)}
@@ -54,7 +53,6 @@
 #main .hc .mint{background:#e3f1e6;box-shadow:none}
 #main .hc .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 #main .hc .spot svg{width:74px;height:72px}
-#main .hc .spot:before{content:'';position:absolute;left:-2px;top:-4px;width:16px;height:16px;background:linear-gradient(#205c45,#205c45) 2px 0/2.4px 8px no-repeat,linear-gradient(#205c45,#205c45) 9px 6px/8px 2.4px no-repeat;transform:rotate(-20deg)}
 #main .hc .copy{flex:1;min-width:0}
 #main .hc .feature h2{font-size:18.5px}
 #main .hc .feature .eyebrow{margin-bottom:4px}
@@ -87,7 +85,6 @@
 #main .hc .celebrate>svg{width:66px;height:58px;flex:none}
 #main .hc .celebrate h2{font-size:18.5px}
 #main .hc .celebrate small{font-size:12.5px;color:#607c69;display:block;margin-top:5px}
-#main .hc .cspark{position:absolute;right:52px;top:14px;width:22px;height:22px}
 #main .hc .hero .eyebrow{white-space:nowrap;letter-spacing:.45px}
 #main .hc .pairitem{flex-direction:column;align-items:flex-start;gap:6px}
 #main .hc .hero .eyebrow{padding-right:30px}
@@ -100,7 +97,7 @@
 #main .hc .urgent{background:#fbe9e3;box-shadow:none;align-items:center;gap:12px;padding:14px 16px}
 #main .hc .urgent .spot{width:52px;height:50px}
 #main .hc .urgent .spot svg{width:52px;height:50px}
-#main .hc .urgent .spot:before,#main .hc .kitfix{display:none}
+#main .hc .kitfix{display:none}
 #main .hc .urgent .eyebrow{color:#a2402c}
 #main .hc .urgent h2{font-size:18.5px}
 #main .hc .chev{font:22px/1 Arial;color:#316e53;margin-left:6px;flex:none}
