@@ -149,23 +149,36 @@ def mark(sec, rules):
             for k, v in attrs.items(): el[k] = v
 
 def build_nbhome():
-    """Newborn main page: base16 (day; Yarden's Dec 15 mock) with the evening and night answers folded in, switched by data-tod.
-    The evening and night answers and the night colors still come from base15_eve/base15_night (unchanged)."""
-    soup, sec = section('base16.html')
+    """Newborn main page: base15 (day) with the evening and night states folded in, switched by data-tod."""
+    soup, sec = section('base15.html')
     css = [('', styles(soup))]
     for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
     card = sec.select_one('.tp6')
+    # States: each mock differs in an extra <style>, the scene drawing and the answer under the switch.
+    scene = card.select_one('svg.sn')
+    day_g = soup.new_tag('g', attrs={'data-s': 'day'})
+    for ch in list(scene.children): day_g.append(ch.extract())
+    scene.append(day_g)
     ans_day = card.select_one('.an6'); ans_day['data-s'] = 'day'
-    base_soup, _ = section('base15.html')
     for st, f in (('eve', 'base15_eve.html'), ('night', 'base15_night.html')):
         s2, sec2 = section(f)
-        extra = styles(s2).replace(styles(base_soup), '')  # the state's own override block
-        # base16 draws the switch tiles inside the card (no band); keep the night tiles readable on the dark card
-        extra += '.tp6 .band{background:none}'
-        if st == 'night': extra += '.tp6 .sw5 div.on{border-color:#f3b9d0}'
+        base_css = styles(soup)
+        extra = styles(s2).replace(base_css, '')  # the state's own override block
         css.append((f'[data-tod={st}]', extra))
+        g = soup.new_tag('g', attrs={'data-s': st})
+        for ch in list(sec2.select_one('svg.sn').children): g.append(BeautifulSoup(str(ch), 'html.parser'))
+        scene.append(g)
         a2 = BeautifulSoup(str(sec2.select_one('.an6')), 'html.parser').select_one('.an6'); a2['data-s'] = st
         card.append(a2)
+    # Dec 15 (Yarden): vitamin D moves into the "getting enough" card as a photo row, so it leaves the help list below.
+    glance = sec.select_one('.c5:has(.gs)')
+    glance.append(BeautifulSoup('<div class="vd5"><img src="assets/feeding/vitd-drop.jpg" style="object-position:38% 40%"/>'
+        '<div><b>A little extra vitamin D.</b><span>Breast milk alone doesn’t provide enough. Daily drops help fill the gap.</span></div>'
+        '<svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div>', 'html.parser'))
+    sec.select('.rr')[1].decompose()
+    css.append(('', '.vd5{display:flex;align-items:center;gap:10px;border-top:1px solid #f1ebe8;margin-top:12px;padding-top:12px}'
+        '.vd5 img{width:46px;height:42px;object-fit:cover;border-radius:10px;flex:none}.vd5>div{flex:1}'
+        '.vd5 b{display:block;font-size:15.5px;color:#3c1f2e}.vd5 span{display:block;font-size:13px;color:#7d7580;line-height:1.35;margin-top:1px}'))
     # Switch: tappable, and the "on" state comes from data-tod, not a class.
     for el, st in zip(card.select('.sw5 > div'), ('day', 'eve', 'night')):
         el['data-tod-btn'] = st; el['role'] = 'button'; el['tabindex'] = '0'
@@ -173,13 +186,13 @@ def build_nbhome():
     mark(sec, [
         ('.tp6 .k', {'data-slot': 'kicker'}),
         ('.an6[data-s=day] a', {'data-go': 'day'}), ('.an6[data-s=eve] a', {'data-go': 'cluster'}), ('.an6[data-s=night] a', {'data-go': 'wake'}),
-        ('.gl5 .hd5', {'data-go': 'enough'}), ('.gl5 .gs', {'data-go': 'enough'}), ('.gl5 .hd5 small', {'data-slot': 'day-label'}),
+        ('.c5:has(.gs) .hd5', {'data-go': 'enough'}), ('.c5:has(.gs) .gs', {'data-go': 'enough'}), ('.c5:has(.gs) .hd5 small', {'data-slot': 'day-label'}),
+        ('.vd5', {'data-go': 'vitd'}), ('.vd5 span', {'data-slot': 'vitd-s'}),
         ('.gs > div:nth-of-type(1) b', {'data-slot': 'feeds'}), ('.gs > div:nth-of-type(2) b', {'data-slot': 'wet'}), ('.gs > div:nth-of-type(3) b', {'data-slot': 'poops'}),
-        ('.tr5', {'data-go': 'vitd'}), ('.tr5 span', {'data-slot': 'vitd-s'}),
-        ('.ph3', {'data-go': 'feedwalk'}), ('.sk5 .lk5', {'data-go': 'feedwalk'}), ('.ph3 figure:nth-of-type(2) img', {'data-slot': 'drink-img'}),
+        ('.c5:has(.ph3)', {'data-go': 'feedwalk'}), ('.ph3 figure:nth-of-type(2) img', {'data-slot': 'drink-img'}),
         ('.pr', {'data-go': 'challenges'}),
-        ('.yu5 h3', {'data-slot': 'hu-b'}), ('.yu5 .ym5', {'data-go': 'milk'}), ('.yu5 .ym5 p', {'data-slot': 'hu-s'}), ('.yu5 .ylk', {'data-go': 'milk'}),
-        ('.yu5 .rr', {'data-go': 'bottles'}),
+        ('.hu5', {'data-go': 'milk'}), ('.hu5 small', {'data-slot': 'hu-k'}), ('.hu5 b', {'data-slot': 'hu-b'}), ('.hu5 span', {'data-slot': 'hu-s'}),
+        ('.rr:nth-of-type(1)', {'data-go': 'bottles'}), ('.rr:nth-of-type(1) b', {'data-slot': 'bottles-label'}),
         ('.nx5', {'data-go': 'next'}),
     ])
     personalize(sec, 'nbhome', {})
