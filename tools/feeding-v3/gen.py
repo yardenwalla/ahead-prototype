@@ -201,25 +201,31 @@ def build_nbhome():
     return 'nbhome', sec, css
 
 def build_mfhome():
-    """Milk feeds main page (mfm7). One page for every family; rows and the glance tile change at runtime by how they feed."""
-    soup, sec = section('mfm7.html')
-    css_text = styles(soup)
-    names = [n for n, _ in keyframes(css_text)]
-    for n, body in keyframes(css_text): KEYFRAMES.append((n, body))
-    # The loop draws itself once on open: keep its animations, renamed so they can't clash with the app's.
-    for n in names: css_text = re.sub(r'(animation(?:-name)?:[^;}]*?)\b' + n + r'\b', r'\1fv3-' + n, css_text)
+    """Milk feeds main page: Yarden's Dec 15 story (mf_dec15), built from her mock with:
+    the two feed strips as one switch (Those early weeks / As he grows), a bottle version of the "enough" card (runtime),
+    every link the older page had (mfm7) kept. Rows and photos change at runtime by how the family feeds."""
+    soup, sec = section('mf_dec15.html')
+    css = [('', styles(soup)),
+           ('[data-mf="0"]', '.mq .fy[data-s="1"]{visibility:hidden}'), ('[data-mf="1"]', '.mq .fy[data-s="0"]{visibility:hidden}'),
+           ('[data-mf="0"]', '.mq .sw span[data-mf-btn="0"]{background:#8f2f5a;color:#fff}'), ('[data-mf="1"]', '.mq .sw span[data-mf-btn="1"]{background:#8f2f5a;color:#fff}')]
     for sel in ('.top3', '.pl3'): sec.select_one(sel).decompose()
+    for el in sec.select('[data-mf-btn]'): el['role'] = 'button'; el['tabindex'] = '0'
     mark(sec, [
-        ('.lk2 a:nth-of-type(1)', {'data-go': 'mfday'}), ('.lk2 a:nth-of-type(2)', {'data-go': 'nights'}),
-        ('.glc', {'data-go': 'mfglance'}), ('.gs2 > div:nth-of-type(1) b', {'data-slot': 'g1'}), ('.gs2 > div:nth-of-type(1) span', {'data-slot': 'g1s'}),
-        ('.rw:nth-of-type(1)', {'data-go': 'ryb'}), ('.rw:nth-of-type(2)', {'data-go': 'hungry'}), ('.pr3', {'data-go': 'mfchallenges'}),
-        ('.rl:nth-of-type(1)', {'data-go': 'mfa', 'data-row': 'a'}), ('.rl:nth-of-type(1) b', {'data-slot': 'mfa'}),
-        ('.rl:nth-of-type(2)', {'data-go': 'mfb', 'data-row': 'b'}), ('.rl:nth-of-type(2) b', {'data-slot': 'mfb'}),
-        ('.rl:nth-of-type(3)', {'data-go': 'cheat'}), ('.nx5', {'data-go': 'next2'}),
+        ('.mq .lk', {'data-go': 'mfday'}),
+        ('.ge h2', {'data-slot': 'gt'}), ('.ge .sb', {'data-slot': 'gsub'}),
+        ('.ge .gt', {'data-go': 'mfglance'}), ('.ge .lk', {'data-go': 'mfglance'}),
+        ('.gt > div:nth-of-type(1) b', {'data-slot': 'g1'}), ('.gt > div:nth-of-type(1) span', {'data-slot': 'g1s'}),
+        ('.nf .np', {'data-go': 'nights'}), ('.nf .lk', {'data-go': 'nights'}),
+        ('.tw figure:nth-of-type(1)', {'data-go': 'ryb'}), ('.tw figure:nth-of-type(1) img', {'data-slot': 'img-away'}),
+        ('.tw figure:nth-of-type(2)', {'data-go': 'hungry'}), ('.tw figure:nth-of-type(2) img', {'data-slot': 'img-hungry'}),
+        ('.pr3', {'data-go': 'mfchallenges'}),
+        ('.cf .ra', {'data-go': 'mfa', 'data-row': 'a'}), ('.cf .ra b', {'data-slot': 'mfa'}), ('.cf .ra > div span', {'data-slot': 'mfa-s'}),
+        ('.cf .rb', {'data-go': 'mftime'}), ('.cf .rb > div span', {'data-slot': 'mftime-s'}),
+        ('.cf .rc', {'data-go': 'cheat'}),
+        ('.nx5', {'data-go': 'next2'}),
     ])
-    # Copy guide: no "?!" (Dec 7).
-    personalize(sec, 'mfhome', {'before': [('Hungry again?!', 'Hungry again already?')]})
-    return 'mfhome', sec, [('', css_text)]
+    personalize(sec, 'mfhome', {})
+    return 'mfhome', sec, css
 
 
 def build_rfshome():
