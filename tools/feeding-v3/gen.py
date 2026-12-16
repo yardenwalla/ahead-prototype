@@ -230,16 +230,14 @@ def build_rfshome():
     for i, f in enumerate(sec.select('.sg figure')): f['class'] = [c for c in f.get('class', []) if c != 'on']; f['data-sign'] = str(i)
     # Dec 15 (Yarden): "what happens when he's ready?" comes straight after the signs, as a white card like its siblings
     # (it replaces the closing "Milk isn't going anywhere." heads up). Its header opens the milk-and-solids page;
-    # "Milk feeds not going to plan?" moves inside it as the soft hard-moments row.
+    # "Milk feeds not going to plan?" was dropped here (Yarden, Dec 15); it stays on the Milk feeds page.
     sec.select_one('.hu5w').decompose()
     sec.select_one('.tp6').insert_after(BeautifulSoup(
         '<div class="c5 sm7"><div class="hd5"><div><b>So, what happens when he’s ready?</b>'
-        '<small>Not much changes at first. Keep his usual milk feeds and find a little time for food.</small></div></div>'
+        '<small>Not much changes at first.</small></div></div>'
         '<div class="eq7"><figure><img src="assets/feeding_new/tu-nurse.jpg" style="object-position:50% 30%"/><figcaption><b>His usual milk</b><span>Still the main event</span></figcaption></figure>'
         '<span class="pl7">+</span><figure><img src="assets/feeding_new/rs-spoon-use.jpg" style="object-position:50% 35%"/><figcaption><b>First tastes</b><span>A spoonful or two</span></figcaption></figure></div>'
-        '<a class="lk7">Fitting food into his day <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a>'
-        '<div class="mp7"><span class="ib" style="background:#fbdbe5"><svg class="ic" style="stroke:#8f4a68" viewbox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></span>'
-        '<div><b>Milk feeds not going to plan?</b><span>Fussy, frustrated or refusing?</span></div><svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></div></div>', 'html.parser'))
+        '<a class="lk7">Fitting food into his day <svg class="cv" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a></div>', 'html.parser'))
     # Dec 15 (Yarden): the next card teases First foods
     sec.select_one('.nx5').replace_with(BeautifulSoup(
         '<div class="nx5 nx7"><small>NEXT · FIRST FOODS</small><b>Now for the fun part.</b><span>Let’s pick something for him to try.</span>'
@@ -259,7 +257,7 @@ def build_rfshome():
         ('.c5:has(.ph3)', {'data-go': 'rfssetup'}), ('.c5:has(.bw)', {'data-go': 'rfsways'}),
         ('.rw:nth-of-type(1)', {'data-go': 'rfsallergens'}), ('.rw:nth-of-type(2)', {'data-go': 'rfswaiton'}), ('.pr', {'data-go': 'rfsgag'}),
         ('.sm7 .eq7', {'data-go': 'rfsmilk'}), ('.sm7 .lk7', {'data-go': 'rfsmilk'}), ('.eq7 figure:nth-of-type(1) img', {'data-slot': 'rfs-milk-img'}),
-        ('.mp7', {'data-go': 'mfchallenges'}), ('.nx5', {'data-go': 'next3'}),
+        ('.nx5', {'data-go': 'next3'}),
     ])
     personalize(sec, 'rfshome', {'before': [('2 of 3 signs. Getting close!', 'SIGNS_B'), ('Look for all three together, around 6 months.', 'SIGNS_S')]})
     return 'rfshome', sec, [('', css_text)]
