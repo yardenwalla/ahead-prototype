@@ -28,6 +28,7 @@
     heart: f => art(`<path fill="${f || LAV}" d="M43 70C33 64 8 48 9 29 10 10 34 9 43 27 53 8 78 12 79 31c1 18-25 33-36 39Z"/><path d="M22 29q1-7 8-9"/>`),
     cloud: f => art(`<path fill="${f || TINT}" d="M26 60a14 14 0 0 1 0-28 18 18 0 0 1 34-6 14 14 0 0 1 8 34Z"/>`),
     swaddle: f => art(`<circle cx="46" cy="22" r="10" fill="#fff"/><path fill="${f || PEACH}" d="M30 34q16-8 32 0v26q-16 12-32 0Z"/><path d="M30 40l32 12M62 40 30 52"/>`),
+    face: f => art(`<circle cx="46" cy="42" r="26" fill="${f || PEACH}"/><path d="M38 22q6-6 12 0"/><circle cx="37" cy="40" r="2.4" fill="${INK}"/><circle cx="55" cy="40" r="2.4" fill="${INK}"/><path d="M38 52q8 6 16 0"/>`),
     sack: f => art(`<circle cx="46" cy="18" r="9" fill="#fff"/><path fill="${f || TINT}" d="M34 30h24l6 38H28Z"/><path d="M34 30 24 42M58 30l10 12M46 32v30"/>`)
   };
   const nomarks = s => s.replace(MARKS, '');
@@ -44,7 +45,7 @@
   const VIZ = {
     nb: () => `<div class="viz"><p class="vh">${F('One little stretch · example')}</p>${lanes([['Him', [['up', 1, 'Feed'], ['sl', 4, 'Asleep'], ['up', 1, 'Up']]], ['You', [['up', 2, 'Up'], ['sl', 3, 'Asleep'], ['up', 1, 'Up']]]])}</div>`,
     ln: () => `<div class="viz"><p class="vh">${F('One example of how nights stretch')}</p>${lanes([['Before', [['lt', 2, '2 hrs'], ['gap', 4, '']]], ['Now', [['sl', 4, '4 hrs'], ['gap', 2, '']]]])}</div>`,
-    sm: () => `<div class="viz"><p class="vh">${F('Asleep doesn’t mean deeply asleep all night.')}</p><div class="wave"><svg viewBox="0 0 300 92" aria-hidden="true"><text x="0" y="20" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Lighter')}</text><text x="0" y="84" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Deeper')}</text><path d="M52 24 C72 24 78 80 102 80 S132 24 152 24 S182 80 202 80 S232 24 252 24 S276 50 296 56" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="152" cy="24" r="5" fill="#e0a64e"/><text x="152" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a26" font-family="Inter,sans-serif">${F('May wake here')}</text></svg></div></div>`,
+    sm: () => `<div class="viz"><p class="vh">${F('What happens in a stretch of sleep')}</p><div class="wave"><svg viewBox="0 0 300 92" aria-hidden="true"><text x="0" y="20" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Lighter')}</text><text x="0" y="84" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Deeper')}</text><path d="M52 24 C72 24 78 80 102 80 S132 24 152 24 S182 80 202 80 S232 24 252 24 S276 50 296 56" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="152" cy="24" r="5" fill="#e0a64e"/><text x="152" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a26" font-family="Inter,sans-serif">${F('May wake here')}</text></svg></div></div>`,
     tn: () => {
       const L = 7 * 60, R = 19.5 * 60, pct = m => ((m - L) / (R - L) * 100).toFixed(1) + '%';
       const naps = [[9 * 60, 10.5 * 60, 'Morning'], [12.75 * 60, 14.25 * 60, 'Afternoon'], [16.5 * 60, 17 * 60, 'Catnap']];
@@ -83,15 +84,14 @@
     { // Newborn
       eyebrow: 'Newborn · first weeks', title: '“Sleep when the baby sleeps,” they said.',
       lead: '{S} {sleep|sleeps} a lot. Just not in long stretches.', viz: 'nb',
+      stats: [[AWAKE, '45–60 min', 'Feeds included'], [ASLEEP, '16–17 hrs', 'In short stretches']],
       cap: 'By the time you’ve fed and settled {o}, your stretch is already shorter.',
       cards: [
         { h: 'And just like that, {s’s} tired again.', p: '{S} may only be awake for a feed and a change.',
-          stats: [[AWAKE, '45–60 min', 'Feeds included'], [ASLEEP, '16–17 hrs', 'In short stretches']],
           after: 'Early on, wake {o} for feeds as advised.',
           links: [['Spot {p} sleepy signs', 'Sleep:d:steps0'], ['When can I stop waking {o}?', 'Feeding:mock:v3:wake']] },
-        { h: 'Goodness, {s’s} a noisy sleeper.', corner: 'moon', p: 'You’ve finally put {o} down. Is {s} actually waking up?',
-          bubbles: [['sound', 'Grunting and wriggling?', 'Sleep:d:wakes'], ['arms', 'Arms suddenly flying up?', 'Sleep:d:swaddle'], ['bottle', 'Or is {s} hungry again?', 'Feeding:d:cues']],
-          after: 'Still asleep and comfy? Give {o} a moment.',
+        { h: 'Goodness, {s’s} a noisy sleeper.', p: 'You’ve finally put {o} down. Is {s} actually waking up?',
+          qrows: [['sound', 'Grunting and wriggling?', '{S} might still be asleep.', 'Sleep:d:wakes'], ['face', 'Arms suddenly flying up?', 'That may be {p} startle reflex.', 'Sleep:d:swaddle'], ['bottle', 'Hungry again?', 'Look for {p} hunger cues.', 'Feeding:d:cues']],
           links: [['Only sleeps on you, or won’t settle?', 'Sleep:d:rough']] },
         { h: 'Asleep in your arms. Wide awake in the bassinet.', p: '{Wake|Wakes} as you put {o} down? Go slower.',
           tiles: [[N + 'nb-close-b.jpg', 'Walk with {o}', 'About 5 minutes'], [N + 'sl-close.jpg', 'Sit together', '5–8 minutes more'], [N + 'sl-bottom.jpg', 'Lay {o} down', 'Gently, on {p} back']],
@@ -104,11 +104,11 @@
     { // Longer nights
       eyebrow: 'Longer nights · usually 1–3 months', title: 'Wait… was that four hours?!',
       lead: 'Those little stretches are finally getting longer.', viz: 'ln',
+      stats: [[AWAKE, '1–1½ hrs', 'Between sleeps'], [ASLEEP, '14–17 hrs', 'Naps included']],
       cap: 'A “full night” may mean just 5–6 hours. That longer stretch can still feel huge.',
       cards: [
         { h: 'Day and night. It’s starting to click.', p: 'The same feed can feel quite different at different times.',
           pair: [['sun', 'During the day', 'Light, chats and play.'], ['moon', 'At night', 'Dim, quiet and boring.']],
-          stats: [[AWAKE, '1–1½ hrs', 'Between sleeps'], [ASLEEP, '14–17 hrs', 'Naps included']],
           links: [['Helping {o} learn day from night', 'Sleep:d:daynight'], ['When will {s} sleep through the night?', 'Sleep:d:stretch']] },
         { h: 'And now, a little bedtime routine.', p: 'A few familiar steps can tell {o} night is coming.',
           steps: [['pajamas', 'Pajamas', 'Lights low'], ['bottle', 'A calm feed', 'Nice and quiet'], ['music', 'Song & bed', 'Settle {o}']],
@@ -116,7 +116,7 @@
           links: [['Building {p} bedtime routine', 'Sleep:d:routine']] },
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
-          flinks: [['Fussy evenings and difficult bedtimes', 'Sleep:d:rough']] },
+          flinks: [['Fussy evenings and bedtimes', 'Sleep:d:rough']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, the swaddle comes off.',
           p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
           flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff']] }],
@@ -124,15 +124,14 @@
     },
     { // Sleep matures
       eyebrow: 'Sleep matures · around 4 months', title: 'Wait… weren’t we sleeping better?',
-      lead: 'Those longer stretches may get a bit bumpier around four months.', viz: 'sm',
-      cap: '{S’s} developing a more mature sleep pattern. It’s a change, not a step backward.',
+      lead: '{P} sleep is growing up. It doesn’t mean you’re going backward.', viz: 'sm',
+      stats: [[AWAKE, '1¼–2½ hrs', 'Often 3–4 naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
+      link: ['What’s changing and how to help', 'Sleep:d:regress'],
       cards: [
-        { h: 'Up again. And again.', corner: 'moon', p: 'Lighter moments can wake {o}, day or night.',
-          bubbles: [['moon', 'Another night wake-up?', 'Sleep:d:wakes'], ['clock', 'Up after a short nap?', 'Sleep:d:shortnap'], ['bottle', 'Does {s} need a feed?', 'Sleep:d:nightfeeds']],
-          stats: [[AWAKE, '1¼–2½ hrs', 'Often 3–4 naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
-          links: [['What’s changing and how to help', 'Sleep:d:regress']] },
-        { h: 'Could {s} fall back asleep on {p} own?', p: 'It starts with falling asleep. Bedtime is a good place to practice.',
-          steps: [['music', 'Wind {o} down', 'Same little steps'], ['crib', 'Lay {o} down', 'Sleepy but awake'], ['heart', 'Give {o} time', 'Help if needed']],
+        { h: 'So what do I do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
+          asks: [['Give {o} a moment?', 'Sleep:d:wakes'], ['Feed {o}?', 'Sleep:d:nightfeeds'], ['Help {o} back to sleep?', 'Sleep:d:rough']] },
+        { h: 'Could {s} learn to fall back asleep?', p: 'Bedtime is a good place to start practicing.',
+          tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
           after: 'Still needs you? That’s okay. Try another night.',
           links: [['Ways to practice falling asleep', 'Sleep:d:settle4'], ['Thinking about sleep training?', 'Sleep:settle']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'And if {s} {roll|rolls} over in {p} sleep?',
@@ -143,11 +142,10 @@
     { // Three naps
       eyebrow: 'Three naps · often 4–9 months', title: 'A routine? Finally. Sort of.',
       lead: '{S’s} staying awake longer. Three naps may be all {s} {need|needs}.', viz: 'tn',
+      stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       cap: 'Two main naps and a little top-up. A familiar rhythm, even if the times change.',
+      link: ['Can we put naps on the calendar yet?', 'Sleep:d:predictable'],
       cards: [
-        { h: 'A little more time between naps.', p: 'Follow {p} cues as the day takes shape.',
-          stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
-          links: [['Can we put naps on the calendar yet?', 'Sleep:d:predictable']] },
         { h: 'That last little nap has a big job.', p: 'Just enough to get {o} to bedtime.',
           pick: 'bed',
           links: [['What a three-nap day can look like', 'Sleep:d:day:2'], ['And if {s} {skip|skips} it?', 'Sleep:d:naphelp:skip']] },
@@ -163,6 +161,7 @@
     { // Two naps
       eyebrow: 'Two naps · usually from 6–9 months', title: 'Finally, a day you can plan around.',
       lead: 'As that last little nap fades, there’s more time between the other two.', viz: 'tw',
+      stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       cap: 'Lunch with a friend? Why not.',
       cards: [
         { h: 'Is that last nap on its way out?', p: 'Look for a pattern, not one difficult day.',
@@ -171,7 +170,6 @@
           links: [['Making the switch to two naps', 'Sleep:d:catnap']] },
         { h: 'So when can you make plans?', p: 'A regular wake-up time gives the day its rhythm.',
           pick: 'wake',
-          stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
           links: [['How to set {p} regular nap times', 'Sleep:d:day:3']] },
         { h: 'Well, so much for the schedule.', corner: 'clock', p: 'Some days won’t go quite to plan.',
           bubbles: [['sun', 'Awake way too early?', 'Sleep:d:hiccup:early'], ['clock', 'A very short nap?', 'Sleep:d:shortnap'], ['moon', 'Missed the second nap?', 'Sleep:d:naphelp:skip']],
@@ -194,7 +192,7 @@
   const FIT = [['.hero h1', null, 20], ['.card > h2', null, 16.5], ['.feature h2', null, 15], ['.next strong', null, 14.5],
     ['.tiles .t b', '.tiles', 12], ['.tiles .t small', '.tiles', 11.5], ['.symptoms strong', '.symptoms', 12], ['.symptoms small', '.symptoms', 11.5],
     ['.steps3 b', '.steps3', 12], ['.steps3 small', '.steps3', 11.5], ['.stat span', '.stats', 11.5], ['.stat strong', '.stats', 17],
-    ['.bubble', '.prompts', 12.5], ['.link span', null, 12.5], ['.flink', null, 12.5], ['.next p', null, 12], ['.pairitem small', '.pair', 11.5]];
+    ['.bubble', '.prompts', 12.5], ['.link span', null, 12.5], ['.rows .r b', '.rows', 13], ['.rows .r small', '.rows', 12], ['.ask .bubble', null, 12.5], ['.vstats span', '.vstats', 11.5], ['.next p', null, 12], ['.pairitem small', '.pair', 11.5]];
   window.slxFit = function () {
     const root = document.querySelector('#main .slx'); if (!root) return;
     FIT.forEach(([sel, grp, min]) => {
@@ -202,7 +200,7 @@
       root.querySelectorAll(sel).forEach(el => {
         if (!el.offsetParent) return;
         el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
-        const box = el.matches('.bubble') ? el.closest('.prompt') : el;
+        const box = (el.matches('.bubble') && el.closest('.prompt')) || el;
         const over = () => box.scrollWidth > box.clientWidth + 1;
         let size = parseFloat(getComputedStyle(el).fontSize);
         while (over() && size > min) { size -= 0.5; el.style.fontSize = size + 'px'; }
@@ -224,12 +222,14 @@
   function card(c) {
     if (c.tint) {
       const fill = '#fff';
-      const fl = (c.flinks || []).map(x => `<a class="flink" role="button" tabindex="0" onclick="${go(x[1])}">${F(x[0])} ›</a>`).join('');
+      const fl = (c.flinks || []).map(link).join('');
       return `<section class="card ${c.tint === 'gtk' ? 'mint' : c.tint} feature"><div class="spot">${A[c.spot](fill)}</div><div class="copy"><div class="eyebrow">${F(c.eyebrow).toUpperCase()}</div><h2>${F(c.h)}</h2><p>${F(c.p)}</p>${fl}</div></section>`;
     }
     let inner = `<h2>${F(c.h)}</h2>` + (c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;
     if (c.pair) inner += `<div class="pair">${c.pair.map(([k, b, s]) => `<div class="pairitem">${nomarks(A[k]())}<div><strong>${F(b)}</strong><small>${F(s)}</small></div></div>`).join('')}</div>`;
     if (c.bubbles) inner += `<div class="prompts">${c.bubbles.map(([k, q, to], i) => `<a class="prompt" role="button" tabindex="0" onclick="${go(to)}"><span class="qicon c${i}">${nomarks(A[k]('#fff'))}</span><span class="bubble">${F(q)}</span></a>`).join('')}</div>`;
+    if (c.qrows) inner += `<div class="rows">${c.qrows.map(([k, t, sub, to], i) => `<a class="r" role="button" tabindex="0" onclick="${go(to)}"><span class="ic c${i}">${nomarks(A[k]('#fff'))}</span><span class="t"><b>${F(t)}</b><small>${F(sub)}</small></span><span class="chev">›</span></a>`).join('')}</div>`;
+    if (c.asks) inner += `<div class="asks">${c.asks.map(([q, to]) => `<a class="ask" role="button" tabindex="0" onclick="${go(to)}"><span class="bubble">${F(q)}</span><span class="chev">›</span></a>`).join('')}</div>`;
     if (c.round) inner += `<div class="symptoms">${c.round.map((r, i) => `<div><span class="qicon c${i}">${nomarks(A[r[0]]('#fff'))}</span><strong>${F(r[1])}</strong><small>${F(r[2])}</small></div>`).join('')}</div>`;
     if (c.steps) inner += `<div class="steps3">${c.steps.map((s, i) => (i ? '<span class="ar">›</span>' : '') + `<div class="s"><span class="ic">${nomarks(A[s[0]]())}</span><b>${F(s[1])}</b><small>${F(s[2])}</small></div>`).join('')}</div>`;
     if (c.tiles) inner += `<div class="tiles three">${c.tiles.map(t => `<div class="t"><img src="${t[0]}" alt=""><b>${F(t[1])}</b><small>${F(t[2])}</small></div>`).join('')}</div>`;
@@ -242,7 +242,9 @@
 
   function page(view) {
     const s = STAGES[view] || STAGES[0];
-    const hero = `<section class="hero"><div class="herocopy"><div class="eyebrow">${F(s.eyebrow).toUpperCase()}</div><h1>${F(s.title)}</h1><p>${F(s.lead)}</p></div>${VIZ[s.viz]()}<p class="cap">${F(s.cap)}</p>${SPARK}</section>`;
+    const stats = s.stats ? `<div class="vstats">${s.stats.map(x => `<div><small>${F(x[0])}</small><strong>${F(x[1])}</strong><span>${F(x[2])}</span></div>`).join('')}</div>` : '';
+    const viz = VIZ[s.viz]().replace(/<\/div>$/, stats + '</div>');
+    const hero = `<section class="hero"><div class="herocopy"><div class="eyebrow">${F(s.eyebrow).toUpperCase()}</div><h1>${F(s.title)}</h1><p>${F(s.lead)}</p></div>${viz}${s.cap ? `<p class="cap">${F(s.cap)}</p>` : ''}${s.link ? link(s.link) : ''}${SPARK}</section>`;
     const [when, t, sub, to] = s.next;
     const next = to ? `<a class="next" role="button" tabindex="0" onclick="${go(to)}"><small>${F('Next · ' + when)}</small><strong>${F(t)}</strong><p>${F(sub)}</p><b>›</b></a>`
       : `<div class="next static"><small>${F('Next · ' + when)}</small><strong>${F(t)}</strong><p>${F(sub)}</p></div>`;

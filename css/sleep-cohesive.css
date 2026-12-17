@@ -356,3 +356,29 @@
 #main .slx .naps div:last-child{background:#e7eefa}
 #main .slx .naps small{display:block;font:700 12px Inter,sans-serif;color:#55605f}
 #main .slx .naps strong{display:block;font:800 18px/1.2 'Inter Display',Inter,sans-serif;margin-top:2px;white-space:nowrap}
+
+/* Dec 17 (Yarden): the glance numbers sit inside the top card's white panel, under a rule */
+#main .slx .vstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid #e3e7ee}
+#main .slx .vstats small{display:block;font-size:10.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#3d5a86}
+#main .slx .vstats strong{display:block;font:800 19px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:4px 0 2px;color:#191c20;white-space:nowrap}
+#main .slx .vstats span{display:block;font-size:12.5px;color:#55605f}
+#main .slx .hero .link{margin-top:0;border-top-color:#cfd9ea}
+/* noisy sleeper: icon rows with a line each */
+#main .slx .rows{margin-top:8px}
+#main .slx .rows .r{cursor:pointer;color:inherit}
+#main .slx .rows .ic{width:44px;height:44px}
+#main .slx .rows .ic svg{width:32px;height:30px}
+#main .slx .rows .r span.t{min-width:0}
+#main .slx .rows .r small{font-size:13px}
+#main .slx .rows+.link,#main .slx .asks+.link{margin-top:6px}
+/* what do I do when he wakes: question bubbles, one per row, each opens a page */
+#main .slx .asks{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+#main .slx .ask{display:flex;align-items:center;gap:8px;color:inherit;cursor:pointer}
+#main .slx .ask .bubble{display:inline-block}
+#main .slx .ask .chev{margin-left:auto}
+/* links inside Good to know / heads up: divided rows, like the white cards */
+#main .slx .feature .link{border-top-color:#cfd9ea;font-size:14px}
+#main .slx .feature .link+.link{margin-top:0}
+#main .slx .card.peach .link{border-top-color:#efd2c2}
+#main .slx .link span{min-width:0;overflow:hidden}
+#main .slx .feature .link{margin-top:10px;padding-top:10px}
