@@ -1,0 +1,298 @@
+/* Ahead · Safety, Dec 17 ("cohesive" redesign, to sit with Health, Childcare, Sleep and Development).
+   Built from the Dec 17 handoff mocks (four stages + six rooms), with these calls:
+   - First setup, Rolling and Pulling up keep their checklist: every step is a row with a tick, grouped into story
+     cards. Rows still open Safety's own step pages (one task, two guides: Sleep and Outings keep their links back).
+   - Crawling becomes the room-by-room project: six rooms, any order. Each room is a short walk through the room with
+     a status on every check (To check / Done / Doesn't apply). Checks are per room: the living-room dresser and the
+     bedroom dresser are two checks. When every room's check for an old Crawling step is done, that step counts as
+     done too, so Home and the catch-up row keep working.
+   - The emergency card keeps the app's wording (Poison Help; 911 for a swallowed battery or magnet).
+   - No shopping list yet (an open question for Yarden), and no new step pages: rows without one have no link.
+   Styles: css/safety-cohesive.css. window.__sfxOld = true brings back the Nov 19 pages (js/safety-v2.js). */
+(function () {
+  const CAT = 'Safety';
+  const H = () => window.__hub, F = s => H().F(s), SF = () => window.__sf;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const on = () => !window.__sfxOld && SF();
+
+  /* ---------- Drawings (Childcare/Sleep style, Safety ink) ---------- */
+  const INK = '#795b2c', SAND = '#f7e6c4', PEACH = '#fbe3d6', CREAM = '#fff6e4', MINT = '#e3efe6';
+  const MARKS = '<path d="M80 9l4-7M86 17l8-3M84 27l7 1" stroke-width="2.4"/>';
+  const art = body => `<svg viewBox="0 0 96 82" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}${MARKS}</svg>`;
+  const A = {
+    car: () => art(`<path fill="${SAND}" d="M14 52V40l8-16h44l10 16v12Z"/><path d="M22 40h52M30 24l-4 16M60 24l6 16"/><circle cx="28" cy="56" r="7" fill="#fff"/><circle cx="64" cy="56" r="7" fill="#fff"/>`),
+    crib: () => art(`<rect x="14" y="20" width="66" height="44" rx="4" fill="${CREAM}"/><path d="M14 46h66M26 20v26M38 20v26M50 20v26M62 20v26M18 64v8M76 64v8"/>`),
+    mat: () => art(`<path fill="${PEACH}" d="M10 58l16-20h58L68 58Z"/><circle cx="44" cy="42" r="9" fill="#fff"/><path d="M38 40q6 4 12 0"/><circle cx="76" cy="62" r="4" fill="${SAND}"/>`),
+    alarm: () => art(`<circle cx="46" cy="40" r="26" fill="#fff"/><circle cx="46" cy="40" r="15" fill="${SAND}"/><path d="M38 40h16M46 32v16" stroke-width="2.2"/><path d="M28 70h36"/>`),
+    house: () => art(`<path fill="${SAND}" d="M18 40 46 16l28 24v30H18Z"/><path d="M38 70V52h16v18"/>`),
+    heart: () => art(`<path fill="${PEACH}" d="M43 70C33 64 8 48 9 29 10 10 34 9 43 27 53 8 78 12 79 31c1 18-25 33-36 39Z"/><path d="M22 29q1-7 8-9"/>`),
+    cup: () => art(`<path fill="#fff" d="M24 30h36v22a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14Z"/><path d="M60 36h6a8 8 0 0 1 0 16h-6M30 14q4 6 0 10M42 12q4 6 0 10"/><path fill="${SAND}" d="M24 30h36v8H24Z"/>`),
+    drawer: () => art(`<rect x="16" y="18" width="60" height="50" rx="5" fill="${CREAM}"/><path d="M16 42h60M40 30h12M40 54h12"/><circle cx="32" cy="56" r="5" fill="${SAND}"/><path d="M56 60l8-8"/>`),
+    gate: () => art(`<rect x="14" y="22" width="64" height="44" rx="4" fill="#fff"/><path d="M26 22v44M38 22v44M50 22v44M62 22v44M14 36h64" /><path fill="${SAND}" d="M10 20h6v48h-6zM76 20h6v48h-6z"/>`),
+    water: () => art(`<path fill="${MINT}" d="M46 12C36 28 26 38 26 50a20 20 0 0 0 40 0c0-12-10-22-20-38Z"/><path d="M36 50q0 8 8 10"/>`),
+    eyes: () => art(`<path fill="#fff" d="M10 42q36-34 72 0-36 34-72 0Z"/><circle cx="46" cy="42" r="11" fill="${SAND}"/><circle cx="46" cy="42" r="4" fill="${INK}"/>`)
+  };
+  const SPARK = `<svg class="spark" viewBox="0 0 30 30" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12 8 3M13 15l8-7m-3 16 9-2"/></svg>`;
+  const INFO = `<svg viewBox="0 0 20 20" fill="none" stroke="${INK}" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.5" stroke-linecap="round"/></svg>`;
+  const icon = n => (typeof hubArt === 'function' ? hubArt(n, CAT) : '');
+
+  /* ---------- Pieces ---------- */
+  const PH = n => `assets/safety/steps/${n}.jpg`;
+  const pins = list => (list || []).map(([label, x, y, side, go]) => go
+    ? `<button class="pin pin-${side}" style="left:${x}%;top:${y}%" onclick="${go}"><i></i><span>${F(label)}</span></button>`
+    : `<span class="pin pin-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(label)}</span></span>`).join('');
+  const photo = (src, alt, list) => `<figure class="photo"><img src="${src}" alt="${esc(F(alt))}" loading="lazy">${pins(list)}</figure>`;
+  // Two photos side by side. mark: 'ok'/'no' adds ✓ or ✕; '' keeps a neutral caption (two right answers at two ages).
+  const pair = (items, tall) => `<div class="pair${tall ? ' tall' : ''}">${items.map(([src, alt, t, sub, mark]) => `<figure><img src="${src}" alt="${esc(F(alt))}" loading="lazy"><figcaption>${mark ? `<i class="${mark}" aria-hidden="true">${mark === 'ok' ? '✓' : '✕'}</i>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></figcaption></figure>`).join('')}</div>`;
+  const corner = d => `<div class="corner">${d}</div>`;
+  const link = (t, go) => `<button class="link" onclick="${go}"><span>${F(t)}</span><b>›</b></button>`;
+  const feature = (kind, d, label, h, p, l) => `<section class="card feature ${kind}"><div class="spot">${d}</div><div class="copy"><div class="eyebrow">${label}</div><h2>${F(h)}</h2><p>${F(p)}</p>${l ? link(l[0], l[1]) : ''}</div></section>`;
+  const nextCard = (when, h, p, go) => `<button class="next" onclick="${go}"><small>${F(when)}</small><strong>${F(h)}</strong><p>${F(p)}</p><b>›</b></button>`;
+  const note = html => `<div class="note">${INFO}<p>${html}</p></div>`;
+
+  /* ---------- Stage pages: story cards whose rows are the checklist ---------- */
+  // Row names fit one line on a 390px phone; each keeps its step page's key words.
+  const ROW = { cribspot: ['Keep cords from the crib'], changing: ['Set up the changing spot'], gear: ['Check swings and bouncers'],
+    swaddle: ['Stop swaddling', 'At the first try to roll'], bassinet: ['Move to the crib', 'First try to roll, or its weight limit'], bags: ['Put visitors’ bags up high', 'They often hold medicines'],
+    mattress: ['Lower the crib mattress', 'One step, before {s} can sit up'], mattress2: ['Lower the mattress fully', 'Before {s} can pull up'], windows: ['Add window stops', '4 inches at most, and no cords'] };
+  function tickRows(ids) {
+    const sf = SF();
+    return `<div class="rows">${ids.map(id => { const x = sf.STEP[id], s = sf.status(id);
+      return `<div class="r task${s ? ' is-' + s : ''}"><button class="rt" onclick="${sf.open(id)}"><span class="ic">${icon(x.i)}</span><span class="t"><b>${F((ROW[id] || [])[0] || x.rt || x.t)}</b><small>${s === 'na' ? F('Doesn’t apply to your home') : F((ROW[id] || [])[1] || x.s)}</small></span></button>`
+        + `<button class="tick" role="checkbox" aria-checked="${s === 'done'}" aria-label="${esc('Mark done: ' + F(x.t))}" onclick="sfSet('${id}','${s === 'done' ? '' : 'done'}')">${s === 'done' ? '✓' : s === 'na' ? '–' : ''}</button></div>`; }).join('')}</div>`;
+  }
+  const story = (h, p, device, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${p ? `<p>${F(p)}</p>` : ''}${device || ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
+  const storyC = (h, p, d, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${corner(d)}${p ? `<p>${F(p)}</p>` : ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
+
+  const said = k => typeof answers !== 'undefined' && answers[k] === 'Yes';
+  function hero(key, eyebrow, h1, lead, pinsOverride) {
+    const ph = SF().SF_PHOTO[key], sf = SF();
+    const list = pinsOverride || ph.spots.map(([id, label, x, y, side]) => [(sf.status(id) === 'done' ? '✓ ' : '') + label, x, y, side, sf.open(id)]);
+    return `<section class="hero">${SPARK}<div class="herocopy"><div class="eyebrow">${F(eyebrow)}</div><h1>${F(h1)}</h1><p>${F(lead)}</p></div><figure class="photo heroimage"><img src="${ph.src}" alt="${esc(ph.alt)}">${pins(list)}</figure></section>`;
+  }
+  const emergency = () => { const m = typeof actualMonth === 'function' ? actualMonth() : 0;
+    return H().versus('If something goes wrong', ['Poison Help', 'Swallowed medicine, a cleaner or a plant? Call 1‑800‑222‑1222.'], ['Call 911', 'Can’t breathe, won’t wake, or swallowed a battery or magnet.'],
+      [m >= 12 ? 'Learn choking first aid for a child' : 'Learn infant choking first aid', "openPage('chg:Feeding:safe')"]); };
+
+  const BODY = {
+    setup: () => hero('setup', 'First setup · From birth', 'Bringing {o} home safely.', 'Start where {s’ll} ride, sleep and get changed.')
+      + storyC('First, the ride home.', 'Rear-facing in the back seat, with the harness snug.', A.car(), ['seat'])
+      + story('And where will {s} sleep?', 'On {p} back, on a firm, flat, empty surface.',
+        pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Cozy, but not safe', 'Bumpers, pillows, toys', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Bare is best', 'Just a fitted sheet', 'ok']]), ['sleep', 'cribspot'])
+      + feature('gtk', A.alarm(), 'GOOD TO KNOW', 'Test your alarms, too.', 'A smoke alarm on every floor, and a carbon monoxide alarm near where you all sleep.')
+      + storyC('Then, the everyday spots.', 'Babies wriggle and roll sooner than you’d expect.', A.mat(), ['changing', 'gear'])
+      + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Babyproofing can start early.', 'Strapping furniture and blocking off water can happen any time.', ['Babyproof room by room', "openPage('safety-stage:rolling')"]),
+    reaching: () => hero('reaching', 'Rolling · 3–6 months', said('roll') ? 'Now {s’s} rolling.' : 'Rolling can start any day.', said('roll') ? 'A few changes keep the floor and the crib safe.' : 'It often comes without warning, so get ahead of it.')
+      + story('Time to free {p} arms.', 'Stop swaddling at the first try to roll.',
+        pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Before any rolling', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From the first try to roll', '']]), ['swaddle', 'bassinet'])
+      + storyC('Give {o} room to roll.', 'The floor is in reach now, and everything goes in {p} mouth.', A.mat(), ['small', 'bags'])
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Changing a wriggler?', 'Keep one hand on {o} up high, or change {o} on a mat on the floor.')
+      + storyC('Before {s} {start|starts} sitting.', 'Lower the crib mattress so {s} can’t lean over the rail.', A.crib(), ['mattress']),
+    rolling: () => {
+      const sf = SF();
+      const tiles = ROOM_ORDER.map(k => { const r = ROOMS[k], [d, of] = roomCount(k);
+        return `<button class="room" onclick="openPage('chg:Safety:d:room:${k}')"><span class="ric">${icon(r.icon)}</span><i class="rchev">›</i><b>${F(r.name)}</b><small>${F(r.line)}</small><em>${of ? `${d} of ${of} done` : F('Doesn’t apply')}</em></button>`; }).join('');
+      const go = k => `openPage('chg:Safety:d:room:${k}')`;
+      return hero('rolling', 'Crawling · 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'Time to babyproof.', 'Start now. It takes longer than you’d think.',
+        [['Open stairs', 63, 11, 'l', go('stairs')], ['Low cabinets', 8, 24, 'r', go('kitchen')], ['Outlet', 23, 41, 'l', go('living')]])
+        + `<section class="card"><h2>${F('Let’s go room by room.')}</h2><p>${F('Pick any room, in any order.')}</p><div class="rooms">${tiles}</div></section>`
+        + feature('gtk', A.eyes(), 'GOOD TO KNOW', 'Get down to {p} level.', 'Crawl through each room. You’ll spot things you’ve walked past a hundred times.');
+    },
+    pulling: () => hero('pulling', 'Pulling up · 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Get ahead of standing.', 'The sofa is a handhold now, and higher things are in reach.')
+      + story('Start with {p} crib.', 'Get it all the way down before {s} can pull up.',
+        pair([[PH('mattress-after'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('mattress2-after'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
+      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Already babyproofed?', 'No need to start over. Revisit the rooms as {p} reach changes.', ['Your room checks', "openPage('safety-stage:rolling')"])
+      + story('Now look at standing height.', 'What could {s} grab, pull or climb? A screen keeps bugs out, not babies in.', '', ['windows'], link('Recheck furniture and TVs', "openPage('chg:Safety:d:room:living')"))
+      + storyC('Your coffee needs a new spot.', 'Move hot drinks back from edges, and turn pot handles in.', A.cup(), ['kitchen'])
+  };
+  const NEXT = {
+    setup: ['Next · from about 3 months', 'Rolling can start any day.', 'Time to free {p} arms and clear the floor.', 'reaching'],
+    reaching: ['Next · from about 6 months', 'Start on the rest of the house.', 'Babyproofing takes longer than you’d think.', 'rolling'],
+    rolling: ['Next · from about 9 months', 'And then {s’ll} pull up.', 'Keep checking as {p} reach changes.', 'pulling']
+  };
+
+  function stagePage(selected) {
+    const sf = SF(), h = H(), live = typeof isCurrent !== 'function' || isCurrent();
+    const now = sf.group(typeof safetyStageNow === 'function' ? safetyStageNow() : 'setup');
+    const key = sf.group(sf.STAGES.some(s => s.key === sf.group(selected)) ? selected : now);
+    const i = Math.max(0, sf.STAGES.findIndex(s => s.key === key)), nowI = sf.STAGES.findIndex(s => s.key === now);
+    const pills = h.pills('Safety by movement', sf.STAGES.map((s, j) => ({ label: s.label, age: s.age, on: j === i, now: live && j === nowI, onclick: `openPage('safety-stage:${s.key}')`, change: typeof stageCanChange === 'function' && stageCanChange('Safety', j, nowI) ? `hubChangeStage('Safety',${j})` : '' })), 'Safety');
+    let b = BODY[key]();
+    // Joined later, or skipped a stage? One quiet row back to the earliest stage with steps still open.
+    if (live && i === nowI) {
+      const START = { setup: 0, reaching: 3, rolling: 6, pulling: 9 };
+      let joinMo = 0; try { if (profile.joined && profile.dob) joinMo = (parse(profile.joined) - parse(profile.dob)) / 864e5 / 30.44; } catch (e) {}
+      const left = sf.STAGES.slice(0, i).filter(s2 => (START[s2.key] ?? 0) >= joinMo - 0.5).map(s2 => [s2, s2.ids.filter(x => !sf.status(x)).length]).filter(x => x[1]);
+      if (left.length) { const n = left.reduce((t, x) => t + x[1], 0);
+        b += `<section class="card slim"><div class="rows"><button class="r" onclick="openPage('safety-stage:${left[0][0].key}')"><span class="ic">${icon('shield')}</span><span class="t"><b>${F('Catch up on earlier checks')}</b><small>${n === 1 ? '1 left from an earlier stage' : `${n} left from earlier stages`}</small></span><b class="chev">›</b></button></div></section>`; }
+    }
+    b += emergency();
+    const nx = NEXT[key];
+    if (nx) b += nextCard(nx[0], nx[1], nx[2], `openPage('safety-stage:${nx[3]}')`);
+    b += `<p class="foot">${F('Ages are typical. Every baby moves at their own pace.')}</p>`;
+    return `<div class="quiet-category hub-page" data-overview="Safety" data-safety-stage="${key}" style="${yearTheme('Safety')}">${typeof monthlyPageHeader === 'function' ? monthlyPageHeader('Safety') : ''}${pills}<div class="sfx">${b}</div></div>`;
+  }
+
+  /* ---------- Rooms ---------- */
+  // Each check: key, title, line, icon, step page (or null), link text. shared: the check is the same physical thing
+  // as a First setup step (his crib), so it uses that step's own status.
+  const ROOMS = {
+    living: { name: 'Living room', icon: 'sofa', line: 'Floors and furniture', eyebrow: 'Babyproofing · Living room',
+      h1: 'Start where {s} {play|plays}.', lead: 'Things you barely notice are suddenly {p} to explore.',
+      cards: [
+        { h: 'First, the floor.', device: () => photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]),
+          rows: [['small', 'Under the sofa', 'Coins, magnets and batteries. Check battery covers on remotes, too.', 'coin', 'small', 'Small things to look for'],
+            ['outlets', 'Outlets and cords', 'Covers {s} can’t pull out, and cords out of reach.', 'plug', 'outlets', 'Choosing outlet covers'],
+            ['heat', 'Fireplace and heaters', 'Block them off, and move sharp-edged tables out of {p} way.', 'thermo']] },
+        { h: 'Then, what {s} could pull on.', rows: [['anchor', 'Furniture and TVs', 'Strap them to the wall. Even heavy ones can tip.', 'dresser', 'anchor', 'How to anchor them'],
+            ['windows', 'Windows and blinds', 'Cordless blinds, and stops so windows open 4 inches at most.', 'window', 'windows', 'Securing windows']] }],
+      next: ['Next · Stairs & doorways', 'Where could {s} go next?', 'Check the stairs and doorways out of this room.', 'stairs'] },
+    stairs: { name: 'Stairs & doorways', icon: 'stairs', line: 'Gates and doors', eyebrow: 'Babyproofing · Stairs & doorways',
+      h1: 'Where shouldn’t {s} go?', lead: 'Crawlers find the stairs sooner than you’d think.',
+      cards: [
+        { h: 'Gate both ends of the stairs.', device: () => pair([[PH('gates-ok'), 'A gate screwed into the wall at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gates-no'), 'A pressure gate wedged between walls', 'Pressure gate', 'Never at the top', 'no']], true),
+          rows: [['gtop', 'Top of the stairs', 'A gate that screws into the wall. A pressure gate can give way.', 'stairs', 'gates', 'Choosing a stair gate'],
+            ['gbottom', 'Bottom of the stairs', 'Either kind works, fitted the way its instructions say.', 'gate', 'gates', 'Choosing a stair gate']] },
+        { gtk: ['heart', 'Close it every time.', 'A gate only works when it’s latched. Remind older kids and visitors, too.'] },
+        { h: 'Then, the rooms to close off.', rows: [['doors', 'Laundry, garage and more', 'Knob covers or a gate on rooms {s} shouldn’t go in alone.', 'lock', 'storage', 'Closing off rooms'],
+            ['rails', 'Railings and landings', 'Block gaps {s} could slip through, and keep furniture away from the edge.', 'shield']] }],
+      next: ['Next · Kitchen', 'Now, the kitchen.', 'Start with the things {s’ll} be able to open.', 'kitchen'] },
+    kitchen: { name: 'Kitchen', icon: 'stove', line: 'Cabinets and the oven', eyebrow: 'Babyproofing · Kitchen',
+      h1: 'Little hands, busy kitchen.', lead: '{S’ll} want to get into everything you use every day.',
+      cards: [
+        { h: 'Start with the low cupboards.', device: () => pair([[PH('storage-before'), 'A low wooden cabinet with plain doors', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after'), 'The same cabinet with a child latch across the doors', 'Latched', 'Stays shut', 'ok']], true),
+          rows: [['sink', 'Under the sink', 'Cleaners and detergent pods up high and latched, in their own bottles.', 'lock', 'storage', 'What to lock away'],
+            ['drawers', 'Knives and drawers', 'Latches on drawers with knives, foil or plastic bags.', 'shield', 'storage', 'What to lock away']] },
+        { gtk: ['drawer', 'One drawer just for {o}.', 'Fill a low drawer with plastic bowls and wooden spoons. {S} {get|gets} to explore, and the rest stays shut.'] },
+        { h: 'Now look up at the counter.', device: () => pair([[PH('kitchen-before'), 'A stove with bare knobs and a pot handle sticking out', 'Bare knobs', 'Easy to turn', 'no'], [PH('kitchen-after'), 'The same stove with knob covers, an oven lock and the pot handle turned in', 'Covers and a lock', 'Handles turned in', 'ok']], true),
+          rows: [['stove', 'The stove and oven', 'Knob covers, an oven lock and a bracket so it can’t tip.', 'stove', 'kitchen', 'Locking the stove and oven'],
+            ['hot', 'Hot drinks and cords', 'Drinks back from the edge, and appliance cords out of reach.', 'cup'],
+            ['magnets', 'Fridge magnets', 'Small ones up high. A swallowed magnet is an emergency.', 'fridge']] }],
+      next: ['Next · Bedrooms', 'Not just {p} room.', 'Check every room where {s} {sleep|sleeps} or {play|plays}.', 'bedrooms'] },
+    bedrooms: { name: 'Bedrooms', icon: 'crib', line: 'Cribs and dressers', eyebrow: 'Babyproofing · Bedrooms',
+      h1: 'Every room {s} {sleep|sleeps} in.', lead: '{P} nursery may be ready. Check yours, and any others {s} {use|uses}, too.',
+      cards: [
+        { h: 'Start where {s} {sleep|sleeps}.', device: () => cribDiagram(),
+          rows: [['crib', '{P} crib', 'A firm, flat mattress, a fitted sheet and nothing else.', 'crib', 'sleep', 'Setting up a bare crib', 'shared'],
+            ['cribspot', 'Cords near the crib', 'Cordless blinds, and the monitor and its cord 3 feet away.', 'cord', 'cribspot', 'Keeping cords away', 'shared']] },
+        { h: 'Now look around the room.', rows: [['anchor', 'Dressers and shelves', 'Strapped to the wall, with nothing tempting on top.', 'dresser', 'anchor', 'How to anchor them'],
+            ['bedside', 'Your bedside', 'Medicines, coins and batteries up high, out of reach.', 'bag'],
+            ['windows', 'Windows', 'Stops so they open 4 inches at most, and furniture away from them.', 'window', 'windows', 'Securing windows']] }],
+      next: ['Next · Bathroom', 'Even when it’s not bath time.', 'Water, medicines and the toilet.', 'bathroom'] },
+    bathroom: { name: 'Bathroom', icon: 'bath', line: 'Water and medicines', eyebrow: 'Babyproofing · Bathroom',
+      h1: 'The best fix is a shut door.', lead: 'When you step out, close it behind you so {s} can’t get in.',
+      cards: [
+        { h: 'Keep the water out of reach.', device: () => pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true),
+          rows: [['door', 'The bathroom door', 'A knob cover or a latch up high, so {s} can’t get in alone.', 'lock', 'pool', 'Keeping water out of reach'],
+            ['toilet', 'The toilet', 'A lid lock. Babies can drown in an inch or two of water.', 'bath', 'pool', 'Keeping water out of reach'],
+            ['tub', 'Tubs and buckets', 'Empty them right after use, every time.', 'drop']] },
+        { h: 'And how hot is the tap?', device: () => `<div class="bignum"><span class="ic">${icon('thermo')}</span><div><strong>120°F</strong><small>${F('The hottest your tap should run.')}</small></div></div>`,
+          rows: [['heater', 'Turn down the water heater', 'Then test the bath with your wrist before {s} {get|gets} in.', 'thermo']] },
+        { h: 'Then, the cupboards.', rows: [['meds', 'Medicines and toiletries', 'Up high and locked. Child-resistant caps aren’t childproof.', 'lock', 'storage', 'What to lock away'],
+            ['dryers', 'Hair dryers and razors', 'Unplugged and put away after each use.', 'plug']] }],
+      next: ['Next · Outside & water', 'And outside the house.', 'Doors, drop-offs and water {s} could reach.', 'outside'] },
+    outside: { name: 'Outside & water', icon: 'sun', line: 'Doors and pools', eyebrow: 'Babyproofing · Outside',
+      h1: 'Where could {s} get to?', lead: 'Think about where {s} could go on {p} own, not just where you play.',
+      cards: [
+        { h: 'Can {s} get out alone?', rows: [['exits', 'Outside and garage doors', 'Latched, so {s} can’t get outside alone.', 'home'],
+            ['balcony', 'Balconies and decks', 'Doors kept shut, and furniture away from the railing.', 'shield']] },
+        { h: 'Now, anywhere there’s water.', device: () => poolDiagram(),
+          rows: [['pool', 'A pool or spa', 'A fence at least 4 feet high on all four sides, with a gate that closes and latches by itself.', 'drop', 'pool', 'Keeping water out of reach'],
+            ['water', 'Other water', 'Empty wading pools and buckets. Cover ponds, and lock hot tub covers.', 'cup']] },
+        { gtk: ['water', 'Even with a fence.', 'Stay close enough to touch {o} whenever {s’s} near water.'] },
+        { h: 'Then, where {s’ll} play.', rows: [['yard', 'The yard', 'Garden chemicals and tools locked away, and small things picked up.', 'leaf']] }],
+      next: ['Next · from about 9 months', 'And then {s’ll} pull up.', 'Keep checking as {p} reach changes.', 'stage:pulling'] }
+  };
+  const ROOM_ORDER = ['living', 'stairs', 'kitchen', 'bedrooms', 'bathroom', 'outside'];
+  // Old Crawling steps that the rooms now cover: done once every room's check for it is done.
+  const LEGACY = ['gates', 'anchor', 'storage', 'outlets', 'pool'];
+
+  const cribDiagram = () => `<figure class="diagram" role="img" aria-label="${esc(F('Keep the monitor and its cord at least 3 feet from the crib.'))}"><svg viewBox="0 0 320 112" aria-hidden="true">
+    <g stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"><rect x="20" y="30" width="86" height="54" rx="4" fill="#fff"/><path d="M20 66h86M36 30v36M52 30v36M68 30v36M84 30v36M26 84v10M100 84v10"/>
+    <rect x="240" y="34" width="44" height="34" rx="6" fill="#fff"/><path d="M262 68v10M250 80h24M248 42q14 12 28 0"/>
+    <path d="M118 56h110" stroke-dasharray="2 0"/><path d="m126 48-8 8 8 8M220 48l8 8-8 8"/></g>
+    <text x="173" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="17" fill="${INK}">${esc(F('3 feet or more'))}</text>
+    <text x="63" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Crib'))}</text>
+    <text x="262" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Monitor and cord'))}</text></svg></figure>`;
+  const poolDiagram = () => `<figure class="diagram" role="img" aria-label="${esc(F('A fence on all four sides keeps the pool apart from the house, with a gate that closes and latches by itself.'))}"><svg viewBox="0 0 320 132" aria-hidden="true">
+    <path d="M30 72 50 54l20 18v22H30Z" fill="#fff" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <text x="50" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('House'))}</text>
+    <rect x="120" y="16" width="182" height="96" rx="10" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="7 5"/>
+    <rect x="142" y="34" width="138" height="60" rx="14" fill="#cfe7ea"/><text x="211" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="14" fill="#2f5a63">${esc(F('Pool'))}</text>
+    <rect x="114" y="52" width="12" height="26" rx="3" fill="${INK}"/><text x="108" y="70" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="${INK}">${esc(F('Gate'))}</text>
+    <text x="211" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Fenced on all 4 sides'))}</text></svg></figure>`;
+
+  /* Room checks live in checks.safetyRooms, keyed "room.check". */
+  const data = () => journeyData();
+  const roomStore = () => ((data().checks || {}).safetyRooms) || {};
+  const rowsOf = k => ROOMS[k].cards.flatMap(c => c.rows || []);
+  function roomStatus(room, row) {
+    if (row[6] === 'shared') return SF().status(row[4]);
+    return roomStore()[room + '.' + row[0]] || '';
+  }
+  function roomCount(k) { const st = rowsOf(k).map(r => roomStatus(k, r)), na = st.filter(x => x === 'na').length;
+    return [st.filter(x => x === 'done').length, st.length - na]; }
+  window.sfxRoomSet = function (room, key, v) {
+    const row = rowsOf(room).find(r => r[0] === key); if (!row) return;
+    if (row[6] === 'shared') return sfSet(row[4], v);
+    const d = data(); d.checks = d.checks || {}; d.checks.safetyRooms = Object.assign({}, d.checks.safetyRooms);
+    if (v) d.checks.safetyRooms[room + '.' + key] = v; else delete d.checks.safetyRooms[room + '.' + key];
+    // Keep the old Crawling steps in step with the rooms (Home's safety items and the catch-up row read them).
+    d.checks.safetyHome = Object.assign({}, d.checks.safetyHome); const synced = new Set(d.checks.safetyRoomSynced || []);
+    LEGACY.forEach(id => {
+      const all = ROOM_ORDER.flatMap(k => rowsOf(k).filter(r => r[4] === id && r[6] !== 'shared').map(r => (d.checks.safetyRooms[k + '.' + r[0]] || '')));
+      const doneish = all.length && all.every(x => x === 'done' || x === 'na');
+      if (doneish) { d.checks.safetyHome[id] = all.some(x => x === 'done') ? 'done' : 'na'; synced.add(id); }
+      else if (synced.has(id)) { delete d.checks.safetyHome[id]; synced.delete(id); }
+    });
+    d.checks.safetyRoomSynced = [...synced];
+    saveJourneyData(d); const y = scrollY; render(); scrollTo(0, y);
+  };
+
+  function statusControl(room, row, s) {
+    const opts = [['', 'To check'], ['done', 'Done'], ['na', 'Doesn’t apply']];
+    return `<label class="status${s ? ' is-' + s : ''}"><span class="dot" aria-hidden="true">${s === 'done' ? '✓' : s === 'na' ? '–' : ''}</span><select aria-label="${esc(F(row[1]))}: status" onchange="sfxRoomSet('${room}','${row[0]}',this.value)">${opts.map(([v, t]) => `<option value="${v}"${v === s ? ' selected' : ''}>${F(t)}</option>`).join('')}</select><b aria-hidden="true">⌄</b></label>`;
+  }
+  function roomRows(room, rows) {
+    return `<div class="rows checks">${rows.map(row => { const [key, t, line, ic, step] = row, s = roomStatus(room, row);
+      const go = step ? (row[6] === 'shared' ? `openPage('chg:Safety:d:step:${step}')` : `openPage('chg:Safety:d:step:${step}~${room}.${key}')`) : '';
+      const words = `<span class="ic">${icon(ic)}</span><span class="t"><b>${F(t)}</b><small>${F(line)}</small></span>`;
+      return `<div class="chk${s ? ' is-' + s : ''}">${step ? `<button class="ct" onclick="${go}" aria-label="${esc(F(t))}: how to do it">${words}<b class="chev">›</b></button>` : `<div class="ct">${words}</div>`}`
+        + `<div class="cf">${statusControl(room, row, s)}</div></div>`; }).join('')}</div>`;
+  }
+  function roomPage(k) {
+    const r = ROOMS[k]; if (!r) return stagePage('rolling');
+    let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(r.eyebrow)}</div><h1>${F(r.h1)}</h1><div class="oa"><p>${F(r.lead)}</p><span class="hart">${icon(r.icon)}</span></div></section>`;
+    r.cards.forEach(c => {
+      if (c.gtk) { b += feature('gtk', A[c.gtk[0]](), 'GOOD TO KNOW', c.gtk[1], c.gtk[2]); return; }
+      b += `<section class="card"><h2>${F(c.h)}</h2>${c.device ? c.device() : ''}${roomRows(k, c.rows)}</section>`;
+    });
+    b += note(F('Swallowed something? Call Poison Help, 1‑800‑222‑1222. Can’t breathe, won’t wake, or swallowed a battery or magnet? Call 911.'));
+    const nx = r.next; b += nextCard(nx[0], nx[1], nx[2], nx[3].startsWith('stage:') ? `openPage('safety-stage:${nx[3].slice(6)}')` : `openPage('chg:Safety:d:room:${nx[3]}')`);
+    return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" data-sfx-room="${k}" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
+  }
+
+  /* ---------- Hooks ---------- */
+  const baseGuide = window.safetyMovementGuide;
+  window.safetyMovementGuide = safetyMovementGuide = function (selected = null) { return on() ? stagePage(selected) : baseGuide(selected); };
+  const baseRoute = window.changesRoute;
+  window.changesRoute = function (p) {
+    if (on()) {
+      let m = /^chg:Safety:d:room:(\w+)$/.exec(p);
+      if (m) return roomPage(m[1]);
+      // A step opened from a room: the same how-to page, but Done and Doesn't apply are that room's check.
+      m = /^chg:Safety:d:step:(\w+)~(\w+)\.(\w+)$/.exec(p);
+      if (m && ROOMS[m[2]]) {
+        const [, id, room, key] = m, row = rowsOf(room).find(r => r[0] === key);
+        let html = baseRoute(`chg:Safety:d:step:${id}`); if (!row) return html;
+        const s = roomStatus(room, row);
+        const acts = s === 'done' ? `<p class="hub-done">${F('Done in the ' + ROOMS[room].name.toLowerCase())} ✓</p><button class="hub-link" onclick="sfxRoomSet('${room}','${key}','')">${F('Undo')}</button>`
+          : `<button class="hub-button" onclick="sfxRoomSet('${room}','${key}','done');back()">${F('Mark as done')}</button><button class="hub-link sf-na" onclick="sfxRoomSet('${room}','${key}','${s === 'na' ? '' : 'na'}');back()">${F(s === 'na' ? 'It applies after all' : 'Doesn’t apply to this room')}</button>`;
+        html = html.replace(/<div class="hub-actions sf-actions">[\s\S]*<\/div><\/div>$/, `<div class="hub-actions sf-actions">${acts}</div></div>`);
+        return html.replace(/<p class="hub-context">[^<]*<\/p>/, `<p class="hub-context">${F(ROOMS[room].name)}</p>`);
+      }
+    }
+    return baseRoute(p);
+  };
+  window.__sfx = { ROOMS, ROOM_ORDER, roomCount };
+})();

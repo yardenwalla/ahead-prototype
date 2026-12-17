@@ -387,4 +387,6 @@
   const MAP = { batteries: 'small', rollspace: 'small', doors: 'storage', cords: 'windows', cribspot: 'cribspot', walkers: 'gates', changing: 'changing', seat: 'seat', small: 'small', bags: 'bags', gates: 'gates', storage: 'storage', outlets: 'outlets', anchor: 'anchor', windows: 'windows', pool: 'pool' };
   window.openHomeSafetyCheck = openHomeSafetyCheck = function (owner, id) { const to = MAP[id]; openPage(to ? `chg:Safety:d:step:${to}` : 'topic:Safety'); };
   window.openSafetyChecklist = openSafetyChecklist = function () { openPage('topic:Safety'); };
+  // Dec 17: the cohesive Safety pages (safety-cohesive.js) reuse the steps, stages, ticks and photos from here.
+  window.__sf = { STEP, STAGES, SF_PHOTO, status, open, group, stageOf };
 })();
