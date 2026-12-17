@@ -110,3 +110,10 @@
 #main .slx .card.peach .link{border-top-color:#efd2c2}
 #main .slx .link span{min-width:0;overflow:hidden}
 #main .slx .feature .link{margin-top:10px;padding-top:10px}
+/* Dec 17: Sleep's own stage tabs, like Health and Childcare (the scrolling stage bar is hidden here) */
+#main .hub-page:has(.slx) .hub-stagebar,#main .hub-page:has(.slx)>.st-pills{display:none}
+#main .slx .tabs{gap:5px;margin:0 0 14px}
+#main .slx .tabs a{flex:1 1 auto;padding:0 6px;font-size:12px!important;cursor:pointer;position:relative}
+#main .slx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#3d5a86}
+#main .slx .sl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#main .slx .complete{text-align:center;margin:0 0 12px}

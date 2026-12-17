@@ -85,7 +85,6 @@
       eyebrow: 'Newborn · first weeks', title: '“Sleep when the baby sleeps,” they said.',
       lead: '{S} {sleep|sleeps} a lot. Just not in long stretches.', viz: 'nb',
       stats: [[AWAKE, '45–60 min', 'Feeds included'], [ASLEEP, '16–17 hrs', 'In short stretches']],
-      cap: 'By the time you’ve fed and settled {o}, your stretch is already shorter.',
       cards: [
         { h: 'And just like that, {s’s} tired again.', p: '{S} may only be awake for a feed and a change.',
           after: 'Early on, wake {o} for feeds as advised.',
@@ -120,16 +119,16 @@
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, the swaddle comes off.',
           p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
           flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff']] }],
-      next: ['around 4 months', 'Wait… weren’t we sleeping better?', '{P} sleep is growing up. Nights may get bumpier.', 'stage:2']
+      next: ['around 4 months', 'Weren’t we sleeping better?', '{P} sleep is growing up. Nights may get bumpier.', 'stage:2']
     },
     { // Sleep matures
-      eyebrow: 'Sleep matures · around 4 months', title: 'Wait… weren’t we sleeping better?',
+      eyebrow: 'Sleep matures · around 4 months', title: 'Weren’t we sleeping better?',
       lead: '{P} sleep is growing up. It doesn’t mean you’re going backward.', viz: 'sm',
       stats: [[AWAKE, '1¼–2½ hrs', 'Often 3–4 naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       link: ['What’s changing and how to help', 'Sleep:d:regress'],
       cards: [
-        { h: 'So what do I do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
-          asks: [['Give {o} a moment?', 'Sleep:d:wakes'], ['Feed {o}?', 'Sleep:d:nightfeeds'], ['Help {o} back to sleep?', 'Sleep:d:rough']] },
+        { h: 'So what do you do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
+          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:wakes'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:rough']] },
         { h: 'Could {s} learn to fall back asleep?', p: 'Bedtime is a good place to start practicing.',
           tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
           after: 'Still needs you? That’s okay. Try another night.',
@@ -156,10 +155,10 @@
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Ready for {p} own room?',
           p: 'Share a room, not a bed, for at least 6 months.',
           flinks: [['Moving {o} to {p} own room', 'Sleep:d:where']] }],
-      next: ['usually 6–9 months', 'Finally, a day you can plan around.', 'Once that catnap fades, {p} day stretches out.', 'stage:4']
+      next: ['usually 6–9 months', 'A day you can actually plan around.', 'Once that catnap fades, {p} day stretches out.', 'stage:4']
     },
     { // Two naps
-      eyebrow: 'Two naps · usually from 6–9 months', title: 'Finally, a day you can plan around.',
+      eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can actually plan around.',
       lead: 'As that last little nap fades, there’s more time between the other two.', viz: 'tw',
       stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       cap: 'Lunch with a friend? Why not.',
@@ -240,8 +239,19 @@
     return `<section class="card">${inner}</section>`;
   }
 
-  function page(view) {
+  const TABS = ['Newborn', 'Longer nights', '4 months', '3 naps', '2 naps'];
+  const live = () => { try { return typeof isCurrent !== 'function' || isCurrent(); } catch (e) { return true; } };
+  // The baby's own nap stage, set by a tap (as Childcare's "We've chosen care").
+  const ACT = { 3: '{S’s} on three naps now', 4: '{S’s} on two naps now' };
+  function action(view, cur) {
+    const can = i => typeof stageCanChange === 'function' && stageCanChange('Sleep', i, cur);
+    const target = view === cur ? (ACT[view + 1] ? view + 1 : null) : (ACT[view] ? view : null);
+    if (target == null || !can(target)) return '';
+    return `<button class="complete" onclick="hubChangeStage('Sleep',${target})">${F(ACT[target])}</button>`;
+  }
+  function page(view, cur) {
     const s = STAGES[view] || STAGES[0];
+    const tabs = `<nav class="tabs" aria-label="${F('Sleep stages')}">${TABS.map((l, i) => `<a role="button" tabindex="0" class="${i === view ? 'active' : ''}${live() && i === cur ? ' is-now' : ''}" onclick="openPage('chg:Sleep:s:${i}')"${i === view ? ' aria-current="page"' : ''}>${F(l)}${live() && i === cur && i !== view ? `<span class="sl-sr">${F(', where Maya is now')}</span>` : ''}</a>`).join('')}</nav>`;
     const stats = s.stats ? `<div class="vstats">${s.stats.map(x => `<div><small>${F(x[0])}</small><strong>${F(x[1])}</strong><span>${F(x[2])}</span></div>`).join('')}</div>` : '';
     const viz = VIZ[s.viz]().replace(/<\/div>$/, stats + '</div>');
     const hero = `<section class="hero"><div class="herocopy"><div class="eyebrow">${F(s.eyebrow).toUpperCase()}</div><h1>${F(s.title)}</h1><p>${F(s.lead)}</p></div>${viz}${s.cap ? `<p class="cap">${F(s.cap)}</p>` : ''}${s.link ? link(s.link) : ''}${SPARK}</section>`;
@@ -249,14 +259,14 @@
     const next = to ? `<a class="next" role="button" tabindex="0" onclick="${go(to)}"><small>${F('Next · ' + when)}</small><strong>${F(t)}</strong><p>${F(sub)}</p><b>›</b></a>`
       : `<div class="next static"><small>${F('Next · ' + when)}</small><strong>${F(t)}</strong><p>${F(sub)}</p></div>`;
     fitSoon();
-    return `<div class="slx" data-slx="${view}">${hero}${s.cards.map(card).join('')}${next}<p class="foot">${F('Sleep patterns vary. The ages and times are examples, not targets.')}</p></div>`;
+    return `<div class="slx" data-slx="${view}">${tabs}${hero}${s.cards.map(card).join('')}${action(view, cur)}${next}<p class="foot">${F('Sleep patterns vary. The ages and times are examples, not targets.')}</p></div>`;
   }
 
   // hub.js asks SV3 for the page body; the header, stage pills and preview card stay as they are.
   const install = () => {
     if (!window.SV3 || window.SV3.__slx) return;
     const base = window.SV3.page;
-    window.SV3.page = function (view, cur, afterTop) { return window.__slxOld ? base.call(this, view, cur, afterTop) : page(view); };
+    window.SV3.page = function (view, cur, afterTop) { return window.__slxOld ? base.call(this, view, cur, afterTop) : page(view, cur); };
     window.SV3.__slx = true;
   };
   install();
