@@ -98,7 +98,7 @@
     9: {
       eyebrow: '6–8 months', title: 'A whole new way to play.',
       lead: 'Sitting changes more than {p} view. Look what {s} can do once both hands are free.',
-      photo: [D + 'play-empty-basket.jpg', '50% 45%', 'A baby pulling toys out of a basket'],
+      photo: [D + 'gen/hero-sit-play.jpg', '50% 50%', 'A baby sitting by a basket of toys, a block in one hand'],
       cards: [
         { h: 'From balancing to playing.', p: 'At first, those little hands are busy holding {o} up.',
           tiles: [[D + 'm6-leans-on-hands.jpg', 'Hands down', 'Finding {p} balance'], [D + 'sit-hands.jpg', 'Hands free', 'Ready to play']],
