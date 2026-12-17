@@ -73,7 +73,7 @@
           tiles: [[D + 'toy-gym.jpg', 'Toy overhead', 'Look and swipe'], [D + 'toy-rattle.jpg', 'Light rattle', 'Hold and shake'], [D + 'toy-mirror.jpg', 'Baby mirror', 'A face to study']],
           links: [['How grasping develops', area(4, 'Movement')]] },
         { tint: 'mint', eyebrow: 'Good to know', spot: 'eye', h: 'Looking away? Take a break.', p: '{S’s} telling you {s} {have|has} had enough for now. Wait until {s} {look|looks} back.' }],
-      firsts: ['And just wait for that first chuckle.', [['sprout', 'A steadier little head', 'Watch when you hold {o} upright.', 'Movement', /head/i],
+      firsts: ['Look what else {s’s} figuring out.', [['sprout', 'A steadier little head', 'Watch when you hold {o} upright.', 'Movement', /head/i],
         ['hand', 'Looking at {p} hands', 'Imagine discovering you have hands!', 'Thinking', /hands/i],
         ['smile', 'That first chuckle', 'Try a silly face.', 'Social', /chuckle|laugh/i]]],
       next: ['4–5 months', 'Look who’s learning to roll.', 'Those toys are about to give {o} a reason to move.']
@@ -87,7 +87,8 @@
           tiles: [[D + 'play-roll-interest.jpg', 'At {p} side', 'Encourages turning'], [D + 'reaching-6.jpg', 'Out in front', 'Encourages pushing up']],
           links: [['How rolling develops', area(6, 'Movement')]] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That first roll can surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
-        { h: 'And soon, those hands help {o} sit.', corner: 'tripod', p: 'Before {s} can sit hands-free, {s} may lean on {p} hands for balance. That’s tripod sitting.',
+        { h: 'And all those little pushes?', p: 'They’re helping {o} get ready to sit.',
+          media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance. That’s tripod sitting.'],
           links: [['How sitting develops', area(6, 'Movement')]] }],
       firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null],
         ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i],
@@ -97,7 +98,7 @@
     9: {
       eyebrow: '6–8 months', title: 'A whole new way to play.',
       lead: 'Sitting changes more than {p} view. Look what {s} can do once both hands are free.',
-      photo: [D + 'sit-own.jpg', '50% 0%', 'A baby sitting on the floor, holding a ring'],
+      photo: [D + 'play-empty-basket.jpg', '50% 45%', 'A baby pulling toys out of a basket'],
       cards: [
         { h: 'From balancing to playing.', p: 'At first, those little hands are busy holding {o} up.',
           tiles: [[D + 'm6-leans-on-hands.jpg', 'Hands down', 'Finding {p} balance'], [D + 'sit-hands.jpg', 'Hands free', 'Ready to play']],
@@ -187,6 +188,7 @@
     if (c.round) inner += `<div class="symptoms">${c.round.map((r, i) => `<div><span class="qicon c${i}">${nomarks(A[r[0]]())}</span><strong>${F(r[1])}</strong><small>${F(r[2])}</small></div>`).join('')}</div>`;
     if (c.chat) inner += `<div class="prompts">${c.chat.map((q, i) => `<div class="prompt"><span class="qicon c${i}">${nomarks(A[q[0]]())}</span><span class="bubble">${F(q[1])}</span><span class="who">${F(q[2])}</span></div>`).join('')}</div>`;
     if (c.tiles) inner += `<div class="tiles${c.tiles.length === 3 ? ' three' : ''}">${c.tiles.map(t => `<div class="t"><img src="${t[0]}" alt=""><b>${F(t[1])}</b><small>${F(t[2])}</small></div>`).join('')}</div>`;
+    if (c.media) inner += `<div class="media"><img src="${c.media[0]}" alt=""><div><b>${F(c.media[1])}</b><span>${F(c.media[2])}</span></div></div>`;
     if (c.after) inner += `<p class="after">${F(c.after)}</p>`;
     if (c.links) inner += c.links.map(l => link(l)).join('');
     return `<section class="card">${inner}</section>`;
