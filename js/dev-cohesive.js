@@ -52,8 +52,8 @@
         { h: 'A few minutes add up.', p: 'When {s’s} awake and you’re right there.',
           stats: [['To start', '3–5 min', '2–3 times a day'], ['By 7 weeks', '15–30 min', 'Over the whole day']],
           sub: 'When do you fit it in?', round: [['heart', 'Your chest', 'Face to face'], ['mat', 'After a change', 'On the mat'], ['lap', 'On your lap', 'Belly down']],
+          after: 'Not {p} favorite thing? Try your chest, or take a break if {s} {get|gets} upset.',
           links: [['Making tummy time easier', 'chg:Development:d:idea:2:tummy-picture']] },
-        { tint: 'mint', eyebrow: 'A little trick', spot: 'heart', h: 'Not {p} favorite thing?', p: 'Try your chest or get down at {p} level. If {s} {get|gets} upset, take a break.' },
         { h: 'Then one day, that little head comes up!', corner: 'head', p: 'Just for a moment at first. By 2 months, look for {o} lifting {p} head on {p} tummy.',
           links: [['How head control develops', area(2, 'Movement')]] }],
       firsts: ['{P} favorite thing to look at? You.', [['eye', 'Watching your face', 'Get close and talk to {o}.', 'Social', /face/i],
@@ -102,10 +102,8 @@
         { h: 'From balancing to playing.', p: 'At first, those little hands are busy holding {o} up.',
           tiles: [[D + 'm6-leans-on-hands.jpg', 'Hands down', 'Finding {p} balance'], [D + 'sit-hands.jpg', 'Hands free', 'Ready to play']],
           after: 'Try passing a ring, emptying a toy basket or tapping two blocks.', links: [['How sitting develops', area(9, 'Movement')]] },
-        { h: 'But what about the toy over there?', corner: 'crawl', p: 'Rolling, scooting, crawling… {s} may find {p} own way. Some babies skip crawling.',
-          links: [['How babies get moving', area(9, 'Movement')]] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'Time to see the room from {p} level.', p: 'Babyproof before {s} {get|gets} moving. Look for little objects, cords and unsecured furniture.',
-          flink: ['Get the house ready', 'topic:Safety'] }],
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'Soon, {s’ll} be on the move.', p: 'Rolling, scooting or crawling, {s’ll} find {p} own way. Babyproof before {s} {get|gets} there.',
+          flinks: [['Get the house ready', 'topic:Safety'], ['How babies get moving', area(9, 'Movement')]] }],
       firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i],
         ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i],
         ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i]]],
@@ -119,10 +117,9 @@
       cards: [
         { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may move along the furniture.',
           tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Stable support'], [D + 'walk-cruise.jpg', 'Cruising', 'Little side steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
-          links: [['How standing and first steps develop', area(12, 'Movement')]] },
-        { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is the tricky bit.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' },
-        { h: 'Give {o} a safe little runway.', corner: 'sofa', p: 'A clear floor, stable furniture and bare feet indoors. A sturdy push toy can join in when {s’s} ready.',
-          links: [['Ways to support early steps', 'chg:Development:d:more:12']] }],
+          after: 'A clear floor, stable furniture and bare feet help.',
+          links: [['How standing and first steps develop', area(12, 'Movement')], ['Ways to support early steps', 'chg:Development:d:more:12']] },
+        { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is the tricky bit.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
       firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i],
         ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i],
         ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i]]],
@@ -181,7 +178,7 @@
   const link = ([t, to], cls = '') => `<a class="link${cls}" role="button" tabindex="0" onclick="${go(to)}"><span class="fit">${F(t)}</span><b>›</b></a>`;
   function card(c) {
     if (c.tint) {
-      const fl = c.flink ? `<a class="flink" role="button" tabindex="0" onclick="${go(c.flink[1])}">${F(c.flink[0])} ›</a>` : '';
+      const fl = (c.flinks || (c.flink ? [c.flink] : [])).map(x => `<a class="flink" role="button" tabindex="0" onclick="${go(x[1])}">${F(x[0])} ›</a>`).join('');
       return `<section class="card ${c.tint} feature"><div class="spot">${A[c.spot](c.tint === 'peach' ? PEACH : null)}</div><div class="copy"><div class="eyebrow">${F(c.eyebrow).toUpperCase()}</div><h2>${F(c.h)}</h2><p>${F(c.p)}</p>${fl}</div></section>`;
     }
     let inner = `<h2>${F(c.h)}</h2>` + (c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;

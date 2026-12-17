@@ -310,11 +310,13 @@
 #main .dvx .rows .r{cursor:pointer}
 #main .dvx a.link.all{justify-content:center}
 #main .dvx a.link.all span{flex:none}
-/* He's awake. Now what? */
-#main .dvx .ways{display:flex;gap:6px;margin-top:10px}
-#main .dvx .ways button{flex:1;display:flex;align-items:center;gap:6px;background:#f8f5ef;border-radius:14px;padding:9px 7px;font-weight:700;font-size:13.5px;min-width:0;justify-content:center;color:#191c20;white-space:nowrap}
-#main .dvx .ways button i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
-#main .dvx .ways button svg{width:16px;height:16px;color:#584684}
+/* He's awake. Now what? Three big tiles */
+#main .dvx .ways{display:flex;gap:10px;margin-top:12px}
+#main .dvx .ways button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px;background:#f8f5ef;border-radius:16px;padding:18px 6px 16px;font:750 15px/1.2 Inter,sans-serif;color:#191c20;white-space:nowrap}
+#main .dvx .ways button i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+#main .dvx .ways button svg{width:24px;height:24px;color:#584684}
+#main .dvx .flink{display:block}
+#main .dvx .flink+.flink{margin-top:6px}
 /* next and footer */
 #main .dvx .next{width:100%;margin-bottom:12px}
 #main .dvx .next.static b{display:none}
