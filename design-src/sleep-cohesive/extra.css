@@ -1,0 +1,86 @@
+/* Sleep-only additions on top of the shared cohesive components */
+#main .slx{margin:0 -4px;font-family:Inter,sans-serif}
+#main .hub-page:has(.slx)>.hub-foot{display:none}
+#main .slx a[role=button],#main .slx button{cursor:pointer;text-decoration:none}
+#main .slx button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left}
+/* one line each: titles, captions and tips never wrap (Yarden, Dec 14) */
+#main .slx .fit{white-space:nowrap;display:block;min-width:0}
+#main .slx .tiles .t,#main .slx .symptoms>div,#main .slx .stat,#main .slx .steps3 .s{min-width:0}
+/* glance numbers: the same two tiles on every stage */
+#main .slx .stats{display:flex;gap:8px;margin:12px 0 2px;clear:both}
+#main .slx .stat{flex:1;border-radius:14px;padding:10px 12px 11px;background:#e7eefa}
+#main .slx .stat.c1{background:#ecebf7}
+#main .slx .stat small{display:block;font-size:10.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#3d5a86}
+#main .slx .stat.c1 small{color:#5a5688}
+#main .slx .stat strong{display:block;font:800 21px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:3px 0 1px;color:#191c20;white-space:nowrap}
+#main .slx .stat span{display:block;font-size:12.5px;color:#4a4f5a}
+/* three icon steps with arrows */
+#main .slx .steps3 .s svg{width:58px;height:50px}
+#main .slx .steps3 .ic{width:58px;height:50px;margin:0 auto;display:grid;place-items:center}
+#main .slx .steps3 .ar{flex:none;width:12px}
+#main .slx .symptoms .qicon{width:52px;height:46px}
+#main .slx .symptoms .qicon svg{width:40px;height:34px}
+#main .slx .symptoms small{display:block;font-size:12.5px;color:#55605f}
+#main .slx .pairitem{min-width:0}
+#main .slx .pairitem svg{width:38px;height:32px}
+#main .slx .pair .pairitem:first-child{background:#fbf1dd}
+#main .slx .pair .pairitem:last-child{background:#e7eefa}
+#main .slx .tiles.three{grid-template-columns:1fr 1fr 1fr;gap:8px}
+#main .slx .tiles.three .t img{aspect-ratio:1/1}
+#main .slx .prompt{text-decoration:none}
+#main .slx p.after{margin-top:10px}
+#main .slx .flink{display:block;font-weight:700;font-size:14.5px;color:#3d5a86;margin-top:8px}
+#main .slx .flink+.flink{margin-top:4px}
+#main .slx .feature{align-items:flex-start}
+#main .slx .feature .spot{margin-top:2px}
+#main .slx .next{width:100%;margin-bottom:12px}
+#main .slx .next.static b{display:none}
+#main .slx p.foot{font-size:12.5px;text-align:center;color:#55605f;margin:4px 8px 18px;line-height:1.4}
+
+/* ---------- top-card pictures: one example drawn as a little chart, on white ---------- */
+#main .slx .viz{background:#fff;border-radius:14px;padding:12px 12px 12px;box-shadow:0 1px 3px #2a3a5a0a}
+#main .slx .viz .vh{font:750 13px/1.25 Inter,sans-serif;color:#3d5a86;margin:0 0 9px}
+#main .slx .hero .cap{font-size:13.5px;color:#3c4540;line-height:1.38}
+/* lanes (newborn, longer nights) */
+#main .slx .lane{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:8px;margin-top:7px}
+#main .slx .lane>b{font:700 13px Inter,sans-serif;color:#191c20}
+#main .slx .bar{display:flex;gap:3px;height:28px;border-radius:8px;overflow:hidden;background:#f1f4fa}
+#main .slx .bar i{display:grid;place-items:center;font:700 11.5px/1 Inter,sans-serif;font-style:normal;white-space:nowrap;border-radius:6px}
+#main .slx .bar .up{background:#f7e3c9;color:#8a5a26}
+#main .slx .bar .sl{background:#3d5a86;color:#fff}
+#main .slx .bar .lt{background:#aabbd9;color:#fff}
+#main .slx .bar .gap{background:transparent}
+/* the sleep wave (sleep matures) */
+#main .slx .wave{position:relative}
+#main .slx .wave svg{width:100%;height:auto;display:block}
+#main .slx .wave .wl{position:absolute;left:0;font:600 11px Inter,sans-serif;color:#55605f}
+/* a day of naps (three naps, two naps) */
+#main .slx .day{position:relative;height:30px;border-radius:8px;background:#f1f4fa;margin-top:4px}
+#main .slx .day i{position:absolute;top:4px;bottom:4px;border-radius:6px;background:#3d5a86}
+#main .slx .day i.soft{background:#aabbd9}
+#main .slx .day i.free{background:#f7e3c9;color:#8a5a26;font:700 11.5px/22px Inter,sans-serif;font-style:normal;text-align:center}
+#main .slx .daylab{position:relative;height:30px;margin-bottom:2px}
+#main .slx .daylab span{position:absolute;transform:translateX(-50%);text-align:center;font:700 11.5px/1.2 Inter,sans-serif;color:#191c20;white-space:nowrap}
+#main .slx .daylab small{display:block;font-weight:500;color:#55605f;font-size:11px}
+#main .slx .ends{display:flex;justify-content:space-between;font:600 11px Inter,sans-serif;color:#55605f;margin-top:5px}
+#main .slx .ends span:last-child{text-align:right}
+#main .slx .row2{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;margin-top:7px}
+#main .slx .row2>b{font:700 12.5px Inter,sans-serif}
+#main .slx .row2 .day{margin-top:0}
+/* pickers: bedtime (three naps), wake-up (two naps) */
+#main .slx .pick{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;background:#f4f6fb;border-radius:14px;padding:8px 8px 8px 14px}
+#main .slx .pick>b{font:700 14px Inter,sans-serif;color:#191c20;white-space:nowrap}
+#main .slx .pick .stp{display:flex;align-items:center;gap:8px}
+#main .slx .pick .stp button{width:32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid #cbd7ec;color:#3d5a86;font:600 18px/1 Inter,sans-serif;text-align:center;display:grid;place-items:center}
+#main .slx .pick .stp strong{font:800 16px Inter,sans-serif;min-width:62px;text-align:center;color:#191c20}
+#main .slx .lastnap{margin-top:12px}
+#main .slx .lastnap .day i{top:4px}
+#main .slx .lastnap .lbl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6px;font:700 12.5px/1.25 Inter,sans-serif;color:#191c20}
+#main .slx .lastnap .lbl span:nth-child(2){text-align:center}
+#main .slx .lastnap .lbl span:last-child{text-align:right}
+#main .slx .lastnap .lbl small{display:block;font-weight:500;color:#55605f;font-size:12px}
+#main .slx .naps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#main .slx .naps div{border-radius:12px;padding:9px 12px 10px;background:#fbf1dd}
+#main .slx .naps div:last-child{background:#e7eefa}
+#main .slx .naps small{display:block;font:700 12px Inter,sans-serif;color:#55605f}
+#main .slx .naps strong{display:block;font:800 18px/1.2 'Inter Display',Inter,sans-serif;margin-top:2px;white-space:nowrap}
