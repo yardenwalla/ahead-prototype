@@ -98,8 +98,8 @@ for(const experience of ['preparing','new','established']) {
 {
   const a=family(0);a.run("openPage('topic:Sleep');for(let i=0;i<AHEAD_CHANGES.Sleep.SAFE.length;i++)chgToggleSafe('Sleep',i);openPage('topic:Sleep')");
   check(!clean(a.html()).includes('6 of 6 checked'),'Completed newborn setup stops being promoted');
-  // Dec 12: on the new Newborn Sleep page the checklist opens from "A safe little spot to sleep".
-  check(clean(a.html()).includes('Safe sleep checklist')||a.html().includes('data-go="Sleep:safe"'),'Safe sleep reference remains accessible');
+  // Dec 12: on the new Newborn Sleep page the checklist opens from "A safe little spot to sleep" (Dec 17 cohesive pages: an onclick to chg:Sleep:safe).
+  check(clean(a.html()).includes('Safe sleep checklist')||a.html().includes('data-go="Sleep:safe"')||a.html().includes("chg:Sleep:safe"),'Safe sleep reference remains accessible');
   // Dec 12 (Yarden): the Sleep stage pages keep their agreed design; a due swaddle step shows on Home.
   a.run("setAnswer('rollDirection','Trying to roll');openPage('chg:Sleep:s:1')");check(/stop swaddling/i.test(clean(a.html())),'The Sleep pages say to stop swaddling once a baby tries to roll');
 }
