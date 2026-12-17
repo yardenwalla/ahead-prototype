@@ -38,6 +38,20 @@
     foot: f => art(`<circle cx="44" cy="42" r="28" fill="${f || BLUE}"/><path d="M41 64c-6 0-9-5-8-12 1-6 3-11 8-11s7 5 7 11c0 4 1 6 1 8 0 3-3 4-8 4Z"/><circle cx="36" cy="32" r="2.2"/><circle cx="42" cy="29" r="2.4"/><circle cx="48" cy="31" r="2.2"/><circle cx="53" cy="35" r="1.9"/>`, false),
     pinch: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M30 56q2-14 12-18l8-8a3 3 0 0 1 4 4l-6 7 8-2a3 3 0 0 1 2 5l-10 4"/><circle cx="58" cy="28" r="3" fill="${INK}"/>`, false)
   };
+  /* Drawings from the shared Health / Childcare / Everyday care set (design-src/care-cohesive/icon-library.md), in Development ink */
+  const LIB = {
+ "heart": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path fill=\"#e6e0f7\" d=\"M43 70C33 64 8 48 9 29 10 10 34 9 43 27 53 8 78 12 79 31c1 18-25 33-36 39Z\"/><path d=\"M22 29q1-7 8-9\"/><path d=\"M76 8l4-7M83 15l8-3\" stroke-width=\"2.4\"/></svg>",
+ "eye": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path fill=\"#e6e0f7\" d=\"M8 41s14-22 36-22 36 22 36 22-14 22-36 22S8 41 8 41Z\"/><circle cx=\"44\" cy=\"41\" r=\"11\" fill=\"#fff\"/><circle cx=\"44\" cy=\"41\" r=\"4.5\" fill=\"#584684\"/></svg>",
+ "chat": "<svg viewBox=\"0 0 80 56\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path fill=\"#e6e0f7\" d=\"M14 28c0-11 9-18 21-18s21 7 21 18-9 18-21 18c-3 0-5 0-8-1l-8 6 2-8c-5-3-7-9-7-15Z\"/><path d=\"M35 37c-6-4-9-7-9-10 0-3 2-5 5-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 5 2 5 5 0 3-3 6-9 10Z\"/><path d=\"M60 8l3-5M66 13l6-3M68 21l6 0\" stroke-width=\"2.2\"/></svg>",
+ "smile": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"44\" cy=\"42\" r=\"28\" fill=\"#fdeee6\"/><circle cx=\"35\" cy=\"38\" r=\"2.6\" fill=\"#584684\"/><circle cx=\"53\" cy=\"38\" r=\"2.6\" fill=\"#584684\"/><path d=\"M34 52q10 6 20 0\"/><path d=\"M14 22q6-6 12-6\"/></svg>",
+ "clock": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"46\" cy=\"44\" r=\"26\" fill=\"#fff\"/><path d=\"M46 28v17l11 7\"/><path d=\"M80 9l4-7M86 17l8-3M84 27l7 1\" stroke-width=\"2.4\"/></svg>",
+ "head": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"30\" r=\"12\" fill=\"#e6e0f7\"/><circle cx=\"21\" cy=\"29\" r=\"1.5\" fill=\"#584684\"/><path d=\"M19 35q4 3 8 0\"/><path fill=\"#fff\" d=\"M36 34c8-6 26-6 34 2 6 6 4 16-4 18H44c-8 0-12-6-10-12\"/><path d=\"M42 54l-4 14h-8M62 54l6 14h8\"/><path d=\"M30 40l-4 12\"/><path d=\"M8 20l-4-4M12 13l-2-6\" stroke-width=\"2.2\"/></svg>",
+ "foot": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path fill=\"#fdeee6\" d=\"M40 70c-12 0-18-10-16-24 2-12 6-22 16-22s14 10 13 22c0 8 2 12 2 16 0 5-5 8-15 8Z\"/><circle cx=\"30\" cy=\"16\" r=\"4\" fill=\"#fff\"/><circle cx=\"40\" cy=\"12\" r=\"4.4\" fill=\"#fff\"/><circle cx=\"50\" cy=\"14\" r=\"4\" fill=\"#fff\"/><circle cx=\"58\" cy=\"19\" r=\"3.4\" fill=\"#fff\"/></svg>",
+ "mat": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path fill=\"#e6e0f7\" d=\"M18 24 8 20v12l10 3ZM78 24l10-4v12l-10 3Z\"/><path fill=\"#fff\" d=\"M18 24h60c0 20-12 42-30 42S18 44 18 24Z\"/><path d=\"M24 31h48\" stroke-dasharray=\"3 5\"/></svg>",
+ "lap": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"34\" cy=\"32\" r=\"10\" fill=\"#fff\"/><path d=\"M16 66c1-14 34-14 36 0z\" fill=\"#fff\"/><circle cx=\"60\" cy=\"40\" r=\"8\" fill=\"#e6e0f7\"/><path d=\"M48 68c1-11 24-11 26 0z\" fill=\"#e6e0f7\"/></svg>",
+ "shield": "<svg viewBox=\"0 0 96 82\" fill=\"none\" stroke=\"#584684\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path fill=\"#fdeee6\" d=\"M44 8 72 18v20c0 18-12 30-28 36C28 68 16 56 16 38V18Z\"/><path d=\"M32 40l9 9 17-18\"/></svg>"
+};
+  Object.keys(LIB).forEach(k => { A[k] = () => LIB[k]; });
   const nomarks = s => s.replace(MARKS, '');
   const SMALL = { play: '<path d="M8 5v14l11-7Z"/>', toy: '<rect x="4" y="11" width="8" height="8" rx="1.5"/><rect x="12" y="5" width="8" height="8" rx="1.5"/>', book: '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/>' };
   const small = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SMALL[k]}</svg>`;
@@ -72,7 +86,7 @@
         { h: 'Wait, did {s} just swipe at that?', p: 'First a swipe, then a toy {s} can hold. Give {o} something easy to reach.',
           tiles: [[D + 'toy-gym.jpg', 'Toy overhead', 'Look and swipe'], [D + 'toy-rattle.jpg', 'Light rattle', 'Hold and shake'], [D + 'toy-mirror.jpg', 'Baby mirror', 'A face to study']],
           links: [['How grasping develops', area(4, 'Movement')]] },
-        { tint: 'mint', eyebrow: 'Good to know', spot: 'eye', h: 'Looking away? Take a break.', p: '{S’s} telling you {s} {have|has} had enough for now. Wait until {s} {look|looks} back.' }],
+        { tint: 'mint', eyebrow: 'Good to know', spot: 'eye', h: 'Looking away? Take a break.', p: '{S’s} letting you know it’s enough for now. Wait until {s} {look|looks} back.' }],
       firsts: ['Look what else {s’s} figuring out.', [['sprout', 'A steadier little head', 'Watch when you hold {o} upright.', 'Movement', /head/i],
         ['hand', 'Looking at {p} hands', 'Imagine discovering you have hands!', 'Thinking', /hands/i],
         ['smile', 'That first chuckle', 'Try a silly face.', 'Social', /chuckle|laugh/i]]],
@@ -84,11 +98,11 @@
       photo: [D + 'roll-tummy-back.jpg', '45% 60%', 'A baby turning onto his side'],
       cards: [
         { h: 'One little toy, two big moves.', p: 'Give {o} a reason to reach.',
-          tiles: [[D + 'play-roll-interest.jpg', 'At {p} side', 'Encourages turning'], [D + 'reaching-6.jpg', 'Out in front', 'Encourages pushing up']],
+          tiles: [[D + 'play-roll-interest.jpg', 'At {p} side', '{S’ll} turn to reach it'], [D + 'reaching-6.jpg', 'Out in front', '{S’ll} push up to see it']],
           links: [['How rolling develops', area(6, 'Movement')]] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That first roll can surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
         { h: 'And all those little pushes?', p: 'They’re helping {o} get ready to sit.',
-          media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance. That’s tripod sitting.'],
+          media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance, like a little tripod.'],
           links: [['How sitting develops', area(6, 'Movement')]] }],
       firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null],
         ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i],
@@ -100,7 +114,7 @@
       lead: 'Sitting changes more than {p} view. Look what {s} can do once both hands are free.',
       photo: [D + 'gen/hero-sit-play.jpg', '50% 50%', 'A baby sitting by a basket of toys, a block in one hand'],
       cards: [
-        { h: 'From balancing to playing.', p: 'At first, those little hands are busy holding {o} up.',
+        { h: 'From balancing to playing.', p: 'At first, {p} hands are busy holding {o} up.',
           tiles: [[D + 'm6-leans-on-hands.jpg', 'Hands down', 'Finding {p} balance'], [D + 'sit-hands.jpg', 'Hands free', 'Ready to play']],
           after: 'Try passing a ring, emptying a toy basket or tapping two blocks.', links: [['How sitting develops', area(9, 'Movement')]] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'Soon, {s’ll} be on the move.', p: 'Rolling, scooting or crawling, {s’ll} find {p} own way. Babyproof before {s} {get|gets} there.',
@@ -117,7 +131,7 @@
       photo: [D + 'walk-pull.jpg', '50% 0%', 'A baby pulling up at a sofa'],
       cards: [
         { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may move along the furniture.',
-          tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Stable support'], [D + 'walk-cruise.jpg', 'Cruising', 'Little side steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
+          tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Something sturdy'], [D + 'walk-cruise.jpg', 'Cruising', 'Sideways steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
           after: 'A clear floor, stable furniture and bare feet help.',
           links: [['How standing and first steps develop', area(12, 'Movement')], ['Ways to support early steps', 'chg:Development:d:more:12']] },
         { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is the tricky bit.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
