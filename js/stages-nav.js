@@ -70,7 +70,7 @@
     baseRender.apply(this, arguments);
     if (!last || !m) return;
     const { cat, items } = last;
-    if (cat === 'Childcare' || cat === 'Development') return;   // Childcare (Nov 20) and Development (Dec 14) show their own stage pills and "Looking ahead" line
+    if (cat === 'Childcare' || cat === 'Development' || (cat === 'Daily rhythm' && m.querySelector('.ecx'))) return;   // Everyday care's stage pages (Dec 16) carry their own pills   // Childcare (Nov 20) and Development (Dec 14) show their own stage pills and "Looking ahead" line
     const pg = m.querySelector('.hub-page') || m;
     const kids = [...pg.children].filter(e => !e.matches('.monthly-page-header, .hub-preview, nav, .hub-agebasis'));
     const hero = kids.find(e => e.matches('.hub-hero, .dev-hero, header')) || kids[0];   // the top card (skip the born-early age switch)
