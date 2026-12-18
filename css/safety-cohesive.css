@@ -151,3 +151,5 @@
 #main .sfx .status select{position:absolute!important;inset:0!important;opacity:0;width:100%!important;height:100%!important;margin:0!important;padding:0!important}
 #main .sfx p.whatif{border-top:1px solid var(--rule);padding:11px 0 6px;font-size:13.5px;line-height:1.42;color:var(--muted)}
 #main .sfx p.whatif b{color:var(--ink);font-weight:700}
+#main .sfx .donechip{font:700 12px/1 Inter,sans-serif;color:var(--brown);background:#efe3c3;border-radius:20px;padding:6px 9px;white-space:nowrap}
+#main .sfx .rows button.r{text-align:left}
