@@ -109,7 +109,7 @@
   // Crawling: seeing your home through his eyes. Pulling up: the same rooms, a new height.
   const Y = y => +(y * 0.8889 + 5.56).toFixed(1), ST = k => `openPage('chg:Safety:d:step:${k}')`, RM = k => `openPage('chg:Safety:d:room:${k}')`;
   const BODY = {
-    setup: () => hero('setup', 'First setup · From birth', 'Ready to bring {o} home?', 'No need to babyproof the whole house yet. A few little spots are all {s} {need|needs}.', [['Bare crib', 20, Y(66), 'r', ST('sleep')], ['Cordless shade', 88, Y(10), 'l', ST('cribspot')], ['Supplies in reach', 10, Y(18), 'r', ST('changing')]])
+    setup: () => hero('setup', 'First setup · From birth', 'Ready to bring {o} home?', 'No need to babyproof the whole house yet. A few little spots are all {s} {need|needs}.', [['Bare crib', 15, Y(84), 'r', ST('sleep')], ['Cordless shade', 88, Y(10), 'l', ST('cribspot')], ['Supplies in reach', 10, Y(18), 'r', ST('changing')]])
       + storyC('First, the ride home.', '{P} very first car ride. A snug, rear-facing seat gets {o} home.', A.car(), ['seat'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Asleep when you get home?', 'Move {o} to {p} crib as soon as you can. Car seats are for the car.')
       + story('Then, somewhere to sleep.', '{P} bed might look a little bare. That’s exactly how you want it.',
@@ -125,7 +125,7 @@
     rolling: () => {
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
       return hero('rolling', 'Crawling · Often 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'It looks different down here.', 'Get down to {p} level, and you’ll start to see what {s} {see|sees}.',
-        [['Gate at the stairs', 57, Y(14), 'r', go('stairs')], ['Cabinet latch', 11, Y(32), 'r', go('kitchen')], ['Outlet cover', 93, Y(45), 'l', go('living')]])
+        [['Gate at the stairs', 57, Y(14), 'r', go('stairs')], ['Cabinet latch', 11, Y(22), 'r', go('kitchen')], ['Outlet cover', 93, Y(45), 'l', go('living')]])
         + roomTiles('crawl', 'Not sure where to begin?', 'Start with the stairs, furniture that could tip over and anything dangerous within reach.')
         + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even a little water counts.', 'Buckets and toilets count, too. Stay within arm’s reach near any water.');
     },
