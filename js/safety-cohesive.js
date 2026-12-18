@@ -100,40 +100,41 @@
     return `<div class="rows">${list.map(([id, t, sub, room]) => { const s = sf.status(id);
       return `<button class="r${s ? ' is-' + s : ''}" onclick="openPage('chg:Safety:d:room:${room}')"><span class="ic">${icon(sf.STEP[id].i)}</span><span class="t"><b>${F(t)}</b><small>${F(sub)}</small></span>${s === 'done' ? '<span class="donechip">✓ Done</span>' : '<b class="chev">›</b>'}</button>`; }).join('')}</div>`;
   }
+  // Each stage tells one story (Dec 18, with Yarden's outside review):
+  // First setup: you don't need to babyproof the whole house yet. Rolling: he won't stay where you put him.
+  // Crawling: seeing your home through his eyes. Pulling up: the same rooms, a new height.
   const BODY = {
-    setup: () => hero('setup', 'First setup · From birth', 'Is everything ready for {o}?', 'Just a few spots matter at first. The rest of the babyproofing can wait.')
-      + storyC('First, the ride home.', 'You’ll drive slower than ever anyway. A snug, rear-facing seat does the rest.', A.car(), ['seat'])
+    setup: () => hero('setup', 'First setup · From birth', 'Ready to bring {o} home?', 'No need to babyproof the whole house yet. A few little spots are all {s} {need|needs}.', [])
+      + storyC('First, the ride home.', '{P} very first car ride. A snug, rear-facing seat gets {o} home.', A.car(), ['seat'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Asleep when you get home?', 'Move {o} to {p} crib as soon as you can. Car seats are for the car.')
-      + story('And where will {s} sleep?', 'It might look a little bare. That’s exactly the idea.',
-        pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Pillows, bumpers and toys', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat and empty', 'ok']]), ['sleep', 'cribspot'])
-      + storyC('And the rest of the day?', 'Diaper changes and bouncer breaks. Babies wriggle sooner than you’d think.', A.mat(), ['changing', 'gear'])
-      + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Nesting? Start on the house.', 'Strapping furniture and blocking off water can happen any time. No need to wait for crawling.', ['Babyproof room by room', "openPage('safety-stage:rolling')"]),
-    reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : 'Rolling can start any day.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'Usually the moment you turn around. Some babies start trying at 2 months.')
-      + story('First, free those arms.', 'At {p} first try to roll, the swaddle comes off, so {s} can push {o}self up.',
+      + story('Somewhere to dream.', '{P} bed might look a little bare. That’s exactly how you want it.',
+        pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'But too much inside', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat and empty', 'ok']]), ['sleep', 'cribspot'])
+      + storyC('And all those diaper changes.', 'Even newborns can surprise you with a wiggle. Keep everything in reach, and a hand on {o} up high.', A.mat(), ['changing', 'gear'])
+      + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Still in nesting mode?', 'Furniture straps and cordless blinds are worth sorting early. You’ll be glad once {s} {start|starts} moving.', ['Start babyproofing early', "openPage('safety-stage:rolling')"]),
+    reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [])
+      + story('Time to free those little arms.', 'At {p} first try to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
-      + storyC('So it’s time for the crib.', 'The bassinet gets small fast. And before {s} {sit|sits} up, lower the mattress a step.', A.crib(), ['bassinet', 'mattress'])
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over at night?', 'Always down on {p} back. If {s} can roll both ways, let {o} stay.')
-      + storyC('Meanwhile, the floor is {p}.', 'And everything on it goes in {p} mouth. If it fits through a toilet-paper tube, it goes up high.', A.mat(), ['small', 'bags']),
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Keep putting {o} down on {p} back. Once {s} can roll both ways, {s} can stay where {s} {land|lands}.')
+      + storyC('Outgrowing {p} little bed, too?', 'Check your bassinet’s limits now. Some babies need the crib sooner than you’d expect.', A.crib(), ['bassinet', 'mattress'])
+      + storyC('The floor is {p} new favorite spot.', 'It’s the safest place to practice. Just check what’s within rolling distance.', A.mat(), ['small', 'bags']),
     rolling: () => {
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
-      return hero('rolling', 'Crawling · Often 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'Let’s babyproof the house.', said('crawl') ? 'Every room just got more interesting. One at a time is plenty.' : 'Start before {s} {crawl|crawls}, one room at a time.',
+      return hero('rolling', 'Crawling · Often 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'It looks different down here.', 'Get down to {p} level, and you’ll start to see what {s} {see|sees}.',
         [['Open stairs', 63, 11, 'l', go('stairs')], ['Low cabinets', 8, 24, 'r', go('kitchen')], ['Outlet', 23, 41, 'l', go('living')]])
-        + roomTiles('crawl', 'Where do you even start?', 'The stairs, the kitchen and the living room. Gates, latches and furniture straps matter most.')
-        + feature('gtk', A.eyes(), 'GOOD TO KNOW', 'Get down to {p} level.', 'Crawl through each room. You’ll spot things you’ve walked past a hundred times.')
-        + storyC('And anywhere there’s water.', 'Buckets, toilets and pools count too. Stay within arm’s reach whenever {s’s} near water.', A.water(), null,
-          link('Keeping water out of reach', "openPage('chg:Safety:d:room:bathroom')"));
+        + roomTiles('crawl', 'Not sure where to begin?', 'Start with the stairs, the kitchen and the living room. Then take it one room at a time.')
+        + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even a little water counts.', 'Buckets, open toilets and a few inches in the tub all count. Stay within arm’s reach whenever {s’s} near water.');
     },
-    pulling: () => hero('pulling', 'Pulling up · Often 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : '{S’s} about to get taller.', said('pullUp') ? 'The sofa’s a handhold now, and everything up high looks interesting.' : 'Soon the sofa becomes a handhold, and higher things come into reach.',
-        [['Window can open', 86, 31, 'l', SF().open('windows')], ['A sill to climb', 85, 50, 'l', SF().open('windows')]])
-      + story('First, {p} crib.', 'Once {s} {stand|stands}, a high mattress becomes a step up to the rail.',
+    pulling: () => hero('pulling', 'Pulling up · Often 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Look who’s getting taller.', 'The sofa is a handrail now, and the coffee table is a lookout.', [])
+      + story('{P} crib needs a little adjustment.', 'Before {s} {start|starts} pulling up, move the mattress all the way down.',
         pair([[PH('mattress-after'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('mattress2-after'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
-      + storyC('Then, look a little higher.', 'A screen keeps bugs out, not babies in. And stove knobs are right at {p} height now.', A.eyes(), ['windows', 'kitchen'])
-      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Already babyproofed?', 'No need to start over. Now that {s} can pull, give the straps a tug.', ['Recheck the living room', "openPage('chg:Safety:d:room:living')"])
+      + storyC('Remember that tour of your home?', 'Time for another look, a little higher up. Things that were out of reach might not be anymore.', A.eyes(), ['windows', 'kitchen'],
+        link('Recheck the furniture straps', "openPage('chg:Safety:d:room:living')"))
+      + feature('gtk', A.house(), 'GOOD TO KNOW', 'A screen keeps bugs out.', 'It won’t stop a fall. That’s what window stops are for.')
   };
   const NEXT = {
-    setup: ['Next · from about 3 months', 'Then the wriggling gets serious.', 'What to change before {s} {roll|rolls}.', 'reaching'],
-    reaching: ['Next · from about 6 months', 'Soon, every room is fair game.', 'Babyproofing takes longer than you’d think.', 'rolling'],
-    rolling: ['Next · from about 9 months', 'And then {s’ll} pull up.', 'Then everything gets a little higher.', 'pulling']
+    setup: ['Next · Rolling', 'That little wiggle is going somewhere.', 'What to change before {p} first roll.', 'reaching'],
+    reaching: ['Next · Crawling', 'Soon, {s’ll} have places to go.', 'Time to see your home a little differently.', 'rolling'],
+    rolling: ['Next · Pulling up', 'Just when you’d covered it all…', '{S’s} about to discover a whole new height.', 'pulling']
   };
 
   function stagePage(selected) {
@@ -152,7 +153,7 @@
       let joinMo = 0; try { if (profile.joined && profile.dob) joinMo = (parse(profile.joined) - parse(profile.dob)) / 864e5 / 30.44; } catch (e) {}
       const left = sf.STAGES.slice(0, i).filter(s2 => (START[s2.key] ?? 0) >= joinMo - 0.5).map(s2 => [s2, s2.ids.filter(x => !sf.status(x)).length]).filter(x => x[1]);
       if (left.length) { const n = left.reduce((t, x) => t + x[1], 0);
-        catchup = `<button class="r" onclick="openPage('safety-stage:${left[0][0].key}')"><span class="ic">${icon('shield')}</span><span class="t"><b>${F('Catch up on earlier checks')}</b><small>${n === 1 ? '1 left from an earlier stage' : `${n} left from earlier stages`}</small></span><b class="chev">›</b></button>`; }
+        catchup = `<button class="r" onclick="openPage('safety-stage:${left[0][0].key}')"><span class="ic">${icon('shield')}</span><span class="t"><b>${F('Review earlier safety checks')}</b><small>${F('From the stages before this one')}</small></span><b class="chev">›</b></button>`; }
     }
     // One done button, like Sleep's "He's on two naps now": telling Ahead about the move changes what Safety shows.
     const NOW = { reaching: ['roll', '{S’s} rolling now'], rolling: ['crawl', '{S’s} crawling now'], pulling: ['pullUp', '{S’s} pulling up now'] }[key];
@@ -160,7 +161,6 @@
     if (live && i === nowI && NOW && !said(NOW[0])) b += `<button class="donebtn" onclick="setAnswer('${NOW[0]}','Yes')">${F(NOW[1])}</button>`;
     const nx = NEXT[key];
     if (nx) b += nextCard(nx[0], nx[1], nx[2], `openPage('safety-stage:${nx[3]}')`);
-    b += `<p class="foot">${F('Ages are typical. Every baby moves at their own pace.')}</p>`;
     return `<div class="quiet-category hub-page" data-overview="Safety" data-safety-stage="${key}" style="${yearTheme('Safety')}">${typeof monthlyPageHeader === 'function' ? monthlyPageHeader('Safety') : ''}<div class="sfx">${pills}${b}</div></div>`;
   }
 
