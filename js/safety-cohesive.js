@@ -117,20 +117,20 @@
     reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [])
       + story('Time to free those little arms.', 'As soon as {s} {start|starts} trying to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Still put {o} down on {p} back. Once {s} {roll|rolls} both ways, that’s fine.')
-      + storyC('{S} might need a bigger bed, too.', 'Many bassinets say to stop once babies can roll. Check yours.', A.crib(), ['bassinet', 'mattress'])
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Still put {o} on {p} back. Rolling both ways? {S} can stay there.')
+      + storyC('{S} might need a bigger bed, too.', '{S} may outgrow {p} bassinet soon. Check its limits.', A.crib(), ['bassinet', 'mattress'])
       + storyC('The floor is {p} new favorite spot.', 'It’s the safest place to practice. Just check what’s within rolling distance.', A.mat(), ['small', 'bags']),
     rolling: () => {
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
       return hero('rolling', 'Crawling · Often 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'It looks different down here.', 'Get down to {p} level, and you’ll start to see what {s} {see|sees}.',
         [['Open stairs', 63, 11, 'l', go('stairs')], ['Low cabinets', 8, 24, 'r', go('kitchen')], ['Outlet', 23, 41, 'l', go('living')]])
         + roomTiles('crawl', 'Not sure where to begin?', 'Start with the stairs, furniture that could tip over and anything dangerous within reach.')
-        + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even a little water counts.', 'Buckets and toilets count too. Stay within arm’s reach near any water.');
+        + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even a little water counts.', 'Buckets and toilets count, too. Stay within arm’s reach near any water.');
     },
     pulling: () => hero('pulling', 'Pulling up · Often 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Look who’s getting taller.', 'The sofa is a handrail now, and the coffee table is a lookout.', [])
       + story('Time to lower {p} little bed.', 'Before {s} {start|starts} pulling up, move the mattress all the way down.',
         pair([[PH('crib-step1'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('crib-lowest'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
-      + storyC('Remember that tour of your home?', 'Hot drinks, dangling cords and tablecloths are all within reach now.', A.eyes(), ['windows', 'kitchen'],
+      + storyC('Remember that tour of your home?', 'Look a little higher. Hot drinks, cords and tablecloths are in reach now.', A.eyes(), ['windows', 'kitchen'],
         link('Move hot drinks and cords out of reach', "openPage('chg:Safety:d:room:kitchen')") + link('Recheck the furniture straps', "openPage('chg:Safety:d:room:living')"))
       + feature('gtk', A.house(), 'GOOD TO KNOW', 'A screen keeps bugs out.', 'It won’t stop a fall. That’s what window stops are for.')
   };
