@@ -249,8 +249,11 @@
 #main .ccx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .ccx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
 /* Dec 18 (Yarden): the top-card drawing is centered on the card, beside the text */
-#main .ccx section.hero.artopen{position:relative}
-#main .ccx .artopen .oa{display:block}
-#main .ccx .artopen .oa p{padding-right:86px}
-#main .ccx .artopen .sd-art{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:84px;height:84px;margin:0}
-#main .ccx .artopen h1{padding-right:86px}
+/* Dec 18 (Yarden): drawing top card. Title full width, drawing centered beside the lead, no corner mark */
+#main .ccx section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px;align-items:center;position:relative}
+#main .ccx .artopen>.eyebrow,#main .ccx .artopen>h1{grid-column:1/-1;padding-right:0}
+#main .ccx .artopen>.eyebrow{margin-bottom:6px}
+#main .ccx .artopen .oa{display:contents}
+#main .ccx .artopen .oa p{grid-column:1;margin:0;padding-right:0;align-self:start}
+#main .ccx .artopen .sd-art{position:static;transform:none;grid-column:2;width:84px;height:84px;margin:-20px -4px -20px 0;align-self:center}
+#main .ccx .artopen>svg.spark{display:none}

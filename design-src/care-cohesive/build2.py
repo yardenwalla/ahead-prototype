@@ -78,9 +78,10 @@ def header(sid, age):
             f'<div class="seg"><a class="active" href="#{sid}">By age</a><a href="#how">Show me how</a></div>'
             f'<nav class="tabs">{tabs}</nav>')
 
-def hero(eb, h1, p, key, pos='50% 40%'):
-    return (f'<section class="hero"><div class="herocopy"><div class="eyebrow">{eb}</div><h1>{h1}</h1><p>{p}</p></div>'
-            f'<img class="heroimage" src="{img[key]}" style="object-position:{pos}" alt="">{SPARK}</section>')
+from hero_art import ART as HERO_ART  # Dec 18: a drawing beside the lead instead of a photo
+def hero(eb, h1, p, key, pos=None):
+    return (f'<section class="hero artopen"><div class="eyebrow">{eb}</div><h1>{h1}</h1>'
+            f'<div class="oa"><p>{p}</p>{HERO_ART[key]}</div>{SPARK}</section>')
 
 def go(t):
     r = ROUTES.get(t)
@@ -129,8 +130,8 @@ def nxt(sm, strong, p):
 
 P = {}
 P['newborn'] = (header('newborn', '2 weeks')
- + hero('NEWBORN', 'They really do just send you home with a baby.',
-        'Let’s get him clean, dry and cozy. You’ll be doing these little things a lot.', 'h_newborn', '50% 30%')
+ + hero('NEWBORN', 'So, you’re home with a baby.',
+        'Let’s get him clean, dry and cozy. You’ll do these little things a lot.', 'swaddle')
  + card('First up, a fresh diaper.',
         '<p>Set everything out before you lay him down.</p>'
         + photo('diaper', [('Wipes within reach', 'right:10px;top:10px'), ('A hand on him', 'left:10px;bottom:10px'),
@@ -154,7 +155,7 @@ P['newborn'] = (header('newborn', '2 weeks')
 
 P['early'] = (header('early', '2 months')
  + hero('1–3 MONTHS', 'You’re getting the hang of it.',
-        'Those little routines are getting familiar. But he’s still finding new ways to surprise you.', 'h_early', '50% 45%')
+        'The routines feel familiar now. But he’s still full of surprises.', 'duck')
  + card('Hello, little tub.',
         '<p>Once his belly button has healed, he’s ready for a bath in water.</p>'
         + photo('tub', [('Shallow, warm water', 'left:10px;top:10px'), ('A hand under his head', 'left:10px;bottom:10px')])
@@ -172,7 +173,7 @@ P['early'] = (header('early', '2 months')
 
 P['wriggle'] = (header('wriggle', '5 months')
  + hero('4–5 MONTHS', 'Is he teething already?',
-        'Drool everywhere. Fingers in his mouth. Hard not to wonder when that first tooth is coming.', 'h_wriggle', '50% 40%')
+        'All that drool and chewing has you wondering about his first tooth.', 'teether')
  + card('Check his gums, not just the drool.',
         '<p>Drool and chewing start early. Sore, swollen gums are the better clue.</p>'
         + tiles([('teether2', 'Something cool', 'Chilled, not frozen.'),
@@ -193,16 +194,13 @@ P['wriggle'] = (header('wriggle', '5 months')
 
 P['older'] = (header('older', '9 months')
  + hero('6–12 MONTHS', 'He’s wearing his lunch.',
-        'Food in his hair, under his chin, somehow in his socks. A bit more to clean up these days.', 'h_older', '50% 35%')
- + card('Start with a damp cloth.',
-        '<p>Wipe his hands, face and neck folds. Most meals don’t need a bath.</p>'
-        + link('Cleaning up after meals'), corner='cloth')
- + card('Some days call for a bath.',
-        '<p>Sitting steadily? Bath time can grow up, too.</p>'
+        'It’s in his hair, under his chin, somehow even in his socks.', 'bib')
+ + card('Most meals need a cloth, not a bath.',
+        '<p>Wipe his hands, face and neck folds. When a bath is due, he’s ready for a bigger tub.</p>'
         + tiles([('uprighttub', 'Little tub, sitting up', 'Using its sitting side.'),
                  ('bigtub', 'Then, the big tub', 'Shallow, no bath seat.')])
         + '<p class="after"><b>Never leave him alone in water.</b></p>'
-        + link('Moving to the big tub'))
+        + link('Cleaning up after meals') + link('Moving to the big tub'))
  + card('Then, one new thing before bed.',
         '<p>Brush that first tooth morning and night.</p>'
         + photo('paste', [('A rice-grain smear', 'left:44%;top:14%')])
