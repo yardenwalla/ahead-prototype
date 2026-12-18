@@ -3,9 +3,9 @@
 import colorsys, re, os
 R = os.path.dirname(os.path.abspath(__file__)) + '/../..'
 src = open(R + '/css/care-cohesive.css').read()
-FIX = {'#255b70': '#3d5a86', '#275e73': '#3d5a86', '#31687d': '#4f6a94', '#24576b': '#34507a',
-       '#dfeef3': '#e7eefa', '#dcecf2': '#e2eaf8', '#e2eff4': '#e8eefa', '#cde3eb': '#d6e1f4', '#9fc0cc': '#a9bad6',
-       '#6e97a6': '#7f95b8', '#c9dde5': '#cbd7ec', '#d6e8ee': '#dbe4f5', '#eef6f8': '#f0f4fb', '#8fb2bf': '#97a9c8', '#5d8797': '#6d84a8'}
+FIX = {'#3f5d64': '#4a5360', '#17697a': '#3d5a86', '#1a6d7e': '#3d5a86', '#24798a': '#4f6a94', '#24576b': '#34507a',
+       '#d9f1f5': '#e7eefa', '#d6eef3': '#e2eaf8', '#e2eff4': '#e8eefa', '#cde3eb': '#d6e1f4', '#9fc0cc': '#a9bad6',
+       '#5fb2c2': '#7f95b8', '#c9dde5': '#cbd7ec', '#d6e8ee': '#dbe4f5', '#eef6f8': '#f0f4fb', '#8fb2bf': '#97a9c8', '#5d8797': '#6d84a8'}
 def shift(h):
     l = h.lower()
     if l in FIX: return FIX[l]

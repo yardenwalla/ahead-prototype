@@ -594,7 +594,7 @@
       const eb = main.querySelector('.connected-summary-intro:not(.hub-bday) .home-month-eyebrow'); if (eb) eb.textContent = ageText;
       const bd = main.querySelector('.connected-summary-intro.hub-bday');
       if (bd && !bd.querySelector('.home-summary-spectrum')) {
-        const spec = document.querySelector('.home-summary-spectrum') ? '' : `<div class="home-summary-spectrum" aria-hidden="true">${['#e5e0fc', '#f7d9e5', '#d9e5fc', '#ddf1e5', '#f7e6c4', '#cfe9f4', '#fde3d3', '#f8edb3'].map(c => `<span style="background:${c}"></span>`).join('')}</div>`;
+        const spec = document.querySelector('.home-summary-spectrum') ? '' : `<div class="home-summary-spectrum" aria-hidden="true">${['#e5e0fc', '#f7d9e5', '#d9e5fc', '#ddf1e5', '#f7e6c4', '#cbedf2', '#fde3d3', '#f8edb3'].map(c => `<span style="background:${c}"></span>`).join('')}</div>`;
         bd.insertAdjacentHTML('beforeend', spec);
       }
     } catch (e) {}

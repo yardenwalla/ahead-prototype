@@ -3,8 +3,8 @@
 import colorsys, re, os
 R = os.path.dirname(os.path.abspath(__file__)) + '/../..'
 src = open(R + '/css/care-cohesive.css').read()
-FIX = {'#255b70': '#584684', '#275e73': '#5b4888', '#31687d': '#65528f', '#24576b': '#54427f',
-       '#dfeef3': '#ebe6f8', '#dcecf2': '#e6e0f7'}
+FIX = {'#3f5d64': '#514a60', '#5fb2c2': '#806ea6', '#17697a': '#584684', '#1a6d7e': '#5b4888', '#24798a': '#65528f', '#24576b': '#54427f',
+       '#d9f1f5': '#ebe6f8', '#d6eef3': '#e6e0f7'}
 def shift(h):
     l = h.lower()
     if l in FIX: return FIX[l]
