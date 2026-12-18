@@ -68,6 +68,11 @@
   const story = (h, p, device, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${p ? `<p>${F(p)}</p>` : ''}${device || ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
   const storyC = (h, p, d, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${corner(d)}${p ? `<p>${F(p)}</p>` : ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
 
+  function roomTiles(mode, h, p) {
+    const tiles = ROOM_ORDER.map(k => { const r = ROOMS[k], [d, of] = roomCount(k, mode);
+      return `<button class="room" onclick="openPage('chg:Safety:d:room:${k}${mode === 'stand' ? '@stand' : ''}')"><span class="ric">${icon(r.icon)}</span><i class="rchev">›</i><b>${F(r.name)}</b><small>${F(mode === 'stand' ? r.standLine : r.line)}</small><em>${!of ? F('Doesn’t apply') : d === of ? F('All done') + ' ✓' : d ? `${d} of ${of} done` : `${of} ${mode === 'stand' ? 'new ' : ''}${of === 1 ? 'check' : 'checks'}`}</em></button>`; }).join('');
+    return `<section class="card"><h2>${F(h)}</h2><p>${F(p)}</p><div class="rooms">${tiles}</div></section>`;
+  }
   const said = k => typeof answers !== 'undefined' && answers[k] === 'Yes';
   function hero(key, eyebrow, h1, lead, pinsOverride) {
     const ph = SF().SF_PHOTO[key], sf = SF();
@@ -86,29 +91,26 @@
       + feature('gtk', A.alarm(), 'GOOD TO KNOW', 'Give your alarms a quick test.', 'You’ll want a smoke alarm on every floor, and a carbon monoxide alarm near where you all sleep.')
       + storyC('And the spots you’ll use all day.', '{S’ll} wriggle sooner than you think, usually when you look away.', A.mat(), ['changing', 'gear'])
       + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Nesting? Start on the house.', 'Strapping furniture and blocking off water can happen any time. No need to wait for crawling.', ['Babyproof room by room', "openPage('safety-stage:rolling')"]),
-    reaching: () => hero('reaching', 'Rolling · 3–6 months', said('roll') ? 'Now {s’s} rolling.' : 'Rolling can start any day.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'Usually the moment you turn around, too.')
+    reaching: () => hero('reaching', 'Rolling · 3–6 months', said('roll') ? 'Now {s} can get places.' : 'Soon, {s’ll} get places.', said('roll') ? 'Rolling is {p} first way around. Look at {o} go.' : 'Rolling is usually the first way babies move. It can start any day.')
       + story('Time to free {p} arms.', 'At {p} first try to roll, the swaddle comes off, so {s} can push up.',
-        pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle', 'bassinet'])
+        pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle', 'bassinet'],
+        `<p class="whatif"><b>${F('Rolled onto {p} tummy at night?')}</b> ${F('Still put {o} down on {p} back. Once {s} can roll both ways, {s} can stay put.')}</p>`)
       + storyC('Give {o} room to roll.', 'The floor is {p} gym now. Whatever {s} {find|finds} goes in {p} mouth.', A.mat(), ['small', 'bags'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Changing a wriggler?', 'One hand on {o}, always. Or skip the table and use a mat on the floor.')
       + storyC('Before {s} {start|starts} sitting.', 'Sitting makes {o} taller in the crib. One step down keeps the rail safe.', A.crib(), ['mattress']),
     rolling: () => {
-      const sf = SF();
-      const tiles = ROOM_ORDER.map(k => { const r = ROOMS[k], [d, of] = roomCount(k);
-        return `<button class="room" onclick="openPage('chg:Safety:d:room:${k}')"><span class="ric">${icon(r.icon)}</span><i class="rchev">›</i><b>${F(r.name)}</b><small>${F(r.line)}</small><em>${of ? `${d} of ${of} done` : F('Doesn’t apply')}</em></button>`; }).join('');
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
-      return hero('rolling', 'Crawling · 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'Let’s babyproof the house.', said('crawl') ? 'Every room just got more interesting. One at a time is plenty.' : 'Start before {s} {crawl|crawls}, one room at a time.',
+      return hero('rolling', 'Crawling · 6–9 months', said('crawl') ? 'Now {s’s} off exploring.' : 'Soon {s’ll} go exploring.', said('crawl') ? 'Every room just got more interesting. One at a time is plenty.' : 'Babyproof before {s} {crawl|crawls}, one room at a time.',
         [['Open stairs', 63, 11, 'l', go('stairs')], ['Low cabinets', 8, 24, 'r', go('kitchen')], ['Outlet', 23, 41, 'l', go('living')]])
-        + `<section class="card"><h2>${F('Let’s go room by room.')}</h2><p>${F('Start wherever {s} {spend|spends} the most time.')}</p><div class="rooms">${tiles}</div></section>`
+        + roomTiles('crawl', 'Let’s go room by room.', 'Start wherever {s} {spend|spends} the most time.')
         + feature('gtk', A.eyes(), 'GOOD TO KNOW', 'Get down to {p} level.', 'Crawl through each room. You’ll spot things you’ve walked past a hundred times.');
     },
-    pulling: () => hero('pulling', 'Pulling up · 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : '{S’s} about to get taller.', said('pullUp') ? 'The sofa’s a handhold now, and everything up high looks interesting.' : 'Soon the sofa becomes a handhold, and higher things come into reach.',
-        [['Window can open', 86, 31, 'l', SF().open('windows')], ['A sill to climb', 85, 50, 'l', SF().open('windows')]].map(q => [(SF().status('windows') === 'done' ? '✓ ' : '') + q[0], ...q.slice(1)]))
+    pulling: () => hero('pulling', 'Pulling up · 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Soon, a whole new view.', said('pullUp') ? 'Everything at table height is suddenly in reach.' : 'Everything at table height is about to be in reach.',
+        [['Window can open', 86, 31, 'l', "openPage('chg:Safety:d:room:living@stand')"], ['A sill to climb', 85, 50, 'l', "openPage('chg:Safety:d:room:living@stand')"]])
       + story('Start with {p} crib.', 'Once {s} {stand|stands}, a high mattress becomes a step up to the rail.',
         pair([[PH('mattress-after'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('mattress2-after'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
-      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Already babyproofed?', 'No need to start over. Just look again, a little higher.', ['Your room checks', "openPage('safety-stage:rolling')"])
-      + story('Now look at standing height.', 'What could {s} grab, pull or climb? A screen keeps bugs out, not babies in.', '', ['windows'], link('Recheck furniture and TVs', "openPage('chg:Safety:d:room:living')"))
-      + storyC('Your coffee needs a new spot.', 'Anything near an edge is fair game now. Push drinks back, and turn pot handles in.', A.cup(), ['kitchen'])
+      + roomTiles('stand', 'Then, walk the rooms again.', 'Same rooms, new height. Here’s what’s new.')
+      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Already babyproofed?', 'No need to start over. You’re just looking a little higher this time.')
   };
   const NEXT = {
     setup: ['Next · from about 3 months', 'Then the wriggling gets serious.', 'What to change before {s} {roll|rolls}.', 'reaching'],
@@ -144,6 +146,9 @@
   const ROOMS = {
     living: { name: 'Living room', icon: 'sofa', line: 'Floors and furniture', eyebrow: 'Babyproofing · Living room',
       h1: 'Start where {s} {play|plays}.', lead: 'Lie on the rug for a minute. It’s a whole new room down there.',
+      standH: 'Look again, a little higher.', standNext: 'Two new things at table height.', standLine: 'Windows and tables', standP: 'If {s} can see over it, {s} can grab it.',
+      stand: [['swindows', 'Windows and blinds', 'Stops so they only open 4 inches, and cordless blinds.', 'window', 'windows', '', 'stand'],
+        ['tops', 'The coffee table', 'Mugs, candles and remotes slide back, or move up a shelf.', 'cup', null, '', 'stand']],
       cards: [
         { h: 'First, what’s on the floor.', device: () => photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]),
           rows: [['small', 'Under the sofa', 'Coins and batteries love it under there. Check remote covers are screwed shut.', 'coin', 'small', 'Small things to look for', 'shared'],
@@ -153,6 +158,8 @@
       next: ['Next · Stairs & doorways', 'Where could {s} go next?', 'Probably straight for the stairs.', 'stairs'] },
     stairs: { name: 'Stairs & doorways', icon: 'stairs', line: 'Gates and doors', eyebrow: 'Babyproofing · Stairs & doorways',
       h1: 'Where shouldn’t {s} go?', lead: 'Crawlers find the stairs fast, usually before the gate arrives.',
+      standH: 'Give the gates a shake.', standNext: 'One quick check and you’re done.', standLine: 'A gate check', standP: 'Now {s} can grab the gate and rattle it.',
+      stand: [['gcheck', 'The gates, again', 'Give each one a good shake. It should stay put and stay latched.', 'gate', 'gates', '', 'stand']],
       cards: [
         { h: 'Start at the stairs.', p: 'One gate up top, and one at the bottom.', device: () => pair([[PH('gates-ok'), 'A gate screwed into the wall at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gates-no'), 'A pressure gate wedged between walls', 'Pressure gate', 'Never at the top', 'no']], true),
           rows: [['gtop', 'Top of the stairs', 'Screw it into the wall here. A pressure gate can give way.', 'stairs', 'gates', 'Choosing a stair gate'],
@@ -163,6 +170,10 @@
       next: ['Next · Kitchen', 'Now, the kitchen.', 'The room with the most to open.', 'kitchen'] },
     kitchen: { name: 'Kitchen', icon: 'stove', line: 'Cabinets and the oven', eyebrow: 'Babyproofing · Kitchen',
       h1: 'Little hands, busy kitchen.', lead: '{S’ll} head straight for the cupboard with the pots in it.',
+      standH: 'Up to the stovetop.', standNext: 'Two new things at counter height.', standLine: 'The stove and counter', standP: 'Knobs that turn and handles that stick out are irresistible now.',
+      standDevice: () => pair([[PH('kitchen-before'), 'A stove with bare knobs and a pot handle sticking out', 'Bare knobs', 'Easy to turn', 'no'], [PH('kitchen-after'), 'The same stove with knob covers, an oven lock and the pot handle turned in', 'Covers and a lock', 'Handles turned in', 'ok']], true),
+      stand: [['stove', 'The stove and oven', 'Knob covers, an oven lock, and a bracket so it can’t tip.', 'stove', 'kitchen', '', 'stand'],
+        ['edges', 'The counter edge', 'Knives and the kettle cord, pushed well back from the edge.', 'pot', null, '', 'stand']],
       cards: [
         { h: 'Start with the low cupboards.', device: () => pair([[PH('storage-before'), 'A low wooden cabinet with plain doors', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after'), 'The same cabinet with a child latch across the doors', 'Latched', 'Stays shut', 'ok']], true),
           rows: [['sink', 'Under the sink', 'Cleaners and detergent pods go up high, in their own bottles.', 'lock', 'storage', 'What to lock away'],
@@ -174,6 +185,9 @@
       next: ['Next · Bedrooms', 'Then, the bedrooms.', 'Yours counts too, if {s} {nap|naps} there.', 'bedrooms'] },
     bedrooms: { name: 'Bedrooms', icon: 'crib', line: 'Cribs and dressers', eyebrow: 'Babyproofing · Bedrooms',
       h1: 'Every room {s} {sleep|sleeps} in.', lead: 'The nursery’s probably ready. Yours, and anywhere {s} {nap|naps}, count too.',
+      standH: 'Up to the windowsill.', standNext: 'Two quick ones up here.', standLine: 'Windows and tops', standP: 'A windowsill makes a great handhold, and dresser tops are in reach.',
+      stand: [['swindows', 'Windows', 'Stops so they only open 4 inches, and no furniture beneath.', 'window', 'windows', '', 'stand'],
+        ['tops', 'Dresser and changing table', 'Creams, coins and hair ties go in a drawer.', 'dresser', null, '', 'stand']],
       cards: [
         { h: 'Start where {s} {sleep|sleeps}.', device: () => cribDiagram(),
           rows: [['crib', '{P} crib', 'A firm, flat mattress and a fitted sheet. That’s it.', 'crib', 'sleep', 'Setting up a bare crib', 'shared'],
@@ -183,6 +197,8 @@
       next: ['Next · Bathroom', 'Even when it’s not bath time.', 'The one room to keep shut.', 'bathroom'] },
     bathroom: { name: 'Bathroom', icon: 'bath', line: 'Water and medicines', eyebrow: 'Babyproofing · Bathroom',
       h1: 'The best fix is a shut door.', lead: 'When you step out, close it behind you so {s} can’t get in.',
+      standH: 'Hello, bathroom counter.', standNext: 'Just the counter this time.', standLine: 'The counter', standP: 'Whatever’s left out, {s} can reach now.',
+      stand: [['counter', 'The counter and sink', 'Razors, medicines and hair tools off the counter, every time.', 'shield', null, '', 'stand']],
       cards: [
         { h: 'Even a little water matters.', device: () => pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true),
           rows: [['door', 'The bathroom door', 'A knob cover, or a latch up where {s} can’t reach.', 'lock', 'pool', 'Keeping water out of reach'],
@@ -195,6 +211,8 @@
       next: ['Next · Outside & water', 'And outside the house.', 'Doors, drop-offs and water {s} could reach.', 'outside'] },
     outside: { name: 'Outside & water', icon: 'sun', line: 'Doors and pools', eyebrow: 'Babyproofing · Outside',
       h1: 'Where could {s} get to?', lead: 'Think about where {s} could go on {p} own, not just where you play.',
+      standH: 'Check the latches.', standNext: 'Last stop: the latches.', standLine: 'Latches', standP: 'Latches that were out of reach may not be now.',
+      stand: [['latch', 'Gate and door latches', 'High enough that {s} can’t open them, especially the pool gate.', 'lock', 'pool', '', 'stand']],
       cards: [
         { h: 'Can {s} get out alone?', rows: [['exits', 'Outside and garage doors', 'Latched, so {s} can’t slip out behind you.', 'home'],
             ['balcony', 'Balconies and decks', 'Doors shut, and nothing near the railing {s} could climb.', 'shield']] },
@@ -207,7 +225,7 @@
   };
   const ROOM_ORDER = ['living', 'stairs', 'kitchen', 'bedrooms', 'bathroom', 'outside'];
   // Old Crawling steps that the rooms now cover: done once every room's check for it is done.
-  const LEGACY = ['gates', 'anchor', 'storage', 'outlets', 'pool'];
+  const LEGACY = ['gates', 'anchor', 'storage', 'outlets', 'pool', 'windows', 'kitchen'];
 
   const cribDiagram = () => `<figure class="diagram" role="img" aria-label="${esc(F('Keep the monitor and its cord at least 3 feet from the crib.'))}"><svg viewBox="0 0 320 112" aria-hidden="true">
     <g stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"><rect x="20" y="30" width="86" height="54" rx="4" fill="#fff"/><path d="M20 66h86M36 30v36M52 30v36M68 30v36M84 30v36M26 84v10M100 84v10"/>
@@ -227,12 +245,12 @@
   /* Room checks live in checks.safetyRooms, keyed "room.check". */
   const data = () => journeyData();
   const roomStore = () => ((data().checks || {}).safetyRooms) || {};
-  const rowsOf = k => ROOMS[k].cards.flatMap(c => c.rows || []);
+  const rowsOf = (k, mode) => mode === 'stand' ? (ROOMS[k].stand || []) : mode === 'crawl' ? ROOMS[k].cards.flatMap(c => c.rows || []) : ROOMS[k].cards.flatMap(c => c.rows || []).concat(ROOMS[k].stand || []);
   function roomStatus(room, row) {
     if (row[6] === 'shared') return SF().status(row[4]);
     return roomStore()[room + '.' + row[0]] || '';
   }
-  function roomCount(k) { const st = rowsOf(k).map(r => roomStatus(k, r)), na = st.filter(x => x === 'na').length;
+  function roomCount(k, mode = 'crawl') { const st = rowsOf(k, mode).map(r => roomStatus(k, r)), na = st.filter(x => x === 'na').length;
     return [st.filter(x => x === 'done').length, st.length - na]; }
   window.sfxRoomSet = function (room, key, v) {
     const row = rowsOf(room).find(r => r[0] === key); if (!row) return;
@@ -242,7 +260,9 @@
     // Keep the old Crawling steps in step with the rooms (Home's safety items and the catch-up row read them).
     d.checks.safetyHome = Object.assign({}, d.checks.safetyHome); const synced = new Set(d.checks.safetyRoomSynced || []);
     LEGACY.forEach(id => {
-      const all = ROOM_ORDER.flatMap(k => rowsOf(k).filter(r => r[4] === id && r[6] !== 'shared').map(r => (d.checks.safetyRooms[k + '.' + r[0]] || '')));
+      // Pulling up's own steps (windows, the stove) follow the standing checks; the rest follow the crawling ones.
+      const want = ['windows', 'kitchen'].includes(id) ? 'stand' : 'crawl';
+      const all = ROOM_ORDER.flatMap(k => rowsOf(k, want).filter(r => r[4] === id && r[6] !== 'shared').map(r => (d.checks.safetyRooms[k + '.' + r[0]] || '')));
       const doneish = all.length && all.every(x => x === 'done' || x === 'na');
       if (doneish) { d.checks.safetyHome[id] = all.some(x => x === 'done') ? 'done' : 'na'; synced.add(id); }
       else if (synced.has(id)) { delete d.checks.safetyHome[id]; synced.delete(id); }
@@ -253,7 +273,8 @@
 
   function statusControl(room, row, s) {
     const opts = [['', 'To check'], ['done', 'Done'], ['na', 'Doesn’t apply']];
-    return `<label class="status${s ? ' is-' + s : ''}"><span class="dot" aria-hidden="true">${s === 'done' ? '✓' : s === 'na' ? '–' : ''}</span><select aria-label="${esc(F(row[1]))}: status" onchange="sfxRoomSet('${room}','${row[0]}',this.value)">${opts.map(([v, t]) => `<option value="${v}"${v === s ? ' selected' : ''}>${F(t)}</option>`).join('')}</select><b aria-hidden="true">⌄</b></label>`;
+    const cur = (opts.find(o => o[0] === s) || opts[0])[1];
+    return `<label class="status${s ? ' is-' + s : ''}"><span class="dot" aria-hidden="true">${s === 'done' ? '✓' : s === 'na' ? '–' : ''}</span><span class="lab" aria-hidden="true">${F(cur)}</span><select aria-label="${esc(F(row[1]))}: status" onchange="sfxRoomSet('${room}','${row[0]}',this.value)">${opts.map(([v, t]) => `<option value="${v}"${v === s ? ' selected' : ''}>${F(t)}</option>`).join('')}</select><b aria-hidden="true">⌄</b></label>`;
   }
   function roomRows(room, rows) {
     return `<div class="rows checks">${rows.map(row => { const [key, t, line, ic, step] = row, s = roomStatus(room, row);
@@ -262,15 +283,27 @@
       return `<div class="chk${s ? ' is-' + s : ''}">${step ? `<button class="ct" onclick="${go}" aria-label="${esc(F(t))}: how to do it">${words}<b class="chev">›</b></button>` : `<div class="ct">${words}</div>`}`
         + `<div class="cf">${statusControl(room, row, s)}</div></div>`; }).join('')}</div>`;
   }
-  function roomPage(k) {
+  const standNow = () => (typeof safetyStageNow === 'function' && SF().group(safetyStageNow()) === 'pulling');
+  function compactRows(room, rows) {
+    return `<div class="rows checks compact">${rows.map(row => { const s = roomStatus(room, row);
+      return `<div class="chk${s ? ' is-' + s : ''}"><div class="ct"><span class="t"><b>${F(row[1])}</b></span>${statusControl(room, row, s)}</div></div>`; }).join('')}</div>`;
+  }
+  function roomPage(k, mode) {
     const r = ROOMS[k]; if (!r) return stagePage('rolling');
-    let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(r.eyebrow)}</div><h1>${F(r.h1)}</h1><div class="oa"><p>${F(r.lead)}</p><span class="hart">${icon(r.icon)}</span></div></section>`;
-    r.cards.forEach(c => {
+    const stand = mode === 'stand', i = ROOM_ORDER.indexOf(k), nk = ROOM_ORDER[i + 1];
+    const top = stand ? [r.standH, r.standP] : [r.h1, r.lead];
+    let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(stand ? 'Standing · ' + r.name : r.eyebrow)}</div><h1>${F(top[0])}</h1><div class="oa"><p>${F(top[1])}</p><span class="hart">${icon(r.icon)}</span></div></section>`;
+    if (stand) {
+      b += `<section class="card"><h2>${F('What’s new at this height.')}</h2>${r.standDevice ? r.standDevice() : ''}${roomRows(k, r.stand)}</section>`;
+      b += `<section class="card"><h2>${F('And a quick look back.')}</h2>${compactRows(k, rowsOf(k, 'crawl'))}</section>`;
+    } else r.cards.forEach(c => {
       if (c.gtk) { b += feature('gtk', A[c.gtk[0]](), 'GOOD TO KNOW', c.gtk[1], c.gtk[2]); return; }
       b += `<section class="card"><h2>${F(c.h)}</h2>${c.p ? `<p>${F(c.p)}</p>` : ''}${c.device ? c.device() : ''}${roomRows(k, c.rows)}</section>`;
     });
     b += note(F('Swallowed something? Call Poison Help, 1‑800‑222‑1222. Can’t breathe, won’t wake, or swallowed a battery or magnet? Call 911.'));
-    const nx = r.next; b += nextCard(nx[0], nx[1], nx[2], nx[3].startsWith('stage:') ? `openPage('safety-stage:${nx[3].slice(6)}')` : `openPage('chg:Safety:d:room:${nx[3]}')`);
+    if (stand) b += nk ? nextCard('Next · ' + ROOMS[nk].name, { stairs: 'Then, the stairs.', kitchen: 'Then, the kitchen.', bedrooms: 'Then, the bedrooms.', bathroom: 'Then, the bathroom.', outside: 'And then, outside.' }[nk], ROOMS[nk].standNext, `openPage('chg:Safety:d:room:${nk}@stand')`)
+      : nextCard('Your home checks', 'That’s the house, at {p} new height.', 'Revisit whenever {s} {find|finds} a new way up.', "openPage('safety-stage:pulling')");
+    else { const nx = r.next; b += nextCard(nx[0], nx[1], nx[2], nx[3].startsWith('stage:') ? `openPage('safety-stage:${nx[3].slice(6)}')` : `openPage('chg:Safety:d:room:${nx[3]}')`); }
     return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" data-sfx-room="${k}" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
   }
 
@@ -280,8 +313,8 @@
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {
     if (on()) {
-      let m = /^chg:Safety:d:room:(\w+)$/.exec(p);
-      if (m) return roomPage(m[1]);
+      let m = /^chg:Safety:d:room:(\w+)(@stand)?$/.exec(p);
+      if (m) return roomPage(m[1], m[2] ? 'stand' : 'crawl');
       // A step opened from a room: the same how-to page, but Done and Doesn't apply are that room's check.
       m = /^chg:Safety:d:step:(\w+)~(\w+)\.(\w+)$/.exec(p);
       if (m && ROOMS[m[2]]) {

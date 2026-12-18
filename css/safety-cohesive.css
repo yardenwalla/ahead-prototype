@@ -143,3 +143,11 @@
 #main .sfx .ct .chev{align-self:center;margin-left:4px}
 #main .sfx .cf{justify-content:flex-start;margin-top:2px}
 #main .sfx .artopen .oa{margin-top:-4px}
+#main .sfx .compact .chk{padding:6px 0}
+#main .sfx .compact .ct{align-items:center}
+#main .sfx .compact .t b{font-weight:650;font-size:14.5px}
+/* The chip shows the current status; the native picker sits invisibly on top, so the chip is only as wide as its words */
+#main .sfx .status .lab{white-space:nowrap}
+#main .sfx .status select{position:absolute!important;inset:0!important;opacity:0;width:100%!important;height:100%!important;margin:0!important;padding:0!important}
+#main .sfx p.whatif{border-top:1px solid var(--rule);padding:11px 0 6px;font-size:13.5px;line-height:1.42;color:var(--muted)}
+#main .sfx p.whatif b{color:var(--ink);font-weight:700}
