@@ -31,8 +31,8 @@
 #main .slx p.after{margin-top:10px}
 #main .slx .flink{display:block;font-weight:700;font-size:14.5px;color:#3d5a86;margin-top:8px}
 #main .slx .flink+.flink{margin-top:4px}
-#main .slx .feature{align-items:flex-start}
-#main .slx .feature .spot{margin-top:2px}
+#main .slx .feature{align-items:center}  /* Dec 18 (Yarden): side-note pictures centered, like every guide */
+#main .slx .feature .spot{margin-top:0}
 #main .slx .next{width:100%;margin-bottom:12px}
 #main .slx .next.static b{display:none}
 #main .slx p.foot{font-size:12.5px;text-align:center;color:#55605f;margin:4px 8px 18px;line-height:1.4}
@@ -117,3 +117,9 @@
 #main .slx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#3d5a86}
 #main .slx .sl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #main .slx .complete{text-align:center;margin:0 0 12px}
+/* Dec 17 consistency pass: the baby's name and age under "Sleep" match the other guides */
+#main .hub-page:has(.slx) .monthly-page-header p{font-size:14px;color:#3c4540}
+/* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
+#main .slx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
+#main .slx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
+#main .slx .fit{white-space:normal}

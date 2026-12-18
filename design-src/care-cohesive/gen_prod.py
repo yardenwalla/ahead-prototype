@@ -47,9 +47,11 @@ open(f'{REPO}/css/care-cohesive.css', 'w').write(
     '/* Ahead · Everyday care, Dec 16 (cohesive): Childcare\'s approved stylesheet, scoped to .ecx, in Everyday care blue */\n'
     + css + '\n' + '\n'.join(extra_rules)
     + "\n#main div.ecx.ecx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}"
+    + "\n#main .ecx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}"
+    + "\n#main .ecx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}"
     + "\n#main .ecx a[role=button]{cursor:pointer;text-decoration:none}"
     + "\n#main .ecx .seg a{cursor:pointer}"
     + "\n#main .ecx .tabs a{cursor:pointer;position:relative}"
-    + "\n#main .ecx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#255b70}"
+    + "\n#main .ecx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#17697a}"
     + "\n#main .ecx .ec-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n")
 print({k: len(v) for k, v in DATA.items()})

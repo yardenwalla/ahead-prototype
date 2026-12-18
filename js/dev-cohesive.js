@@ -60,8 +60,8 @@
   const STAGES = {
     2: {
       eyebrow: 'Newborn · under 2 months', title: 'Getting stronger, a little at a time.',
-      lead: 'That tiny head is a lot of work to lift. Every little try helps.',
-      photo: [D + 'play-chest-chat.jpg', '50% 30%', 'A dad lying back with his newborn on his chest, face to face'],
+      lead: 'That tiny head is a lot of work to lift. Every little try makes {o} stronger.',
+      photo: [D + 'play-chest-chat-v2.jpg', '50% 50%', 'A dad lying back with his newborn on his chest, face to face'],
       cards: [
         { h: 'A few minutes add up.', p: 'When {s’s} awake and you’re right there.',
           stats: [['To start', '3–5 min', '2–3 times a day'], ['By 7 weeks', '15–30 min', 'Over the whole day']],
@@ -139,7 +139,7 @@
         ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i],
         ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i]]],
       signs: ['And {s} has more to say.', 'Add a few new signs to the ones {s} {know|knows}.', [['eat', 'Eat'], ['water', 'Water'], ['help', 'Help']], 'More baby signs'],
-      next: ['from 12 months', 'On the move.', 'Walking, climbing and getting into everything.', true]
+      next: ['from 12 months', 'Those first wobbly steps.', 'Walking, climbing and getting into everything.', true]
     }
   };
   window.DEV_COHESIVE = STAGES;
@@ -165,6 +165,7 @@
     ['.symptoms strong', '.symptoms', 12], ['.symptoms small', '.symptoms', 12], ['.stat span', '.stats', 12],
     ['.bubble', '.prompts', 12], ['.link span', null, 12], ['.next p', null, 12], ['h3.sub', null, 13]];
   window.dvxFit = function () {
+    return; // Dec 17 (Yarden): no shrinking to fit. Titles keep one size and wrap when they need to.
     const root = document.querySelector('#main .dvx'); if (!root) return;
     FIT.forEach(([sel, grp, min]) => {
       const groups = new Map();
@@ -193,7 +194,7 @@
   const link = ([t, to], cls = '') => `<a class="link${cls}" role="button" tabindex="0" onclick="${go(to)}"><span class="fit">${F(t)}</span><b>›</b></a>`;
   function card(c) {
     if (c.tint) {
-      const fl = (c.flinks || (c.flink ? [c.flink] : [])).map(x => `<a class="flink" role="button" tabindex="0" onclick="${go(x[1])}">${F(x[0])} ›</a>`).join('');
+      const fl = (c.flinks || (c.flink ? [c.flink] : [])).map(x => link(x)).join(''); // Dec 17: divided rows, like Sleep and Childcare
       return `<section class="card ${c.tint} feature"><div class="spot">${A[c.spot](c.tint === 'peach' ? PEACH : null)}</div><div class="copy"><div class="eyebrow">${F(c.eyebrow).toUpperCase()}</div><h2>${F(c.h)}</h2><p>${F(c.p)}</p>${fl}</div></section>`;
     }
     let inner = `<h2>${F(c.h)}</h2>` + (c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;

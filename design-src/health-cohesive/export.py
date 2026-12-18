@@ -1,3 +1,5 @@
+import sys; sys.path.insert(0, __import__("os").path.join(__import__("os").path.dirname(__file__), ".."))
+from question_links import qlinks
 import re, json, os, shutil
 SITE='/home/claude/cohesive/site'; REPO='/home/claude/yardenwalla/ahead-prototype'
 PAGES={0:'week-1',1:'month-1',2:'month-2',4:'month-4',6:'month-6',9:'month-9',12:'month-12'}
@@ -47,7 +49,7 @@ for a,f in PAGES.items():
     nxt=re.search(r'<a class="next"[^>]*>(.*?)</a>',t,flags=re.S)
     cele=re.search(r'</a>\s*(<section class="card mint feature celebrate.*?</section>)',t,flags=re.S) or re.search(r'(<section class="card[^"]*celebrate.*?</section>)',t,flags=re.S)
     body=body.replace('src="img/','src="assets/health/cohesive/')
-    st={'body':pron(links(body))}
+    st={'body':qlinks(pron(links(body)))}
     if nxt: st['next']=pron(nxt.group(1))
     tail=t.split('<button class="complete"',1)[1].split('</button>',1)[1].split('</main>')[0]
     tail=re.sub(r'<a class="next".*?</a>','',tail,flags=re.S).strip()
@@ -77,5 +79,7 @@ for m in re.finditer(r'([^{}]+)\{([^{}]*)\}',css):
         if s=='*': parts.append('#main .hc,#main .hc *'); continue
         parts.append('#main .hc '+s)
     if parts: out.append(','.join(parts)+'{'+body+'}')
-open(f'{REPO}/css/health-cohesive.css','w').write('/* Ahead · Health, Dec 16 (cohesive): the approved mock styles, scoped to .hc */\n'+'\n'.join(out)+'\n')
+open(f'{REPO}/css/health-cohesive.css','w').write('/* Ahead · Health, Dec 16 (cohesive): the approved mock styles, scoped to .hc */\n'+'\n'.join(out)+'\n'
+  +'/* Dec 17 consistency pass: the same 16px page gutter as the other guides */\n#main div.hc.hc{width:auto;max-width:none;margin:0 -4px!important;padding:0 0 8px!important}\n'
+  +'#main .hc .feature .link{border-top-width:0;padding-top:0;margin-top:10px}\n#main .hc .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}\n')
 print('ok', len(json.dumps(data)))

@@ -1,8 +1,8 @@
 import json, re
 img = json.load(open('imgs.json'))
 L = json.load(open('hc_svgs.json'))
-INK = '#255b70'
-TINT = '#dcecf2'
+INK = '#17697a'
+TINT = '#e1eff2'
 
 def recolor(s):
     s = s.replace('#205c45', INK).replace('#6b561c', INK)
@@ -39,7 +39,7 @@ A['magnify'] = art('<circle cx="40" cy="36" r="20" fill="'+TINT+'"/><path d="M55
 A['comb'] = art('<path fill="#fff" d="M16 28h64a4 4 0 0 1 4 4v8H12v-8a4 4 0 0 1 4-4Z"/><path d="M18 40v18M26 40v18M34 40v18M42 40v18M50 40v18M58 40v18M66 40v18M74 40v18"/>', marks=False)
 A['bib'] = art('<path fill="#fff" d="M28 14q20 16 40 0l8 12c-5 6-7 13-7 21a21 21 0 0 1-42 0c0-8-2-15-7-21Z"/><path d="M36 24q12 9 24 0"/><path fill="'+TINT+'" d="M38 50h20v4a10 10 0 0 1-20 0Z"/>', marks=False)
 A['tube'] = art('<path fill="#fff" d="M14 32h50l10 6v10l-10 6H14Z"/><rect x="74" y="36" width="10" height="14" rx="2" fill="'+TINT+'"/><path d="M20 32v22M26 40h28M26 47h20"/>', marks=False)
-A['window'] = art('<rect x="18" y="14" width="56" height="56" rx="6" fill="#fff"/><circle cx="58" cy="30" r="8" fill="#f4dd8a"/><path d="M46 14v56M18 42h56"/>', marks=False)
+A['window'] = art('<rect x="18" y="14" width="56" height="56" rx="6" fill="#fff"/><circle cx="58" cy="30" r="8" fill="#fbe8a6"/><path d="M46 14v56M18 42h56"/>', marks=False)
 
 A['chat'] = recolor(L[10][0])
 A['yelloweye'] = recolor(L[4][0])
@@ -66,7 +66,7 @@ ROUTES.update({
  'Is his new poop normal?':'d:look:2:poop','Cleaning up after meals':'d:h:skin:3','Moving to the big tub':'d:p:bigtub',
  'How to brush his first teeth':'d:p:brush','Why is his poop so different?':'d:look:3:poop','Is a little diaper rash normal?':'d:rash:diaper',
  'Why is his skin so dry?':'d:rash:eczema','Is that normal?':'@look',
- 'You’re getting the hang of it.|next':'s:1','Is he teething already?|next':'s:2','He’s wearing his lunch.|next':'s:3','Hello, toddler.|next':'d:after1'})
+ 'You’re getting the hang of it.|next':'s:1','Could he be teething already?|next':'s:2','He’s wearing his lunch again.|next':'s:3','Hello, toddler.|next':'d:after1'})
 
 STAGES = [('newborn', 'Newborn', '2 weeks'), ('early', '1–3 months', '2 months'),
           ('wriggle', '4–5 months', '5 months'), ('older', '6–12 months', '9 months')]
@@ -78,9 +78,10 @@ def header(sid, age):
             f'<div class="seg"><a class="active" href="#{sid}">By age</a><a href="#how">Show me how</a></div>'
             f'<nav class="tabs">{tabs}</nav>')
 
-def hero(eb, h1, p, key, pos='50% 40%'):
-    return (f'<section class="hero"><div class="herocopy"><div class="eyebrow">{eb}</div><h1>{h1}</h1><p>{p}</p></div>'
-            f'<img class="heroimage" src="{img[key]}" style="object-position:{pos}" alt="">{SPARK}</section>')
+from hero_art import ART as HERO_ART  # Dec 18: a drawing beside the lead instead of a photo
+def hero(eb, h1, p, key, pos=None):
+    return (f'<section class="hero artopen"><div class="eyebrow">{eb}</div><h1>{h1}</h1>'
+            f'<div class="oa"><p>{p}</p>{HERO_ART[key]}</div>{SPARK}</section>')
 
 def go(t):
     r = ROUTES.get(t)
@@ -120,7 +121,7 @@ def prompts(qs):
         for i, (ic, q) in enumerate(qs)) + '</div>'
 
 def feature(icon, h2, p, l=None):
-    ll = f'<a class="flink" href="#"{go(l)}>{l} ›</a>' if l else ''
+    ll = link(l) if l else ''  # Dec 17: a divided row, like Sleep and Childcare
     return (f'<section class="card mint feature"><div class="spot">{A[icon]}</div><div class="copy">'
             f'<div class="eyebrow">GOOD TO KNOW</div><h2>{h2}</h2><p>{p}</p>{ll}</div></section>')
 
@@ -129,8 +130,8 @@ def nxt(sm, strong, p):
 
 P = {}
 P['newborn'] = (header('newborn', '2 weeks')
- + hero('NEWBORN', 'They really do just send you home with a baby.',
-        'Let’s get him clean, dry and cozy. You’ll be doing these little things a lot.', 'h_newborn', '50% 30%')
+ + hero('NEWBORN', 'So, you’re home with a baby.',
+        'Let’s get him clean, dry and cozy. You’ll do this a lot.', 'swaddle')
  + card('First up, a fresh diaper.',
         '<p>Set everything out before you lay him down.</p>'
         + photo('diaper', [('Wipes within reach', 'right:10px;top:10px'), ('A hand on him', 'left:10px;bottom:10px'),
@@ -154,7 +155,7 @@ P['newborn'] = (header('newborn', '2 weeks')
 
 P['early'] = (header('early', '2 months')
  + hero('1–3 MONTHS', 'You’re getting the hang of it.',
-        'Those little routines are getting familiar. But he’s still finding new ways to surprise you.', 'h_early', '50% 45%')
+        'The routines feel familiar now. But he’s still full of surprises.', 'duck')
  + card('Hello, little tub.',
         '<p>Once his belly button has healed, he’s ready for a bath in water.</p>'
         + photo('tub', [('Shallow, warm water', 'left:10px;top:10px'), ('A hand under his head', 'left:10px;bottom:10px')])
@@ -168,17 +169,17 @@ P['early'] = (header('early', '2 months')
  + card('Heading out together?',
         '<p>Keep him in the shade, with a hat and light long sleeves.</p>' + link('Sun protection by age'),
         corner='sun')
- + nxt('Next · 4–5 months', 'Is he teething already?', 'A very wet chin and a more wiggly little baby.'))
+ + nxt('Next · 4–5 months', 'Could he be teething already?', 'A very wet chin and a more wiggly little baby.'))
 
 P['wriggle'] = (header('wriggle', '5 months')
- + hero('4–5 MONTHS', 'Is he teething already?',
-        'Drool everywhere. Fingers in his mouth. Hard not to wonder when that first tooth is coming.', 'h_wriggle', '50% 40%')
+ + hero('4–5 MONTHS', 'Could he be teething already?',
+        'All that drool has you wondering about his first tooth.', 'teether')
  + card('Check his gums, not just the drool.',
         '<p>Drool and chewing start early. Sore, swollen gums are the better clue.</p>'
         + tiles([('teether2', 'Something cool', 'Chilled, not frozen.'),
                  ('gumrub2', 'A gum rub', 'With a clean finger.')])
         + '<p class="after"><b>Fever?</b> Don’t assume it’s teething.</p>'
-        + link('What helps with teething') + link('No teeth yet? Wipe his gums') + link('First tooth already? Start brushing'), corner='tooth')
+        + link('What helps with teething') + link('No teeth yet? Wipe his gums'))  # Dec 18: no corner drawing, the card has photos
  + feature('drop', 'And that wet little chin.', 'Pat drool away, don’t rub. A thin layer of petroleum jelly protects his skin.')
  + card('Then there’s all that rolling.',
         '<p>That first roll can catch you mid-change.</p>'
@@ -189,20 +190,17 @@ P['wriggle'] = (header('wriggle', '5 months')
         '<p>Things you might spot around now.</p>'
         + prompts([('bib', 'Is that rash from all the drool?'), ('jar', 'Why are his cheeks so dry?'),
                    ('diaper', 'Is his new poop normal?')]) + link('Is that normal?'), corner='chat')
- + nxt('Next · 6–12 months', 'He’s wearing his lunch.', 'A new kind of mess, and a few new routines.'))
+ + nxt('Next · 6–12 months', 'He’s wearing his lunch again.', 'A new kind of mess, and a few new routines.'))
 
 P['older'] = (header('older', '9 months')
- + hero('6–12 MONTHS', 'He’s wearing his lunch.',
-        'Food in his hair, under his chin, somehow in his socks. A bit more to clean up these days.', 'h_older', '50% 35%')
- + card('Start with a damp cloth.',
-        '<p>Wipe his hands, face and neck folds. Most meals don’t need a bath.</p>'
-        + link('Cleaning up after meals'), corner='cloth')
- + card('Some days call for a bath.',
-        '<p>Sitting steadily? Bath time can grow up, too.</p>'
+ + hero('6–12 MONTHS', 'He’s wearing his lunch again.',
+        'In his hair, under his chin, and somehow even in his socks.', 'bib')
+ + card('Most meals need a cloth, not a bath.',
+        '<p>Wipe his hands, face and neck folds. When a bath is due, he’s ready for a bigger tub.</p>'
         + tiles([('uprighttub', 'Little tub, sitting up', 'Using its sitting side.'),
                  ('bigtub', 'Then, the big tub', 'Shallow, no bath seat.')])
         + '<p class="after"><b>Never leave him alone in water.</b></p>'
-        + link('Moving to the big tub'))
+        + link('Cleaning up after meals') + link('Moving to the big tub'))
  + card('Then, one new thing before bed.',
         '<p>Brush that first tooth morning and night.</p>'
         + photo('paste', [('A rice-grain smear', 'left:44%;top:14%')])
@@ -220,26 +218,26 @@ P['older'] = (header('older', '9 months')
 
 # Childcare's approved stylesheet, recoloured to Everyday care blue
 css = open('/home/claude/proto/css/childcare-cohesive.css').read().replace('.ccx', '.ecx')
-COL = {'#6b561c': INK, '#6e5a1f': '#275e73', '#7a6526': '#31687d', '#f6ecc6': '#dfeef3', '#f6ebc4': '#dcecf2',
-       '#f7eecd': '#e2eff4', '#efe0a8': '#cde3eb', '#57502f': '#4a5960', '#e3d3a0': '#c9dde5', '#fffaf0': '#fbfdfe',
+COL = {'#6b561c': INK, '#6e5a1f': '#1a6d7e', '#7a6526': '#24798a', '#f6ecc6': '#e6f3f5', '#f6ebc4': '#e1eff2',
+       '#f7eecd': '#e2eff4', '#efe0a8': '#cde3eb', '#57502f': '#3f5d64', '#e3d3a0': '#c9dde5', '#fffaf0': '#fbfdfe',
        '#57471a': '#24576b', '#b8a774': '#8fb2bf', '#efe2b0': '#d6e8ee', '#9a8650': '#5d8797', '#cdb977': '#9fc0cc',
-       '#a8935a': '#6e97a6', '#8a7a4a': '#557985', '#f9eee1': '#eef6f8', '#5d5a50': '#55605f', '#eadcae': '#cfe0e6'}
+       '#a8935a': '#5fb2c2', '#8a7a4a': '#557985', '#f9eee1': '#eef6f8', '#5d5a50': '#55605f', '#eadcae': '#cfe0e6'}
 for a, b in COL.items():
     css = css.replace(a, b)
 EXTRA = """
 body{margin:0;background:#eae7e2;font-family:Figtree,Inter,Arial,sans-serif;color:#191c20;-webkit-font-smoothing:antialiased}
 .board{display:grid;grid-template-columns:repeat(4,390px);gap:24px;justify-content:center;padding:18px;align-items:start}
-.boardlabel{font:750 20px Inter;color:#255b70;margin:0 0 9px 4px;letter-spacing:-.4px}
+.boardlabel{font:750 20px Inter;color:#17697a;margin:0 0 9px 4px;letter-spacing:-.4px}
 #main{background:#f8f5ef;padding:12px 20px 22px}
 #main .ecx .eyebrow{font-size:12px;font-weight:700}
 #main .ecx .hero .eyebrow{font-size:12px}
 #main .ecx a{color:inherit;text-decoration:none}
 #main .ecx .brand{padding:0 4px;margin-bottom:4px}
 #main .ecx .head{margin:6px 0 12px}
-#main .ecx .seg a.active{background:#275e73;color:#fff;border-radius:22px}
-#main .ecx .seg a{color:#275e73}
+#main .ecx .seg a.active{background:#1a6d7e;color:#fff;border-radius:22px}
+#main .ecx .seg a{color:#1a6d7e}
 #main .ecx .tabs a{font-size:12.5px}
-#main .ecx .link{color:#275e73}
+#main .ecx .link{color:#1a6d7e}
 #main .ecx p.after{margin-top:10px}
 #main .ecx .photo{margin-bottom:0}
 #main .ecx .photo img{aspect-ratio:16/10}
@@ -249,13 +247,13 @@ body{margin:0;background:#eae7e2;font-family:Figtree,Inter,Arial,sans-serif;colo
 #main .ecx .tiles .ph{background:#dfe3e2;display:grid;place-items:center;font-size:12px;color:#6a706e}
 #main .ecx .rows{margin-top:6px;clear:both}
 #main .ecx .rows .r small em{font-style:normal;font-weight:700;color:#191c20}
-#main .ecx .c0{background:#dcecf2}
+#main .ecx .c0{background:#e1eff2}
 #main .ecx .qicon svg{width:36px;height:31px}
 #main .ecx .rows .ic svg{width:32px;height:30px}
-#main .ecx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#275e73}
+#main .ecx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#1a6d7e}
 #main .ecx .celebrate{margin-bottom:12px}
 #main .ecx .celebrate p{margin-top:3px}
-#main .ecx .feature .copy p{font-size:13.5px}
+#main .ecx .feature .copy p{font-size:14px}
 """
 board = ''.join(f'<article id="{sid}"><div class="boardlabel">{lab}</div><div id="main"><div class="ecx">{P[sid]}</div></div></article>'
                 for sid, lab, _ in STAGES)

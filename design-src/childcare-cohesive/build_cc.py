@@ -58,7 +58,7 @@ EXTRA = '''
 .update{background:#fffaf0;border:1px solid #eadcae;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
 .update .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.6px;color:#7a6526}.update h3{font:800 15px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
 .alertc{background:#fbede7;border:1px solid #f0cdbf}.alertc h2{color:#8a3a27}.alertc .link{border-top-color:#efcfc3;color:#8a3a27}.alertc .link b{color:#8a3a27}
-.xrow{display:flex;align-items:center;gap:12px;padding:12px 4px 14px}.xrow svg{width:40px;height:34px;flex:none}.xrow span{flex:1}.xrow b{display:block;font:750 14.5px Inter,sans-serif}.xrow small{font-size:12.5px;color:#5d5a50}
+section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:0 12px;align-items:center;position:relative}.artopen>.eyebrow,.artopen>h1,.artopen .oa p{grid-column:1;padding-right:0}.artopen>.eyebrow{margin-bottom:4px}.artopen .oa{display:contents}.artopen .oa p{margin:0;align-self:start}.artopen .sd-art{position:static;transform:none;grid-column:2;grid-row:1 / span 3;width:112px;height:112px;margin:0 -6px 0 0;align-self:center;overflow:visible}.artopen>svg.spark{display:none}
 .twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.twin div{background:#f6ecc6;border-radius:12px;padding:10px 12px}.twin b{display:block;font:750 13.5px Inter,sans-serif}.twin small{font-size:12.5px;color:#5d5a50}
 
 .qlab{font:800 10.5px Inter,sans-serif;letter-spacing:.5px;color:#7a6526;margin:12px 0 2px}
@@ -77,7 +77,7 @@ ul.elist{list-style:none;padding:0;margin:10px 0 2px}ul.elist li{position:relati
 ul.elist li:before{content:'';position:absolute;left:3px;top:13px;width:6px;height:6px;border-radius:50%;background:#a8935a}
 p.safe{margin-top:10px;font-size:13.5px;color:#6b561c}
 
-.artopen{gap:0}.artopen .eyebrow{margin-bottom:6px}.artopen .oa{display:flex;align-items:center;gap:6px;margin-top:-2px}.artopen .oa p{flex:1}.artopen .sd-art{width:104px;height:104px;flex:none;margin:-10px -8px -12px 0}
+.artopen{gap:0}.artopen .eyebrow{margin-bottom:6px}.artopen .oa{display:flex;align-items:center;gap:8px;margin-top:0}.artopen .oa p{flex:1}.artopen .sd-art{width:84px;height:84px;flex:none;margin:-22px -10px -22px 0}
 .say{background:#fffaf6;border-radius:12px;padding:10px 12px;margin:12px 0 0}.say .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.5px;color:#9a5a3c;margin-bottom:3px}.say p{font-size:14px;color:#2b2a24;font-style:italic}
 .card.peach.feature:has(.say){flex-wrap:wrap}.card.peach.feature .say{flex-basis:100%}
 .sched{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid #efe4c2}
@@ -98,7 +98,8 @@ def card(h, p, inner='', corner=None, cls=''):
     return f'<section class="card {cls}"><h2>{h}</h2>{c}{pp}{inner}</section>'
 def feature(label, h, p, art, inner=''):
     lab = f'<div class="eyebrow">{label}</div>' if label else ''
-    return f'<section class="card mint feature"><div class="spot">{ART[art]}</div><div class="copy">{lab}<h2>{h}</h2><p>{p}</p>{inner}</div></section>'
+    tint = 'peach' if label == 'A LITTLE HEADS UP' else 'mint'  # Dec 17: heads up is always peach
+    return f'<section class="card {tint} feature"><div class="spot">{ART[art]}</div><div class="copy">{lab}<h2>{h}</h2><p>{p}</p>{inner}</div></section>'
 def bubbles(items): return ns['bubbles'](items)
 def rows(items):
     return '<div class="rows">' + ''.join(f'<div class="r"><span class="ic" style="background:{TINTS[i % 3]}">{ART[a]}</span><span class="t"><b>{t}</b><small>{s}</small></span><b class="chev">›</b></div>' for i, (a, t, s) in enumerate(items)) + '</div>'
@@ -122,17 +123,21 @@ def hero(k, h, p, img=None, pos='50% 50%'):
             f'<svg class="spark" viewBox="0 0 30 30" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"><path d="M5 12 8 3M13 15l8-7m-3 16 9-2"/></svg></section>')
 def ttl(k, h, p): return f'<section class="ttl"><div class="eyebrow">{k}</div><h1>{h}</h1><p>{p}</p></section>'
 
+# Dec 17: Find care's drawing (a little house, and a magnifier with a heart), in the same style as DRAW below
+FIND_ART = '<svg class="sd-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><filter id="b9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#b9)" opacity=".95"><circle cx="96" cy="110" r="60" fill="#f1dc9a"/><circle cx="128" cy="84" r="40" fill="#f6e7b6"/><circle cx="72" cy="134" r="36" fill="#ecd48a"/></g><g fill="none" stroke="#6b561c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 108l36-30 36 30" fill="#fffaf6"/><rect x="48" y="106" width="56" height="44" rx="4" fill="#fffaf6"/><path d="M70 150v-16a6 6 0 0 1 12 0v16"/><circle cx="128" cy="90" r="27" fill="#fffaf6"/><path d="M147 109l18 18"/><path d="M128 102c-8-5-12-9-12-14a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-4 9-12 14z" fill="#f8d8cc"/></g><g stroke="#6b561c" stroke-width="2.6" stroke-linecap="round"><path d="M38 56v12M32 62h12"/><path d="M162 150v10M157 155h10"/><path d="M152 38v8M148 42h8"/></g></svg>'
 P = {}
 # ---------- Stage 1 · Find care ----------
 P['find-care'] = (head(seg=0)
- + hero('FIND CARE', 'Who’s going to look after him?', 'It’s a big decision. Let’s figure out what might work for your family.')
- + card('Picture what his days could look like.', '', tiles([('card-center', 'Daycare center', 'Other babies, with&nbsp;teachers.'), ('card-home', 'Home daycare', 'A smaller group, in someone’s home.'),
+ + (f'<section class="hero cc artopen"><div class="eyebrow">FIND CARE</div><h1>Who’s going to look after him?</h1>'
+   f'<div class="oa"><p>Let’s figure out what might work for your family.</p>{FIND_ART}</div>'
+   f'<svg class="spark" viewBox="0 0 30 30" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"><path d="M5 12 8 3M13 15l8-7m-3 16 9-2"/></svg></section>')  # Dec 17: every top card has a picture
+ + card('Picture what his days could look like.', '', tiles([('card-center', 'Daycare center', 'Other babies, with teachers.'), ('card-home', 'Home daycare', 'A smaller group, in someone’s home.'),
         ('card-nanny', 'Nanny', 'Care at home, one-on-one or shared.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure which fits? Take the quick quiz'))
  + card('Now think about your days, too.', 'Your hours, budget and backup options can narrow it down.',
         bubbles([('clock', 'Will it work with my hours?'), ('coin', 'Can we afford it?'), ('heart', 'What if he gets sick?')]) + link('Compare your options') + link('Ways to help pay for care'), 'heartchat')
- + feature('A LITTLE HEADS UP', 'Still deciding? Start looking&nbsp;anyway.', 'Infant spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
+ + feature('A LITTLE HEADS UP', 'Still deciding? Start looking anyway.', 'Infant spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
  + card('Starting to find some favorites?', 'After a few visits, it’s surprisingly hard to remember who said what.', link('Your shortlist'), 'chat')
- + f'<div class="xrow">{ART["heart"]}<span><b>Just need an extra pair of hands?</b><small>Babysitters, night nannies and other help</small></span><b class="chev">›</b></div>'
+ + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Just need an extra pair of hands?</b><small>Babysitters, night nannies and other help</small></span><b class="chev">›</b></div></section>'
  + '<button class="complete">We’ve chosen care</button>' + nxt('once you’ve chosen care', 'His first day is coming.', 'A little practice before the big goodbye.'))
 # ---------- Stage 2 · Get ready ----------
 P['get-ready'] = (head(seg=1)
@@ -148,7 +153,7 @@ P['get-ready'] = (head(seg=1)
 upd = ('<div class="update"><div class="eyebrow">AN EXAMPLE UPDATE</div><h3>Today with Theo</h3>'
        + rows([('heart', 'Settled after a cuddle', 'Then happily played on the mat'), ('bottle', 'Drank his milk', 'Two bottles, fed comfortably'), ('moon', 'Two naps', 'One a little shorter than usual')]).replace('<b class="chev">›</b>', '') + '</div>')
 P['settle-in'] = (head(seg=2)
- + hero('SETTLE IN', 'How’s he doing without you?', 'It’s probably on your mind a lot in those first few&nbsp;days.', 'stage2', '50% 30%')
+ + hero('SETTLE IN', 'How’s he doing without you?', 'It’s probably on your mind a lot in those first few days.', 'stage2', '50% 30%')
  + card('Tears don’t tell the whole story.', 'He might cry when you leave, then settle with a cuddle. Ask what happens next.', upd + '<p>How he’s comforted and fed through the day matters more than the goodbye.</p>')
  + card('And if something feels off…', 'A short nap is one thing. If a worry keeps coming up, talk to them early.', link('What’s worth speaking up about'), 'heartchat')
  + card('Safety concerns can’t wait.', 'Unsafe sleep, an unexplained injury or suspected harm? Keep him out of that care and get help. Call 911 in an emergency.', link('When to act right away'), None, 'alertc')
@@ -200,75 +205,75 @@ def sched(rows):
 
 EXPLORE = '<div class="explore">Explore other care options ›</div>'
 P['daycare-center'] = (head()
- + opening2('DAYCARE CENTER', 'A little world of his own.', 'Familiar teachers, little friends and stories to hear about&nbsp;later.', 'center')
- + card('First, you’ll need a spot.', 'Start earlier than you think. In some areas, waitlists run for&nbsp;months.', link('When and where to start looking'), 'calendar')
+ + opening2('DAYCARE CENTER', 'A whole little world of his own.', 'Familiar teachers, little friends and stories to hear about later.', 'center')
+ + card('First, you’ll need a spot.', 'Start earlier than you think. In some areas, waitlists run for months.', link('When and where to start looking'), 'calendar')
  + card('Look beyond the cute little cubbies.', 'On the tour, watch the teachers too.', photo('room-center', [('Bare cribs', 4, 8), ('Small group', 64, 46), ('Down on the floor with them', 16, 82)])
-        + para('Do they notice the little things? A sleepy baby, a hungry one, one who wants a&nbsp;cuddle?'))
- + card('But with all those other babies…', 'It’s natural to wonder how he’ll get the attention he&nbsp;needs.', ask([('people', 'How many babies does each teacher watch?'), ('heart', 'Will he have the same teachers?'), ('moon', 'What if he’s tired before nap time?')]) + link('Tour questions &amp; what to listen for'))
- + headsup('Little friends, lots of germs.', 'Expect more colds at first. Have a plan for the days he stays&nbsp;home.', 'therm')
+        + para('Do they notice the little things? A sleepy baby, a hungry one, one who wants a cuddle?'))
+ + card('But with all those other babies…', 'It’s natural to wonder how he’ll get the attention he needs.', ask([('people', 'How many babies does each teacher watch?'), ('heart', 'Will he have the same teachers?'), ('moon', 'What if he’s tired before nap time?')]) + link('Tour questions &amp; what to listen for'))
+ + headsup('Little friends, lots of germs.', 'Expect more colds at first. Have a plan for the days he stays home.', 'therm')
  + card('Got a good feeling about a place?', 'Now check what you couldn’t see on the tour.', elist(['Licensing &amp; inspection history', 'Staff checks, infant CPR &amp; safety', 'Fees, hours &amp; days off']) + link('Before you sign'))
  + action() + nxt2('Next · another option', 'A little home away from home.', 'Smaller groups and one familiar grown-up.')
  + EXPLORE)
 
 P['nanny'] = (head()
- + opening2('NANNY', 'Could this be his person?', 'Someone who’ll learn his sleepy face and all his little&nbsp;ways.', 'nanny')
- + card('Start with a little matchmaking.', 'Before you get attached, make sure the everyday stuff lines&nbsp;up.', elist(['Hours and days', 'Pay', 'Experience with babies', 'Start date']) + link('Where to find a nanny'))
+ + opening2('NANNY', 'Could this be his special person?', 'Someone who’ll learn his sleepy face and little ways.', 'nanny')
+ + card('Start with a little matchmaking.', 'Before you get attached, make sure the everyday stuff lines up.', elist(['Hours and days', 'Pay', 'Experience with babies', 'Start date']) + link('Where to find a nanny'))
  + card('The interview is for him, too.', 'Have him there when you meet.', photo('room-nanny', [('Down at his level', 4, 8), ('Face to face', 56, 56), ('You nearby', 64, 10)])
-        + para('Do they give him time to warm up, and notice his little&nbsp;cues?'))
- + card('Imagine you’re not in the room.', 'Ask what they’d actually do, not just about&nbsp;experience.', ask([('bottle', 'He keeps pushing his bottle away.'), ('moon', 'He won’t go down for his nap.'), ('heart', 'He’s been crying for a while.')])
-        + SAFE('Listen for: on his back in an empty crib, and a calm break, never&nbsp;shaking.') + link('Interview questions &amp; good answers'))
- + card('Before you say yes…', 'Less exciting, but it makes for a happier relationship&nbsp;later.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement, pay &amp; taxes']) + link('Hiring &amp; paying a nanny'))
- + gtk('Then, try an ordinary morning&nbsp;together.', 'A paid trial can tell you things an interview&nbsp;can’t.')
- + headsup('Who’s on when they’re off?', 'Nannies get sick and take vacations, too. Have a backup&nbsp;plan.', 'calendar')
- + action() + nxt2('Love the idea, not the price tag?', 'One nanny, two little sidekicks.', 'Nannies usually cost the most. Sharing one can bring the cost&nbsp;down.')
+        + para('Do they give him time to warm up, and notice his little cues?'))
+ + card('Imagine you’re not in the room.', 'Ask what they’d actually do, not just about experience.', ask([('bottle', 'He keeps pushing his bottle away.'), ('moon', 'He won’t go down for his nap.'), ('heart', 'He’s been crying for a while.')])
+        + SAFE('Listen for: on his back in an empty crib, and a calm break, never shaking.') + link('Interview questions &amp; good answers'))
+ + card('Before you say yes…', 'Less exciting, but it makes for a happier relationship later.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement, pay &amp; taxes']) + link('Hiring &amp; paying a nanny'))
+ + gtk('Then, try an ordinary morning together.', 'A paid trial can tell you things an interview can’t.')
+ + headsup('Who’s on when they’re off?', 'Nannies get sick and take vacations, too. Have a backup plan.', 'calendar')
+ + action() + nxt2('Love the idea, not the price tag?', 'One nanny and two little sidekicks.', 'Nannies usually cost the most. Sharing one can bring the cost down.')
  + EXPLORE)
 
 P['home-daycare'] = (head()
- + opening2('HOME DAYCARE', 'A little home away from home.', 'A smaller group, often of mixed ages, with one familiar&nbsp;grown-up.', 'home')
- + card('First, find the good ones.', 'Good spots often fill by word of mouth. Start earlier than you&nbsp;think.', link('Check licensing &amp; inspections'), 'phone2')
+ + opening2('HOME DAYCARE', 'A little home away from home.', 'A smaller, mixed-age group with one familiar grown-up.', 'home')
+ + card('First, find the good ones.', 'Good spots often fill by word of mouth. Start earlier than you think.', link('Check licensing &amp; inspections'), 'phone2')
  + card('See it through his eyes.', 'On the visit, picture his whole day.', photo('room-home', [('A crib for naps', 44, 6), ('Mixed ages', 3, 46), ('One grown-up', 62, 82)])
-        + para('How are babies kept safe around older kids, pets and&nbsp;stairs?'))
- + card('But it’s someone’s home…', 'It’s natural to wonder what his day would really look&nbsp;like.', ask([('people', 'Who else will be here?'), ('moon', 'Where will he nap?'), ('calendar', 'What happens if you’re sick?')]) + link('Questions &amp; what to listen for'))
- + headsup('Ask who fills in.', 'With one caregiver, a sick day can mean no care at&nbsp;all.', 'calendar')
+        + para('How are babies kept safe around older kids, pets and stairs?'))
+ + card('But it’s someone’s home…', 'It’s natural to wonder what his day would really look like.', ask([('people', 'Who else will be here?'), ('moon', 'Where will he nap?'), ('calendar', 'What happens if you’re sick?')]) + link('Questions &amp; what to listen for'))
+ + headsup('Ask who fills in.', 'With one caregiver, a sick day can mean no care at all.', 'calendar')
  + card('Got a good feeling about a home?', 'Now check what you couldn’t see on the visit.', elist(['Checks for every adult in the home', 'Infant CPR &amp; safety', 'Fees, hours &amp; written policies']) + link('Your home daycare checklist'))
  + action()
  + EXPLORE)
 
 P['family-care'] = (head()
- + opening2('FAMILY CARE', 'They already love him.', 'Now to figure out what caring for him looks like,&nbsp;together.', 'family')
- + card('Start with the easy stuff.', 'Before day one, agree on hours, money and check-ins. Either of you can speak&nbsp;up.')
- + card('A few things to get on the same page&nbsp;about.', '', ftiles([
+ + opening2('FAMILY CARE', 'They already love him so much.', 'Now to figure out together what caring for him looks like.', 'family')
+ + card('Start with the easy stuff.', 'Before day one, agree on hours, money and check-ins. Either of you can speak up.')
+ + card('A few things to get on the same page about.', '', ftiles([
         ('Sleep', 'On his back, in an empty crib.'), ('Car rides', 'Rear-facing, buckled in snugly.'),
-        ('Feeds &amp; crying', 'Follow his cues. Take a safe break. Never&nbsp;shake.'), ('Emergencies', 'Infant CPR, allergies and who to&nbsp;call.')]) + link('Talk through safety and routines'))
- + f'<section class="card peach feature"><div class="spot">{ART["heartchat"]}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>“But that’s how we did it with&nbsp;you!”</h2><p>You might hear this one. A lot has changed since we were&nbsp;babies.</p></div>'
+        ('Feeds &amp; crying', 'Follow his cues. Take a safe break. Never shake.'), ('Emergencies', 'Infant CPR, allergies and who to call.')]) + link('Talk through safety and routines'))
+ + f'<section class="card peach feature"><div class="spot">{ART["heartchat"]}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>“But that’s how we did it with you!”</h2><p>You might hear this one. A lot has changed since we were babies.</p></div>'
    + say('“I know! It’s amazing how much the advice has changed. Let me show you what we’re doing with him now.”') + '</section>'
- + card('It can feel awkward to bring up…', 'A few gentle ways to start the&nbsp;conversation.', ask([('moon', 'Can I show you our nap routine?'), ('heart', 'What would make this easier?'), ('calendar', 'How should we handle sick days?')]) + link('Ways to talk it through'))
- + gtk('Try a little time together&nbsp;first.', 'A practice visit helps everyone get&nbsp;comfortable.')
+ + card('It can feel awkward to bring up…', 'A few gentle ways to start the conversation.', ask([('moon', 'Can I show you our nap routine?'), ('heart', 'What would make this easier?'), ('calendar', 'How should we handle sick days?')]) + link('Ways to talk it through'))
+ + gtk('Try a little time together first.', 'A practice visit helps everyone get comfortable.')
  + card('Before the first day…', 'A few things to have in place.', elist(['His care card, with feeds and naps', 'Infant CPR', 'A car seat that fits their car']) + link('Make his care card'))
  + EXPLORE)
 
 P['babysitter'] = (head()
- + opening2('BABYSITTER', 'Remember date night?', 'Or dinner with friends, or time alone. It’s nice to have that&nbsp;again.', 'sitter')
- + card('Start with a quick chat.', 'Book a week or two ahead. Ask about babies, rates and infant&nbsp;CPR.', link('Where to find a sitter'), 'phone2')
+ + opening2('BABYSITTER', 'Remember date night? It’s back.', 'Or dinner with friends, or time alone. Nice to have that again.', 'sitter')
+ + card('Start with a quick chat.', 'Book a week or two ahead. Ask about babies, rates and infant CPR.', link('Where to find a sitter'), 'phone2')
  + card('Meet before you leave.', 'Let him warm up to them with you nearby.', photo('help-helper', [('Meet and play', 6, 70), ('You nearby', 60, 12)])
         + para('Show them how he sleeps, eats and settles.'))
  + card('Imagine you’re out for the night.', 'Ask what they’d actually do.', ask([('heart', 'He’s been crying for a while.'), ('moon', 'He wakes up and won’t settle.'), ('therm', 'He feels warm.')])
-        + SAFE('Listen for: a calm break, never shaking, and 911 first in an&nbsp;emergency.') + link('Babysitter questions &amp; good answers'))
- + card('Before you head out…', 'Give your sitter a little cheat sheet on all things&nbsp;Theo.', SAFE('Include safe sleep: on his back, in a bare crib, every&nbsp;time.') + link('Make his care card'), 'idcard')
- + f'<section class="card gtk feature"><div class="spot">{ART["heart"]}</div><div class="copy"><h2>And go enjoy yourself.</h2><p>Keep the first outing short. No need to check your phone all&nbsp;night.</p></div></section>'
+        + SAFE('Listen for: a calm break, never shaking, and 911 first in an emergency.') + link('Babysitter questions &amp; good answers'))
+ + card('Before you head out…', 'Give your sitter a little cheat sheet on all things Theo.', SAFE('Include safe sleep: on his back, in a bare crib, every time.') + link('Make his care card'), 'idcard')
+ + f'<section class="card gtk feature"><div class="spot">{ART["heart"]}</div><div class="copy"><h2>And go enjoy yourself.</h2><p>Keep the first outing short. No need to check your phone all night.</p></div></section>'
  + action('Save this sitter to your shortlist')
  + EXPLORE)
 
 P['nanny-share'] = (head()
- + opening2('NANNY SHARE', 'One nanny, two little sidekicks.', 'Close to one-on-one care, with the cost shared by two&nbsp;families.', 'share')
+ + opening2('NANNY SHARE', 'One nanny and two little sidekicks.', 'Close to one-on-one care, with the cost split two ways.', 'share')
  + card('Two babies, two little body clocks.', 'An example morning together.', sched([
         ('7:30', 'Drop-off', 'o', 'Drop-off', 'o'), ('8:00', 'Playtime', 'p', 'Bottle', 'f'), ('9:00', 'Nap', 'n', 'Playtime', 'p'),
         ('10:00', 'Nap', 'n', 'Nap', 'n'), ('11:00', 'Bottle', 'f', 'Nap', 'n'), ('11:30', 'Walk together', 'w', 'Walk together', 'w')])
-        + para('Their routines won’t always line up. Look for a nanny who’s happy juggling two different&nbsp;babies.'))
- + card('Then, find a family.', 'Ask local parent groups. A baby close in age and nearby homes&nbsp;help.', link('Where to find a share family'), 'heartchat')
+        + para('Their routines won’t always line up. Look for a nanny who’s happy juggling two different babies.'))
+ + card('Then, find a family.', 'Ask local parent groups. A baby close in age and nearby homes help.', link('Where to find a share family'), 'heartchat')
  + card('Talk through the what-ifs.', 'Before you hire, and again as schedules change.', ask([('people', 'Whose home will we use?'), ('heart', 'What if one baby is sick?'), ('calendar', 'What if a family leaves?')]) + link('Share questions &amp; good answers'))
- + headsup('Put it all in writing.', 'Duties, pay, leave and notice. Both families are&nbsp;employers.', 'idcard')
- + card('Then find your nanny together.', 'Check references and background first, then try a paid&nbsp;trial.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement for both families']) + link('Hiring &amp; paying a nanny'))
+ + headsup('Put it all in writing.', 'Duties, pay, leave and notice. Both families are employers.', 'idcard')
+ + card('Then find your nanny together.', 'Check references and background first, then try a paid trial.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement for both families']) + link('Hiring &amp; paying a nanny'))
  + action()
  + EXPLORE)
 
