@@ -14,10 +14,10 @@ ART={
              '<circle cx="124" cy="88" r="2.6" fill="'+INK+'"/><path d="M92 120q12 10 26 2"/>'
              '<path d="M56 160q10-8 20 0t20 0 20 0 20 0 20 0"/>','d'),
  # 4-5 months: a teething ring and a drop of drool
- 'teether': art('<circle cx="94" cy="112" r="32" fill="#fffaf6"/><circle cx="94" cy="112" r="14" fill="#d6eef3"/>'
-                '<path d="M142 66c7 11 11 17 11 23a11 11 0 0 1-22 0c0-6 4-12 11-23Z" fill="#d6eef3"/>','t'),
+ 'teether': art('<circle cx="94" cy="112" r="32" fill="#fffaf6"/><circle cx="94" cy="112" r="14" fill="#e1eff2"/>'
+                '<path d="M142 66c7 11 11 17 11 23a11 11 0 0 1-22 0c0-6 4-12 11-23Z" fill="#e1eff2"/>','t'),
  # 6-12 months: a bib with a few crumbs, and a little spoon
  'bib': art('<path d="M66 76q0-10 10-10h10a14 14 0 0 0 28 0h10q10 0 10 10v40q0 34-34 34t-34-34Z" fill="#fffaf6"/>'
             '<circle cx="88" cy="112" r="3" fill="#17697a" stroke="none"/><circle cx="106" cy="124" r="3" fill="#17697a" stroke="none"/><circle cx="94" cy="134" r="2.6" fill="#17697a" stroke="none"/>'
-            '<ellipse cx="150" cy="88" rx="8" ry="12" fill="#d6eef3"/><path d="M150 100v40"/>','b'),
+            '<ellipse cx="150" cy="88" rx="8" ry="12" fill="#e1eff2"/><path d="M150 100v40"/>','b'),
 }

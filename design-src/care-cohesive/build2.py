@@ -2,7 +2,7 @@ import json, re
 img = json.load(open('imgs.json'))
 L = json.load(open('hc_svgs.json'))
 INK = '#17697a'
-TINT = '#d6eef3'
+TINT = '#e1eff2'
 
 def recolor(s):
     s = s.replace('#205c45', INK).replace('#6b561c', INK)
@@ -218,7 +218,7 @@ P['older'] = (header('older', '9 months')
 
 # Childcare's approved stylesheet, recoloured to Everyday care blue
 css = open('/home/claude/proto/css/childcare-cohesive.css').read().replace('.ccx', '.ecx')
-COL = {'#6b561c': INK, '#6e5a1f': '#1a6d7e', '#7a6526': '#24798a', '#f6ecc6': '#d9f1f5', '#f6ebc4': '#d6eef3',
+COL = {'#6b561c': INK, '#6e5a1f': '#1a6d7e', '#7a6526': '#24798a', '#f6ecc6': '#e6f3f5', '#f6ebc4': '#e1eff2',
        '#f7eecd': '#e2eff4', '#efe0a8': '#cde3eb', '#57502f': '#3f5d64', '#e3d3a0': '#c9dde5', '#fffaf0': '#fbfdfe',
        '#57471a': '#24576b', '#b8a774': '#8fb2bf', '#efe2b0': '#d6e8ee', '#9a8650': '#5d8797', '#cdb977': '#9fc0cc',
        '#a8935a': '#5fb2c2', '#8a7a4a': '#557985', '#f9eee1': '#eef6f8', '#5d5a50': '#55605f', '#eadcae': '#cfe0e6'}
@@ -247,7 +247,7 @@ body{margin:0;background:#eae7e2;font-family:Figtree,Inter,Arial,sans-serif;colo
 #main .ecx .tiles .ph{background:#dfe3e2;display:grid;place-items:center;font-size:12px;color:#6a706e}
 #main .ecx .rows{margin-top:6px;clear:both}
 #main .ecx .rows .r small em{font-style:normal;font-weight:700;color:#191c20}
-#main .ecx .c0{background:#d6eef3}
+#main .ecx .c0{background:#e1eff2}
 #main .ecx .qicon svg{width:36px;height:31px}
 #main .ecx .rows .ic svg{width:32px;height:30px}
 #main .ecx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#1a6d7e}
