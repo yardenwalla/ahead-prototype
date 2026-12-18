@@ -12,11 +12,12 @@ const GUIDES = ['Feeding', 'Sleep', 'Health', 'Daily rhythm', 'Childcare', 'Safe
 for (let age = 0; age <= 12; age++) for (const cat of GUIDES) {
   const a = boot({ name: 'Ari', dob, feed: 'Both', pronouns: 'he' }, {}, {}, at(age));
   a.run(`openPage('topic:${cat}')`);
-  const cards = [...a.html().matchAll(/<button class="hub-next"[\s\S]*?<\/button>/g)].map(m => m[0])
+  // Dec 17: Safety's cohesive pages use the card kit's Next (class "next", the line under it in a <p>).
+  const cards = [...a.html().matchAll(/<button class="(?:hub-)?next"[\s\S]*?<\/button>/g)].map(m => m[0])
     .filter(c => !/This season/.test(c));
   for (const c of cards) {
     const top = plain((/<small>([\s\S]*?)<\/small>/.exec(c) || [])[1] || '');
-    const sub = plain((/<em class="hub-next-sub">([\s\S]*?)<\/em>/.exec(c) || [])[1] || '');
+    const sub = plain((/<em class="hub-next-sub">([\s\S]*?)<\/em>/.exec(c) || /<p>([\s\S]*?)<\/p>/.exec(c) || [])[1] || '');
     check(/^Next · /.test(top), `${cat} at ${age} months: Next starts "Next ·" (got "${top}")`);
     check(!/\b(weeks|months) (weeks|months)\b/.test(top), `${cat} at ${age} months: the when reads right (got "${top}")`);
     check(sub.length <= 60, `${cat} at ${age} months: the line under Next is 60 characters or fewer (${sub.length}: "${sub}")`);
