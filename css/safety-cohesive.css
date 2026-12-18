@@ -173,3 +173,6 @@
 /* The tabs replace the app's "All stages" chip on these pages */
 #main .sfx > .st-chip,#main .sfx .st-chip-abs{display:none!important}
 #main .sfx.st-has-chip{padding-top:0!important}
+#main .sfx .ic.sos{background:#fbe9e3}
+#main .sfx a.link{text-decoration:none}
+#main .sfx .urgent h2{color:#a2402c}
