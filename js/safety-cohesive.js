@@ -117,7 +117,7 @@
     reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [])
       + story('Time to free those little arms.', 'As soon as {s} {start|starts} trying to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Lay {o} down on {p} back. Rolling both ways? Then {s} can stay put.')
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Lay {o} on {p} back. Rolling both ways? Then {s} can stay put.')
       + storyC('{S} might need a bigger bed, too.', 'Many bassinets aren’t meant for babies who roll. Check yours.', A.crib(), ['bassinet', 'mattress'])
       + storyC('The floor is {p} new favorite spot.', 'It’s the safest place to practice. Just check what’s within rolling distance.', A.mat(), ['small', 'bags']),
     rolling: () => {
