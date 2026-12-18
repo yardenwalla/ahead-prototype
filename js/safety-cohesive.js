@@ -118,7 +118,7 @@
       + story('Time to free those little arms.', 'As soon as {s} {start|starts} trying to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Still put {o} on {p} back. Rolling both ways? {S} can stay there.')
-      + storyC('{S} might need a bigger bed, too.', '{S} may outgrow {p} bassinet soon. Check its limits.', A.crib(), ['bassinet', 'mattress'])
+      + storyC('{S} might need a bigger bed, too.', 'Bassinets run out sooner than you think. Check its limits.', A.crib(), ['bassinet', 'mattress'])
       + storyC('The floor is {p} new favorite spot.', 'It’s the safest place to practice. Just check what’s within rolling distance.', A.mat(), ['small', 'bags']),
     rolling: () => {
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
