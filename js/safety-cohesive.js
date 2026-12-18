@@ -52,9 +52,11 @@
 
   /* ---------- Stage pages: story cards whose rows are the checklist ---------- */
   // Row names fit one line on a 390px phone; each keeps its step page's key words.
-  const ROW = { cribspot: ['Keep cords from the crib'], changing: ['Set up the changing spot'], gear: ['Check swings and bouncers'],
+  const ROW = { cribspot: ['Keep cords from the crib', 'Blind and monitor cords reach further than you think'], changing: ['Set up the changing spot', 'Everything in reach, so you never step away'], gear: ['Check swings and bouncers', 'Great for a few free minutes, never for sleep'],
+    seat: [null, 'Rear-facing, and snug enough to pass the pinch test'], sleep: [null, 'A fitted sheet, and nothing else'],
+    small: [null, 'If it fits through a toilet-paper tube, it goes up high'], kitchen: [null, 'To {o}, a stove knob is just a toy that turns'],
     swaddle: ['Stop swaddling', 'At the first try to roll'], bassinet: ['Move to the crib', 'First try to roll, or its weight limit'], bags: ['Put visitors’ bags up high', 'They often hold medicines'],
-    mattress: ['Lower the crib mattress', 'One step, before {s} can sit up'], mattress2: ['Lower the mattress fully', 'Before {s} can pull up'], windows: ['Add window stops', '4 inches at most, and no cords'] };
+    mattress: ['Lower the crib mattress', 'One step, before {s} can sit up'], mattress2: ['Lower the mattress fully', 'Before {s} can pull up'], windows: ['Add window stops', 'A screen won’t stop a fall. A window stop will.'] };
   function tickRows(ids) {
     const sf = SF();
     return `<div class="rows">${ids.map(id => { const x = sf.STEP[id], s = sf.status(id);
@@ -75,40 +77,40 @@
       [m >= 12 ? 'Learn choking first aid for a child' : 'Learn infant choking first aid', "openPage('chg:Feeding:safe')"]); };
 
   const BODY = {
-    setup: () => hero('setup', 'First setup · From birth', 'Bringing {o} home safely.', 'Start where {s’ll} ride, sleep and get changed.')
-      + storyC('First, the ride home.', 'Rear-facing in the back seat, with the harness snug.', A.car(), ['seat'])
-      + story('And where will {s} sleep?', 'On {p} back, on a firm, flat, empty surface.',
-        pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Cozy, but not safe', 'Bumpers, pillows, toys', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Bare is best', 'Just a fitted sheet', 'ok']]), ['sleep', 'cribspot'])
-      + feature('gtk', A.alarm(), 'GOOD TO KNOW', 'Test your alarms, too.', 'A smoke alarm on every floor, and a carbon monoxide alarm near where you all sleep.')
-      + storyC('Then, the everyday spots.', 'Babies wriggle and roll sooner than you’d expect.', A.mat(), ['changing', 'gear'])
-      + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Babyproofing can start early.', 'Strapping furniture and blocking off water can happen any time.', ['Babyproof room by room', "openPage('safety-stage:rolling')"]),
-    reaching: () => hero('reaching', 'Rolling · 3–6 months', said('roll') ? 'Now {s’s} rolling.' : 'Rolling can start any day.', said('roll') ? 'A few changes keep the floor and the crib safe.' : 'It often comes without warning, so get ahead of it.')
-      + story('Time to free {p} arms.', 'Stop swaddling at the first try to roll.',
+    setup: () => hero('setup', 'First setup · From birth', 'Is everything ready for {o}?', 'Babyproofing can wait. Start with the few spots that matter now.')
+      + storyC('First, the ride home.', 'You’ll drive extra slowly anyway. A snug, rear-facing seat does the rest.', A.car(), ['seat'])
+      + story('And where will {s} sleep?', 'It looks bare, and that’s the point. On {p} back, every sleep.',
+        pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Pillows, bumpers and toys', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Looks bare', 'And that’s just right', 'ok']]), ['sleep', 'cribspot'])
+      + feature('gtk', A.alarm(), 'GOOD TO KNOW', 'Give your alarms a quick test.', 'You’ll want a smoke alarm on every floor, and a carbon monoxide alarm near where you all sleep.')
+      + storyC('And the spots you’ll use all day.', '{S’ll} wriggle sooner than you think, usually when you look away.', A.mat(), ['changing', 'gear'])
+      + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Nesting? Start on the house.', 'Strapping furniture and blocking off water can happen any time. No need to wait for crawling.', ['Babyproof room by room', "openPage('safety-stage:rolling')"]),
+    reaching: () => hero('reaching', 'Rolling · 3–6 months', said('roll') ? 'Now {s’s} rolling.' : 'Rolling can start any day.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'Usually the moment you turn around, too.')
+      + story('Time to free {p} arms.', 'At {p} first try to roll, the swaddle comes off, so {s} can push up.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Before any rolling', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From the first try to roll', '']]), ['swaddle', 'bassinet'])
-      + storyC('Give {o} room to roll.', 'The floor is in reach now, and everything goes in {p} mouth.', A.mat(), ['small', 'bags'])
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Changing a wriggler?', 'Keep one hand on {o} up high, or change {o} on a mat on the floor.')
-      + storyC('Before {s} {start|starts} sitting.', 'Lower the crib mattress so {s} can’t lean over the rail.', A.crib(), ['mattress']),
+      + storyC('Give {o} room to roll.', 'The floor is {p} gym now. Whatever {s} {find|finds} goes in {p} mouth.', A.mat(), ['small', 'bags'])
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Changing a wriggler?', 'One hand on {o}, always. Or skip the table and use a mat on the floor.')
+      + storyC('Before {s} {start|starts} sitting.', 'Sitting makes {o} taller in the crib. One step down keeps the rail safe.', A.crib(), ['mattress']),
     rolling: () => {
       const sf = SF();
       const tiles = ROOM_ORDER.map(k => { const r = ROOMS[k], [d, of] = roomCount(k);
         return `<button class="room" onclick="openPage('chg:Safety:d:room:${k}')"><span class="ric">${icon(r.icon)}</span><i class="rchev">›</i><b>${F(r.name)}</b><small>${F(r.line)}</small><em>${of ? `${d} of ${of} done` : F('Doesn’t apply')}</em></button>`; }).join('');
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
-      return hero('rolling', 'Crawling · 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'Time to babyproof.', 'Start now. It takes longer than you’d think.',
+      return hero('rolling', 'Crawling · 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'Let’s babyproof the house.', said('crawl') ? 'Every room just got more interesting. One at a time is plenty.' : 'Start before {s} {crawl|crawls}, one room at a time.',
         [['Open stairs', 63, 11, 'l', go('stairs')], ['Low cabinets', 8, 24, 'r', go('kitchen')], ['Outlet', 23, 41, 'l', go('living')]])
-        + `<section class="card"><h2>${F('Let’s go room by room.')}</h2><p>${F('Pick any room, in any order.')}</p><div class="rooms">${tiles}</div></section>`
+        + `<section class="card"><h2>${F('Let’s go room by room.')}</h2><p>${F('Start wherever {s} {spend|spends} the most time.')}</p><div class="rooms">${tiles}</div></section>`
         + feature('gtk', A.eyes(), 'GOOD TO KNOW', 'Get down to {p} level.', 'Crawl through each room. You’ll spot things you’ve walked past a hundred times.');
     },
-    pulling: () => hero('pulling', 'Pulling up · 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Get ahead of standing.', 'The sofa is a handhold now, and higher things are in reach.')
-      + story('Start with {p} crib.', 'Get it all the way down before {s} can pull up.',
+    pulling: () => hero('pulling', 'Pulling up · 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : '{S’s} about to get taller.', said('pullUp') ? 'The sofa’s a handhold now, and everything up high looks interesting.' : 'Soon the sofa becomes a handhold, and higher things come into reach.')
+      + story('Start with {p} crib.', 'Once {s} {stand|stands}, a high mattress is a step up. All the way down before then.',
         pair([[PH('mattress-after'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('mattress2-after'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
-      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Already babyproofed?', 'No need to start over. Revisit the rooms as {p} reach changes.', ['Your room checks', "openPage('safety-stage:rolling')"])
+      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Already babyproofed?', 'No need to start over. Just look again, a little higher.', ['Your room checks', "openPage('safety-stage:rolling')"])
       + story('Now look at standing height.', 'What could {s} grab, pull or climb? A screen keeps bugs out, not babies in.', '', ['windows'], link('Recheck furniture and TVs', "openPage('chg:Safety:d:room:living')"))
-      + storyC('Your coffee needs a new spot.', 'Move hot drinks back from edges, and turn pot handles in.', A.cup(), ['kitchen'])
+      + storyC('Your coffee needs a new spot.', 'Anything near an edge is fair game now. Push drinks back, and turn pot handles in.', A.cup(), ['kitchen'])
   };
   const NEXT = {
     setup: ['Next · from about 3 months', 'Rolling can start any day.', 'Time to free {p} arms and clear the floor.', 'reaching'],
     reaching: ['Next · from about 6 months', 'Start on the rest of the house.', 'Babyproofing takes longer than you’d think.', 'rolling'],
-    rolling: ['Next · from about 9 months', 'And then {s’ll} pull up.', 'Keep checking as {p} reach changes.', 'pulling']
+    rolling: ['Next · from about 9 months', 'And then {s’ll} pull up.', 'Then everything gets a little higher.', 'pulling']
   };
 
   function stagePage(selected) {
@@ -138,70 +140,70 @@
   // as a First setup step (his crib), so it uses that step's own status.
   const ROOMS = {
     living: { name: 'Living room', icon: 'sofa', line: 'Floors and furniture', eyebrow: 'Babyproofing · Living room',
-      h1: 'Start where {s} {play|plays}.', lead: 'Things you barely notice are suddenly {p} to explore.',
+      h1: 'Start where {s} {play|plays}.', lead: 'Lie on the rug for a minute. It’s a whole new room down there.',
       cards: [
-        { h: 'First, the floor.', device: () => photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]),
-          rows: [['small', 'Under the sofa', 'Coins, magnets and batteries. Check battery covers on remotes, too.', 'coin', 'small', 'Small things to look for'],
-            ['outlets', 'Outlets and cords', 'Covers {s} can’t pull out, and cords out of reach.', 'plug', 'outlets', 'Choosing outlet covers'],
-            ['heat', 'Fireplace and heaters', 'Block them off, and move sharp-edged tables out of {p} way.', 'thermo']] },
-        { h: 'Then, what {s} could pull on.', rows: [['anchor', 'Furniture and TVs', 'Strap them to the wall. Even heavy ones can tip.', 'dresser', 'anchor', 'How to anchor them'],
-            ['windows', 'Windows and blinds', 'Cordless blinds, and stops so windows open 4 inches at most.', 'window', 'windows', 'Securing windows']] }],
-      next: ['Next · Stairs & doorways', 'Where could {s} go next?', 'Check the stairs and doorways out of this room.', 'stairs'] },
+        { h: 'First, what’s on the floor.', device: () => photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]),
+          rows: [['small', 'Under the sofa', 'Coins and batteries love it under there. Check remote covers are screwed shut.', 'coin', 'small', 'Small things to look for'],
+            ['outlets', 'Outlets and cords', 'Right at {p} eye level. Covers {s} can’t pull out, and cords tucked away.', 'plug', 'outlets', 'Choosing outlet covers'],
+            ['heat', 'Fireplace and heaters', 'Warm and fascinating. Block them off, and move sharp-edged tables aside.', 'thermo']] },
+        { h: 'Then, anything {s} could pull on.', rows: [['anchor', 'Furniture and TVs', '{S’ll} use them to pull up. Strap them to the wall, even the heavy ones.', 'dresser', 'anchor', 'How to anchor them'],
+            ['windows', 'Windows and blinds', 'Cordless blinds, and stops so windows only open 4 inches.', 'window', 'windows', 'Securing windows']] }],
+      next: ['Next · Stairs & doorways', 'Where could {s} go next?', 'Probably straight for the stairs.', 'stairs'] },
     stairs: { name: 'Stairs & doorways', icon: 'stairs', line: 'Gates and doors', eyebrow: 'Babyproofing · Stairs & doorways',
-      h1: 'Where shouldn’t {s} go?', lead: 'Crawlers find the stairs sooner than you’d think.',
+      h1: 'Where shouldn’t {s} go?', lead: 'Crawlers find the stairs fast, usually before the gate arrives.',
       cards: [
-        { h: 'Gate both ends of the stairs.', device: () => pair([[PH('gates-ok'), 'A gate screwed into the wall at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gates-no'), 'A pressure gate wedged between walls', 'Pressure gate', 'Never at the top', 'no']], true),
-          rows: [['gtop', 'Top of the stairs', 'A gate that screws into the wall. A pressure gate can give way.', 'stairs', 'gates', 'Choosing a stair gate'],
-            ['gbottom', 'Bottom of the stairs', 'Either kind works, fitted the way its instructions say.', 'gate', 'gates', 'Choosing a stair gate']] },
-        { gtk: ['heart', 'Close it every time.', 'A gate only works when it’s latched. Remind older kids and visitors, too.'] },
-        { h: 'Then, the rooms to close off.', rows: [['doors', 'Laundry, garage and more', 'Knob covers or a gate on rooms {s} shouldn’t go in alone.', 'lock', 'storage', 'Closing off rooms'],
-            ['rails', 'Railings and landings', 'Block gaps {s} could slip through, and keep furniture away from the edge.', 'shield']] }],
-      next: ['Next · Kitchen', 'Now, the kitchen.', 'Start with the things {s’ll} be able to open.', 'kitchen'] },
+        { h: 'Start at the stairs.', p: 'One gate at the top, and one at the bottom.', device: () => pair([[PH('gates-ok'), 'A gate screwed into the wall at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gates-no'), 'A pressure gate wedged between walls', 'Pressure gate', 'Never at the top', 'no']], true),
+          rows: [['gtop', 'Top of the stairs', 'Screw it into the wall here. A pressure gate can give way.', 'stairs', 'gates', 'Choosing a stair gate'],
+            ['gbottom', 'Bottom of the stairs', 'Either kind works here. Fit it the way the box says.', 'gate', 'gates', 'Choosing a stair gate']] },
+        { gtk: ['heart', 'It only works when it’s shut.', 'Older kids and visitors forget. A quick reminder at the gate helps.'] },
+        { h: 'Some rooms can just stay shut.', rows: [['doors', 'Laundry, garage and more', 'The simplest fix: a closed door, with a knob cover {s} can’t turn.', 'lock', 'storage', 'Closing off rooms'],
+            ['rails', 'Railings and landings', 'Babies squeeze through gaps you’d never expect. Block them off.', 'shield']] }],
+      next: ['Next · Kitchen', 'Now, the kitchen.', 'The room with the most to open.', 'kitchen'] },
     kitchen: { name: 'Kitchen', icon: 'stove', line: 'Cabinets and the oven', eyebrow: 'Babyproofing · Kitchen',
-      h1: 'Little hands, busy kitchen.', lead: '{S’ll} want to get into everything you use every day.',
+      h1: 'Little hands, busy kitchen.', lead: '{S’ll} head straight for the cupboard with the pots in it.',
       cards: [
         { h: 'Start with the low cupboards.', device: () => pair([[PH('storage-before'), 'A low wooden cabinet with plain doors', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after'), 'The same cabinet with a child latch across the doors', 'Latched', 'Stays shut', 'ok']], true),
-          rows: [['sink', 'Under the sink', 'Cleaners and detergent pods up high and latched, in their own bottles.', 'lock', 'storage', 'What to lock away'],
-            ['drawers', 'Knives and drawers', 'Latches on drawers with knives, foil or plastic bags.', 'shield', 'storage', 'What to lock away']] },
+          rows: [['sink', 'Under the sink', 'Cleaners and detergent pods go up high, in their own bottles.', 'lock', 'storage', 'What to lock away'],
+            ['drawers', 'Knives and drawers', 'Latch any drawer with knives, foil or plastic bags.', 'shield', 'storage', 'What to lock away']] },
         { gtk: ['drawer', 'One drawer just for {o}.', 'Fill a low drawer with plastic bowls and wooden spoons. {S} {get|gets} to explore, and the rest stays shut.'] },
         { h: 'Now look up at the counter.', device: () => pair([[PH('kitchen-before'), 'A stove with bare knobs and a pot handle sticking out', 'Bare knobs', 'Easy to turn', 'no'], [PH('kitchen-after'), 'The same stove with knob covers, an oven lock and the pot handle turned in', 'Covers and a lock', 'Handles turned in', 'ok']], true),
           rows: [['stove', 'The stove and oven', 'Knob covers, an oven lock and a bracket so it can’t tip.', 'stove', 'kitchen', 'Locking the stove and oven'],
-            ['hot', 'Hot drinks and cords', 'Drinks back from the edge, and appliance cords out of reach.', 'cup'],
-            ['magnets', 'Fridge magnets', 'Small ones up high. A swallowed magnet is an emergency.', 'fridge']] }],
-      next: ['Next · Bedrooms', 'Not just {p} room.', 'Check every room where {s} {sleep|sleeps} or {play|plays}.', 'bedrooms'] },
+            ['hot', 'Hot drinks and cords', 'Push mugs back from the edge, and keep appliance cords out of reach.', 'cup'],
+            ['magnets', 'Fridge magnets', 'The small ones go up high. Swallowed magnets are an emergency.', 'fridge']] }],
+      next: ['Next · Bedrooms', 'Then, the bedrooms.', 'Yours counts too, if {s} {nap|naps} there.', 'bedrooms'] },
     bedrooms: { name: 'Bedrooms', icon: 'crib', line: 'Cribs and dressers', eyebrow: 'Babyproofing · Bedrooms',
-      h1: 'Every room {s} {sleep|sleeps} in.', lead: '{P} nursery may be ready. Check yours, and any others {s} {use|uses}, too.',
+      h1: 'Every room {s} {sleep|sleeps} in.', lead: 'The nursery’s probably ready. Yours, and anywhere {s} {nap|naps}, count too.',
       cards: [
         { h: 'Start where {s} {sleep|sleeps}.', device: () => cribDiagram(),
-          rows: [['crib', '{P} crib', 'A firm, flat mattress, a fitted sheet and nothing else.', 'crib', 'sleep', 'Setting up a bare crib', 'shared'],
+          rows: [['crib', '{P} crib', 'A firm, flat mattress and a fitted sheet. That’s it.', 'crib', 'sleep', 'Setting up a bare crib', 'shared'],
             ['cribspot', 'Cords near the crib', 'Cordless blinds, and the monitor and its cord 3 feet away.', 'cord', 'cribspot', 'Keeping cords away', 'shared']] },
-        { h: 'Now look around the room.', rows: [['anchor', 'Dressers and shelves', 'Strapped to the wall, with nothing tempting on top.', 'dresser', 'anchor', 'How to anchor them'],
-            ['bedside', 'Your bedside', 'Medicines, coins and batteries up high, out of reach.', 'bag'],
+        { h: 'Now look around the room.', rows: [['anchor', 'Dressers and shelves', 'Strapped to the wall, with nothing tempting on top to climb for.', 'dresser', 'anchor', 'How to anchor them'],
+            ['bedside', 'Your bedside', 'Medicines, coins and batteries tend to land here. Move them up high.', 'bag'],
             ['windows', 'Windows', 'Stops so they open 4 inches at most, and furniture away from them.', 'window', 'windows', 'Securing windows']] }],
-      next: ['Next · Bathroom', 'Even when it’s not bath time.', 'Water, medicines and the toilet.', 'bathroom'] },
+      next: ['Next · Bathroom', 'Even when it’s not bath time.', 'The one room to keep shut.', 'bathroom'] },
     bathroom: { name: 'Bathroom', icon: 'bath', line: 'Water and medicines', eyebrow: 'Babyproofing · Bathroom',
       h1: 'The best fix is a shut door.', lead: 'When you step out, close it behind you so {s} can’t get in.',
       cards: [
-        { h: 'Keep the water out of reach.', device: () => pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true),
-          rows: [['door', 'The bathroom door', 'A knob cover or a latch up high, so {s} can’t get in alone.', 'lock', 'pool', 'Keeping water out of reach'],
+        { h: 'Even a little water matters.', device: () => pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true),
+          rows: [['door', 'The bathroom door', 'A knob cover or a latch up high, so {s} can’t wander in.', 'lock', 'pool', 'Keeping water out of reach'],
             ['toilet', 'The toilet', 'A lid lock. Babies can drown in an inch or two of water.', 'bath', 'pool', 'Keeping water out of reach'],
-            ['tub', 'Tubs and buckets', 'Empty them right after use, every time.', 'drop']] },
+            ['tub', 'Tubs and buckets', 'Empty them as soon as bath time’s over.', 'drop']] },
         { h: 'And how hot is the tap?', device: () => `<div class="bignum"><span class="ic">${icon('thermo')}</span><div><strong>120°F</strong><small>${F('The hottest your tap should run.')}</small></div></div>`,
           rows: [['heater', 'Turn down the water heater', 'Then test the bath with your wrist before {s} {get|gets} in.', 'thermo']] },
-        { h: 'Then, the cupboards.', rows: [['meds', 'Medicines and toiletries', 'Up high and locked. Child-resistant caps aren’t childproof.', 'lock', 'storage', 'What to lock away'],
-            ['dryers', 'Hair dryers and razors', 'Unplugged and put away after each use.', 'plug']] }],
+        { h: 'And what’s in the cupboards?', rows: [['meds', 'Medicines and toiletries', 'Up high and locked. Child-resistant caps only slow {o} down.', 'lock', 'storage', 'What to lock away'],
+            ['dryers', 'Hair dryers and razors', 'Unplug and put them away after every use.', 'plug']] }],
       next: ['Next · Outside & water', 'And outside the house.', 'Doors, drop-offs and water {s} could reach.', 'outside'] },
     outside: { name: 'Outside & water', icon: 'sun', line: 'Doors and pools', eyebrow: 'Babyproofing · Outside',
       h1: 'Where could {s} get to?', lead: 'Think about where {s} could go on {p} own, not just where you play.',
       cards: [
-        { h: 'Can {s} get out alone?', rows: [['exits', 'Outside and garage doors', 'Latched, so {s} can’t get outside alone.', 'home'],
-            ['balcony', 'Balconies and decks', 'Doors kept shut, and furniture away from the railing.', 'shield']] },
+        { h: 'Can {s} get out alone?', rows: [['exits', 'Outside and garage doors', 'Latched, so {s} can’t slip out behind you.', 'home'],
+            ['balcony', 'Balconies and decks', 'Doors shut, and nothing near the railing {s} could climb.', 'shield']] },
         { h: 'Now, anywhere there’s water.', device: () => poolDiagram(),
           rows: [['pool', 'A pool or spa', 'A fence at least 4 feet high on all four sides, with a gate that closes and latches by itself.', 'drop', 'pool', 'Keeping water out of reach'],
-            ['water', 'Other water', 'Empty wading pools and buckets. Cover ponds, and lock hot tub covers.', 'cup']] },
+            ['water', 'Other water', 'Wading pools, buckets, ponds and hot tubs. Empty, cover or lock them.', 'cup']] },
         { gtk: ['water', 'Even with a fence.', 'Stay close enough to touch {o} whenever {s’s} near water.'] },
-        { h: 'Then, where {s’ll} play.', rows: [['yard', 'The yard', 'Garden chemicals and tools locked away, and small things picked up.', 'leaf']] }],
-      next: ['Next · from about 9 months', 'And then {s’ll} pull up.', 'Keep checking as {p} reach changes.', 'stage:pulling'] }
+        { h: 'Then, where {s’ll} play.', rows: [['yard', 'The yard', 'Lock away garden chemicals and tools, and pick up small things first.', 'leaf']] }],
+      next: ['Next · from about 9 months', 'That’s the whole house.', 'Next, {s’ll} pull up and reach higher.', 'stage:pulling'] }
   };
   const ROOM_ORDER = ['living', 'stairs', 'kitchen', 'bedrooms', 'bathroom', 'outside'];
   // Old Crawling steps that the rooms now cover: done once every room's check for it is done.
@@ -265,7 +267,7 @@
     let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(r.eyebrow)}</div><h1>${F(r.h1)}</h1><div class="oa"><p>${F(r.lead)}</p><span class="hart">${icon(r.icon)}</span></div></section>`;
     r.cards.forEach(c => {
       if (c.gtk) { b += feature('gtk', A[c.gtk[0]](), 'GOOD TO KNOW', c.gtk[1], c.gtk[2]); return; }
-      b += `<section class="card"><h2>${F(c.h)}</h2>${c.device ? c.device() : ''}${roomRows(k, c.rows)}</section>`;
+      b += `<section class="card"><h2>${F(c.h)}</h2>${c.p ? `<p>${F(c.p)}</p>` : ''}${c.device ? c.device() : ''}${roomRows(k, c.rows)}</section>`;
     });
     b += note(F('Swallowed something? Call Poison Help, 1‑800‑222‑1222. Can’t breathe, won’t wake, or swallowed a battery or magnet? Call 911.'));
     const nx = r.next; b += nextCard(nx[0], nx[1], nx[2], nx[3].startsWith('stage:') ? `openPage('safety-stage:${nx[3].slice(6)}')` : `openPage('chg:Safety:d:room:${nx[3]}')`);
