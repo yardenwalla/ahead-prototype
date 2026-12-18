@@ -389,3 +389,5 @@
 #main .slx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#3d5a86}
 #main .slx .sl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #main .slx .complete{text-align:center;margin:0 0 12px}
+/* Dec 17 consistency pass: the baby's name and age under "Sleep" match the other guides */
+#main .hub-page:has(.slx) .monthly-page-header p{font-size:14px;color:#3c4540}

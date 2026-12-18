@@ -58,7 +58,7 @@ EXTRA = '''
 .update{background:#fffaf0;border:1px solid #eadcae;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
 .update .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.6px;color:#7a6526}.update h3{font:800 15px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
 .alertc{background:#fbede7;border:1px solid #f0cdbf}.alertc h2{color:#8a3a27}.alertc .link{border-top-color:#efcfc3;color:#8a3a27}.alertc .link b{color:#8a3a27}
-.xrow{display:flex;align-items:center;gap:12px;padding:12px 4px 14px}.xrow svg{width:40px;height:34px;flex:none}.xrow span{flex:1}.xrow b{display:block;font:750 14.5px Inter,sans-serif}.xrow small{font-size:12.5px;color:#5d5a50}
+.tiles button.t{align-self:start}.xcard{padding:6px 14px}.xcard .xrow{padding:8px 0}.xrow{display:flex;align-items:center;gap:12px;padding:12px 4px 14px}.xrow svg{width:40px;height:34px;flex:none}.xrow span{flex:1}.xrow b{display:block;font:750 14.5px Inter,sans-serif}.xrow small{font-size:12.5px;color:#5d5a50}
 .twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.twin div{background:#f6ecc6;border-radius:12px;padding:10px 12px}.twin b{display:block;font:750 13.5px Inter,sans-serif}.twin small{font-size:12.5px;color:#5d5a50}
 
 .qlab{font:800 10.5px Inter,sans-serif;letter-spacing:.5px;color:#7a6526;margin:12px 0 2px}
@@ -98,7 +98,8 @@ def card(h, p, inner='', corner=None, cls=''):
     return f'<section class="card {cls}"><h2>{h}</h2>{c}{pp}{inner}</section>'
 def feature(label, h, p, art, inner=''):
     lab = f'<div class="eyebrow">{label}</div>' if label else ''
-    return f'<section class="card mint feature"><div class="spot">{ART[art]}</div><div class="copy">{lab}<h2>{h}</h2><p>{p}</p>{inner}</div></section>'
+    tint = 'peach' if label == 'A LITTLE HEADS UP' else 'mint'  # Dec 17: heads up is always peach
+    return f'<section class="card {tint} feature"><div class="spot">{ART[art]}</div><div class="copy">{lab}<h2>{h}</h2><p>{p}</p>{inner}</div></section>'
 def bubbles(items): return ns['bubbles'](items)
 def rows(items):
     return '<div class="rows">' + ''.join(f'<div class="r"><span class="ic" style="background:{TINTS[i % 3]}">{ART[a]}</span><span class="t"><b>{t}</b><small>{s}</small></span><b class="chev">›</b></div>' for i, (a, t, s) in enumerate(items)) + '</div>'
@@ -130,9 +131,9 @@ P['find-care'] = (head(seg=0)
         ('card-nanny', 'Nanny', 'Care at home, one-on-one or shared.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure which fits? Take the quick quiz'))
  + card('Now think about your days, too.', 'Your hours, budget and backup options can narrow it down.',
         bubbles([('clock', 'Will it work with my hours?'), ('coin', 'Can we afford it?'), ('heart', 'What if he gets sick?')]) + link('Compare your options') + link('Ways to help pay for care'), 'heartchat')
- + feature('A LITTLE HEADS UP', 'Still deciding? Start looking&nbsp;anyway.', 'Infant spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
+ + feature('A LITTLE HEADS UP', 'Still deciding? Look anyway.', 'Infant spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
  + card('Starting to find some favorites?', 'After a few visits, it’s surprisingly hard to remember who said what.', link('Your shortlist'), 'chat')
- + f'<div class="xrow">{ART["heart"]}<span><b>Just need an extra pair of hands?</b><small>Babysitters, night nannies and other help</small></span><b class="chev">›</b></div>'
+ + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Just need an extra pair of hands?</b><small>Babysitters, night nannies and other help</small></span><b class="chev">›</b></div></section>'
  + '<button class="complete">We’ve chosen care</button>' + nxt('once you’ve chosen care', 'His first day is coming.', 'A little practice before the big goodbye.'))
 # ---------- Stage 2 · Get ready ----------
 P['get-ready'] = (head(seg=1)

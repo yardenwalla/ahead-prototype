@@ -269,6 +269,9 @@
 #main .dvx .tabs a{cursor:pointer;position:relative}
 #main .dvx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#584684}
 #main .dvx .dv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Dec 17 consistency pass: links inside Good to know / heads up are divided rows, like Sleep and Childcare */
+#main .dvx .feature .link{border-top-color:#0000001a;font-size:14px;margin-top:10px;padding-top:10px}
+#main .dvx .feature .link+.link{margin-top:0}
 
 /* Development-only additions on top of the shared cohesive components */
 #main div.dvx.dvx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}
@@ -328,3 +331,6 @@
 #main .dvx .media div{min-width:0}
 #main .dvx .media b{display:block;font:750 16px/1.25 Inter,sans-serif;color:#191c20}
 #main .dvx .media span{display:block;font-size:14px;line-height:1.4;color:#4a4f5a;margin-top:3px}
+/* Dec 17 consistency pass: links inside Good to know / heads up are divided rows, like Sleep and Childcare */
+#main .dvx .feature .link{border-top-color:#0000001a;font-size:14px;margin-top:10px;padding-top:10px}
+#main .dvx .feature .link+.link{margin-top:0}

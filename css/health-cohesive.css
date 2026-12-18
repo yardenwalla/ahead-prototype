@@ -14,7 +14,7 @@
 #main .hc .seg span{display:grid;place-items:center;font-size:14.5px;font-weight:700;flex:1;color:#215d43}
 #main .hc .seg .active,#main .hc .tabs .active{background:#24684d;color:#fff;border-radius:22px}
 #main .hc .tabs{display:flex;gap:7px;margin:0 0 14px;height:32px}
-#main .hc .tabs a{background:#fff;border-radius:20px;display:grid;place-items:center;white-space:nowrap;flex:1;font-size:13px;color:#225e46;font-weight:700;text-decoration:none;box-shadow:0 2px 6px #273b2509}
+#main .hc .tabs a{background:#fff;border-radius:20px;display:grid;place-items:center;white-space:nowrap;flex:1;font-size:12.5px;color:#225e46;font-weight:700;text-decoration:none;box-shadow:0 2px 6px #273b2509}
 #main .hc .hero{background:var(--mint);border-radius:20px;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px 16px;margin-bottom:12px;position:relative}
 #main .hc .herocopy{flex:1;min-width:0}
 #main .hc .eyebrow{font-size:10.5px;font-weight:750;letter-spacing:.7px;color:#205b42;margin:0 0 4px}
@@ -136,3 +136,5 @@
 #main .hc .sd-urgent p strong{color:#7b3524}
 #main .hc .sd-ulink{display:flex;align-items:center;border-top:1px solid #efcfc3;margin-top:12px;padding-top:11px;font-weight:700;font-size:14.5px;color:#8a3a27;text-decoration:none}
 #main .hc .sd-ulink span{flex:1}
+/* Dec 17 consistency pass: the same 16px page gutter as the other guides */
+#main div.hc.hc{width:auto;max-width:none;margin:0 -4px!important;padding:0 0 8px!important}

@@ -96,7 +96,9 @@ def head(seg=None, segs=()):
 def hu(h, p, art, inner=''): return f'<section class="card hu feature"><div class="spot">{ART[art]}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>{h}</h2><p>{p}</p>{inner}</div></section>'
 def act(h, p, art='shield'): return f'<section class="card act feature"><div class="spot">{ART[art]}</div><div class="copy"><div class="eyebrow">WHEN TO ACT</div><h2>{h}</h2><p>{p}</p></div></section>'
 def gk(h, p, art='heart'): return f'<section class="card gtk feature"><div class="spot">{ART[art]}</div><div class="copy"><div class="eyebrow">GOOD TO KNOW</div><h2>{h}</h2><p>{p}</p></div></section>'
-def mint(h, p, art='heart'): return f'<section class="card gtk feature"><div class="spot">{ART[art]}</div><div class="copy"><h2>{h}</h2><p>{p}</p></div></section>'
+def mint(h, p, art='heart', label=''):
+    eb = f'<div class="eyebrow">{label}</div>' if label else ''
+    return f'<section class="card gtk feature"><div class="spot">{ART[art]}</div><div class="copy">{eb}<h2>{h}</h2><p>{p}</p></div></section>'
 def pair(items): return '<div class="pair">' + ''.join(f'<figure class="{c}"><span class="tag">{tag}</span><img src="img/{im}.jpg" alt=""><b>{t}</b><small>{s}</small></figure>' for c, tag, im, t, s in items) + '</div>'
 def drive(items):
     return '<div class="drive">' + ''.join(f'<div class="d"><span class="ic">{ART[a]}</span><span class="t"><b>{t}</b><small>{s}</small></span><i>{tm}</i></div>' for a, t, s, tm in items) + '</div>'
@@ -131,11 +133,11 @@ def agepick(h, m=None):
 
 P = {}
 P['main'] = (head()
- + opening('OUTINGS AND TRAVEL', 'Let’s get out of the house.', 'Even a quick coffee can feel like a little expedition at&nbsp;first.', 'main')
+ + opening(ag((0, 2, 'FIRST OUTINGS'), (2, 6, 'GETTING OUT MORE'), (6, 99, 'ON THE GO')), 'Let’s get out of the house.', 'Even a quick coffee can feel like a little expedition at&nbsp;first.', 'main')
  + card('Where are we headed?', '', dgrid([('cupx', 'Around town'), ('car', 'Road trips'), ('plane', 'Flying'), ('crib', 'Staying away'), ('passport', 'Going abroad'), ('waves', 'Pool or beach')]))
  + card('It’s the little logistics, isn’t it?', 'Get them ready once, then use them again and&nbsp;again.', rows([('kit', 'His everyday diaper bag', 'The bag that’s always ready'), ('bottle', 'Feeding away from home', 'Nursing, pumping and bottles'), ('checklist', 'Trip packing list', 'For a little longer away')]))
  + card('And before you head out…', '', rows([('cart', 'Your gear', ag((0, 4, 'Car seat, stroller and carrier'), (4, 6, 'Ready to face out? Check your carrier'), (6, 9, 'Car seat, stroller and carrier'), (9, 12, 'Head near the top? Check his car seat'), (12, 99, 'Still rear-facing after his birthday'))), ('sun', 'Hot and cold days', 'What to wear and bring')]))
- + mint('A little outing counts.', 'Try a short walk or coffee after a feed. You can always head&nbsp;back.'))
+ + mint('A little outing counts.', 'Try a short walk or coffee after a feed. You can always head&nbsp;back.', label='GOOD TO KNOW'))
 
 P['town'] = (head()
  + opening('AROUND TOWN', 'Remember just popping out?', 'A coffee, a walk, a change of scenery. Nice to have that&nbsp;again.', 'town')

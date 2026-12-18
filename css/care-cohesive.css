@@ -269,3 +269,6 @@
 #main .ecx .tabs a{cursor:pointer;position:relative}
 #main .ecx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#255b70}
 #main .ecx .ec-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Dec 17 consistency pass: links inside Good to know / heads up are divided rows, like Sleep and Childcare */
+#main .ecx .feature .link{border-top-color:#0000001a;font-size:14px;margin-top:10px;padding-top:10px}
+#main .ecx .feature .link+.link{margin-top:0}

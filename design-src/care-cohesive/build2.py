@@ -120,7 +120,7 @@ def prompts(qs):
         for i, (ic, q) in enumerate(qs)) + '</div>'
 
 def feature(icon, h2, p, l=None):
-    ll = f'<a class="flink" href="#"{go(l)}>{l} ›</a>' if l else ''
+    ll = link(l) if l else ''  # Dec 17: a divided row, like Sleep and Childcare
     return (f'<section class="card mint feature"><div class="spot">{A[icon]}</div><div class="copy">'
             f'<div class="eyebrow">GOOD TO KNOW</div><h2>{h2}</h2><p>{p}</p>{ll}</div></section>')
 

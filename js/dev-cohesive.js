@@ -60,7 +60,7 @@
   const STAGES = {
     2: {
       eyebrow: 'Newborn · under 2 months', title: 'Getting stronger, a little at a time.',
-      lead: 'That tiny head is a lot of work to lift. Every little try helps.',
+      lead: 'That tiny head is a lot of work to lift. Every little try makes {o} stronger.',
       photo: [D + 'play-chest-chat.jpg', '50% 30%', 'A dad lying back with his newborn on his chest, face to face'],
       cards: [
         { h: 'A few minutes add up.', p: 'When {s’s} awake and you’re right there.',
@@ -80,7 +80,7 @@
       lead: '{S’s} not just watching anymore. {S’s} starting to answer you and reach for things.',
       photo: [D + 'hero-2.jpg?v=3', '60% 50%', 'A mom face to face with her baby'],
       cards: [
-        { h: 'Your first little conversations.', p: 'Say something, then give {o} a chance to answer.',
+        { h: 'Your first little conversations.', p: 'Say something, then wait for {p} reply.',
           chat: [['smile', '“Hi, Maya!”', 'You'], ['clock', 'Give {o} a beat.', 'You pause'], ['chat', '“Aah!”', '{P} turn']],
           after: 'A smile or a wiggle counts as an answer.', links: [['More ways to chat with {o}', 'chg:Development:d:idea:4:sound-answer']] },
         { h: 'Wait, did {s} just swipe at that?', p: 'First a swipe, then a toy {s} can hold. Give {o} something easy to reach.',
@@ -122,7 +122,7 @@
       firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i],
         ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i],
         ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i]]],
-      signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. Start with these three.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
+      signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. These three are a good place to start.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
       next: ['9–11 months', 'Look who’s getting up in the world.', 'The sofa might become {p} favorite playground.']
     },
     12: {
@@ -130,7 +130,7 @@
       lead: '{S’s} discovering a whole new level of the room. And the sofa is {p} new playground.',
       photo: [D + 'walk-pull.jpg', '50% 0%', 'A baby pulling up at a sofa'],
       cards: [
-        { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may move along the furniture.',
+        { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may start to move along the furniture.',
           tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Something sturdy'], [D + 'walk-cruise.jpg', 'Cruising', 'Sideways steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
           after: 'A clear floor, stable furniture and bare feet help.',
           links: [['How standing and first steps develop', area(12, 'Movement')], ['Ways to support early steps', 'chg:Development:d:more:12']] },
@@ -139,7 +139,7 @@
         ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i],
         ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i]]],
       signs: ['And {s} has more to say.', 'Add a few new signs to the ones {s} {know|knows}.', [['eat', 'Eat'], ['water', 'Water'], ['help', 'Help']], 'More baby signs'],
-      next: ['from 12 months', 'On the move.', 'Walking, climbing and getting into everything.', true]
+      next: ['from 12 months', 'Those first wobbly steps.', 'Walking, climbing and getting into everything.', true]
     }
   };
   window.DEV_COHESIVE = STAGES;
@@ -193,7 +193,7 @@
   const link = ([t, to], cls = '') => `<a class="link${cls}" role="button" tabindex="0" onclick="${go(to)}"><span class="fit">${F(t)}</span><b>›</b></a>`;
   function card(c) {
     if (c.tint) {
-      const fl = (c.flinks || (c.flink ? [c.flink] : [])).map(x => `<a class="flink" role="button" tabindex="0" onclick="${go(x[1])}">${F(x[0])} ›</a>`).join('');
+      const fl = (c.flinks || (c.flink ? [c.flink] : [])).map(x => link(x)).join(''); // Dec 17: divided rows, like Sleep and Childcare
       return `<section class="card ${c.tint} feature"><div class="spot">${A[c.spot](c.tint === 'peach' ? PEACH : null)}</div><div class="copy"><div class="eyebrow">${F(c.eyebrow).toUpperCase()}</div><h2>${F(c.h)}</h2><p>${F(c.p)}</p>${fl}</div></section>`;
     }
     let inner = `<h2>${F(c.h)}</h2>` + (c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;
