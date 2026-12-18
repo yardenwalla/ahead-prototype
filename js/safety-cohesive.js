@@ -48,6 +48,8 @@
   const pair = (items, tall) => `<div class="pair${tall ? ' tall' : ''}">${items.map(([src, alt, t, sub, mark]) => `<figure><img src="${src}" alt="${esc(F(alt))}" loading="lazy"><figcaption>${mark ? `<i class="${mark}" aria-hidden="true">${mark === 'ok' ? '✓' : '✕'}</i>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></figcaption></figure>`).join('')}</div>`;
   const corner = d => `<div class="corner">${d}</div>`;
   const link = (t, go) => `<button class="link" onclick="${go}"><span>${F(t)}</span><b>›</b></button>`;
+  // Dec 18: a row in a list of icon rows gets an icon too, so the list lines up.
+  const ilink = (ic, t, go) => `<button class="link step" onclick="${go}"><span class="linkart">${icon(ic)}</span><span>${F(t)}</span><b>›</b></button>`;
   const feature = (kind, d, label, h, p, l) => `<section class="card feature ${kind}"><div class="spot">${d}</div><div class="copy"><div class="eyebrow">${label}</div><h2>${F(h)}</h2><p>${F(p)}</p>${l ? link(l[0], l[1]) : ''}</div></section>`;
   const nextCard = (when, h, p, go) => `<button class="next" onclick="${go}"><small>${F(when)}</small><strong>${F(h)}</strong><p>${F(p)}</p><b>›</b></button>`;
   const note = html => `<div class="note">${INFO}<p>${html}</p></div>`;
@@ -61,10 +63,12 @@
     mattress: ['Lower the crib mattress', 'See the crib’s manual'], mattress2: ['Lower the mattress fully', 'The lowest setting it has'], windows: ['Add window stops', 'So they open 4 inches at most'] };
   // Rows open their how-to page (chevron). Marking done lives on that page ("Mark as done"), never on the row,
   // per the design system's tapping rule; once marked, the chevron becomes a quiet "✓ Done".
+  // Dec 18: no icon twice on one page (bassinet and mattress both used the crib).
+  const ICO = { bassinet: 'moon' };
   function tickRows(ids) {
     const sf = SF();
     return ids.map(id => { const x = sf.STEP[id], st = sf.status(id), t = (ROW[id] || [])[0] || x.rt || x.t;
-      return `<button class="link step${st ? ' is-' + st : ''}" onclick="${sf.open(id)}"><span class="linkart">${icon(x.i)}</span><span>${F(t)}</span>${st === 'done' ? '<em class="donechip">✓ Done</em>' : st === 'na' ? `<em class="donechip na">${F('Doesn’t apply')}</em>` : '<b>›</b>'}</button>`; }).join('');
+      return `<button class="link step${st ? ' is-' + st : ''}" onclick="${sf.open(id)}"><span class="linkart">${icon(ICO[id] || x.i)}</span><span>${F(t)}</span>${st === 'done' ? '<em class="donechip">✓ Done</em>' : st === 'na' ? `<em class="donechip na">${F('Doesn’t apply')}</em>` : '<b>›</b>'}</button>`; }).join('');
   }
   const story = (h, p, device, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${p ? `<p>${F(p)}</p>` : ''}${device || ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
   const storyC = (h, p, d, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${corner(d)}${p ? `<p>${F(p)}</p>` : ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
@@ -131,7 +135,7 @@
       + story('Time to lower {p} little bed.', 'Before {s} {start|starts} pulling up, move the mattress all the way down.',
         pair([[PH('crib-step1'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('crib-lowest'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
       + storyC('Remember that tour of your home?', 'Look a little higher. Hot drinks, cords and tablecloths are in reach now.', A.eyes(), ['windows', 'kitchen'],
-        link('Move hot drinks and cords out of reach', "openPage('chg:Safety:d:room:kitchen')") + link('Recheck the furniture straps', "openPage('chg:Safety:d:room:living')"))
+        ilink('cup', 'Move hot drinks and cords up high', "openPage('chg:Safety:d:room:kitchen')") + ilink('dresser', 'Recheck the furniture straps', "openPage('chg:Safety:d:room:living')"))
       + feature('gtk', A.house(), 'GOOD TO KNOW', 'A screen keeps bugs out.', 'It won’t stop a fall. That’s what window stops are for.')
   };
   const NEXT = {

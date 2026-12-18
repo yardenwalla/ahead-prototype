@@ -76,13 +76,9 @@
 #main .sfx .tick::before{z-index:-1}
 #main .sfx .r.is-done .t b{color:#5d5a50}
 /* Room tiles (Crawling) */
+/* Dec 18: every room tile in Safety's own tint, no other guides' colors */
 #main .sfx .rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
 #main .sfx .room{background:var(--soft);border-radius:16px;padding:12px 12px 11px;display:flex;flex-direction:column;align-items:flex-start;min-height:132px;width:100%}
-#main .sfx .room:nth-child(2){background:#f4ece6}
-#main .sfx .room:nth-child(3){background:#fbeae0}
-#main .sfx .room:nth-child(4){background:#eceef7}
-#main .sfx .room:nth-child(5){background:#e6f1ec}
-#main .sfx .room:nth-child(6){background:#fbf3d9}
 #main .sfx .ric{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:8px}
 #main .sfx .ric svg{width:28px;height:26px}
 #main .sfx .room b{font:750 14.5px/1.2 Inter,sans-serif;color:var(--ink)}

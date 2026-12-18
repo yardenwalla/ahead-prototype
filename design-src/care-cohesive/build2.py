@@ -140,7 +140,7 @@ P['newborn'] = (header('newborn', '2 weeks')
         + link('How to change a diaper') + link('Caring for his belly button'))
  + card('While he’s undressed…',
         '<p>Wipe his face, ears and the folds where milk hides. Pat dry.</p>'
-        + rows([('tub', 'Does he need a full bath?', '<em>Not every day!</em> A few sponge baths a week until his cord heals.'),
+        + rows([('tub', 'Does he need a full bath?', 'Not every day. A few sponge baths a week until his cord heals.'),
                 ('jar', 'What about lotion?', 'Usually not. A dab of fragrance-free cream for dry patches.')]),
         corner='cloth')
  + card('And back into something cozy.',
