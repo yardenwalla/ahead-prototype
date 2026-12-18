@@ -91,7 +91,7 @@
       + feature('gtk', A.alarm(), 'GOOD TO KNOW', 'Give your alarms a quick test.', 'You’ll want a smoke alarm on every floor, and a carbon monoxide alarm near where you all sleep.')
       + storyC('And the spots you’ll use all day.', '{S’ll} wriggle sooner than you think, usually when you look away.', A.mat(), ['changing', 'gear'])
       + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Nesting? Start on the house.', 'Strapping furniture and blocking off water can happen any time. No need to wait for crawling.', ['Babyproof room by room', "openPage('safety-stage:rolling')"]),
-    reaching: () => hero('reaching', 'Rolling · 3–6 months', said('roll') ? 'Now {s} can get places.' : 'Soon, {s’ll} get places.', said('roll') ? 'Rolling is {p} first way around. Look at {o} go.' : 'Rolling is usually the first way babies move. It can start any day.')
+    reaching: () => hero('reaching', 'Rolling · 3–6 months', said('roll') ? 'Now {s’s} rolling.' : 'Rolling can start any day.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'Usually the moment you turn around, too.')
       + story('Time to free {p} arms.', 'At {p} first try to roll, the swaddle comes off, so {s} can push up.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle', 'bassinet'],
         `<p class="whatif"><b>${F('Rolled onto {p} tummy at night?')}</b> ${F('Still put {o} down on {p} back. Once {s} can roll both ways, {s} can stay put.')}</p>`)
@@ -100,12 +100,12 @@
       + storyC('Before {s} {start|starts} sitting.', 'Sitting makes {o} taller in the crib. One step down keeps the rail safe.', A.crib(), ['mattress']),
     rolling: () => {
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
-      return hero('rolling', 'Crawling · 6–9 months', said('crawl') ? 'Now {s’s} off exploring.' : 'Soon {s’ll} go exploring.', said('crawl') ? 'Every room just got more interesting. One at a time is plenty.' : 'Babyproof before {s} {crawl|crawls}, one room at a time.',
+      return hero('rolling', 'Crawling · 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'Let’s babyproof the house.', said('crawl') ? 'Every room just got more interesting. One at a time is plenty.' : 'Start before {s} {crawl|crawls}, one room at a time.',
         [['Open stairs', 63, 11, 'l', go('stairs')], ['Low cabinets', 8, 24, 'r', go('kitchen')], ['Outlet', 23, 41, 'l', go('living')]])
         + roomTiles('crawl', 'Let’s go room by room.', 'Start wherever {s} {spend|spends} the most time.')
         + feature('gtk', A.eyes(), 'GOOD TO KNOW', 'Get down to {p} level.', 'Crawl through each room. You’ll spot things you’ve walked past a hundred times.');
     },
-    pulling: () => hero('pulling', 'Pulling up · 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Soon, a whole new view.', said('pullUp') ? 'Everything at table height is suddenly in reach.' : 'Everything at table height is about to be in reach.',
+    pulling: () => hero('pulling', 'Pulling up · 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : '{S’s} about to get taller.', said('pullUp') ? 'The sofa’s a handhold now, and everything up high looks interesting.' : 'Soon the sofa becomes a handhold, and higher things come into reach.',
         [['Window can open', 86, 31, 'l', "openPage('chg:Safety:d:room:living@stand')"], ['A sill to climb', 85, 50, 'l', "openPage('chg:Safety:d:room:living@stand')"]])
       + story('Start with {p} crib.', 'Once {s} {stand|stands}, a high mattress becomes a step up to the rail.',
         pair([[PH('mattress-after'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('mattress2-after'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
