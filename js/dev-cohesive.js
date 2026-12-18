@@ -61,7 +61,7 @@
     2: {
       eyebrow: 'Newborn · under 2 months', title: 'Getting stronger, a little at a time.',
       lead: 'That tiny head is a lot of work to lift. Every little try makes {o} stronger.',
-      photo: [D + 'play-chest-chat.jpg', '50% 30%', 'A dad lying back with his newborn on his chest, face to face'],
+      photo: [D + 'play-chest-chat-v2.jpg', '50% 50%', 'A dad lying back with his newborn on his chest, face to face'],
       cards: [
         { h: 'A few minutes add up.', p: 'When {s’s} awake and you’re right there.',
           stats: [['To start', '3–5 min', '2–3 times a day'], ['By 7 weeks', '15–30 min', 'Over the whole day']],
