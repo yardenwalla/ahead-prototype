@@ -153,3 +153,23 @@
 #main .sfx p.whatif b{color:var(--ink);font-weight:700}
 #main .sfx .donechip{font:700 12px/1 Inter,sans-serif;color:var(--brown);background:#efe3c3;border-radius:20px;padding:6px 9px;white-space:nowrap}
 #main .sfx .rows button.r{text-align:left}
+/* Dec 18: Health/Childcare's link lines, Sleep's tabs, a calm urgent card, the done button */
+#main .sfx .tabs{display:flex;gap:5px;margin:0 0 14px;height:32px}
+#main .sfx .tabs a{flex:1 1 auto;padding:0 6px;background:#fff;border-radius:20px;display:grid;place-items:center;white-space:nowrap;font:700 12px Inter,sans-serif;color:var(--brown);text-decoration:none;box-shadow:0 2px 6px #273b2509;cursor:pointer;position:relative}
+#main .sfx .tabs a.active{background:var(--brown);color:#fff}
+#main .sfx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--brown)}
+#main .sfx .link .linkart{width:26px;height:26px;flex:none;display:grid;place-items:center}
+#main .sfx .link .linkart svg{width:24px;height:22px}
+#main .sfx .link.step + .link.step{margin-top:0}
+#main .sfx .link em.donechip{font-style:normal}
+#main .sfx .donechip.na{background:#f1ede4;color:#7a6f5a}
+#main .sfx .urgent{background:#fbe9e3;box-shadow:none}
+#main .sfx .urgent h2{font-size:18.5px;margin-bottom:6px}
+#main .sfx .urgent p{font-size:14px;margin:0 0 3px;color:#4a3a34}
+#main .sfx .urgent p b{color:#a2402c;font-weight:700}
+#main .sfx .urgent .link{border-top-color:#f0cdbf;color:#a2402c}
+#main .sfx .urgent .link b{color:#a2402c}
+#main .sfx .donebtn{display:block;width:100%;border:1.5px solid #c9b48a!important;border-radius:24px!important;padding:12px 16px!important;text-align:center!important;font:700 15px Inter,sans-serif!important;color:var(--ink)!important;background:#fff!important;margin:0 0 12px!important;min-height:46px}
+/* The tabs replace the app's "All stages" chip on these pages */
+#main .sfx > .st-chip,#main .sfx .st-chip-abs{display:none!important}
+#main .sfx.st-has-chip{padding-top:0!important}
