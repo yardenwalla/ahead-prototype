@@ -272,12 +272,12 @@
 /* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
 #main .ecx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .ecx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
-/* Dec 18 (Yarden): top card, drawing version. Compact: label and title full width in the same place as every other top card,
-   then the lead (max 2 lines) with the drawing centered beside it. Every top card keeps its label. Drawings are cropped to the same object size. */
-#main .ecx section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px;align-items:center;position:relative}
-#main .ecx .artopen>.eyebrow,#main .ecx .artopen>h1{grid-column:1/-1;padding-right:0}
+/* Dec 18 (Yarden): top card, drawing version. Text column (label, title max 2 lines, lead max 2 lines) + a 112px drawing
+   column on the right, centered on the whole text block. Every card keeps its label so the text lines up the same way. */
+#main .ecx section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:0 12px;align-items:center;position:relative}
+#main .ecx .artopen>.eyebrow,#main .ecx .artopen>h1,#main .ecx .artopen .oa p{grid-column:1;padding-right:0}
 #main .ecx .artopen>.eyebrow{margin-bottom:4px}
 #main .ecx .artopen .oa{display:contents}
-#main .ecx .artopen .oa p{grid-column:1;margin:0;padding-right:0;align-self:start}
-#main .ecx .artopen .sd-art{position:static;transform:none;grid-column:2;width:84px;height:84px;margin:-18px -6px -18px 0;align-self:center;overflow:visible}
+#main .ecx .artopen .oa p{margin:0;align-self:start}
+#main .ecx .artopen .sd-art{position:static;transform:none;grid-column:2;grid-row:1 / span 3;width:112px;height:112px;margin:0 -6px 0 0;align-self:center;overflow:visible}
 #main .ecx .artopen>svg.spark{display:none}

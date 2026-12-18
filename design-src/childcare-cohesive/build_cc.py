@@ -58,7 +58,7 @@ EXTRA = '''
 .update{background:#fffaf0;border:1px solid #eadcae;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
 .update .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.6px;color:#7a6526}.update h3{font:800 15px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
 .alertc{background:#fbede7;border:1px solid #f0cdbf}.alertc h2{color:#8a3a27}.alertc .link{border-top-color:#efcfc3;color:#8a3a27}.alertc .link b{color:#8a3a27}
-section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px;align-items:center;position:relative}.artopen>.eyebrow,.artopen>h1{grid-column:1/-1;padding-right:0}.artopen>.eyebrow{margin-bottom:4px}.artopen .oa{display:contents}.artopen .oa p{grid-column:1;margin:0;padding-right:0;align-self:start}.artopen .sd-art{position:static;transform:none;grid-column:2;width:84px;height:84px;margin:-18px -6px -18px 0;align-self:center;overflow:visible}.artopen>svg.spark{display:none}
+section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:0 12px;align-items:center;position:relative}.artopen>.eyebrow,.artopen>h1,.artopen .oa p{grid-column:1;padding-right:0}.artopen>.eyebrow{margin-bottom:4px}.artopen .oa{display:contents}.artopen .oa p{margin:0;align-self:start}.artopen .sd-art{position:static;transform:none;grid-column:2;grid-row:1 / span 3;width:112px;height:112px;margin:0 -6px 0 0;align-self:center;overflow:visible}.artopen>svg.spark{display:none}
 .twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.twin div{background:#f6ecc6;border-radius:12px;padding:10px 12px}.twin b{display:block;font:750 13.5px Inter,sans-serif}.twin small{font-size:12.5px;color:#5d5a50}
 
 .qlab{font:800 10.5px Inter,sans-serif;letter-spacing:.5px;color:#7a6526;margin:12px 0 2px}
@@ -129,7 +129,7 @@ P = {}
 # ---------- Stage 1 · Find care ----------
 P['find-care'] = (head(seg=0)
  + (f'<section class="hero cc artopen"><div class="eyebrow">FIND CARE</div><h1>Who’s going to look after him?</h1>'
-   f'<div class="oa"><p>It’s a big decision. Let’s figure out what might work for your family.</p>{FIND_ART}</div>'
+   f'<div class="oa"><p>Let’s figure out what might work for your family.</p>{FIND_ART}</div>'
    f'<svg class="spark" viewBox="0 0 30 30" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"><path d="M5 12 8 3M13 15l8-7m-3 16 9-2"/></svg></section>')  # Dec 17: every top card has a picture
  + card('Picture what his days could look like.', '', tiles([('card-center', 'Daycare center', 'Other babies, with teachers.'), ('card-home', 'Home daycare', 'A smaller group, in someone’s home.'),
         ('card-nanny', 'Nanny', 'Care at home, one-on-one or shared.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure which fits? Take the quick quiz'))
@@ -205,7 +205,7 @@ def sched(rows):
 
 EXPLORE = '<div class="explore">Explore other care options ›</div>'
 P['daycare-center'] = (head()
- + opening2('DAYCARE CENTER', 'A little world of his own.', 'Familiar teachers, little friends and stories to hear about later.', 'center')
+ + opening2('DAYCARE CENTER', 'A whole little world of his own.', 'Familiar teachers, little friends and stories to hear about later.', 'center')
  + card('First, you’ll need a spot.', 'Start earlier than you think. In some areas, waitlists run for months.', link('When and where to start looking'), 'calendar')
  + card('Look beyond the cute little cubbies.', 'On the tour, watch the teachers too.', photo('room-center', [('Bare cribs', 4, 8), ('Small group', 64, 46), ('Down on the floor with them', 16, 82)])
         + para('Do they notice the little things? A sleepy baby, a hungry one, one who wants a cuddle?'))
@@ -216,7 +216,7 @@ P['daycare-center'] = (head()
  + EXPLORE)
 
 P['nanny'] = (head()
- + opening2('NANNY', 'Could this be his person?', 'Someone who’ll learn his sleepy face and all his little ways.', 'nanny')
+ + opening2('NANNY', 'Could this be his special person?', 'Someone who’ll learn his sleepy face and little ways.', 'nanny')
  + card('Start with a little matchmaking.', 'Before you get attached, make sure the everyday stuff lines up.', elist(['Hours and days', 'Pay', 'Experience with babies', 'Start date']) + link('Where to find a nanny'))
  + card('The interview is for him, too.', 'Have him there when you meet.', photo('room-nanny', [('Down at his level', 4, 8), ('Face to face', 56, 56), ('You nearby', 64, 10)])
         + para('Do they give him time to warm up, and notice his little cues?'))
@@ -225,11 +225,11 @@ P['nanny'] = (head()
  + card('Before you say yes…', 'Less exciting, but it makes for a happier relationship later.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement, pay &amp; taxes']) + link('Hiring &amp; paying a nanny'))
  + gtk('Then, try an ordinary morning together.', 'A paid trial can tell you things an interview can’t.')
  + headsup('Who’s on when they’re off?', 'Nannies get sick and take vacations, too. Have a backup plan.', 'calendar')
- + action() + nxt2('Love the idea, not the price tag?', 'One nanny, two little sidekicks.', 'Nannies usually cost the most. Sharing one can bring the cost down.')
+ + action() + nxt2('Love the idea, not the price tag?', 'One nanny and two little sidekicks.', 'Nannies usually cost the most. Sharing one can bring the cost down.')
  + EXPLORE)
 
 P['home-daycare'] = (head()
- + opening2('HOME DAYCARE', 'A little home away from home.', 'A smaller group, often of mixed ages, with one familiar grown-up.', 'home')
+ + opening2('HOME DAYCARE', 'A little home away from home.', 'A smaller, mixed-age group with one familiar grown-up.', 'home')
  + card('First, find the good ones.', 'Good spots often fill by word of mouth. Start earlier than you think.', link('Check licensing &amp; inspections'), 'phone2')
  + card('See it through his eyes.', 'On the visit, picture his whole day.', photo('room-home', [('A crib for naps', 44, 6), ('Mixed ages', 3, 46), ('One grown-up', 62, 82)])
         + para('How are babies kept safe around older kids, pets and stairs?'))
@@ -240,7 +240,7 @@ P['home-daycare'] = (head()
  + EXPLORE)
 
 P['family-care'] = (head()
- + opening2('FAMILY CARE', 'They already love him.', 'Now to figure out together what caring for him looks like.', 'family')
+ + opening2('FAMILY CARE', 'They already love him so much.', 'Now to figure out together what caring for him looks like.', 'family')
  + card('Start with the easy stuff.', 'Before day one, agree on hours, money and check-ins. Either of you can speak up.')
  + card('A few things to get on the same page about.', '', ftiles([
         ('Sleep', 'On his back, in an empty crib.'), ('Car rides', 'Rear-facing, buckled in snugly.'),
@@ -253,7 +253,7 @@ P['family-care'] = (head()
  + EXPLORE)
 
 P['babysitter'] = (head()
- + opening2('BABYSITTER', 'Remember date night?', 'Or dinner with friends, or time alone. It’s nice to have that again.', 'sitter')
+ + opening2('BABYSITTER', 'Remember date night? It’s back.', 'Or dinner with friends, or time alone. Nice to have that again.', 'sitter')
  + card('Start with a quick chat.', 'Book a week or two ahead. Ask about babies, rates and infant CPR.', link('Where to find a sitter'), 'phone2')
  + card('Meet before you leave.', 'Let him warm up to them with you nearby.', photo('help-helper', [('Meet and play', 6, 70), ('You nearby', 60, 12)])
         + para('Show them how he sleeps, eats and settles.'))
@@ -265,7 +265,7 @@ P['babysitter'] = (head()
  + EXPLORE)
 
 P['nanny-share'] = (head()
- + opening2('NANNY SHARE', 'One nanny, two little sidekicks.', 'Close to one-on-one care, with the cost shared by two families.', 'share')
+ + opening2('NANNY SHARE', 'One nanny and two little sidekicks.', 'Close to one-on-one care, with the cost split two ways.', 'share')
  + card('Two babies, two little body clocks.', 'An example morning together.', sched([
         ('7:30', 'Drop-off', 'o', 'Drop-off', 'o'), ('8:00', 'Playtime', 'p', 'Bottle', 'f'), ('9:00', 'Nap', 'n', 'Playtime', 'p'),
         ('10:00', 'Nap', 'n', 'Nap', 'n'), ('11:00', 'Bottle', 'f', 'Nap', 'n'), ('11:30', 'Walk together', 'w', 'Walk together', 'w')])

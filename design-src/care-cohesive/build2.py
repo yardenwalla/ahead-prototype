@@ -66,7 +66,7 @@ ROUTES.update({
  'Is his new poop normal?':'d:look:2:poop','Cleaning up after meals':'d:h:skin:3','Moving to the big tub':'d:p:bigtub',
  'How to brush his first teeth':'d:p:brush','Why is his poop so different?':'d:look:3:poop','Is a little diaper rash normal?':'d:rash:diaper',
  'Why is his skin so dry?':'d:rash:eczema','Is that normal?':'@look',
- 'You’re getting the hang of it.|next':'s:1','Is he teething already?|next':'s:2','He’s wearing his lunch.|next':'s:3','Hello, toddler.|next':'d:after1'})
+ 'You’re getting the hang of it.|next':'s:1','Could he be teething already?|next':'s:2','He’s wearing his lunch again.|next':'s:3','Hello, toddler.|next':'d:after1'})
 
 STAGES = [('newborn', 'Newborn', '2 weeks'), ('early', '1–3 months', '2 months'),
           ('wriggle', '4–5 months', '5 months'), ('older', '6–12 months', '9 months')]
@@ -131,7 +131,7 @@ def nxt(sm, strong, p):
 P = {}
 P['newborn'] = (header('newborn', '2 weeks')
  + hero('NEWBORN', 'So, you’re home with a baby.',
-        'Let’s get him clean, dry and cozy. You’ll do these little things a lot.', 'swaddle')
+        'Let’s get him clean, dry and cozy. You’ll do this a lot.', 'swaddle')
  + card('First up, a fresh diaper.',
         '<p>Set everything out before you lay him down.</p>'
         + photo('diaper', [('Wipes within reach', 'right:10px;top:10px'), ('A hand on him', 'left:10px;bottom:10px'),
@@ -169,11 +169,11 @@ P['early'] = (header('early', '2 months')
  + card('Heading out together?',
         '<p>Keep him in the shade, with a hat and light long sleeves.</p>' + link('Sun protection by age'),
         corner='sun')
- + nxt('Next · 4–5 months', 'Is he teething already?', 'A very wet chin and a more wiggly little baby.'))
+ + nxt('Next · 4–5 months', 'Could he be teething already?', 'A very wet chin and a more wiggly little baby.'))
 
 P['wriggle'] = (header('wriggle', '5 months')
- + hero('4–5 MONTHS', 'Is he teething already?',
-        'All that drool and chewing has you wondering about his first tooth.', 'teether')
+ + hero('4–5 MONTHS', 'Could he be teething already?',
+        'All that drool has you wondering about his first tooth.', 'teether')
  + card('Check his gums, not just the drool.',
         '<p>Drool and chewing start early. Sore, swollen gums are the better clue.</p>'
         + tiles([('teether2', 'Something cool', 'Chilled, not frozen.'),
@@ -190,11 +190,11 @@ P['wriggle'] = (header('wriggle', '5 months')
         '<p>Things you might spot around now.</p>'
         + prompts([('bib', 'Is that rash from all the drool?'), ('jar', 'Why are his cheeks so dry?'),
                    ('diaper', 'Is his new poop normal?')]) + link('Is that normal?'), corner='chat')
- + nxt('Next · 6–12 months', 'He’s wearing his lunch.', 'A new kind of mess, and a few new routines.'))
+ + nxt('Next · 6–12 months', 'He’s wearing his lunch again.', 'A new kind of mess, and a few new routines.'))
 
 P['older'] = (header('older', '9 months')
- + hero('6–12 MONTHS', 'He’s wearing his lunch.',
-        'Food in his hair, under his chin, and somehow even in his socks.', 'bib')
+ + hero('6–12 MONTHS', 'He’s wearing his lunch again.',
+        'In his hair, under his chin, and somehow even in his socks.', 'bib')
  + card('Most meals need a cloth, not a bath.',
         '<p>Wipe his hands, face and neck folds. When a bath is due, he’s ready for a bigger tub.</p>'
         + tiles([('uprighttub', 'Little tub, sitting up', 'Using its sitting side.'),
