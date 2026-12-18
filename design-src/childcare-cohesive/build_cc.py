@@ -58,7 +58,7 @@ EXTRA = '''
 .update{background:#fffaf0;border:1px solid #eadcae;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
 .update .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.6px;color:#7a6526}.update h3{font:800 15px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
 .alertc{background:#fbede7;border:1px solid #f0cdbf}.alertc h2{color:#8a3a27}.alertc .link{border-top-color:#efcfc3;color:#8a3a27}.alertc .link b{color:#8a3a27}
-section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px;align-items:center;position:relative}.artopen>.eyebrow,.artopen>h1{grid-column:1/-1;padding-right:0}.artopen>.eyebrow{margin-bottom:6px}.artopen .oa{display:contents}.artopen .oa p{grid-column:1;margin:0;padding-right:0;align-self:start}.artopen .sd-art{position:static;transform:none;grid-column:2;width:84px;height:84px;margin:-20px -4px -20px 0;align-self:center}.artopen>svg.spark{display:none}
+section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px;align-items:center;position:relative}.artopen>.eyebrow,.artopen>h1{grid-column:1/-1;padding-right:0}.artopen>.eyebrow{margin-bottom:4px}.artopen .oa{display:contents}.artopen .oa p{grid-column:1;margin:0;padding-right:0;align-self:start}.artopen .sd-art{position:static;transform:none;grid-column:2;width:84px;height:84px;margin:-18px -6px -18px 0;align-self:center;overflow:visible}.artopen>svg.spark{display:none}
 .twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.twin div{background:#f6ecc6;border-radius:12px;padding:10px 12px}.twin b{display:block;font:750 13.5px Inter,sans-serif}.twin small{font-size:12.5px;color:#5d5a50}
 
 .qlab{font:800 10.5px Inter,sans-serif;letter-spacing:.5px;color:#7a6526;margin:12px 0 2px}
@@ -240,7 +240,7 @@ P['home-daycare'] = (head()
  + EXPLORE)
 
 P['family-care'] = (head()
- + opening2('FAMILY CARE', 'They already love him.', 'Now to figure out what caring for him looks like, together.', 'family')
+ + opening2('FAMILY CARE', 'They already love him.', 'Now to figure out together what caring for him looks like.', 'family')
  + card('Start with the easy stuff.', 'Before day one, agree on hours, money and check-ins. Either of you can speak up.')
  + card('A few things to get on the same page about.', '', ftiles([
         ('Sleep', 'On his back, in an empty crib.'), ('Car rides', 'Rear-facing, buckled in snugly.'),

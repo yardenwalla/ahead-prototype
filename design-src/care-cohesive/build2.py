@@ -194,7 +194,7 @@ P['wriggle'] = (header('wriggle', '5 months')
 
 P['older'] = (header('older', '9 months')
  + hero('6–12 MONTHS', 'He’s wearing his lunch.',
-        'It’s in his hair, under his chin, somehow even in his socks.', 'bib')
+        'Food in his hair, under his chin, and somehow even in his socks.', 'bib')
  + card('Most meals need a cloth, not a bath.',
         '<p>Wipe his hands, face and neck folds. When a bath is due, he’s ready for a bigger tub.</p>'
         + tiles([('uprighttub', 'Little tub, sitting up', 'Using its sitting side.'),

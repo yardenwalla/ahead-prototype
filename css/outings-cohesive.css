@@ -308,11 +308,12 @@
 #main .oax .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .oax .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
 /* Dec 18 (Yarden): the top-card drawing is centered on the card, beside the text */
-/* Dec 18 (Yarden): drawing top card. Title full width, drawing centered beside the lead, no corner mark */
+/* Dec 18 (Yarden): top card, drawing version. Compact: label and title full width in the same place as every other top card,
+   then the lead (max 2 lines) with the drawing centered beside it. Every top card keeps its label. Drawings are cropped to the same object size. */
 #main .oax section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 10px;align-items:center;position:relative}
 #main .oax .artopen>.eyebrow,#main .oax .artopen>h1{grid-column:1/-1;padding-right:0}
-#main .oax .artopen>.eyebrow{margin-bottom:6px}
+#main .oax .artopen>.eyebrow{margin-bottom:4px}
 #main .oax .artopen .oa{display:contents}
 #main .oax .artopen .oa p{grid-column:1;margin:0;padding-right:0;align-self:start}
-#main .oax .artopen .sd-art{position:static;transform:none;grid-column:2;width:84px;height:84px;margin:-20px -4px -20px 0;align-self:center}
+#main .oax .artopen .sd-art{position:static;transform:none;grid-column:2;width:84px;height:84px;margin:-18px -6px -18px 0;align-self:center;overflow:visible}
 #main .oax .artopen>svg.spark{display:none}
