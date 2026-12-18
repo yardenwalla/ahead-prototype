@@ -50,7 +50,7 @@
 #main .oax .save{height:13px;width:11px;flex:none;color:#d7a58a;margin-left:auto}
 #main .oax .prompt[aria-pressed=true] .save{fill:#8a4a2c;color:#8a4a2c}
 #main .oax .prompt[aria-pressed=true] .bubble{background:#f6cdb6}
-#main .oax .feature{display:flex;align-items:flex-start;gap:12px;padding:16px}
+#main .oax .feature{display:flex;align-items:center;gap:12px;padding:16px}
 #main .oax .mint{background:#fde3d3;box-shadow:none}
 #main .oax .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 #main .oax .spot svg{width:74px;height:72px}
@@ -307,3 +307,9 @@
 /* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
 #main .oax .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .oax .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
+/* Dec 18 (Yarden): the top-card drawing is centered on the card, beside the text */
+#main .oax section.hero.artopen{position:relative}
+#main .oax .artopen .oa{display:block}
+#main .oax .artopen .oa p{padding-right:86px}
+#main .oax .artopen .sd-art{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:84px;height:84px;margin:0}
+#main .oax .artopen h1{padding-right:86px}

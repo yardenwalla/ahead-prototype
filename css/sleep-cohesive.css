@@ -51,7 +51,7 @@
 #main .slx .save{height:13px;width:11px;flex:none;color:#97a9c8;margin-left:auto}
 #main .slx .prompt[aria-pressed=true] .save{fill:#3d5a86;color:#3d5a86}
 #main .slx .prompt[aria-pressed=true] .bubble{background:#d6e1f4}
-#main .slx .feature{display:flex;align-items:flex-start;gap:12px;padding:16px}
+#main .slx .feature{display:flex;align-items:center;gap:12px;padding:16px}
 #main .slx .mint{background:#e2eaf8;box-shadow:none}
 #main .slx .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 #main .slx .spot svg{width:74px;height:72px}
@@ -306,8 +306,8 @@
 #main .slx p.after{margin-top:10px}
 #main .slx .flink{display:block;font-weight:700;font-size:14.5px;color:#3d5a86;margin-top:8px}
 #main .slx .flink+.flink{margin-top:4px}
-#main .slx .feature{align-items:flex-start}
-#main .slx .feature .spot{margin-top:2px}
+#main .slx .feature{align-items:center}  /* Dec 18 (Yarden): side-note pictures centered, like every guide */
+#main .slx .feature .spot{margin-top:0}
 #main .slx .next{width:100%;margin-bottom:12px}
 #main .slx .next.static b{display:none}
 #main .slx p.foot{font-size:12.5px;text-align:center;color:#55605f;margin:4px 8px 18px;line-height:1.4}

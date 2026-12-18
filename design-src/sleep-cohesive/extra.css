@@ -31,8 +31,8 @@
 #main .slx p.after{margin-top:10px}
 #main .slx .flink{display:block;font-weight:700;font-size:14.5px;color:#3d5a86;margin-top:8px}
 #main .slx .flink+.flink{margin-top:4px}
-#main .slx .feature{align-items:flex-start}
-#main .slx .feature .spot{margin-top:2px}
+#main .slx .feature{align-items:center}  /* Dec 18 (Yarden): side-note pictures centered, like every guide */
+#main .slx .feature .spot{margin-top:0}
 #main .slx .next{width:100%;margin-bottom:12px}
 #main .slx .next.static b{display:none}
 #main .slx p.foot{font-size:12.5px;text-align:center;color:#55605f;margin:4px 8px 18px;line-height:1.4}

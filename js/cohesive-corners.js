@@ -21,8 +21,16 @@
     const line = lastLine(h); if (!line) return;
     const room = (cr.left - 10) - line.right;           // 10px = the drawing's left margin
     if (room < 8) return;                               // a long heading: leave the drawing where it is
-    const lift = Math.min(overhang, cr.top - line.top);
+    // Line the drawing up with the heading's last line, so it never crowds the tiles or bubbles under it
+    const lift = cr.top - line.top;
     if (lift > 0) corner.style.marginTop = (-lift) + 'px';
+    // Keep at least 16px between a moved drawing and whatever comes under the paragraph (tiles, icons)
+    const next = p.nextElementSibling;
+    if (next) {
+      next.style.marginTop = '';
+      const gap = next.getBoundingClientRect().top - corner.getBoundingClientRect().bottom;
+      if (gap < 16) next.style.marginTop = (parseFloat(getComputedStyle(next).marginTop) + 16 - gap) + 'px';
+    }
   }
   // A long heading leaves no room, but question bubbles are narrow: if the bubbles under the paragraph
   // stop short of the drawing, the drawing may sit beside the first of them instead of above them.

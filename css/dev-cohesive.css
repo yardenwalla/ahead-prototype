@@ -51,7 +51,7 @@
 #main .dvx .save{height:13px;width:11px;flex:none;color:#9e8fbf;margin-left:auto}
 #main .dvx .prompt[aria-pressed=true] .save{fill:#5b4888;color:#5b4888}
 #main .dvx .prompt[aria-pressed=true] .bubble{background:#d7cdeb}
-#main .dvx .feature{display:flex;align-items:flex-start;gap:12px;padding:16px}
+#main .dvx .feature{display:flex;align-items:center;gap:12px;padding:16px}
 #main .dvx .mint{background:#e6e0f7;box-shadow:none}
 #main .dvx .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 #main .dvx .spot svg{width:74px;height:72px}

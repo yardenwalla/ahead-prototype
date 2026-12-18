@@ -50,7 +50,7 @@
 #main .hc .save{height:13px;width:11px;flex:none;color:#8aa391;margin-left:auto}
 #main .hc .prompt[aria-pressed=true] .save{fill:#24684d;color:#24684d}
 #main .hc .prompt[aria-pressed=true] .bubble{background:#d4e9da}
-#main .hc .feature{display:flex;align-items:flex-start;gap:12px;padding:16px}
+#main .hc .feature{display:flex;align-items:center;gap:12px;padding:16px}
 #main .hc .mint{background:#e3f1e6;box-shadow:none}
 #main .hc .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 #main .hc .spot svg{width:74px;height:72px}

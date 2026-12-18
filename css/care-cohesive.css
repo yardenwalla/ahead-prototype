@@ -51,7 +51,7 @@
 #main .ecx .save{height:13px;width:11px;flex:none;color:#8fb2bf;margin-left:auto}
 #main .ecx .prompt[aria-pressed=true] .save{fill:#275e73;color:#275e73}
 #main .ecx .prompt[aria-pressed=true] .bubble{background:#cde3eb}
-#main .ecx .feature{display:flex;align-items:flex-start;gap:12px;padding:16px}
+#main .ecx .feature{display:flex;align-items:center;gap:12px;padding:16px}
 #main .ecx .mint{background:#dcecf2;box-shadow:none}
 #main .ecx .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 #main .ecx .spot svg{width:74px;height:72px}

@@ -54,7 +54,7 @@ p{font-size:14px;color:#3c4540;line-height:1.42}
 .prompt[aria-pressed=true] .save{fill:#24684d;color:#24684d}
 .prompt[aria-pressed=true] .bubble{background:#d4e9da}
 /* features */
-.feature{display:flex;align-items:flex-start;gap:12px;padding:16px}
+.feature{display:flex;align-items:center;gap:12px;padding:16px}
 .mint{background:#e3f1e6;box-shadow:none}
 .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 .spot svg{width:74px;height:72px}
