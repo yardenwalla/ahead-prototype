@@ -54,16 +54,17 @@
 
   /* ---------- Stage pages: story cards whose rows are the checklist ---------- */
   // Row names fit one line on a 390px phone; each keeps its step page's key words.
-  const ROW = { cribspot: ['Keep cords from the crib', 'Their loops can reach inside'], changing: ['Set up the changing spot', 'Everything in reach, so you never step away'], gear: ['Check swings and bouncers', 'Great for a few free minutes, never for sleep'],
+  const ROW = { cribspot: ['Keep cords from the crib', 'Their loops can reach inside'], changing: ['Set up the changing spot', 'Supplies close by, and a hand on {o}'], gear: ['Check swings and bouncers', 'Handy for a few minutes. Never for sleep.'],
     seat: [null, 'Rear-facing, and snug enough to pass the pinch test'], sleep: [null, 'A fitted sheet, and nothing else'],
     small: [null, 'If it fits through a toilet-paper tube, it goes up high'], kitchen: ['Lock the stove and oven', 'To {o}, a knob is a toy that turns'],
     swaddle: ['Stop swaddling', 'A light sack, nothing weighted'], bassinet: ['Move to the crib', 'Or at its weight limit'], bags: ['Put visitors’ bags up high', 'They often hold medicines'],
     mattress: ['Lower the crib mattress', 'See the crib’s manual'], mattress2: ['Lower the mattress fully', 'The lowest setting it has'], windows: ['Add window stops', 'So they open 4 inches at most'] };
+  // Rows open their how-to page (chevron). Marking done lives on that page ("Mark as done"), never on the row,
+  // per the design system's tapping rule; once marked, the chevron becomes a quiet "✓ Done".
   function tickRows(ids) {
     const sf = SF();
     return `<div class="rows">${ids.map(id => { const x = sf.STEP[id], s = sf.status(id);
-      return `<div class="r task${s ? ' is-' + s : ''}"><button class="rt" onclick="${sf.open(id)}"><span class="ic">${icon(x.i)}</span><span class="t"><b>${F((ROW[id] || [])[0] || x.rt || x.t)}</b><small>${s === 'na' ? F('Doesn’t apply to your home') : F((ROW[id] || [])[1] || x.s)}</small></span></button>`
-        + `<button class="tick" role="checkbox" aria-checked="${s === 'done'}" aria-label="${esc('Mark done: ' + F(x.t))}" onclick="sfSet('${id}','${s === 'done' ? '' : 'done'}')">${s === 'done' ? '✓' : s === 'na' ? '–' : ''}</button></div>`; }).join('')}</div>`;
+      return `<button class="r${s ? ' is-' + s : ''}" onclick="${sf.open(id)}"><span class="ic">${icon(x.i)}</span><span class="t"><b>${F((ROW[id] || [])[0] || x.rt || x.t)}</b><small>${s === 'na' ? F('Doesn’t apply to your home') : F((ROW[id] || [])[1] || x.s)}</small></span>${s === 'done' ? '<span class="donechip">✓ Done</span>' : '<b class="chev">›</b>'}</button>`; }).join('')}</div>`;
   }
   const story = (h, p, device, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${p ? `<p>${F(p)}</p>` : ''}${device || ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
   const storyC = (h, p, d, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${corner(d)}${p ? `<p>${F(p)}</p>` : ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
