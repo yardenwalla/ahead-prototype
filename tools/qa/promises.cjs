@@ -116,7 +116,8 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   for (const feed of ['Breast milk', 'Formula', 'Both']) {
     const a = boot({ name: 'Ari', dob, feed, pronouns: 'he', id: 'c', joined: dob }, {}, {}, at(0, 10));
     const shown = m => MONTHS[m].notice.map(r => (r[5] && feed === 'Formula' ? r[5] : r).join(' ')).join(' ');
-    const ft = text(open(a, 'topic:Feeding')), perDay = (ft.match(/Feeds a day (\d+–\d+)/) || ft.match(/(\d+–\d+)\s*Feeds\b/) || [])[1];   // Dec 5: the new Newborn glance reads "8–12 · Feeds"
+    const ft = text(open(a, 'topic:Feeding')), perDay = (ft.match(/Feeds a day (\d+–\d+)/) || ft.match(/(\d+–\d+)\s*Feeds\b/) || ft.match(/\bFeeds\s*(\d+–\d+)/i) || [])[1];   // Dec 18: the cohesive page reads "Feeds · 8–12"
+      // Dec 5: the new Newborn glance reads "8–12 · Feeds"
     check(perDay && digits(shown(0)).includes(perDay), `${feed}: Home’s newborn feed count is Feeding’s ${perDay} a day`);
     check(text(open(a, 'home')).includes(perDay), `${feed}: the newborn month card says ${perDay} a day too`);
     if (feed === 'Formula') check(!/low milk|days between poops|breastfed/i.test(shown(0) + shown(1)), 'Formula: Home has no breastfed-only lines');
