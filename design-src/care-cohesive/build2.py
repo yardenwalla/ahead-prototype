@@ -179,7 +179,7 @@ P['wriggle'] = (header('wriggle', '5 months')
         + tiles([('teether2', 'Something cool', 'Chilled, not frozen.'),
                  ('gumrub2', 'A gum rub', 'With a clean finger.')])
         + '<p class="after"><b>Fever?</b> Don’t assume it’s teething.</p>'
-        + link('What helps with teething') + link('No teeth yet? Wipe his gums') + link('First tooth already? Start brushing'))  # Dec 18: no corner drawing, the card has photos
+        + link('What helps with teething') + link('No teeth yet? Wipe his gums'))  # Dec 18: no corner drawing, the card has photos
  + feature('drop', 'And that wet little chin.', 'Pat drool away, don’t rub. A thin layer of petroleum jelly protects his skin.')
  + card('Then there’s all that rolling.',
         '<p>That first roll can catch you mid-change.</p>'
