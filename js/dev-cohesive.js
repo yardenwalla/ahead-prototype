@@ -80,7 +80,7 @@
       lead: '{S’s} not just watching anymore. {S’s} starting to answer you and reach for things.',
       photo: [D + 'hero-2.jpg?v=3', '60% 50%', 'A mom face to face with her baby'],
       cards: [
-        { h: 'Your first little conversations.', p: 'Say something, then wait for {p} reply.',
+        { h: 'Your first little conversations.', p: 'Say something, then give {o} a chance to answer.',
           chat: [['smile', '“Hi, Maya!”', 'You'], ['clock', 'Give {o} a beat.', 'You pause'], ['chat', '“Aah!”', '{P} turn']],
           after: 'A smile or a wiggle counts as an answer.', links: [['More ways to chat with {o}', 'chg:Development:d:idea:4:sound-answer']] },
         { h: 'Wait, did {s} just swipe at that?', p: 'First a swipe, then a toy {s} can hold. Give {o} something easy to reach.',
@@ -122,7 +122,7 @@
       firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i],
         ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i],
         ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i]]],
-      signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. These three are a good place to start.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
+      signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. Start with these three.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
       next: ['9–11 months', 'Look who’s getting up in the world.', 'The sofa might become {p} favorite playground.']
     },
     12: {
@@ -130,7 +130,7 @@
       lead: '{S’s} discovering a whole new level of the room. And the sofa is {p} new playground.',
       photo: [D + 'walk-pull.jpg', '50% 0%', 'A baby pulling up at a sofa'],
       cards: [
-        { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may start to move along the furniture.',
+        { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may move along the furniture.',
           tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Something sturdy'], [D + 'walk-cruise.jpg', 'Cruising', 'Sideways steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
           after: 'A clear floor, stable furniture and bare feet help.',
           links: [['How standing and first steps develop', area(12, 'Movement')], ['Ways to support early steps', 'chg:Development:d:more:12']] },
@@ -165,6 +165,7 @@
     ['.symptoms strong', '.symptoms', 12], ['.symptoms small', '.symptoms', 12], ['.stat span', '.stats', 12],
     ['.bubble', '.prompts', 12], ['.link span', null, 12], ['.next p', null, 12], ['h3.sub', null, 13]];
   window.dvxFit = function () {
+    return; // Dec 17 (Yarden): no shrinking to fit. Titles keep one size and wrap when they need to.
     const root = document.querySelector('#main .dvx'); if (!root) return;
     FIT.forEach(([sel, grp, min]) => {
       const groups = new Map();

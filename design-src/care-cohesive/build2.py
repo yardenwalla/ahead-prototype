@@ -255,7 +255,7 @@ body{margin:0;background:#eae7e2;font-family:Figtree,Inter,Arial,sans-serif;colo
 #main .ecx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#275e73}
 #main .ecx .celebrate{margin-bottom:12px}
 #main .ecx .celebrate p{margin-top:3px}
-#main .ecx .feature .copy p{font-size:13.5px}
+#main .ecx .feature .copy p{font-size:14px}
 """
 board = ''.join(f'<article id="{sid}"><div class="boardlabel">{lab}</div><div id="main"><div class="ecx">{P[sid]}</div></div></article>'
                 for sid, lab, _ in STAGES)

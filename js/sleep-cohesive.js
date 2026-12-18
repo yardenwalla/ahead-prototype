@@ -193,6 +193,7 @@
     ['.steps3 b', '.steps3', 12], ['.steps3 small', '.steps3', 11.5], ['.stat span', '.stats', 11.5], ['.stat strong', '.stats', 17],
     ['.bubble', '.prompts', 12.5], ['.link span', null, 12.5], ['.rows .r b', '.rows', 13], ['.rows .r small', '.rows', 12], ['.ask .bubble', null, 12.5], ['.vstats span', '.vstats', 11.5], ['.next p', null, 12], ['.pairitem small', '.pair', 11.5]];
   window.slxFit = function () {
+    return; // Dec 17 (Yarden): no shrinking to fit. Titles keep one size and wrap when they need to.
     const root = document.querySelector('#main .slx'); if (!root) return;
     FIT.forEach(([sel, grp, min]) => {
       const groups = new Map();

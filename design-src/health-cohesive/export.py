@@ -78,5 +78,6 @@ for m in re.finditer(r'([^{}]+)\{([^{}]*)\}',css):
         parts.append('#main .hc '+s)
     if parts: out.append(','.join(parts)+'{'+body+'}')
 open(f'{REPO}/css/health-cohesive.css','w').write('/* Ahead · Health, Dec 16 (cohesive): the approved mock styles, scoped to .hc */\n'+'\n'.join(out)+'\n'
-  +'/* Dec 17 consistency pass: the same 16px page gutter as the other guides */\n#main div.hc.hc{width:auto;max-width:none;margin:0 -4px!important;padding:0 0 8px!important}\n')
+  +'/* Dec 17 consistency pass: the same 16px page gutter as the other guides */\n#main div.hc.hc{width:auto;max-width:none;margin:0 -4px!important;padding:0 0 8px!important}\n'
+  +'#main .hc .feature .link{border-top-width:0;padding-top:0;margin-top:10px}\n#main .hc .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}\n')
 print('ok', len(json.dumps(data)))

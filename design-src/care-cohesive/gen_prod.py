@@ -47,8 +47,8 @@ open(f'{REPO}/css/care-cohesive.css', 'w').write(
     '/* Ahead · Everyday care, Dec 16 (cohesive): Childcare\'s approved stylesheet, scoped to .ecx, in Everyday care blue */\n'
     + css + '\n' + '\n'.join(extra_rules)
     + "\n#main div.ecx.ecx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}"
-    + "\n#main .ecx .feature .link{border-top-color:#0000001a;font-size:14px;margin-top:10px;padding-top:10px}"
-    + "\n#main .ecx .feature .link+.link{margin-top:0}"
+    + "\n#main .ecx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}"
+    + "\n#main .ecx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}"
     + "\n#main .ecx a[role=button]{cursor:pointer;text-decoration:none}"
     + "\n#main .ecx .seg a{cursor:pointer}"
     + "\n#main .ecx .tabs a{cursor:pointer;position:relative}"

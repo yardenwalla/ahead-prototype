@@ -105,7 +105,7 @@ PAGES = {
     card('Now for all those little questions.', 'After the exam, bring up whatever’s on your mind.',
          bubbles([('moon', 'Can he sleep longer at night?'), ('face', 'Is this much fussiness normal?'), ('bottle', 'Is he eating enough?')]) + NOTES, 'heartchat'),
     feature('GOOD TO KNOW', 'And how are you doing?', 'Feeding struggles, worry, feeling overwhelmed: it’s all fair game.', 'heart'),
-    card('Any shots?', 'Usually not. His next hepatitis B shot often comes at 2 months.', link('Vaccines &amp; screenings', 'shield'), 'shield'),
+    card('Any shots?', 'Usually not. His next hepatitis B shot often comes with his 2-month shots.', link('Vaccines &amp; screenings', 'shield'), 'shield'),
    ], next=('at 2 months', 'His first big shot day.', 'Here’s how the day usually goes.', 'month-2.html')),
  'month-2': dict(age='2 months', img='checkup-4', pos='50% 30%', k='2-MONTH CHECKUP · COMING UP', h='His first big shot day.',
    p='The usual checkup, with one big new thing at the end. Here’s how the day usually goes.',
@@ -114,7 +114,7 @@ PAGES = {
          bubbles([('scale', 'Is his weight gain on track?'), ('moon', 'Can we stop waking him to feed?')]) + NOTES, 'steth'),
     card('Then comes the new part.', 'Some vaccines come combined, and one is by mouth.',
          pair([('syringe', '6 vaccines', 'Against 8 illnesses'), ('drop', '1 by mouth', 'The rest are shots')]) + link('What he’s getting &amp; why'), 'syringe'),
-    feature('GOOD TO KNOW', 'The crying is the hard part.', 'Especially for you. Dress him in something easy to take off, have a feed ready and give him lots of&nbsp;cuddles.', 'heart'),
+    feature('GOOD TO KNOW', 'The crying is the hard part.', 'Especially for you. Dress him in something easy to take off, have a feed ready and give him lots of cuddles.', 'heart'),
     card('When you get home…', 'He may be off for a day or two.',
          symptoms([('moon', 'Sleepier'), ('heart', 'Fussier'), ('syringe', 'Sore legs')]) + link('After shots: what’s normal &amp; when to call'), 'sofa'),
    ], next=('at 4 months', 'Round two. You know the drill.', 'A familiar visit, with more to talk about.', 'month-4.html')),
@@ -151,7 +151,7 @@ PAGES = {
    p='Remember the tiny baby at his first weigh-in? A year later, you’re getting ready for toddlerhood.',
    body=[
     card('The big talk: food and milk.', 'After the usual exam, expect to talk about a big shift: food takes the lead, with milk alongside.',
-         '<div class="transition"><div>' + ART['bottle'] + '<strong>Until now</strong><small>Milk first, food&nbsp;alongside</small></div><b>→</b><div>' + ART['bowl'] + '<strong>From here</strong><small>Meals and snacks, milk alongside</small></div></div>'
+         '<div class="transition"><div>' + ART['bottle'] + '<strong>Until now</strong><small>Milk first, food alongside</small></div><b>→</b><div>' + ART['bowl'] + '<strong>From here</strong><small>Meals and snacks, milk alongside</small></div></div>'
          + bubbles([('cup', 'How do we move on from bottles?'), ('bottle', 'How much milk does he need?')]) + NOTES),
     card('A different kind of poke.', 'There may be a quick blood test for iron or lead.', link('His first blood tests'), 'drop'),
     card('And some new vaccines, too.', 'Like measles, mumps and rubella. A mild fever or rash a week or two later is normal.',

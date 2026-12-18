@@ -51,7 +51,7 @@
 #main .ecx .save{height:13px;width:11px;flex:none;color:#8fb2bf;margin-left:auto}
 #main .ecx .prompt[aria-pressed=true] .save{fill:#275e73;color:#275e73}
 #main .ecx .prompt[aria-pressed=true] .bubble{background:#cde3eb}
-#main .ecx .feature{display:flex;align-items:center;gap:12px;padding:16px}
+#main .ecx .feature{display:flex;align-items:flex-start;gap:12px;padding:16px}
 #main .ecx .mint{background:#dcecf2;box-shadow:none}
 #main .ecx .spot{width:74px;height:72px;flex:none;display:grid;place-items:center;position:relative}
 #main .ecx .spot svg{width:74px;height:72px}
@@ -114,7 +114,7 @@
 #main .ecx .srow .chev{margin-left:auto}
 #main .ecx .feature .chev{margin-left:4px}
 #main .ecx .sd-hero{display:flex;align-items:center;gap:6px;padding:10px 4px 14px}
-#main .ecx .sd-hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
+#main .ecx .sd-hero h1{font:800 22px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
 #main .ecx .sd-hero p{font-size:14px}
 #main .ecx .sd-art{width:112px;height:112px;flex:none;margin:-10px -6px -10px 0}
 #main .ecx .sd-urgent{display:flex;align-items:center;gap:10px;background:#fbede7;border:1.5px solid #f0cdbf;border-radius:20px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}
@@ -262,13 +262,13 @@
 #main .ecx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#275e73}
 #main .ecx .celebrate{margin-bottom:12px}
 #main .ecx .celebrate p{margin-top:3px}
-#main .ecx .feature .copy p{font-size:13.5px}
+#main .ecx .feature .copy p{font-size:14px}
 #main div.ecx.ecx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}
 #main .ecx a[role=button]{cursor:pointer;text-decoration:none}
 #main .ecx .seg a{cursor:pointer}
 #main .ecx .tabs a{cursor:pointer;position:relative}
 #main .ecx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#255b70}
 #main .ecx .ec-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* Dec 17 consistency pass: links inside Good to know / heads up are divided rows, like Sleep and Childcare */
-#main .ecx .feature .link{border-top-color:#0000001a;font-size:14px;margin-top:10px;padding-top:10px}
-#main .ecx .feature .link+.link{margin-top:0}
+/* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
+#main .ecx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
+#main .ecx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
