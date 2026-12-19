@@ -6,7 +6,7 @@
     + '#main .stage-note span{flex:1 1 auto}'
     + '#main .stage-note button{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;margin:0!important;min-height:0!important;width:auto!important;font:700 13px/1.35 Inter,system-ui,sans-serif!important;color:var(--sn-ink,#3c4540)!important;cursor:pointer;white-space:nowrap}'
     + '.stage-note-hidden{display:none!important}';
-  var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
+  var style = document.createElement('style'); style.textContent = CSS; (document.head || document.documentElement || {appendChild: function () {}}).appendChild(style);
 
   function apply() {
     var main = document.getElementById('main'); if (!main) return;
