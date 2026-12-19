@@ -398,3 +398,54 @@
 #main .slx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .slx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
 #main .slx .fit{white-space:normal}
+/* Dec 19: Newborn subpages (js/sleep-subs.js) */
+#main .slx.sls .hero .viz{background:#fff;border-radius:14px;padding:12px}
+#main .slx.sls .vh{font:750 13px Inter,sans-serif;color:#34507a;margin:0 0 8px}
+#main .slx.sls .vnote{font-size:12.5px;color:#55605f;margin-top:8px}
+#main .slx.sls .seg{background:#e7eefa;box-shadow:none;height:34px;margin:0 0 10px}
+#main .slx.sls .seg a{font-size:13px;font-weight:700}
+#main .slx.sls .card .seg{margin-top:12px}
+#main .slx.sls .photo{margin-top:0}
+#main .slx.sls .photo img{aspect-ratio:3/2}
+#main .slx.sls .photo .lab{font-size:12px}
+#main .slx.sls .bedph .hs{cursor:pointer;animation:slspulse 2.4s ease-out 2}
+#main .slx.sls .bedph .hs:after{content:' ›';color:#7f95b8}
+@keyframes slspulse{0%{box-shadow:0 0 0 0 #3d5a8655}70%{box-shadow:0 0 0 10px #3d5a8600}100%{box-shadow:0 0 0 0 #3d5a8600}}
+#main .slx.sls .why{font-size:13px;line-height:1.4;color:#3c4540;margin-top:10px}
+#main .slx.sls .why b{color:#191c20}
+#main .slx.sls .ringv{display:flex;align-items:center;gap:14px}
+#main .slx.sls .ring{width:70px;height:70px;flex:none}
+#main .slx.sls .ring .arc{animation:slsring 1.6s ease-out}
+@keyframes slsring{from{stroke-dashoffset:163.4}to{stroke-dashoffset:40}}
+#main .slx.sls .ringv p{font-size:13.5px;line-height:1.4;color:#3c4540}
+#main .slx.sls .ringv p b{color:#191c20}
+#main .slx.sls .tiles .tp{position:relative}
+#main .slx.sls .tiles .tp img{width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:12px;display:block}
+#main .slx.sls .tiles.three .tp img{aspect-ratio:1/1}
+#main .slx.sls .tiles .nb{position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;background:#3d5a86;color:#fff;font:800 12px/22px Inter,sans-serif;text-align:center}
+#main .slx.sls .tiles.outfit{grid-template-columns:1fr 18px 1fr;align-items:center}
+#main .slx.sls .tiles.outfit img{width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:12px;display:block;border:4px solid #fff;box-shadow:0 0 0 1px #e8eae5}
+#main .slx.sls .tiles .plus{text-align:center;font:700 18px Inter,sans-serif;color:#7f95b8}
+#main .slx.sls .xchips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+#main .slx.sls .xchips span{background:#f1f4fa;border-radius:12px;padding:10px 4px;text-align:center;font:700 12.5px Inter,sans-serif;color:#4a5360;position:relative}
+#main .slx.sls .xchips span:before{content:'✕';display:block;color:#b0573f;font-size:13px;margin-bottom:2px}
+#main .slx.sls .rows .r.still{cursor:default}
+#main .slx.sls .link small.src{font-size:12px;color:#55605f;font-weight:600;margin-left:auto}
+#main .slx.sls .link small.src+b{margin-left:6px}
+#main .slx.sls .urg{background:#fbe9e3;box-shadow:none}
+#main .slx.sls .urg h2{color:#8a3a27}
+#main .slx.sls .urg h2{font-size:18.5px}#main .slx.sls .urg p{font-size:14px;line-height:1.42;margin-top:4px;color:#3c4540}#main .slx.sls .urg .link{border-top-color:#f0cdbf;color:#8a3a27}#main .slx.sls .urg .link b{color:#8a3a27}
+#main .slx.sls .urg p b{color:#8a3a27}
+#main .slx.sls .hero .heroimage{aspect-ratio:3/2}
+#main .slx.sls .hero .viz .tiles{margin-top:0}
+#main .slx.sls .bedph .hs.active{background:#3d5a86;color:#fff;border-color:#3d5a86}
+#main .slx.sls .bedph .hs.active:after{color:#cbd7ec}
+#main .slx.sls .tiles.arrowed .plus{font-size:20px}
+#main .slx.sls .tiles.outfit.arrowed img{border:0;box-shadow:none;aspect-ratio:1/.85}
+#main .slx.sls .side{display:flex;gap:12px;align-items:center;margin-top:12px}
+#main .slx.sls .side img{width:88px;height:88px;border-radius:14px;object-fit:cover;flex:none}
+#main .slx.sls .side p{font-size:14.5px;line-height:1.42;margin:0}
+#main .slx.sls .cribs{width:100%;height:auto;margin-top:12px;display:block}
+#main .slx.sls .cribp{margin-top:10px}
+#main .slx.sls .cpair .pairitem{display:flex;flex-direction:column;align-items:center;text-align:center}
+#main .slx.sls .cpair .pairitem svg{margin:0 auto 6px}
