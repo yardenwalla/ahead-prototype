@@ -141,13 +141,13 @@
     + sec('Is it time to ditch the swaddle?', 'As soon as {s} {start|starts} trying to roll, yes. {S}’ll need those little arms free to move safely.',
       `<div class="tiles outfit arrowed"><div class="t"><img src="${S}nb-swaddle.jpg" alt="" style="object-position:50% 40%"><b>${F('The swaddle')}</b><small>${F('For now')}</small></div><span class="plus">→</span><div class="t"><img src="${SP}swaddle-after.jpg" alt="" style="object-position:50% 50%"><b>${F('A sleep sack')}</b><small>${F('Arms free')}</small></div></div>`)
     + sec('Wait. {S’s} sleeping on {p} tummy?', 'Do you need to turn {o} back over? It depends on what {s’s} learned to do.',
-      tiles([[SP + 'tummy.jpg', 'Only rolls one way', 'Gently turn {o} over.', '50% 35%'], ['assets/dev/roll-tummy-back.jpg', 'Rolls both ways', 'You can let {o} sleep where {s} is.', '40% 50%']])
+      pair([['arms', 'Only rolls one way', 'Gently turn {o} over.'], ['face', 'Rolls both ways', 'You can let {o} sleep where {s} is.']])
       + after('Either way, start every sleep on {p} back.'))
-    + sec('Getting too big for the bassinet?', '', side(SP + 'bassinetnap.jpg', '50% 50%', 'Check its weight and movement limits. Once {s} {reach|reaches} either, it’s time for the crib.') + after('Every bassinet is a little different.'))
-    + sec('And as {s} {get|gets} higher, the mattress goes lower.', '', cribs() + `<p class="cribp">${F('Lower it before {s} can sit, and all the way down before {s} can pull to stand.')}</p>` + after('Follow your crib’s instructions.'),
+    + `<section class="card"><h2>${F('Getting too big for the bassinet?')}</h2><div class="corner">${K().A.crib()}</div><p>${F('Check its weight and movement limits. Once {s} {reach|reaches} either, it’s time for the crib.')}</p>${after('Every bassinet is a little different.')}</section>`
+    + sec('And as {s} {get|gets} higher, the mattress goes lower.', '', cribs() + `<p class="cribp">${F('Lower it before {s} can sit, and all the way down before {s} can pull to stand.')}</p>`,
       [['Lowering {p} crib mattress', 'Sleep:d:mattress']])
-    + sec('Does that mean {s’s} ready for {p} own room?', '', side(SP + 'room.jpg', '40% 50%', 'Not necessarily. A crib can stay in your room, too.') + after('Share a room for at least the first 6 months. After that, you can decide when you’re ready.'))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'crib', h: 'That empty bed won’t have to stay empty forever.', p: 'After {p} first birthday, you can introduce a small, safe comfort toy.' }));
+    + `<section class="card"><h2>${F('Does that mean {s’s} ready for {p} own room?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Not necessarily. A crib can stay in your room, too. Share a room for at least the first 6 months, then decide when you’re ready.')}</p></section>`
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'That empty bed won’t have to stay empty forever.', p: 'After {p} first birthday, you can introduce a small, safe comfort toy.' }));
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough };
   const YOUNG_ONLY = { 'd:rough': true };
