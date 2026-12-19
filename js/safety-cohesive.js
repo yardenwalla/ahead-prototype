@@ -341,10 +341,10 @@
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and cook on the back burners with handles turned in.', A.cup(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'Move them up high. A swallowed magnet means a trip to the ER.'),
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
-    bedrooms: { h1: 'Not just the nursery.', lead: 'Think about where {s} {hang|hangs} out while you’re getting dressed, too.', cards: () =>
+    bedrooms: { h1: 'Bedrooms, {p} and yours.', lead: '{S’ll} explore your room while you get dressed, too.', cards: () =>
       story('Remember that bare crib?', 'It stays that way. Keep it clear of blind cords, with the monitor 3 feet back.', cribDiagram(), ['cribspot'])
       + storyC('Now, what’s on your bedside table?', 'Medicines, coins and batteries land here. Lock medicines away, and move the rest up high.', icon('bag'), null)
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Even the heavy dresser.', 'Strap it to the wall, with nothing on top to climb for.', ['Strap furniture to the wall', ST('anchor')]),
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Strap anything that could tip.', 'If it rocks when you pull the top toward you, strap it to the wall. Heavy dressers too.', ['Strap furniture to the wall', ST('anchor')]),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
     bathroom: { h1: 'The best fix is a shut door.', lead: 'Close it when you leave. That’s one less room to worry about.', cards: () =>
       story('Even when it’s not bath time.', 'Babies can drown in an inch or two. Lock the toilet lid and empty buckets.',
