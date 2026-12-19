@@ -321,7 +321,7 @@
   /* ---------- Room pages (Dec 18, from Yarden's subpages mock): a short story per room, then one "done" for the room ---------- */
   const ROOM_STORY = {
     living: { h1: 'Try sitting on the floor.', lead: 'You’ll spot things you’ve walked past a hundred times.', cards: () =>
-      story('Well, look what we found.', 'Coins and batteries end up under the sofa. Anything that small goes into {p} mouth.',
+      story('Well, look what we found.', 'Coins and batteries end up under the sofa. Anything that small can go into {p} mouth.',
         photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]), ['small'])
       + storyC('Right at {p} eye level.', 'Cover the outlets {s} could reach, and tuck cords behind furniture.', icon('plug'), ['outlets'])
       + storyC('And when {s} {start|starts} reaching up?', '{S’ll} pull up on anything. Strap furniture and TVs to the wall.', icon('dresser'), ['anchor'])
@@ -412,75 +412,67 @@
   /* ---------- Step pages (Dec 18, from Yarden's "safety-refined" mock): a short story per task, then Done / Doesn't apply ---------- */
   const PPn = (a, aAlt, aT, aS, b, bAlt, bT, bS) => pair([[PH(a), aAlt, aT, aS, null], [PH(b), bAlt, bT, bS, null]], true);
   const PP = (a, aAlt, aT, aS, b, bAlt, bT, bS) => pair([[PH(a), aAlt, aT, aS, 'no'], [PH(b), bAlt, bT, bS, 'ok']], true);
+  const NHTSA = ['Find a certified car-seat check', "window.open('https://www.nhtsa.gov/campaign/right-seat','_blank')"];
   const STEP_STORY = {
-    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: 'Start with a rear-facing seat in the back.', na: true, cards: () =>
-      story('First, get the seat snug.', 'Install it with the seat belt or lower anchors, following both manuals. At the belt path, it should move less than 1 inch.', '', null)
-      + story('Now buckle {o} in.', 'Straps go at or below {p} shoulders, with the chest clip at armpit level.',
+    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: 'Keep it rear-facing in the back, never in front of an active airbag.', na: true, cards: () =>
+      story('First, get the seat snug.', 'Use the seat belt or lower anchors as both manuals say, and check the recline indicator.',
+        `<div class="bignum"><span class="ic">${icon('car')}</span><div><strong>${F('Under 1 inch')}</strong><small>${F('At the belt path, in any direction.')}</small></div></div>`, null)
+      + story('Now buckle {o} in.', 'Keep the straps at or below {p} shoulders and the chest clip at armpit height.',
         PP('seat-before', 'A baby in a rear-facing car seat with loose straps and the chest clip down on the belly', 'Loose, clip low', 'Too much slack', 'seat-after', 'The same baby with snug straps and the chest clip at armpit level', 'Snug, clip up', 'At the armpits'), null)
-      + story('How snug is snug enough?', 'Pinch the strap at {p} shoulder. If you can grab a fold, tighten it.', '', null)
-      + story('A little winter trick.', 'Skip bulky coats. Buckle {o} in, then lay a blanket over the straps.', '', null)
-      + feature('gtk', A.car(), 'GOOD TO KNOW', 'Never in front of an airbag.', 'A trained car-seat checker can look over your install, often for free.', ['Find a car-seat check', "window.open('https://www.nhtsa.gov/campaign/right-seat','_blank')"]), next: 'sleep' },
+      + story('Snug enough?', 'Pinch the strap at {p} shoulder. If you can grab a fold, tighten it.', '', null)
+      + story('A little winter trick.', 'Skip bulky coats. Buckle {o} in, then lay a blanket over the straps.', '', null, link(NHTSA[0], NHTSA[1])), next: 'sleep' },
     sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it.', cards: () =>
-      story('Just two things inside.', 'A firm, flat mattress and a fitted sheet. Leave out pillows, bumpers, toys and blankets.',
+      story('Ready for sleep.', 'Use the mattress made for {p} crib and a fitted sheet, with no gaps at the edges. Nothing else goes in.',
         PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'), null)
-      + story('But won’t {s} get cold?', 'A sleep sack that fits well keeps {o} warm in place of a blanket. Skip weighted ones.', '', null)
-      + story('Before that first sleep…', 'Press the mattress. It should feel firm and fit the crib with no gaps at the sides.', '', null)
-      + feature('gtk', A.crib(), 'GOOD TO KNOW', 'On {p} back, every sleep.', 'Skip loungers, wedges and anything inclined or weighted.'), next: 'cribspot' },
-    cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: 'Soon {s’ll} be grabbing everything.', na: true, cards: () =>
-      story('Start with the window.', 'Keep the crib away from windows, and choose cordless blinds. Tying cords up isn’t enough.',
+      + story('But won’t {s} get cold?', 'Try a sleep sack that fits well and isn’t weighted. Skip loungers and wedges, too.', '', null)
+      + feature('gtk', A.crib(), 'GOOD TO KNOW', 'On {p} back, every sleep.', 'Every nap and every night, even once {s} can roll.'), next: 'cribspot' },
+    cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: 'Keep every cord well out of reach.', na: true, cards: () =>
+      story('Start with the window.', 'Move the crib away from windows, and choose cordless shades. Tying cords up isn’t enough.',
         PP('cribspot-before', 'A crib right beside a window with a corded blind', 'Corded blind', 'Right by the crib', 'cribspot-after', 'The crib moved away from the window, which has a cordless shade', 'Cordless shade', 'Crib moved away'), null)
-      + story('And that little monitor?', 'Keep the monitor and its cord at least 3 feet from the crib.', cribDiagram(), null)
-      + story('One last look around {p} bed.', 'Move any other cords well out of {p} reach.', '', null), next: 'changing' },
+      + story('And that little monitor?', 'Keep the monitor and its cord at least 3 feet from the crib.', cribDiagram(), null), next: 'changing' },
     changing: { stage: 'First setup', h1: 'Even newborns wiggle.', lead: 'A little setup makes every change easier.', na: true, cards: () =>
       story('Get everything ready first.', 'Keep diapers, wipes and clothes within your reach, not {p}.',
         PP('changing-before', 'A changing table with a bare pad and nothing within reach', 'Nothing nearby', 'You’ll have to step away', 'changing-after', 'The same table with a strapped pad and a caddy of diapers and wipes beside it', 'All within reach', 'One hand stays on'), null)
-      + story('One hand stays with {o}.', 'Use the strap if there is one, and keep a hand on {o} anyway.', '', null)
-      + story('Forgot the wipes?', 'Bring {o} along, or change {o} on the floor.', '', null), next: 'gear' },
+      + story('One hand stays with {o}.', 'Use the strap if there is one, and keep a hand on {o}. Forgot something? Bring {o} along.', '', null), next: 'gear' },
     gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'Bouncers are handy while {s’s} awake and you’re nearby.', na: true, cards: () =>
-      story('Give it a spot on the floor.', 'Keep bouncers off beds, sofas and counters, and buckle {o} in every time.',
+      story('Give it a safe spot.', 'Use bouncers on the floor, never on furniture, and buckle {o} in every time.',
         PP('gear-before', 'A baby bouncer sitting on a kitchen counter', 'On the counter', 'It can tip off', 'gear-after', 'The same bouncer on a rug on the floor', 'On the floor', 'Nowhere to fall'), null)
       + story('What if {s} {drift|drifts} off?', 'Move {o} to {p} crib, on {p} back.', '', null)
       + story('Enjoy it while it lasts.', 'Stop at the limits in the manual, or once {s} {try|tries} to climb out.', '', null), next: 'swaddle' },
     swaddle: { stage: 'Rolling', h1: 'Time to free those little arms.', lead: 'Stop swaddling as soon as {s} {start|starts} trying to roll. Don’t wait for a full roll.', na: true, naLabel: 'We don’t swaddle', cards: () =>
-      story('Same cozy feeling, arms out.', 'Choose a sleep sack that fits well and leaves both arms free. Skip weighted ones.',
+      story('Same cozy feeling, arms out.', 'Choose a sleep sack that fits well and isn’t weighted. The neck shouldn’t slip over {p} chin.',
         PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until then', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From then on'), null)
-      + story('Before you zip {o} in…', 'Check the size guide. The neck shouldn’t slip over {p} chin.', '', null)
-      + story('And if the first night feels different?', 'Keep putting {o} down on {p} back. It can take a few nights to settle.', '', null), next: 'bassinet' },
-    bassinet: { stage: 'Rolling', h1: 'Outgrowing {p} little bed?', lead: 'Check the limits on your bassinet now.', na: true, cards: () =>
-      story('How do you know when it’s time?', 'Move {o} to the crib at any limit on the label, like weight or rolling over.',
-        PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until a limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'), null)
-      + story('New bed, same setup.', 'Give the crib a firm, flat mattress and a fitted sheet, with every side locked.', '', null)
+      + story('The first night might feel different.', 'Keep putting {o} down on {p} back. It can take a few nights to settle.', '', null), next: 'bassinet' },
+    bassinet: { stage: 'Rolling', h1: 'Outgrowing {p} little bed?', lead: '{P} bassinet won’t fit {o} forever.', na: true, cards: () =>
+      story('How do you know when it’s time?', 'Move {o} to the crib at any limit in the manual, like weight or rolling over.',
+        PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until a limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'), null, link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
       + story('{S} can still sleep beside you.', 'Keep the crib in your room for at least 6 months.', '', null)
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Check the crib, too.', 'Skip drop-side cribs and any made before June 2011.'), next: 'mattress' },
-    mattress: { stage: 'Rolling', h1: 'Time to lower the mattress.', lead: 'Do it before {s} can sit up on {p} own.', cards: () =>
-      story('One setting down.', 'Follow the crib manual, and lower it before {s} can sit or push up.',
+    mattress: { stage: 'Rolling', h1: 'Time to lower the mattress.', lead: 'Do it before {s} can sit up, or sooner if the manual says.', cards: () =>
+      story('Find the right height.', 'Follow your crib manual, and check the support can’t shift at any corner.',
         pair([[PH('crib-high'), 'A crib with the mattress on its highest setting', 'Newborn height', 'Until {s} {sit|sits}', null], [PH('crib-step1'), 'The same crib with the mattress one step lower', 'One step down', 'Before sitting', null]]), null)
-      + story('While you’re there…', 'Take down the mobile once {s} can push up on hands and knees.', '', null)
-      + story('Before you put {o} back in…', 'Press each corner. The mattress support shouldn’t shift or tilt.', '', null), next: 'small' },
+      + story('While you’re there…', 'Take down the mobile at 5 months, or once {s} {push|pushes} up on hands and knees.', '', null), next: 'small' },
     small: { stage: 'Rolling', h1: 'Look from down here.', lead: 'The floor is {p} new favorite spot.', cards: () =>
-      story('First, look for the little things.', 'Pick up coins and small toys. Anything that fits through a toilet-paper tube is a choking risk.',
+      story('First, look for the little things.', 'Pick up coins and small toys, and tape battery covers shut.',
         PP('small-before', 'Coins and a TV remote on the floor next to a baby’s play mat', 'Coins and a remote', 'Within rolling reach', 'small-after', 'The same floor, clear', 'All clear', 'Room to roll'), null)
-      + story('That includes the remote.', 'Tape battery covers shut, and lock away loose batteries and magnets.', '', null)
       + story('Give {o} room to practice.', 'Put a firm mat down, away from cords, stairs and sharp edges.', '', null)
-      + feature('peach', A.alarm(), 'A LITTLE HEADS UP', 'Batteries and magnets.', 'If {s} {swallow|swallows} one, go to the ER right away, even if {s} {seem|seems} fine.'), next: 'bags' },
-    bags: { stage: 'Rolling', h1: 'A spot for visitors’ bags.', lead: 'A bag on the floor is full of surprises.', na: true, cards: () =>
+      + feature('peach', A.alarm(), 'A LITTLE HEADS UP', 'Batteries and magnets.', 'Swallowed one? Go to the ER now, even if {s} {seem|seems} fine.'), next: 'bags' },
+    bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'Make a little spot for their bags.', na: true, cards: () =>
       story('Give guests a place for them.', 'Show them a hook or shelf {s} can’t reach.',
         PP('bags-before', 'An open handbag on the entryway floor', 'On the floor', 'Easy to dig into', 'bags-after', 'The same entryway with the bag hanging on a wall hook', 'On a hook', 'Out of reach'), null)
-      + story('Especially if there’s medicine inside.', 'Child-resistant caps only slow babies down. Gum, coins and batteries are risky too.', '', null), next: 'mattress2' },
+      + story('Especially if there’s medicine inside.', 'Gum, batteries and medicines often hide in bags. Child-resistant caps only slow babies down.', '', null), next: 'mattress2' },
     mattress2: { stage: 'Pulling up', h1: 'All the way down.', lead: 'Lower it before {s} can pull up to stand.', cards: () =>
-      story('The lowest setting this time.', 'Follow the crib manual to set the support all the way down.',
+      story('Find the right height.', 'Set the support at the lowest setting, and check every corner for movement.',
         pair([[PH('crib-step1'), 'A crib with the mattress one step down', 'One step down', 'Too high now', 'no'], [PH('crib-lowest'), 'The same crib with the mattress on its lowest setting', 'Lowest', 'Before standing', 'ok']]), null)
-      + story('Nothing to give {o} a boost.', 'Keep toys and pillows out of the crib, and furniture away from the rails.', '', null)
-      + story('Before {s} {try|tries} it out…', 'Press each corner. The support should stay firmly in place.', '', null), next: 'windows' },
-    windows: { stage: 'Pulling up', h1: 'A whole new view up here.', lead: 'A screen keeps bugs out, not babies in.', na: true, cards: () =>
-      story('Let the fresh air in, safely.', 'Fit stops so windows open 4 inches or less. Upstairs, pick ones an adult can release fast.',
+      + story('Nothing to give {o} a boost.', 'Keep the crib empty and move furniture back from it.', '', null), next: 'windows' },
+    windows: { stage: 'Pulling up', h1: '{S} can reach the windows.', lead: 'A screen keeps bugs out, not babies in.', na: true, cards: () =>
+      story('Let the fresh air in, safely.', 'Fit stops so windows open 4 inches or less, and test each one.',
         PP('windows-before', 'A window swung wide open', 'Wide open', 'Room to fall', 'windows-after', 'The same window held a few inches open by a window stop', 'Window stop', '4 inches or less'), null)
-      + story('And make it harder to get there.', 'Move furniture away from windows, and choose cordless blinds.', '', null)
-      + story('Give it a try before {s} {do|does}.', 'Test each stop, and make sure an adult can still open the window in a hurry.', '', null), next: 'kitchen' },
+      + story('Make it harder to get there.', 'Move furniture away, and pick stops an adult can release in a fire.', '', null), next: 'kitchen' },
     kitchen: { stage: 'Pulling up', h1: 'Those knobs look like toys.', lead: 'Time to give the stove another look.', na: true, cards: () =>
-      story('Start with the knobs.', 'Fit knob covers and an oven lock that work with your stove.',
+      story('Make the stove less inviting.', 'Fit knob covers and an oven lock made for your stove, and test them.',
         PP('kitchen-before', 'A stove with bare knobs and a pot handle sticking out', 'Bare knobs', 'Easy to turn', 'kitchen-after', 'The same stove with knob covers, an oven lock and the pot handle turned in', 'Covered', 'Handle turned in'), null)
-      + story('And that oven door?', 'An open door makes a handy step. Check the stove has its anti-tip bracket.', '', null)
+      + story('And that oven door?', 'An open door makes a handy step. Check the anti-tip bracket is installed.', '', null)
       + story('While dinner’s cooking…', 'Use the back burners, turn handles in and keep {o} away from the stove.', '', null), next: null }
   };
   function stepStory(id) {
