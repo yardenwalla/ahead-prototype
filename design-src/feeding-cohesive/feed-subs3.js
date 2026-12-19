@@ -40,9 +40,9 @@ const poop=()=>page(
    <div class="tex2"><figure>${texture(true)}<b>Breast milk</b><small>Loose, sometimes seedy.</small></figure><figure>${texture(false)}<b>Formula</b><small>Usually a little thicker and pastier.</small></figure></div>
    ${tip('<b>Hard little pellets or suddenly much more watery?</b> Check with his pediatrician.')}`)
  +sec(`<h2>And how often should he be pooping?</h2>
-   <div class="stopt"><span class="sq">${I.poop}</span><div><strong>3+ a day</strong><small>Common for breastfed newborns once milk is in. Formula-fed babies may go less often.</small></div></div>
+   <div class="stopt"><span class="sq">${I.poop}</span><div><strong>3+ a day</strong><small>For breastfed newborns, once milk is in. Formula-fed babies may go less.</small></div></div>
    ${tip('As he gets older, he may go less frequently.')}${lnk('Is he getting enough milk?','enough')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'diaper',h:'All that grunting doesn’t mean he’s constipated.',p:'He’s still learning to push and relax at the same time. If his poop is soft, he’s usually just figuring it out.'})
+ +sec(`<h2>All that grunting doesn’t mean he’s constipated.</h2>${side(F+'poop-strain.jpg','He’s still learning to push and relax at the same time. If his poop is soft, he’s usually just figuring it out.')}`)
  +sec(`<h2>A few colors worth a call.</h2>${sw([['#e5e0ce','White or chalky',''],['#a43c3c','Bloody',''],['#292929','Black after the first days','']])}
    <p class="urgent2"><span>A photo of the diaper can help.</span><span>Call his pediatrician promptly.</span></p>`));
 
@@ -52,10 +52,11 @@ const allergy=()=>page(
   pair2(['Common newborn stuff','Gas, spit-up and fussy evenings.'],['Worth a closer look','Blood in poop, vomiting or poor weight gain.']),
   'Gas or fussiness alone usually isn’t a sign of allergy.')
  +sec(`<h2>How does cow’s milk get into his milk?</h2>
-   <div class="soon2 two"><div><span class="sq t0">${I.heart}</span><b>Breast milk</b><small>Tiny amounts from dairy you eat can pass into it.</small></div><div><span class="sq t1">${I.bottle}</span><b>Formula</b><small>Most standard formulas contain cow’s milk protein.</small></div></div>`)
- +sec(`<h2>Before you change his milk…</h2><p class="lead">Talk to his pediatrician before cutting out dairy or switching formulas.</p>
+   ${tiles3([['heart','Breast milk','From dairy you eat.'],['bottle','Formula','Most are made from it.']]).replace('class="itiles"','class="itiles two"')}`)
+ +sec(`<h2>Before you change his milk…</h2>${side(N+'tu-nurse.jpg','Talk to his pediatrician before cutting out dairy or switching formulas.')}
    ${rows([['cam','Snap a diaper photo','Especially if you see blood or mucus.'],['call','Share what you’ve noticed','His feeds, skin, diapers and growth.']])}`)
- +sec(`<h2>And if it is a milk allergy?</h2><div class="soon2 two"><div><span class="sq t0">${I.heart}</span><b>Keep nursing</b><small>His doctor may suggest temporarily cutting dairy from your diet.</small></div><div><span class="sq t1">${I.bottle}</span><b>Switch formula</b><small>His doctor may recommend one with broken-down milk proteins or an amino acid-based formula.</small></div></div>`)
+ +sec(`<h2>And if it is a milk allergy?</h2>${tiles3([['heart','Keep nursing','Cut dairy for a while.'],['bottle','Switch formula','To a special one.']]).replace('class="itiles"','class="itiles two"')}
+   ${tip('His doctor will guide you, whether that’s a break from dairy or a formula with broken-down milk proteins.')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'It may not be forever.',p:'Many babies outgrow it. His doctor will tell you when to try dairy again.'})
  +help('Blood in his poop or ongoing feeding problems? Call his pediatrician.','Trouble breathing or sudden swelling? Call 911.'));
 
@@ -76,7 +77,7 @@ const bottlerefuse=()=>page(
  hero('BOTTLE REFUSAL','Not quite sold on the bottle?','If he’s used to nursing, even his usual milk can feel unfamiliar.',
   `<div class="heroimg"><img src="${N}br-hero.jpg" alt="" style="object-position:50% 45%"></div>`)
  +sec(`<h2>Let’s help him get to know it.</h2><p class="lead">Try when he’s calm and a little hungry, before he’s crying for milk.</p>
-   ${strip3([[F+'nobottle-other.jpg','Let someone else try','He may look for the breast when you’re near.'],[N+'br-taste.jpg','Brush his lips','Gently touch them with the nipple.'],[N+'br-open.jpg','Let him take it','Wait for him to open wide.']])}
+   ${strip3([[F+'nobottle-other.jpg','Let someone else try','He won’t smell the breast.'],[N+'br-taste.jpg','Brush his lips','Gently, with the nipple.'],[N+'br-open.jpg','Let him take it','Wait for a wide mouth.']])}
    ${tip('<b>Keep the bottle nearly flat,</b> so milk doesn’t rush in.')}
    ${lnk('A bottle feed, start to finish','bottledeck')}`)
  +sec(`<h2>Before you buy another bottle…</h2><p class="lead">Try changing one thing at a time.</p>
@@ -124,7 +125,7 @@ const clog=()=>page(
 const loop=`<svg viewBox="0 0 300 122" class="cyc" aria-hidden="true"><rect x="6" y="10" width="118" height="44" rx="12" fill="#fff"/><rect x="176" y="10" width="118" height="44" rx="12" fill="#fff"/><rect x="91" y="76" width="118" height="38" rx="12" fill="#fff3dc"/><g font-family="Inter,sans-serif" font-size="12" font-weight="650" fill="#883b5e" text-anchor="middle"><text x="65" y="29">Remove more</text><text x="65" y="44">milk</text><text x="235" y="29">Body makes</text><text x="235" y="44">more milk</text><text x="150" y="99">Feeling full again</text></g><path d="M130 32H170M164 27l6 5-6 5M235 60Q235 86 215 95M218 88l-3 7 8 0M85 95Q65 86 65 60M60 66l5-6 5 6" fill="none" stroke="#883b5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const toomuch=()=>page(
  hero('OVERSUPPLY','More milk than he needs?','Sounds like a good problem to have. It doesn’t always feel that way.',
-  `<div class="soon2 two"><div><span class="sq t3">${I.drop}</span><b>For you</b><small>Full, sore and leaking.</small></div><div><span class="sq t1">${I.redo}</span><b>For him</b><small>Gulping, coughing or pulling off.</small></div></div>`)
+  `${tiles3([['drop','For you','Full and leaking.'],['redo','For him','Gulping or pulling off.']]).replace('class="itiles"','class="itiles two"')}`)
  +sec(`<h2>Let’s slow things down for him.</h2>
    ${fig2([[F+'hold-laidback2.jpg','Lean back a little','Gravity slows a fast flow.'],[N+'sp-cloth.png','Milk spraying?','Catch the first spray in a cloth.']])}`)
  +sec(`<h2>But you’re still feeling full.</h2><p class="lead">It’s tempting to pump out all that extra milk. Here’s the catch.</p><div class="cycw">${loop}</div><p class="lead2 ctr"><b>The more milk you remove, the more your body is encouraged to make.</b></p>`)
