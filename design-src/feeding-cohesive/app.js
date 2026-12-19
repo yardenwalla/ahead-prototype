@@ -60,6 +60,10 @@
       c.querySelectorAll('[data-dd]').forEach(x => x.classList.toggle('on', x === dd));
       c.querySelector('[data-dw]').textContent = D.wet; c.querySelector('[data-dp]').textContent = D.poop;
       c.querySelector('[data-dc]').innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`; return; }
+    const tb = e.target.closest && e.target.closest('#main .fdx [data-tab]');
+    if (tb) { const c = tb.closest('section') || tb.parentNode.parentNode, i = tb.dataset.tab;
+      c.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === tb));
+      c.querySelectorAll('[data-pn]').forEach(x => { x.hidden = x.dataset.pn !== i; }); return; }
     const a = e.target.closest && e.target.closest('#main .fdx .todtabs a');
     if (a) { const w = a.closest('.tod'); w.dataset.tod = a.dataset.t; w.querySelectorAll('.todtabs a').forEach(x => x.classList.toggle('on', x === a)); return; }
     const p = e.target.closest && e.target.closest('#main .fdx .picks .t');
@@ -81,7 +85,10 @@
           ['enough3_n', () => window.FDX_SUBS.enough()], ['vd3_n', () => window.FDX_SUBS.vitd()],
           ['spitup"', () => window.FDX_SUBS2.spitup()], ['tq2"', () => window.FDX_SUBS2.hurts()], ['gas_n', () => window.FDX_SUBS2.gas()],
           ['hub3_nb', () => window.FDX_SUBS2.challenges()], ['bhub5_pump', () => window.FDX_SUBS2.bottles()],
-          ['deck_pump"', () => window.FDX_pumpWalk(false)], ['deck_pumpe"', () => window.FDX_pumpWalk(true)]];
+          ['deck_pump"', () => window.FDX_pumpWalk(false)], ['deck_pumpe"', () => window.FDX_pumpWalk(true)],
+          ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
+          ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
+          ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()]];
         for (const [tpl, fn] of SUBS) {
           const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
           if (st < 0 || en <= st || !window.FDX_SUBS) continue;

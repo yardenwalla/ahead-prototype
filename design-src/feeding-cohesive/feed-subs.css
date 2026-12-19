@@ -118,3 +118,56 @@
 #main .fdx.fw .soon2>div{text-align:center}#main .fdx.fw .soon2 .sq{margin:0 auto 10px}
 #main .fdx.fw .callout span.nx{display:block;margin-top:4px}#main .fdx.fw .callout span.nx b{font-weight:650;display:inline}
 #main .fdx.fw .soon2{grid-template-columns:repeat(3,1fr);gap:8px}#main .fdx.fw .soon2>div{padding:12px 8px}#main .fdx.fw .soon2 b{font-size:14px}#main .fdx.fw .soon2 .t2{background:#fff3dc}
+/* third set: challenge pages */
+#main .fdx.fw .swl{margin:4px 0 6px;font:700 13px/1.2 Inter,sans-serif}
+#main .fdx.fw .swl.ok{color:#3b5a92}#main .fdx.fw .swl.no{color:#8f2f5a;margin-top:14px}
+#main .fdx.fw .swatch3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#main .fdx.fw .swatch3>div{text-align:center}
+#main .fdx.fw .swatch3 svg{display:block;width:100%;max-width:74px;margin:0 auto 4px}
+#main .fdx.fw .swatch3 b{display:block;font:600 13px/1.25 Inter,sans-serif;color:#2b2226}
+#main .fdx.fw .hero .vnote{margin:10px 0 0;font:400 12.5px/1.4 Inter,sans-serif;color:#6b5a60}
+#main .fdx.fw .tex2,#main .fdx.fw .curve2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#main .fdx.fw .tex2 figure,#main .fdx.fw .curve2 figure{margin:0;background:#faf6f2;border-radius:14px;padding:10px}
+#main .fdx.fw .curve2 figure{background:#fff}
+#main .fdx.fw .tex2 svg,#main .fdx.fw .curve2 svg{display:block;width:100%;height:auto;margin-bottom:6px}
+#main .fdx.fw .tex2 b,#main .fdx.fw .curve2 b{display:block;font:700 14px/1.25 Inter,sans-serif;color:#2b2226}
+#main .fdx.fw .curve2 .ok b{color:#3b5a92}#main .fdx.fw .curve2 .no b{color:#8f2f5a}
+#main .fdx.fw .tex2 small,#main .fdx.fw .curve2 small{display:block;font:400 13px/1.35 Inter,sans-serif;color:#5c4d53;margin-top:2px}
+#main .fdx.fw .stat2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#main .fdx.fw .stat2>div{background:#fdeef2;border-radius:14px;padding:12px}
+#main .fdx.fw .stat2 strong{display:block;font:750 21px/1.15 Inter,sans-serif;color:#883b5e;letter-spacing:-.3px}
+#main .fdx.fw .stat2 span{display:block;font:400 13px/1.35 Inter,sans-serif;color:#5c4d53;margin-top:4px}
+#main .fdx.fw .pairn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#main .fdx.fw .pairn>div{background:#fff;border-radius:12px;padding:11px 12px}
+#main .fdx.fw section:not(.hero) .pairn>div{background:#faf6f2}
+#main .fdx.fw .pairn b{display:block;font:700 14px/1.25 Inter,sans-serif;color:#2b2226}
+#main .fdx.fw .pairn span{display:block;font:400 13px/1.4 Inter,sans-serif;color:#5c4d53;margin-top:3px}
+#main .fdx.fw .prows>div{display:flex;gap:12px;align-items:center;margin-top:12px}
+#main .fdx.fw .prows img{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none}
+#main .fdx.fw .prows b{display:block;font:650 15px/1.3 Inter,sans-serif;color:#2b2226}
+#main .fdx.fw .prows span{display:block;font:400 14px/1.4 Inter,sans-serif;color:#5c4d53;margin-top:2px}
+#main .fdx.fw .tabs3{margin-top:14px}
+#main .fdx.fw .tpanel{margin-top:14px}
+#main .fdx.fw .tpanel h3{margin:0;font:700 16px/1.3 Inter,sans-serif;color:#2b2226}
+#main .fdx.fw .tpanel .lead2{margin-top:4px}
+#main .fdx.fw .duct,#main .fdx.fw .cyc{display:block;width:100%;height:auto}
+#main .fdx.fw .hero .duct{margin-bottom:2px}
+#main .fdx.fw .cycw{background:#fdeef2;border-radius:14px;padding:10px;margin-top:12px}
+#main .fdx.fw .stat2 strong{font-size:19px}
+#main .fdx.fw .curve2 figure{background:#faf6f2}
+#main .fdx.fw .swatch3 svg{max-width:84px}
+#main .fdx.fw .swatch3 svg{width:72px!important;height:52px!important;max-width:none}
+#main .fdx.fw .stat2 strong{font-size:18px;white-space:nowrap}
+#main .fdx.fw .swatch3 small{display:block;font:400 12px/1.3 Inter,sans-serif;color:#6b5a60;margin-top:2px}
+#main .fdx.fw .wcurve,#main .fdx.fw .fbar{display:block;width:100%;height:auto}
+#main .fdx.fw .vh2{margin:6px 0 0;text-align:center;font:650 14px/1.3 Inter,sans-serif;color:#883b5e}
+#main .fdx.fw .ctr{text-align:center}
+#main .fdx.fw section:not(.hero) .swatch3{margin-top:12px}
+#main .fdx.fw .soon2.two{grid-template-columns:1fr 1fr;gap:10px}
+#main .fdx.fw .soon2.two>div{padding:14px 12px}
+#main .fdx.fw .soon2 small{display:block;font:400 13px/1.4 Inter,sans-serif;color:#5c4d53;margin-top:4px}
+#main .fdx.fw .soon2 .t3{background:#fdeee6}
+#main .fdx.fw .hero .soon2>div{background:#faf6f2}
+#main .fdx.fw .cycw .vnote{margin:4px 0 0;font:400 12px/1.3 Inter,sans-serif;color:#6b5a60}
+#main .fdx.fw .itiles>div{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#main .fdx.fw .itiles>div{justify-content:flex-start}
