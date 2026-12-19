@@ -510,7 +510,7 @@ const allergy=()=>page(
  +sec(`<h2>So, what would make you suspect an allergy?</h2>${pair2(['Common newborn stuff','Gas, spit-up and fussy evenings.'],['Worth a closer look','Blood in poop, persistent vomiting or poor weight gain.'])}
    <p class="lead2">Gas or fussiness alone usually isn’t enough to suspect an allergy.</p>`)
  +sec(`<h2>Even if you’re breastfeeding?</h2><p class="lead">Yes. Cow’s milk protein can reach {o} either way.</p>
-   ${rows([['heart','Through breast milk','Tiny amounts from dairy you eat can pass into it.'],['bottle','Through formula','Most standard formulas contain cow’s milk protein.']])}`)
+   <div class="soon2 two"><div><span class="sq t0">${I.heart}</span><b>Breast milk</b><small>Tiny amounts from dairy you eat can pass into it.</small></div><div><span class="sq t1">${I.bottle}</span><b>Formula</b><small>Most standard formulas contain cow’s milk protein.</small></div></div>`)
  +sec(`<h2>Before you change {p} milk…</h2><p class="lead">Talk to {p} pediatrician before cutting out dairy or switching formulas.</p>
    ${rows([['cam','Snap a diaper photo','Especially if you’ve noticed blood or mucus.'],['call','Share what you’ve noticed','{P} feeds, skin, diapers and growth.']])}`)
  +sec(`<h2>And if it is a milk allergy?</h2>${rows([['heart','You can usually keep nursing','{P} doctor may suggest a trial without dairy in your diet.'],['bottle','There’s formula for this, too','{P} doctor may recommend a formula with extensively broken-down proteins or amino acids.']])}`)
