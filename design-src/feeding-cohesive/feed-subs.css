@@ -179,3 +179,13 @@
 #main .fdx.fw .stat3 span{display:block;font:400 12px/1.2 Inter,sans-serif;color:#6b5a60;margin-top:2px}
 #main .fdx.fw .chold{display:block;width:100%;height:auto}
 #main .fdx.fw .cycw.cw2{background:#faf6f2}
+/* fifth set */
+#main .fdx.fw .spick{background:#fff;border-radius:14px;padding:12px}
+#main .fdx.fw .spick .splab{margin:0 0 -4px;font:600 12.5px/1.2 Inter,sans-serif;color:#6b5a60}
+#main .fdx.fw .spick .splab+.ddays{margin-top:10px}
+#main .fdx.fw .spick .ddays+.splab{margin-top:12px}
+#main .fdx.fw .spick .ddays a{padding:8px 0;font-size:12.5px}
+#main .fdx.fw .spans{margin-top:12px;background:#faf6f2;border-radius:12px;padding:12px;text-align:center}
+#main .fdx.fw .spans strong{display:block;font:750 22px/1.2 Inter,sans-serif;color:#883b5e}
+#main .fdx.fw .spans span{display:block;font:400 13.5px/1.35 Inter,sans-serif;color:#4a3d42;margin-top:4px}
+#main .fdx.fw .stat3.two{grid-template-columns:1fr 1fr}

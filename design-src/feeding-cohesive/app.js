@@ -60,6 +60,10 @@
       c.querySelectorAll('[data-dd]').forEach(x => x.classList.toggle('on', x === dd));
       c.querySelector('[data-dw]').textContent = D.wet; c.querySelector('[data-dp]').textContent = D.poop;
       c.querySelector('[data-dc]').innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`; return; }
+    const sp = e.target.closest && e.target.closest('#main .fdx [data-sp]');
+    if (sp) { const w = sp.closest('.spick'); w.dataset[sp.dataset.sp] = sp.dataset.v;
+      w.querySelectorAll(`[data-sp="${sp.dataset.sp}"]`).forEach(x => x.classList.toggle('on', x === sp));
+      w.querySelectorAll('[data-ans]').forEach(x => { x.hidden = x.dataset.ans !== w.dataset.a + w.dataset.b; }); return; }
     const tb = e.target.closest && e.target.closest('#main .fdx [data-tab]');
     if (tb) { const c = tb.closest('section') || tb.parentNode.parentNode, i = tb.dataset.tab;
       c.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === tb));
@@ -89,7 +93,7 @@
           ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
           ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
           ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()],
-          ['nholds"', () => window.FDX_SUBS4.nholds()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
+          ['nholds"', () => window.FDX_SUBS4.nholds()], ['store"', () => window.FDX_SUBS5.store()], ['store_f"', () => window.FDX_SUBS5.storef()], ['ready2"', () => window.FDX_SUBS5.ready()], ['clean"', () => window.FDX_SUBS5.clean()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
         for (const [tpl, fn] of SUBS) {
           const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
           if (st < 0 || en <= st || !window.FDX_SUBS) continue;
