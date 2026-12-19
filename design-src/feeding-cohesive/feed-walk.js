@@ -12,15 +12,15 @@ const sec=(inner,cls='')=>`<section class="card fwc ${cls}">${inner}</section>`;
 const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A FEED, START TO FINISH</div><h1>He’s hungry. Now what?</h1><p>Let’s go through a feed together.</p></div>
 <div class="heroimg"><img src="assets/feeding_new/fw-hero.jpg" alt=""></div>${window.FDX_SPARK}</section>`;
 
-const cues=sec(`<h2>${num(1)}First, is he ready to eat?</h2><p class="lead">He’ll give you little clues before he starts crying.</p>
+const cues=sec(`<h2>${num(1)}First, how do you know he’s hungry?</h2><p class="lead">He’ll give you little clues before he starts crying.</p>
 ${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking his hands'],[G+'cue-lips.jpg?v=2','Smacking his lips']],'three')}
 <p class="tip"><b>Already crying?</b> Settle him before trying to latch.</p>`);
 
-const step2=sec(`<h2>${num(2)}Let’s get him into position.</h2><p class="lead">Bring him up to you, rather than leaning down to him.</p>
+const step2=sec(`<h2>${num(2)}Let’s get you both comfortable.</h2><p class="lead">Bring him up to you, rather than leaning down to him.</p>
 <div class="wide"><img src="${G}hold-cradle2.jpg" alt="" style="object-position:50% 40%"><span class="pin" style="right:3%;top:19%">Shoulders supported</span><span class="pin" style="right:4%;top:40%">Head and body in line</span><span class="pin" style="right:4%;bottom:8%">Tummy to you</span></div>
 ${lnk('Other nursing positions','nholds')}`);
 
-const step3=sec(`<h2>${num(3)}Now, wait for that big yawn.</h2><p class="lead">A wide-open mouth helps him get a deep latch.</p>
+const step3=sec(`<h2>${num(3)}Now, let’s get him latched.</h2><p class="lead">Wait for his mouth to open wide, then bring him in.</p>
 ${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Brush his top lip'],[G+'latch-in.jpg?v=2','Chin first, nose clear']],'three')}
 ${window.FDX_SUBS._h.rows([['heart','How does that feel?','A gentle tug is normal. Pinching or pain? Break the seal with a clean finger and try again.']])}
 ${lnk('See what a good latch looks like','latchdeck')}`);
@@ -30,7 +30,7 @@ const step4=sec(`<h2>${num(4)}There it is. He’s drinking.</h2><p class="lead">
 <div class="dur"><div><small>Still going?</small><strong>20–45 min</strong></div><p>Some newborn feeds take this long. He’ll often get quicker as he grows.</p></div>
 ${lnk('How long should a feed take?','flnurse')}`);
 
-const notice=sec(`<h2>A few things you might notice along the way.</h2>
+const notice=sec(`<h2>A few things that might happen mid-feed.</h2>
 ${window.FDX_SUBS._h.rows([['drop','Slowing down?','Gently compress your breast to help milk flow.'],['pause','Pulling off or coughing?','Pause and let him settle. Milk may be flowing fast.'],['cloth','Other side leaking?','Grab a burp cloth.']])}`);
 
 const burp=sec(`<h2>Time for a little burp?</h2><p class="lead">Try one between breasts or if he seems uncomfortable.</p>
@@ -38,7 +38,7 @@ ${strip([[G+'nb-burp.jpg','On your shoulder'],[G+'burp-sitting.jpg','Sitting up'
 <p class="tip">Support his head and neck, then pat gently.</p><p class="tip2">No burp? That’s okay.</p>
 ${window.FDX_SUBS._h.rows([['heart','Ready for seconds?','Offer the other breast. He doesn’t have to take both.']])}`,'yellow');
 
-const step5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">Here’s how he’ll tell you he’s had enough.</p>
+const step5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2>
 <div class="wide"><img src="${G}full-relax2.jpg?v=2" alt="" style="object-position:50% 35%"><span class="pin" style="left:5%;bottom:32%">Relaxed body</span><span class="pin" style="right:5%;bottom:10%">Open hands</span></div>
 <p class="lead2">When he’s full, he may let go or turn away.</p>
 ${lnk('Dozing off before he’s finished? Here’s what helps','wake')}`);

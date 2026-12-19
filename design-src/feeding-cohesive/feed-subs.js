@@ -66,7 +66,7 @@ const wake=()=>page(
   `<p class="vh">So, when do I set my alarm?</p><p class="rule">Every 2–3 hours by day, up to 4 at night.</p>${timeline(['11 pm','Feed starts'],'3 hours',['2 am','Wake to feed'])}<p class="vnote">Count from the start of the feed. Hungry sooner? Feed him sooner.</p>`)
  +sec(`<h2>And when can I turn it off?</h2>${rows([['up','Back to birth weight and gaining?','Ask his pediatrician if he can wake on his own.'],['heart','Born early or gaining slowly?','He may need waking for longer.']])}`)
  +sec(`<h2>Too sleepy to eat?</h2><p class="lead">If he won’t wake for a feed or keeps dozing off, try these.</p>${strip([[N+'wk-diaper.png','Change his diaper'],[N+'wk-undress.png','Undress him a little'],[N+'wk-feet.png','Stroke his foot']],'three')}`)
- +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>Keep nights boring.</h2><p class="lead">Dim lights, quiet voices. Then back to his own firm, flat sleep space, on his back.</p>`,'yellow')
+ +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>Keep nights boring.</h2><p class="lead">Keep the lights low and voices quiet. Then lay him on his back in his own firm, flat sleep space.</p>`,'yellow')
  +sec(`<h2>When to get help</h2>${urgent('Unusually hard to wake or too sleepy to feed? Get urgent medical care.','Can’t wake him? Call 911.')}`));
 
 // 4 · Getting enough (diaper numbers by day of life, from feed-v3's sourced table)
@@ -89,9 +89,9 @@ ${rows([['scale','Want to know how much he drank?','A lactation consultant can w
 
 // 5 · Vitamin D (nursing families, first months)
 const vitd=()=>page(
- hero('VITAMIN D','Tiny drops, big job.','Breast milk is naturally low in vitamin D. A little extra helps his bones grow strong.',
+ hero('VITAMIN D','Tiny drops, big job.','Breast milk is low in vitamin D. A little extra helps his bones grow strong.',
   `<div class="vd"><div><small class="for">For Maya</small><strong>400 IU</strong><b>Every day, starting now.</b></div><img src="${N}vd-hero.jpg" alt=""></div><p class="vh2">How much is 400 IU?</p><div class="vmini"><div><b>1 drop</b><span>Some brands</span></div><div><b>½ or 1 mL</b><span>Other brands</span></div></div><p class="vnote">Check your bottle for the exact dose.</p>`)
- +sec(`<h2>Getting those drops in.</h2><p class="lead">Follow your bottle’s instructions and pick a method that works for you.</p>${strip([[N+'vd-cheek.jpg','Inside his cheek, slowly'],[N+'vd-milk.jpg','In a little milk']],'two')}<p class="tip"><b>In milk?</b> Use about 1&nbsp;oz before his feed, so he gets the full dose.</p>`)
+ +sec(`<h2>So, how do you give it to him?</h2><p class="lead">Follow your bottle’s instructions and pick a method that works for you.</p>${strip([[N+'vd-cheek.jpg','Inside his cheek, slowly'],[N+'vd-milk.jpg','In a little milk']],'two')}<p class="tip"><b>In milk?</b> Use about 1&nbsp;oz before his feed, so he gets the full dose.</p>`)
  +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>One less thing to remember.</h2><p class="lead">Pair his drops with something you already do every day.</p>${tiles3([['spot','Same spot','Where you feed him'],['sun','Same time','His first morning feed'],['redo','Forgot one?','Next dose as usual']])}`,'yellow')
  +`<div class="callout">${I.clock}<div><b>How long do we keep going?</b><span>Until he drinks about 32 oz of formula or vitamin D milk a day. His pediatrician will tell you when to stop.</span></div></div>`);
 
