@@ -22,7 +22,6 @@ ${lnk('Other nursing positions','nholds')}`);
 
 const step3=sec(`<h2>${num(3)}Now, let’s get him latched.</h2><p class="lead">Wait for his mouth to open wide, then bring him in.</p>
 ${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wait for a wide mouth'],[G+'latch-in.jpg?v=2','Bring him in, chin first']],'three')}
-${window.FDX_SUBS._h.rows([['hand','Need to guide your breast?','Thumb above your nipple, fingers below, both back from the areola so he has room.']])}
 <div class="pair2"><div class="ok"><b>Looks good</b><span>Lips flipped out, round cheeks.</span></div><div class="no"><b>Try again</b><span>Lips tucked in, dimpled cheeks, clicking.</span></div></div>
 ${window.FDX_SUBS._h.rows([['heart','How does that feel?','A gentle tug is normal. Pinching or pain? Break the seal with a clean finger and try again.']])}
 `);
