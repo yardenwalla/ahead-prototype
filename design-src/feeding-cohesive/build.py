@@ -97,7 +97,7 @@ data = data.replace("p:'What to look for today · Day 6'", "p:'@daylabel'")
 
 js = (HERE / 'fdx.js').read_text()
 # Subpage: "A feed, start to finish" (nursing), Dec 18. Pronoun tokens over the whole file (no file names hold he/his/him).
-walk = (HERE / 'feed-walk.js').read_text() + '\n' + (HERE / 'feed-subs.js').read_text() + '\n' + (HERE / 'feed-subs2.js').read_text()
+walk = (HERE / 'feed-walk.js').read_text() + '\n' + (HERE / 'feed-subs.js').read_text() + '\n' + (HERE / 'feed-subs2.js').read_text() + '\n' + (HERE / 'feed-pump.js').read_text()
 for pat, rep in PRON:
     walk = re.sub(pat, rep, walk)
 data = data + '\n' + walk

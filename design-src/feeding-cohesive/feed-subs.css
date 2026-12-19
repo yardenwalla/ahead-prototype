@@ -99,3 +99,6 @@
 #main .fdx.fw .callout.cl2 .link{color:#883b5e;font-weight:650}
 #main .fdx.fw .cmp2 small:empty{display:none}
 #main .fdx.fw .same{margin:10px 0 0;text-align:center;font:600 15px/1.3 Inter,sans-serif;color:#883b5e}
+#main .fdx.fw .itiles.two{grid-template-columns:1fr 1fr}
+#main .fdx.fw .pflow{display:block;width:100%;height:auto;margin:12px 0 4px}
+#main .fdx.fw .callout .link{color:#883b5e;font-weight:650;margin-top:8px}
