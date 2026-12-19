@@ -50,7 +50,7 @@ PRON = [
     (r'\bhe (cries|sleeps|learns|knows|needs|turns|gets|holds)\b', lambda m: '{s} {%s|%s}' % (
         {'cries': 'cry'}.get(m.group(1), m.group(1)[:-1]), m.group(1))),
     (r'\bHe has\b', '{S} {has}'),
-    (r'\bhe grows\b', '{s} {grow|grows}'), (r'\bDoes he\b', '{Do|Does} {s}'), (r'\bhe (likes|seems|spits|wants|takes|stops|starts|tires|feeds)\b', lambda m: '{s} {%s|%s}' % (m.group(1)[:-1], m.group(1))), (r'\bhe drinks\b', '{s} {drink|drinks}'), (r'\bhe swallows\b', '{s} {swallow|swallows}'), (r'\bHe doesn’t\b', '{S} {don’t|doesn’t}'), (r'\bhe doesn’t\b', '{s} {don’t|doesn’t}'),
+    (r'\bhe grows\b', '{s} {grow|grows}'), (r'\bHe (wants|likes|seems|pulls)\b', lambda m: '{S} {%s|%s}' % (m.group(1)[:-1], m.group(1))), (r'\bthen pulls away\b', 'then {pull|pulls} away'), (r'\bhe pulls away\b', '{s} {pull|pulls} away'), (r'\bDoes he\b', '{Do|Does} {s}'), (r'\bhe (likes|seems|spits|wants|takes|stops|starts|tires|feeds)\b', lambda m: '{s} {%s|%s}' % (m.group(1)[:-1], m.group(1))), (r'\bhe drinks\b', '{s} {drink|drinks}'), (r'\bhe swallows\b', '{s} {swallow|swallows}'), (r'\bHe doesn’t\b', '{S} {don’t|doesn’t}'), (r'\bhe doesn’t\b', '{s} {don’t|doesn’t}'),
     (r'\bHe’s\b', '{S’s}'), (r'\bhe’s\b', '{s’s}'), (r'\bHe\b', '{S}'), (r'\bhe\b', '{s}'),
     (r'\bHis\b', '{P}'), (r'\bhis\b', '{p}'), (r'\bhimself\b', '{r}'), (r'\bhim\b', '{o}'),
 ]
