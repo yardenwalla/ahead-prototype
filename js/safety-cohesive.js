@@ -139,7 +139,7 @@
       + feature('gtk', A.house(), 'GOOD TO KNOW', 'A screen keeps bugs out.', 'It won’t stop a fall. That’s what window stops are for.')
   };
   const NEXT = {
-    setup: ['Next · Rolling', 'That little wiggle is going somewhere.', 'What to change before {p} first roll.', 'reaching'],
+    setup: ['Next · Rolling', 'That wiggle is going somewhere.', 'What to change before {p} first roll.', 'reaching'],
     reaching: ['Next · Crawling', 'Soon, {s’ll} have places to go.', 'Time to see your home a little differently.', 'rolling'],
     rolling: ['Next · Pulling up', 'Just when you’d covered it all…', '{S’s} about to discover a whole new height.', 'pulling']
   };
@@ -186,8 +186,8 @@
             ['outlets', 'Outlets and cords', 'Right at {p} eye level. Covers {s} can’t pull out, and cords tucked away.', 'plug', 'outlets', 'Choosing outlet covers'],
             ['heat', 'Fireplace and heaters', 'Warm and fascinating. Block them off, and move sharp-edged tables aside.', 'thermo']] },
         { h: 'Then, anything {s} could pull on.', rows: [['anchor', 'Furniture and TVs', '{S’ll} use them to pull up. Strap them to the wall, even the heavy ones.', 'dresser', 'anchor', 'How to anchor them'],] }],
-      next: ['Next · Stairs & doorways', 'Where could {s} go next?', 'Probably straight for the stairs.', 'stairs'] },
-    stairs: { name: 'Stairs & doorways', icon: 'stairs', line: 'Gates and doors', eyebrow: 'Babyproofing · Stairs & doorways',
+      next: ['Next · Stairs & doors', 'Where could {s} go next?', 'Probably straight for the stairs.', 'stairs'] },
+    stairs: { name: 'Stairs & doors', icon: 'stairs', line: 'Gates and latches', eyebrow: 'Babyproofing · Stairs & doors',
       h1: 'Where shouldn’t {s} go?', lead: 'Crawlers find the stairs fast, usually before the gate arrives.',
       standH: 'Give the gates a shake.', standNext: 'One quick check and you’re done.', standLine: 'A gate check', standP: 'Now {s} can grab the gate and rattle it.',
       stand: [['gcheck', 'The gates, again', 'Give each one a good shake. It should stay put and stay latched.', 'gate', 'gates', '', 'stand']],

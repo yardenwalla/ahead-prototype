@@ -5,32 +5,32 @@
 #main .fd-hero .ph-photo { margin: 12px 0 12px }
 #main .ph-pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; pointer-events: none }
 #main .ph-pin i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #ffffff66, 0 1px 4px #0003 }
-#main .ph-pin span { background: #fffdfaee; color: #4a3a1f; font-size: 12.5px; font-weight: 700; line-height: 1; padding: 7px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px #0002 }
+#main .ph-pin span { background: #fffdfaee; color: #4a3a1f; font-size: 14px; font-weight: 700; line-height: 1; padding: 7px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px #0002 }
 #main .ph-pin-r { transform: translate(-7px, -50%) }
 #main .ph-pin-l { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%) }
 #main .ph-pin-b { flex-direction: column; transform: translate(-50%, -7px) }
 #main .ph-pin-bl { flex-direction: column; align-items: flex-end; transform: translate(calc(-100% + 7px), -7px) }
 #main .ph-block { margin-bottom: 4px }
-#main .ph-cap { margin: 0 2px 10px; font-size: 14px; line-height: 1.45; color: #5d5764 }
+#main .ph-cap { margin: 0 2px 10px; font-size: 16px; line-height: 1.45; color: #5d5764 }
 /* Photos in place of a strip's icons (Nov 18) */
 #main .ph-tiles .ph-tile { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; margin-bottom: 8px; background: #f3ece4 }
 #main .ph-tiles .ph-tile img { display: block; width: 100%; height: 100%; object-fit: cover }
 #main .ph-tiles .hub-iconstep, #main .ph-tiles .hub-strip-step, #main .fd-ill.ph-tiles > figure { align-items: stretch; text-align: left }
 #main .ph-photo.is-wide { aspect-ratio: auto }
 #main .ph-photo.is-wide img { height: auto; aspect-ratio: 16 / 9 }
-#main .ph-four figcaption { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding: 8px 4px 10px; background: #fffdfa; font-size: 12.5px; font-weight: 700; color: #4a3a1f }
+#main .ph-four figcaption { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding: 8px 4px 10px; background: #fffdfa; font-size: 14px; font-weight: 700; color: #4a3a1f }
 #main .ph-video { margin: 12px 0 4px }
 /* Subpage redesigns (Nov 19): photo rows, a before-and-after trio, an options grid, a texture grid, side-by-side cards */
 #main .ph-tile img { display: block; width: 100%; height: 100%; object-fit: cover }
-#main .ph-count { float: right; font-size: 13px; font-weight: 700; color: var(--ss-ink, #5d5764); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; margin-top: 2px }
+#main .ph-count { float: right; font-size: 14px; font-weight: 700; color: var(--ss-ink, #5d5764); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; margin-top: 2px }
 #main .ph-signs, #main .ph-rows { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin: 0 0 12px }
 #main .ph-sign, #main .ph-row { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; width: 100%; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent }
 #main .ph-row { grid-template-columns: 64px 1fr; cursor: default }
 #main .ph-sign:first-child, #main .ph-row:first-child { border-top: 0 }
 #main .ph-thumb { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: #f3ece4 }
 #main .ph-thumb img { display: block; width: 100%; height: 100%; object-fit: cover }
-#main .ph-sign-txt b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3 }
-#main .ph-sign-txt span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: #5d5764 }
+#main .ph-sign-txt b { display: block; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.3 }
+#main .ph-sign-txt span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.35; color: #5d5764 }
 #main .ph-tick { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #cfc8c2; box-sizing: border-box; position: relative }
 #main .ph-sign.is-on .ph-tick { background: #4f7a63; border-color: #4f7a63 }
 #main .ph-sign.is-on .ph-tick::after { content: ''; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
@@ -39,57 +39,57 @@
 #main .ph-trio, #main .ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 10px; margin: 0 0 10px }
 #main .ph-trio figure, #main .ph-grid figure { margin: 0 }
 #main .ph-trio .ph-tile, #main .ph-grid .ph-tile, #main .ph-tex .ph-tile, #main .ph-vs .ph-tile { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #f3ece4 }
-#main .ph-trio figcaption, #main .ph-grid figcaption { padding: 7px 2px 2px; font-size: 12.5px; line-height: 1.3; color: #5d5764 }
-#main .ph-trio figcaption b, #main .ph-grid figcaption b { display: block; font-size: 13.5px; color: var(--ink) }
+#main .ph-trio figcaption, #main .ph-grid figcaption { padding: 7px 2px 2px; font-size: 14px; line-height: 1.3; color: #5d5764 }
+#main .ph-trio figcaption b, #main .ph-grid figcaption b { display: block; font-size: 15px; color: var(--ink) }
 #main .ph-mark { display: flex !important; align-items: center; gap: 5px }
 #main .ph-mark::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #4f7a63 no-repeat center / 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") }
 #main .ph-mark.is-no::before { background-color: #b5524a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 2.5l5 5M7.5 2.5l-5 5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") }
 #main .ph-tex { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 10px; margin: 0 0 12px }
 #main .ph-tex-row { display: grid; grid-template-columns: 58px repeat(3, 1fr); gap: 6px; align-items: center; margin-top: 6px }
 #main .ph-tex-head { margin: 0 0 2px; align-items: end }
-#main .ph-tex-head span { font-size: 11.5px; line-height: 1.25; color: #5d5764; text-align: center }
-#main .ph-tex-head b { display: block; font-size: 13px; color: var(--ink) }
-#main .ph-tex-food { font-size: 12.5px; line-height: 1.25; color: var(--ink) }
+#main .ph-tex-head span { font-size: 13px; line-height: 1.25; color: #5d5764; text-align: center }
+#main .ph-tex-head b { display: block; font-size: 14px; color: var(--ink) }
+#main .ph-tex-food { font-size: 14px; line-height: 1.25; color: var(--ink) }
 #main .ph-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 6px }
 #main .ph-vs-card { border-radius: 16px; padding: 8px 10px 12px; background: #e4f3ec }
 #main .ph-vs-card.is-stop { background: #fbe9e9 }
-#main .ph-vs-card > b { display: block; margin-top: 8px; font-size: 15px; color: #356651 }
+#main .ph-vs-card > b { display: block; margin-top: 8px; font-size: 16px; color: #356651 }
 #main .ph-vs-card.is-stop > b { color: #a33a3a }
-#main .ph-vs-card small { display: block; font-size: 12.5px; color: #4c4757 }
-#main .ph-vs-card ul { margin: 8px 0 0; padding-left: 16px; font-size: 13px; line-height: 1.35; color: #4c4757 }
+#main .ph-vs-card small { display: block; font-size: 14px; color: #4c4757 }
+#main .ph-vs-card ul { margin: 8px 0 0; padding-left: 16px; font-size: 14px; line-height: 1.35; color: #4c4757 }
 #main .ph-vs-card li + li { margin-top: 3px }
-#main .ph-vs-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.35; font-weight: 700; color: #356651 }
+#main .ph-vs-card p { margin: 8px 0 0; font-size: 14px; line-height: 1.35; font-weight: 700; color: #356651 }
 #main .ph-vs-card.is-stop p { color: #a33a3a }
 #main .ph-numbered .hub-iconstep-art { display: none }
 #main .ph-video + .ph-steps { margin-top: 12px }
 #main .ph-steps ol { list-style: none; padding-left: 0 !important; counter-reset: s }
 #main .ph-steps ol li { counter-increment: s; position: relative; padding: 6px 0 6px 38px }
-#main .ph-steps ol li::before { content: counter(s); position: absolute; left: 0; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--ss-ink, #8a3b5a); font-weight: 700; font-size: 14px; display: grid; place-items: center }
+#main .ph-steps ol li::before { content: counter(s); position: absolute; left: 0; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--ss-ink, #8a3b5a); font-weight: 700; font-size: 16px; display: grid; place-items: center }
 #main .tpl-versus:has(.ph-vs) { padding: 8px }
 #main .tpl-versus:has(.ph-vs) .tpl-notes { padding: 4px 8px 6px }
-#main .care-tpl .ph-vs-card p, #main .ph-vs-card p { color: #356651; font-size: 13px; font-weight: 700 }
+#main .care-tpl .ph-vs-card p, #main .ph-vs-card p { color: #356651; font-size: 14px; font-weight: 700 }
 #main .care-tpl .ph-vs-card.is-stop p, #main .ph-vs-card.is-stop p { color: #a33a3a }
-@media (max-width: 350px) { #main .ph-vs-card { padding: 6px 8px 10px } #main .ph-vs-card ul { padding-left: 14px; font-size: 12.5px } }
+@media (max-width: 350px) { #main .ph-vs-card { padding: 6px 8px 10px } #main .ph-vs-card ul { padding-left: 14px; font-size: 14px } }
 /* v2 (Nov 19): the page's one visual sits inside its top card */
 #main .ph-head { padding-top: 22px }
 #main .ph-head > section, #main .ph-head > div.ph-vs { margin: 16px 0 2px }
 #main .ph-head .ph-signs, #main .ph-head .ph-tex { background: #fffdfa; border: 0; box-shadow: 0 2px 10px #5a3b4614 }
-#main .ph-signs-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 6px; font-size: 15px; color: var(--ink) }
+#main .ph-signs-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 6px; font-size: 16px; color: var(--ink) }
 #main .ph-signs-top .ph-count { float: none; margin: 0; background: var(--area, #e7f2ec); border: 0; color: var(--area-ink, #356651) }
 #main .ph-signs-top + .ph-sign { border-top: 1px solid var(--line) }
-#main .ph-head .ph-all { margin: 10px 2px 0; font-size: 14px; font-weight: 600; color: var(--area-ink, #356651) }
+#main .ph-head .ph-all { margin: 10px 2px 0; font-size: 16px; font-weight: 600; color: var(--area-ink, #356651) }
 #main .ph-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 #main .ph-pair figure, #main .ph-ages figure { margin: 0 }
 #main .ph-pair .ph-tile, #main .ph-ages .ph-tile { position: relative; display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #f1e8da }
-#main .ph-pair figcaption { padding: 8px 2px 0; font-size: 13px; color: #6a5b52 }
-#main .ph-pair figcaption b { font-size: 15px; color: var(--ink) }
+#main .ph-pair figcaption { padding: 8px 2px 0; font-size: 14px; color: #6a5b52 }
+#main .ph-pair figcaption b { font-size: 16px; color: var(--ink) }
 #main .ph-ages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px }
 #main .ph-ages figure { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 8px }
 #main .ph-ages figure.is-now { border: 2px solid var(--area-ink, #9a5a3c); padding: 7px }
-#main .ph-ages figcaption { padding: 8px 4px 4px; font-size: 13px; line-height: 1.35; color: #5d5764 }
-#main .ph-ages figcaption small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--area-ink, #9a5a3c) }
-#main .ph-ages figcaption b { display: block; font-size: 15px; color: var(--ink); margin: 1px 0 2px }
-#main .ph-now { position: absolute; left: 6px; top: 6px; font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 1; padding: 5px 8px; border-radius: 999px; background: var(--area-ink, #356651); color: #fff }
+#main .ph-ages figcaption { padding: 8px 4px 4px; font-size: 14px; line-height: 1.35; color: #5d5764 }
+#main .ph-ages figcaption small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: var(--area-ink, #9a5a3c) }
+#main .ph-ages figcaption b { display: block; font-size: 16px; color: var(--ink); margin: 1px 0 2px }
+#main .ph-now { position: absolute; left: 6px; top: 6px; font-style: normal; font-size: 13px; font-weight: 700; line-height: 1; padding: 5px 8px; border-radius: 999px; background: var(--area-ink, #356651); color: #fff }
 #main .ph-tex-head span { position: relative }
 #main .ph-tex-head .ph-now { position: static; display: inline-block; margin-bottom: 4px }
 #main .ph-tex-head span.is-now b { color: var(--area-ink, #356651) }
@@ -98,8 +98,8 @@
 #main .ph-list { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 4px 16px; margin: 0 0 12px }
 #main .ph-list > div { padding: 11px 0; border-top: 1px solid var(--line) }
 #main .ph-list > div:first-child { border-top: 0 }
-#main .ph-list b { display: block; font-size: 15px; color: var(--ink) }
-#main .ph-list span { display: block; font-size: 13.5px; color: #5d5764; margin-top: 2px }
+#main .ph-list b { display: block; font-size: 16px; color: var(--ink) }
+#main .ph-list span { display: block; font-size: 15px; color: #5d5764; margin-top: 2px }
 #main .ph-head .ph-vs-card { background: #fffdfa }
 #main .ph-head .ph-vs-card.is-ok > b { color: #356651 }
 #main .ph-vs-card > b::before { content: ''; display: inline-block; vertical-align: -2px; width: 15px; height: 15px; margin-right: 6px; border-radius: 50%; background: #4f7a63 no-repeat center / 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") }
@@ -107,31 +107,31 @@
 #main .ph-do { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden; margin: 0 0 10px; border: 1px solid var(--line) }
 #main .ph-do > div { padding: 12px 14px; background: #e4f3ec }
 #main .ph-do > div.is-stop { background: #fbe9e9 }
-#main .ph-do b { display: block; font-size: 14.5px; color: #356651 }
+#main .ph-do b { display: block; font-size: 16px; color: #356651 }
 #main .ph-do .is-stop b { color: #a33a3a }
-#main .ph-do span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: #4c4757 }
+#main .ph-do span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: #4c4757 }
 #main .ph-numbered .hub-iconsteps-row { display: flex !important; flex-direction: column; gap: 0 }
 #main .ph-numbered .hub-iconstep { display: block; padding: 10px 0 10px 40px; position: relative; border-top: 1px solid var(--line); text-align: left }
 #main .ph-numbered .hub-iconstep:first-child { border-top: 0 }
 #main .ph-video + .ph-steps, #main .care-calls + .ph-video { margin-top: 10px }
 #main .ph-numbered .hub-iconstep { padding: 12px 0 12px 42px }
-#main .ph-numbered .hub-iconstep b { display: block; font-size: 15px; color: var(--ink) }
-#main .ph-numbered .hub-iconstep b em { position: absolute; left: 0; top: 11px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 14px; font-weight: 700; color: #fff; background: #a33a3a }
-#main .ph-numbered .hub-iconstep small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: #5d5764 }
+#main .ph-numbered .hub-iconstep b { display: block; font-size: 16px; color: var(--ink) }
+#main .ph-numbered .hub-iconstep b em { position: absolute; left: 0; top: 11px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 700; color: #fff; background: #a33a3a }
+#main .ph-numbered .hub-iconstep small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: #5d5764 }
 #main .ph-numbered { padding: 4px 16px !important }
-#main .ph-tex-head .ph-now { white-space: nowrap; font-size: 10.5px; padding: 4px 7px }
+#main .ph-tex-head .ph-now { white-space: nowrap; font-size: 13px; padding: 4px 7px }
 /* Shared photo blocks, v3 (Nov 19): numbered first-aid steps and one amount card */
 #main .ph-steps-list { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 2px 16px; margin: 0 0 10px }
 #main .ph-steps-list > div { position: relative; padding: 12px 0 12px 42px; border-top: 1px solid var(--line) }
 #main .ph-steps-list > div:first-child { border-top: 0 }
-#main .ph-steps-list em { position: absolute; left: 0; top: 11px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 14px; font-weight: 700; color: #fff; background: var(--area-ink, #8a3b5a) }
+#main .ph-steps-list em { position: absolute; left: 0; top: 11px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 16px; font-weight: 700; color: #fff; background: var(--area-ink, #8a3b5a) }
 #main .ph-steps-list.is-stop em { background: #a33a3a }
-#main .ph-steps-list b { display: block; font-size: 15px; color: var(--ink) }
-#main .ph-steps-list span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: #5d5764 }
+#main .ph-steps-list b { display: block; font-size: 16px; color: var(--ink) }
+#main .ph-steps-list span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: #5d5764 }
 #main .ph-amount { padding: 14px 16px; margin: 0 0 12px }
-#main .ph-amount small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ss-ink) }
-#main .ph-amount b { display: block; font-size: 22px; margin: 2px 0 }
-#main .ph-amount span { display: block; font-size: 14px; color: #5d5764 }
+#main .ph-amount small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ss-ink) }
+#main .ph-amount b { display: block; font-size: 24px; margin: 2px 0 }
+#main .ph-amount span { display: block; font-size: 16px; color: #5d5764 }
 #main .ph-rows .ph-signs-top { padding-top: 10px }
 /* Nov 19: the main visual sits first, under the top card */
 #main .ph-first { margin: 14px 0 6px }
@@ -140,8 +140,8 @@
 #main .ph-first .ph-vs-card { border: 1px solid var(--line) }
 /* Nov 19 v4: photo blocks in the house card styles */
 #main .ph-ticks { padding: 14px }
-#main .ph-ticks-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 2px 10px; font-size: 14px; color: #5d5764 }
-#main .ph-ticks-top b { color: var(--ss-ink, #356651); font-size: 14px }
+#main .ph-ticks-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 2px 10px; font-size: 16px; color: #5d5764 }
+#main .ph-ticks-top b { color: var(--ss-ink, #356651); font-size: 16px }
 #main .ph-ticks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 #main .ph-tick-tile { all: unset; box-sizing: border-box; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent }
 #main .ph-tick-tile .ph-tile { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #f1e8da; outline: 2px solid transparent; outline-offset: -2px }
@@ -149,27 +149,27 @@
 #main .ph-tick-tile .ph-tick { position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: #0003; box-sizing: border-box }
 #main .ph-tick-tile.is-on .ph-tick { background: #4f7a63; border-color: #4f7a63 }
 #main .ph-tick-tile.is-on .ph-tick::after { content: ''; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
-#main .ph-tick-tile > b { display: block; padding: 7px 2px 0; font-size: 14px; line-height: 1.3; color: var(--ink) }
+#main .ph-tick-tile > b { display: block; padding: 7px 2px 0; font-size: 16px; line-height: 1.3; color: var(--ink) }
 #main .ph-tick-tile:focus-visible .ph-tile { outline-color: var(--ss-ink) }
 #main .ph-versus .ph-tile { display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; margin-bottom: 10px; background: #fff }
 #main .ph-first > .hub-h2 { margin-top: 18px }
 #main .ph-steps-list .tpl-notes { margin: 0; padding: 12px 0 14px; border-top: 1px solid var(--line); list-style: none }
-#main .ph-signs .ph-signs-top span { font-size: 14px; color: #5d5764 }
+#main .ph-signs .ph-signs-top span { font-size: 16px; color: #5d5764 }
 #main .ph-signs .ph-signs-top { margin-bottom: 2px }
 /* Paced bottle panels (Nov 19) */
 #main .ph-pace { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; padding: 14px; margin: 0 0 10px }
 #main .ph-pace figure { margin: 0 }
 #main .ph-pace svg { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--area, #fbeef3); border-radius: 14px }
 #main .ph-pace figcaption { padding: 8px 2px 0 }
-#main .ph-pace b { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--ink) }
-#main .ph-pace em { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--ss-ink, #8a3b5a) }
-#main .ph-pace span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: #5d5764 }
+#main .ph-pace b { display: flex; align-items: center; gap: 6px; font-size: 16px; color: var(--ink) }
+#main .ph-pace em { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13.5px; font-weight: 700; color: #fff; background: var(--ss-ink, #8a3b5a) }
+#main .ph-pace span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #5d5764 }
 #main .ph-amount { padding: 14px 16px }
 #main .ph-pace figure > svg { width: 100% !important; height: auto !important; max-width: none !important; aspect-ratio: 4 / 3 }
 #main .ph-amount b { display: block; font-size: 24px; line-height: 1.2; margin: 0 0 2px; color: var(--ink) }
-#main .ph-pace-note { grid-column: 1 / -1; margin: 2px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; color: #5d5764 }
+#main .ph-pace-note { grid-column: 1 / -1; margin: 2px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; color: #5d5764 }
 #main .ph-pace-note b { color: var(--ink) }
-#main .ph-pace .ph-pace-note b { display: inline; font-size: 14px }
+#main .ph-pace .ph-pace-note b { display: inline; font-size: 16px }
 #main section.hub-card.ph-amount b { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; margin: 0 0 2px; color: var(--ink) }
 #main .ph-rowcard { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin: 0 0 12px }
 #main .ph-rowcard .hub-list { border: 0; border-radius: 0; margin: 0; box-shadow: none }
@@ -180,9 +180,9 @@
 #main .ph-pace { grid-template-columns: repeat(3, 1fr) }
 #main .ph-pace .ph-tile { display: block; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #f8e7ea }
 #main .ph-pace .ph-tile img { width: 100%; height: 100%; object-fit: cover }
-#main .ph-pace b { display: block; font-size: 13.5px; line-height: 1.3 }
-#main .ph-pace b em { display: inline-grid; width: 18px; height: 18px; font-size: 11px; margin-right: 4px; vertical-align: 1px }
-#main .ph-pace span { font-size: 12.5px }
+#main .ph-pace b { display: block; font-size: 15px; line-height: 1.3 }
+#main .ph-pace b em { display: inline-grid; width: 18px; height: 18px; font-size: 13px; margin-right: 4px; vertical-align: 1px }
+#main .ph-pace span { font-size: 14px }
 #main .ph-steps-list ul.tpl-notes { padding: 12px 0 14px !important }
 /* Feeding top-card icons take the card's own ink, like Safety's */
 #main .care-v2 .ss-head .sf-head-art svg [stroke]:not([stroke="none"]) { stroke: var(--area-ink) }
@@ -198,7 +198,7 @@
 #main .ph-squish .ph-pair .ph-tile { aspect-ratio: 16 / 9 }
 #main .ph-grid .ph-more { display: none }
 #main .ph-grid.is-open .ph-more { display: block }
-#main .ph-more-btn { all: unset; box-sizing: border-box; grid-column: 1 / -1; cursor: pointer; display: flex; justify-content: center; gap: 6px; padding: 10px; margin-top: 2px; border-radius: 12px; background: var(--ss-bg, #fbeef3); color: var(--ss-ink); font-size: 14px; font-weight: 700 }
+#main .ph-more-btn { all: unset; box-sizing: border-box; grid-column: 1 / -1; cursor: pointer; display: flex; justify-content: center; gap: 6px; padding: 10px; margin-top: 2px; border-radius: 12px; background: var(--ss-bg, #fbeef3); color: var(--ss-ink); font-size: 16px; font-weight: 700 }
 #main .ph-grid.is-open .ph-more-btn { display: none }
 #main .ph-switch { padding: 12px }
 #main .ph-switch-row { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px }
@@ -207,27 +207,27 @@
 #main .ph-switch .ph-tile { display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #f1e8da }
 #main .ph-switch .ph-tile img { width: 100%; height: 100%; object-fit: cover }
 #main .ph-switch figure.is-now .ph-tile { outline: 2.5px solid var(--ss-ink); outline-offset: 2px }
-#main .ph-switch-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; text-align: center; font-size: 12px; line-height: 1.3; color: #5d5764 }
-#main .ph-switch-cols b { display: block; font-size: 13.5px; color: var(--ink) }
+#main .ph-switch-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; text-align: center; font-size: 13.5px; line-height: 1.3; color: #5d5764 }
+#main .ph-switch-cols b { display: block; font-size: 15px; color: var(--ink) }
 #main .ph-switch-cols .is-now b { color: var(--ss-ink) }
-#main .ph-switch-cols .ph-now { position: static; display: inline-block; margin-bottom: 4px; font-size: 10.5px; padding: 4px 7px; white-space: nowrap; background: var(--ss-ink) }
+#main .ph-switch-cols .ph-now { position: static; display: inline-block; margin-bottom: 4px; font-size: 13px; padding: 4px 7px; white-space: nowrap; background: var(--ss-ink) }
 #main .ph-chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px }
-#main .ph-chips button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 600; color: #4c4757 }
+#main .ph-chips button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 15px; font-weight: 600; color: #4c4757 }
 #main .ph-chips button.is-on { background: var(--ss-ink); border-color: var(--ss-ink); color: #fff }
 #main .ph-result { display: flex; gap: 12px; align-items: center; margin: 10px 0 0; padding: 12px 14px; border-radius: 16px; background: #e4f3ec }
 #main .ph-result.is-next { background: #f3eee8 }
 #main .ph-result i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4f7a63 no-repeat center / 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") }
 #main .ph-result.is-next i { background-color: #8a7f74 }
-#main .ph-result b { display: block; font-size: 15px; color: #2f5a46 }
+#main .ph-result b { display: block; font-size: 16px; color: #2f5a46 }
 #main .ph-result.is-next b { color: var(--ink) }
-#main .ph-result span { display: block; font-size: 13.5px; color: #4c4757; margin-top: 1px }
+#main .ph-result span { display: block; font-size: 15px; color: #4c4757; margin-top: 1px }
 #main .ph-pin-tr { flex-direction: column-reverse; align-items: flex-start; transform: translate(-7px, calc(-100% + 7px)) }
 #main .hub-iconsteps .tpl-notes, #main .ph-pace-note { list-style: none; padding-left: 0 }
 #main .hub-iconsteps .tpl-notes li::before { content: none !important; display: none !important }
 #main .ph-fold { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden }
-#main .ph-fold > summary { list-style: none; cursor: pointer; padding: 14px 16px; font-size: 15px; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center }
+#main .ph-fold > summary { list-style: none; cursor: pointer; padding: 14px 16px; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center }
 #main .ph-fold > summary::-webkit-details-marker { display: none }
-#main .ph-fold > summary::after { content: '›'; font-size: 20px; color: #8a8290; transition: transform .2s }
+#main .ph-fold > summary::after { content: '›'; font-size: 22px; color: #6b6471; transition: transform .2s }
 #main .ph-fold[open] > summary::after { transform: rotate(90deg) }
 #main .ph-fold .xfix { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0 }
 #main .ph-hero.is-pace { aspect-ratio: 4 / 3 }
@@ -247,11 +247,11 @@
 #main .fd-photo .fd-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
 #main .fd-photo .fd-lines line { stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .9 }
 #main .fd-photo .fd-dot2 { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #ffffff59, 0 1px 3px #0003 }
-#main .fd-photo .fd-tag { position: absolute; transform: translateY(-50%); background: #fffdfaf0; color: #3b2f38; font-size: 12px; font-weight: 700; line-height: 1; padding: 6px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 6px #0002 }
+#main .fd-photo .fd-tag { position: absolute; transform: translateY(-50%); background: #fffdfaf0; color: #3b2f38; font-size: 13.5px; font-weight: 700; line-height: 1; padding: 6px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 6px #0002 }
 #main .fd-photo .fd-tag-c { transform: translate(-50%, -50%) }
 #main .fd-hero .fd-try.fd-try-in { margin: 12px 0 0; border-radius: 0; background: none; padding: 0; align-items: flex-start; gap: 8px; border: 0 }
 #main .fd-try.fd-try-in i { background: none; color: var(--area-ink, #9b4766); width: 20px; height: 20px; padding: 0; border: 0; margin-top: 1px }
-#main .fd-try.fd-try-in p { margin: 0; color: #3b2f38; font-weight: 500; font-size: 14.5px; line-height: 1.4 }
+#main .fd-try.fd-try-in p { margin: 0; color: #3b2f38; font-weight: 500; font-size: 16px; line-height: 1.4 }
 #main .fd-try.fd-try-in p b { color: #9b4766; font-weight: 750 }
 
 /* Nov 19: guide rows on the Feeding stage page preview their page with a small photo */
@@ -259,16 +259,16 @@
 #main .fd-plist .fd-prow { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 0 12px 0 0 !important; overflow: hidden; min-height: 68px; text-align: left; width: 100% }
 #main .fd-plist .fd-thumb { flex: none; width: 92px; align-self: stretch; background: #f3ece4 }
 #main .fd-plist .fd-thumb img { display: block; width: 100%; height: 100%; object-fit: cover }
-#main .fd-plist .hub-row-copy b { font-size: 16px }
+#main .fd-plist .hub-row-copy b { font-size: 17px }
 #main .fd-plist .hub-row-copy { padding: 10px 0 }
-#main .fd-plist .hub-row-copy small { font-size: 13px; line-height: 1.3 }
+#main .fd-plist .hub-row-copy small { font-size: 14px; line-height: 1.3 }
 /* Nov 19: small icon tiles under a chart (Everyday care "How to tell") */
 #main .tpl-minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 14px 0 2px; padding-top: 14px; border-top: 1px solid var(--line, #ebe6e1) }
 #main .tpl-minis > div { text-align: center; min-width: 0 }
 #main .tpl-minis .tpl-mini-ic { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 auto 6px; border-radius: 50%; background: var(--year-pale, #eef3fc); color: var(--year-ink, #46638c) }
 #main .tpl-minis .tpl-mini-ic svg { width: 20px; height: 20px }
-#main .tpl-minis b { display: block; font-size: 13.5px; line-height: 1.25; color: var(--ink, #2b2732) }
-#main .tpl-minis small { display: block; font-size: 12px; line-height: 1.3; color: #6d666d; margin-top: 2px }
+#main .tpl-minis b { display: block; font-size: 15px; line-height: 1.25; color: var(--ink, #2b2732) }
+#main .tpl-minis small { display: block; font-size: 13.5px; line-height: 1.3; color: #6a646a; margin-top: 2px }
 /* Nov 19: every guide's first heading sits 20px under its top card, like Development */
 #main .sf-hero + .sf-head > h2.hub-h2 { margin-top: 6px !important }
 /* Nov 20: split top card — words on the photo's empty left side, baby on the right */
@@ -278,7 +278,7 @@
 #main .fd-split .fd-split-copy { position: relative; width: 47%; z-index: 1 }
 #main .fd-split .fd-split-copy h1, #main .fd-split .fd-split-copy .hub-lead { text-wrap: wrap }
 #main .fd-split .fd-split-copy h1 { font-size: clamp(20px, 5.6vw, 23px); line-height: 1.16; margin: 6px 0 8px }
-#main .fd-split .fd-split-copy .hub-lead { font-size: 14px; line-height: 1.4; margin: 0 }
+#main .fd-split .fd-split-copy .hub-lead { font-size: 16px; line-height: 1.4; margin: 0 }
 #main .fd-split .fd-try.fd-try-in { margin-top: 4px; padding-top: 10px }
 
 /* Nov 20: the age range sits on its own line under the stage name, so it never breaks mid-range in the narrow column. */
@@ -296,17 +296,17 @@
 /* Nov 20 design review: row subtitles never end on one word; the two solids safety links sit in one card. */
 #main .fd-prow small { text-wrap: wrap }
 #main .fd-safe-card { margin: 14px 0 4px; border-radius: 20px; border: 1px solid var(--line, #ebe6e1); background: #fff; overflow: hidden }
-#main .fd-safe-card button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; padding: 15px 16px; cursor: pointer; font-size: 15px; color: var(--ink, #2b2732) }
+#main .fd-safe-card button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; padding: 15px 16px; cursor: pointer; font-size: 16px; color: var(--ink, #2b2732) }
 #main .fd-safe-card button + button { border-top: 1px solid var(--line, #f0ebe8) }
 #main .fd-safe-card b { flex: 1; font-weight: 650 }
-#main .fd-safe-card span { color: #9b4766; font-size: 18px }
+#main .fd-safe-card span { color: #9b4766; font-size: 20px }
 
 /* Nov 21: Everyday care's top card, built like Feeding's (Development's layout). "New now" sits in the same soft white box as
    Feeding's "Try this", and opens its page. */
 #main .care-disc.fd-life .care-newbox { all: unset; box-sizing: border-box; display: block; width: 100%; margin-top: 14px; background: rgba(255,255,255,.7); border-radius: 16px; padding: 12px 14px; cursor: pointer; box-shadow: 0 2px 10px #46638c14 }
 #main .care-disc.fd-life .care-newbox { display: flex; gap: 10px; align-items: flex-start }
 #main .care-newbox svg { flex: none; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: #2a6078; stroke-width: 1.8; stroke-linecap: round }
-#main .care-newbox span { font-size: 15px; line-height: 1.4; color: var(--ink, #2b2732); text-wrap: wrap }
+#main .care-newbox span { font-size: 16px; line-height: 1.4; color: var(--ink, #2b2732); text-wrap: wrap }
 #main .care-newbox b { color: #2a6078; font-weight: 700 }
 #main .care-newbox em { font-style: normal; font-weight: 650; color: #2a6078; white-space: nowrap }
 #main .care-disc.fd-life .sf-photo.fd-life-photo { box-shadow: 0 6px 18px #46638c24 }
@@ -327,25 +327,25 @@
 #main .care-keysteps { padding: 14px 16px 6px }
 #main .care-keyphoto { margin: 0 0 6px; }
 #main .care-keyphoto img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px }
-#main .care-keyphoto figcaption { font-size: 13.5px; color: var(--muted, #6d666d); margin: 8px 2px 4px }
+#main .care-keyphoto figcaption { font-size: 15px; color: var(--muted, #6d666d); margin: 8px 2px 4px }
 #main .care-keysteps ol { list-style: none; counter-reset: ks; margin: 0; padding: 0 }
 #main .care-keysteps li { counter-increment: ks; position: relative; padding: 12px 0 12px 40px; border-top: 1px solid #0000000f }
 #main .care-keysteps li:first-child { border-top: 0 }
-#main .care-keysteps li::before { content: counter(ks); position: absolute; left: 0; top: 11px; width: 26px; height: 26px; border-radius: 50%; background: var(--area, #e3f1f7); color: var(--area-ink, #2a6078); font: 700 13.5px/26px Figtree, sans-serif; text-align: center }
-#main .care-keysteps li b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.3 }
-#main .care-keysteps li span { display: block; font-size: 13.5px; color: var(--muted, #6d666d); margin-top: 2px; line-height: 1.35 }
-#main .care-keysteps ol.is-say li { font-size: 15.5px; line-height: 1.45; color: var(--ink, #2b2732); padding-top: 11px; padding-bottom: 11px }
+#main .care-keysteps li::before { content: counter(ks); position: absolute; left: 0; top: 11px; width: 26px; height: 26px; border-radius: 50%; background: var(--area, #e3f1f7); color: var(--area-ink, #2a6078); font: 700 15px/26px Figtree, sans-serif; text-align: center }
+#main .care-keysteps li b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3 }
+#main .care-keysteps li span { display: block; font-size: 15px; color: var(--muted, #6d666d); margin-top: 2px; line-height: 1.35 }
+#main .care-keysteps ol.is-say li { font-size: 17px; line-height: 1.45; color: var(--ink, #2b2732); padding-top: 11px; padding-bottom: 11px }
 #main .care-keysteps ol.is-say li::before { top: 10px }
-#main .care-keyphoto figcaption { font-size: 14px; color: var(--ink, #2b2732); font-weight: 600 }
+#main .care-keyphoto figcaption { font-size: 16px; color: var(--ink, #2b2732); font-weight: 600 }
 #main .care-keysteps .care-keyphoto { margin-bottom: 4px }
-#main .care-keynote { margin: 0; padding: 12px 0 10px; border-top: 1px solid #0000000f; font-size: 14.5px; line-height: 1.45; color: var(--ink2, #4a4550) }
+#main .care-keynote { margin: 0; padding: 12px 0 10px; border-top: 1px solid #0000000f; font-size: 16px; line-height: 1.45; color: var(--ink2, #4a4550) }
 #main .care-keynote b { color: var(--ink, #2b2732); font-weight: 600 }
 /* Nov 22: show and tell per step: the step's photo on the left, the full sentence on the right */
 #main .care-keysteps ol.is-photo li { display: flex; gap: 14px; align-items: center; padding: 10px 0 10px 0 }
-#main .care-keysteps ol.is-photo li::before { left: 6px; top: 16px; z-index: 1; width: 22px; height: 22px; font-size: 12px; line-height: 22px; box-shadow: 0 1px 3px #0002; background: #fff }
+#main .care-keysteps ol.is-photo li::before { left: 6px; top: 16px; z-index: 1; width: 22px; height: 22px; font-size: 13.5px; line-height: 22px; box-shadow: 0 1px 3px #0002; background: #fff }
 #main .care-stepph { flex: none; width: 92px; height: 92px; border-radius: 14px; overflow: hidden; background: #eee }
 #main .care-stepph img { width: 100%; height: 100%; object-fit: cover; display: block }
-#main .care-steptx { font-size: 15.5px; line-height: 1.42; color: var(--ink, #2b2732) }
+#main .care-steptx { font-size: 17px; line-height: 1.42; color: var(--ink, #2b2732) }
 #main .care-keysteps .care-steptx { color: #2b2732; font-weight: 500 }
 #main .care-stepph { width: 100px; height: 100px }
 #main .care-keysteps ol.no-num li::before { display: none }
@@ -358,20 +358,20 @@
 #main .care-show-photo .sf-pin-l { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%) }
 #main .care-show-photo .sf-pin-b { flex-direction: column; transform: translate(-50%, -7px) }
 #main .care-show-photo .sf-pin > span { color: #2b2732 }
-#main .care-show-cap { margin: 0; padding: 13px 16px 14px; font-size: 14.5px; line-height: 1.45; color: #4a4550 }
+#main .care-show-cap { margin: 0; padding: 13px 16px 14px; font-size: 16px; line-height: 1.45; color: #4a4550 }
 #main .care-show-cap b { color: #2b2732; font-weight: 650 }
 #main .care-show-cap.is-note { border-top: 1px solid #0000000f; padding-top: 12px }
 /* Nov 22: Is this normal? pages: diaper rash vs yeast side by side, help notes, the look-alike link */
 #main .care-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 #main .care-vs-card { margin: 0; background: #fffdfa; border: 1px solid #0000000d; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 8px }
 #main .care-vs-card svg { width: 100%; height: auto; max-height: 150px; background: #f7efe9; border-radius: 14px }
-#main .care-vs-card figcaption b { display: block; font-size: 15px; font-weight: 650; color: #2b2732 }
-#main .care-vs-card figcaption span { display: block; font-size: 13px; line-height: 1.4; color: #6d666d; margin-top: 3px }
-#main .care-vs-card em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 12px; font-weight: 700; padding: 5px 8px; border-radius: 8px; line-height: 1.25 }
+#main .care-vs-card figcaption b { display: block; font-size: 16px; font-weight: 650; color: #2b2732 }
+#main .care-vs-card figcaption span { display: block; font-size: 14px; line-height: 1.4; color: #6a646a; margin-top: 3px }
+#main .care-vs-card em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 13.5px; font-weight: 700; padding: 5px 8px; border-radius: 8px; line-height: 1.25 }
 #main .care-vs-card em.is-ok { background: #e6f5ec; color: #356651 }
 #main .care-vs-card em.is-ask { background: #fbe7dc; color: #9a4a23 }
 #main .care-help-note { margin-top: 10px; padding: 12px 16px }
-#main .care-help-note p { margin: 0; font-size: 14.5px; line-height: 1.45; color: #4a4550 }
+#main .care-help-note p { margin: 0; font-size: 16px; line-height: 1.45; color: #4a4550 }
 #main .care-help-note b { color: #2b2732 }
 #main .care-notquite { margin-top: 18px }
 #main .care-nq-ic { display: grid; place-items: center; width: 100%; height: 100%; background: #f1ecf7 }
@@ -380,162 +380,162 @@
 #main .care-common-tile { position: relative; display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid #0000000d; border-radius: 20px; overflow: hidden; background: #fffdfa; cursor: pointer; font: inherit }
 #main .care-common-tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover }
 #main .care-common-tile span { display: block; padding: 10px 28px 12px 12px }
-#main .care-common-tile b { display: block; font-size: 15px; font-weight: 650; color: #2b2732; line-height: 1.25 }
-#main .care-common-tile small { display: block; font-size: 13px; color: #6d666d; margin-top: 3px }
-#main .care-common-tile > i { position: absolute; right: 12px; bottom: 14px; font-style: normal; color: #9a929a; font-size: 18px }
+#main .care-common-tile b { display: block; font-size: 16px; font-weight: 650; color: #2b2732; line-height: 1.25 }
+#main .care-common-tile small { display: block; font-size: 14px; color: #6a646a; margin-top: 3px }
+#main .care-common-tile > i { position: absolute; right: 12px; bottom: 14px; font-style: normal; color: #6c646c; font-size: 20px }
 #main .care-poopcard { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; border: 1px solid #0000000d; cursor: pointer; font: inherit; margin-bottom: 4px }
 #main .care-poopdots { display: flex; gap: 6px; flex: none; padding: 14px 12px; background: #eef1fa; border-radius: 14px }
 #main .care-poopdots i { width: 18px; height: 18px; border-radius: 50% }
-#main .care-poopcard b { display: block; font-size: 15.5px; font-weight: 650; color: #2b2732 }
-#main .care-poopcard small { display: block; font-size: 13.5px; color: #6d666d; margin-top: 2px }
-#main .care-poopcard .care-chev { margin-left: auto; font-style: normal; color: #9a929a; font-size: 18px }
+#main .care-poopcard b { display: block; font-size: 17px; font-weight: 650; color: #2b2732 }
+#main .care-poopcard small { display: block; font-size: 15px; color: #6a646a; margin-top: 2px }
+#main .care-poopcard .care-chev { margin-left: auto; font-style: normal; color: #6c646c; font-size: 20px }
 /* Nov 22: call card as a short list of signs */
 #main .care-calls.is-list ul { margin: 6px 0 0; padding-left: 18px }
-#main .care-calls.is-list li { font-size: 14.5px; line-height: 1.45; margin: 3px 0 }
+#main .care-calls.is-list li { font-size: 16px; line-height: 1.45; margin: 3px 0 }
 /* Nov 22: rash picker tiles; a drawing stands in where there's no photo, in the same 4:3 box */
 #main .care-pickgrid .care-pick-map { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; background: #f7efe9 }
 #main .care-pickgrid .care-pick-map svg { width: 78%; height: 78%; padding: 0 }
 #main .care-pickgrid .care-common-tile > span:not(.care-pick-map) { padding: 10px 26px 12px 12px }
-#main .care-calls-note { margin: 6px 0 0; font-size: 13.5px; color: #6d666d }
+#main .care-calls-note { margin: 6px 0 0; font-size: 15px; color: #6a646a }
 /* Nov 22: photo steps for physical moves (tub, diaper): bigger 4:3 thumbs, a number before each title */
 #main .care-photosteps .ph-row { grid-template-columns: 116px 1fr }
 #main .care-photosteps .ph-row:first-of-type { border-top: 0 }
 #main .care-photosteps .ph-thumb { width: 116px; height: 87px; border-radius: 12px }
-#main .care-photosteps .ph-sign-txt b { font-size: 15.5px }
+#main .care-photosteps .ph-sign-txt b { font-size: 17px }
 #main .care-photosteps .ph-sign-txt b .care-stepn { display: inline; color: #2a6078; font-size: inherit; font-weight: 700; margin-right: 6px }
 #main .care-photosteps .tpl-notes { margin: 2px 0 10px; padding-top: 10px; border-top: 1px solid var(--line) }
 /* Nov 22 (Yarden's mockups): one how-to order: photo, Have nearby, steps, Good to know, Keep safe */
-#main .care-near-h { margin: 20px 2px 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hub-ink, #5b5566) }
+#main .care-near-h { margin: 20px 2px 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hub-ink, #5b5566) }
 #main .care-near { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px }
-#main .care-near span { padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; color: #3c3744 }
-#main .care-good { margin: 10px 4px 0; font-size: 14px; line-height: 1.45; color: #5b5566 }
+#main .care-near span { padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 15px; color: #3c3744 }
+#main .care-good { margin: 10px 4px 0; font-size: 16px; line-height: 1.45; color: #5b5566 }
 #main .care-good b { color: #302d3c }
 /* ===== Nov 22: Everyday care templates, from Yarden's mockups (How to / What to know) ===== */
 #main .ct-page { --ct-ink: #2b2733; --ct-soft: #6b6573; --ct-purple: var(--ss-ink, #46638c); --ct-lav: var(--ss-bg, #e7effc); --ct-line: #ece7e2; padding-bottom: 8px }
-#main .ct-eyebrow { margin: 6px 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ct-purple) }
-#main .ct-head h1 { margin: 0 0 8px; font-size: 29px; line-height: 1.12; letter-spacing: -.02em; font-weight: 800; color: var(--ct-ink) }
-#main .ct-head p:not(.ct-eyebrow) { margin: 0 0 18px; font-size: 15.5px; line-height: 1.45; color: var(--ct-soft) }
+#main .ct-eyebrow { margin: 6px 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ct-purple) }
+#main .ct-head h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.12; letter-spacing: -.02em; font-weight: 800; color: var(--ct-ink) }
+#main .ct-head p:not(.ct-eyebrow) { margin: 0 0 18px; font-size: 17px; line-height: 1.45; color: var(--ct-soft) }
 #main .ct-photo-card { border-radius: 20px; overflow: hidden; background: var(--ct-lav); margin: 0 0 18px }
 #main .ct-photo { position: relative; margin: 0; aspect-ratio: 4 / 3; background: #efe9e3 }
 #main .ct-photo img { display: block; width: 100%; height: 100%; object-fit: cover }
-#main .ct-tag { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 2px 8px rgba(0,0,0,.12); font-size: 12.5px; font-weight: 600; color: var(--ct-ink); max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#main .ct-tag { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 2px 8px rgba(0,0,0,.12); font-size: 14px; font-weight: 600; color: var(--ct-ink); max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 #main .ct-tag i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ct-ink) }
 #main .ct-tag.is-bl { left: 12px; bottom: 12px } #main .ct-tag.is-br { right: 12px; bottom: 12px }
 #main .ct-tag.is-tl { left: 12px; top: 12px } #main .ct-tag.is-tr { right: 12px; top: 12px }
 #main .ct-strip { display: grid; grid-template-columns: 34% 1fr; gap: 12px; align-items: start; padding: 13px 16px 15px }
-#main .ct-strip b { font-size: 12px; line-height: 1.35; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ct-purple) }
-#main .ct-strip span { font-size: 14.5px; line-height: 1.4; color: var(--ct-ink) }
-#main .ct-label { margin: 4px 2px 9px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ct-purple) }
+#main .ct-strip b { font-size: 12.5px; line-height: 1.35; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ct-purple) }
+#main .ct-strip span { font-size: 16px; line-height: 1.4; color: var(--ct-ink) }
+#main .ct-label { margin: 4px 2px 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ct-purple) }
 #main .ct-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px }
-#main .ct-chips span { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--ct-line); font-size: 13.5px; color: var(--ct-ink) }
-#main .ct-h2 { margin: 24px 2px 12px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: var(--ct-ink) }
+#main .ct-chips span { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--ct-line); font-size: 15px; color: var(--ct-ink) }
+#main .ct-h2 { margin: 24px 2px 12px; font-size: 22px; font-weight: 800; letter-spacing: -.01em; color: var(--ct-ink) }
 #main .ct-steps { list-style: none; counter-reset: ct; margin: 0; padding: 4px 16px; background: #fffdf9; border: 1px solid var(--ct-line); border-radius: 20px }
 #main .ct-steps li { counter-increment: ct; position: relative; padding: 15px 0 15px 44px; border-top: 1px solid var(--ct-line) }
 #main .ct-steps li:first-child { border-top: 0 }
-#main .ct-steps li::before { content: counter(ct); position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--ct-lav); color: var(--ct-purple); font-size: 14px; font-weight: 700; display: grid; place-items: center }
-#main .ct-steps b { display: block; font-size: 16px; line-height: 1.3; color: var(--ct-ink) }
-#main .ct-steps span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--ct-soft) }
-#main .ct-good { margin: 12px 4px 0; font-size: 14px; line-height: 1.45; color: var(--ct-soft) }
+#main .ct-steps li::before { content: counter(ct); position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--ct-lav); color: var(--ct-purple); font-size: 16px; font-weight: 700; display: grid; place-items: center }
+#main .ct-steps b { display: block; font-size: 17px; line-height: 1.3; color: var(--ct-ink) }
+#main .ct-steps span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.4; color: var(--ct-soft) }
+#main .ct-good { margin: 12px 4px 0; font-size: 16px; line-height: 1.45; color: var(--ct-soft) }
 #main .ct-good b { color: var(--ct-ink) }
 #main .ct-safe { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0 0; padding: 16px; border-radius: 18px; background: #e7f4ee; border: 1px solid #d3eadf }
-#main .ct-safe > i { flex: none; width: 32px; height: 32px; border-radius: 10px; background: #cfe9dc; color: #2f7a57; display: grid; place-items: center }
-#main .ct-safe b { display: block; font-size: 15px; color: var(--ct-ink) }
-#main .ct-safe p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: #4b5a52 }
+#main .ct-safe > i { flex: none; width: 32px; height: 32px; border-radius: 10px; background: #cfe9dc; color: #2c7352; display: grid; place-items: center }
+#main .ct-safe b { display: block; font-size: 16px; color: var(--ct-ink) }
+#main .ct-safe p { margin: 4px 0 0; font-size: 16px; line-height: 1.4; color: #4b5a52 }
 #main .ct-link { margin-top: 16px }
 #main .ct-page .hub-urgent, #main .ct-page .care-calls { margin-top: 16px }
 /* What to know */
 #main .ct-eyebrow.is-out { margin-top: 10px }
 #main .ct-card { padding: 20px 18px 18px; border-radius: 20px; background: #f7ebe7; margin: 0 0 6px }
-#main .ct-card h1 { margin: 0 0 8px; font-size: 27px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; color: var(--ct-ink) }
-#main .ct-card p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ct-soft) }
-#main .ct-chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: #e2f2e9; color: #2f7a57; font-size: 13px; font-weight: 700 }
+#main .ct-card h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; color: var(--ct-ink) }
+#main .ct-card p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ct-soft) }
+#main .ct-chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: #e2f2e9; color: #2c7352; font-size: 14px; font-weight: 700 }
 #main .ct-look { position: relative; margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: #efe9e3 }
 #main .ct-look img { display: block; width: 100%; height: 100%; object-fit: cover }
-#main .ct-look figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(to top, rgba(30,24,34,.82), rgba(30,24,34,0)); color: #fff; font-size: 14.5px; font-weight: 600; line-height: 1.35 }
+#main .ct-look figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(to top, rgba(30,24,34,.82), rgba(30,24,34,0)); color: #fff; font-size: 16px; font-weight: 600; line-height: 1.35 }
 #main .ct-notice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 #main .ct-notice > div { padding: 14px; border-radius: 16px; background: var(--ct-lav) }
-#main .ct-notice b { display: block; font-size: 14.5px; line-height: 1.35; color: var(--ct-ink) }
-#main .ct-notice span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--ct-soft) }
+#main .ct-notice b { display: block; font-size: 16px; line-height: 1.35; color: var(--ct-ink) }
+#main .ct-notice span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--ct-soft) }
 #main .ct-helps { list-style: none; margin: 0; padding: 4px 16px; background: #fffdf9; border: 1px solid var(--ct-line); border-radius: 20px }
 #main .ct-helps li { display: flex; gap: 14px; align-items: center; padding: 13px 0; border-top: 1px solid var(--ct-line) }
 #main .ct-helps li:first-child { border-top: 0 }
 #main .ct-helps li > i { flex: none; width: 34px; height: 34px; border-radius: 10px; background: #e7f4ee; display: grid; place-items: center }
 #main .ct-helps li > i svg { width: 20px; height: 20px }
-#main .ct-helps b { display: block; font-size: 15px; line-height: 1.3; color: var(--ct-ink) }
-#main .ct-helps span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--ct-soft) }
+#main .ct-helps b { display: block; font-size: 16px; line-height: 1.3; color: var(--ct-ink) }
+#main .ct-helps span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.35; color: var(--ct-soft) }
 #main .ct-page .care-calls { background: #fdf2e8; border: 1px solid #f6dfc8 }
-@media (max-width: 360px) { #main .ct-tag { font-size: 11.5px; padding: 5px 9px; gap: 5px; max-width: 48% } #main .ct-tag.is-bl, #main .ct-tag.is-tl { left: 8px } #main .ct-tag.is-br, #main .ct-tag.is-tr { right: 8px } #main .ct-tag.is-bl, #main .ct-tag.is-br { bottom: 8px } #main .ct-tag.is-tl, #main .ct-tag.is-tr { top: 8px } }
+@media (max-width: 360px) { #main .ct-tag { font-size: 13px; padding: 5px 9px; gap: 5px; max-width: 48% } #main .ct-tag.is-bl, #main .ct-tag.is-tl { left: 8px } #main .ct-tag.is-br, #main .ct-tag.is-tr { right: 8px } #main .ct-tag.is-bl, #main .ct-tag.is-br { bottom: 8px } #main .ct-tag.is-tl, #main .ct-tag.is-tr { top: 8px } }
 /* Nov 22 (Yarden: "why do these look less pretty"): the mockup's proportions. Smaller type, a 16:10 photo,
    one-line tiles and helps, a one- or two-line call card. */
-#main .ct-head h1 { font-size: 27px; margin-bottom: 6px }
-#main .ct-head p:not(.ct-eyebrow) { font-size: 14.5px; margin-bottom: 16px }
+#main .ct-head h1 { font-size: 28px; margin-bottom: 6px }
+#main .ct-head p:not(.ct-eyebrow) { font-size: 16px; margin-bottom: 16px }
 #main .ct-photo, #main .ct-look { aspect-ratio: 16 / 10 }
 #main .ct-photo-card { border-radius: 18px; margin-bottom: 16px }
 #main .ct-strip { padding: 12px 14px 13px; gap: 10px }
-#main .ct-strip b { font-size: 11px }
-#main .ct-strip span { font-size: 13.5px }
-#main .ct-chips span { padding: 6px 12px; font-size: 12.5px }
-#main .ct-h2 { font-size: 18px; margin: 22px 2px 10px }
+#main .ct-strip b { font-size: 13px }
+#main .ct-strip span { font-size: 15px }
+#main .ct-chips span { padding: 6px 12px; font-size: 14px }
+#main .ct-h2 { font-size: 20px; margin: 22px 2px 10px }
 #main .ct-steps { padding: 2px 14px; border-radius: 18px }
 #main .ct-steps li { padding: 12px 0 12px 40px }
-#main .ct-steps li::before { top: 12px; width: 26px; height: 26px; font-size: 13px }
-#main .ct-steps b { font-size: 15px }
-#main .ct-steps span { font-size: 13px; margin-top: 2px }
-#main .ct-good { font-size: 13px; margin-top: 10px }
+#main .ct-steps li::before { top: 12px; width: 26px; height: 26px; font-size: 14px }
+#main .ct-steps b { font-size: 16px }
+#main .ct-steps span { font-size: 14px; margin-top: 2px }
+#main .ct-good { font-size: 14px; margin-top: 10px }
 #main .ct-safe { padding: 14px; margin-top: 16px; border-radius: 16px; gap: 12px }
 #main .ct-safe > i { width: 28px; height: 28px; border-radius: 8px }
-#main .ct-safe b { font-size: 14px } #main .ct-safe p { font-size: 13px; margin-top: 3px }
+#main .ct-safe b { font-size: 16px } #main .ct-safe p { font-size: 14px; margin-top: 3px }
 #main .ct-card { padding: 18px 16px 16px }
-#main .ct-card h1 { font-size: 25px }
-#main .ct-card p { font-size: 13.5px }
-#main .ct-chip { margin-top: 12px; padding: 5px 11px; font-size: 12px }
-#main .ct-look figcaption { font-size: 13.5px; padding: 34px 14px 12px }
-#main .ct-notice > div { padding: 14px 14px 18px; border-radius: 14px; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--ct-ink) }
+#main .ct-card h1 { font-size: 28px }
+#main .ct-card p { font-size: 15px }
+#main .ct-chip { margin-top: 12px; padding: 5px 11px; font-size: 13.5px }
+#main .ct-look figcaption { font-size: 15px; padding: 34px 14px 12px }
+#main .ct-notice > div { padding: 14px 14px 18px; border-radius: 14px; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ct-ink) }
 #main .ct-helps { padding: 2px 14px; border-radius: 18px }
 #main .ct-helps li { gap: 12px; padding: 12px 0 }
-#main .ct-helps li > i { width: 26px; height: 26px; border-radius: 8px; color: #2f7a57; background: #e7f4ee }
+#main .ct-helps li > i { width: 26px; height: 26px; border-radius: 8px; color: #2c7352; background: #e7f4ee }
 #main .ct-helps li > i svg { width: 14px; height: 14px }
-#main .ct-helps li > span { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ct-ink) }
-#main .ct-page .ct-alt { all: unset; cursor: pointer; display: block; margin: 12px 4px 0; font-size: 13.5px; font-weight: 600; color: var(--ct-purple) }
+#main .ct-helps li > span { font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ct-ink) }
+#main .ct-page .ct-alt { all: unset; cursor: pointer; display: block; margin: 12px 4px 0; font-size: 15px; font-weight: 600; color: var(--ct-purple) }
 #main .ct-call { padding: 14px 16px; border-radius: 16px; background: #fdf2e8; border: 1px solid #f6dfc8 }
-#main .ct-call b { display: block; font-size: 13.5px; color: #8a4b1f }
-#main .ct-call p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.45; color: #6b4a33 }
+#main .ct-call b { display: block; font-size: 15px; color: #8a4b1f }
+#main .ct-call p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #6b4a33 }
 #main .ct-call em { font-style: normal; font-weight: 700; color: #8a4b1f }
-#main .ct-page .ct-alt.is-call { margin: 8px 0 0; font-size: 13px; color: #8a4b1f }
+#main .ct-page .ct-alt.is-call { margin: 8px 0 0; font-size: 14px; color: #8a4b1f }
 /* ===== Nov 22: how-to, second pass from Yarden's mockup: pointing labels, icon "Have nearby", photo steps ===== */
 #main .ct-hero { position: relative; margin: 0 0 6px; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: #efe9e3 }
 #main .ct-hero img { display: block; width: 100%; height: 100%; object-fit: cover }
 #main .ct-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
-#main .ct-callout { position: absolute; max-width: 44%; padding: 7px 12px; border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 2px 10px rgba(0,0,0,.14); font-size: 12.5px; line-height: 1.25; font-weight: 700; color: var(--ct-ink) }
+#main .ct-callout { position: absolute; max-width: 44%; padding: 7px 12px; border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 2px 10px rgba(0,0,0,.14); font-size: 14px; line-height: 1.25; font-weight: 700; color: var(--ct-ink) }
 #main .ct-callout.is-tl { left: 12px; top: 12px } #main .ct-callout.is-tr { right: 12px; top: 12px; text-align: right }
 #main .ct-callout.is-bl { left: 12px; bottom: 12px } #main .ct-callout.is-br { right: 12px; bottom: 12px; text-align: right }
 #main .ct-near { display: flex; gap: 6px; padding: 12px 8px; background: #fffdf9; border: 1px solid var(--ct-line); border-radius: 18px }
 #main .ct-near > span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center }
 #main .ct-near i { display: grid; place-items: center; width: 40px; height: 40px }
 #main .ct-near i svg { width: 30px; height: 30px }
-#main .ct-near small { font-size: 11.5px; line-height: 1.25; color: var(--ct-ink) }
+#main .ct-near small { font-size: 13px; line-height: 1.25; color: var(--ct-ink) }
 #main .ct-steps2 { list-style: none; margin: 0; padding: 4px 12px; background: #fffdf9; border: 1px solid var(--ct-line); border-radius: 18px }
 #main .ct-steps2 li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--ct-line) }
 #main .ct-steps2 li:first-child { border-top: 0 }
 #main .ct-th { width: 76px; height: 58px; border-radius: 12px; overflow: hidden; background: var(--ct-lav); display: grid; place-items: center }
 #main .ct-th img { width: 100%; height: 100%; object-fit: cover; display: block }
 #main .ct-th i svg { width: 30px; height: 30px }
-#main .ct-tx b { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.25; color: var(--ct-ink) }
-#main .ct-tx b em { flex: none; font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--ct-lav); color: var(--ct-purple); font-size: 12px; font-weight: 700; display: grid; place-items: center }
-#main .ct-tx small { display: block; margin: 3px 0 0 30px; font-size: 13px; line-height: 1.35; color: var(--ct-soft) }
+#main .ct-tx b { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 1.25; color: var(--ct-ink) }
+#main .ct-tx b em { flex: none; font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--ct-lav); color: var(--ct-purple); font-size: 13.5px; font-weight: 700; display: grid; place-items: center }
+#main .ct-tx small { display: block; margin: 3px 0 0 30px; font-size: 14px; line-height: 1.35; color: var(--ct-soft) }
 #main .ct-goodcard { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--ct-lav) }
 #main .ct-goodcard > i { flex: none; color: var(--ct-purple); margin-top: 1px }
-#main .ct-goodcard b { display: block; font-size: 14px; color: var(--ct-ink) }
-#main .ct-goodcard p { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: #4f4a5c }
+#main .ct-goodcard b { display: block; font-size: 16px; color: var(--ct-ink) }
+#main .ct-goodcard p { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: #4f4a5c }
 #main .ct-routine { margin: 0 0 4px; padding: 14px 14px 12px; border-radius: 18px; background: var(--ct-lav) }
-#main .ct-routine > b { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ct-ink); margin-bottom: 12px }
+#main .ct-routine > b { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--ct-ink); margin-bottom: 12px }
 #main .ct-routine > b svg { color: var(--ct-purple) }
 #main .ct-routine > div { display: flex; align-items: flex-start; justify-content: space-between }
 #main .ct-routine > div > span:not(.ct-arr) { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 52px }
 #main .ct-routine i { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center }
 #main .ct-routine i svg { width: 26px; height: 26px }
-#main .ct-routine small { font-size: 12px; color: var(--ct-ink) }
-#main .ct-routine .ct-arr { margin-top: 12px; color: var(--ct-purple); font-size: 15px }
+#main .ct-routine small { font-size: 13.5px; color: var(--ct-ink) }
+#main .ct-routine .ct-arr { margin-top: 12px; color: var(--ct-purple); font-size: 16px }
 #main .ct-near i svg, #main .ct-th i svg, #main .ct-routine i svg { stroke: var(--ct-purple); color: var(--ct-purple) }
 
 /* Nov 23: in Ahead's own look. Each page opens with the shared header card in its topic's color; icons sit in soft
@@ -555,8 +555,8 @@
 #main .ct-call b { margin: 0 0 6px }
 #main .ct-call b.is-now { margin-top: 12px; color: #a33a2a }
 #main .ct-call ul { margin: 0; padding: 0 0 0 18px }
-#main .ct-call li { font-size: 14px; line-height: 1.4; color: #6b4a33; margin: 3px 0 }
-#main .ct-call ul + p { margin-top: 10px; font-size: 13px }
+#main .ct-call li { font-size: 16px; line-height: 1.4; color: #6b4a33; margin: 3px 0 }
+#main .ct-call ul + p { margin-top: 10px; font-size: 14px }
 #main .ct-safe p b { display: inline; font-size: inherit; color: var(--ct-ink) }
 #main .ct-safe p + p { margin-top: 8px }
 #main .ct-goodcard p + p { margin-top: 6px }
@@ -566,7 +566,7 @@
 #main .ct-stepcard { padding: 4px 12px; background: #fffdf9; border: 1px solid var(--ct-line); border-radius: 18px }
 #main .ct-stepcard .ct-steps2 { padding: 0; background: none; border: 0; border-radius: 0 }
 #main .ct-notes { border-top: 1px solid var(--ct-line); padding: 10px 2px 12px }
-#main .ct-notes p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ct-soft) }
+#main .ct-notes p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ct-soft) }
 #main .ct-notes p + p { margin-top: 8px }
 #main .ct-notes b { color: var(--ct-ink); font-weight: 700 }
 #main .ct-near i, #main .ct-th i { border-radius: 50% }
@@ -591,16 +591,16 @@
 
 /* Nov 24 (Yarden): "What helps" rows read like the photo step card: same title and line sizes, Feeding's pink tick. */
 #main .ct-helps li > span.ct-hl { font-weight: 400 }
-#main .ct-helps .ct-hl b { display: block; font-size: 15px; line-height: 1.25; font-weight: 700; color: var(--ct-ink) }
-#main .ct-helps .ct-hl small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--ct-soft) }
+#main .ct-helps .ct-hl b { display: block; font-size: 16px; line-height: 1.25; font-weight: 700; color: var(--ct-ink) }
+#main .ct-helps .ct-hl small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--ct-soft) }
 #main .care-v2 .ct-helps li > i { background: var(--ct-lav, #f9e4ec); color: var(--ct-purple, #884866) }
 
 /* Nov 24 (Feeding fix): "Gagging or choking?" is a row with a chevron inside the "Keep her safe" card, not a loose link. */
 #main .ct-safecard .ct-saferow { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 2px; border-top: 1px solid var(--ct-line) }
 #main .ct-safecard .ct-saferow span { flex: 1; display: grid; gap: 2px }
-#main .ct-safecard .ct-saferow b { font-size: 15px; color: var(--ct-ink) }
-#main .ct-safecard .ct-saferow small { font-size: 13.5px; color: var(--ct-soft) }
-#main .ct-safecard .ct-saferow i { font-style: normal; font-size: 20px; color: var(--ct-purple) }
+#main .ct-safecard .ct-saferow b { font-size: 16px; color: var(--ct-ink) }
+#main .ct-safecard .ct-saferow small { font-size: 15px; color: var(--ct-soft) }
+#main .ct-safecard .ct-saferow i { font-style: normal; font-size: 22px; color: var(--ct-purple) }
 /* Nov 25 (Yarden's mockup): photo rows for what matters now, in Is this normal and How do I…? */
 #main .care-prows { padding: 4px 14px }
 #main .care-prow { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; font: inherit; cursor: pointer; color: inherit }
@@ -609,23 +609,23 @@
 #main .care-thumb img { width: 100%; height: 100%; object-fit: cover; display: block }
 #main .care-thumb-dots { display: flex; gap: 4px } #main .care-thumb-dots i { width: 14px; height: 14px; border-radius: 50% }
 #main .care-prow > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px }
-#main .care-prow b { font-size: 15.5px; font-weight: 650; color: #2b2732; line-height: 1.25 }
-#main .care-prow small { font-size: 13.5px; color: #6d666d; line-height: 1.35 }
-#main .care-prow > i { font-style: normal; color: #9a929a; font-size: 18px }
+#main .care-prow b { font-size: 17px; font-weight: 650; color: #2b2732; line-height: 1.25 }
+#main .care-prow small { font-size: 15px; color: #6a646a; line-height: 1.35 }
+#main .care-prow > i { font-style: normal; color: #6c646c; font-size: 20px }
 #main .care-lastscard { margin-top: 14px }
 
 /* Nov 25 (Yarden): "How long it lasts" in every guide: one quiet card, the guide's own color. */
 #main .lasts-card { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: #fffdfa; border: 1px solid var(--line, #0000000f) }
 #main .lasts-card > i { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--area, #eef0f6); color: var(--area-ink, #4c4a63) }
-#main .lasts-card b { display: block; font-size: 15px; color: #2b2732 }
-#main .lasts-card p { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: #5b5560 }
+#main .lasts-card b { display: block; font-size: 16px; color: #2b2732 }
+#main .lasts-card p { margin: 3px 0 0; font-size: 16px; line-height: 1.4; color: #5b5560 }
 #main .sv2 > .lasts-card { margin-top: 0 }   /* the Sleep column already spaces cards 14px apart */
 /* Nov 28: the breathing pattern, drawn */
 #main .ct-look.ct-breath { aspect-ratio: auto; background: #fffdf9; border: 1px solid var(--line, #ebe5de); padding: 16px 14px 12px }
 #main .ct-breath svg { display: block; width: 100%; height: auto }
 #main .ct-breath-k { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 4px; margin: 6px 0 8px; text-align: center }
-#main .ct-breath-k b { font-size: 13px; font-weight: 700; color: #3f7590; line-height: 1.25 }
-#main .ct-look.ct-breath figcaption { position: static; padding: 0; background: none; color: #5d5764; font-size: 13px; font-weight: 400; text-shadow: none }
+#main .ct-breath-k b { font-size: 14px; font-weight: 700; color: #3a6c85; line-height: 1.25 }
+#main .ct-look.ct-breath figcaption { position: static; padding: 0; background: none; color: #5d5764; font-size: 14px; font-weight: 400; text-shadow: none }
 
 /* Dec 1 (Yarden's "Show me how" inspiration) ------------------------------------------------------------ */
 /* The index: every how-to as a photo tile, two across, a soft color band under each photo. */
@@ -634,28 +634,28 @@
 #main .care-howgrid-ph { display: block; aspect-ratio: 1 / .78; overflow: hidden; background: #efe9e3 }
 #main .care-howgrid-ph img { display: block; width: 100%; height: 100%; object-fit: cover }
 #main .care-howgrid-t { flex: 1; display: flex; align-items: center; gap: 8px; padding: 12px 12px 13px 14px; min-height: 64px; box-sizing: border-box }
-#main .care-howgrid-t b { flex: 1; min-width: 0; font-size: 15.5px; line-height: 1.22; letter-spacing: -.1px; color: var(--ink, #2b2732) }
-#main .care-howgrid-t i { flex: none; font-style: normal; font-size: 22px; line-height: 1; color: var(--ink, #2b2732); opacity: .75 }
+#main .care-howgrid-t b { flex: 1; min-width: 0; font-size: 17px; line-height: 1.22; letter-spacing: -.1px; color: var(--ink, #2b2732) }
+#main .care-howgrid-t i { flex: none; font-style: normal; font-size: 24px; line-height: 1; color: var(--ink, #2b2732); opacity: .75 }
 #main .care-howgrid > button:active { transform: scale(.985) }
 
 /* The how-to page: a play button and a "See how it's done" pill on the big photo when there's a video. */
 #main .ct-hero .ct-play { all: unset; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.95); color: #1f2a37; display: grid; place-items: center; box-shadow: 0 4px 18px rgba(0,0,0,.18); cursor: pointer }
 #main .ct-hero .ct-play svg { width: 26px; height: 26px; margin-left: 3px }
-#main .ct-hero .ct-seehow { all: unset; position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.96); box-shadow: 0 2px 10px rgba(0,0,0,.14); font-size: 13px; font-weight: 700; color: var(--ct-ink); cursor: pointer }
+#main .ct-hero .ct-seehow { all: unset; position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.96); box-shadow: 0 2px 10px rgba(0,0,0,.14); font-size: 14px; font-weight: 700; color: var(--ct-ink); cursor: pointer }
 #main .ct-hero .ct-seehow svg { width: 18px; height: 18px }
 #main .ct-hero.has-video .ct-callout.is-bl { bottom: 56px }
 #main .ct-hero.is-playing { aspect-ratio: 16 / 9; background: #000 }
 #main .ct-hero-frame { display: block; width: 100%; height: 100%; border: 0 }
-#main .ct-vidcredit { margin: 6px 4px 0; font-size: 11.5px; color: var(--ct-soft) }
+#main .ct-vidcredit { margin: 6px 4px 0; font-size: 13px; color: var(--ct-soft) }
 
 /* What you'll need: one card, heading inside, each item's icon on its own soft color. */
 #main .ct-need { margin-top: 18px; padding: 16px 14px 14px; background: #fffdf9; border: 1px solid var(--ct-line); border-radius: 20px }
-#main .ct-need h2 { margin: 0 2px 12px; font-size: 17px; line-height: 1.25; color: var(--ct-ink) }
+#main .ct-need h2 { margin: 0 2px 12px; font-size: 18px; line-height: 1.25; color: var(--ct-ink) }
 #main .ct-need > div { display: flex; gap: 8px }
 #main .ct-need span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center }
 #main .ct-need i { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px }
 #main .ct-need i svg { width: 30px; height: 30px; stroke: var(--ct-purple); color: var(--ct-purple) }
-#main .ct-need small { font-size: 12px; line-height: 1.25; color: var(--ct-ink) }
+#main .ct-need small { font-size: 13.5px; line-height: 1.25; color: var(--ct-ink) }
 
 /* The steps: bigger photos, a filled number, the line under the title. */
 #main .ct-stepcard.is-v3 { padding: 6px 10px }
@@ -667,7 +667,7 @@
 #main .ct-th3 i { width: 100%; height: 100%; display: grid; place-items: center }
 #main .ct-th3 i svg { width: 38px; height: 38px; stroke: var(--ct-purple); color: var(--ct-purple) }
 #main .ct-tx3 { display: grid; grid-template-columns: 26px 1fr; column-gap: 9px; align-items: start }
-#main .ct-tx3 em { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--ct-purple); color: #fff; font-style: normal; font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: -2px }
-#main .ct-tx3 b { font-size: 15px; line-height: 1.25; color: var(--ct-ink) }
-#main .ct-tx3 small { margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--ct-soft) }
-@media (max-width: 359px) { #main .care-howgrid { gap: 10px } #main .care-howgrid-t { padding: 11px 10px 12px 12px } #main .care-howgrid-t b { font-size: 14px } }
+#main .ct-tx3 em { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--ct-purple); color: #fff; font-style: normal; font-size: 14px; font-weight: 700; display: grid; place-items: center; margin-top: -2px }
+#main .ct-tx3 b { font-size: 16px; line-height: 1.25; color: var(--ct-ink) }
+#main .ct-tx3 small { margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--ct-soft) }
+@media (max-width: 359px) { #main .care-howgrid { gap: 10px } #main .care-howgrid-t { padding: 11px 10px 12px 12px } #main .care-howgrid-t b { font-size: 16px } }

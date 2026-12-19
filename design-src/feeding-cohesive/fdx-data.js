@@ -60,6 +60,6 @@ window.FDX_STAGES=[
   {tint:'gtk',eyebrow:'Good to know',spot:'grapes',h:'Some foods need a quick fix.',p:'Quarter grapes lengthwise and spread nut butter thinly.',flinks:[['How to make his portion safe'],['Choking first aid']]},
   {h:'So where does milk fit in now?',p:'He’s joining you for meals, but breast milk or formula is still his main nutrition until one.',day:['One way his day might look',[['Morning',['m','Milk'],['f','Breakfast']],['Midday',['m','Milk'],['f','Lunch']],['Afternoon',['m','Milk'],['f','Snack']],['Evening',['f','Dinner'],['m','Milk at bed']]]],after:'An example, not a schedule. Follow his cues.',links:[['His day of meals & milk']]},
   {h:'He has his own ideas about dinner.',corner:'bowl',p:'Start with a little. You can always offer more.',bubbles:[['bottle','All milk, no meals?'],['heart','Less interested in milk?'],['bowl','Barely touched his dinner?']],after:'Eating poorly for days, or fewer wet diapers? Call his pediatrician.',links:[['Balancing his milk & meals']]},
-  {tint:'peach',eyebrow:'A little heads up',spot:'cup',h:'And then he turns one. Already?!',p:'Food will start taking the lead.',flinks:[['Milk, cups & meals at one']]}]}
+  {tint:'peach',eyebrow:'A little heads up',spot:'cup',h:'Then, just like that, he turns one.',p:'Food will start taking the lead.',flinks:[['Milk, cups & meals at one']]}]}
 ];
 })();

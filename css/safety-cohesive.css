@@ -3,13 +3,13 @@
 #main .sfx{--ink:#191c20;--brown:#795b2c;--sand:#f7e6c4;--soft:#fbf1de;--peach:#fbeae0;--muted:#3c4540;--rule:#ece6da;margin:0 -4px}
 #main .sfx h1,#main .sfx h2,#main .sfx p,#main .sfx figure{margin:0}
 #main .sfx button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;box-shadow:none;border-radius:0;width:auto}
-#main .sfx .eyebrow{font:750 10.5px/1.2 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--brown);margin:0 0 5px}
-#main .sfx h2{font:800 19.5px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:var(--ink)}
-#main .sfx p{font-size:14px;color:var(--muted);line-height:1.42}
+#main .sfx .eyebrow{font:750 12.5px/1.2 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--brown);margin:0 0 5px}
+#main .sfx h2{font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:var(--ink)}
+#main .sfx p{font-size:16px;color:var(--muted);line-height:1.42}
 /* Top card */
 #main .sfx .hero{background:var(--sand);border-radius:20px;padding:16px;margin-bottom:12px;position:relative;display:flex;flex-direction:column;gap:12px}
-#main .sfx .hero h1{font:800 22px/1.12 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin:0 0 5px;color:var(--ink)}
-#main .sfx .hero p{font-size:13.5px;line-height:1.38}
+#main .sfx .hero h1{font:800 24px/1.12 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin:0 0 5px;color:var(--ink)}
+#main .sfx .hero p{font-size:15px;line-height:1.38}
 #main .sfx .hero .eyebrow{padding-right:30px}
 #main .sfx .spark{width:22px;height:22px;position:absolute;right:16px;top:12px}
 #main .sfx .artopen{gap:0}
@@ -22,14 +22,14 @@
 #main .sfx .card.slim{padding:4px 16px}
 #main .sfx .corner{float:right;width:76px;height:56px;margin:0 -4px 2px 10px}
 #main .sfx .corner svg{width:100%;height:100%}
-#main .sfx .link{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:11px 0 6px;border-top:1px solid var(--rule);font-weight:700;color:var(--brown);font-size:14.5px;min-height:44px}
+#main .sfx .link{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:11px 0 6px;border-top:1px solid var(--rule);font-weight:700;color:var(--brown);font-size:16px;min-height:44px}
 #main .sfx .link span{flex:1}
-#main .sfx .link b{font:20px/1 Arial;color:var(--brown)}
+#main .sfx .link b{font:22px/1 Arial;color:var(--brown)}
 /* Photos, pins, pairs, diagrams */
 #main .sfx .photo{position:relative;margin-top:12px;clear:both}
 #main .sfx .photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
 #main .sfx .heroimage{margin-top:0}
-#main .sfx .pin{position:absolute;display:flex;align-items:center;gap:0;transform:translate(-50%,-50%);font:750 11.5px Inter,sans-serif;color:#57471a;white-space:nowrap;width:auto}
+#main .sfx .pin{position:absolute;display:flex;align-items:center;gap:0;transform:translate(-50%,-50%);font:750 13px Inter,sans-serif;color:#57471a;white-space:nowrap;width:auto}
 #main .sfx .pin i{width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--brown);flex:none;box-shadow:0 1px 3px #0003}
 #main .sfx .pin span{background:#fffaf0;border:1px solid #e3d3a0;border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002}
 #main .sfx .pin-l{flex-direction:row-reverse;transform:translate(calc(-100% + 5px),-50%)}
@@ -43,9 +43,9 @@
 #main .sfx .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;clear:both}
 #main .sfx .pair img{width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:12px;display:block}
 #main .sfx .pair figcaption{text-align:center;margin-top:6px;position:relative}
-#main .sfx .pair figcaption b{display:block;font:750 14px/1.2 Inter,sans-serif;color:var(--ink)}
-#main .sfx .pair figcaption small{display:block;font-size:12.5px;color:#5d5a50;margin-top:1px}
-#main .sfx .pair i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font:800 11px/1 Inter,sans-serif;margin-bottom:3px}
+#main .sfx .pair figcaption b{display:block;font:750 16px/1.2 Inter,sans-serif;color:var(--ink)}
+#main .sfx .pair figcaption small{display:block;font-size:14px;color:#5d5a50;margin-top:1px}
+#main .sfx .pair i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font:800 13px/1 Inter,sans-serif;margin-bottom:3px}
 #main .sfx .pair i.ok{background:#e2efe6;color:#2f6a52}
 #main .sfx .pair i.no{background:#fbe3dc;color:#a2402c}
 #main .sfx .diagram{background:var(--soft);border-radius:14px;padding:10px 8px 6px;margin-top:12px;clear:both}
@@ -54,7 +54,7 @@
 #main .sfx .bignum .ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 #main .sfx .bignum .ic svg{width:30px;height:28px}
 #main .sfx .bignum strong{display:block;font:800 28px/1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;color:var(--brown)}
-#main .sfx .bignum small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+#main .sfx .bignum small{display:block;font-size:14px;color:var(--muted);margin-top:3px}
 /* Rows with a tick (stage pages) */
 #main .sfx .rows{margin-top:8px;clear:both}
 #main .sfx .rows .r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule);width:100%;min-height:56px}
@@ -63,15 +63,15 @@
 #main .sfx .ic svg{width:28px;height:26px}
 #main .sfx .rows .rt{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px}
 #main .sfx .t{flex:1;min-width:0}
-#main .sfx .t b{display:block;font:700 15px/1.25 Inter,sans-serif;color:var(--ink)}
-#main .sfx .t small{display:block;font-size:13px;color:#5d5a50;line-height:1.35;margin-top:1px}
-#main .sfx .chev{font:20px/1 Arial;color:var(--brown)}
-#main .sfx .tick{width:44px;height:44px;flex:none;display:grid;place-items:center;font:800 15px/1 Inter,sans-serif;color:#fff;position:relative}
+#main .sfx .t b{display:block;font:700 16px/1.25 Inter,sans-serif;color:var(--ink)}
+#main .sfx .t small{display:block;font-size:14px;color:#5d5a50;line-height:1.35;margin-top:1px}
+#main .sfx .chev{font:22px/1 Arial;color:var(--brown)}
+#main .sfx .tick{width:44px;height:44px;flex:none;display:grid;place-items:center;font:800 16px/1 Inter,sans-serif;color:#fff;position:relative}
 #main .sfx .tick::before{content:'';position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid #cdb27a;background:#fff;left:8px;top:8px}
 #main .sfx .tick{z-index:0}
 #main .sfx .is-done .tick::before{background:var(--brown);border-color:var(--brown)}
 #main .sfx .is-na .tick::before{background:#efe9dc;border-color:#d8cdb4}
-#main .sfx .is-na .tick{color:#8a7a5a}
+#main .sfx .is-na .tick{color:#71644a}
 #main .sfx .tick{isolation:isolate}
 #main .sfx .tick::before{z-index:-1}
 #main .sfx .r.is-done .t b{color:#5d5a50}
@@ -85,56 +85,56 @@
 #main .sfx .room:nth-child(6){background:#fbf3d9}
 #main .sfx .ric{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:8px}
 #main .sfx .ric svg{width:28px;height:26px}
-#main .sfx .room b{font:750 14.5px/1.2 Inter,sans-serif;color:var(--ink)}
-#main .sfx .room b i{font:18px/1 Arial;color:var(--brown);font-style:normal;margin-left:2px}
-#main .sfx .room small{font-size:12.5px;color:#5d5a50;line-height:1.3;margin-top:2px}
-#main .sfx .room em{font:700 12px/1 Inter,sans-serif;font-style:normal;color:var(--brown);margin-top:auto;padding-top:8px}
+#main .sfx .room b{font:750 16px/1.2 Inter,sans-serif;color:var(--ink)}
+#main .sfx .room b i{font:20px/1 Arial;color:var(--brown);font-style:normal;margin-left:2px}
+#main .sfx .room small{font-size:14px;color:#5d5a50;line-height:1.3;margin-top:2px}
+#main .sfx .room em{font:700 13.5px/1 Inter,sans-serif;font-style:normal;color:var(--brown);margin-top:auto;padding-top:8px}
 /* Room checks: words first, then the how-to link and the status underneath */
 #main .sfx .checks .chk{padding:12px 0 6px;border-top:1px solid var(--rule)}
 #main .sfx .checks .chk:first-child{border-top:0;padding-top:4px}
 #main .sfx .ct{display:flex;gap:12px;align-items:flex-start}
 #main .sfx .cf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-left:52px;min-height:44px}
-#main .sfx .how{font:700 14px/1.2 Inter,sans-serif;color:var(--brown);min-height:44px;display:flex;align-items:center;gap:4px;width:auto}
-#main .sfx .how b{font:18px/1 Arial}
-#main .sfx .status{position:relative;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #ddd0b3;border-radius:22px;padding:0 10px 0 8px;height:34px;background:#fff;font:700 13px/1 Inter,sans-serif;color:#4e4126;flex:none}
+#main .sfx .how{font:700 16px/1.2 Inter,sans-serif;color:var(--brown);min-height:44px;display:flex;align-items:center;gap:4px;width:auto}
+#main .sfx .how b{font:20px/1 Arial}
+#main .sfx .status{position:relative;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #ddd0b3;border-radius:22px;padding:0 10px 0 8px;height:34px;background:#fff;font:700 14px/1 Inter,sans-serif;color:#4e4126;flex:none}
 #main .sfx .status::after{content:'';position:absolute;inset:-5px 0}
 #main .sfx .status select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;padding:0 2px;margin:0;cursor:pointer;outline-offset:3px}
-#main .sfx .status .dot{width:16px;height:16px;border-radius:50%;border:1.8px solid #cdb27a;display:grid;place-items:center;font:800 10px/1 Inter,sans-serif;color:#fff}
-#main .sfx .status>b{font:13px/1 Arial;color:var(--brown);margin-top:-5px;pointer-events:none}
+#main .sfx .status .dot{width:16px;height:16px;border-radius:50%;border:1.8px solid #cdb27a;display:grid;place-items:center;font:800 13px/1 Inter,sans-serif;color:#fff}
+#main .sfx .status>b{font:14px/1 Arial;color:var(--brown);margin-top:-5px;pointer-events:none}
 #main .sfx .status.is-done{background:#efe3c3;border-color:#d7c08a}
 #main .sfx .status.is-done .dot{background:var(--brown);border-color:var(--brown)}
-#main .sfx .status.is-na{background:#f4f1ea;color:#7a6f5a}
+#main .sfx .status.is-na{background:#f4f1ea;color:#6e6451}
 #main .sfx .status.is-na .dot{background:#d8cdb4;border-color:#d8cdb4}
 #main .sfx .chk.is-done .t b,#main .sfx .chk.is-na .t b{color:#5d5a50}
 /* Feature cards */
 #main .sfx .feature{display:flex;align-items:center;gap:12px;padding:16px;box-shadow:none}
 #main .sfx .feature.gtk{background:var(--soft)}
 #main .sfx .feature.peach{background:var(--peach)}
-#main .sfx .feature.peach .eyebrow{color:#9a5a3c}
+#main .sfx .feature.peach .eyebrow{color:#935639}
 #main .sfx .spot{width:72px;height:68px;flex:none}
 #main .sfx .spot svg{width:72px;height:68px}
 #main .sfx .copy{flex:1;min-width:0}
-#main .sfx .feature h2{font-size:18px}
+#main .sfx .feature h2{font-size:20px}
 #main .sfx .feature .link{border-top-color:#eadcc0}
 #main .sfx .feature.peach .link{border-top-color:#f0d3c2;color:#8a4f33}
 /* Note, Next, footer */
 #main .sfx .note{display:flex;align-items:flex-start;gap:10px;background:#fdfcf8;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 5px #24372a06}
 #main .sfx .note svg{width:19px;height:19px;flex:none;margin-top:1px}
-#main .sfx .note p{font-size:13px;line-height:1.42}
+#main .sfx .note p{font-size:14px;line-height:1.42}
 #main .sfx .next{border:1.5px dashed #d6bd88;padding:12px 34px 13px 16px;border-radius:20px;display:block;position:relative;width:100%;margin:0 0 8px}
-#main .sfx .next small{font:750 12.5px/1.3 Inter,sans-serif;color:var(--brown);display:block}
-#main .sfx .next strong{font:800 17px/1.2 'Inter Display',Inter,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0;color:var(--ink)}
-#main .sfx .next p{font-size:13.5px}
-#main .sfx .next>b{position:absolute;right:13px;top:42%;font:18px/1 Arial;color:var(--brown)}
-#main .sfx .foot{font-size:12.5px;color:#6b6a62;text-align:center;padding:6px 8px 18px}
+#main .sfx .next small{font:750 14px/1.3 Inter,sans-serif;color:var(--brown);display:block}
+#main .sfx .next strong{font:800 18px/1.2 'Inter Display',Inter,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0;color:var(--ink)}
+#main .sfx .next p{font-size:15px}
+#main .sfx .next>b{position:absolute;right:13px;top:42%;font:20px/1 Arial;color:var(--brown)}
+#main .sfx .foot{font-size:14px;color:#686760;text-align:center;padding:6px 8px 18px}
 /* The app's emergency card, unchanged, sitting in the kit's spacing */
 #main .sfx .hub-versus{margin:0 0 12px}
 #main .sfx .pair.tall img{aspect-ratio:4/5;object-position:center 30%}
 #main .sfx .pin span{white-space:nowrap}
-#main .sfx .status select{width:auto!important;min-width:0!important;height:30px!important;line-height:30px;font:700 13px Inter,sans-serif!important;box-shadow:none!important;border-radius:0!important;padding:0 16px 0 0!important;margin:0 -14px 0 0!important;color:inherit!important;background:transparent!important}
+#main .sfx .status select{width:auto!important;min-width:0!important;height:30px!important;line-height:30px;font:700 14px Inter,sans-serif!important;box-shadow:none!important;border-radius:0!important;padding:0 16px 0 0!important;margin:0 -14px 0 0!important;color:inherit!important;background:transparent!important}
 #main .sfx .how{flex:1;min-width:0}
 #main .sfx .room{position:relative}
-#main .sfx .rchev{position:absolute;right:12px;top:12px;font:20px/1 Arial;color:var(--brown);font-style:normal}
+#main .sfx .rchev{position:absolute;right:12px;top:12px;font:22px/1 Arial;color:var(--brown);font-style:normal}
 #main .sfx .artopen h1{padding-right:28px}
 #main .sfx .artopen .oa{align-items:flex-end}
 #main .sfx .artopen .oa p{flex:1}
@@ -145,31 +145,31 @@
 #main .sfx .artopen .oa{margin-top:-4px}
 #main .sfx .compact .chk{padding:6px 0}
 #main .sfx .compact .ct{align-items:center}
-#main .sfx .compact .t b{font-weight:650;font-size:14.5px}
+#main .sfx .compact .t b{font-weight:650;font-size:16px}
 /* The chip shows the current status; the native picker sits invisibly on top, so the chip is only as wide as its words */
 #main .sfx .status .lab{white-space:nowrap}
 #main .sfx .status select{position:absolute!important;inset:0!important;opacity:0;width:100%!important;height:100%!important;margin:0!important;padding:0!important}
-#main .sfx p.whatif{border-top:1px solid var(--rule);padding:11px 0 6px;font-size:13.5px;line-height:1.42;color:var(--muted)}
+#main .sfx p.whatif{border-top:1px solid var(--rule);padding:11px 0 6px;font-size:15px;line-height:1.42;color:var(--muted)}
 #main .sfx p.whatif b{color:var(--ink);font-weight:700}
-#main .sfx .donechip{font:700 12px/1 Inter,sans-serif;color:var(--brown);background:#efe3c3;border-radius:20px;padding:6px 9px;white-space:nowrap}
+#main .sfx .donechip{font:700 13.5px/1 Inter,sans-serif;color:var(--brown);background:#efe3c3;border-radius:20px;padding:6px 9px;white-space:nowrap}
 #main .sfx .rows button.r{text-align:left}
 /* Dec 18: Health/Childcare's link lines, Sleep's tabs, a calm urgent card, the done button */
 #main .sfx .tabs{display:flex;gap:5px;margin:0 0 14px;height:32px}
-#main .sfx .tabs a{flex:1 1 auto;padding:0 6px;background:#fff;border-radius:20px;display:grid;place-items:center;white-space:nowrap;font:700 12px Inter,sans-serif;color:var(--brown);text-decoration:none;box-shadow:0 2px 6px #273b2509;cursor:pointer;position:relative}
+#main .sfx .tabs a{flex:1 1 auto;padding:0 6px;background:#fff;border-radius:20px;display:grid;place-items:center;white-space:nowrap;font:700 13.5px Inter,sans-serif;color:var(--brown);text-decoration:none;box-shadow:0 2px 6px #273b2509;cursor:pointer;position:relative}
 #main .sfx .tabs a.active{background:var(--brown);color:#fff}
 #main .sfx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--brown)}
 #main .sfx .link .linkart{width:26px;height:26px;flex:none;display:grid;place-items:center}
 #main .sfx .link .linkart svg{width:24px;height:22px}
 #main .sfx .link.step + .link.step{margin-top:0}
 #main .sfx .link em.donechip{font-style:normal}
-#main .sfx .donechip.na{background:#f1ede4;color:#7a6f5a}
+#main .sfx .donechip.na{background:#f1ede4;color:#6e6451}
 #main .sfx .urgent{background:#fbe9e3;box-shadow:none}
-#main .sfx .urgent h2{font-size:18.5px;margin-bottom:6px}
-#main .sfx .urgent p{font-size:14px;margin:0 0 3px;color:#4a3a34}
+#main .sfx .urgent h2{font-size:20px;margin-bottom:6px}
+#main .sfx .urgent p{font-size:16px;margin:0 0 3px;color:#4a3a34}
 #main .sfx .urgent p b{color:#a2402c;font-weight:700}
 #main .sfx .urgent .link{border-top-color:#f0cdbf;color:#a2402c}
 #main .sfx .urgent .link b{color:#a2402c}
-#main .sfx .donebtn{display:block;width:100%;border:1.5px solid #c9b48a!important;border-radius:24px!important;padding:12px 16px!important;text-align:center!important;font:700 15px Inter,sans-serif!important;color:var(--ink)!important;background:#fff!important;margin:0 0 12px!important;min-height:46px}
+#main .sfx .donebtn{display:block;width:100%;border:1.5px solid #c9b48a!important;border-radius:24px!important;padding:12px 16px!important;text-align:center!important;font:700 16px Inter,sans-serif!important;color:var(--ink)!important;background:#fff!important;margin:0 0 12px!important;min-height:46px}
 /* The tabs replace the app's "All stages" chip on these pages */
 #main .sfx > .st-chip,#main .sfx .st-chip-abs{display:none!important}
 #main .sfx.st-has-chip{padding-top:0!important}

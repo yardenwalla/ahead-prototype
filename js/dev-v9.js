@@ -144,7 +144,7 @@
   const FIT = [['.x-ph3 figcaption b', '.x-ph3'], ['.x-ph3 figcaption span', '.x-ph3'], ['.dv-row > div > b', '.x-c5'], ['.dv-row > div > span', '.x-c5'],
     ['.x-pr:not(.dv-row) > div > b'], ['.x-pr:not(.dv-row) > div > span'], ['.x-hd5 b'], ['.x-hd5 small'], ['.dv-nzr b', '.dv-nzr'], ['.dv-nzr span', '.dv-nzr'],
     ['.x-an6 b'], ['.x-an6 > span'], ['.x-nx5 b'], ['.x-nx5 span'], ['.dv-signs b', '.dv-signs'], ['.dv-signs span', '.dv-signs'], ['.dv-sw > div', '.dv-sw']];
-  window.dvFit = function () {
+  window.dvFit = function () { return; // Dec 17 (Yarden): no shrinking to fit; text keeps one size and the copy is written to fit.
     const root = document.querySelector('#main .dvp'); if (!root) return;
     FIT.forEach(([sel, grp]) => {
       const groups = new Map();

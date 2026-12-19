@@ -24,4 +24,4 @@
 #main p, #main li, #main span, #main b, #main strong, #main small, #main em, #main figcaption, #main label { text-wrap: wrap }
 #main .fd-fig { padding: 14px 14px 12px; margin: 0 }
 #main .fd-fig svg { display: block; width: 100% }
-#main .fd-fig-cap { margin: 6px 2px 0; font-size: 14px; line-height: 1.4; color: #5c5563 }
+#main .fd-fig-cap { margin: 6px 2px 0; font-size: 16px; line-height: 1.4; color: #5c5563 }

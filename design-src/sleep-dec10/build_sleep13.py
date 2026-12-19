@@ -361,7 +361,7 @@ TNP = {'all': ('Two main naps and a little top-up.', 'A familiar rhythm, even if
 bar += f'<i class="bed" style="left:{tq(19.5)};animation-delay:1.6s"></i>'
 # naps that don't go to plan: one switch, three situations (noisy-sleeper pattern)
 NP = {'up':    (S+'tn-happy.jpg', 'Not done just yet?', 'Wait a few minutes. If he’s calm, he may fall back asleep.', 'What to do after a short nap'),
-      'long':  (S+'tn-long.jpg', 'Two hours and counting?', 'It’s okay to wake him if long naps make bedtime hard.', 'When to wake him from a nap'),
+      'long':  (S+'tn-long.jpg', 'Still awake after two hours?', 'It’s okay to wake him if long naps make bedtime hard.', 'When to wake him from a nap'),
       'none':  (S+'tn-tired.jpg', 'Nap? Apparently not.', 'Check what he needs and take a little break. Then aim for the next nap.', 'What to do when he won’t nap')}
 # catnap: pick a bedtime, see when the catnap ends (about 2½ hrs awake before bed)
 CB = {'7':   ('7 pm', '4:30 pm'), '730': ('7:30 pm', '5 pm'), '8': ('8 pm', '5:30 pm')}
