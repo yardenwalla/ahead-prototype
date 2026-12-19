@@ -89,14 +89,14 @@
   const safe = () => page('safe',
     hero('Safe sleep', '{S} {do|does}n’t need much in there.', 'That little bed is safest when it’s simple.',
       `<div class="viz" data-sw="spot"><p class="vh">${F('Tap each spot to see why.')}</p><div class="photo bedph"><img src="${SP}back.jpg" alt="">${hs('back', 'right:10px;top:34%')}${hs('empty', 'left:10px;top:8%')}${hs('flat', 'right:10px;bottom:10%')}</div><p class="why" data-out="spot">${spotWhy('back')}</p></div>`,
-      'A crib, bassinet or play yard that meets safety standards. Every nap, every night.')
+      '')
     + sec('What about a little blanket?', 'Leave it out for now, with anything soft or loose. It could block {p} breathing.',
       `<div class="xchips">${['Pillows', 'Bumpers', 'Toys', 'Nests'].map(t => `<span>${F(t)}</span>`).join('')}</div>`)
     + `<section class="card" data-sw="warm"><h2>${F('But won’t {s} get cold?')}</h2><p>${F('Keep the warmth on {o}, not in {p} bed.')}</p>${seg('warm', [['cool', 'Cool room'], ['mild', 'Mild'], ['warm', 'Warm room']], 'mild')}<div data-out="warm">${warmViz('mild')}</div>${after('An example. Follow the sleep sack’s temperature guide, and skip weighted sleepwear.')}${K().link(['Swaddling {o} instead?', 'Sleep:d:swaddle'])}</section>`
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'pajamas', h: 'Cold little hands don’t mean {s’s} cold.', p: 'Feel {p} chest. Hot or sweaty? Take off a layer, and skip hats indoors.' })
     + `<section class="card"><h2>${F('And where should {p} bed go?')}</h2><div class="corner">${K().A.crib()}</div><p>${F('Right near yours, in your room, for at least the first 6 months. Close by, but never in your bed.')}</p></section>`
-    + sec('Of course, {s} won’t always fall asleep there.', '', rows([['heart', 'Asleep on you?', 'Stay awake and keep {p} face clear.'], ['clock', 'Asleep on the go?', 'Move {o} to {p} bed as soon as you can.']]) + after('Sofas and armchairs are never safe for sleep.'))
-    + sec('A little extra protection.', '', pair([['moon', 'A pacifier at sleep', 'Can lower SIDS risk. Nursing? Start it at 3–4 weeks.'], ['cloud', 'Smoke-free air', 'No smoking or vaping at home or in the car.']]))
+    + sec('But {s} won’t always sleep there.', '', rows([['heart', 'Asleep on you?', 'Stay awake and keep {p} face clear.'], ['clock', 'Asleep on the go?', 'Move {o} to {p} bed as soon as you can.']]) + after('Sofas and armchairs are never safe for sleep.'))
+    + sec('A little extra protection.', '', pair([['moon', 'A pacifier at sleep', 'Can lower SIDS risk. Nursing? Wait until 3–4 weeks.'], ['cloud', 'Smoke-free air', 'No smoking or vaping at home or in the car.']]))
     + `<section class="card peach feature" id="sleep-rolling"><div class="spot">${K().A.crib('#fff')}</div><div class="copy"><div class="eyebrow">${F('A LITTLE HEADS UP')}</div><h2>${F('{P} bed will change, too.')}</h2><p>${F('It changes with every new move {s} {make|makes}.')}</p><span id="sleep-crib-height"></span>${K().link(['How {p} sleep space changes', 'Sleep:d:safegrow'])}</div></section>`
     + `<p class="foot">${F('Based on pediatricians’ safe sleep guidance.')}</p>`);
 
@@ -126,11 +126,7 @@
         ['arms', 'Startling awake?', '{P} startle reflex at work. A swaddle may help.', 'Sleep:d:swaddle']]))
       + sec('Days and nights mixed up?', '{P} body clock hasn’t caught up yet.', pair([['sun', 'By day', 'Daylight, everyday noise and play.'], ['moon', 'By night', 'Dim, quiet feeds, then back to bed.']]) + after('No need to keep {o} awake by day. {P} rhythm comes with time.'))
       + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'heart', h: 'Need a little breather?', p: 'It’s okay to put {o} down safely and step away for a few minutes.', flinks: [['Ways to get more sleep yourself', 'Sleep:d:yoursleep']] })
-      + urgent('Some things shouldn’t wait.', [
-        ['A fever, pain or poor feeding? Loud snoring with pauses in breathing?', 'Call {p} pediatrician.'],
-        ['Under 3 months with a fever of 100.4°F or higher?', 'Call right away.'],
-        ['Too sleepy to feed, floppy, or unusually hard to wake?', 'Get urgent medical care.'],
-        ['Trouble breathing, blue lips, or can’t wake {o}?', 'Call 911.']]));
+      + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Too sleepy to feed, or a fever of 100.4°F or higher under 3 months? Call {p} pediatrician right away.')} <b>${F('Trouble breathing? Call 911.')}</b></p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`);
   };
 
   /* ---------- 8 · As {s} grows ---------- */
@@ -139,7 +135,7 @@
       `<div class="viz">${tiles([[SP + 'bassinetnap.jpg', '{P} first little bed', 'The bassinet', '50% 50%'], [SP + 'crib.jpg', 'Room to grow', 'The crib', '50% 45%']])}</div>`)
     + sec('First, {s}’ll start trying to roll.', 'Some try at 2 months, most by 3–4.', tiles([[S + 'nb-swaddle.jpg', 'The swaddle', 'For now', '50% 40%'], [SP + 'swaddle-after.jpg', 'A sleep sack', 'Arms free', '50% 50%']]) + after('Stop swaddling at the first signs of trying to roll.'))
     + `<section class="card"><h2>${F('Then, {s} may need a bigger bed.')}</h2><div class="corner">${K().A.crib()}</div><p>${F('Move {o} to a crib at the bassinet’s weight or movement limit, whichever comes first.')}</p></section>`
-    + `<section class="card"><h2>${F('Found {o} on {p} tummy?')}</h2><div class="corner">${K().A.face()}</div><p>${F('Keep laying {o} down on {p} back. Once {s} {roll|rolls} both ways on {p} own, {s} can stay there.')}</p></section>`
+    + `<section class="card"><h2>${F('Rolled onto {p} tummy in {p} sleep?')}</h2><div class="corner">${K().A.face()}</div><p>${F('Rolls both ways on {p} own? You can leave {o} there. Not yet? Gently turn {o} back.')}</p><p class="after">${F('Either way, start every sleep on {p} back.')}</p></section>`
     + sec('When {s} {start|starts} pulling {r} up…', 'Lower the mattress before {s} can sit, and all the way down before {s} can stand.',
       tiles([[SP + 'back.jpg', 'Newborn', 'Highest', '50% 50%'], [SP + 'mattress.jpg', 'Sitting', 'Lower', '50% 40%'], [SP + 'standing.jpg', 'Standing', 'Lowest', '50% 30%']], true),
       [['Lowering {p} crib mattress', 'Sleep:d:mattress']])

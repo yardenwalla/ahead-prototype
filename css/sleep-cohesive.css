@@ -434,7 +434,7 @@
 #main .slx.sls .link small.src+b{margin-left:6px}
 #main .slx.sls .urg{background:#fbe9e3;box-shadow:none}
 #main .slx.sls .urg h2{color:#8a3a27}
-#main .slx.sls .urg p{font-size:13.5px;line-height:1.4;padding:9px 0 0;margin-top:9px;border-top:1px solid #f0cdbf;color:#3c4540}
+#main .slx.sls .urg h2{font-size:18.5px}#main .slx.sls .urg p{font-size:14px;line-height:1.42;margin-top:4px;color:#3c4540}#main .slx.sls .urg .link{border-top-color:#f0cdbf;color:#8a3a27}#main .slx.sls .urg .link b{color:#8a3a27}
 #main .slx.sls .urg p b{color:#8a3a27}
 #main .slx.sls .hero .heroimage{aspect-ratio:3/2}
 #main .slx.sls .hero .viz .tiles{margin-top:0}
