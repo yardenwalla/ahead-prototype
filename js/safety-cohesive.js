@@ -459,7 +459,7 @@
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Check the crib, too.', 'Skip drop-side cribs and any made before June 2011.'), next: 'mattress' },
     mattress: { stage: 'Rolling', h1: 'Rolling today. Sitting up soon.', lead: 'Let’s get the crib ready for that.', cards: () =>
       story('That rail is about to feel a lot shorter.', 'Once {s} {sit|sits} up, {s’s} much higher in the crib. Lower the mattress before then, or sooner if the manual says.', mattressDiagram(1), null)
-      + feature('gtk', A.heart(), 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Soon {s’ll} grab it and pull it down. Take it down by 5 months, or once {s} {push|pushes} up on hands and knees.')
+      + feature('gtk', A.crib(), 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Soon {s’ll} grab it and pull it down. Take it down by 5 months, or once {s} {push|pushes} up on hands and knees.')
       + story('Before {s} {go|goes} back in…', 'Make sure the mattress support is fastened at every corner.', '', null), next: 'small' },
     small: { stage: 'Rolling', h1: '{S} can get to things now.', lead: 'A few rolls can take {o} surprisingly far from where you put {o} down.', cards: () =>
       story('Look beyond the play mat.', 'Check under the sofa and around the floor. If it fits in a toilet-paper tube, keep it out of reach.',
