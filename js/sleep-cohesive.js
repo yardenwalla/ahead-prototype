@@ -128,14 +128,14 @@
       link: ['What’s changing and how to help', 'Sleep:d:regress'],
       cards: [
         { h: 'So what do you do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
-          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:wakes'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:rough']] },
+          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:wakes'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:backtosleep']] },
         { h: 'Could {s} learn to fall back asleep?', p: 'Bedtime is a good place to start practicing.',
           tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
           after: 'Still needs you? That’s okay. Try another night.',
           links: [['Ways to practice falling asleep', 'Sleep:d:settle4'], ['Thinking about sleep training?', 'Sleep:settle']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'And if {s} {roll|rolls} over in {p} sleep?',
           p: 'Lay {o} on {p} back. Rolling both ways? No need to flip {o} back.',
-          flinks: [['Keeping {p} sleep safe as {s} {roll|rolls}', 'Sleep:d:rolling']] }],
+          flinks: [['Keeping {p} sleep safe as {s} {roll|rolls}', 'Sleep:d:safegrow']] }],
       next: ['usually from 4 months', 'A routine? Finally. Sort of.', 'A more predictable day may be ahead.', 'stage:3']
     },
     { // Three naps

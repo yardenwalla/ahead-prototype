@@ -181,3 +181,25 @@
 #main .slx.sls .sixh .ends{display:flex;justify-content:space-between;font:700 13px Inter,sans-serif;color:#191c20;margin-bottom:6px}
 #main .slx.sls .dnt{display:block;color:#191c20;font-size:15px;margin-bottom:2px}
 #main .slx.sls h1,#main .slx.sls h2,#main .slx.sls p,#main .slx.sls small,#main .slx.sls .copy p{text-wrap:pretty}
+#main .slx.sls .wave{width:100%;height:auto;display:block;margin-top:4px}
+#main .slx.sls .nfrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #edf0f5}
+#main .slx.sls .nfrow:first-of-type{border-top:0}
+#main .slx.sls .nfrow b{display:block;font:700 14px Inter,sans-serif;color:#191c20}
+#main .slx.sls .nfrow small{display:block;font-size:13px;color:#55605f}
+#main .slx.sls .dots{display:flex;gap:5px;flex:none}
+#main .slx.sls .dots i{width:16px;height:16px;border-radius:50%;background:#f2c94c;display:block}
+#main .slx.sls .dots i.d{background:none;border:2px dashed #e0b43a;box-sizing:border-box}
+#main .slx.sls .nsteps{margin-top:10px}
+#main .slx.sls .ns{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #edf0f5}
+#main .slx.sls .ns:first-child{border-top:0}
+#main .slx.sls .ns .nb{width:26px;height:26px;border-radius:50%;background:#e7eefa;color:#3d5a86;font:800 13px/26px Inter,sans-serif;text-align:center;flex:none}
+#main .slx.sls .ns b{display:block;font:700 15px Inter,sans-serif;color:#191c20}
+#main .slx.sls .ns small{display:block;font-size:14px;color:#55605f}
+#main .slx.sls .rows em.cry{display:inline-block;margin-top:5px;font:700 12.5px Inter,sans-serif;font-style:normal;color:#3d5a86;background:#e7eefa;border-radius:999px;padding:2px 9px}
+#main .slx.sls .fade{margin-top:12px}
+#main .slx.sls .fade input{width:100%;accent-color:#3d5a86}
+#main .slx.sls .fadeax{display:flex;justify-content:space-between;font-size:13px;color:#55605f}
+#main .slx.sls .fadet{margin-top:8px;font-size:14.5px}
+#main .slx.sls .fadet b{font-size:17px;color:#3d5a86}
+#main .slx h1,#main .slx h2,#main .slx .copy p{text-wrap:pretty}
+#main .slx p,#main .slx small,#main .slx .t b{text-wrap:pretty}
