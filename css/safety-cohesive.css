@@ -181,3 +181,4 @@
 #main .sfx .roomdone .undo{border:0;background:none;font:600 14px Inter,sans-serif;color:#7a6f5a;text-decoration:underline;padding:6px;cursor:pointer}
 #main .sfx .room em:empty{display:none}
 #main .sfx .naquiet{display:block;margin:-2px auto 12px;border:0;background:none;font:500 14px Inter,sans-serif;color:#7a6f5a;padding:8px;cursor:pointer}
+#main .sfx .card p.after{margin-top:12px}
