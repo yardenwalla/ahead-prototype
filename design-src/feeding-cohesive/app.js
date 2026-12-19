@@ -89,7 +89,7 @@
           ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
           ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
           ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()],
-          ['deck_latch"', () => window.FDX_SUBS4.latch()], ['nholds"', () => window.FDX_SUBS4.nholds()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
+          ['nholds"', () => window.FDX_SUBS4.nholds()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
         for (const [tpl, fn] of SUBS) {
           const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
           if (st < 0 || en <= st || !window.FDX_SUBS) continue;

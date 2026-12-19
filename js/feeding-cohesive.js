@@ -184,12 +184,14 @@ ${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking
 
 const step2=sec(`<h2>${num(2)}{S’s} ready. Let’s get set up.</h2><p class="lead">Bring {o} up to you, rather than leaning down to {o}.</p>
 <div class="wide"><img src="${G}hold-cradle2.jpg" alt="" style="object-position:50% 40%"><span class="pin" style="right:3%;top:19%">Shoulders supported</span><span class="pin" style="right:4%;top:40%">Head and body in line</span><span class="pin" style="right:4%;bottom:8%">Tummy to you</span></div>
+${window.FDX_SUBS._h.rows([['hand','Support your breast.','Make a C with your hand, fingers well back from the darker area.']])}
 ${lnk('Other nursing positions','nholds')}`);
 
 const step3=sec(`<h2>${num(3)}Now, let’s get {o} latched.</h2><p class="lead">Wait for {p} mouth to open wide, then bring {o} in.</p>
 ${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Brush {p} top lip'],[G+'latch-in.jpg?v=2','Chin first, nose clear']],'three')}
+<div class="pair2"><div class="ok"><b>Looks good</b><span>Lips flipped out, round cheeks.</span></div><div class="no"><b>Try again</b><span>Lips tucked in, dimpled cheeks, clicking.</span></div></div>
 ${window.FDX_SUBS._h.rows([['heart','How does that feel?','A gentle tug is normal. Pinching or pain? Break the seal with a clean finger and try again.']])}
-${lnk('See what a good latch looks like','latchdeck')}`);
+`);
 
 const wave='<svg viewBox="0 0 300 78" class="wave2" aria-hidden="true"><path d="M10 15 Q25 60 40 30 L58 30 Q73 60 88 15 L105 15 Q120 60 135 30 L153 30 Q168 60 183 15 L200 15 Q215 60 230 30 L248 30 Q263 60 280 15" fill="none" stroke="#883b5e" stroke-width="3" stroke-linecap="round"/><g><path d="M49 40 v8" stroke="#c98ba7" stroke-width="1.5"/><text x="49" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#883b5e">swallow</text></g><g><path d="M144 40 v8" stroke="#c98ba7" stroke-width="1.5"/><text x="144" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#883b5e">swallow</text></g><g><path d="M239 40 v8" stroke="#c98ba7" stroke-width="1.5"/><text x="239" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#883b5e">swallow</text></g></svg>';
 const step4=sec(`<h2>${num(4)}There it is. {S’s} drinking.</h2><p class="lead">Look for deep sucks and little pauses to swallow.</p>${wave}
@@ -362,9 +364,9 @@ const spitup=()=>page(
 const hurts=()=>page(
  hero('FEEDING HURTS','A tug is okay. A pinch isn’t.','You don’t have to grit your teeth through every feed.',
   pair2(['Gentle pulling','Brief tenderness that eases.'],['Pinching or pain','Worth addressing.']))
- +sec(`<h2>Let’s start with {p} latch.</h2><p class="lead">A shallow latch can hurt. Here’s how to try again.</p>${steps([['Break the seal','Slip a clean finger into the corner of {p} mouth.'],['Wait for a big yawn','Brush {p} top lip with your nipple.'],['Bring {o} in close','Chin first, nose clear.']])}${lnk('See what a good latch looks like','latchdeck')}${lnk('Try another nursing position','nholds')}`)
+ +sec(`<h2>Let’s start with {p} latch.</h2><p class="lead">A shallow latch can hurt. Here’s how to try again.</p>${steps([['Break the seal','Slip a clean finger into the corner of {p} mouth.'],['Wait for a big yawn','Brush {p} top lip with your nipple.'],['Bring {o} in close','Chin first, nose clear.']])}${lnk('Try another nursing position','nholds')}`)
  +sec(`<h2>Already feeling sore?</h2>${rows([['balm','Nipple balm','Choose one that’s safe for nursing.'],['pad','Soft nursing pads','Protect sore skin from rubbing. Change when damp.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Sometimes it takes a second pair of eyes.',p:'A lactation consultant can watch a feed and spot things that are hard to see yourself.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Sometimes it takes a second pair of eyes.',p:'A lactation consultant can watch a feed, spot what’s hard to see and suggest fixes, like a nipple shield.'})
  +sec(`<h2>Still hurting?</h2><p class="lead">Don’t wait for it to get worse. Reach out for feeding support.</p><p class="urgent2"><span>A hot, painful breast with fever or flu-like symptoms?</span><span>Get medical advice today.</span></p>`));
 
 const gas=()=>page(
@@ -610,28 +612,13 @@ const num=n=>`<span class="num">${n}</span>`;
 const w1='<svg viewBox="0 0 120 30" class="mw"><path d="M3 15 q5 -12 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#883b5e" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const w2='<svg viewBox="0 0 120 30" class="mw"><path d="M3 8 Q10 28 20 22 L30 22 Q40 28 48 6 Q56 28 66 22 L76 22 Q86 28 94 6 Q102 28 112 22" fill="none" stroke="#883b5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// C-hold, line style in Feeding ink
-const chold=`<svg viewBox="0 0 300 130" class="chold" aria-hidden="true"><circle cx="160" cy="65" r="54" fill="#f6d9e3"/><circle cx="160" cy="65" r="22" fill="#eab8c6"/><circle cx="160" cy="65" r="7" fill="#c98599"/><path d="M118 22Q88 65 118 108" fill="none" stroke="#883b5e" stroke-width="8" stroke-linecap="round"/><g font-family="Inter,sans-serif" font-size="11.5" font-weight="650" fill="#883b5e"><text x="8" y="61">Your fingers,</text><text x="8" y="76">well back</text><text x="224" y="61">The darker</text><text x="224" y="76">area</text></g><path d="M76 66h18M220 66h-34" stroke="#883b5e" stroke-width="1.3" stroke-linecap="round"/></svg>`;
-
-const latch=()=>page(
- hero('THE LATCH, UP CLOSE','Let’s get that latch comfortable.','A few little adjustments can make nursing more comfortable for both of you.',
-  pair2(['A deep latch','Lips flipped out, round cheeks, soft swallows.'],['A shallow latch','Lips tucked in, dimpled cheeks, clicking.']),
-  'Deep sucks, swallows and no pain? Keep going.')
- +sec(`<h2>${num(1)}First, support your breast.</h2><div class="cycw cw2">${chold}</div><p class="lead2">Make a C with your hand, fingers well back from the darker area.</p>`)
- +sec(`<h2>${num(2)}Line {o} up, then wait.</h2><p class="lead">A little opening isn’t enough yet. Wait for the big yawn.</p>
-   ${strip3([[G+'latch-line.jpg?v=2','Nose to nipple','Hand on {p} shoulders.'],[G+'latch-wide.jpg?v=2','Open wide','Brush {p} top lip.'],[G+'latch-in.jpg?v=2','Chin first','Bring {o} in close.']])}
-   ${tip('Support {p} shoulders, not {p} head, so {s} can tip {p} head back.')}`)
- +sec(`<h2>${num(3)}How does that feel?</h2>${pair2(['A gentle tug','Usually okay.'],['Pinching or pain','Break the seal with a clean finger and try again.'])}${lnk('Try another nursing position','nholds')}`)
- +help('Still pinching, or not latching?','A lactation consultant can watch a feed, and may suggest a nipple shield if it’s right for you.'));
-
 const nholds=()=>page(
- hero('NURSING POSITIONS','There isn’t one right way to hold {o}.','Close, comfy and latched well? That’s the right hold.',
-  `<div class="heroimg"><img src="${F}hold-cradle.jpg" alt="" style="object-position:50% 40%"></div>`)
+ hero('NURSING POSITIONS','There isn’t one right way to hold {o}.','Any hold works when these three are true.',
+  tiles3([['heart','Tummy to you',''],['people','Head and body in line',''],['sofa','You’re comfy, too','']]))
  +sec(`<h2>Start with one of these.</h2>${fig2([[F+'hold-cradle2.jpg','Cradle','{P} head rests in the bend of your arm.'],[F+'hold-crosscradle.jpg','Cross-cradle','Your other hand guides {p} head. Handy while learning.']])}`)
- +sec(`<h2>Want to take the weight off your arms?</h2>${fig2([[F+'hold-laidback2.jpg','Laid-back','Lean back, with {o} tummy-down on you.'],[F+'hold-sidelying.jpg','Side-lying','Lie facing each other, tummy to tummy.']])}
-   ${tip('Whatever hold you choose, keep {p} ear, shoulder and hip in a line, and {p} body close to yours.')}`)
+ +sec(`<h2>Want to take the weight off your arms?</h2>${fig2([[F+'hold-laidback2.jpg','Laid-back','Lean back, with {o} tummy-down on you.'],[F+'hold-sidelying.jpg','Side-lying','Lie facing each other, tummy to tummy.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Getting sleepy?',p:'When you’re done, move {o} to {p} own firm, flat sleep space, on {p} back.'})
- +sec(`<h2>Still sore with every hold?</h2><p class="lead">It might be {p} latch rather than the position.</p>${lnk('The latch, up close','latchdeck')}`));
+ +sec(`<h2>Still sore with every hold?</h2><p class="lead">It might be {p} latch rather than the position.</p>${lnk('When feeding hurts','hurts')}`));
 
 const flnurse=()=>page(
  hero('HOW LONG FEEDS TAKE','Will this feed ever end?','Long feeds are common early on. Most babies get quicker as they grow.',
@@ -642,7 +629,7 @@ const flnurse=()=>page(
  +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'A short feed can be a good feed.',p:'Wet diapers and steady weight gain tell you more than minutes alone.'})
  +help('Most feeds over 45 minutes, painful, or {s’s} still hungry after?','Ask a lactation consultant or {p} pediatrician.'));
 
-return {latch, nholds, flnurse};
+return {nholds, flnurse};
 })();
 
 /* ---------- In the app: pronouns, personalization, stage tabs, and where the page goes ---------- */
@@ -736,7 +723,7 @@ return {latch, nholds, flnurse};
           ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
           ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
           ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()],
-          ['deck_latch"', () => window.FDX_SUBS4.latch()], ['nholds"', () => window.FDX_SUBS4.nholds()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
+          ['nholds"', () => window.FDX_SUBS4.nholds()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
         for (const [tpl, fn] of SUBS) {
           const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
           if (st < 0 || en <= st || !window.FDX_SUBS) continue;

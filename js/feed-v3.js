@@ -21,7 +21,7 @@
     weight: 'v3:weight', topup: 'v3:topup', hurts: 'v3:hurts', clog: 'v3:clog', toomuch: 'v3:toomuch', allergy: 'v3:allergy',
     ready: 'v3:ready', clean: 'v3:clean', ep: 'v3:ep', nipples: 'v3:nipples', flnurse: 'v3:flnurse', nholds: 'v3:nholds', flbottle: 'v3:flbottle',
     enough: 'v3:enough', store: 'v3:store', bottlekeep: 'v3:bottlekeep', size: 'v3:size', amount: 'v3:amount',
-    feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:3', latch: 'v3:latchdeck', latchdeck: 'v3:latchdeck', handdeck: 'v3:handdeck',
+    feedwalk: 'v3:feeddeck', listen: 'v3:feeddeck:3', latch: 'v3:feeddeck:2', latchdeck: 'v3:feeddeck:2', handdeck: 'v3:handdeck',
     pumpdeck: 'v3:pumpdeck', bottledeck: 'v3:bottledeck', formuladeck: 'v3:formuladeck',
     // Still today's pages: the shared poop page, Who can help and Which formula.
     poop: 'v3:poop', hurtshelp: 'help', whichformula: 'nb_mix', next: 'dirD:1',
