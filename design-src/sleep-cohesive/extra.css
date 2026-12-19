@@ -180,3 +180,4 @@
 #main .slx.sls .sixh{margin-top:12px;background:#f1f4fa;border-radius:14px;padding:10px 12px}
 #main .slx.sls .sixh .ends{display:flex;justify-content:space-between;font:700 13px Inter,sans-serif;color:#191c20;margin-bottom:6px}
 #main .slx.sls .dnt{display:block;color:#191c20;font-size:15px;margin-bottom:2px}
+#main .slx.sls h1,#main .slx.sls h2,#main .slx.sls p,#main .slx.sls small,#main .slx.sls .copy p{text-wrap:pretty}
