@@ -738,3 +738,5 @@
 #main .fdx.fw .soon2 .t3{background:#fdeee6}
 #main .fdx.fw .hero .soon2>div{background:#faf6f2}
 #main .fdx.fw .cycw .vnote{margin:4px 0 0;font:400 12px/1.3 Inter,sans-serif;color:#6b5a60}
+#main .fdx.fw .itiles>div{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#main .fdx.fw .itiles>div{justify-content:flex-start}#main .fdx.fw .itiles>div>b{margin-top:auto}#main .fdx.fw .itiles>div>:last-child{margin-bottom:auto}
