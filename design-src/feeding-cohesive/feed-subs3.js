@@ -77,7 +77,7 @@ const bottlerefuse=()=>page(
   `<div class="heroimg"><img src="${N}br-hero.jpg" alt="" style="object-position:50% 45%"></div>`)
  +sec(`<h2>Let’s help him get to know it.</h2><p class="lead">Try when he’s calm and a little hungry, before he’s crying for milk.</p>
    ${strip3([[F+'nobottle-other.jpg','Let someone else try','He won’t smell the breast.'],[N+'br-taste.jpg','Brush his lips','Gently, with the nipple.'],[N+'br-open.jpg','Let him take it','Wait for a wide mouth.']])}
-   ${tip('<b>Keep the bottle nearly flat,</b> so milk doesn’t rush in.')}
+   ${rows([['bottle','Keep the bottle nearly flat','So milk doesn’t rush in.']])}
    ${lnk('A bottle feed, start to finish','bottledeck')}`)
  +sec(`<h2>Before you buy another bottle…</h2><p class="lead">Try changing one thing at a time.</p>
    ${tiles3([['sun','Temperature','A little warmer or cooler.'],['drop','Nipple flow','Too fast or too slow?'],['people','Position','A more upright hold.']])}`)
@@ -92,11 +92,11 @@ const weight=()=>page(
   `${curves2}<p class="vh2">Different sizes. Both growing steadily.</p>`,
   'Example growth curves. Every baby follows his own.')
  +sec(`<h2>So what is his doctor looking for?</h2><div class="cycw">${curveSlow}<p class="vnote ctr">An example, not his chart.</p></div><p class="lead2">The trend over time. A slowdown means it’s worth a closer look at his feeds.</p>`)
- +sec(`<h2>But he’s eating all the time.</h2><p class="lead">Frequent feeds don’t always mean he’s getting enough milk.</p>
-   ${side(N+'en-weigh.jpg','Watching a feed, or weighing him before and after, shows his care team what’s happening.')}${lnk('How to tell he’s getting enough','enough')}`)
+ +sec(`<h2>What are you seeing at feeds?</h2>
+   ${tabs('wt',[['Eating all the time',`<p class="lead2">Frequent feeds don’t always mean he’s getting enough milk.</p>${side(N+'en-weigh.jpg','Watching a feed, or weighing him before and after, shows his care team what’s happening.')}${lnk('How to tell he’s getting enough','enough')}`],['Not finishing feeds',`<p class="lead2">Let his care team know rather than pushing him to finish.</p>${side(N+'tu-bottle.jpg','If drinking wears him out, a feeding specialist can help make feeds easier.')}`]])}`)
  +sec(`<h2>A little help getting back on track.</h2><p class="lead">His pediatrician may suggest:</p>
    ${tiles3([['clock','More frequent feeds',''],['bottle','Extra milk',''],['scale2','Another weight check','']])}
-   ${rows([['bottle','Don’t add extra powder.','Only change how his milk is mixed if his care team tells you to.'],['heart','Not finishing his feeds?','Tell his care team. Don’t push him.']])}${lnk('Topping up with extra milk','topup')}`)
+   ${rows([['bottle','Don’t add extra powder.','Only change how his milk is mixed if his care team tells you to.']])}${lnk('Topping up with extra milk','topup')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Born a little early?',p:'His care team may use a different growth chart or his adjusted age to understand his progress.'})
  +helpH('Worried about his weight?','Call his pediatrician. Don’t wait for the next checkup.','Fewer wet diapers or too sleepy to eat? Get urgent medical care.'));
 
@@ -131,7 +131,7 @@ const toomuch=()=>page(
    ${fig2([[F+'hold-laidback2.jpg','Lean back a little','Gravity slows a fast flow.'],[N+'sp-cloth.png','Milk spraying?','Catch the first spray in a cloth.']])}
    ${rows([['heart','One side might be enough.','Still hungry? Offer the other.']])}`)
  +sec(`<h2>But you’re still feeling full.</h2><p class="lead">It’s tempting to pump out all that extra milk. Here’s the catch.</p><div class="cycw">${loop}</div><p class="lead2 ctr"><b>The more milk you remove, the more your body is encouraged to make.</b></p>`)
- +sec(`<h2>So, how do you get some relief?</h2>${side(N+'cold-pack.jpg','Try a cold pack, or express just enough milk to feel comfortable between feeds.')}${tip('<b>Exclusively pumping?</b> A lactation consultant can help you gradually shorten sessions or drop a pump. Going too fast can cause clogs.')}${lnk('How to gradually pump less','wean')}`)
+ +sec(`<h2>So, how do you get some relief?</h2>${side(N+'cold-pack.jpg','Try a cold pack, or express just enough milk to feel comfortable between feeds.')}${rows([['pump','Exclusively pumping?','A lactation consultant can help you shorten sessions or drop a pump, slowly. Going too fast can cause clogs.']])}${lnk('How to gradually pump less','wean')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Your supply is still finding its rhythm.',p:'Fullness is common early on. If it keeps up, a lactation consultant can help you bring it down gradually.'})
  +help('A painful breast with fever or flu-like symptoms? Get medical advice today.'));
 
