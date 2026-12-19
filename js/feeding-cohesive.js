@@ -496,11 +496,11 @@ const poop=()=>page(
   'Green, yellow and brown can all be normal after those first few days.')
  +sec(`<h2>And it’s supposed to be that runny?</h2>
    <div class="tex2"><figure>${texture(true)}<b>Breast milk</b><small>Loose, sometimes seedy.</small></figure><figure>${texture(false)}<b>Formula</b><small>Usually a little thicker and pastier.</small></figure></div>
-   ${rows([['tummy','Hard little pellets?','Could be constipation. Call {p} pediatrician.'],['drop','Suddenly much more watery?','Could be diarrhea. Call {p} pediatrician.']])}`)
+   ${rows([['tummy','Hard little pellets?','Could be constipation. Call {p} pediatrician before trying water, juice or laxatives.'],['drop','Suddenly much more watery?','Could be diarrhea. Call {p} pediatrician.']])}`)
  +sec(`<h2>And how often should {s} be pooping?</h2>
    <div class="stopt"><span class="sq">${I.poop}</span><div><strong>3+ a day</strong><small>For breastfed newborns, once milk is in. Formula-fed babies may go less.</small></div></div>
    ${tip('As {s} {get|gets} older, {s} may go less frequently.')}${lnk('{Are|Is} {s} getting enough milk?','enough')}`)
- +sec(`<h2>All that grunting doesn’t mean {s’s} constipated.</h2>${side(F+'poop-strain.jpg','{S’s} still learning to push and relax at the same time. If {p} poop is soft, {s’s} usually just figuring it out.')}${tip('<b>Water or juice?</b> Not unless {p} pediatrician says so. Same for laxatives.')}`)
+ +sec(`<h2>All that grunting doesn’t mean {s’s} constipated.</h2>${side(F+'poop-strain.jpg','{S’s} still learning to push and relax at the same time. If {p} poop is soft, {s’s} usually just figuring it out.')}`)
  +sec(`<h2>A few colors worth a call.</h2>${sw([['#e5e0ce','White or chalky',''],['#a43c3c','Bloody',''],['#292929','Black after the first days','']])}
    <p class="urgent2"><span>A photo of the diaper can help. Call {p} pediatrician promptly.</span><span>Diarrhea with fewer wet diapers? Get medical care now.</span></p>`));
 
@@ -511,9 +511,9 @@ const allergy=()=>page(
   'Gas or fussiness alone usually isn’t a sign of allergy.')
  +sec(`<h2>How does cow’s milk get into {p} milk?</h2>
    ${tiles3([['heart','Breast milk','Tiny amounts can pass into your milk.'],['bottle','Formula','It’s in most standard formulas.']]).replace('class="itiles"','class="itiles two"')}`)
- +sec(`<h2>Before you change {p} milk…</h2>${side(N+'tu-nurse.jpg','Talk to {p} pediatrician first. Until then, keep feeding {o} as usual.')}
+ +sec(`<h2>Before you change {p} milk…</h2><p class="lead">Talk to {p} pediatrician first. Until then, keep feeding {o} as usual.</p>
    ${rows([['cam','Snap a diaper photo','Especially if you see blood or mucus.'],['call','Share what you’ve noticed','{P} feeds, skin, diapers and growth.']])}${tip('<b>Sudden reaction after a feed?</b> Get medical advice before offering it again.')}`)
- +sec(`<h2>And if it is a milk allergy?</h2>${tiles3([['heart','Keep nursing','Maybe without dairy.'],['bottle','Switch formula','To a special type.']]).replace('class="itiles"','class="itiles two"')}`)
+ +sec(`<h2>And if it is a milk allergy?</h2>${tiles3([['heart','Keep nursing','{P} doctor may suggest cutting out dairy for a while.'],['bottle','Switch formula','{P} doctor may recommend a formula with broken-down milk proteins or an amino acid-based formula.']]).replace('class="itiles"','class="itiles two"')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'It may not be forever.',p:'Many babies outgrow it. {P} doctor will tell you when to try dairy again.'})
  +help('Blood in {p} poop or ongoing feeding problems? Call {p} pediatrician.','Trouble breathing or sudden swelling? Call 911.'));
 
@@ -554,7 +554,7 @@ const weight=()=>page(
    ${side(N+'en-weigh.jpg','Watching a feed, or weighing {o} before and after, shows {p} care team what’s happening.')}${lnk('How to tell {s’s} getting enough','enough')}`)
  +sec(`<h2>A little help getting back on track.</h2><p class="lead">{P} pediatrician may suggest:</p>
    ${tiles3([['clock','More frequent feeds',''],['bottle','Extra milk',''],['scale2','Another weight check','']])}
-   ${rows([['bottle','Keep {p} milk mixed as usual','Unless {p} care team says otherwise.'],['heart','Not finishing {p} feeds?','Tell {p} care team. Don’t push {o}.']])}${lnk('Topping up with extra milk','topup')}`)
+   ${rows([['bottle','Don’t add extra powder.','Only change how {p} milk is mixed if {p} care team tells you to.'],['heart','Not finishing {p} feeds?','Tell {p} care team. Don’t push {o}.']])}${lnk('Topping up with extra milk','topup')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Born a little early?',p:'{P} care team may use a different growth chart or {p} adjusted age to understand {p} progress.'})
  +helpH('Worried about {p} weight?','Call {p} pediatrician. Don’t wait for the next checkup.','Fewer wet diapers or too sleepy to eat? Get urgent medical care.'));
 
@@ -577,7 +577,7 @@ const clog=()=>page(
  +sec(`<h2>So let’s calm things down.</h2>${fig2([[N+'cold-pack.jpg','Something cold','A cold pack for 10–20 minutes.'],[N+'gentle-touch.jpg','A gentle touch','Very light strokes over the skin. No deep massage.']])}
    ${tip('Ibuprofen may also help with inflammation, if it’s safe for you.')}`)
  +sec(`<h2>And when {s’s} ready to eat?</h2>${side(N+'tu-nurse.jpg','Feed or pump as usual. No need for extra sessions to empty that breast.')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bra',h:'Keep getting them?',p:'Too much milk, pump fit or a tight bra can play a part. Ask a lactation consultant, including about sunflower lecithin to help prevent more.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bra',h:'Keep getting them?',p:'Too much milk, pump fit or a tight bra can play a part. Ask your lactation consultant whether sunflower lecithin might help prevent more clogs.'})
  +helpH('When to get help','Lump not improving? Get it checked.','Fever, chills, or worsening redness or pain? It could be mastitis. Get medical advice today.'));
 
 // ---------- Oversupply ----------
@@ -589,7 +589,7 @@ const toomuch=()=>page(
    ${fig2([[F+'hold-laidback2.jpg','Lean back a little','Gravity slows a fast flow.'],[N+'sp-cloth.png','Milk spraying?','Catch the first spray in a cloth.']])}
    ${rows([['heart','One side might be enough.','Still hungry? Offer the other.']])}`)
  +sec(`<h2>But you’re still feeling full.</h2><p class="lead">It’s tempting to pump out all that extra milk. Here’s the catch.</p><div class="cycw">${loop}</div><p class="lead2 ctr"><b>The more milk you remove, the more your body is encouraged to make.</b></p>`)
- +sec(`<h2>So, how do you get some relief?</h2>${side(N+'cold-pack.jpg','Try a cold pack, or express just enough milk to feel comfortable between feeds.')}${tip('<b>Exclusively pumping?</b> Cut back slowly, with a lactation consultant. Going too fast can cause clogs.')}${lnk('How to gradually pump less','wean')}`)
+ +sec(`<h2>So, how do you get some relief?</h2>${side(N+'cold-pack.jpg','Try a cold pack, or express just enough milk to feel comfortable between feeds.')}${tip('<b>Exclusively pumping?</b> A lactation consultant can help you gradually shorten sessions or drop a pump. Going too fast can cause clogs.')}${lnk('How to gradually pump less','wean')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Your supply is still finding its rhythm.',p:'Fullness is common early on. If it keeps up, a lactation consultant can help you bring it down gradually.'})
  +help('A painful breast with fever or flu-like symptoms? Get medical advice today.'));
 
