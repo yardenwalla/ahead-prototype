@@ -627,18 +627,18 @@ const latch=()=>page(
 const nholds=()=>page(
  hero('NURSING POSITIONS','There isn’t one right way to hold {o}.','Close, comfy and latched well? That’s the right hold.',
   `<div class="heroimg"><img src="${F}hold-cradle.jpg" alt="" style="object-position:50% 40%"></div>`)
- +sec(`<h2>Still getting the hang of nursing?</h2>${fig2([[F+'hold-cradle2.jpg','Cradle','{P} head rests in the bend of your arm.'],[F+'hold-crosscradle.jpg','Cross-cradle','Your other hand guides {p} head. Handy while learning.']])}`)
- +sec(`<h2>Want to take the weight off your arms?</h2>${fig2([[F+'hold-laidback2.jpg','Laid-back','Lean back, with {o} tummy-down on you.'],[F+'hold-sidelying.jpg','Side-lying','Lie facing each other.']])}
-   ${rows([['moon','Getting sleepy?','Move {o} to {p} own firm, flat bed, on {p} back.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Whatever hold you choose…',p:'Keep {p} ear, shoulder and hip in a line, {p} nose clear and {p} body close to yours.'})
+ +sec(`<h2>Start with one of these.</h2>${fig2([[F+'hold-cradle2.jpg','Cradle','{P} head rests in the bend of your arm.'],[F+'hold-crosscradle.jpg','Cross-cradle','Your other hand guides {p} head. Handy while learning.']])}`)
+ +sec(`<h2>Want to take the weight off your arms?</h2>${fig2([[F+'hold-laidback2.jpg','Laid-back','Lean back, with {o} tummy-down on you.'],[F+'hold-sidelying.jpg','Side-lying','Lie facing each other, tummy to tummy.']])}
+   ${tip('Whatever hold you choose, keep {p} ear, shoulder and hip in a line, and {p} body close to yours.')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Getting sleepy?',p:'When you’re done, move {o} to {p} own firm, flat sleep space, on {p} back.'})
  +sec(`<h2>Still sore with every hold?</h2><p class="lead">It might be {p} latch rather than the position.</p>${lnk('The latch, up close','latchdeck')}`));
 
 const flnurse=()=>page(
- hero('HOW LONG FEEDS TAKE','Will this feed ever end?','Long feeds are common early on. As {s} {get|gets} better at nursing, they often get shorter.',
-  `<div class="stat3"><div><small>First weeks</small><strong>20–45 min</strong><span>a feed</span></div><div><small>2–3 months</small><strong>10–20 min</strong><span>a feed</span></div><div><small>4 months+</small><strong>5–10 min</strong><span>a side</span></div></div>`,
-  'Examples, not a timer. {P} cues matter more than the clock.')
- +sec(`<h2>{Are|Is} {s} drinking or just sucking?</h2><div class="duo"><div class="db">${w2}<b>Deep sucks &amp; swallows</b><span>Milk is flowing.</span></div><div class="db">${w1}<b>Quick, fluttery sucks</b><span>Resting or comfort sucking.</span></div></div>`)
- +sec(`<h2>What if the swallowing slows?</h2>${rows([['hand','Try a gentle squeeze.','Pressing on your breast helps milk flow again.'],['redo','Then switch sides.','The other breast gives {o} a fresh flow.']])}`)
+ hero('HOW LONG FEEDS TAKE','Will this feed ever end?','Long feeds are common early on. Most babies get quicker as they grow.',
+  `<div class="stat3"><div><small>First weeks</small><strong>20–45 min</strong><span>is common</span></div><div><small>2–3 months</small><strong>10–20 min</strong><span>is common</span></div><div><small>4 months+</small><strong>5–10 min</strong><span>a side</span></div></div>`,
+  'Rough ranges, not targets. Follow {p} cues, not the clock.')
+ +sec(`<h2>How can you tell {s’s} actually drinking?</h2><div class="duo"><div class="db">${w2}<b>Deep sucks &amp; swallows</b><span>Milk is flowing.</span></div><div class="db">${w1}<b>Quick, fluttery sucks</b><span>Resting or comfort sucking.</span></div></div>`)
+ +sec(`<h2>Swallowing slowed down?</h2>${rows([['hand','Try a gentle squeeze.','Pressing on your breast helps milk flow again.'],['redo','Then switch sides.','The other breast gives {o} a fresh flow.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'A short feed can be a good feed.',p:'Wet diapers and steady weight gain tell you more than minutes alone.'})
  +help('Most feeds over 45 minutes, painful, or {s’s} still hungry after?','Ask a lactation consultant or {p} pediatrician.'));
 
