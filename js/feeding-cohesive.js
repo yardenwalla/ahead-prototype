@@ -433,13 +433,12 @@ ${tiles3([['hand','Gentle massage',''],['sun','A little warmth',''],['photo','A 
 const step4=sec(`<h2>${num(4)}There it is. You’ve got milk!</h2><p class="lead">It may spray, drip, slow down, then pick up again.</p>${flow}`);
 
 const notice=sec(`<h2>A few things you might notice.</h2>
-${rows([['drop','Slowing down partway through?','Switch back to stimulation mode. Another letdown may come.'],['sides','One side making more?','That’s common. Most people have a busier side.'],['pause','Pumping hurts?','Lower the suction and check your flange fit.']])}`);
+${rows([['drop','Slowing down partway through?','Switch back to stimulation mode. Another letdown may come.'],['sides','One side making more?','That’s common. Most people have a busier side.'],['pause','Pumping hurts?','Lower the suction and check your flange fit.'],['up','Making more than {s} {need|needs}?','Shorter sessions may be enough. Longer ones can make even more milk.']])}`);
 
 const step5=sec(`<h2>${num(5)}So, when can you stop?</h2>
 <div class="stopt"><span class="sq">${I.clock}</span><div><small>Most sessions take</small><strong>15–20 min</strong></div></div>
 <p class="sooner">You might be done sooner if…</p>
 <div class="soon2"><div><span class="sq t0">${I.drop}</span><b>Milk has slowed to a few drops</b></div><div><span class="sq t1">${I.heart}</span><b>Your breasts feel softer</b></div></div>
-<p class="tip"><b>Making more milk than {s} {need|needs}?</b> Shorter sessions may be enough. Pumping longer can encourage even more milk.</p>
 <p class="tip">Turn off the pump before gently taking the flanges off.</p>`);
 
 const gtk=card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Not much in the bottle?',p:ep?'Some sessions are smaller, especially early on. A pump can’t measure your supply.':'Even drops count in the first days, and less is normal if you just nursed. A pump can’t measure your supply.',flinks:[['How much should I be pumping?','amount']]});
@@ -449,7 +448,7 @@ const made=sec(`<h2>Look what you made.</h2><div class="wide"><img src="${F}bm-b
 
 const parts=sec(`<h2>One last thing. Those pump parts.</h2><p class="lead">Wash the parts that touch milk after each use, then let them air-dry.</p>${lnk('What to wash and when to sanitize','clean')}`);
 
-const when=`<div class="callout">${I.clock}<div><b>So, when’s the next session?</b><span>Replacing a feed? Pump around the time {s} eats. Exclusively pumping? Follow {p} feeding rhythm, even overnight.</span>${ep?lnk('Pumping for every feed','ep'):''}</div></div>`;
+const when=`<div class="callout">${I.clock}<div><b>So, when’s the next session?</b><span class="nx"><b>Replacing a feed?</b> Pump around the time {s} eats.</span><span class="nx"><b>Exclusively pumping?</b> Follow {p} feeding rhythm, even overnight.</span>${ep?lnk('Pumping for every feed','ep'):''}</div></div>`;
 
 const help=sec(`<h2>Pumping not going smoothly?</h2><p class="lead">Sore nipples, low output or a painful lump?</p>${lnk('Here’s what helps','challenges')}
 <p class="urgent2"><span>A hot, painful breast with fever or flu-like symptoms?</span><span>Get medical advice today.</span></p>`);
