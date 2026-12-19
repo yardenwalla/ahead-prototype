@@ -176,3 +176,7 @@
 #main .sfx .ic.sos{background:#fbe9e3}
 #main .sfx a.link{text-decoration:none}
 #main .sfx .urgent h2{color:#a2402c}
+/* Room pages: one "done" per room (Dec 18) */
+#main .sfx .roomdone{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0 14px;font:700 15px Inter,sans-serif;color:var(--brown)}
+#main .sfx .roomdone .undo{border:0;background:none;font:600 14px Inter,sans-serif;color:#7a6f5a;text-decoration:underline;padding:6px;cursor:pointer}
+#main .sfx .room em:empty{display:none}

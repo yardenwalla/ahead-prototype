@@ -71,7 +71,7 @@
 
   function roomTiles(mode, h, p) {
     const tiles = (mode === 'crawl' ? ['stairs', 'living', 'kitchen', 'bedrooms', 'bathroom', 'outside'] : ROOM_ORDER).map(k => { const r = ROOMS[k], [d, of] = roomCount(k, mode);
-      return `<button class="room" onclick="openPage('chg:Safety:d:room:${k}${mode === 'stand' ? '@stand' : ''}')"><span class="ric">${icon(r.icon)}</span><i class="rchev">›</i><b>${F(r.name)}</b><small>${F(mode === 'stand' ? r.standLine : r.line)}</small><em>${!of ? F('Doesn’t apply') : d === of ? F('All done') + ' ✓' : d ? `${d} of ${of} done` : `${of} ${mode === 'stand' ? 'new ' : ''}${of === 1 ? 'check' : 'checks'}`}</em></button>`; }).join('');
+      return `<button class="room" onclick="openPage('chg:Safety:d:room:${k}${mode === 'stand' ? '@stand' : ''}')"><span class="ric">${icon(r.icon)}</span><i class="rchev">›</i><b>${F(r.name)}</b><small>${F(mode === 'stand' ? r.standLine : r.line)}</small><em>${mode === 'crawl' ? (roomDone(k) ? F('Done') + ' ✓' : '') : !of ? F('Doesn’t apply') : d === of ? F('All done') + ' ✓' : d ? `${d} of ${of} done` : `${of} ${mode === 'stand' ? 'new ' : ''}${of === 1 ? 'check' : 'checks'}`}</em></button>`; }).join('');
     return `<section class="card"><h2>${F(h)}</h2><p>${F(p)}</p><div class="rooms">${tiles}</div></section>`;
   }
   const said = k => typeof answers !== 'undefined' && answers[k] === 'Yes';
@@ -317,8 +317,77 @@
     return `<div class="rows checks compact">${rows.map(row => { const s = roomStatus(room, row);
       return `<div class="chk${s ? ' is-' + s : ''}"><div class="ct"><span class="t"><b>${F(row[1])}</b></span>${statusControl(room, row, s)}</div></div>`; }).join('')}</div>`;
   }
+
+  /* ---------- Room pages (Dec 18, from Yarden's subpages mock): a short story per room, then one "done" for the room ---------- */
+  const ROOM_STORY = {
+    living: { h1: 'Try sitting on the floor.', lead: 'You’ll spot things you’ve walked past a hundred times.', cards: () =>
+      story('Well, look what we found.', 'Coins and batteries love it under the sofa. Anything that small ends up in {p} mouth.',
+        photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]), ['small'])
+      + storyC('Right at {p} eye level.', 'Cover the outlets {s} could reach, and tuck cords behind furniture.', icon('plug'), ['outlets'])
+      + storyC('And when {s} {start|starts} reaching up?', '{S’ll} pull up on anything. Strap furniture and TVs to the wall.', icon('dresser'), ['anchor'])
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Give {o} room to roam.', 'Gate off fireplaces and heaters. Move sharp tables aside.'),
+      next: ['Next · Stairs & doorways', 'And when {s} {leave|leaves} the rug?', 'Probably straight for the stairs.', 'stairs'] },
+    stairs: { h1: 'Not every room is for {o}.', lead: 'A few gates and closed doors save a lot of babyproofing.', cards: () =>
+      story('Especially the stairs.', 'Put a gate at the top and the bottom. The top one screws into the wall.',
+        pair([[PH('gates-ok'), 'A gate screwed into the wall at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gates-no'), 'A pressure gate wedged between walls', 'Pressure gate', 'Bottom only', 'no']], true), ['gates'])
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'It only works when it’s shut.', 'Visitors and older kids forget. A little reminder goes a long way.')
+      + storyC('And the rooms {s} can skip?', 'Keep the laundry and garage shut, with a knob cover.', icon('lock'), null)
+      + storyC('One last look before you go.', 'Check railings and landings for gaps {s} could squeeze through.', A.eyes(), null),
+      next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
+    kitchen: { h1: 'Little hands, busy kitchen.', lead: 'So much to open and bang together. {S’ll} love it in here.', cards: () =>
+      storyC('A drawer of {p} own.', 'Plastic bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
+      + story('As for the other cupboards…', 'Cleaners and pods go up high. Latch anything with knives, foil or plastic bags.',
+        pair([[PH('storage-before'), 'A low wooden cabinet with plain doors', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after'), 'The same cabinet with a child latch across the doors', 'Latched', 'Stays shut', 'ok']], true), ['storage'])
+      + storyC('It’s not just what’s down low.', 'Push hot mugs back from the edge, and tuck appliance cords away.', A.cup(), null)
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'Move them up high. A swallowed magnet means a trip to the ER.'),
+      next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
+    bedrooms: { h1: 'Not just the nursery.', lead: 'Think about where {s} {hang|hangs} out while you’re getting dressed, too.', cards: () =>
+      story('Remember that bare crib?', 'It stays that way. Keep it clear of blind cords, with the monitor 3 feet back.', cribDiagram(), ['cribspot'])
+      + storyC('Now, what’s on your bedside?', 'Medicines, coins and batteries land here. Move them up high.', icon('bag'), null)
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Even the heavy dresser.', 'Strap it to the wall, with nothing on top to climb for.', ['Strap furniture to the wall', ST('anchor')]),
+      next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
+    bathroom: { h1: 'The best fix is a shut door.', lead: 'Close it when you leave. That’s one less room to worry about.', cards: () =>
+      story('Bath time isn’t the only water.', 'Babies can drown in an inch or two. Lock the toilet lid and empty buckets.',
+        pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true), ['pool'])
+      + story('While we’re by the bath…', 'Turn down the water heater, and test the bath with your wrist first.',
+        `<div class="bignum"><span class="ic">${icon('thermo')}</span><div><strong>120°F</strong><small>${F('The hottest your tap should run.')}</small></div></div>`, null)
+      + storyC('Then put the morning routine away.', 'Lock medicines up. Child-resistant caps only slow babies down.', icon('lock'), null),
+      next: ['Next · Outside & water', 'That’s nearly the whole house.', 'Let’s head outside.', 'outside'] },
+    outside: { h1: 'The world just got bigger.', lead: 'Think about where {s} could get to, not just where you play.', cards: () =>
+      storyC('Before {s} {make|makes} it out the door…', 'Latch the outside doors, and keep balconies clear of climbables.', icon('home'), null)
+      + story('And anywhere there’s water.', 'A pool needs a fence at least 4 feet high on all four sides, and a self-latching gate.', poolDiagram(), ['pool'])
+      + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even with a fence.', 'Stay within arm’s reach whenever {s’s} near water.')
+      + storyC('Now for the fun part.', 'Pick up small things, and lock away garden tools and chemicals.', icon('leaf'), null),
+      next: ['Next · Pulling up', 'Look how much you’ve done.', 'Soon {s’ll} pull up and reach higher.', 'stage:pulling'] }
+  };
+  // Which old Crawling steps each room completes (Home's safety items and the catch-up row read these).
+  const ROOM_LEGACY = { gates: ['stairs'], anchor: ['living', 'bedrooms'], storage: ['kitchen', 'bathroom'], outlets: ['living'], pool: ['bathroom', 'outside'] };
+  const roomDone = k => !!(((data().checks || {}).safetyRoomDone) || {})[k] || (() => { const [d, of] = roomCount(k, 'crawl'); return of > 0 && d === of; })();
+  window.sfxRoomDone = function (k, v) {
+    const d = data(); d.checks = d.checks || {}; d.checks.safetyRoomDone = Object.assign({}, d.checks.safetyRoomDone);
+    if (v) d.checks.safetyRoomDone[k] = true; else { delete d.checks.safetyRoomDone[k]; d.checks.safetyRooms = Object.fromEntries(Object.entries(d.checks.safetyRooms || {}).filter(([x]) => !x.startsWith(k + '.'))); }
+    d.checks.safetyHome = Object.assign({}, d.checks.safetyHome); const synced = new Set(d.checks.safetyRoomSynced || []);
+    Object.entries(ROOM_LEGACY).forEach(([id, rooms]) => {
+      const all = rooms.every(r => d.checks.safetyRoomDone[r]);
+      if (all) { if (!d.checks.safetyHome[id]) { d.checks.safetyHome[id] = 'done'; synced.add(id); } }
+      else if (synced.has(id)) { delete d.checks.safetyHome[id]; synced.delete(id); }
+    });
+    d.checks.safetyRoomSynced = [...synced];
+    saveJourneyData(d); const y = scrollY; render(); scrollTo(0, y);
+  };
+  function storyRoom(k) {
+    const r = ROOMS[k], st = ROOM_STORY[k], done = roomDone(k), nx = st.next;
+    let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(r.eyebrow)}</div><h1>${F(st.h1)}</h1><div class="oa"><p>${F(st.lead)}</p><span class="hart">${icon(r.icon)}</span></div></section>`;
+    b += st.cards();
+    b += helpRow();
+    b += done ? `<p class="roomdone">${F('✓ ' + { living: 'Living room done', stairs: 'Stairs and doors done', kitchen: 'Kitchen done', bedrooms: 'Bedrooms done', bathroom: 'Bathroom done', outside: 'Outside done' }[k])} <button class="undo" onclick="sfxRoomDone('${k}',false)">${F('Undo')}</button></p>`
+      : `<button class="donebtn" onclick="sfxRoomDone('${k}',true)">${F('We’ve done this room')}</button>`;
+    b += nextCard(nx[0], nx[1], nx[2], nx[3].startsWith('stage:') ? `openPage('safety-stage:${nx[3].slice(6)}')` : `openPage('chg:Safety:d:room:${nx[3]}')`);
+    return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" data-sfx-room="${k}" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
+  }
   function roomPage(k, mode) {
     const r = ROOMS[k]; if (!r) return stagePage('rolling');
+    if (mode !== 'stand' && ROOM_STORY[k]) return storyRoom(k);
     const stand = mode === 'stand', i = ROOM_ORDER.indexOf(k), nk = ROOM_ORDER[i + 1];
     const top = stand ? [r.standH, r.standP] : [r.h1, r.lead];
     let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(stand ? 'Standing · ' + r.name : r.eyebrow)}</div><h1>${F(top[0])}</h1><div class="oa"><p>${F(top[1])}</p><span class="hart">${icon(r.icon)}</span></div></section>`;
