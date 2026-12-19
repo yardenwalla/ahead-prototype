@@ -182,3 +182,12 @@
 #main .sfx .room em:empty{display:none}
 #main .sfx .naquiet{display:block;margin:-2px auto 12px;border:0;background:none;font:500 14px Inter,sans-serif;color:#7a6f5a;padding:8px;cursor:pointer}
 #main .sfx .card p.after{margin-top:12px}
+/* Crib heights: three tiles (Dec 19) */
+#main .sfx .cribs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#main .sfx .cribt{text-align:center}
+#main .sfx .cribt .cbox{background:#f4f0e8;border-radius:12px;padding:10px 6px}
+#main .sfx .cribt.on .cbox{background:#f2e6c4}
+#main .sfx .cribt svg{width:100%;height:auto;display:block}
+#main .sfx .cribt b{display:block;margin-top:8px;font:500 13px Inter,sans-serif;color:#6b5f48;white-space:nowrap}
+#main .sfx .cribt.on b{font-weight:700;color:#4a3d24}
+#main .sfx .cribt small{display:block;margin-top:2px;font:500 12.5px Inter,sans-serif;color:#4f7a4a;white-space:nowrap}

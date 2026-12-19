@@ -415,10 +415,11 @@
   const photoAt = (src, alt, list) => `<figure class="photo"><img src="${src}" alt="${esc(F(alt))}" loading="lazy">${pins(list)}</figure>`;
   const after = t => `<p class="after">${F(t)}</p>`;
   // Side view of one crib with its three mattress heights; the one to set now is solid, the rest dashed.
+  // Three cribs side by side (newborn, before sitting, before standing); the step to take now is tinted and ticked.
   const mattressDiagram = now => {
-    const lv = [[46, 'Newborn'], [70, 'Before sitting'], [94, 'Before standing']];
-    const rows = lv.map(([y, t], i) => { const on = i === now; return `<line x1="40" y1="${y}" x2="190" y2="${y}" stroke="${on ? INK : '#c9b78f'}" stroke-width="${on ? 9 : 3}" stroke-linecap="round"${on ? '' : ' stroke-dasharray="6 7"'}/><text x="206" y="${y + 4}" font-size="13" font-weight="${on ? 700 : 500}" fill="${on ? INK : '#9a8a68'}">${esc(F(t))}${on ? ' ✓' : ''}</text>`; }).join('');
-    return `<figure class="diagram" role="img" aria-label="${esc(F('A crib with three mattress heights: newborn, before sitting and before standing. Set it to ' + lv[now][1].toLowerCase() + '.'))}"><svg viewBox="0 0 320 130" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"><path d="M30 20v100M200 20v100M30 20h170M30 112h170"/>${[56, 82, 108, 134, 160].map(x => `<path d="M${x} 20v92" stroke-width="1.6" opacity=".55"/>`).join('')}</g>${rows}</svg></figure>`;
+    const lv = [[38, 'Newborn'], [70, 'Before sitting'], [102, 'Before standing']];
+    const crib = y => `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="${INK}" stroke-linecap="round" fill="none"><path d="M14 10v104M106 10v104M14 18h92M14 92h92" stroke-width="3.2"/>${[30, 44, 58, 72, 86].map(x => `<path d="M${x} 18v74" stroke-width="2.2" opacity=".55"/>`).join('')}</g><rect x="18" y="${y - 5}" width="84" height="10" rx="4" fill="${INK}"/></svg>`;
+    return `<div class="cribs" role="img" aria-label="${esc(F('Three crib mattress heights: newborn, before sitting and before standing. Lower it to the ' + lv[now][1].toLowerCase() + ' setting now.'))}">${lv.map(([y, t], i) => `<div class="cribt${i === now ? ' on' : ''}"><div class="cbox">${crib(y)}</div><b>${esc(F(t))}</b>${i === now ? `<small>${F('✓ Time to lower')}</small>` : ''}</div>`).join('')}</div>`;
   };
   const NHTSA = ['Find a certified car-seat check', "window.open('https://www.nhtsa.gov/campaign/right-seat','_blank')"];
   const STEP_STORY = {
@@ -456,9 +457,9 @@
         PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until its first limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'), null, link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
       + story('A bigger bed, but the same room.', 'Keep the crib in your room for at least 6 months.', '', null)
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Check the crib, too.', 'Skip drop-side cribs and any made before June 2011.'), next: 'mattress' },
-    mattress: { stage: 'Rolling', h1: 'Time to lower the mattress.', lead: '{P} next big move is coming.', cards: () =>
-      story('That rail’s about to feel shorter.', 'Once {s} {sit|sits} up, {s’s} much higher in the crib. Lower the mattress before then, or sooner if the manual says.', mattressDiagram(1), null)
-      + story('Still got a mobile hanging up?', 'Soon {s’ll} grab it and pull it down. Take it down by 5 months, or when {s} {push|pushes} up on all fours.', '', null)
+    mattress: { stage: 'Rolling', h1: 'Rolling today. Sitting up soon.', lead: 'Let’s get the crib ready for that.', cards: () =>
+      story('That rail is about to feel a lot shorter.', 'Once {s} {sit|sits} up, {s’s} much higher in the crib. Lower the mattress before then, or sooner if the manual says.', mattressDiagram(1), null)
+      + feature('gtk', A.heart(), 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Soon {s’ll} grab it and pull it down. Take it down by 5 months, or once {s} {push|pushes} up on hands and knees.')
       + story('Before {s} {go|goes} back in…', 'Make sure the mattress support is fastened at every corner.', '', null), next: 'small' },
     small: { stage: 'Rolling', h1: '{S} can get to things now.', lead: 'A few rolls can take {o} surprisingly far from where you put {o} down.', cards: () =>
       story('Look beyond the play mat.', 'Check under the sofa and around the floor. If it fits in a toilet-paper tube, keep it out of reach.',
