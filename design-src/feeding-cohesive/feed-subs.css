@@ -171,3 +171,11 @@
 #main .fdx.fw .cycw .vnote{margin:4px 0 0;font:400 12px/1.3 Inter,sans-serif;color:#6b5a60}
 #main .fdx.fw .itiles>div{display:flex;flex-direction:column;align-items:center;justify-content:center}
 #main .fdx.fw .itiles>div{justify-content:flex-start}
+/* fourth set */
+#main .fdx.fw .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#main .fdx.fw .stat3>div{background:#faf6f2;border-radius:12px;padding:10px 8px;text-align:center}
+#main .fdx.fw .stat3 small{display:block;font:600 12px/1.2 Inter,sans-serif;color:#6b5a60}
+#main .fdx.fw .stat3 strong{display:block;font:750 17px/1.2 Inter,sans-serif;color:#883b5e;margin-top:4px;white-space:nowrap}
+#main .fdx.fw .stat3 span{display:block;font:400 12px/1.2 Inter,sans-serif;color:#6b5a60;margin-top:2px}
+#main .fdx.fw .chold{display:block;width:100%;height:auto}
+#main .fdx.fw .cycw.cw2{background:#faf6f2}
