@@ -206,3 +206,4 @@
 #main .sfx .card.topv .cribt:not(.on) .cbox{background:#fbf6ec}
 #main .sfx .card.topv p.after{border-top-color:rgba(121,91,44,.18)}
 #main .sfx .card.helpline{background:#fff;border:1px solid #f0d2c4;box-shadow:none}
+#main .sfx .feature .spot:empty{display:none}
