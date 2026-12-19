@@ -130,17 +130,24 @@
   };
 
   /* ---------- 8 · As {s} grows ---------- */
+  const cribs = () => {
+    const crib = (x, y, lab) => `<g transform="translate(${x} 0)"><rect x="6" y="10" width="78" height="84" rx="5" fill="#f4f6fb" stroke="#3d5a86" stroke-width="2"/>${[16, 26, 36, 46, 56, 66, 76].map(v => `<path d="M${v} 12V92" stroke="#a9bad6" stroke-width="1.6"/>`).join('')}<rect x="9" y="${y}" width="72" height="9" rx="3" fill="#3d5a86"/><path d="M8 94v10M82 94v10" stroke="#3d5a86" stroke-width="3" stroke-linecap="round"/><text x="45" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#191c20" font-family="Inter,sans-serif">${F(lab)}</text></g>`;
+    return `<svg class="cribs" viewBox="0 0 300 126" role="img" aria-label="${esc(F('Three crib mattress heights'))}">${crib(0, 34, 'Newborn')}${crib(105, 58, 'Sitting')}${crib(210, 82, 'Standing')}</svg>`;
+  };
+  const side = (src, pos, txt) => `<div class="side"><img src="${src}" alt="" style="object-position:${pos}"><p>${F(txt)}</p></div>`;
   const safegrow = () => page('safegrow',
-    hero('As {s} {grow|grows}', 'That bassinet won’t last forever.', 'As {s} {learn|learns} to move, {p} sleep space changes.',
-      `<div class="viz">${tiles([[SP + 'bassinetnap.jpg', '{P} first little bed', 'The bassinet', '50% 50%'], [SP + 'crib.jpg', 'Room to grow', 'The crib', '50% 45%']])}</div>`)
-    + sec('When {s} {start|starts} trying to roll…', 'Some try at 2 months, most by 3–4.', tiles([[S + 'nb-swaddle.jpg', 'The swaddle', 'For now', '50% 40%'], [SP + 'swaddle-after.jpg', 'A sleep sack', 'Arms free', '50% 50%']]) + after('Stop swaddling at the first signs of trying to roll.'))
-    + `<section class="card"><h2>${F('That bassinet is getting small.')}</h2><div class="corner">${K().A.crib()}</div><p>${F('Move {o} to a crib at the bassinet’s weight or movement limit, whichever comes first.')}</p></section>`
-    + `<section class="card"><h2>${F('Rolled onto {p} tummy?')}</h2><div class="corner">${K().A.face()}</div><p>${F('If {s} can roll both ways, leave {o} there. If not, turn {o} back.')}</p></section>`
-    + sec('Before {s} {start|starts} pulling {r} up…', 'Lower the mattress as {s} {learn|learns} to sit, and all the way down before {s} stands.',
-      tiles([[SP + 'back.jpg', 'Newborn', 'Highest', '50% 50%'], [SP + 'mattress.jpg', 'Sitting', 'Lower', '50% 40%'], [SP + 'standing.jpg', 'Standing', 'Lowest', '50% 30%']], true),
+    hero('As {s} {grow|grows}', '{S} won’t always sleep so still.', 'Soon {s}’ll be rolling, sitting and pulling up to stand. {P} sleep space has to keep up.',
+      `<div class="viz">${tiles([[SP + '../timeline/roll.jpg', 'Rolling', '', '35% 50%'], ['assets/dev/sit-own.jpg', 'Sitting', '', '40% 40%'], [SP + 'standing.jpg', 'Standing', '', '50% 30%']], true)}</div>`)
+    + sec('Is it time to ditch the swaddle?', 'As soon as {s} {start|starts} trying to roll, yes. {S}’ll need those little arms free to move safely.',
+      `<div class="tiles outfit arrowed"><div class="t"><img src="${S}nb-swaddle.jpg" alt="" style="object-position:50% 40%"><b>${F('The swaddle')}</b><small>${F('For now')}</small></div><span class="plus">→</span><div class="t"><img src="${SP}swaddle-after.jpg" alt="" style="object-position:50% 50%"><b>${F('A sleep sack')}</b><small>${F('Arms free')}</small></div></div>`)
+    + sec('Wait. {S’s} sleeping on {p} tummy?', 'Do you need to turn {o} back over? It depends on what {s’s} learned to do.',
+      tiles([[SP + 'tummy.jpg', 'Only rolls one way', 'Gently turn {o} over.', '50% 35%'], ['assets/dev/roll-tummy-back.jpg', 'Rolls both ways', 'You can let {o} sleep where {s} is.', '40% 50%']])
+      + after('Either way, start every sleep on {p} back.'))
+    + sec('Getting too big for the bassinet?', '', side(SP + 'bassinetnap.jpg', '50% 50%', 'Check its weight and movement limits. Once {s} {reach|reaches} either, it’s time for the crib.') + after('Every bassinet is a little different.'))
+    + sec('And as {s} {get|gets} higher, the mattress goes lower.', '', cribs() + `<p class="cribp">${F('Lower it before {s} can sit, and all the way down before {s} can pull to stand.')}</p>` + after('Follow your crib’s instructions.'),
       [['Lowering {p} crib mattress', 'Sleep:d:mattress']])
-    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'A room of {p} own? No rush.', p: 'Share a room for at least 6 months. After that, it’s up to you.' })
-    + note('After {p} first birthday, a small comfort toy is fine. Still no pillows or heavy blankets.'));
+    + sec('Does that mean {s’s} ready for {p} own room?', '', side(SP + 'room.jpg', '40% 50%', 'Not necessarily. A crib can stay in your room, too.') + after('Share a room for at least the first 6 months. After that, you can decide when you’re ready.'))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'crib', h: 'That empty bed won’t have to stay empty forever.', p: 'After {p} first birthday, you can introduce a small, safe comfort toy.' }));
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough };
   const YOUNG_ONLY = { 'd:rough': true };
