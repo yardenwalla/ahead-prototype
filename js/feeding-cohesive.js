@@ -182,7 +182,7 @@ const cues=sec(`<h2>${num(1)}First, how do you know {s’s} hungry?</h2><p class
 ${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']],'three')}
 <p class="tip"><b>Already crying?</b> Settle {o} before trying to latch.</p>`);
 
-const step2=sec(`<h2>${num(2)}Let’s get you both comfortable.</h2><p class="lead">Bring {o} up to you, rather than leaning down to {o}.</p>
+const step2=sec(`<h2>${num(2)}{S’s} ready. Let’s get set up.</h2><p class="lead">Bring {o} up to you, rather than leaning down to {o}.</p>
 <div class="wide"><img src="${G}hold-cradle2.jpg" alt="" style="object-position:50% 40%"><span class="pin" style="right:3%;top:19%">Shoulders supported</span><span class="pin" style="right:4%;top:40%">Head and body in line</span><span class="pin" style="right:4%;bottom:8%">Tummy to you</span></div>
 ${lnk('Other nursing positions','nholds')}`);
 
