@@ -329,7 +329,7 @@
       next: ['Next · Stairs & doorways', 'And when {s} {leave|leaves} the rug?', 'Probably straight for the stairs.', 'stairs'] },
     stairs: { h1: 'Not every room is for {o}.', lead: 'A few gates and closed doors save a lot of babyproofing.', cards: () =>
       story('Especially the stairs.', 'Put a gate at the top and the bottom. The top one screws into the wall.',
-        pair([[PH('gate-screwed'), 'A wooden gate screwed into the wall and banister at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gate-pressure'), 'A white pressure gate held between the walls at the bottom of the stairs', 'Pressure gate', 'Bottom only', 'no']], true), ['gates'])
+        pair([[PH('gate-screwed'), 'A wooden gate screwed into the wall and banister at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gate-pressure-mesh'), 'A mesh pressure gate held between the walls by pads at the bottom of the stairs', 'Pressure gate', 'Bottom only', 'no']], true), ['gates'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'It only works when it’s shut.', 'Visitors and older kids forget. A little reminder goes a long way.')
       + storyC('And the rooms {s} can skip?', 'Keep the laundry and garage shut, with a knob cover.', icon('lock'), null)
       + storyC('It’s not just the stairs.', 'Check gaps in railings and landings, too. Babies squeeze through surprisingly small spaces.', A.eyes(), null),
