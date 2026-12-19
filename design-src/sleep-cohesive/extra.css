@@ -151,7 +151,7 @@
 #main .slx.sls .tiles.outfit{grid-template-columns:1fr 18px 1fr;align-items:center}
 #main .slx.sls .tiles.outfit img{width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:12px;display:block;border:4px solid #fff;box-shadow:0 0 0 1px #e8eae5}
 #main .slx.sls .tiles .plus{text-align:center;font:700 18px Inter,sans-serif;color:#7f95b8}
-#main .slx.sls .xchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+#main .slx.sls .xchips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
 #main .slx.sls .xchips span{background:#f1f4fa;border-radius:12px;padding:10px 4px;text-align:center;font:700 12.5px Inter,sans-serif;color:#4a5360;position:relative}
 #main .slx.sls .xchips span:before{content:'✕';display:block;color:#b0573f;font-size:13px;margin-bottom:2px}
 #main .slx.sls .rows .r.still{cursor:default}
