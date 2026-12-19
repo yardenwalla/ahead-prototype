@@ -157,7 +157,7 @@
   // signs of trying to roll, as early as 2 months (AAP HealthyChildren).
   const DN = { day: ['ln-playmate.jpg', S, '50% 35%', 'Bright and chatty', 'Open curtains, talk and make eye contact.'], night: ['nightfeed.jpg', SP, '50% 45%', 'Dim and quiet', 'Low lights, quiet feeds, then back to bed.'] };
   const dnViz = k => `<div class="photo"><img src="${DN[k][1]}${DN[k][0]}" alt="" style="object-position:${DN[k][2]}"></div><p class="why"><b class="dnt">${F(DN[k][3])}</b> ${F(DN[k][4])}</p>`;
-  const ROLL = { side: ['roll-rock.jpg', 'Rocking onto {p} side'], flip: ['roll-back-tummy.jpg', 'Trying to flip over'] };
+  const ROLL = { side: ['roll-tummy-back.jpg', 'Rocking onto {p} side'], flip: ['roll-back-tummy.jpg', 'Flipping onto {p} tummy'] };
   const rollViz = k => `<div class="photo"><img src="assets/dev/${ROLL[k][0]}" alt="" style="object-position:50% 50%"><span class="lab" style="left:10px;bottom:10px">${F(ROLL[k][1])}</span></div>`;
   VIEW.dn = dnViz; VIEW.roll = rollViz;
   const daynight = () => page('daynight',
