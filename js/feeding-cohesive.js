@@ -509,7 +509,7 @@ const allergy=()=>page(
  hero('MILK ALLERGY','Could it be {p} milk?','It’s natural to wonder when {p} little tummy seems unhappy.',
   pair2(['Common newborn stuff','Gas, spit-up, fussy evenings.'],['Worth looking into','Blood in poop, ongoing vomiting, poor weight gain.']),
   'Gas or fussiness alone usually isn’t enough to suspect an allergy.')
- +sec(`<h2>But {s’s} only had milk.</h2>${fig2([[N+'tu-nurse.jpg','Breast milk','Tiny amounts of cow’s milk protein from your diet can pass into it.'],[F+'newborn-bottle.jpg','Formula','Most standard formulas contain cow’s milk protein.']])}`)
+ +sec(`<h2>But {s’s} only had milk. How?</h2><p class="lead">It’s a reaction to cow’s milk protein, which can reach {o} two ways.</p>${rows([['heart','Through breast milk','Tiny amounts from dairy you eat can pass into it.'],['bottle','Through formula','Most standard formulas are made from cow’s milk.']])}`)
  +sec(`<h2>So, does {p} milk need to change?</h2><p class="lead">Start with {p} pediatrician. If they suspect an allergy, they may suggest:</p>
    ${rows([['heart','If you’re nursing','A temporary change to your diet.'],['bottle','If you’re using formula','A specially made formula.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'It doesn’t have to mean goodbye to dairy forever.',p:'Many babies outgrow a milk protein allergy. {P} care team can tell you when to try it again.'})
@@ -518,9 +518,9 @@ const allergy=()=>page(
 // ---------- Pulling away ----------
 const pullaway=()=>page(
  hero('PULLING AWAY','Hungry. Just not eating.','{S} {want|wants} milk, then {pull|pulls} away when you offer it. What’s going on?',
-  fig2([[N+'ryb-away-n.jpg','Turning away calmly','{S} might be full.'],[F+'poop-strain.jpg','Pulling away upset','Something may be bothering {o}.']]))
+  pair2(['Calm and turning away?','{S} might just be full.'],['Upset and pulling off?','Something may be bothering {o}.']))
  +sec(`<h2>When does {s} pull away?</h2><p class="lead">The timing can give you a clue.</p>
-   ${steps([['Before {s} {start|starts}','Too upset to settle? Calm {o} first, then try again.'],['As the milk starts flowing','Gulping or coughing? The milk may be coming too fast.'],['A little way into the feed','Squirming or arching? Try a pause and a burp.']])}
+   ${tabs('pa',[['Before {s} {start|starts}',rows([['heart','Too upset to settle?','Calm {o} first, then try again.']])],['As milk flows',rows([['drop','Gulping or coughing?','The milk may be coming too fast. Try leaning back.']])],['Mid-feed',rows([['pause','Squirming or arching?','Try a pause and a burp.']])]])}
    ${lnk('Check {p} latch','latch')}`)
  +sec(`<h2>Still not interested?</h2>${side(F+'pa-calm.jpg','Give {o} a little break. Offer milk again when {s’s} calm and showing hunger cues.')}
    ${tip('There’s no need to keep putting the nipple back in {p} mouth.')}`)
@@ -529,7 +529,7 @@ const pullaway=()=>page(
 // ---------- Bottle refusal ----------
 const bottlerefuse=()=>page(
  hero('BOTTLE REFUSAL','That’s not what I ordered.','If {s’s} used to nursing, a bottle is a whole new experience.',
-  fig2([[N+'tu-nurse.jpg','What {s} {know|knows}','Your warmth, smell and breast.'],[F+'newborn-bottle.jpg','Something new','A different nipple and milk flow.']]))
+  `<div class="heroimg"><img src="${N}br-hero.jpg" alt="" style="object-position:50% 45%"></div>`,'<b>It’s a new skill, not a rejection.</b> A new nipple and a new flow take practice.')
  +sec(`<h2>Let’s give it another go.</h2><p class="lead">Try when {s’s} calm and just starting to get hungry.</p>
    ${strip3([[F+'nobottle-other.jpg','Someone else','Let them offer it.'],[N+'br-taste.jpg','A little taste','Brush {p} lips.'],[N+'br-open.jpg','{P} turn','Wait for {o} to open.']])}
    ${tip('Even a few sucks is a good start.')}`)
