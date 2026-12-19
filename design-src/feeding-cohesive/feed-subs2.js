@@ -41,7 +41,8 @@ const spitup=()=>page(
 const hurts=()=>page(
  hero('FEEDING HURTS','A tug is okay. A pinch isn’t.','You don’t have to grit your teeth through every feed.',
   pair2(['Gentle pulling','Brief tenderness that eases.'],['Pinching or pain','Worth addressing.']))
- +sec(`<h2>Let’s start with his latch.</h2><p class="lead">A shallow latch can hurt. Here’s how to try again.</p>${steps([['Break the seal','Slip a clean finger into the corner of his mouth.'],['Wait for a big yawn','Brush his top lip with your nipple.'],['Bring him in close','Chin first, nose clear.']])}<p class="tip"><b>Still uncomfortable?</b> Sometimes changing how you hold him helps him get a deeper latch.</p>${lnk('Find a nursing position that works','nholds')}`)
+ +sec(`<h2>Let’s start with his latch.</h2><p class="lead">A shallow latch can hurt. Here’s how to try again.</p>${steps([['Break the seal','Slip a clean finger into the corner of his mouth.'],['Wait for a big yawn','Brush his top lip with your nipple.'],['Bring him in close','Chin first, nose clear.']])}`)
+ +sec(`<h2>Still uncomfortable?</h2><p class="lead">Sometimes changing how you hold him helps him get a deeper latch.</p>${lnk('Find a nursing position that works','nholds')}`)
  +sec(`<h2>Already feeling sore?</h2>${rows([['balm','Nipple balm','Choose one that’s safe for nursing.'],['pad','Soft nursing pads','Protect sore skin from rubbing. Change when damp.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'You don’t have to figure it out alone.',p:'A lactation consultant can watch a feed, spot what’s hard to see and suggest fixes, like a nipple shield.'})
  +sec(`<h2>Still hurting?</h2><p class="lead">Don’t wait for it to get worse. Reach out for feeding support.</p><p class="urgent2"><span>A hot, painful breast with fever or flu-like symptoms?</span><span>Get medical advice today.</span></p>`));

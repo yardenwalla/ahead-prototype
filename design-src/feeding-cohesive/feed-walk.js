@@ -22,7 +22,7 @@ ${lnk('Other nursing positions','nholds')}`);
 
 const step3=sec(`<h2>${num(3)}Now, let’s get him latched.</h2><p class="lead">Wait for his mouth to open wide, then bring him in.</p>
 ${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wait for a wide mouth'],[G+'latch-in.jpg?v=2','Bring him in, chin first']],'three')}
-<div class="gbreast"><b>Need to guide your breast?</b><div><svg viewBox="0 0 120 112" aria-hidden="true"><circle cx="72" cy="56" r="44" fill="#fdeef2" stroke="#883b5e" stroke-width="2"/><circle cx="72" cy="56" r="16" fill="#f3cfdb"/><circle cx="72" cy="56" r="5.5" fill="#c98599"/><rect x="2" y="10" width="24" height="94" rx="12" fill="#fff" stroke="#883b5e" stroke-width="2"/><rect x="10" y="78" width="80" height="13" rx="6.5" fill="#fff" stroke="#883b5e" stroke-width="2"/><rect x="10" y="92" width="72" height="13" rx="6.5" fill="#fff" stroke="#883b5e" stroke-width="2"/><rect x="10" y="17" width="70" height="14" rx="7" fill="#fff" stroke="#883b5e" stroke-width="2"/></svg><span>Place your thumb above your nipple and your fingers below, keeping them back from the areola so he has room to latch.</span></div></div>
+${window.FDX_SUBS._h.rows([['hand','Need to guide your breast?','Thumb above your nipple, fingers below, both back from the areola so he has room.']])}
 <div class="pair2"><div class="ok"><b>Looks good</b><span>Lips flipped out, round cheeks.</span></div><div class="no"><b>Try again</b><span>Lips tucked in, dimpled cheeks, clicking.</span></div></div>
 ${window.FDX_SUBS._h.rows([['heart','How does that feel?','A gentle tug is normal. Pinching or pain? Break the seal with a clean finger and try again.']])}
 `);
