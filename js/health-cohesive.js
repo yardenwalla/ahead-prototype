@@ -65,7 +65,7 @@
     drink: ['{S’s} not drinking much', 'Feeding & hydration'],
     skin: ['Something’s on {p} skin', 'Rashes & skin changes'],
     fussy: ['{S’s} fussier or sleepier', 'Crying, energy & behavior'],
-    urgent: ['Other signs {s} needs urgent&nbsp;care', 'When to go in now.'],
+    urgent: ['Other signs {s} needs urgent care', 'When to go in now.'],
     kit: ['Build your sick day kit.', 'A few simple things that make sick days easier.']
   };
   const ROWS = [['Infant CPR, step by step', 'For a baby who won’t wake and isn’t breathing', 'cpr'], ['A fall or a bump on the head', 'What to check, and when to call', 'fall'], ['Giving medicine', 'The right tool, and the right dose', 'medicine'], ['Take a rectal temperature', 'Three quick steps', 'sick-rectal']];

@@ -95,17 +95,17 @@ PAGES = {
     feature('GOOD TO KNOW', 'Those diapers tell a story.', 'Expect questions about feeds and diapers, plus a jaundice check.', 'bottle'),
     card('Before you head home…', 'Ask when they’d like to see him next.',
          bubbles([('bottle', 'Is he getting enough milk?'), ('scale', 'Do we need a weight recheck?'), ('eye', 'Is his jaundice anything to watch?')]) + NOTES, 'chat'),
-    card('Any shots?', 'Usually none if he had hep B at birth. Ask about RSV.', link('Vaccines &amp; screenings', 'shield'), 'shield'),
+    card('Any shots?', 'Usually none if he had hepatitis B at birth. Ask about protection from RSV, a common winter virus.', link('Vaccines &amp; screenings', 'shield'), 'shield'),
     note('paper', 'Bring his hospital papers. They have his birth weight, screenings and vaccines.'),
-   ], next=('at 1 month', 'All those feeds add up.', 'Now you’ll start seeing how it’s all adding up.', 'month-1.html')),
+   ], next=('at 1 month', 'All those feeds add up.', 'A first real look at how he’s growing.', 'month-1.html')),
  'month-1': dict(age='1 month', img='checkup-1', pos='50% 10%', k='1-MONTH CHECKUP · COMING UP', h='All those feeds add up.',
    p='A month of feeds, diapers and not much sleep. Now you get to see how he’s growing.',
    body=[
     card('This time, there’s a little history.', 'They’ll weigh and measure him to see how he’s growing over time.', link('How to read his growth chart'), 'growth'),
     card('Now for all those little questions.', 'After the exam, bring up whatever’s on your mind.',
          bubbles([('moon', 'Can he sleep longer at night?'), ('face', 'Is this much fussiness normal?'), ('bottle', 'Is he eating enough?')]) + NOTES, 'heartchat'),
-    feature('', 'And how are you doing?', 'Feeding struggles, worry, feeling overwhelmed: it’s all fair game.', 'heart'),
-    card('Any shots?', 'Usually not. Hep B often comes with his 2-month shots.', link('Vaccines &amp; screenings', 'shield'), 'shield'),
+    feature('GOOD TO KNOW', 'And how are you doing?', 'Feeding struggles, worry, feeling overwhelmed: it’s all fair game.', 'heart'),
+    card('Any shots?', 'Usually not. His next hepatitis B shot often comes with his 2-month shots.', link('Vaccines &amp; screenings', 'shield'), 'shield'),
    ], next=('at 2 months', 'His first big shot day.', 'Here’s how the day usually goes.', 'month-2.html')),
  'month-2': dict(age='2 months', img='checkup-4', pos='50% 30%', k='2-MONTH CHECKUP · COMING UP', h='His first big shot day.',
    p='The usual checkup, with one big new thing at the end. Here’s how the day usually goes.',
@@ -114,7 +114,7 @@ PAGES = {
          bubbles([('scale', 'Is his weight gain on track?'), ('moon', 'Can we stop waking him to feed?')]) + NOTES, 'steth'),
     card('Then comes the new part.', 'Some vaccines come combined, and one is by mouth.',
          pair([('syringe', '6 vaccines', 'Against 8 illnesses'), ('drop', '1 by mouth', 'The rest are shots')]) + link('What he’s getting &amp; why'), 'syringe'),
-    feature('', 'The crying is the hard part.', 'Especially for you. Dress him in something easy to take off, have a feed ready and give him lots of&nbsp;cuddles.', 'heart'),
+    feature('GOOD TO KNOW', 'The crying is the hard part.', 'Especially for you. Dress him in something easy to take off, have a feed ready and give him lots of cuddles.', 'heart'),
     card('When you get home…', 'He may be off for a day or two.',
          symptoms([('moon', 'Sleepier'), ('heart', 'Fussier'), ('syringe', 'Sore legs')]) + link('After shots: what’s normal &amp; when to call'), 'sofa'),
    ], next=('at 4 months', 'Round two. You know the drill.', 'A familiar visit, with more to talk about.', 'month-4.html')),
@@ -123,7 +123,7 @@ PAGES = {
    body=[
     card('And what’s been on your mind?', 'By now, you’ve probably got a few questions of your own.',
          bubbles([('moon', 'Why has his sleep changed?'), ('bowl', 'When should we start solids?'), ('blocks', 'Should he be rolling yet?')]) + NOTES, 'heartchat'),
-    feature('A LITTLE TIP', 'Show them what he’s been up to.', 'A short video from home can show what you’re wondering about.', 'video'),
+    feature('GOOD TO KNOW', 'Show them what he’s been up to.', 'A short video from home can show what you’re wondering about.', 'video'),
     card('Remember those shots?', 'Mostly second doses. This time, you know what to expect.',
          link('What he’s getting &amp; why') + link('After his shots: when to call'), 'syringe'),
     note('info', 'Mostly breastfed? Ask about iron. Babies born early may have a different plan.'),
@@ -151,10 +151,10 @@ PAGES = {
    p='Remember the tiny baby at his first weigh-in? A year later, you’re getting ready for toddlerhood.',
    body=[
     card('The big talk: food and milk.', 'After the usual exam, expect to talk about a big shift: food takes the lead, with milk alongside.',
-         '<div class="transition"><div>' + ART['bottle'] + '<strong>Until now</strong><small>Milk first, food&nbsp;alongside</small></div><b>→</b><div>' + ART['bowl'] + '<strong>From here</strong><small>Meals and snacks, milk alongside</small></div></div>'
+         '<div class="transition"><div>' + ART['bottle'] + '<strong>Until now</strong><small>Milk first, food alongside</small></div><b>→</b><div>' + ART['bowl'] + '<strong>From here</strong><small>Meals and snacks, milk alongside</small></div></div>'
          + bubbles([('cup', 'How do we move on from bottles?'), ('bottle', 'How much milk does he need?')]) + NOTES),
     card('A different kind of poke.', 'There may be a quick blood test for iron or lead.', link('His first blood tests'), 'drop'),
-    card('And some new vaccines, too.', 'Like MMR. A mild fever or rash a week or two later is normal.',
+    card('And some new vaccines, too.', 'Like measles, mumps and rubella. A mild fever or rash a week or two later is normal.',
          link('What he’s getting &amp; why') + link('After his shots: when to call'), 'syringe'),
    ], next=None, celebrate=('You grew a little this year, too.', 'Think how much you’ve learned since his first visit.', 'Next checkup · 15 months')),
 }
@@ -218,7 +218,7 @@ sick = (
  + srow('moon','c0','He’s just not himself.','Fussy or extra sleepy')
  + '</div></section>'
  + card('Thinking of calling the doctor?', 'You don’t need it all figured out. A few details help them understand.', link('What they’ll probably ask you'), 'phone')
- + '<a class="card mint feature"><div class="spot">'+ART['kit']+'</div><div class="copy"><div class="eyebrow">GOOD TO HAVE</div><h2>Build your sick day kit.</h2><p>A few simple things that make sick days easier.</p></div><b class="chev">›</b></a>'
+ + '<a class="card mint feature"><div class="spot">'+ART['kit']+'</div><div class="copy"><div class="eyebrow">GOOD TO KNOW</div><h2>Build your sick day kit.</h2><p>A few simple things that make sick days easier.</p></div><b class="chev">›</b></a>'
 )
 html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>Ahead · Health · Sick days</title><style>{CSS}</style></head><body><main class="phone"><header>'
@@ -260,7 +260,7 @@ sick2 = (
  + sdrow('moon2','#e6e9f8','He’s fussier or sleepier','Crying, energy &amp; behavior')
  + '</section>'
  + '<section class="card"><h2>Thinking of calling the doctor?</h2><div class="corner">'+ART['chat']+'</div><p>You don’t need to be sure something’s wrong. It’s okay to call and ask.</p>'+link('What they’ll probably ask you')+'</section>'
- + '<a class="card mint feature"><div class="spot">'+ART['kit']+'</div><div class="copy"><div class="eyebrow">GOOD TO HAVE</div><h2>Build your sick day kit.</h2><p>A few simple things that make sick days easier.</p></div><b class="chev">›</b></a>'
+ + '<a class="card mint feature"><div class="spot">'+ART['kit']+'</div><div class="copy"><div class="eyebrow">GOOD TO KNOW</div><h2>Build your sick day kit.</h2><p>A few simple things that make sick days easier.</p></div><b class="chev">›</b></a>'
 )
 html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>Ahead · Health · Sick days</title><style>{CSS}</style></head><body><main class="phone"><header>'

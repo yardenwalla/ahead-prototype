@@ -136,10 +136,10 @@
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'And if {s} {roll|rolls} over in {p} sleep?',
           p: 'Lay {o} on {p} back. Rolling both ways? No need to flip {o} back.',
           flinks: [['Keeping {p} sleep safe as {s} {roll|rolls}', 'Sleep:d:rolling']] }],
-      next: ['often from 4 months', 'A routine? Finally. Sort of.', 'A more predictable day may be ahead.', 'stage:3']
+      next: ['usually from 4 months', 'A routine? Finally. Sort of.', 'A more predictable day may be ahead.', 'stage:3']
     },
     { // Three naps
-      eyebrow: 'Three naps · often 4–9 months', title: 'A routine? Finally. Sort of.',
+      eyebrow: 'Three naps · usually 4–9 months', title: 'A routine? Finally. Sort of.',
       lead: '{S’s} staying awake longer. Three naps may be all {s} {need|needs}.', viz: 'tn',
       stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       cap: 'Two main naps and a little top-up. A familiar rhythm, even if the times change.',
@@ -180,7 +180,7 @@
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Time to lower that mattress.',
           p: 'Lower it before {s} sits, and all the way before {s} stands.',
           flinks: [['Lowering {p} crib mattress', 'Sleep:d:mattress']] }],
-      next: ['often 12–18 months', 'One nap.', 'Your mornings are about to open up.', null]
+      next: ['usually 12–18 months', 'One big nap, right in the middle.', 'Your mornings are about to open up.', null]
     }
   ];
   window.SLEEP_COHESIVE = STAGES;
@@ -193,6 +193,7 @@
     ['.steps3 b', '.steps3', 12], ['.steps3 small', '.steps3', 11.5], ['.stat span', '.stats', 11.5], ['.stat strong', '.stats', 17],
     ['.bubble', '.prompts', 12.5], ['.link span', null, 12.5], ['.rows .r b', '.rows', 13], ['.rows .r small', '.rows', 12], ['.ask .bubble', null, 12.5], ['.vstats span', '.vstats', 11.5], ['.next p', null, 12], ['.pairitem small', '.pair', 11.5]];
   window.slxFit = function () {
+    return; // Dec 17 (Yarden): no shrinking to fit. Titles keep one size and wrap when they need to.
     const root = document.querySelector('#main .slx'); if (!root) return;
     FIT.forEach(([sel, grp, min]) => {
       const groups = new Map();

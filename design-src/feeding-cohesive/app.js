@@ -69,6 +69,16 @@
     const base = window.changesRoute; if (!base || base.__fdx) return;
     const wrapped = function (r, ...a) {
       let h = base.call(this, r, ...a);
+      // "A feed, start to finish" for nursing families: the new page replaces the old walkthrough.
+      if (/^chg:Feeding:mock:v3:feeddeck(?::\d)?$/.test(String(r)) && !window.__fdxOld && typeof h === 'string' && window.FDX_feedWalk
+          && window.FV3 && window.FV3.nurse && window.FV3.nurse()) {
+        const st = h.indexOf('<div class="fv3 fv3-walk_nurse'), en = h.lastIndexOf('</div>');
+        if (st >= 0 && en > st) {
+          requestAnimationFrame(() => { if (window.fdxFit) fdxFit(); });
+          const nm = typeof name === 'function' ? name() : 'your baby';
+          return h.slice(0, st) + T(window.FDX_feedWalk()).replace(/Maya/g, nm) + h.slice(en);
+        }
+      }
       const m = String(r).match(/^chg:Feeding:mock:dirD(?::(\d))?$/);
       if (!m || window.__fdxOld || typeof h !== 'string' || !window.FDX_STAGES) return h;
       const cur = cur6(), g = m[1] == null ? null : +m[1];

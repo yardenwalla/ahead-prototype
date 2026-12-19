@@ -114,7 +114,7 @@
 #main .dvx .srow .chev{margin-left:auto}
 #main .dvx .feature .chev{margin-left:4px}
 #main .dvx .sd-hero{display:flex;align-items:center;gap:6px;padding:10px 4px 14px}
-#main .dvx .sd-hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
+#main .dvx .sd-hero h1{font:800 22px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
 #main .dvx .sd-hero p{font-size:14px}
 #main .dvx .sd-art{width:112px;height:112px;flex:none;margin:-10px -6px -10px 0}
 #main .dvx .sd-urgent{display:flex;align-items:center;gap:10px;background:#fbede7;border:1.5px solid #f0cdbf;border-radius:20px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}
@@ -262,13 +262,16 @@
 #main .dvx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#5b4888}
 #main .dvx .celebrate{margin-bottom:12px}
 #main .dvx .celebrate p{margin-top:3px}
-#main .dvx .feature .copy p{font-size:13.5px}
+#main .dvx .feature .copy p{font-size:14px}
 #main div.dvx.dvx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}
 #main .dvx a[role=button]{cursor:pointer;text-decoration:none}
 #main .dvx .seg a{cursor:pointer}
 #main .dvx .tabs a{cursor:pointer;position:relative}
 #main .dvx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#584684}
 #main .dvx .dv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
+#main .dvx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
+#main .dvx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
 
 /* Development-only additions on top of the shared cohesive components */
 #main div.dvx.dvx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}
@@ -328,3 +331,7 @@
 #main .dvx .media div{min-width:0}
 #main .dvx .media b{display:block;font:750 16px/1.25 Inter,sans-serif;color:#191c20}
 #main .dvx .media span{display:block;font-size:14px;line-height:1.4;color:#4a4f5a;margin-top:3px}
+/* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
+#main .dvx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
+#main .dvx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
+#main .dvx .fit{white-space:normal}
