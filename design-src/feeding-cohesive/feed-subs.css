@@ -109,3 +109,9 @@
 #main .fdx.fw .stopt small{display:block;font:500 13px/1.2 Inter,sans-serif;color:#6b5a60}
 #main .fdx.fw .stopt strong{display:block;font:750 28px/1.1 Inter,sans-serif;color:#883b5e;letter-spacing:-.5px}
 #main .fdx.fw .sooner{margin:16px 0 2px;font:650 15px/1.3 Inter,sans-serif;color:#2b2226}
+#main .fdx.fw .soon2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#main .fdx.fw .soon2>div{background:#faf6f2;border-radius:14px;padding:14px}
+#main .fdx.fw .soon2 .sq{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px}
+#main .fdx.fw .soon2 .sq svg{width:22px;height:22px}
+#main .fdx.fw .soon2 .t0{background:#e6f5ec}#main .fdx.fw .soon2 .t1{background:#e7effc}
+#main .fdx.fw .soon2 b{display:block;font:600 14.5px/1.35 Inter,sans-serif;color:#2b2226}
