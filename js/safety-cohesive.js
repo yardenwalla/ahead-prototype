@@ -325,26 +325,26 @@
         photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]), ['small'])
       + storyC('Right at {p} eye level.', 'Cover the outlets {s} could reach, and tuck cords behind furniture.', icon('plug'), ['outlets'])
       + storyC('And when {s} {start|starts} reaching up?', '{S’ll} pull up on anything. Strap furniture and TVs to the wall.', icon('dresser'), ['anchor'])
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Make a little yes space.', 'Gate off the fireplace and heaters, and move sharp-edged tables. Then let {o} explore.'),
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Give {o} room to explore.', 'Gate off the fireplace and heaters, and move sharp tables aside.'),
       next: ['Next · Stairs & doorways', 'And when {s} {leave|leaves} the rug?', 'Probably straight for the stairs.', 'stairs'] },
-    stairs: { h1: 'Not every room is for {o}.', lead: 'A few gates and closed doors save a lot of babyproofing.', cards: () =>
-      story('Especially the stairs.', 'Put a gate at the top and the bottom. The top one screws into the wall.',
+    stairs: { h1: 'You can skip a few rooms.', lead: 'A few gates and closed doors do a lot of the work.', cards: () =>
+      story('Start with the stairs.', 'Put a gate at the top and the bottom. The top one screws into the wall.',
         pair([[PH('gate-screwed'), 'A wooden gate screwed into the wall and banister at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gate-pressure-mesh'), 'A mesh pressure gate held between the walls by pads at the bottom of the stairs', 'Pressure gate', 'Bottom only', 'no']], true), ['gates'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'It only works when it’s shut.', 'Visitors and older kids forget. A little reminder goes a long way.')
-      + storyC('And the rooms {s} can skip?', 'Keep the laundry and garage shut, with a knob cover.', icon('lock'), null)
-      + storyC('It’s not just the stairs.', 'Check gaps in railings and landings, too. Babies squeeze through surprisingly small spaces.', A.eyes(), null),
+      + storyC('Check the railings, too.', 'Babies can squeeze through surprisingly small gaps in railings and landings.', A.eyes(), null)
+      + storyC('Some rooms can just stay shut.', 'Keep the laundry and garage closed, with a knob cover.', icon('lock'), null),
       next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
     kitchen: { h1: 'Who needs toys?', lead: 'Things to open, things to bang together. {S’s} going to love the kitchen.', cards: () =>
-      storyC('Make a drawer of {p} own.', 'Plastic bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
+      storyC('Give {o} a drawer of {p} own.', 'Plastic bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
       + story('As for the other cupboards…', 'Cleaners and pods go up high. Latch anything with knives, foil or plastic bags.',
         pair([[PH('storage-before'), 'A low wooden cabinet with plain doors', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after'), 'The same cabinet with a child latch across the doors', 'Latched', 'Stays shut', 'ok']], true), ['storage'])
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and cook on the back burners with handles turned in.', A.cup(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'Move them up high. A swallowed magnet means a trip to the ER.'),
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
-    bedrooms: { h1: 'Bedrooms, {p} and yours.', lead: '{S’ll} explore your room while you get dressed, too.', cards: () =>
+    bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: '{P} nursery, your bedroom, anywhere {s} {spend|spends} time with you.', cards: () =>
       story('Remember that bare crib?', 'It stays that way. Keep it clear of blind cords, with the monitor 3 feet back.', cribDiagram(), ['cribspot'])
       + storyC('Now, what’s on your bedside table?', 'Medicines, coins and batteries land here. Lock medicines away, and move the rest up high.', icon('bag'), null)
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Strap anything that could tip.', 'If it rocks when you pull the top toward you, strap it to the wall. Heavy dressers too.', ['Strap furniture to the wall', ST('anchor')]),
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'Even heavy furniture can tip when {s} {try|tries} to climb it. Anchor dressers and shelves to the wall.', ['Strap furniture to the wall', ST('anchor')]),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
     bathroom: { h1: 'The best fix is a shut door.', lead: 'Close it when you leave. That’s one less room to worry about.', cards: () =>
       story('Even when it’s not bath time.', 'Babies can drown in an inch or two. Lock the toilet lid and empty buckets.',
