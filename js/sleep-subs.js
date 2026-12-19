@@ -140,7 +140,7 @@
       `<div class="viz">${tiles([[SP + '../timeline/roll.jpg', 'Rolling', '', '50% 50%'], ['assets/dev/sit-own.jpg', 'Sitting', '', '40% 40%'], [SP + 'standing.jpg', 'Standing', '', '50% 30%']], true)}</div>`)
     + sec('Is it time to ditch the swaddle?', 'As soon as {s} {start|starts} trying to roll, yes. {S}’ll need those little arms free to move safely.',
       `<div class="tiles outfit arrowed"><div class="t"><img src="${S}nb-swaddle.jpg" alt="" style="object-position:50% 40%"><b>${F('The swaddle')}</b><small>${F('For now')}</small></div><span class="plus">→</span><div class="t"><img src="${SP}swaddle-after.jpg" alt="" style="object-position:50% 50%"><b>${F('A sleep sack')}</b><small>${F('Arms free')}</small></div></div>`)
-    + sec('Wait. {S’s} sleeping on {p} tummy?', 'Do you need to turn {o} back over? It depends on what {s’s} learned to do.',
+    + sec('Wait. {S’s} sleeping on {p} tummy?', 'Do you need to turn {o} back over? It depends on what {s’ve} learned to do.',
       pair([['arms', 'Only rolls one way', 'Gently turn {o} over.'], ['face', 'Rolls both ways', 'You can let {o} sleep where {s} is.']])
       + after('Either way, start every sleep on {p} back.'))
     + `<section class="card"><h2>${F('Getting too big for the bassinet?')}</h2><div class="corner">${K().A.crib()}</div><p>${F('Check its weight and movement limits. Once {s} {reach|reaches} either, it’s time for the crib.')}</p></section>`
