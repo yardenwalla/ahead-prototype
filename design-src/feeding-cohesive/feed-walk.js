@@ -41,7 +41,7 @@ ${window.FDX_SUBS._h.rows([['heart','Ready for seconds?','Offer the other breast
 const step5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">Here’s how he’ll tell you he’s had enough.</p>
 <div class="wide"><img src="${G}full-relax2.jpg?v=2" alt="" style="object-position:50% 35%"><span class="pin" style="left:5%;bottom:32%">Relaxed body</span><span class="pin" style="right:5%;bottom:10%">Open hands</span></div>
 <p class="lead2">When he’s full, he may let go or turn away.</p>
-<p class="quiet"><b>Dozing off before he’s finished?</b> Try a burp or diaper change to wake him. Babies born early may need extra help staying awake to feed.</p>`);
+${lnk('Dozing off before he’s finished? Here’s what helps','wake')}`);
 
 const next=`<div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="#883b5e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg><div><b>Next feed, switch it up.</b><span>Start with the breast he took second, or the one he didn’t take.</span></div></div>`;
 
