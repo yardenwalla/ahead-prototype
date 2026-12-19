@@ -178,11 +178,11 @@ const sec=(inner,cls='')=>`<section class="card fwc ${cls}">${inner}</section>`;
 const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A FEED, START TO FINISH</div><h1>{S’s} hungry. Now what?</h1><p>Let’s go through a feed together.</p></div>
 <div class="heroimg"><img src="assets/feeding_new/fw-hero.jpg" alt=""></div>${window.FDX_SPARK}</section>`;
 
-const cues=sec(`<h2>${num(1)}How do you know {s’s} hungry?</h2><p class="lead">{S}’ll often give you a few little clues before {s} {cry|cries}.</p>
+const cues=sec(`<h2>${num(1)}First, {are|is} {s} ready to eat?</h2><p class="lead">{S}’ll give you little clues before {s} {start|starts} crying.</p>
 ${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']],'three')}
 <p class="tip"><b>Already crying?</b> Settle {o} before trying to latch.</p>`);
 
-const step2=sec(`<h2>${num(2)}Get yourself comfy, too.</h2><p class="lead">Bring {o} up to you, not the other way around.</p>
+const step2=sec(`<h2>${num(2)}Let’s get {o} into position.</h2><p class="lead">Bring {o} up to you, rather than leaning down to {o}.</p>
 <div class="wide"><img src="${G}hold-cradle2.jpg" alt="" style="object-position:50% 40%"><span class="pin" style="right:3%;top:19%">Shoulders supported</span><span class="pin" style="right:4%;top:40%">Head and body in line</span><span class="pin" style="right:4%;bottom:8%">Tummy to you</span></div>
 ${lnk('Other nursing positions','nholds')}`);
 
@@ -192,19 +192,19 @@ ${window.FDX_SUBS._h.rows([['heart','How does that feel?','A gentle tug is norma
 ${lnk('See what a good latch looks like','latchdeck')}`);
 
 const wave='<svg viewBox="0 0 300 78" class="wave2" aria-hidden="true"><path d="M10 15 Q25 60 40 30 L58 30 Q73 60 88 15 L105 15 Q120 60 135 30 L153 30 Q168 60 183 15 L200 15 Q215 60 230 30 L248 30 Q263 60 280 15" fill="none" stroke="#883b5e" stroke-width="3" stroke-linecap="round"/><g><path d="M49 40 v8" stroke="#c98ba7" stroke-width="1.5"/><text x="49" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#883b5e">swallow</text></g><g><path d="M144 40 v8" stroke="#c98ba7" stroke-width="1.5"/><text x="144" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#883b5e">swallow</text></g><g><path d="M239 40 v8" stroke="#c98ba7" stroke-width="1.5"/><text x="239" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#883b5e">swallow</text></g></svg>';
-const step4=sec(`<h2>${num(4)}There it is. {S’s} drinking.</h2><p class="lead">Listen for little swallows and watch for pauses in {p} jaw.</p>${wave}<p class="wcap">Deep sucks, then a little pause to swallow.</p>
+const step4=sec(`<h2>${num(4)}There it is. {S’s} drinking.</h2><p class="lead">Look for deep sucks and little pauses to swallow.</p>${wave}
 <div class="dur"><div><small>Still going?</small><strong>20–45 min</strong></div><p>Some newborn feeds take this long. {S}’ll often get quicker as {s} {grow|grows}.</p></div>
 ${lnk('How long should a feed take?','flnurse')}`);
 
-const notice=sec(`<h2>Not every feed goes smoothly.</h2>
+const notice=sec(`<h2>A few things you might notice along the way.</h2>
 ${window.FDX_SUBS._h.rows([['drop','Slowing down?','Gently compress your breast to help milk flow.'],['pause','Pulling off or coughing?','Pause and let {o} settle. Milk may be flowing fast.'],['cloth','Other side leaking?','Grab a burp cloth.']])}`);
 
-const burp=sec(`<h2>Time for a little intermission?</h2><p class="lead">Try a burp between sides or if {s’s} uncomfortable.</p>
+const burp=sec(`<h2>Time for a little burp?</h2><p class="lead">Try one between breasts or if {s} {seem|seems} uncomfortable.</p>
 ${strip([[G+'nb-burp.jpg','On your shoulder'],[G+'burp-sitting.jpg','Sitting up'],[G+'burp-tummy.jpg','Across your lap']],'three')}
 <p class="tip">Support {p} head and neck, then pat gently.</p><p class="tip2">No burp? That’s okay.</p>
 ${window.FDX_SUBS._h.rows([['heart','Ready for seconds?','Offer the other breast. {S} {don’t|doesn’t} have to take both.']])}`,'yellow');
 
-const step5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">Here’s how {s} might tell you {s’s} had enough.</p>
+const step5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">Here’s how {s}’ll tell you {s’s} had enough.</p>
 <div class="wide"><img src="${G}full-relax2.jpg?v=2" alt="" style="object-position:50% 35%"><span class="pin" style="left:5%;bottom:32%">Relaxed body</span><span class="pin" style="right:5%;bottom:10%">Open hands</span></div>
 <p class="lead2">When {s’s} full, {s} may let go or turn away.</p>
 <p class="quiet"><b>Dozing off before {s’s} finished?</b> Try a burp or diaper change to wake {o}. Babies born early may need extra help staying awake to feed.</p>`);
@@ -285,7 +285,7 @@ const wake=()=>page(
  hero('WAKING TO FEED','Never wake a sleeping baby? Well, sometimes.','Newborns can sleep right through hunger. Those early feeds help {o} regain {p} birth weight.',
   `<p class="vh">So, when do I set my alarm?</p><p class="rule">Every 2–3 hours by day, up to 4 at night.</p>${timeline(['11 pm','Feed starts'],'3 hours',['2 am','Wake to feed'])}<p class="vnote">Count from the start of the feed. Hungry sooner? Feed {o} sooner.</p>`)
  +sec(`<h2>And when can I turn it off?</h2>${rows([['up','Back to birth weight and gaining?','Ask {p} pediatrician if {s} can wake on {p} own.'],['heart','Born early or gaining slowly?','{S} may need waking for longer.']])}`)
- +sec(`<h2>What if {s} {sleep|sleeps} through it?</h2><p class="lead">Try gently waking {o}.</p>${strip([[N+'wk-diaper.png','Change {o}'],[N+'wk-undress.png','Undress {o}'],[N+'wk-feet.png','Stroke {p} foot']],'three')}`)
+ +sec(`<h2>Too sleepy to eat?</h2><p class="lead">If {s} won’t wake for a feed or keeps dozing off, try these.</p>${strip([[N+'wk-diaper.png','Change {p} diaper'],[N+'wk-undress.png','Undress {o} a little'],[N+'wk-feet.png','Stroke {p} foot']],'three')}`)
  +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>Keep nights boring.</h2><p class="lead">Dim lights, quiet voices. Then back to {p} own firm, flat sleep space, on {p} back.</p>`,'yellow')
  +sec(`<h2>When to get help</h2>${urgent('Unusually hard to wake or too sleepy to feed? Get urgent medical care.','Can’t wake {o}? Call 911.')}`));
 
@@ -298,7 +298,7 @@ window.FDX_DD=D;
 const w1='<svg viewBox="0 0 120 30" class="mw"><path d="M3 15 q5 -12 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#883b5e" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const w2='<svg viewBox="0 0 120 30" class="mw"><path d="M3 8 Q10 28 20 22 L30 22 Q40 28 48 6 Q56 28 66 22 L76 22 Q86 28 94 6 Q102 28 112 22" fill="none" stroke="#883b5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const enough=()=>page(
- hero('GETTING ENOUGH','If only you could see the ounces.','You can’t see how much {s’s} drinking at the breast, but you can look for clues during feeds, throughout the day and as {s} {grow|grows}.',
+ hero('GETTING ENOUGH','If only you could see the ounces.','You can’t see how much {s’s} drinking, but there are other clues.',
   `<div class="prog">${[['drop','Swallows','During a feed'],['diaper','Diapers','Over a day'],['up','Growth','Over the weeks']].map(([k,t,s2],n)=>`${n?'<i>›</i>':''}<div>${I[k]}<b>${t}</b><span>${s2}</span></div>`).join('')}</div>`)
  +sec(`<h2>${num(1)}While {s’s} feeding, listen for swallows.</h2><div class="duo"><div class="db">${w1}<b>Quick, light sucks</b><span>Getting milk flowing.</span></div><div class="db">${w2}<b>Deep sucks &amp; swallows</b><span>{S’s} drinking milk.</span></div></div><p class="tip">Watch for a little pause in {p} jaw.</p>
 ${rows([['scale','Want to know how much {s} drank?','A lactation consultant can weigh {o} before and after a feed.']])}`)
@@ -309,10 +309,9 @@ ${rows([['scale','Want to know how much {s} drank?','A lactation consultant can 
 
 // 5 · Vitamin D (nursing families, first months)
 const vitd=()=>page(
- hero('VITAMIN D','Tiny drops, big job.','Breast milk has almost everything {s} {need|needs}. Vitamin D is one thing {s} usually needs a little extra of.',
-  `<div class="vd"><div><small class="for">For Maya</small><strong>400 IU</strong><b>Every day, starting now.</b></div><img src="${N}vd-hero.jpg" alt=""></div><p class="vh2">How much is 400 IU?</p><div class="vmini"><div><b>1 drop</b><span>Some brands</span></div><div><b>½ or 1 mL</b><span>Other brands</span></div></div><p class="vnote">Check your bottle for the exact dose. Concentrations vary.</p>`,
-  'Helps {p} bones grow strong.')
- +sec(`<h2>Getting those drops in.</h2><p class="lead">Check your bottle’s instructions first. Then pick a method that works for you.</p>${strip([[N+'vd-cheek.jpg','Inside {p} cheek, slowly'],[N+'vd-milk.jpg','In a little milk']],'two')}<p class="tip">In milk? Use about 1 oz in its own bottle, before {p} feed.</p>`)
+ hero('VITAMIN D','Tiny drops, big job.','Breast milk is naturally low in vitamin D. A little extra helps {p} bones grow strong.',
+  `<div class="vd"><div><small class="for">For Maya</small><strong>400 IU</strong><b>Every day, starting now.</b></div><img src="${N}vd-hero.jpg" alt=""></div><p class="vh2">How much is 400 IU?</p><div class="vmini"><div><b>1 drop</b><span>Some brands</span></div><div><b>½ or 1 mL</b><span>Other brands</span></div></div><p class="vnote">Check your bottle for the exact dose. Concentrations vary.</p>`)
+ +sec(`<h2>Getting those drops in.</h2><p class="lead">Follow your bottle’s instructions and pick a method that works for you.</p>${strip([[N+'vd-cheek.jpg','Inside {p} cheek, slowly'],[N+'vd-milk.jpg','In a little milk']],'two')}<p class="tip">Mixing it with milk? Use a small amount (about 1&nbsp;oz) in a separate bottle first, so {s} {get|gets} the full dose even if {s} {don’t|doesn’t} finish {p} feed.</p>`)
  +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>One less thing to remember.</h2><p class="lead">Pair {p} drops with something you already do every day.</p>${tiles3([['spot','Same spot','Where you feed {o}'],['sun','Same time','{P} first morning feed'],['redo','Forgot one?','Next dose as usual']])}`,'yellow')
  +`<div class="callout">${I.clock}<div><b>How long do we keep going?</b><span>Until {s} {drink|drinks} about 32 oz of formula or vitamin D milk a day. {P} pediatrician will tell you when to stop.</span></div></div>`);
 
