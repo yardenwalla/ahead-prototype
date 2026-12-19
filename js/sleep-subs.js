@@ -96,7 +96,7 @@
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'pajamas', h: 'Cold little hands don’t mean {s’s} cold.', p: 'Feel {p} chest. Hot or sweaty? Take off a layer, and skip hats indoors.' })
     + `<section class="card"><h2>${F('And where should {p} bed go?')}</h2><div class="corner">${K().A.crib()}</div><p>${F('Right near yours, in your room, for at least the first 6 months. Close by, but never in your bed.')}</p></section>`
     + sec('But {s} won’t always sleep there.', '', rows([['heart', 'Asleep on you?', 'Stay awake and keep {p} face clear.'], ['clock', 'Asleep on the go?', 'Move {o} to {p} bed as soon as you can.']]) + after('Sofas and armchairs are never safe for sleep.'))
-    + sec('A little extra protection.', '', pair([['moon', 'A pacifier at sleep', 'It can lower the risk of SIDS.'], ['cloud', 'Smoke-free air', 'No smoking or vaping at home or in the car.']]) + after('Nursing? Wait 3–4 weeks before offering a pacifier.'))
+    + sec('A little extra protection.', '', pair([['moon', 'A pacifier at sleep', 'Can lower SIDS risk.'], ['cloud', 'Smoke-free air', 'No smoking or vaping at home or in the car.']]) + after('Nursing? Wait 3–4 weeks to offer one.'))
     + `<section class="card peach feature" id="sleep-rolling"><div class="spot">${K().A.crib('#fff')}</div><div class="copy"><div class="eyebrow">${F('A LITTLE HEADS UP')}</div><h2>${F('{P} bed will change, too.')}</h2><p>${F('It changes with every new move {s} {make|makes}.')}</p><span id="sleep-crib-height"></span>${K().link(['How {p} sleep space changes', 'Sleep:d:safegrow'])}</div></section>`
     + `<p class="foot">${F('Based on pediatricians’ safe sleep guidance.')}</p>`);
 
