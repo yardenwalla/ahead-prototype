@@ -437,8 +437,9 @@ ${rows([['drop','Slowing down partway through?','Switch back to stimulation mode
 
 const step5=sec(`<h2>${num(5)}So, when can you stop?</h2>
 <div class="stopt"><span class="sq">${I.clock}</span><div><small>Most sessions take</small><strong>15–20 min</strong></div></div>
-<p class="sooner">Or you can stop sooner if…</p>
-<div class="soon2"><div><span class="sq t0">${I.drop}</span><b>It’s just drops for a minute or two</b></div><div><span class="sq t1">${I.heart}</span><b>Your breasts feel softer</b></div></div>
+<p class="sooner">You might be done sooner if…</p>
+<div class="soon2"><div><span class="sq t0">${I.drop}</span><b>Milk has slowed to a few drops</b></div><div><span class="sq t1">${I.heart}</span><b>Your breasts feel softer</b></div></div>
+<p class="tip"><b>Making more milk than {s} {need|needs}?</b> Shorter sessions may be enough. Pumping longer can encourage even more milk.</p>
 <p class="tip">Turn off the pump before gently taking the flanges off.</p>`);
 
 const gtk=card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Not much in the bottle?',p:ep?'Some sessions are smaller, especially early on. A pump can’t measure your supply.':'Even drops count in the first days, and less is normal if you just nursed. A pump can’t measure your supply.',flinks:[['How much should I be pumping?','amount']]});
@@ -448,8 +449,7 @@ const made=sec(`<h2>Look what you made.</h2><div class="wide"><img src="${F}bm-b
 
 const parts=sec(`<h2>One last thing. Those pump parts.</h2><p class="lead">Wash the parts that touch milk after each use, then let them air-dry.</p>${lnk('What to wash and when to sanitize','clean')}`);
 
-const when=ep?`<div class="callout">${I.clock}<div><b>So, when’s the next session?</b><span>8–12 times a day at first, nights too. That tells your body how much milk to make.</span>${lnk('Pumping for every feed','ep')}</div></div>`
- :`<div class="callout">${I.clock}<div><b>So, when’s the next session?</b><span>Around when someone else gives {o} a bottle. Latch trouble? Start early.</span></div></div>`;
+const when=`<div class="callout">${I.clock}<div><b>So, when’s the next session?</b><span>Replacing a feed? Pump around the time {s} eats. Exclusively pumping? Follow {p} feeding rhythm, even overnight.</span>${ep?lnk('Pumping for every feed','ep'):''}</div></div>`;
 
 const help=sec(`<h2>Pumping not going smoothly?</h2><p class="lead">Sore nipples, low output or a painful lump?</p>${lnk('Here’s what helps','challenges')}
 <p class="urgent2"><span>A hot, painful breast with fever or flu-like symptoms?</span><span>Get medical advice today.</span></p>`);
