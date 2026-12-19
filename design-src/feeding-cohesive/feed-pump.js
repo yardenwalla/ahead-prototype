@@ -21,7 +21,6 @@ const step1=sec(`<h2>${num(1)}Let’s get everything ready.</h2><p class="lead">
 ${strip([[F+'pump-1.jpg','Clean hands'],[N+'pump-flat.png','Clean parts'],[N+'pump-snack.jpg','Something for you']],'three')}`);
 
 const step2=sec(`<h2>${num(2)}Now, let’s get those flanges on.</h2><p class="lead">Center your nipple in the tunnel.</p>
-<div class="wide"><img src="${F}pump-2.jpg" alt="" style="object-position:50% 50%;aspect-ratio:16/10;height:auto"></div>
 <div class="pair2"><div class="ok"><b>Just right</b><span>Your nipple moves freely.</span></div><div class="no"><b>Not quite right</b><span>Rubbing, pinching or pain.</span></div></div>
 <p class="tip">Each side may need a different size.</p>
 ${lnk('Find your flange size','size')}`);
