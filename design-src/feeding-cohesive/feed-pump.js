@@ -32,13 +32,12 @@ ${rows([['heart','How high should the suction go?','Only as high as feels comfor
 const trick=sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>Still waiting for those first drops?</h2><p class="lead">Milk can take a few minutes to start flowing.</p>
 ${tiles3([['hand','Gentle massage',''],['sun','A little warmth',''],['photo','A photo of him','']])}`,'yellow');
 
-const step4=sec(`<h2>${num(4)}There it is. You’ve got milk!</h2><p class="lead">It may spray, drip, slow down, then pick up again.</p>${flow}
-<div class="dur"><div><small>How long?</small><strong>15–20 min</strong></div><p>A typical session, pumping both sides at once.</p></div>`);
+const step4=sec(`<h2>${num(4)}There it is. You’ve got milk!</h2><p class="lead">It may spray, drip, slow down, then pick up again.</p>${flow}`);
 
 const notice=sec(`<h2>A few things you might notice.</h2>
 ${rows([['drop','Slowing down partway through?','Switch back to stimulation mode. Another letdown may come.'],['sides','One side making more?','That’s common. Most people have a busier side.'],['pause','Pumping hurts?','Lower the suction and check your flange fit.']])}`);
 
-const step5=sec(`<h2>${num(5)}So, when can you stop?</h2><p class="lead">${ep?'Look for these clues.':'Pumping to replace a feed? Look for these clues.'}</p>
+const step5=sec(`<h2>${num(5)}So, when can you stop?</h2><div class="dur d0"><div><small>Most sessions</small><strong>15–20 min</strong></div><p>Or stop sooner if you notice these.</p></div>
 ${tiles3([['drop','Still just drops after a minute or two',''],['heart','Your breasts feel softer','']]).replace('class="itiles"','class="itiles two"')}
 <p class="tip">Turn off the pump before gently taking the flanges off.</p>`);
 
