@@ -184,11 +184,11 @@ ${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking
 
 const step2=sec(`<h2>${num(2)}{S’s} ready. Let’s get set up.</h2><p class="lead">Bring {o} up to you, rather than leaning down to {o}.</p>
 <div class="wide"><img src="${G}hold-cradle2.jpg" alt="" style="object-position:50% 40%"><span class="pin" style="right:3%;top:19%">Shoulders supported</span><span class="pin" style="right:4%;top:40%">Head and body in line</span><span class="pin" style="right:4%;bottom:8%">Tummy to you</span></div>
-${window.FDX_SUBS._h.rows([['hand','Support your breast.','Make a C with your hand, fingers well back from the darker area.']])}
 ${lnk('Other nursing positions','nholds')}`);
 
 const step3=sec(`<h2>${num(3)}Now, let’s get {o} latched.</h2><p class="lead">Wait for {p} mouth to open wide, then bring {o} in.</p>
-${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Brush {p} top lip'],[G+'latch-in.jpg?v=2','Chin first, nose clear']],'three')}
+${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wait for a wide mouth'],[G+'latch-in.jpg?v=2','Bring {o} in, chin first']],'three')}
+<div class="gbreast"><b>Need to guide your breast?</b><div><svg viewBox="0 0 120 112" aria-hidden="true"><circle cx="72" cy="56" r="44" fill="#fdeef2" stroke="#883b5e" stroke-width="2"/><circle cx="72" cy="56" r="16" fill="#f3cfdb"/><circle cx="72" cy="56" r="5.5" fill="#c98599"/><rect x="2" y="10" width="24" height="94" rx="12" fill="#fff" stroke="#883b5e" stroke-width="2"/><rect x="10" y="78" width="80" height="13" rx="6.5" fill="#fff" stroke="#883b5e" stroke-width="2"/><rect x="10" y="92" width="72" height="13" rx="6.5" fill="#fff" stroke="#883b5e" stroke-width="2"/><rect x="10" y="17" width="70" height="14" rx="7" fill="#fff" stroke="#883b5e" stroke-width="2"/></svg><span>Place your thumb above your nipple and your fingers below, keeping them back from the areola so {s} has room to latch.</span></div></div>
 <div class="pair2"><div class="ok"><b>Looks good</b><span>Lips flipped out, round cheeks.</span></div><div class="no"><b>Try again</b><span>Lips tucked in, dimpled cheeks, clicking.</span></div></div>
 ${window.FDX_SUBS._h.rows([['heart','How does that feel?','A gentle tug is normal. Pinching or pain? Break the seal with a clean finger and try again.']])}
 `);
@@ -364,9 +364,9 @@ const spitup=()=>page(
 const hurts=()=>page(
  hero('FEEDING HURTS','A tug is okay. A pinch isn’t.','You don’t have to grit your teeth through every feed.',
   pair2(['Gentle pulling','Brief tenderness that eases.'],['Pinching or pain','Worth addressing.']))
- +sec(`<h2>Let’s start with {p} latch.</h2><p class="lead">A shallow latch can hurt. Here’s how to try again.</p>${steps([['Break the seal','Slip a clean finger into the corner of {p} mouth.'],['Wait for a big yawn','Brush {p} top lip with your nipple.'],['Bring {o} in close','Chin first, nose clear.']])}${lnk('Try another nursing position','nholds')}`)
+ +sec(`<h2>Let’s start with {p} latch.</h2><p class="lead">A shallow latch can hurt. Here’s how to try again.</p>${steps([['Break the seal','Slip a clean finger into the corner of {p} mouth.'],['Wait for a big yawn','Brush {p} top lip with your nipple.'],['Bring {o} in close','Chin first, nose clear.']])}<p class="tip"><b>Still uncomfortable?</b> Sometimes changing how you hold {o} helps {o} get a deeper latch.</p>${lnk('Find a nursing position that works','nholds')}`)
  +sec(`<h2>Already feeling sore?</h2>${rows([['balm','Nipple balm','Choose one that’s safe for nursing.'],['pad','Soft nursing pads','Protect sore skin from rubbing. Change when damp.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Sometimes it takes a second pair of eyes.',p:'A lactation consultant can watch a feed, spot what’s hard to see and suggest fixes, like a nipple shield.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'You don’t have to figure it out alone.',p:'A lactation consultant can watch a feed, spot what’s hard to see and suggest fixes, like a nipple shield.'})
  +sec(`<h2>Still hurting?</h2><p class="lead">Don’t wait for it to get worse. Reach out for feeding support.</p><p class="urgent2"><span>A hot, painful breast with fever or flu-like symptoms?</span><span>Get medical advice today.</span></p>`));
 
 const gas=()=>page(
