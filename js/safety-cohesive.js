@@ -77,6 +77,7 @@
   const said = k => typeof answers !== 'undefined' && answers[k] === 'Yes';
   const HERO_IMG = { setup: { src: 'assets/safety/setup-sack.jpg', alt: 'A baby asleep on his back in a sleeveless sleep sack, in a bare crib with only a fitted sheet' },
     reaching: { src: 'assets/safety/rolling-clear.jpg', alt: 'A smiling baby on his tummy on a plain play mat, with only a soft rattle nearby on a clear floor' },
+    rolling: { src: 'assets/safety/crawling-safe.jpg', alt: 'A baby crawling across a clear floor toward stairs closed off with a gate, past a latched cabinet and a covered outlet' },
     pulling: { src: 'assets/safety/pulling-sofa.jpg', alt: 'A baby standing at the sofa, holding the cushion edge, with a parent’s hand close by and a cleared round-edged coffee table' } };
   function hero(key, eyebrow, h1, lead, pinsOverride) {
     const ph = SF().SF_PHOTO[key], sf = SF();
@@ -106,15 +107,16 @@
   // Each stage tells one story (Dec 18, with Yarden's outside review):
   // First setup: you don't need to babyproof the whole house yet. Rolling: he won't stay where you put him.
   // Crawling: seeing your home through his eyes. Pulling up: the same rooms, a new height.
+  const Y = y => +(y * 0.8889 + 5.56).toFixed(1), ST = k => `openPage('chg:Safety:d:step:${k}')`, RM = k => `openPage('chg:Safety:d:room:${k}')`;
   const BODY = {
-    setup: () => hero('setup', 'First setup · From birth', 'Ready to bring {o} home?', 'No need to babyproof the whole house yet. A few little spots are all {s} {need|needs}.', [])
+    setup: () => hero('setup', 'First setup · From birth', 'Ready to bring {o} home?', 'No need to babyproof the whole house yet. A few little spots are all {s} {need|needs}.', [['Bare crib', 15, Y(84), 'r', ST('sleep')], ['Cordless shade', 88, Y(10), 'l', ST('cribspot')], ['Supplies in reach', 10, Y(18), 'r', ST('changing')]])
       + storyC('First, the ride home.', '{P} very first car ride. A snug, rear-facing seat gets {o} home.', A.car(), ['seat'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Asleep when you get home?', 'Move {o} to {p} crib as soon as you can. Car seats are for the car.')
       + story('Then, somewhere to sleep.', '{P} bed might look a little bare. That’s exactly how you want it.',
         pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'But too much inside', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat and empty', 'ok']]), ['sleep', 'cribspot'])
       + storyC('You’ll change a lot of diapers.', 'Even newborns wiggle. Keep a hand on {o} whenever {s’s} up high.', A.mat(), ['changing', 'gear'])
       + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Still in nesting mode?', 'Furniture straps and cordless blinds are easier to sort before {s} {move|moves}.', ['Start babyproofing early', "openPage('safety-stage:rolling')"]),
-    reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [])
+    reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [['Firm, flat mat', 82, Y(64), 'l', ST('small')], ['Clear floor', 64, Y(80), 'l', ST('small')]])
       + story('Time to free those little arms.', 'As soon as {s} {start|starts} trying to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Turn {o} onto {p} back if you notice. Once {s} {roll|rolls} both ways, {s} can stay put.')
@@ -123,11 +125,11 @@
     rolling: () => {
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
       return hero('rolling', 'Crawling · Often 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'It looks different down here.', 'Get down to {p} level, and you’ll start to see what {s} {see|sees}.',
-        [['Open stairs', 63, 11, 'l', go('stairs')], ['Low cabinets', 8, 24, 'r', go('kitchen')], ['Outlet', 23, 41, 'l', go('living')]])
+        [['Gate at the stairs', 57, Y(14), 'r', go('stairs')], ['Cabinet latch', 11, Y(22), 'r', go('kitchen')], ['Outlet cover', 93, Y(45), 'l', go('living')]])
         + roomTiles('crawl', 'Not sure where to begin?', 'Start with the stairs, furniture that could tip over and anything dangerous within reach.')
         + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even a little water counts.', 'Buckets and toilets count, too. Stay within arm’s reach near any water.');
     },
-    pulling: () => hero('pulling', 'Pulling up · Often 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Look who’s getting taller.', 'The sofa is a handrail now, and the coffee table is a lookout.', [])
+    pulling: () => hero('pulling', 'Pulling up · Often 9 months+', said('pullUp') ? 'Now {s’s} pulling up.' : 'Look who’s getting taller.', 'The sofa is a handrail now, and the coffee table is a lookout.', [['Wall strap', 95, Y(22), 'l', RM('living')], ['Clear tabletop', 95, Y(44), 'l', RM('kitchen')]])
       + story('Time to lower {p} little bed.', 'Before {s} {start|starts} pulling up, move the mattress all the way down.',
         pair([[PH('crib-step1'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('crib-lowest'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
       + storyC('Remember that tour of your home?', 'Look a little higher. Hot drinks, cords and tablecloths are in reach now.', A.eyes(), ['windows', 'kitchen'],
