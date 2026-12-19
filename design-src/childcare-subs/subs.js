@@ -166,11 +166,12 @@
         + done('Save to your shortlist', d('cand-sitter-new'))] }
   };
   window.ccsCopy = async b => { const t = b.parentElement.querySelector('.say p').innerText, s = b.querySelector('span'); try { await navigator.clipboard.writeText(t); s.textContent = 'Copied'; } catch (e) { s.textContent = 'Press and hold the message to copy it'; } };
-  const family = () => hero('FAMILY CARE', 'How do you say it without making it awkward?', 'You can be grateful and still want things done a certain way.', 'chat')
-    + card('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', say('“Can we try putting {o} down together? It helps me know we’re doing it the same way.”'))
-    + card('And what if they do things differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', answers([['crib', 'They want to add a blanket.', '“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'], ['bottle', 'They want {o} to finish {p} bottle.', '“When {s} {turn|turns} away, let’s give {o} a break and follow {p} cues.”']]))
-    + card('Some things need to stay the same.', '', photo('sleep-sack', '50% 50%', 'A baby asleep on their back in a sleep sack, in an empty crib', [['Sleep sack, empty crib', 4, 6]]) + `<ul class="elist"><li>On {p} back, for every sleep</li><li>Rear-facing in the car, buckled in snugly</li><li>A safe break when the crying gets to them. Never shake.</li><li>Infant CPR</li></ul>`)
-    + gtk('phone', 'Keep checking in.', 'A quick chat after a nap may be all you need. If it’s about safety, pause time alone with {o} until you agree.')
+  // Yarden's copy (Dec 19), word for word.
+  const family = () => hero('FAMILY CARE', 'Family helping with childcare? Let’s make it work.', 'They already love {o}. Now it’s about finding a routine that works for everyone.', 'heart')
+    + plain('Start with the everyday stuff.', 'Agree on days, hours, meals and naps. And make sure they’re comfortable with the arrangement, too.', 'cal')
+    + plain('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', 'sun')
+    + card('And what if they do things differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', photo('sleep-sack', '50% 50%', 'A baby asleep on their back in a sleep sack, in an empty crib', [['Sleep sack, empty crib', 4, 6]]) + say('“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'))
+    + gtk('phone', 'Keep checking in.', 'A quick chat after a nap may be all you need. Agree on money and breaks before day one, so neither of you has to guess.')
     + next('Next · {p} care card', 'Put the important bits in one place.', 'So neither of you has to remember everything.', d('card'));
 
   /* ---------- the shortlist form: same fields, checklist and Save as before (childcare.js) ---------- */
