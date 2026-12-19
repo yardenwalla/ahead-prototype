@@ -20,7 +20,7 @@
     const they = pr.s === 'they', cap = s => s.charAt(0).toUpperCase() + s.slice(1);
     const ss = () => (they ? 'they’re' : pr.s + '’s');
     const nm = typeof name === 'function' ? name() : 'your baby';
-    return String(html).replace(/\{(s|S)’s\} been/g, (_, c) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' been').replace(/\{s’s\}/g, ss()).replace(/\{S’s\}/g, cap(ss()))
+    return String(html).replace(/\{([a-z]+)\|([a-z]+)\}/g, (_, a, b) => (they ? a : b)).replace(/\{(s|S)’s\} been/g, (_, c) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' been').replace(/\{s’s\}/g, ss()).replace(/\{S’s\}/g, cap(ss()))
       .replace(/\{(s|o|p|r)\}/g, (_, k) => pr[k]).replace(/\{S\}/g, cap(pr.s)).replace(/\{P\}/g, cap(pr.p))
       .replace(/Maya/g, esc(nm))
       // The example share family's baby is "Mia"; never give it this baby's own name.

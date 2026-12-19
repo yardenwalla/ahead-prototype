@@ -127,3 +127,9 @@
 /* links are at least 40px tall to tap */
 #main .ccs .link{min-height:40px;padding-top:9px;padding-bottom:0;margin-bottom:-4px}
 #main .ccs .feature .link{min-height:36px;margin-top:4px;margin-bottom:-8px;padding-top:0}
+/* the day-one countdown is numbered */
+#main .ccs .ccs-when.num{counter-reset:w}
+#main .ccs .ccs-when.num li{counter-increment:w;padding-left:38px;min-height:26px}
+#main .ccs .ccs-when.num li:before{content:counter(w);left:0;top:-1px;width:26px;height:26px;border:0;background:#f6ebc4;color:#6b561c;font:750 13.5px/26px Inter,sans-serif;text-align:center}
+#main .ccs .ccs-when.num li:last-child:before{background:#6b561c;color:#fff}
+#main .ccs .ccs-when.num li:after{left:12px;top:28px;bottom:1px}
