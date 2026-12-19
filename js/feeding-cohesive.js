@@ -438,7 +438,7 @@ ${rows([['drop','Slowing down partway through?','Switch back to stimulation mode
 const step5=sec(`<h2>${num(5)}So, when can you stop?</h2>
 <div class="stopt"><span class="sq">${I.clock}</span><div><small>Most sessions take</small><strong>15–20 min</strong></div></div>
 <p class="sooner">You might be done sooner if…</p>
-<div class="soon2"><div><span class="sq t0">${I.drop}</span><b>Milk has slowed to a few drops</b></div><div><span class="sq t1">${I.heart}</span><b>Your breasts feel softer</b></div><div><span class="sq t2">${I.up}</span><b>You’re making extra milk</b></div></div>
+<div class="soon2"><div><span class="sq t0">${I.drop}</span><b>Milk has slowed to a few drops</b></div><div><span class="sq t1">${I.heart}</span><b>Your breasts feel softer</b></div><div><span class="sq t2">${I.up}</span><b>You often make more than {s} {need|needs}</b></div></div>
 <p class="tip">Turn off the pump before gently taking the flanges off.</p>`);
 
 const gtk=card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Not much in the bottle?',p:ep?'Some sessions are smaller, especially early on. A pump can’t measure your supply.':'Even drops count in the first days, and less is normal if you just nursed. A pump can’t measure your supply.',flinks:[['How much should I be pumping?','amount']]});
