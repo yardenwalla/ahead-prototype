@@ -53,7 +53,7 @@ const gas=()=>page(
  +sec(`<h2>Let’s start while he’s eating.</h2>${rows([['air','Help him swallow less air.','Check his latch or bottle nipple flow.'],['pause','Give him a little breather.','Getting fussy? Pause for a burp.']])}${lnk('Check how he’s feeding','latch')}`)
  +sec(`<h2>Finished eating? Stay for a cuddle.</h2><div class="wide"><img src="${F}gas-hero.jpg" alt="" style="object-position:50% 40%"></div><p class="lead2">A little upright time while he’s awake may help with reflux.</p>${rows([['moon','And when it’s time to sleep?','Flat on his back, even with reflux. No wedges or inclined sleepers.']])}`)
  +sec(`<h2>Still a little gassy?</h2><p class="lead">Try these between feeds.</p>${strip([[F+'gas-bicycle.jpg','Bicycle legs'],[N+'gas-rub.jpg','Gentle tummy rubs']],'two')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Worth trying gas drops or probiotics?',p:'Gas drops and gripe water are popular, but there’s little proof they help. If he’s breastfed and has colic, ask his pediatrician about a probiotic that may help ease the crying.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Worth trying gas drops or probiotics?',p:'There’s little proof gas drops or gripe water help. For colic in breastfed babies, ask his pediatrician about a probiotic.'})
  +sec(`<h2>When to get help</h2><p class="urgent2"><span>Often in pain, refusing milk or not gaining well? Call his pediatrician.</span><span>Forceful or green vomit, or a fever of 100.4°F or higher under 3 months? Get urgent medical care.</span></p>`));
 
 const challenges=()=>nurse()?page(
