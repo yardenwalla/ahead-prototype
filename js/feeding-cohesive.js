@@ -238,6 +238,7 @@ const I={
   diaper:`<svg ${S}><path d="M4 7h16v3a8 8 0 0 1-16 0Z" fill="#fbeedd"/><path d="M4 10c3 0 4 2 4 5M20 10c-3 0-4 2-4 5"/></svg>`,
   cup:`<svg ${S}><path d="M6 6h11l-1.2 12a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z" fill="#f6e2ea"/><path d="M17 9h1.5a2 2 0 0 1 0 4H16.6"/></svg>`,
   sofa:`<svg ${S}><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" fill="#fbeedd"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3Z" fill="#fbeedd"/><path d="M5 17v2M19 17v2"/></svg>`,
+  phones:`<svg ${S}><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.5" height="7" rx="1.8" fill="#ece6f5"/><rect x="16.5" y="13" width="4.5" height="7" rx="1.8" fill="#ece6f5"/></svg>`,
   tv:`<svg ${S}><rect x="3" y="5" width="18" height="12" rx="2.5" fill="#ece6f5"/><path d="M10.5 9v4l3.5-2Z" fill="#883b5e"/><path d="M9 20h6"/></svg>`,
   scale:`<svg ${S}><rect x="4" y="9" width="16" height="10" rx="3" fill="#ece6f5"/><path d="M9 9a3 3 0 0 1 6 0M12 12v2"/></svg>`,
   spot:`<svg ${S}><path d="M12 20s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z" fill="#f6e2ea"/><circle cx="12" cy="10" r="2"/></svg>`,
@@ -265,8 +266,8 @@ const dayn=()=>page(
   'An example, not a schedule.')
  +sec(`<h2>So, when’s {p} next feed?</h2><p class="lead">Count from the start of the last feed, not the end.</p>${timeline(['9 am','Starts nursing'],'~2 hours',['11 am','Next feed, maybe'])}`)
  +sec(`<h2>But {s} might not wait that long.</h2><p class="lead">Follow {p} hunger cues, even if {s} only just ate.</p>${rows([['redo','Hungry again already?','Some feeds come in little clusters.'],['moon','Fell asleep, then wants more?','{S} might not have finished {p} feed.'],['up','Hungrier than usual?','Growth spurts can mean extra-hungry days.']])}`)
+ +sec(`<h2>In the meantime, get comfy.</h2><p class="lead">You might be here a while.</p>${tiles3([['cup','Snacks & water',''],['sofa','A comfy spot',''],['phones','An audiobook','']])}<p class="tip">Tender at first is common, but feeds shouldn’t make you wince.</p>${lnk('Make nursing more comfortable','hurts')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'It won’t always take this long.',p:'As {s} {get|gets} better at nursing, feeds often get shorter.'})
- +sec(`<h2>In the meantime, get comfy.</h2><p class="lead">You might be here a while.</p>${tiles3([['cup','Snacks & water',''],['sofa','A comfy spot',''],['tv','A show queued up','']])}<p class="tip">Tender at first is common, but feeds shouldn’t make you wince.</p>${lnk('Make nursing more comfortable','hurts')}`)
  +sec(`<h2>Can we actually leave the house?</h2><div class="side"><img src="assets/outings/town.jpg" alt="" style="object-position:45% 50%"><p>Yes! Head out after a feed. If {s} {get|gets} hungry, nurse {o} wherever you go.</p></div>`)
  +`<div class="callout">${I.heart}<div><b>You don’t have to do it all.</b><span>You might be in charge of the milk, but someone else can take the diapers, burps and dinner.</span></div></div>`);
 
