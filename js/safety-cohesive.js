@@ -422,6 +422,7 @@
     return `<div class="cribs" role="img" aria-label="${esc(F('Three crib mattress heights: newborn, before sitting and before standing. Lower it to the ' + lv[now][1].toLowerCase() + ' setting now.'))}">${lv.map(([y, t], i) => `<div class="cribt${i === now ? ' on' : ''}"><div class="cbox">${crib(y)}</div><b>${esc(F(t))}</b>${i === now ? `<small>${F('✓ Time to lower')}</small>` : ''}</div>`).join('')}</div>`;
   };
   const NHTSA = ['Find a certified car-seat check', "window.open('https://www.nhtsa.gov/campaign/right-seat','_blank')"];
+  const mine = () => ({ he: 'his', she: 'hers' })[(typeof babyPronouns === 'function' ? babyPronouns() : {}).s] || 'theirs';
   const STEP_STORY = {
     seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true, cards: () =>
       story('First, get the seat snug.', 'Use the seat belt or lower anchors as directed by your manuals, and check the recline indicator.',
@@ -440,7 +441,7 @@
         PP('cribspot-before', 'A crib right beside a window with a corded blind', 'Corded blind', 'Right by the crib', 'cribspot-after', 'The crib moved away from the window, which has a cordless shade', 'Cordless shade', 'Crib moved away'), null)
       + story('And that baby monitor?', 'Soon {s} might be able to pull its cord into {p} crib. Keep both the monitor and cord at least 3 feet away.', cribDiagram(), null), next: 'changing' },
     changing: { stage: 'First setup', h1: 'Even newborns wiggle.', lead: 'A little setup makes diaper changes easier and safer.', na: true, cards: () =>
-      story('Get everything ready first.', 'Keep diapers, wipes and clothes within your reach, not {p}.',
+      story('Get everything ready first.', 'Keep diapers, wipes and clothes within your reach, not ' + mine() + '.',
         PP('changing-before', 'A changing table with a bare pad and nothing within reach', 'Nothing nearby', 'You’ll have to step away', 'changing-after', 'The same table with a strapped pad and a caddy of diapers and wipes beside it', 'All within reach', 'One hand stays on'), null)
       + story('One hand stays with {o}.', 'A wiggle can tip {o} off, even strapped in. Forgot something? Bring {o} along.', '', null), next: 'gear' },
     gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'A swing or bouncer is handy while {s’s} awake and you’re nearby.', na: true, cards: () =>
@@ -485,12 +486,13 @@
   };
   function stepStory(id) {
     const st = STEP_STORY[id], S = window.__sf, v = S.status(id), stepI = (S.STEP[id] || {}).i;
-    let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><div class="oa"><p>${F(st.lead)}</p><span class="hart">${icon(stepI)}</span></div></section>`;
-    b += st.cards();
+    // Dec 19 design pass (words unchanged): header on the page like Feeding and Health subpages, the first card is the tinted top card holding the page's main visual.
+    let b = `<header class="shead"><div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p class="sl">${F(st.lead)}</p></header>`;
+    b += st.cards().replace('<section class="card">', '<section class="card topv">');
     b += v === 'done' ? `<p class="roomdone">${F('✓ Done')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : v === 'na' ? `<p class="roomdone">${F(st.naLabel || 'Doesn’t apply to us')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : `<button class="donebtn" onclick="sfSet('${id}','done')">${F('Mark as done')}</button>` + (st.na ? `<button class="naquiet" onclick="sfSet('${id}','na')">${F(st.naLabel || 'Doesn’t apply to us')}</button>` : '');
-    b += helpRow();
+    b += helpRow().replace('card slim', 'card slim helpline');
     return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" data-sfx-step="${id}" data-sf-step="${id}" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
   }
   const baseRoute = window.changesRoute;

@@ -191,3 +191,18 @@
 #main .sfx .cribt b{display:block;margin-top:8px;font:500 13px Inter,sans-serif;color:#6b5f48;white-space:nowrap}
 #main .sfx .cribt.on b{font-weight:700;color:#4a3d24}
 #main .sfx .cribt small{display:block;margin-top:2px;font:500 12.5px Inter,sans-serif;color:#4f7a4a;white-space:nowrap}
+/* Dec 19 design pass on step pages: same skeleton as Feeding and Health subpages, words unchanged */
+#main .sfx .shead{padding:6px 6px 16px}
+#main .sfx .shead .eyebrow{margin-bottom:6px}
+#main .sfx .shead h1{font:800 22px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;color:var(--ink);margin:0}
+#main .sfx .shead p.sl{font-size:15px;max-width:315px;line-height:1.45;color:var(--muted);margin:6px 0 0}
+#main .sfx .card.topv{background:var(--sand);box-shadow:none}
+#main .sfx .card.topv p{color:#4a3f2c}
+#main .sfx .card.topv .pair figure{background:#fff;border-radius:16px;padding:6px 6px 10px;margin:0}
+#main .sfx .card.topv .photo,#main .sfx .card.topv .diagram,#main .sfx .card.topv .cribs,#main .sfx .card.topv .bignum{background:#fff;border-radius:16px}
+#main .sfx .card.topv .photo{padding:6px}
+#main .sfx .card.topv .photo img{border-radius:12px}
+#main .sfx .card.topv .cribs{padding:10px}
+#main .sfx .card.topv .cribt:not(.on) .cbox{background:#fbf6ec}
+#main .sfx .card.topv p.after{border-top-color:rgba(121,91,44,.18)}
+#main .sfx .card.helpline{background:#fff;border:1px solid #f0d2c4;box-shadow:none}
