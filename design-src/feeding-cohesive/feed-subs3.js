@@ -55,7 +55,7 @@ const allergy=()=>page(
    ${tiles3([['heart','Breast milk','Tiny amounts can pass into your milk.'],['bottle','Formula','It’s in most standard formulas.']]).replace('class="itiles"','class="itiles two"')}`)
  +sec(`<h2>Before you change his milk…</h2><p class="lead">Talk to his pediatrician first. Until then, keep feeding him as usual.</p>
    ${rows([['cam','Snap a diaper photo','Especially if you see blood or mucus.'],['call','Share what you’ve noticed','His feeds, skin, diapers and growth.']])}${tip('<b>Sudden reaction after a feed?</b> Get medical advice before offering it again.')}`)
- +sec(`<h2>And if it is a milk allergy?</h2>${tiles3([['heart','Keep nursing','His doctor may suggest cutting out dairy for a while.'],['bottle','Switch formula','His doctor may recommend a formula with broken-down milk proteins or an amino acid-based formula.']]).replace('class="itiles"','class="itiles two"')}`)
+ +sec(`<h2>And if it is a milk allergy?</h2>${rows([['heart','You can usually keep nursing.','His doctor may suggest cutting out dairy for a while.'],['bottle','There’s formula for this, too.','His doctor may recommend one with broken-down milk proteins or an amino acid-based formula.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'It may not be forever.',p:'Many babies outgrow it. His doctor will tell you when to try dairy again.'})
  +help('Blood in his poop or ongoing feeding problems? Call his pediatrician.','Trouble breathing or sudden swelling? Call 911.'));
 
