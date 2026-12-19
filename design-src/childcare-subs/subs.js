@@ -146,7 +146,7 @@
         + card('Listen to how they’d handle a hard moment.', '', answers([['bottle', '{S} {push|pushes} {p} bottle away.', '“I’d pause and try again when {s} {show|shows} hunger cues.” Not forcing {o} to finish.'], ['moon', '{S} won’t nap.', '“I’d check {p} needs and settle {o} on {p} back in {p} empty crib.” Not a swing or couch.'], ['heart', '{S} {keep|keeps} crying.', '“I’d put {o} somewhere safe if I needed a moment.” Never shaking.']]))
         + gtk('sun', 'Try a paid morning together.', 'A regular feed or nap can tell you more than an interview.')
         + next('Next · the checks', 'You’ve found someone you like.', 'A few checks before you make it official.', `ccsStep('nanny',2)`),
-      () => hero('NANNY', 'You’ve found someone you like.', 'Now for the less exciting part.', 'doc') + '@@SEG@@'
+      () => hero('NANNY', 'You’ve found someone you like.', 'Now make sure you can feel good about leaving {o} with them.', 'doc') + '@@SEG@@'
         + card('Before you make it official…', 'You’ve met, you’ve talked, and things feel promising. Now check what you couldn’t see during your visit.', rows([['chats', 'Previous families', 'Ask about reliability, safety and how they handled hard days.'], ['shield', 'Background and training', 'Ask before you run a background check, and see their infant CPR card.'], ['pencil', 'Written agreement', 'Duties, hours, pay, overtime, time off and notice.'], ['coin', 'Payroll', 'You’re usually their employer, so taxes are part of it.']]) + link('What a nanny really costs', d('pay')))
         + up('cal', 'Even {p} favorite person needs a day off.', 'Sick days and vacations come around. Know who you’d call.', link('Make a backup plan', d('backup')))
         + done('Save to your shortlist', d('cand-nanny-new')) + FIRSTDAY()] },
@@ -168,7 +168,7 @@
   const family = () => hero('FAMILY CARE', 'Family helping with childcare? Let’s make it work.', 'They already love {o}. Now it’s about finding a routine that works for everyone.', 'heart')
     + plain('Start with the everyday stuff.', 'Agree on days, hours, meals and naps. And make sure they’re comfortable with the arrangement, too.', 'cal')
     + plain('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', 'sun')
-    + card('And what if they do things differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', photo('sleep-sack', '50% 50%', 'A baby asleep on their back in a sleep sack, in an empty crib', [['Sleep sack, empty crib', 4, 6]]) + say('“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'))
+    + card('And what if they do things differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', answers([['crib', 'They want to add a blanket.', '“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'], ['bottle', 'They want {o} to finish {p} bottle.', '“When {s} {turn|turns} away, let’s give {o} a break and follow {p} cues.”']]))
     + gtk('phone', 'Keep checking in.', 'A quick chat after a nap may be all you need. Agree on money and breaks before day one, so neither of you has to guess.')
     + next('Next · {p} care card', 'Put the important bits in one place.', 'So neither of you has to remember everything.', d('card'));
 
@@ -199,7 +199,7 @@
       + (just ? note(`You chose ${who}. Here’s how to get ready.`) : '')
       + card('You can spread it out.', '', when(steps))
       + (nan ? plain('What will your nanny need?', 'Milk, diapers and spare clothes, set out where they can find them.', 'bag', link('What to set out', d('pack')))
-        : plain('Before you pack, check what they provide.', 'Bottles, milk storage, diapers, bedding. And which forms they need, like who can pick {o} up.', 'bag', link('What to pack or set out', d('pack'))))
+        : plain('Before you pack, check what they provide.', 'Ask about bottles, milk storage, diapers and bedding. And which forms they need, like who can pick {o} up.', 'bag', link('What to pack or set out', d('pack'))))
       + plain('And don’t forget {p} little ways.', 'Share when {s} usually {eat|eats}, how you spot a sleepy baby and what helps {o} settle.', 'card', link('Make {p} care card', d('card')))
       + plain('And if day one wobbles…', '{S} might refuse a bottle or cry at drop-off. Ask for an update once {s’ve} had time to settle.', 'heart')
       + up('car', 'Who could pick {o} up if you can’t?', 'Confirm who can collect {o} and who can step in if care falls through.', link('Make a backup plan', d('backup')))
