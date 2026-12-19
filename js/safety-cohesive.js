@@ -421,20 +421,19 @@
     const crib = y => `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="${INK}" stroke-linecap="round" fill="none"><path d="M14 10v104M106 10v104M14 18h92M14 92h92" stroke-width="3.2"/>${[30, 44, 58, 72, 86].map(x => `<path d="M${x} 18v74" stroke-width="2.2" opacity=".55"/>`).join('')}</g><rect x="18" y="${y - 5}" width="84" height="10" rx="4" fill="${INK}"/></svg>`;
     return `<div class="cribs" role="img" aria-label="${esc(F('Three crib mattress heights: newborn, before sitting and before standing. Lower it to the ' + lv[now][1].toLowerCase() + ' setting now.'))}">${lv.map(([y, t], i) => `<div class="cribt${i === now ? ' on' : ''}"><div class="cbox">${crib(y)}</div><b>${esc(F(t))}</b>${i === now ? `<small>${F('✓ Time to lower')}</small>` : ''}</div>`).join('')}</div>`;
   };
+  // Feeding-style building blocks (Dec 19 cohesion trial): numbered steps and icon rows.
+  const nsteps = list => `<ol class="nsteps">${list.map(([t, sub], i) => `<li><span class="n">${i + 1}</span><div><b>${F(t)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</div></li>`).join('')}</ol>`;
+  const irows = list => `<div class="irows">${list.map(([ic, t, sub]) => `<div class="ir"><span class="ic">${icon(ic)}</span><div><b>${F(t)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</div></div>`).join('')}</div>`;
   const NHTSA = ['Find a certified car-seat check', "window.open('https://www.nhtsa.gov/campaign/right-seat','_blank')"];
   const STEP_STORY = {
-    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true, cards: () =>
-      story('First, get the seat snug.', 'Use the seat belt or lower anchors as directed by your manuals, and check the recline indicator.',
-        `<div class="bignum"><span class="ic">${icon('car')}</span><div><strong>${F('Under 1 inch')}</strong><small>${F('At the belt path, in any direction.')}</small></div></div>`, null)
-      + story('Now buckle {o} in.', 'A snug harness keeps {o} securely in {p} seat during a crash.',
-        photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]), null,
-        after('Pinch the strap at {p} shoulder. If you can grab a fold, tighten it.'))
-      + story('What about when it’s cold?', 'A puffy coat can flatten in a crash, leaving the straps too loose. Buckle {o} in without it, then tuck a blanket over the straps.', '', null, link('Find a certified car seat technician', NHTSA[1])), next: 'sleep' },
-    sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it.', cards: () =>
-      story('Just two things inside.', 'The mattress made for {p} crib and a fitted sheet. Anything soft can block {p} breathing.',
-        PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'), null)
-      + story('But won’t {s} get cold?', 'A well-fitting, unweighted sleep sack or swaddle keeps {o} warm without a loose blanket.', '', null)
-      + story('On {p} back, every sleep.', 'It’s the safest way to lower the risk of SIDS. Skip loungers and inclined sleepers.', '', null), next: 'cribspot' },
+    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true,
+      heroVis: () => photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]), cards: () =>
+      story('First, get the seat snug.', '', nsteps([['Use the belt or the lower anchors', 'Just one, the way both manuals say.'], ['Check the recline indicator', 'It shows when the seat is at the right angle.'], ['Give it a tug at the belt path', 'It should move less than 1 inch any way.']]), null)
+      + story('Then buckle {o} in.', 'A snug harness keeps {o} in place in a crash.', irows([['carseat', 'Straps at or below {p} shoulders', 'Clip at armpit level, not on {p} tummy.'], ['hand', 'Do the pinch test', 'If you can grab a fold at {p} shoulder, tighten it.'], ['snow', 'Skip the puffy coat', 'It flattens in a crash. Tuck a blanket over the straps.']]), null, link('Find a certified car seat technician', NHTSA[1])), next: 'sleep' },
+    sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it.',
+      heroVis: () => PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'), cards: () =>
+      story('Just two things inside.', '', irows([['crib', 'A firm, flat mattress', 'Made for {p} crib, with a fitted sheet and no gaps.'], ['sack', 'A sleep sack or swaddle', 'Keeps {o} warm without a loose blanket.'], ['back', 'On {p} back, every sleep', 'It’s the safest position and lowers the risk of SIDS.']]), null)
+      + feature('peach', A.crib(), 'A LITTLE HEADS UP', 'Skip anything soft.', 'Pillows, bumpers, toys and loungers can block {p} breathing.'), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: 'Little hands find cords early, and cords can wrap around a neck.', na: true, cards: () =>
       story('Start with the window.', 'Keep {p} crib away from windows and choose cordless shades. Tying cords up isn’t enough.',
         PP('cribspot-before', 'A crib right beside a window with a corded blind', 'Corded blind', 'Right by the crib', 'cribspot-after', 'The crib moved away from the window, which has a cordless shade', 'Cordless shade', 'Crib moved away'), null)
@@ -485,7 +484,8 @@
   };
   function stepStory(id) {
     const st = STEP_STORY[id], S = window.__sf, v = S.status(id), stepI = (S.STEP[id] || {}).i;
-    let b = `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><div class="oa"><p>${F(st.lead)}</p><span class="hart">${icon(stepI)}</span></div></section>`;
+    let b = st.heroVis ? `<section class="hero hasvis">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p>${F(st.lead)}</p><div class="hvis">${st.heroVis()}</div></section>`
+      : `<section class="hero artopen">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><div class="oa"><p>${F(st.lead)}</p><span class="hart">${icon(stepI)}</span></div></section>`;
     b += st.cards();
     b += v === 'done' ? `<p class="roomdone">${F('✓ Done')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : v === 'na' ? `<p class="roomdone">${F(st.naLabel || 'Doesn’t apply to us')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
