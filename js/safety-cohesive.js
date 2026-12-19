@@ -321,7 +321,7 @@
   /* ---------- Room pages (Dec 18, from Yarden's subpages mock): a short story per room, then one "done" for the room ---------- */
   const ROOM_STORY = {
     living: { h1: 'Try sitting on the floor.', lead: 'You’ll spot things you’ve walked past a hundred times.', cards: () =>
-      story('Well, look what we found.', 'Coins and batteries love it under the sofa. Anything that small ends up in {p} mouth.',
+      story('Well, look what we found.', 'Coins and batteries end up under the sofa. Anything that small goes into {p} mouth.',
         photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]), ['small'])
       + storyC('Right at {p} eye level.', 'Cover the outlets {s} could reach, and tuck cords behind furniture.', icon('plug'), ['outlets'])
       + storyC('And when {s} {start|starts} reaching up?', '{S’ll} pull up on anything. Strap furniture and TVs to the wall.', icon('dresser'), ['anchor'])
@@ -329,13 +329,13 @@
       next: ['Next · Stairs & doorways', 'And when {s} {leave|leaves} the rug?', 'Probably straight for the stairs.', 'stairs'] },
     stairs: { h1: 'Not every room is for {o}.', lead: 'A few gates and closed doors save a lot of babyproofing.', cards: () =>
       story('Especially the stairs.', 'Put a gate at the top and the bottom. The top one screws into the wall.',
-        pair([[PH('gates-ok'), 'A gate screwed into the wall at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gates-no'), 'A pressure gate wedged between walls', 'Pressure gate', 'Bottom only', 'no']], true), ['gates'])
+        pair([[PH('gate-screwed'), 'A wooden gate screwed into the wall and banister at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gate-pressure'), 'A white pressure gate held between the walls at the bottom of the stairs', 'Pressure gate', 'Bottom only', 'no']], true), ['gates'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'It only works when it’s shut.', 'Visitors and older kids forget. A little reminder goes a long way.')
       + storyC('And the rooms {s} can skip?', 'Keep the laundry and garage shut, with a knob cover.', icon('lock'), null)
       + storyC('It’s not just the stairs.', 'Check gaps in railings and landings, too. Babies squeeze through surprisingly small spaces.', A.eyes(), null),
       next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
     kitchen: { h1: 'Who needs toys?', lead: 'Things to open, things to bang together. {S’s} going to love the kitchen.', cards: () =>
-      storyC('Why not a drawer of {p} own?', 'Plastic bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
+      storyC('A drawer of {p} own.', 'Plastic bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
       + story('As for the other cupboards…', 'Cleaners and pods go up high. Latch anything with knives, foil or plastic bags.',
         pair([[PH('storage-before'), 'A low wooden cabinet with plain doors', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after'), 'The same cabinet with a child latch across the doors', 'Latched', 'Stays shut', 'ok']], true), ['storage'])
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and cook on the back burners with handles turned in.', A.cup(), null)
