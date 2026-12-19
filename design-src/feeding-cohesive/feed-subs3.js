@@ -54,7 +54,7 @@ const allergy=()=>page(
  +sec(`<h2>How does cow’s milk get into his milk?</h2>
    ${tiles3([['heart','Breast milk','Tiny amounts can pass into your milk.'],['bottle','Formula','It’s in most standard formulas.']]).replace('class="itiles"','class="itiles two"')}`)
  +sec(`<h2>Before you change his milk…</h2>${side(N+'tu-nurse.jpg','Talk to his pediatrician before cutting out dairy or switching formulas.')}
-   ${rows([['cam','Snap a diaper photo','Especially if you see blood or mucus.'],['call','Share what you’ve noticed','His feeds, skin, diapers and growth.']]])}${tip('Until you have a plan with his pediatrician, keep feeding him as usual unless he’s having an immediate allergic reaction.')}`)
+   ${rows([['cam','Snap a diaper photo','Especially if you see blood or mucus.'],['call','Share what you’ve noticed','His feeds, skin, diapers and growth.']])}${tip('Until you have a plan with his pediatrician, keep feeding him as usual unless he’s having an immediate allergic reaction.')}`)
  +sec(`<h2>And if it is a milk allergy?</h2>${tiles3([['heart','Keep nursing','Cut dairy for a while.'],['bottle','Switch formula','To a special one.']]).replace('class="itiles"','class="itiles two"')}
    ${tip('His doctor will guide you, whether that’s a break from dairy or a formula with broken-down milk proteins.')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'It may not be forever.',p:'Many babies outgrow it. His doctor will tell you when to try dairy again.'})
