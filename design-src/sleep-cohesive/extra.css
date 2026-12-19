@@ -163,3 +163,5 @@
 #main .slx.sls .urg p b{color:#8a3a27}
 #main .slx.sls .hero .heroimage{aspect-ratio:3/2}
 #main .slx.sls .hero .viz .tiles{margin-top:0}
+#main .slx.sls .bedph .hs.active{background:#3d5a86;color:#fff;border-color:#3d5a86}
+#main .slx.sls .bedph .hs.active:after{color:#cbd7ec}
