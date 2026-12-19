@@ -103,3 +103,9 @@
 #main .fdx.fw .pflow{display:block;width:100%;height:auto;margin:12px 0 4px}
 #main .fdx.fw .callout .link{color:#883b5e;font-weight:650;margin-top:8px}
 #main .fdx.fw .dur.d0{border-top:0;padding-top:0;margin-top:8px}
+#main .fdx.fw .stopt{display:flex;align-items:center;gap:14px;background:#fdeef2;border-radius:14px;padding:14px 16px;margin-top:12px}
+#main .fdx.fw .stopt .sq{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+#main .fdx.fw .stopt .sq svg{width:24px;height:24px}
+#main .fdx.fw .stopt small{display:block;font:500 13px/1.2 Inter,sans-serif;color:#6b5a60}
+#main .fdx.fw .stopt strong{display:block;font:750 28px/1.1 Inter,sans-serif;color:#883b5e;letter-spacing:-.5px}
+#main .fdx.fw .sooner{margin:16px 0 2px;font:650 15px/1.3 Inter,sans-serif;color:#2b2226}
