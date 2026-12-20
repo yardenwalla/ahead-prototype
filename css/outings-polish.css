@@ -62,7 +62,7 @@
 #main .oa3 .oa3-head-ic{flex:none;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#f9c9ad 0,#fde3d3 68%);display:grid;place-items:center;box-shadow:none;border:0}
 #main .oa3 .oa3-head-ic svg{width:42px;height:42px}
 /* section titles sit inside their white card, like every other card title (top-level titles only) */
-#main .oa3.oa3>.hub-h2{background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 10px;margin:12px 0 0!important;font-size:20px!important;font-weight:800!important;line-height:1.2;letter-spacing:-.2px}
+#main .oa3.oa3>.hub-h2{background:#fff;border:1px solid rgb(227,223,229);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px 10px;margin:12px 0 0!important;font-size:20px!important;font-weight:800!important;line-height:1.2;letter-spacing:-.2px}
 #main .oa3.oa3>.hub-h2+*{margin-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;background:#fff;border-top:0!important;box-shadow:none}
 #main .oa3.oa3>.hub-h2+.oa-psteps,#main .oa3.oa3>.hub-h2+.oa-photo-card{padding:0 12px 12px;border-radius:0 0 20px 20px}
 #main .oa3.oa3>.hub-h2+.oa-photo-card .oa-photo{margin:0}
