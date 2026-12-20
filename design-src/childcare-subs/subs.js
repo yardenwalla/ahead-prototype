@@ -24,7 +24,7 @@
   const link = (t, act) => `<button class="link" onclick="${act}"><span>${t}</span><b>›</b></button>`;
   const ext = (t, url) => `<a class="link" href="${url}" target="_blank" rel="noopener"><span>${t}</span><b>›</b></a>`;
   const card = (h, p, inner, cls, id) => `<section class="card ${cls || ''}"${id ? ` id="${id}"` : ''}><h2>${h}</h2>${p ? `<p>${p}</p>` : ''}${inner || ''}</section>`;
-  const plain = (h, p, n, lnk) => `<section class="card ccs-plain"><div class="ccs-two"><div><h2>${h}</h2><p>${p}</p></div><div class="ccs-corner">${svg(n, 1)}</div></div>${lnk || ''}</section>`;
+  const plain = (h, p, n, lnk, cls = '') => `<section class="card ccs-plain${cls}"><div class="ccs-two"><div><h2>${h}</h2><p>${p}</p></div><div class="ccs-corner">${svg(n, 1)}</div></div>${lnk || ''}</section>`;
   const feat = (kind, n, h, p, lnk) => `<section class="card ${kind} feature"><div class="spot">${svg(n, 1)}</div><div class="copy"><div class="eyebrow">${kind === 'gtk' ? 'GOOD TO KNOW' : 'A LITTLE HEADS UP'}</div><h2>${h}</h2><p>${p}</p>${lnk || ''}</div></section>`;
   const gtk = (...a) => feat('gtk', ...a), up = (...a) => feat('peach', ...a);
   const TINT = ['#f6ebc4', '#f8e1d6', '#e9ecf6'];
@@ -200,7 +200,7 @@
       + card('You can spread it out.', '', when(steps))
       + (nan ? plain('What will your nanny need?', 'Milk, diapers and spare clothes, set out where they can find them.', 'bag', link('What to set out', d('pack')))
         : plain('Before you pack, check what they provide.', 'Ask about bottles, milk storage, diapers and bedding. And which forms they need, like who can pick {o} up.', 'bag', link('What to pack or set out', d('pack'))))
-      + plain('And don’t forget {p} little ways.', 'Share when {s} usually {eat|eats}, how you spot a sleepy baby and what helps {o} settle.', 'card', link('Make {p} care card', d('card')))
+      + plain('And don’t forget {p} little ways.', 'Share when {s} usually {eat|eats}, how you spot a sleepy baby and what helps {o} settle.', 'card', link('Make {p} care card', d('card')), ' cream')
       + plain('And if day one wobbles…', '{S} might refuse a bottle or cry at drop-off. Ask for an update once {s’ve} had time to settle.', 'heart')
       + up('car', 'Who could pick {o} up if you can’t?', 'Confirm who can collect {o} and who can step in if care falls through.', link('Make a backup plan', d('backup')))
       + next('Next · once care starts', 'How’s {s} doing without you?', 'What to look for when you’re not there.', go('s:2'));

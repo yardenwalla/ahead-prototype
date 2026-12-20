@@ -113,8 +113,8 @@ EXPLORE = '<div class="explore">Explore other outings ›</div>'
 DT = ['#fef2ea'] * 6   # one tint, like Childcare
 def dgrid(items): return '<div class="dgrid">' + ''.join(f'<div><span class="tile" style="display:grid;background:{DT[i]}">{ART[a]}</span><b>{t}</b></div>' for i, (a, t) in enumerate(items)) + '</div>'
 def kits(items): return '<div class="kits">' + ''.join(f'<div><span class="ic">{ART[a]}</span><b>{t}</b><small>{d}</small></div>' for a, t, d in items) + '</div>'
-def path(items):  # a little timeline: kicker time, title, line
-    return '<div class="drive">' + ''.join(f'<div class="d"><span class="ic">{ART[a]}</span><span class="t"><i class="k">{k}</i><b>{t}</b><small>{d}</small></span></div>' for a, k, t, d in items) + '</div>'
+def path(items):  # a little timeline: kicker time, title, line. Dec 20 (Yarden): a connecting line, not icons, "so it feels like a timeline"
+    return '<ol class="oa-when">' + ''.join(f'<li><i class="k">{k}</i><b>{t}</b><small>{d}</small></li>' for a, k, t, d in items) + '</ol>'
 def scene(inner, labs): return '<div class="scene">' + inner + ''.join(f'<span class="lab" style="left:{x}%;top:{y}%">{t}</span>' for t, x, y in labs) + '</div>'
 CAFE = ('<svg class="big" viewBox="0 0 340 178" fill="none" stroke="#8a4a2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
         '<circle cx="250" cy="70" r="60" fill="#fde3d3" stroke="none" opacity=".7"/><circle cx="90" cy="120" r="44" fill="#fbe6da" stroke="none"/>'
@@ -139,7 +139,8 @@ P['main'] = (head()
  + opening(ag((0, 2, 'FIRST OUTINGS'), (2, 6, 'GETTING OUT MORE'), (6, 99, 'ON THE GO')), 'Ready to get out of the house?', 'Even a quick coffee can feel like a little expedition at first.', 'main')
  + card('Where are we headed?', '', dgrid([('cupx', 'Around town'), ('car', 'Road trips'), ('plane', 'Flying'), ('crib', 'Staying away'), ('passport', 'Going abroad'), ('waves', 'Pool or beach')]))
  + card('It’s the little logistics, isn’t it?', 'Get them ready once, then use them again and again.', rows([('kit', 'His everyday diaper bag', 'The bag that’s always ready'), ('bottle', 'Feeding away from home', 'Nursing, pumping and bottles'), ('checklist', 'Trip packing list', 'For a little longer away')]))
- + card('And before you head out…', '', rows([('cart', 'Your gear', ag((0, 4, 'Car seat, stroller and carrier'), (4, 6, 'Ready to face out? Check your carrier'), (6, 9, 'Car seat, stroller and carrier'), (9, 12, 'Head near the top? Check his car seat'), (12, 99, 'Still rear-facing after his birthday'))), ('sun', 'Hot and cold days', 'What to wear and bring')]))
+ + card('And before you head out…', '', ptiles([  # Dec 20 (Yarden: vary the main page's formats): two photo tiles
+   # was rows([('cart', 'Your gear', ag((0, 4, 'Car seat, stroller and carrier'), (4, 6, 'Ready to face out? Check your carrier'), (6, 9, 'Car seat, stroller and carrier'), (9, 12, 'Head near the top? Check his car seat'), (12, 99, 'Still rear-facing after his birthday'))), ('sun', 'Hot and cold days', 'What to wear and bring')]))
  + mint('A little outing counts.', 'Try a short walk or coffee after a feed. You can always head back.', label='GOOD TO KNOW'))
 
 P['town'] = (head()
