@@ -72,7 +72,7 @@
       ['shield', 'When they’re off', ['Usually covered', 'May close', 'Find backup', 'Find backup']]];
     return hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
       + card('Start with {p} day.', '', rows([['blocks', 'Daycare center', 'Little friends, several teachers, a group routine.', d('center')], ['house', 'Home daycare', 'A smaller group, mixed ages, a familiar caregiver.', d('home')], ['face', 'Nanny', '{P} own space, {p} own rhythm, one familiar grown-up.', d('nanny')], ['heart', 'Family care', 'Familiar faces and little routines of their own.', d('family')]]))
-      + card('And what would it mean for yours?', 'Every arrangement is different, but here’s what to ask about.', `<div class="ccs-cmp"><div class="hd"><b>Center</b><b>Home</b><b>Nanny</b><b>Family</b></div>${T.map(([n, t, c, x]) => `<div class="rw"><div class="lb">${svg(n)}<b>${t}</b></div><div class="cl">${c.map(v => `<span>${v}</span>`).join('')}</div>${x ? `<small>${x}</small>` : ''}</div>`).join('')}</div>`)
+      + card('Now, what about your day?', 'Every arrangement is different, but here’s what to ask about.', `<div class="ccs-cmp"><div class="hd"><b>Center</b><b>Home</b><b>Nanny</b><b>Family</b></div>${T.map(([n, t, c, x]) => `<div class="rw"><div class="lb">${svg(n)}<b>${t}</b></div><div class="cl">${c.map(v => `<span>${v}</span>`).join('')}</div>${x ? `<small>${x}</small>` : ''}</div>`).join('')}</div>`)
       + gtk('coin', 'The weekly rate isn’t the whole story.', 'Factor in commuting, closures, deposits and backup care.')
       + plain('Still between two?', 'Visit both and see how the everyday details feel.', 'chats', link('When to start looking', d('plan')))
       + next('Next · before you decide', 'What will it really cost?', 'Look beyond the weekly rate.', d('pay'));
@@ -143,7 +143,7 @@
         + next('Next · meeting them', 'Let’s see them together.', 'What to notice, and good answers to listen for.', `ccsStep('nanny',1)`),
       () => hero('NANNY', 'Let’s see them together.', 'The little moments can tell you a lot.', 'bunny') + '@@SEG@@'
         + plain('Give them a little time together.', 'Notice whether they follow {p} cues and give {o} time to warm up.', 'blocks')
-        + card('Listen to how they’d handle a hard moment.', '', answers([['bottle', '{S} {push|pushes} {p} bottle away.', '“I’d pause and try again when {s} {show|shows} hunger cues.” Not forcing {o} to finish.'], ['moon', '{S} won’t nap.', '“I’d check {p} needs and settle {o} on {p} back in {p} empty crib.” Not a swing or couch.'], ['heart', '{S} {keep|keeps} crying.', '“I’d put {o} somewhere safe if I needed a moment.” Never shaking.']]))
+        + card('And what happens when things don’t go to plan?', 'Here’s what you’d want to hear.', answers([['bottle', '{S} {push|pushes} {p} bottle away.', '“I’d pause and try again when {s} {show|shows} hunger cues.” Not forcing {o} to finish.'], ['moon', '{S} won’t nap.', '“I’d check {p} needs and settle {o} on {p} back in {p} empty crib.” Not a swing or couch.'], ['heart', '{S} {keep|keeps} crying.', '“I’d put {o} somewhere safe if I needed a moment.” Never shaking.']]))
         + gtk('sun', 'Try a paid morning together.', 'A regular feed or nap can tell you more than an interview.')
         + next('Next · the checks', 'You’ve found someone you like.', 'A few checks before you make it official.', `ccsStep('nanny',2)`),
       () => hero('NANNY', 'You’ve found someone you like.', 'Now make sure you can feel good about leaving {o} with them.', 'doc') + '@@SEG@@'
@@ -165,7 +165,7 @@
   };
   window.ccsCopy = async b => { const t = b.parentElement.querySelector('.say p').innerText, s = b.querySelector('span'); try { await navigator.clipboard.writeText(t); s.textContent = 'Copied'; } catch (e) { s.textContent = 'Press and hold the message to copy it'; } };
   // Yarden's copy (Dec 19), word for word.
-  const family = () => hero('FAMILY CARE', 'Family helping with childcare? Let’s make it work.', 'They already love {o}. Now it’s about finding a routine that works for everyone.', 'heart')
+  const family = () => hero('FAMILY CARE', 'The love is there. Now for the details.', 'A few conversations now can help everyone feel comfortable later.', 'heart')
     + plain('Start with the everyday stuff.', 'Agree on days, hours, meals and naps. And make sure they’re comfortable with the arrangement, too.', 'cal')
     + plain('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', 'sun')
     + card('And what if they do things differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', answers([['crib', 'They want to add a blanket.', '“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'], ['bottle', 'They want {o} to finish {p} bottle.', '“When {s} {turn|turns} away, let’s give {o} a break and follow {p} cues.”']]))
