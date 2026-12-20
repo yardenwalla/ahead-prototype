@@ -40,14 +40,6 @@ ART = {
  'cake': svg('<rect x="16" y="42" width="58" height="28" rx="6" fill="#fdeee6"/><path d="M16 52q7 6 14 0t15 0 15 0 14 0"/><path d="M45 42V28" /><path fill="#fff6dc" d="M45 18c-4 4-4 8 0 10 4-2 4-6 0-10Z"/><path d="M24 28l-4-6M68 28l4-6M45 10V4" stroke-width="2.2"/>'),
  'growth': svg('<rect x="10" y="12" width="70" height="56" rx="10" fill="#e3f0e6"/><path d="M20 56c14-4 26-10 36-20 6-6 11-12 16-14"/><circle cx="34" cy="51" r="3.4" fill="#fff"/><circle cx="52" cy="40" r="3.4" fill="#fff"/><circle cx="70" cy="24" r="4" fill="'+G+'"/>'+SPARK),
  'sofa': svg('<path fill="#e7ebf8" d="M14 44a8 8 0 0 1 16 0v4h36v-4a8 8 0 0 1 16 0v18H14Z"/><path d="M22 44V32a10 10 0 0 1 10-10h32a10 10 0 0 1 10 10v12M20 62v6M76 62v6"/><path d="M66 14h6l-6 6h6" stroke-width="2.2"/>'),
- 'bunny': svg('<path fill="#fff" d="M30 52c-7 5-9 16-4 23h40c5-7 3-18-4-23"/>'
-              '<ellipse cx="33" cy="76" rx="8" ry="5" fill="#fff"/><ellipse cx="59" cy="76" rx="8" ry="5" fill="#fff"/>'
-              '<path d="M36 62q-2 6 2 9M56 62q2 6-2 9"/>'
-              '<path fill="#fff" d="M30 22C20 14 8 18 9 30c1 10 8 20 16 22 6 1 7-6 5-12Z"/><path fill="#fff" d="M62 22c10-8 22-4 21 8-1 10-8 20-16 22-6 1-7-6-5-12Z"/>'
-              '<path d="M16 30q2 8 8 14M76 30q-2 8-8 14" stroke="#f3bfae" stroke-width="3"/>'
-              '<ellipse cx="46" cy="36" rx="20" ry="18" fill="#fff"/>'
-              '<circle cx="39" cy="35" r="2.3" fill="'+G+'" stroke="none"/><circle cx="53" cy="35" r="2.3" fill="'+G+'" stroke="none"/>'
-              '<path d="M44 41h4l-2 2Z" fill="'+G+'"/><path d="M42 45q4 3 8 0"/><circle cx="34" cy="41" r="2.6" fill="#f8d3c6" stroke="none"/><circle cx="58" cy="41" r="2.6" fill="#f8d3c6" stroke="none"/>', 92, 84),
  'info': svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', 24, 24),
  'pen': svg('<path d="m17 64 7-21L60 7q5-5 11 1l5 5q6 6 1 11L40 61l-23 3Zm9-22 15 15M55 14l15 15"/>', 96, 82),
  'paper': svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>', 24, 24),
@@ -143,7 +135,7 @@ PAGES = {
    body=[
     card('So, how are things going?', 'You’ll have the usual weigh-in and exam, plus plenty to talk about.',
          bubbles([('crawl', 'Should he be crawling by now?'), ('bowl', 'Is he eating enough actual food?'), ('moon', 'Why is he waking up again?')]) + NOTES, 'chat'),
-    feature('GOOD TO KNOW', 'He might not love the doctor this time.', 'He may have stronger opinions now, and want to stay in your arms.', 'bunny'),
+    feature('GOOD TO KNOW', 'He might not love the doctor this time.', 'He may have stronger opinions now, and want to stay in your arms.', 'steth'),
     card('And the good news?', 'If he’s up to date on his vaccines, you might get a break from shots this time.', link('Vaccines &amp; screenings', 'shield'), None, 'sparkc'),
     note('info', 'You may fill out a short questionnaire. Just answer from what you see at home.'),
    ], next=('at 12 months', 'A whole year of growing.', 'The next visit is a step into toddlerhood.', 'month-12.html')),

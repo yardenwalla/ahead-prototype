@@ -141,7 +141,7 @@
         + plain('Then, get to know them a little.', 'Ask about the last baby they cared for. How old were they? What did a day together look like?', 'face')
         + gtk('chat', 'Like what you’re hearing?', 'Arrange a meeting with {b} there.')
         + next('Next · meeting them', 'Let’s see them together.', 'What to notice, and good answers to listen for.', `ccsStep('nanny',1)`),
-      () => hero('NANNY', 'Let’s see them together.', 'The little moments can tell you a lot.', 'bunny') + '@@SEG@@'
+      () => hero('NANNY', 'Let’s see them together.', 'The little moments can tell you a lot.', 'people') + '@@SEG@@'
         + plain('Give them a little time together.', 'Notice whether they follow {b’s} cues and give {o} time to warm up.', 'blocks')
         + card('How would they handle a tough moment?', 'Here’s what you’d want to hear.', answers([['bottle', '{S} {push|pushes} {p} bottle away.', '“I’d pause and try again when {s} {show|shows} hunger cues.” Not forcing {o} to finish.'], ['moon', '{S} won’t nap.', '“I’d check {p} needs and settle {o} on {p} back in {p} empty crib.” Not a swing or couch.'], ['heart', '{S} {keep|keeps} crying.', '“I’d put {o} somewhere safe if I needed a moment.” Never shaking.']]))
         + gtk('sun', 'Try a paid morning together.', 'A regular feed or nap can tell you more than an interview.')
@@ -218,7 +218,7 @@
       + (c.pPhone || c.c1Phone ? `<button class="ccs-save" onclick="ccShare()">Send the card</button>` : up('phone', 'Add who to call first.', 'So the caregiver can reach you, or your backup.', link('Add a number', `ccCardMode('edit');ccCardEdit('who')`)))
       + `<p class="cc-done" id="ccDone" hidden></p><button class="explore" onclick="ccCardMode('edit')">Back to editing</button>`
       + note('Anyone with the link can open it, so send it only to people caring for {o}.');
-    const T = { feed: ['bottle', 'How {s} {eat|eats}', 'Milk, amounts and hunger cues.'], sleep: ['moon', 'How {s} {sleep|sleeps}', 'Naps and sleepy signs.'], calm: ['bunny', 'What comforts {o}', 'The little things that help.'], who: ['phone', 'The important stuff', 'Contacts, allergies and health.'] };
+    const T = { feed: ['bottle', 'How {s} {eat|eats}', 'Milk, amounts and hunger cues.'], sleep: ['moon', 'How {s} {sleep|sleeps}', 'Naps and sleepy signs.'], calm: ['heart', 'What comforts {o}', 'The little things that help.'], who: ['phone', 'The important stuff', 'Contacts, allergies and health.'] };
     const secs = P.secs.map(([k, , t, x], i) => { const [n, h, s] = T[k] || ['heart', t, x], sum = P.sum(k, c), open = P.open() === k;
       return `<section class="card ccs-sec${open ? ' open' : ''}"><button class="hd" onclick="ccCardEdit('${k}')" aria-expanded="${open}"><span class="ic" style="background:${TINT[i % 3]}">${svg(n)}</span><span class="t"><b>${h}</b><small>${sum ? esc(sum) : s}</small></span><em>${open ? 'Done' : sum ? 'Edit' : 'Add'}</em></button>${open ? `<div class="ccs-edit">${P.edit(k, c)}</div>` : ''}</section>`; }).join('');
     return hero('{P} CARE CARD', 'All the little things you know.', 'Give {p} caregiver a little head start.', 'card') + secs
@@ -230,7 +230,7 @@
     return heroPhoto('BACKUP CARE', 'Well, there go today’s plans.', '{S’s} got a fever, you’ve got meetings, and daycare is out of the question.', 'backup-hero', '50% 30%', 'A parent working from home with a sleepy, unwell baby on their chest')
       + card('Who’s staying home with {o}?', 'If there are two of you, decide how to share sick days.', tiles([['cal', 'Take turns', 'Alternate sick days.'], ['clock', 'Split the day', 'One takes the morning, one the afternoon.']]) + more('On your own, or neither of you can take off? Ask a trusted person who’s comfortable caring for {o} while sick.'))
       + card('But what if {s’s} fine and {p} caregiver is sick?', 'You’ve got a few more options this time.', rows([['people', 'Family or friends', 'Ask who could step in.'], ['face', 'A familiar sitter', 'Keep their contact handy.'], ['bag', 'Backup care through work', 'Check what your employer offers.']]))
-      + gtk('bunny', 'Let {o} meet {p} backup person before you need them.', 'One less unfamiliar thing on an already unusual day.')
+      + gtk('heart', 'Let {o} meet {p} backup person before you need them.', 'One less unfamiliar thing on an already unusual day.')
       + plain('Some days off you can see coming.', 'Add closures, holidays and caregiver vacations to your calendar.', 'sun')
       + plain('And if your caregiver leaves?', 'Family or a sitter can cover while you look. When you find someone, overlap a few days if you can.', 'chats')
       + card('Keep a couple of names handy.', 'They’re added to {p} care card, too.', `<div class="ccs-pairf">${f('c1Name', 'Backup person', c.c1Name)}${f('c1Phone', 'Phone', c.c1Phone, 1)}${f('c2Name', 'Second person', c.c2Name)}${f('c2Phone', 'Phone', c.c2Phone, 1)}</div>` + done('Save backup contacts', 'ccsBackupSaved()'))
@@ -242,7 +242,7 @@
       + plain('Look at the whole day.', 'Ask how much {s} drank, how long {s} napped and how long {s} took to settle.', 'eye')
       + card('And little by little, look for these signs.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'One rough day is just one day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
-      + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['bunny', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]) + more('If you’re still worried, talk about what could change.'))
+      + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['ball', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]) + more('If you’re still worried, talk about what could change.'))
       + card('And then come the inevitable sick days.', '', `<div class="ccs-vs"><div class="ok"><b>Often okay</b><small>A mild runny nose, if {s’s} otherwise well.</small></div><div class="no"><b>Keep {o} home</b><small>${m < 3 ? 'A fever of 100.4°F or higher' : m < 4 ? 'A fever over 101°F' : 'A fever over 101°F with other symptoms'}, vomiting or diarrhea.</small></div></div>` + more('Every place has its own sick-day policy, so ask for it.'))
       + up('steth', 'When to call {p} pediatrician.', `If {s’s} drinking much less, {have|has} fewer wet diapers, {seem|seems} unusually sleepy or {have|has} a fever of ${m < 3 ? '100.4°F' : m < 6 ? '101°F' : '103°F'} or higher.${m < 3 ? ' At this age, don’t wait.' : ''}`)
       + (m >= 9 ? note('Around 12–18 months, many centers move babies up a room. Ask for a few short visits first.') : '')
