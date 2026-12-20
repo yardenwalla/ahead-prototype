@@ -77,7 +77,7 @@
       + plain('Still between two?', 'Visit both and see how the everyday details feel.', 'chats', link('When to start looking', d('plan')))
       + next('Next · before you decide', 'What will it really cost?', 'Look beyond the weekly rate.', d('pay'));
   }
-  const plan = () => hero('YOUR SEARCH', 'Have you left it too late?', 'Not necessarily. Infant spots can fill months ahead, so start asking now.', 'cal')
+  const plan = () => hero('YOUR SEARCH', 'Is it too late to start?', 'Not necessarily. Infant spots can fill months ahead, so start asking now.', 'cal')
     + card('You only need two things to start.', '', tiles([['flag', 'Your start date', 'Even a rough month helps.'], ['wallet', 'Your budget', 'A range is fine.']]))
     + card('Work backward from {p} first day.', 'A rough timeline, not a deadline.', when([['Now', 'Ask about infant spots, waitlists and fees.'], ['Around 3 months before', 'Tour daycares or start meeting nannies.'], ['6–8 weeks before', 'Check references and confirm your choice.'], ['2 weeks before', 'Sort paperwork and arrange a practice visit.']]))
     + up('phone', 'On a waitlist? Keep looking.', 'Ask when you might hear back and whether you need to check in.')
@@ -92,7 +92,7 @@
     + card('Check what you can save at tax time.', 'These are the 2026 amounts.', `<div class="ccs-num"><div><b>Up to $7,500</b><small>Set aside before tax, through a dependent care account at work.</small></div><div><b>20–50% back</b><small>A tax credit on up to $3,000 of care for one child, or $6,000 for two or more.</small></div></div>`
       + more((age() < 1 ? 'A birth usually lets you sign up within about 30 days. ' : 'You can usually join at open enrollment. ') + 'What you set aside at work lowers what the credit can count.') + ext('Check current IRS credit rules', 'https://www.irs.gov/taxtopics/tc602'))
     + gtk('people', 'Love the nanny idea, not the price?', 'A nanny share may lower the cost, if both families can agree on the arrangement.', link('How a nanny share works', d('share')))
-    + next('Next · your search', 'Have you left it too late?', 'When to call, tour and decide.', d('plan'));
+    + next('Next · your search', 'Is it too late to start?', 'When to call, tour and decide.', d('plan'));
   const help = () => hero('EXTRA HELP', 'What would make this week easier?', 'You don’t have to be going back to work to need another pair of hands.', 'heart')
     + card('What would you love a little help with?', '', `<div class="tiles">${[['help-doula', 'Postpartum doula', 'Support while you find your feet.'], ['help-night', 'Night nanny', 'Help with overnight baby care.'], ['help-family', 'Family or friends', 'A familiar face for a few hours.'], ['help-sitter', 'Babysitter', 'Time for an evening out.']].map(([i, t, s]) => `<div class="t"><img src="assets/childcare/${i}.jpg" alt="" loading="lazy"><b>${t}</b><small>${s}</small></div>`).join('')}</div>`)
     + plain('Where do you find someone good?', 'Ask other parents, your hospital or pediatrician, or a reputable local agency.', 'chats')
@@ -124,8 +124,8 @@
         + card('First, is there room for {o}?', '', bubbles([['cal', 'Room for a baby {p} age?'], ['coin', 'What are your hours and fees?'], ['shield', 'Are you licensed or legally exempt?']]))
         + plain('Who else will be there?', 'Ask about other children, assistants and adults living in the home.', 'people')
         + gtk('sun', 'Ask about a visit while care is running.', 'You’ll get a better feel for the everyday routine.')
-        + next('Next · the visit', 'Imagine {o} here all day.', 'What to look for, and what to ask.', `ccsStep('home',1)`),
-      () => hero('HOME DAYCARE', 'Imagine {o} here all day.', 'A home can feel lovely and still need a few baby-specific checks.', 'house') + '@@SEG@@'
+        + next('Next · the visit', 'What would {p} day look like here?', 'What to look for, and what to ask.', `ccsStep('home',1)`),
+      () => hero('HOME DAYCARE', 'What would {p} day look like here?', 'A home can feel lovely and still need a few baby-specific checks.', 'house') + '@@SEG@@'
         + card('Look at the home through baby eyes.', '', photo('stage0', '50% 25%', 'A parent holding a baby while meeting a home daycare provider', [['Who {s’d} be with', 60, 84]]) + more('Notice stairs, pets, small toys and how bigger kids play around babies.'))
         + plain('Where will {s} sleep?', 'Look for a firm, flat, empty crib or approved play yard.', 'crib')
         + card('Listen for a plan, not just reassurance.', '', answers([['people', 'How many children are here?', 'Ask their ages, and count the caregiver’s own. Two babies per adult is a good benchmark.'], ['bottle', 'What if two babies need you?', 'Look for a safe spot for one while the other is fed or changed.'], ['thermo', 'Who fills in when you’re sick?', 'Ask who’s approved to cover, and whether you’ll need backup care.'], ['kit', 'What about emergencies?', 'Ask to see their evacuation plan, and how they’d reach you.']]))
@@ -143,7 +143,7 @@
         + next('Next · meeting them', 'Let’s see them together.', 'What to notice, and good answers to listen for.', `ccsStep('nanny',1)`),
       () => hero('NANNY', 'Let’s see them together.', 'The little moments can tell you a lot.', 'bunny') + '@@SEG@@'
         + plain('Give them a little time together.', 'Notice whether they follow {p} cues and give {o} time to warm up.', 'blocks')
-        + card('And what happens when things don’t go to plan?', 'Here’s what you’d want to hear.', answers([['bottle', '{S} {push|pushes} {p} bottle away.', '“I’d pause and try again when {s} {show|shows} hunger cues.” Not forcing {o} to finish.'], ['moon', '{S} won’t nap.', '“I’d check {p} needs and settle {o} on {p} back in {p} empty crib.” Not a swing or couch.'], ['heart', '{S} {keep|keeps} crying.', '“I’d put {o} somewhere safe if I needed a moment.” Never shaking.']]))
+        + card('How would they handle a tough moment?', 'Here’s what you’d want to hear.', answers([['bottle', '{S} {push|pushes} {p} bottle away.', '“I’d pause and try again when {s} {show|shows} hunger cues.” Not forcing {o} to finish.'], ['moon', '{S} won’t nap.', '“I’d check {p} needs and settle {o} on {p} back in {p} empty crib.” Not a swing or couch.'], ['heart', '{S} {keep|keeps} crying.', '“I’d put {o} somewhere safe if I needed a moment.” Never shaking.']]))
         + gtk('sun', 'Try a paid morning together.', 'A regular feed or nap can tell you more than an interview.')
         + next('Next · the checks', 'You’ve found someone you like.', 'A few checks before you make it official.', `ccsStep('nanny',2)`),
       () => hero('NANNY', 'You’ve found someone you like.', 'Now make sure you can feel good about leaving {o} with them.', 'doc') + '@@SEG@@'
@@ -195,7 +195,7 @@
       ['The week before', nan ? 'A paid trial day, with you at home.' : fam ? 'A practice day together.' : 'A short visit together, then a short day if possible.'],
       ['The night before', nan ? 'Leave {p} care card out, and stock bottles, diapers and clothes.' : 'Pack and label {p} things.'],
       ['Day one', 'A cuddle, a warm goodbye and a little extra time.']];
-    return hero('YOUR COUNTDOWN', 'A little less to do on day one.', 'Work backward, so it doesn’t all land on the night before.', 'cal')
+    return hero('YOUR COUNTDOWN', 'Let’s make {p} first day a little easier.', 'Work backward, so it doesn’t all land on the night before.', 'cal')
       + (just ? note(`You chose ${who}. Here’s how to get ready.`) : '')
       + card('You can spread it out.', '', when(steps))
       + (nan ? plain('What will your nanny need?', 'Milk, diapers and spare clothes, set out where they can find them.', 'bag', link('What to set out', d('pack')))
@@ -210,7 +210,7 @@
       + card('The everyday essentials.', '', rows([['bottle', 'Milk and bottles', 'One more than you think.'], ['shirt', 'A spare outfit or two', 'For all the little messes.'], ['diaper', 'Diapers and wipes', 'Where your nanny can find them.'], solids ? ['bowl', 'Something to eat', 'Foods {s’s} already tried.'] : null]))
       : hero('PACKING', 'What goes in that little bag?', 'Check with them first. They may have some of it.', 'bag')
       + card('The everyday essentials.', '', photo('stage1', '42% 50%', 'A diaper bag packed with a bottle, spare clothes and diapers', [['Milk', 5, 12], ['Spare clothes', 27, 57], ['Diapers', 50, 14]]) + rows([['bottle', 'Milk and bottles', 'Labeled, and stored the way they ask.'], ['shirt', 'A spare outfit or two', 'For all the little messes.'], ['diaper', 'Diapers and wipes', 'Check what’s provided.'], ['moon', 'A sleep sack', 'If they use one. Skip the weighted kind.'], solids ? ['bowl', 'Something to eat', 'If they don’t provide it.'] : null])))
-      + next('Next · your countdown', 'A little less to do on day one.', 'Spread the rest out over a few weeks.', d('ready')); };
+      + next('Next · your countdown', 'Let’s make {p} first day a little easier.', 'Spread the rest out over a few weeks.', d('ready')); };
   function careCard() {
     const P = window.CC_CARD, c = P.card();
     if (c.saved) return hero('{P} CARE CARD', 'Here’s what they’ll see.', 'Exactly this, sent as a link.', 'card')
