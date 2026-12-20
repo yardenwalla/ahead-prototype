@@ -139,14 +139,14 @@
         + plain('Where do you find someone good?', 'Ask local parents, neighborhood groups or a nanny agency. Share your hours, location and {p} age up front.', 'search')
         + card('First, do your schedules line up?', '', bubbles([['clock', 'What hours and days work for you?'], ['coin', 'What rate are you looking for?'], ['cal', 'When could you start?']]))
         + plain('Then, get to know them a little.', 'Ask about the last baby they cared for. How old were they? What did a day together look like?', 'face')
-        + gtk('chat', 'Like what you’re hearing?', 'Arrange a meeting with {o} there.')
+        + gtk('chat', 'Like what you’re hearing?', 'Arrange a meeting with {b} there.')
         + next('Next · meeting them', 'Let’s see them together.', 'What to notice, and good answers to listen for.', `ccsStep('nanny',1)`),
       () => hero('NANNY', 'Let’s see them together.', 'The little moments can tell you a lot.', 'bunny') + '@@SEG@@'
-        + plain('Give them a little time together.', 'Notice whether they follow {p} cues and give {o} time to warm up.', 'blocks')
+        + plain('Give them a little time together.', 'Notice whether they follow {b’s} cues and give {o} time to warm up.', 'blocks')
         + card('How would they handle a tough moment?', 'Here’s what you’d want to hear.', answers([['bottle', '{S} {push|pushes} {p} bottle away.', '“I’d pause and try again when {s} {show|shows} hunger cues.” Not forcing {o} to finish.'], ['moon', '{S} won’t nap.', '“I’d check {p} needs and settle {o} on {p} back in {p} empty crib.” Not a swing or couch.'], ['heart', '{S} {keep|keeps} crying.', '“I’d put {o} somewhere safe if I needed a moment.” Never shaking.']]))
         + gtk('sun', 'Try a paid morning together.', 'A regular feed or nap can tell you more than an interview.')
         + next('Next · the checks', 'You’ve found someone you like.', 'A few checks before you make it official.', `ccsStep('nanny',2)`),
-      () => hero('NANNY', 'You’ve found someone you like.', 'Now make sure you can feel good about leaving {o} with them.', 'doc') + '@@SEG@@'
+      () => hero('NANNY', 'You’ve found someone you like.', 'Now make sure you can feel good about leaving {b} with them.', 'doc') + '@@SEG@@'
         + card('Before you make it official…', 'You’ve met, you’ve talked, and things feel promising. Now check what you couldn’t see during your visit.', rows([['chats', 'Previous families', 'Ask about reliability, safety and how they handled hard days.'], ['shield', 'Background and training', 'Ask before you run a background check, and see their infant CPR card.'], ['pencil', 'Written agreement', 'Duties, hours, pay, overtime, time off and notice.'], ['coin', 'Payroll', 'You’re usually their employer, so taxes are part of it.']]) + link('What a nanny really costs', d('pay')))
         + up('cal', 'Even {p} favorite person needs a day off.', 'Sick days and vacations come around. Know who you’d call.', link('Make a backup plan', d('backup')))
         + done('Save to your shortlist', d('cand-nanny-new')) + FIRSTDAY()] },
@@ -157,7 +157,7 @@
         + card('A couple more things to ask.', '', bubbles([['kit', 'Are you trained in infant CPR?'], ['phone', 'Can we speak to a family you’ve sat for?']]))
         + next('Next · the first visit', 'Before you leave them to it.', 'A practice run while you’re nearby.', `ccsStep('sitter',1)`),
       () => hero('BABYSITTER', 'Before you leave them to it.', 'Give your sitter a chance to learn {p} routine while you’re nearby.', 'moon') + '@@SEG@@'
-        + card('Let {o} meet them with you nearby.', '', photo('help-sitter', '50% 42%', 'A sitter playing peekaboo with a baby on the rug', [['Meet and play', 5, 6]]) + more('Watch how they respond to {p} cues. Call a reference, and ask about a background check.'))
+        + card('Let {b} meet them with you nearby.', '', photo('help-sitter', '50% 42%', 'A sitter playing peekaboo with a baby on the rug', [['Meet and play', 5, 6]]) + more('Watch how they respond to {b’s} cues. Call a reference, and ask about a background check.'))
         + card('Run through the evening together.', '', answers([['crib', 'If {s} {wake|wakes}', 'Show them where {s} {sleep|sleeps} and how you settle {o}. Ask them to show you back.'], ['bottle', 'If {s’s} hungry', 'Set out labeled milk, and go over how to warm it and when {s’s} full.'], ['kit', 'If something goes wrong', 'Leave your address and who to call. In an emergency, it’s 911 first, then you.']]))
         + gtk('cup', 'Keep the first outing simple.', 'A short outing close to home can help everyone get comfortable.')
         + plain('Leave the little details with them.', 'Feeds, naps and who to call, all in one place.', 'card', link('Make {p} care card', d('card')))
@@ -168,7 +168,7 @@
   const family = () => hero('FAMILY CARE', 'The love is there. Now for the details.', 'A few conversations now can help everyone feel comfortable later.', 'heart')
     + plain('Start with the everyday stuff.', 'Agree on days, hours, meals and naps. And make sure they’re comfortable with the arrangement, too.', 'cal')
     + plain('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', 'sun')
-    + card('And what if they do things differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', answers([['crib', 'They want to add a blanket.', '“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'], ['bottle', 'They want {o} to finish {p} bottle.', '“When {s} {turn|turns} away, let’s give {o} a break and follow {p} cues.”']]))
+    + card('And what if they do things differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', answers([['crib', 'They want to add a blanket.', '“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'], ['bottle', 'They want {b} to finish {p} bottle.', '“When {s} {turn|turns} away, let’s give {o} a break and follow {p} cues.”']]))
     + gtk('phone', 'Keep checking in.', 'A quick chat after a nap may be all you need. Agree on money and breaks before day one, so neither of you has to guess.')
     + next('Next · {p} care card', 'Put the important bits in one place.', 'So neither of you has to remember everything.', d('card'));
 
@@ -242,7 +242,7 @@
       + plain('Look at the whole day.', 'Ask how much {s} drank, how long {s} napped and how long {s} took to settle.', 'eye')
       + card('And little by little, look for these signs.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'One rough day is just one day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
-      + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['bunny', 'What’{re|s} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]) + more('If you’re still worried, talk about what could change.'))
+      + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['bunny', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]) + more('If you’re still worried, talk about what could change.'))
       + card('And then come the inevitable sick days.', '', `<div class="ccs-vs"><div class="ok"><b>Often okay</b><small>A mild runny nose, if {s’s} otherwise well.</small></div><div class="no"><b>Keep {o} home</b><small>${m < 3 ? 'A fever of 100.4°F or higher' : m < 4 ? 'A fever over 101°F' : 'A fever over 101°F with other symptoms'}, vomiting or diarrhea.</small></div></div>` + more('Every place has its own sick-day policy, so ask for it.'))
       + up('steth', 'When to call {p} pediatrician.', `If {s’s} drinking much less, {have|has} fewer wet diapers, {seem|seems} unusually sleepy or {have|has} a fever of ${m < 3 ? '100.4°F' : m < 6 ? '101°F' : '103°F'} or higher.${m < 3 ? ' At this age, don’t wait.' : ''}`)
       + (m >= 9 ? note('Around 12–18 months, many centers move babies up a room. Ask for a few short visits first.') : '')
@@ -255,7 +255,8 @@
 
   /* ---------- words: name, pronouns and they-grammar ---------- */
   const words = html => { const pr = typeof babyPronouns === 'function' ? babyPronouns() : { s: 'they', o: 'them', p: 'their' }, they = pr.s === 'they', cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-    return html.replace(/\{([A-Za-z]+)\|([A-Za-z]+)\}/g, (_, a, b) => (they ? a : b))
+    // {b} is for lines about the caregiver ("them") and the baby at once: a they-baby is "your baby" there.
+    return html.replace(/How’s \{s\} doing/g, they ? 'How are they doing' : 'How’s {s} doing').replace(/\{b’s\}/g, they ? 'your baby’s' : pr.p).replace(/\{b\}/g, they ? 'your baby' : pr.o).replace(/\{([A-Za-z]+)\|([A-Za-z]+)\}/g, (_, a, b) => (they ? a : b))
       .replace(/\{S’s\} got/g, they ? 'They’ve got' : cap(pr.s) + '’s got').replace(/\{s’s\} tried/g, they ? 'they’ve tried' : pr.s + '’s tried').replace(/\{s’s\} already/g, they ? 'they’ve already' : pr.s + '’s already')
       .replace(/\{s’ve\}/g, they ? 'they’ve' : pr.s + '’s').replace(/\{s’d\}/g, pr.s + '’d').replace(/\{s’s\}/g, they ? 'they’re' : pr.s + '’s').replace(/\{S’s\}/g, they ? 'They’re' : cap(pr.s) + '’s')
       .replace(/\{([sop])\}/g, (_, k) => pr[k]).replace(/\{([SOP])\}( CARE CARD)?/g, (_, k, u) => (u ? pr[k.toLowerCase()].toUpperCase() + u : cap(pr[k.toLowerCase()]))); };
