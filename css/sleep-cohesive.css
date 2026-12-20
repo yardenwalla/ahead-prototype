@@ -6,34 +6,34 @@
 #main .slx .brand{display:flex;align-items:center;justify-content:space-between;padding:0 8px;height:34px}
 #main .slx .logo{font:800 24px/1 'Inter Display',Inter,sans-serif;letter-spacing:-1.5px}
 #main .slx .logo i{font-style:normal;color:#c9a993}
-#main .slx .avatar{background:#eeebe2;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:11px}
+#main .slx .avatar{background:#eeebe2;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:13px}
 #main .slx .head{position:relative;text-align:center;margin:4px 0 10px}
-#main .slx .head strong{font:750 17px/1.2 Inter,sans-serif}
-#main .slx .head small{display:block;font-size:12.5px;margin-top:2px;color:#3f4140}
-#main .slx .back{position:absolute;left:4px;top:5px;font:22px/1 Arial}
+#main .slx .head strong{font:750 18px/1.2 Inter,sans-serif}
+#main .slx .head small{display:block;font-size:14px;margin-top:2px;color:#3f4140}
+#main .slx .back{position:absolute;left:4px;top:5px;font:24px/1 Arial}
 #main .slx .seg{display:flex;background:#fff;border-radius:24px;box-shadow:0 2px 6px #2d3f2c08;margin:0 0 10px;height:38px}
-#main .slx .seg span{display:grid;place-items:center;font-size:14.5px;font-weight:700;flex:1;color:#3d5a86}
+#main .slx .seg span{display:grid;place-items:center;font-size:16px;font-weight:700;flex:1;color:#3d5a86}
 #main .slx .seg .active,#main .slx .tabs .active{background:#3d5a86;color:#fff;border-radius:22px}
 #main .slx .tabs{display:flex;gap:7px;margin:0 0 14px;height:32px}
-#main .slx .tabs a{background:#fff;border-radius:20px;display:grid;place-items:center;white-space:nowrap;flex:1;font-size:13px;color:#3d5a86;font-weight:700;text-decoration:none;box-shadow:0 2px 6px #273b2509}
+#main .slx .tabs a{background:#fff;border-radius:20px;display:grid;place-items:center;white-space:nowrap;flex:1;font-size:14px;color:#3d5a86;font-weight:700;text-decoration:none;box-shadow:0 2px 6px #273b2509}
 #main .slx .hero{background:var(--mint);border-radius:20px;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px 16px;margin-bottom:12px;position:relative}
 #main .slx .herocopy{flex:1;min-width:0}
-#main .slx .eyebrow{font-size:10.5px;font-weight:750;letter-spacing:.7px;color:#3d5a86;margin:0 0 4px}
-#main .slx .hero h1{font:800 22px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin:0 0 5px;padding-right:6px}
-#main .slx .hero p{font-size:13.5px;line-height:1.38;color:#3c4540}
+#main .slx .eyebrow{font-size:12.5px;font-weight:750;letter-spacing:.7px;color:#3d5a86;margin:0 0 4px}
+#main .slx .hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin:0 0 5px;padding-right:6px}
+#main .slx .hero p{font-size:15px;line-height:1.38;color:#3c4540}
 #main .slx .heroimage{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;flex:none;display:block}
 #main .slx .spark{width:22px;height:22px;position:absolute;right:16px;top:12px}
-#main .slx h2{font:800 19.5px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:#191c20}
-#main .slx p{font-size:14px;color:#3c4540;line-height:1.42}
+#main .slx h2{font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:#191c20}
+#main .slx p{font-size:16px;color:#3c4540;line-height:1.42}
 #main .slx .card{background:#fff;border-radius:20px;padding:16px 16px 13px;margin-bottom:12px;position:relative;box-shadow:0 2px 6px #25372b07;overflow:hidden}
 #main .slx .card>h2,#main .slx .card>p{padding-right:0}
 #main .slx .corner{float:right;width:76px;height:56px;margin:0 -4px 2px 10px}
 #main .slx .corner svg{width:100%;height:100%}
 #main .slx .card.spark-card{}
-#main .slx .link{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-weight:700;color:#3d5a86;font-size:14.5px;clear:both;min-height:21px}
+#main .slx .link{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-weight:700;color:#3d5a86;font-size:16px;clear:both;min-height:21px}
 #main .slx .link+.link{margin-top:2px}
 #main .slx .link span{flex:1}
-#main .slx .link b{font:20px/1 Arial;color:#4f6a94}
+#main .slx .link b{font:22px/1 Arial;color:#21467e}
 #main .slx .link svg{width:20px;height:18px;flex:none}
 #main .slx .prompts{display:flex;flex-direction:column;gap:9px;margin-top:13px;clear:both;padding-left:10px;position:relative}
 #main .slx .prompt:nth-child(1){padding-left:8px}
@@ -46,7 +46,7 @@
 #main .slx .c0{background:#e2eaf8}
 #main .slx .c1{background:#fbebdf}
 #main .slx .c2{background:#e6e9f8}
-#main .slx .bubble{font:600 14px/1.25 Inter,sans-serif;letter-spacing:-.12px;background:#e8eefa;padding:9px 13px;border-radius:22px;position:relative}
+#main .slx .bubble{font:600 16px/1.25 Inter,sans-serif;letter-spacing:-.12px;background:#e8eefa;padding:9px 13px;border-radius:22px;position:relative}
 #main .slx .bubble:before{content:"";position:absolute;left:-4px;bottom:5px;background:inherit;width:12px;height:8px;transform:rotate(-22deg);border-radius:1px 0 2px 10px}
 #main .slx .save{height:13px;width:11px;flex:none;color:#97a9c8;margin-left:auto}
 #main .slx .prompt[aria-pressed=true] .save{fill:#3d5a86;color:#3d5a86}
@@ -57,44 +57,44 @@
 #main .slx .spot svg{width:74px;height:72px}
 #main .slx .spot:before{content:'';position:absolute;left:-2px;top:-4px;width:16px;height:16px;background:linear-gradient(#3d5a86,#3d5a86) 2px 0/2.4px 8px no-repeat,linear-gradient(#3d5a86,#3d5a86) 9px 6px/8px 2.4px no-repeat;transform:rotate(-20deg)}
 #main .slx .copy{flex:1;min-width:0}
-#main .slx .feature h2{font-size:18.5px}
+#main .slx .feature h2{font-size:20px}
 #main .slx .feature .eyebrow{margin-bottom:4px}
 #main .slx .note{display:flex;align-items:center;gap:12px;background:#fdfdfb;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 5px #24372a06}
 #main .slx .note svg{width:19px;height:19px;flex:none}
-#main .slx .note p{font-size:13px;line-height:1.4}
+#main .slx .note p{font-size:14px;line-height:1.4}
 #main .slx .pair{display:flex;gap:8px;margin-top:10px;clear:both}
 #main .slx .pairitem{flex:1;border-radius:14px;padding:10px 10px;display:flex;gap:8px;align-items:center}
 #main .slx .pairitem svg{width:32px;height:30px;flex:none}
-#main .slx .pairitem strong{display:block;font:800 16.5px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.2px}
-#main .slx .pairitem small{font-size:12.5px;color:#4a5360;display:block;margin-top:2px}
+#main .slx .pairitem strong{display:block;font:800 18px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.2px}
+#main .slx .pairitem small{font-size:14px;color:#4a5360;display:block;margin-top:2px}
 #main .slx .symptoms{display:flex;justify-content:space-around;margin:10px 0 2px;gap:8px;clear:both}
 #main .slx .symptoms>div{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
-#main .slx .symptoms strong{font-size:13.5px;font-weight:650}
+#main .slx .symptoms strong{font-size:15px;font-weight:650}
 #main .slx .transition{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;align-items:center;margin:10px 0 0;text-align:center;clear:both}
 #main .slx .transition>div{background:#f0f4fb;border-radius:11px;padding:7px 6px 9px}
 #main .slx .transition>div:last-child{background:#e7eefa}
-#main .slx .transition>b{color:#6d84a8;font-size:18px;font-weight:500}
+#main .slx .transition>b{color:#4a5c77;font-size:20px;font-weight:500}
 #main .slx .transition svg{width:46px;height:40px;display:block;margin:0 auto}
-#main .slx .transition strong{display:block;font-size:14.5px;margin:2px 0}
-#main .slx .transition small{display:block;font-size:12.5px;color:#4a5360;line-height:1.3}
-#main .slx .complete{width:100%;border:1.5px solid #3d5a86;border-radius:24px;min-height:44px;background:#fff;font:750 15px Inter,sans-serif;color:#1c1a14;cursor:pointer;margin:2px 0 9px}
+#main .slx .transition strong{display:block;font-size:16px;margin:2px 0}
+#main .slx .transition small{display:block;font-size:14px;color:#4a5360;line-height:1.3}
+#main .slx .complete{width:100%;border:1.5px solid #3d5a86;border-radius:24px;min-height:44px;background:#fff;font:750 16px Inter,sans-serif;color:#1c1a14;cursor:pointer;margin:2px 0 9px}
 #main .slx .complete.done{background:#dbe4f5}
 #main .slx .next{border:1.5px dashed #a9bad6;padding:12px 34px 13px 16px;border-radius:20px;display:block;position:relative;text-decoration:none;color:var(--ink)}
-#main .slx .next small{font-size:12.5px;color:#4f6a94;font-weight:750;display:block}
-#main .slx .next strong{font:800 17px/1.2 'Inter Display',Inter,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0}
-#main .slx .next p{font-size:13.5px}
-#main .slx .next b{position:absolute;right:13px;top:42%;font:18px/1 Arial;color:#4f6a94}
+#main .slx .next small{font-size:14px;color:#21467e;font-weight:750;display:block}
+#main .slx .next strong{font:800 18px/1.2 'Inter Display',Inter,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0}
+#main .slx .next p{font-size:15px}
+#main .slx .next b{position:absolute;right:13px;top:42%;font:20px/1 Arial;color:#21467e}
 #main .slx .celebrate{background:#e7eefa;border-radius:20px;display:flex;align-items:center;gap:12px;padding:16px}
 #main .slx .celebrate>svg{width:66px;height:58px;flex:none}
-#main .slx .celebrate h2{font-size:18.5px}
-#main .slx .celebrate small{font-size:12.5px;color:#556885;display:block;margin-top:5px}
+#main .slx .celebrate h2{font-size:20px}
+#main .slx .celebrate small{font-size:14px;color:#4b5c75;display:block;margin-top:5px}
 #main .slx .cspark{position:absolute;right:52px;top:14px;width:22px;height:22px}
 #main .slx .hero .eyebrow{white-space:nowrap;letter-spacing:.45px}
 #main .slx .pairitem{flex-direction:column;align-items:flex-start;gap:6px}
 #main .slx .hero .eyebrow{padding-right:30px}
-#main .slx .seg a{display:grid;place-items:center;font-size:14.5px;font-weight:700;flex:1;color:#3d5a86;text-decoration:none}
+#main .slx .seg a{display:grid;place-items:center;font-size:16px;font-weight:700;flex:1;color:#3d5a86;text-decoration:none}
 #main .slx .sickhero{flex-direction:row;align-items:center;min-height:150px;padding-right:8px;overflow:hidden}
-#main .slx .sickhero h1{font-size:22px}
+#main .slx .sickhero h1{font-size:24px}
 #main .slx .sickart{width:136px;flex:none;align-self:flex-end;margin:0 -8px -18px 0}
 #main .slx .sickart svg{width:136px;height:106px;display:block}
 #main .slx a.card{display:flex;text-decoration:none;color:inherit}
@@ -103,25 +103,25 @@
 #main .slx .urgent .spot svg{width:52px;height:50px}
 #main .slx .urgent .spot:before,#main .slx .kitfix{display:none}
 #main .slx .urgent .eyebrow{color:#a2402c}
-#main .slx .urgent h2{font-size:18.5px}
-#main .slx .chev{font:22px/1 Arial;color:#4f6a94;margin-left:6px;flex:none}
+#main .slx .urgent h2{font-size:20px}
+#main .slx .chev{font:24px/1 Arial;color:#21467e;margin-left:6px;flex:none}
 #main .slx .urgent .chev{color:#a2402c}
 #main .slx .srows{display:flex;flex-direction:column;gap:9px;margin-top:12px}
 #main .slx .srow{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
 #main .slx .bubble.two{display:flex;flex-direction:column;padding:8px 14px 9px}
-#main .slx .bubble.two b{font:700 14.5px/1.2 Inter,sans-serif}
-#main .slx .bubble.two small{font-size:12.5px;font-weight:500;color:#4a5360;margin-top:1px}
+#main .slx .bubble.two b{font:700 16px/1.2 Inter,sans-serif}
+#main .slx .bubble.two small{font-size:14px;font-weight:500;color:#4a5360;margin-top:1px}
 #main .slx .srow .chev{margin-left:auto}
 #main .slx .feature .chev{margin-left:4px}
 #main .slx .sd-hero{display:flex;align-items:center;gap:6px;padding:10px 4px 14px}
-#main .slx .sd-hero h1{font:800 22px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
-#main .slx .sd-hero p{font-size:14px}
+#main .slx .sd-hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
+#main .slx .sd-hero p{font-size:16px}
 #main .slx .sd-art{width:112px;height:112px;flex:none;margin:-10px -6px -10px 0}
 #main .slx .sd-urgent{display:flex;align-items:center;gap:10px;background:#fbede7;border:1.5px solid #f0cdbf;border-radius:20px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}
 #main .slx .sd-urgent>div{flex:1}
 #main .slx .sd-ut{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 #main .slx .sd-ut svg{width:20px;height:20px;stroke:#a2402c}
-#main .slx .sd-ut b{font:800 18.5px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.4px;color:#7b3524}
+#main .slx .sd-ut b{font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.4px;color:#7b3524}
 #main .slx .sd-urgent p{color:#5b463e}
 #main .slx .sd-urgent .chev{color:#a2402c}
 #main .slx .sd-list{padding-bottom:4px}
@@ -130,50 +130,50 @@
 #main .slx .sd-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
 #main .slx .sd-ic svg{width:32px;height:30px}
 #main .slx .sd-t{flex:1;min-width:0}
-#main .slx .sd-t b{display:block;font:650 15.5px/1.25 Inter,sans-serif}
-#main .slx .sd-t small{display:block;font-size:13px;color:#5d6862;margin-top:2px}
+#main .slx .sd-t b{display:block;font:650 17px/1.25 Inter,sans-serif}
+#main .slx .sd-t small{display:block;font-size:14px;color:#5d6862;margin-top:2px}
 #main .slx .sd-urgent{display:block}
 #main .slx .sd-urgent p{margin-top:2px}
 #main .slx .sd-urgent p strong{color:#7b3524}
-#main .slx .sd-ulink{display:flex;align-items:center;border-top:1px solid #efcfc3;margin-top:12px;padding-top:11px;font-weight:700;font-size:14.5px;color:#8a3a27;text-decoration:none}
+#main .slx .sd-ulink{display:flex;align-items:center;border-top:1px solid #efcfc3;margin-top:12px;padding-top:11px;font-weight:700;font-size:16px;color:#8a3a27;text-decoration:none}
 #main .slx .sd-ulink span{flex:1}
 #main .slx .hero.cc{background:#e7eefa}
 #main .slx .hero.cc .eyebrow{color:#3d5a86}
 #main .slx .ttl{padding:6px 2px 12px}
-#main .slx .ttl .eyebrow{font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.6px;color:#3d5a86;margin-bottom:6px}
-#main .slx .ttl h1{font:800 23px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin-bottom:6px}
-#main .slx .ttl p{font-size:14px;color:#3c4540}
+#main .slx .ttl .eyebrow{font:800 12.5px/1.2 Inter,sans-serif;letter-spacing:.6px;color:#3d5a86;margin-bottom:6px}
+#main .slx .ttl h1{font:800 24px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin-bottom:6px}
+#main .slx .ttl p{font-size:16px;color:#3c4540}
 #main .slx .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #main .slx .tiles .t img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-#main .slx .tiles .t b{display:block;font:750 14px/1.2 Inter,sans-serif;margin-top:6px}
-#main .slx .tiles .t small{display:block;font-size:12.5px;color:#55605f;margin-top:1px}
+#main .slx .tiles .t b{display:block;font:750 16px/1.2 Inter,sans-serif;margin-top:6px}
+#main .slx .tiles .t small{display:block;font-size:14px;color:#55605f;margin-top:1px}
 #main .slx .photo{position:relative;margin-top:12px}
 #main .slx .photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
-#main .slx .photo .lab{position:absolute;background:#fbfcfe;border:1px solid #cbd7ec;border-radius:20px;padding:3px 9px;font:750 11.5px Inter,sans-serif;color:#34507a;box-shadow:0 2px 6px #0002;white-space:nowrap}
+#main .slx .photo .lab{position:absolute;background:#fbfcfe;border:1px solid #cbd7ec;border-radius:20px;padding:3px 9px;font:750 13px Inter,sans-serif;color:#34507a;box-shadow:0 2px 6px #0002;white-space:nowrap}
 #main .slx .steps3{display:flex;align-items:flex-start;justify-content:space-between;margin-top:14px;text-align:center}
 #main .slx .steps3 .s{flex:1}
 #main .slx .steps3 .s svg{width:56px;height:48px}
-#main .slx .steps3 b{display:block;font:750 13.5px Inter,sans-serif;margin-top:4px}
-#main .slx .steps3 small{display:block;font-size:12px;color:#55605f}
-#main .slx .steps3 .ar{color:#7f95b8;font-size:18px;margin-top:16px}
+#main .slx .steps3 b{display:block;font:750 15px Inter,sans-serif;margin-top:4px}
+#main .slx .steps3 small{display:block;font-size:13.5px;color:#55605f}
+#main .slx .steps3 .ar{color:#4e668d;font-size:20px;margin-top:16px}
 #main .slx .rows .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
 #main .slx .rows .r:first-child{border-top:0}
 #main .slx .rows .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
 #main .slx .rows .ic svg{width:30px;height:28px}
 #main .slx .rows .r span.t{flex:1}
-#main .slx .rows .r b{display:block;font:750 14.5px/1.25 Inter,sans-serif}
-#main .slx .rows .r small{display:block;font-size:12.5px;color:#55605f}
-#main .slx .rows .chev,#main .slx .xrow .chev{color:#4f6a94;font:20px/1 Arial}
+#main .slx .rows .r b{display:block;font:750 16px/1.25 Inter,sans-serif}
+#main .slx .rows .r small{display:block;font-size:14px;color:#55605f}
+#main .slx .rows .chev,#main .slx .xrow .chev{color:#21467e;font:22px/1 Arial}
 #main .slx .qa{margin-top:12px}
 #main .slx .qa .q{border-top:1px solid var(--rule);padding:11px 0}
 #main .slx .qa .q:first-child{border-top:0;padding-top:2px}
 #main .slx .qa .bubble{display:inline-block}
-#main .slx .qa .lf{display:flex;gap:10px;margin-top:7px;font-size:13px;color:#3c4540}
-#main .slx .qa .lf i{font:800 9.5px/1.9 Inter,sans-serif;letter-spacing:.5px;color:#4f6a94;font-style:normal;white-space:nowrap}
+#main .slx .qa .lf{display:flex;gap:10px;margin-top:7px;font-size:14px;color:#3c4540}
+#main .slx .qa .lf i{font:800 12.5px/1.9 Inter,sans-serif;letter-spacing:.5px;color:#21467e;font-style:normal;white-space:nowrap}
 #main .slx .cream{background:#e7eefa}
 #main .slx .update{background:#fbfcfe;border:1px solid #cfd8e6;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
-#main .slx .update .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.6px;color:#4f6a94}
-#main .slx .update h3{font:800 15px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
+#main .slx .update .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.6px;color:#21467e}
+#main .slx .update h3{font:800 16px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
 #main .slx .alertc{background:#fbede7;border:1px solid #f0cdbf}
 #main .slx .alertc h2{color:#8a3a27}
 #main .slx .alertc .link{border-top-color:#efcfc3;color:#8a3a27}
@@ -181,71 +181,71 @@
 #main .slx .xrow{display:flex;align-items:center;gap:12px;padding:12px 4px 14px}
 #main .slx .xrow svg{width:40px;height:34px;flex:none}
 #main .slx .xrow span{flex:1}
-#main .slx .xrow b{display:block;font:750 14.5px Inter,sans-serif}
-#main .slx .xrow small{font-size:12.5px;color:#55605f}
+#main .slx .xrow b{display:block;font:750 16px Inter,sans-serif}
+#main .slx .xrow small{font-size:14px;color:#55605f}
 #main .slx .twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #main .slx .twin div{background:#e7eefa;border-radius:12px;padding:10px 12px}
-#main .slx .twin b{display:block;font:750 13.5px Inter,sans-serif}
-#main .slx .twin small{font-size:12.5px;color:#55605f}
-#main .slx .qlab{font:800 10.5px Inter,sans-serif;letter-spacing:.5px;color:#4f6a94;margin:12px 0 2px}
+#main .slx .twin b{display:block;font:750 15px Inter,sans-serif}
+#main .slx .twin small{font-size:14px;color:#55605f}
+#main .slx .qlab{font:800 12.5px Inter,sans-serif;letter-spacing:.5px;color:#21467e;margin:12px 0 2px}
 #main .slx .qrows .qr{padding:10px 0;border-top:1px solid var(--rule)}
 #main .slx .qrows .qr:first-child{border-top:0}
-#main .slx .qrows b{display:block;font:750 14.5px/1.3 Inter,sans-serif}
-#main .slx .qrows span{display:block;font-size:13.5px;color:#3d5a86;margin-top:2px}
+#main .slx .qrows b{display:block;font:750 16px/1.3 Inter,sans-serif}
+#main .slx .qrows span{display:block;font-size:15px;color:#3d5a86;margin-top:2px}
 #main .slx .ftiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #main .slx .ftiles div{background:#f8f1da;border-radius:12px;padding:10px 12px}
-#main .slx .ftiles b{display:block;font:750 14px Inter,sans-serif;margin-bottom:2px}
-#main .slx .ftiles span{font-size:13px;color:#3c4540;line-height:1.35}
-#main .slx .solo{display:flex;align-items:center;padding:4px 14px 18px;font-weight:700;font-size:14.5px;color:#3d5a86}
+#main .slx .ftiles b{display:block;font:750 16px Inter,sans-serif;margin-bottom:2px}
+#main .slx .ftiles span{font-size:14px;color:#3c4540;line-height:1.35}
+#main .slx .solo{display:flex;align-items:center;padding:4px 14px 18px;font-weight:700;font-size:16px;color:#3d5a86}
 #main .slx .solo span{flex:1}
-#main .slx .solo b{font:20px/1 Arial}
+#main .slx .solo b{font:22px/1 Arial}
 #main .slx p.more{margin-top:10px}
 #main .slx .card.peach{background:#fbeae0}
-#main .slx .card.peach .eyebrow{color:#9a5a3c}
+#main .slx .card.peach .eyebrow{color:#935639}
 #main .slx .card.peach .link{border-top-color:#f0d3c2}
-#main .slx p.dots{margin-top:10px;font:650 13.5px/1.5 Inter,sans-serif;color:#2b2a24}
-#main .slx .cta{display:block;width:100%;margin:14px 0 3px;border:0;border-radius:24px;min-height:44px;background:#3d5a86;color:#fff;font:750 15px Inter,sans-serif}
+#main .slx p.dots{margin-top:10px;font:650 15px/1.5 Inter,sans-serif;color:#2b2a24}
+#main .slx .cta{display:block;width:100%;margin:14px 0 3px;border:0;border-radius:24px;min-height:44px;background:#3d5a86;color:#fff;font:750 16px Inter,sans-serif}
 #main .slx .card.gtk{background:#e2efe6}
 #main .slx .card.gtk .eyebrow{color:#2f6a52}
 #main .slx .card.gtk .spot svg path,#main .slx .card.gtk .spot svg circle{stroke:#2f6a52}
 #main .slx ul.elist{list-style:none;padding:0;margin:10px 0 2px}
-#main .slx ul.elist li{position:relative;padding:5px 0 5px 18px;font-size:14.5px}
+#main .slx ul.elist li{position:relative;padding:5px 0 5px 18px;font-size:16px}
 #main .slx ul.elist li:before{content:'';position:absolute;left:3px;top:13px;width:6px;height:6px;border-radius:50%;background:#7f95b8}
-#main .slx p.safe{margin-top:10px;font-size:13.5px;color:#3d5a86}
+#main .slx p.safe{margin-top:10px;font-size:15px;color:#3d5a86}
 #main .slx .artopen{gap:0}
 #main .slx .artopen .eyebrow{margin-bottom:6px}
 #main .slx .artopen .oa{display:flex;align-items:center;gap:6px;margin-top:-2px}
 #main .slx .artopen .oa p{flex:1}
 #main .slx .artopen .sd-art{width:104px;height:104px;flex:none;margin:-10px -8px -12px 0}
 #main .slx .say{background:#fffaf6;border-radius:12px;padding:10px 12px;margin:12px 0 0}
-#main .slx .say .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.5px;color:#9a5a3c;margin-bottom:3px}
-#main .slx .say p{font-size:14px;color:#2b2a24;font-style:italic}
+#main .slx .say .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.5px;color:#935639;margin-bottom:3px}
+#main .slx .say p{font-size:16px;color:#2b2a24;font-style:italic}
 #main .slx .card.peach.feature:has(.say){flex-wrap:wrap}
 #main .slx .card.peach.feature .say{flex-basis:100%}
 #main .slx .sched{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid #efe4c2}
 #main .slx .sch-h,#main .slx .sch-r{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;padding:5px 8px}
-#main .slx .sch-h{background:#f8f1da;font:750 13px Inter,sans-serif}
+#main .slx .sch-h{background:#f8f1da;font:750 14px Inter,sans-serif}
 #main .slx .sch-h b{text-align:center}
-#main .slx .sch-r .tm{font:650 12.5px Inter,sans-serif;color:#7a6a3c}
-#main .slx .sch-r .c{text-align:center;border-radius:8px;padding:5px 4px;font-size:12.5px;font-weight:600}
+#main .slx .sch-r .tm{font:650 14px Inter,sans-serif;color:#736439}
+#main .slx .sch-r .c{text-align:center;border-radius:8px;padding:5px 4px;font-size:14px;font-weight:600}
 #main .slx .c.o{background:#f1ece0}
 #main .slx .c.p{background:#e2eaf8}
 #main .slx .c.n{background:#e9ecf6}
 #main .slx .c.f{background:#f8e1d6}
 #main .slx .c.w{background:#e2efe6}
 #main .slx .card.gtkw{background:#e2efe6}
-#main .slx .explore{text-align:center;padding:6px 0 22px;font:700 14px Inter,sans-serif;color:#3d5a86}
-#main .slx .cnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-size:13.5px;color:#3c4540}
+#main .slx .explore{text-align:center;padding:6px 0 22px;font:700 16px Inter,sans-serif;color:#3d5a86}
+#main .slx .cnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-size:15px;color:#3c4540}
 #main .slx .cnote svg{width:26px;height:24px;flex:none}
 
-#main .slx .eyebrow{font-size:12px;font-weight:700}
-#main .slx .hero .eyebrow{font-size:12px}
+#main .slx .eyebrow{font-size:13.5px;font-weight:700}
+#main .slx .hero .eyebrow{font-size:13.5px}
 #main .slx a{color:inherit;text-decoration:none}
 #main .slx .brand{padding:0 4px;margin-bottom:4px}
 #main .slx .head{margin:6px 0 12px}
 #main .slx .seg a.active{background:#3d5a86;color:#fff;border-radius:22px}
 #main .slx .seg a{color:#3d5a86}
-#main .slx .tabs a{font-size:12.5px}
+#main .slx .tabs a{font-size:14px}
 #main .slx .link{color:#3d5a86}
 #main .slx p.after{margin-top:10px}
 #main .slx .photo{margin-bottom:0}
@@ -253,16 +253,16 @@
 #main .slx .tiles{margin-top:12px;clear:both}
 #main .slx .photo,#main .slx p.after{clear:both}
 #main .slx .tiles .t img,#main .slx .tiles .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-#main .slx .tiles .ph{background:#dfe3e2;display:grid;place-items:center;font-size:12px;color:#6a706e}
+#main .slx .tiles .ph{background:#dfe3e2;display:grid;place-items:center;font-size:13.5px;color:#636866}
 #main .slx .rows{margin-top:6px;clear:both}
 #main .slx .rows .r small em{font-style:normal;font-weight:700;color:#191c20}
 #main .slx .c0{background:#e2eaf8}
 #main .slx .qicon svg{width:36px;height:31px}
 #main .slx .rows .ic svg{width:32px;height:30px}
-#main .slx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#3d5a86}
+#main .slx .flink{display:block;margin-top:6px;font:700 16px Inter,sans-serif;color:#3d5a86}
 #main .slx .celebrate{margin-bottom:12px}
 #main .slx .celebrate p{margin-top:3px}
-#main .slx .feature .copy p{font-size:14px}
+#main .slx .feature .copy p{font-size:16px}
 #main div.slx.slx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}
 #main .slx a[role=button]{cursor:pointer;text-decoration:none}
 #main .slx .seg a{cursor:pointer}
@@ -285,17 +285,17 @@
 #main .slx .stats{display:flex;gap:8px;margin:12px 0 2px;clear:both}
 #main .slx .stat{flex:1;border-radius:14px;padding:10px 12px 11px;background:#e7eefa}
 #main .slx .stat.c1{background:#ecebf7}
-#main .slx .stat small{display:block;font-size:10.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#3d5a86}
+#main .slx .stat small{display:block;font-size:12.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#3d5a86}
 #main .slx .stat.c1 small{color:#5a5688}
-#main .slx .stat strong{display:block;font:800 21px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:3px 0 1px;color:#191c20;white-space:nowrap}
-#main .slx .stat span{display:block;font-size:12.5px;color:#4a4f5a}
+#main .slx .stat strong{display:block;font:800 22px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:3px 0 1px;color:#191c20;white-space:nowrap}
+#main .slx .stat span{display:block;font-size:14px;color:#4a4f5a}
 /* three icon steps with arrows */
 #main .slx .steps3 .s svg{width:58px;height:50px}
 #main .slx .steps3 .ic{width:58px;height:50px;margin:0 auto;display:grid;place-items:center}
 #main .slx .steps3 .ar{flex:none;width:12px}
 #main .slx .symptoms .qicon{width:52px;height:46px}
 #main .slx .symptoms .qicon svg{width:40px;height:34px}
-#main .slx .symptoms small{display:block;font-size:12.5px;color:#55605f}
+#main .slx .symptoms small{display:block;font-size:14px;color:#55605f}
 #main .slx .pairitem{min-width:0}
 #main .slx .pairitem svg{width:38px;height:32px}
 #main .slx .pair .pairitem:first-child{background:#fbf1dd}
@@ -304,23 +304,23 @@
 #main .slx .tiles.three .t img{aspect-ratio:1/1}
 #main .slx .prompt{text-decoration:none}
 #main .slx p.after{margin-top:10px}
-#main .slx .flink{display:block;font-weight:700;font-size:14.5px;color:#3d5a86;margin-top:8px}
+#main .slx .flink{display:block;font-weight:700;font-size:16px;color:#3d5a86;margin-top:8px}
 #main .slx .flink+.flink{margin-top:4px}
 #main .slx .feature{align-items:center}  /* Dec 18 (Yarden): side-note pictures centered, like every guide */
 #main .slx .feature .spot{margin-top:0}
 #main .slx .next{width:100%;margin-bottom:12px}
 #main .slx .next.static b{display:none}
-#main .slx p.foot{font-size:12.5px;text-align:center;color:#55605f;margin:4px 8px 18px;line-height:1.4}
+#main .slx p.foot{font-size:14px;text-align:center;color:#55605f;margin:4px 8px 18px;line-height:1.4}
 
 /* ---------- top-card pictures: one example drawn as a little chart, on white ---------- */
 #main .slx .viz{background:#fff;border-radius:14px;padding:12px 12px 12px;box-shadow:0 1px 3px #2a3a5a0a}
-#main .slx .viz .vh{font:750 13px/1.25 Inter,sans-serif;color:#3d5a86;margin:0 0 9px}
-#main .slx .hero .cap{font-size:13.5px;color:#3c4540;line-height:1.38}
+#main .slx .viz .vh{font:750 14px/1.25 Inter,sans-serif;color:#3d5a86;margin:0 0 9px}
+#main .slx .hero .cap{font-size:15px;color:#3c4540;line-height:1.38}
 /* lanes (newborn, longer nights) */
 #main .slx .lane{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:8px;margin-top:7px}
-#main .slx .lane>b{font:700 13px Inter,sans-serif;color:#191c20}
+#main .slx .lane>b{font:700 14px Inter,sans-serif;color:#191c20}
 #main .slx .bar{display:flex;gap:3px;height:28px;border-radius:8px;overflow:hidden;background:#f1f4fa}
-#main .slx .bar i{display:grid;place-items:center;font:700 11.5px/1 Inter,sans-serif;font-style:normal;white-space:nowrap;border-radius:6px}
+#main .slx .bar i{display:grid;place-items:center;font:700 13px/1 Inter,sans-serif;font-style:normal;white-space:nowrap;border-radius:6px}
 #main .slx .bar .up{background:#f7e3c9;color:#8a5a26}
 #main .slx .bar .sl{background:#3d5a86;color:#fff}
 #main .slx .bar .lt{background:#aabbd9;color:#fff}
@@ -328,43 +328,43 @@
 /* the sleep wave (sleep matures) */
 #main .slx .wave{position:relative}
 #main .slx .wave svg{width:100%;height:auto;display:block}
-#main .slx .wave .wl{position:absolute;left:0;font:600 11px Inter,sans-serif;color:#55605f}
+#main .slx .wave .wl{position:absolute;left:0;font:600 13px Inter,sans-serif;color:#55605f}
 /* a day of naps (three naps, two naps) */
 #main .slx .day{position:relative;height:30px;border-radius:8px;background:#f1f4fa;margin-top:4px}
 #main .slx .day i{position:absolute;top:4px;bottom:4px;border-radius:6px;background:#3d5a86}
 #main .slx .day i.soft{background:#aabbd9}
-#main .slx .day i.free{background:#f7e3c9;color:#8a5a26;font:700 11.5px/22px Inter,sans-serif;font-style:normal;text-align:center}
+#main .slx .day i.free{background:#f7e3c9;color:#8a5a26;font:700 13px/22px Inter,sans-serif;font-style:normal;text-align:center}
 #main .slx .daylab{position:relative;height:30px;margin-bottom:2px}
-#main .slx .daylab span{position:absolute;transform:translateX(-50%);text-align:center;font:700 11.5px/1.2 Inter,sans-serif;color:#191c20;white-space:nowrap}
-#main .slx .daylab small{display:block;font-weight:500;color:#55605f;font-size:11px}
-#main .slx .ends{display:flex;justify-content:space-between;font:600 11px Inter,sans-serif;color:#55605f;margin-top:5px}
+#main .slx .daylab span{position:absolute;transform:translateX(-50%);text-align:center;font:700 13px/1.2 Inter,sans-serif;color:#191c20;white-space:nowrap}
+#main .slx .daylab small{display:block;font-weight:500;color:#55605f;font-size:13px}
+#main .slx .ends{display:flex;justify-content:space-between;font:600 13px Inter,sans-serif;color:#55605f;margin-top:5px}
 #main .slx .ends span:last-child{text-align:right}
 #main .slx .row2{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;margin-top:7px}
-#main .slx .row2>b{font:700 12.5px Inter,sans-serif}
+#main .slx .row2>b{font:700 14px Inter,sans-serif}
 #main .slx .row2 .day{margin-top:0}
 /* pickers: bedtime (three naps), wake-up (two naps) */
 #main .slx .pick{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;background:#f4f6fb;border-radius:14px;padding:8px 8px 8px 14px}
-#main .slx .pick>b{font:700 14px Inter,sans-serif;color:#191c20;white-space:nowrap}
+#main .slx .pick>b{font:700 16px Inter,sans-serif;color:#191c20;white-space:nowrap}
 #main .slx .pick .stp{display:flex;align-items:center;gap:8px}
-#main .slx .pick .stp button{width:32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid #cbd7ec;color:#3d5a86;font:600 18px/1 Inter,sans-serif;text-align:center;display:grid;place-items:center}
-#main .slx .pick .stp strong{font:800 16px Inter,sans-serif;min-width:62px;text-align:center;color:#191c20}
+#main .slx .pick .stp button{width:32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid #cbd7ec;color:#3d5a86;font:600 20px/1 Inter,sans-serif;text-align:center;display:grid;place-items:center}
+#main .slx .pick .stp strong{font:800 17px Inter,sans-serif;min-width:62px;text-align:center;color:#191c20}
 #main .slx .lastnap{margin-top:12px}
 #main .slx .lastnap .day i{top:4px}
-#main .slx .lastnap .lbl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6px;font:700 12.5px/1.25 Inter,sans-serif;color:#191c20}
+#main .slx .lastnap .lbl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6px;font:700 14px/1.25 Inter,sans-serif;color:#191c20}
 #main .slx .lastnap .lbl span:nth-child(2){text-align:center}
 #main .slx .lastnap .lbl span:last-child{text-align:right}
-#main .slx .lastnap .lbl small{display:block;font-weight:500;color:#55605f;font-size:12px}
+#main .slx .lastnap .lbl small{display:block;font-weight:500;color:#55605f;font-size:13.5px}
 #main .slx .naps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 #main .slx .naps div{border-radius:12px;padding:9px 12px 10px;background:#fbf1dd}
 #main .slx .naps div:last-child{background:#e7eefa}
-#main .slx .naps small{display:block;font:700 12px Inter,sans-serif;color:#55605f}
-#main .slx .naps strong{display:block;font:800 18px/1.2 'Inter Display',Inter,sans-serif;margin-top:2px;white-space:nowrap}
+#main .slx .naps small{display:block;font:700 13.5px Inter,sans-serif;color:#55605f}
+#main .slx .naps strong{display:block;font:800 20px/1.2 'Inter Display',Inter,sans-serif;margin-top:2px;white-space:nowrap}
 
 /* Dec 17 (Yarden): the glance numbers sit inside the top card's white panel, under a rule */
 #main .slx .vstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid #e3e7ee}
-#main .slx .vstats small{display:block;font-size:10.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#3d5a86}
-#main .slx .vstats strong{display:block;font:800 19px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:4px 0 2px;color:#191c20;white-space:nowrap}
-#main .slx .vstats span{display:block;font-size:12.5px;color:#55605f}
+#main .slx .vstats small{display:block;font-size:12.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#3d5a86}
+#main .slx .vstats strong{display:block;font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:4px 0 2px;color:#191c20;white-space:nowrap}
+#main .slx .vstats span{display:block;font-size:14px;color:#55605f}
 #main .slx .hero .link{margin-top:0;border-top-color:#cfd9ea}
 /* noisy sleeper: icon rows with a line each */
 #main .slx .rows{margin-top:8px}
@@ -372,7 +372,7 @@
 #main .slx .rows .ic{width:44px;height:44px}
 #main .slx .rows .ic svg{width:32px;height:30px}
 #main .slx .rows .r span.t{min-width:0}
-#main .slx .rows .r small{font-size:13px}
+#main .slx .rows .r small{font-size:14px}
 #main .slx .rows+.link,#main .slx .asks+.link{margin-top:6px}
 /* what do I do when he wakes: question bubbles, one per row, each opens a page */
 #main .slx .asks{display:flex;flex-direction:column;gap:9px;margin-top:12px}
@@ -380,7 +380,7 @@
 #main .slx .ask .bubble{display:inline-block}
 #main .slx .ask .chev{margin-left:auto}
 /* links inside Good to know / heads up: divided rows, like the white cards */
-#main .slx .feature .link{border-top-color:#cfd9ea;font-size:14px}
+#main .slx .feature .link{border-top-color:#cfd9ea;font-size:16px}
 #main .slx .feature .link+.link{margin-top:0}
 #main .slx .card.peach .link{border-top-color:#efd2c2}
 #main .slx .link span{min-width:0;overflow:hidden}
@@ -388,71 +388,71 @@
 /* Dec 17: Sleep's own stage tabs, like Health and Childcare (the scrolling stage bar is hidden here) */
 #main .hub-page:has(.slx) .hub-stagebar,#main .hub-page:has(.slx)>.st-pills{display:none}
 #main .slx .tabs{gap:5px;margin:0 0 14px}
-#main .slx .tabs a{flex:1 1 auto;padding:0 6px;font-size:12px!important;cursor:pointer;position:relative}
+#main .slx .tabs a{flex:1 1 auto;padding:0 6px;font-size:13.5px!important;cursor:pointer;position:relative}
 #main .slx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#3d5a86}
 #main .slx .sl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #main .slx .complete{text-align:center;margin:0 0 12px}
 /* Dec 17 consistency pass: the baby's name and age under "Sleep" match the other guides */
-#main .hub-page:has(.slx) .monthly-page-header p{font-size:14px;color:#3c4540}
+#main .hub-page:has(.slx) .monthly-page-header p{font-size:16px;color:#3c4540}
 /* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
 #main .slx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .slx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
 #main .slx .fit{white-space:normal}
 /* Dec 19: Newborn subpages (js/sleep-subs.js) */
 #main .slx.sls .hero .viz{background:#fff;border-radius:14px;padding:12px}
-#main .slx.sls .vh{font:750 13px Inter,sans-serif;color:#34507a;margin:0 0 8px}
-#main .slx.sls .vnote{font-size:12.5px;color:#55605f;margin-top:8px}
+#main .slx.sls .vh{font:750 14px Inter,sans-serif;color:#34507a;margin:0 0 8px}
+#main .slx.sls .vnote{font-size:14px;color:#55605f;margin-top:8px}
 #main .slx.sls .seg{background:#e7eefa;box-shadow:none;height:34px;margin:0 0 10px}
-#main .slx.sls .seg a{font-size:13px;font-weight:700}
+#main .slx.sls .seg a{font-size:14px;font-weight:700}
 #main .slx.sls .card .seg{margin-top:12px}
 #main .slx.sls .photo{margin-top:0}
 #main .slx.sls .photo img{aspect-ratio:3/2}
-#main .slx.sls .photo .lab{font-size:12px}
+#main .slx.sls .photo .lab{font-size:13.5px}
 #main .slx.sls .bedph .hs{cursor:pointer;animation:slspulse 2.4s ease-out 2}
-#main .slx.sls .bedph .hs:after{content:' ›';color:#7f95b8}
+#main .slx.sls .bedph .hs:after{content:' ›';color:#4e668d}
 @keyframes slspulse{0%{box-shadow:0 0 0 0 #3d5a8655}70%{box-shadow:0 0 0 10px #3d5a8600}100%{box-shadow:0 0 0 0 #3d5a8600}}
-#main .slx.sls .why{font-size:13px;line-height:1.4;color:#3c4540;margin-top:10px}
+#main .slx.sls .why{font-size:14px;line-height:1.4;color:#3c4540;margin-top:10px}
 #main .slx.sls .why b{color:#191c20}
 #main .slx.sls .ringv{display:flex;align-items:center;gap:14px}
 #main .slx.sls .ring{width:70px;height:70px;flex:none}
 #main .slx.sls .ring .arc{animation:slsring 1.6s ease-out}
 @keyframes slsring{from{stroke-dashoffset:163.4}to{stroke-dashoffset:40}}
-#main .slx.sls .ringv p{font-size:13.5px;line-height:1.4;color:#3c4540}
+#main .slx.sls .ringv p{font-size:15px;line-height:1.4;color:#3c4540}
 #main .slx.sls .ringv p b{color:#191c20}
 #main .slx.sls .tiles .tp{position:relative}
 #main .slx.sls .tiles .tp img{width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:12px;display:block}
 #main .slx.sls .tiles.three .tp img{aspect-ratio:1/1}
-#main .slx.sls .tiles .nb{position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;background:#3d5a86;color:#fff;font:800 12px/22px Inter,sans-serif;text-align:center}
+#main .slx.sls .tiles .nb{position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;background:#3d5a86;color:#fff;font:800 13.5px/22px Inter,sans-serif;text-align:center}
 #main .slx.sls .tiles.outfit{grid-template-columns:1fr 18px 1fr;align-items:center}
 #main .slx.sls .tiles.outfit img{width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:12px;display:block;border:4px solid #fff;box-shadow:0 0 0 1px #e8eae5}
-#main .slx.sls .tiles .plus{text-align:center;font:700 18px Inter,sans-serif;color:#7f95b8}
+#main .slx.sls .tiles .plus{text-align:center;font:700 20px Inter,sans-serif;color:#4e668d}
 #main .slx.sls .xchips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
-#main .slx.sls .xchips span{background:#f1f4fa;border-radius:12px;padding:10px 4px;text-align:center;font:700 12.5px Inter,sans-serif;color:#4a5360;position:relative}
-#main .slx.sls .xchips span:before{content:'✕';display:block;color:#b0573f;font-size:13px;margin-bottom:2px}
+#main .slx.sls .xchips span{background:#f1f4fa;border-radius:12px;padding:10px 4px;text-align:center;font:700 14px Inter,sans-serif;color:#4a5360;position:relative}
+#main .slx.sls .xchips span:before{content:'✕';display:block;color:#a1503a;font-size:14px;margin-bottom:2px}
 #main .slx.sls .rows .r.still{cursor:default}
-#main .slx.sls .link small.src{font-size:12px;color:#55605f;font-weight:600;margin-left:auto}
+#main .slx.sls .link small.src{font-size:13.5px;color:#55605f;font-weight:600;margin-left:auto}
 #main .slx.sls .link small.src+b{margin-left:6px}
 #main .slx.sls .urg{background:#fbe9e3;box-shadow:none}
 #main .slx.sls .urg h2{color:#8a3a27}
-#main .slx.sls .urg h2{font-size:18.5px}#main .slx.sls .urg p{font-size:14px;line-height:1.42;margin-top:4px;color:#3c4540}#main .slx.sls .urg .link{border-top-color:#f0cdbf;color:#8a3a27}#main .slx.sls .urg .link b{color:#8a3a27}
+#main .slx.sls .urg h2{font-size:20px}#main .slx.sls .urg p{font-size:16px;line-height:1.42;margin-top:4px;color:#3c4540}#main .slx.sls .urg .link{border-top-color:#f0cdbf;color:#8a3a27}#main .slx.sls .urg .link b{color:#8a3a27}
 #main .slx.sls .urg p b{color:#8a3a27}
 #main .slx.sls .hero .heroimage{aspect-ratio:3/2}
 #main .slx.sls .hero .viz .tiles{margin-top:0}
 #main .slx.sls .bedph .hs.active{background:#3d5a86;color:#fff;border-color:#3d5a86}
 #main .slx.sls .bedph .hs.active:after{color:#cbd7ec}
-#main .slx.sls .tiles.arrowed .plus{font-size:20px}
+#main .slx.sls .tiles.arrowed .plus{font-size:22px}
 #main .slx.sls .tiles.outfit.arrowed img{border:0;box-shadow:none;aspect-ratio:1/.85}
 #main .slx.sls .side{display:flex;gap:12px;align-items:center;margin-top:12px}
 #main .slx.sls .side img{width:88px;height:88px;border-radius:14px;object-fit:cover;flex:none}
-#main .slx.sls .side p{font-size:14.5px;line-height:1.42;margin:0}
+#main .slx.sls .side p{font-size:16px;line-height:1.42;margin:0}
 #main .slx.sls .cribs{width:100%;height:auto;margin-top:12px;display:block}
 #main .slx.sls .cribp{margin-top:10px}
 #main .slx.sls .cpair .pairitem{display:flex;flex-direction:column;align-items:center;text-align:center}
 #main .slx.sls .cpair .pairitem svg{margin:0 auto 6px}
 #main .slx.sls .sbar{margin-top:10px}
-#main .slx.sls .sbar>b{display:block;font:700 13.5px Inter,sans-serif;color:#191c20;margin-bottom:4px}
-#main .slx.sls .sbar .bar i,#main .slx.sls .sixh .bar i{font-size:12.5px;padding:0 10px}
+#main .slx.sls .sbar>b{display:block;font:700 15px Inter,sans-serif;color:#191c20;margin-bottom:4px}
+#main .slx.sls .sbar .bar i,#main .slx.sls .sixh .bar i{font-size:14px;padding:0 10px}
 #main .slx.sls .sixh{margin-top:12px;background:#f1f4fa;border-radius:14px;padding:10px 12px}
-#main .slx.sls .sixh .ends{display:flex;justify-content:space-between;font:700 13px Inter,sans-serif;color:#191c20;margin-bottom:6px}
-#main .slx.sls .dnt{display:block;color:#191c20;font-size:15px;margin-bottom:2px}
+#main .slx.sls .sixh .ends{display:flex;justify-content:space-between;font:700 14px Inter,sans-serif;color:#191c20;margin-bottom:6px}
+#main .slx.sls .dnt{display:block;color:#191c20;font-size:16px;margin-bottom:2px}
 #main .slx.sls h1,#main .slx.sls h2,#main .slx.sls p,#main .slx.sls small,#main .slx.sls .copy p{text-wrap:pretty}

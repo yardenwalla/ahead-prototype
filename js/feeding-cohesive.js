@@ -74,7 +74,7 @@ window.FDX_ART=A;window.FDX_tiles=tiles;window.FDX_lanes=lanes;
     ['.tiles .t b', '.tiles', 12], ['.tiles .t small', '.tiles', 11.5], ['.symptoms strong', '.symptoms', 12], ['.symptoms small', '.symptoms', 11.5],
     ['.steps3 b', '.steps3', 12], ['.steps3 small', '.steps3', 11.5], ['.stat span', '.stats', 11.5], ['.stat strong', '.stats', 17],
     ['.bubble', '.prompts', 12.5], ['.link span', null, 12.5], ['.rows .r b', '.rows', 13], ['.rows .r small', '.rows', 12], ['.ask .bubble', null, 12.5], ['.vstats span', '.vstats', 11.5], ['.next p', null, 12], ['.pairitem small', '.pair', 11.5]];
-  window.fdxFit = function () {
+  window.fdxFit = function () { return; // Dec 17 (Yarden): no shrinking to fit; text keeps one size and the copy is written to fit.
     const root = document.querySelector('#main .fdx'); if (!root) return;
     FIT.forEach(([sel, grp, min]) => {
       const groups = new Map();
@@ -160,7 +160,7 @@ window.FDX_STAGES=[
   {tint:'gtk',eyebrow:'Good to know',spot:'grapes',h:'Some foods need a quick fix.',p:'Quarter grapes lengthwise and spread nut butter thinly.',flinks:[['How to make {p} portion safe','rfswaiton'],['Choking first aid','rfsgag']]},
   {h:'So where does milk fit in now?',p:'{S’s} joining you for meals, but breast milk or formula is still {p} main nutrition until one.',day:['One way {p} day might look',[['Morning',['m','Milk'],['f','Breakfast']],['Midday',['m','Milk'],['f','Lunch']],['Afternoon',['m','Milk'],['f','Snack']],['Evening',['f','Dinner'],['m','Milk at bed']]]],after:'An example, not a schedule. Follow {p} cues.',links:[['{P} day of meals & milk','mlday']]},
   {h:'{S} {has} {p} own ideas about dinner.',corner:'bowl',p:'Start with a little. You can always offer more.',bubbles:[['bottle','All milk, no meals?','mlmilk','mlmilk'],['heart','Less interested in milk?','ffmilk','ffmilk'],['bowl','Barely touched {p} dinner?','mlamount','mlamount']],after:'Eating poorly for days, or fewer wet diapers? Call {p} pediatrician.',links:[['Balancing {p} milk & meals','mlamount']]},
-  {tint:'peach',eyebrow:'A little heads up',spot:'cup',h:'And then {s} {turn|turns} one. Already?!',p:'Food will start taking the lead.',flinks:[['Milk, cups & meals at one','mlone']]}]}
+  {tint:'peach',eyebrow:'A little heads up',spot:'cup',h:'Then, just like that, {s} {turn|turns} one.',p:'Food will start taking the lead.',flinks:[['Milk, cups & meals at one','mlone']]}]}
 ];
 })();
 

@@ -189,7 +189,7 @@
       + (mo < 6 ? `<p class="ssw-note"><b>${F('Very common now.')}</b> ${F('Naps of 30–45 minutes are normal at 3–5 months. They get longer with time.')}</p>` : `<p class="ssw-note"><b>${F('Short naps most days?')}</b> ${F('Try the nap 15 minutes earlier or later. A dark room and white noise help.')}</p>`), 'sun');
   }
   function skipProb() {
-    return page('Naps', stageNow() === 2 ? 'What if the catnap doesn’t happen?' : 'What if a nap doesn’t happen?', answer('moon', 'It happens, and that’s okay', 'An earlier bedtime keeps {o} from getting overtired.')
+    return page('Naps', stageNow() === 2 ? 'What if the catnap doesn’t happen?' : 'What if a nap just doesn’t happen?', answer('moon', 'It happens, and that’s okay', 'An earlier bedtime keeps {o} from getting overtired.')
       + psec('Two possible evenings', versus(['ill/asleep.jpg', 'A calm baby asleep in a sleep sack', 'An earlier bedtime', 'Helps {o} catch up, often a calmer night', 'Usually better'], ['ill/overtired.jpg', 'An overtired baby crying', 'The usual bedtime', 'Often an overtired, harder evening', '']))
       + psec('What to do', todo([['Move bedtime earlier', 'About 30 minutes earlier than usual', 'clock'], ['Keep the usual routine', 'The same steps, just a bit earlier', 'book'], ['Watch for sleepy cues', '{S} may be ready sooner than usual', 'eye']])), 'sun');
   }
@@ -394,7 +394,7 @@
       ['d:rolling', 2, 'Once {s} {roll|rolls}', 'Rolling onto {p} tummy?', 'What to do before and after {s} can roll back', 'roll'],
       ['d:swaddleoff', 2, 'Before rolling', 'Stop swaddling at the first try to roll', 'Arms out, in a sleep sack', 'swaddle'],
       ['d:where', 3, 'First 6 months', 'Share a room until at least 6 months', 'And moving to the crib', 'home'],
-      ['d:mattress', 4, 'Before {s} can sit', 'Lower the crib mattress', 'Lowest before {s} {stand|stands}', 'crib']] } };
+      ['d:mattress', 4, 'Before {s} can sit', 'Lower the mattress', 'Lowest before {s} {stand|stands}', 'crib']] } };
   // Topic pages, v3 (Yarden's Nov 20 mockup): stage tabs, the stage and topic up top, "At this stage" in two lines, one
   // picture that shows it, this stage's cards on the topic, then the pages that are always useful. Every line comes from
   // what the guide already says (glance numbers, cards, Worth knowing). [bold, line] per stage: newborn, longer nights,

@@ -2,30 +2,30 @@
 #main div.dvx.dvx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}
 #main .dvx a[role=button],#main .dvx button{cursor:pointer;text-decoration:none}
 #main .dvx button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left}
-#main .dvx .tabs a{cursor:pointer;position:relative;font-size:12.5px}
+#main .dvx .tabs a{cursor:pointer;position:relative;font-size:14px}
 #main .dvx .tabs a.is-now:not(.active)::after{content:'';position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#584684}
 #main .dvx .dv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* one line each: titles, captions and tips never wrap (Yarden, Dec 14) */
 #main .dvx .fit{white-space:nowrap;display:block;min-width:0}
 #main .dvx .rows .r span.t,#main .dvx .tiles .t,#main .dvx .symptoms>div,#main .dvx .stat{min-width:0}
 /* looking ahead / born early */
-#main .dvx .dv-ahead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 2px 12px;font-size:13px;color:#3c4540}
-#main .dvx .dv-ahead button{color:#584684;font-weight:700;font-size:13px;white-space:nowrap}
+#main .dvx .dv-ahead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 2px 12px;font-size:14px;color:#3c4540}
+#main .dvx .dv-ahead button{color:#584684;font-weight:700;font-size:14px;white-space:nowrap}
 #main .dvx .hub-agebasis{margin:-4px 2px 12px}
 /* newborn: the two tummy-time numbers */
 #main .dvx .stats{display:flex;gap:8px;margin:12px 0 4px;clear:both}
 #main .dvx .stat{flex:1;border-radius:14px;padding:10px 12px 11px;background:#ebe6f8}
 #main .dvx .stat.c1{background:#fbeae0}
-#main .dvx .stat small{display:block;font-size:10.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#584684}
-#main .dvx .stat.c1 small{color:#9a5a3c}
-#main .dvx .stat strong{display:block;font:800 21px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:3px 0 1px;color:#191c20}
-#main .dvx .stat span{display:block;font-size:12.5px;color:#4a4f5a}
-#main .dvx h3.sub{font:750 15px/1.2 Inter,sans-serif;margin:14px 0 2px;color:#191c20}
-#main .dvx .symptoms small{display:block;font-size:12.5px;color:#55605f}
+#main .dvx .stat small{display:block;font-size:12.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#584684}
+#main .dvx .stat.c1 small{color:#935639}
+#main .dvx .stat strong{display:block;font:800 22px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.3px;margin:3px 0 1px;color:#191c20}
+#main .dvx .stat span{display:block;font-size:14px;color:#4a4f5a}
+#main .dvx h3.sub{font:750 16px/1.2 Inter,sans-serif;margin:14px 0 2px;color:#191c20}
+#main .dvx .symptoms small{display:block;font-size:14px;color:#55605f}
 #main .dvx .symptoms .qicon{width:52px;height:46px}
 #main .dvx .symptoms .qicon svg{width:40px;height:34px}
 /* 2–3 months: a little conversation */
-#main .dvx .prompt .who{font-size:12.5px;color:#55605f;white-space:nowrap}
+#main .dvx .prompt .who{font-size:14px;color:#55605f;white-space:nowrap}
 #main .dvx .prompt{cursor:default}
 /* photo tiles: two or three across */
 #main .dvx .tiles.three{grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -40,7 +40,7 @@
 #main .dvx a.link.all span{flex:none}
 /* He's awake. Now what? Three big tiles */
 #main .dvx .ways{display:flex;gap:10px;margin-top:12px}
-#main .dvx .ways button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px;background:#f8f5ef;border-radius:16px;padding:18px 6px 16px;font:750 15px/1.2 Inter,sans-serif;color:#191c20;white-space:nowrap}
+#main .dvx .ways button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px;background:#f8f5ef;border-radius:16px;padding:18px 6px 16px;font:750 16px/1.2 Inter,sans-serif;color:#191c20;white-space:nowrap}
 #main .dvx .ways button i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
 #main .dvx .ways button svg{width:24px;height:24px;color:#584684}
 #main .dvx .flink{display:block}
@@ -49,13 +49,13 @@
 #main .dvx .next{width:100%;margin-bottom:12px}
 #main .dvx .next.static b{display:none}
 #main .dvx .next .soon{font-style:normal;margin-left:6px;background:#ebe6f8;border-radius:10px;padding:1px 7px}
-#main .dvx p.foot{font-size:12.5px;text-align:center;color:#55605f;margin:4px 8px 0;line-height:1.4}
+#main .dvx p.foot{font-size:14px;text-align:center;color:#55605f;margin:4px 8px 0;line-height:1.4}
 /* 4–5 months: a photo with a line beside it */
 #main .dvx .media{display:flex;align-items:center;gap:14px;margin:12px 0 2px;clear:both}
 #main .dvx .media img{width:104px;height:104px;border-radius:14px;object-fit:cover;flex:none}
 #main .dvx .media div{min-width:0}
-#main .dvx .media b{display:block;font:750 16px/1.25 Inter,sans-serif;color:#191c20}
-#main .dvx .media span{display:block;font-size:14px;line-height:1.4;color:#4a4f5a;margin-top:3px}
+#main .dvx .media b{display:block;font:750 17px/1.25 Inter,sans-serif;color:#191c20}
+#main .dvx .media span{display:block;font-size:16px;line-height:1.4;color:#4a4f5a;margin-top:3px}
 /* Dec 17 (Yarden): in Good to know / heads-up cards, a divider only sits between links, never above a single link */
 #main .dvx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .dvx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}

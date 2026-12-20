@@ -6,7 +6,7 @@
 
 /* Saved-to-timeline toast: the app's type, in the category's colors */
 #main .journey-notice, #main .journey-notice.is-visit b, #main .journey-notice p { font-family: var(--ui-font) }
-#main .journey-notice.is-visit b { font-size: 15px; font-weight: 600; color: var(--ink) }
+#main .journey-notice.is-visit b { font-size: 16px; font-weight: 600; color: var(--ink) }
 #main .journey-notice[data-cat] { background: var(--year-pale); border-color: color-mix(in srgb, var(--year-accent) 60%, transparent) }
 #main .journey-notice[data-cat] b { color: var(--year-ink) }
 #main .journey-notice[data-cat] p { color: var(--muted) }

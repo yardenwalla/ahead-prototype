@@ -424,14 +424,14 @@
     const dots = [0, 5, 10, 15, 20].map(i => `<circle cx="${X(i)}" cy="${Y(0.42, i).toFixed(1)}" r="4.5" fill="#884866" stroke="#fff" stroke-width="2"/>`).join('');
     const drop = `<polyline points="${[[0, 0.42], [6, 0.42], [12, 0.33], [16, 0.25], [20, 0.2]].map(([i, k]) => `${X(i)},${Y(k, i).toFixed(1)}`).join(' ')}" fill="none" stroke="#9b8f96" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>`;
     return FIG('A growth chart. Staying on the same curve, even a low one, means growing well. Dropping across the curves is worth a check.',
-      `<svg viewBox="0 0 320 172" width="100%" aria-hidden="true" style="font:600 11px/1.2 var(--body-font, system-ui);fill:#6b6170">${ln(1, '#efdbe4', 2)}${ln(0.71, '#efdbe4', 2)}${ln(0.42, '#d9a9be', 2.5)}${drop}${dots}`
+      `<svg viewBox="0 0 320 172" width="100%" aria-hidden="true" style="font:600 13px/1.2 var(--body-font, system-ui);fill:#6b6170">${ln(1, '#efdbe4', 2)}${ln(0.71, '#efdbe4', 2)}${ln(0.42, '#d9a9be', 2.5)}${drop}${dots}`
       + FT(232, Y(1, 20) + 4, 'Bigger') + FT(232, Y(0.42, 20) - 2, 'Smaller,', 'style="fill:#884866"') + FT(232, Y(0.42, 20) + 12, 'growing well', 'style="fill:#884866"') + FT(232, Y(0.2, 20) + 10, 'Dropping across:') + FT(232, Y(0.2, 20) + 24, 'worth a check')
       + FT(24, 168, 'Birth') + FT(224, 168, '1 year', 'text-anchor="end"') + `</svg>`,
       'Staying on the same curve, even a low one, means growing well.'); };
   window.__fdSpurtFig = () => { const bump = (c, h) => `C${c - 18},150 ${c - 14},${150 - h} ${c},${150 - h} C${c + 14},${150 - h} ${c + 18},150 ${c + 34},150`;
     const path = `M20,150 L${90 - 34},150 ${bump(90 - 16, 58)} L${250 - 34},150 ${bump(250 - 16, 58)} L300,150`;
     return FIG('Feeds over the first months: about the same most days, with two short hungrier spells, around 6 weeks and around 3 months.',
-      `<svg viewBox="0 0 320 185" width="100%" aria-hidden="true" style="font:600 11px/1 var(--body-font, system-ui);fill:#6b6170"><path d="M20 150 H300" stroke="#ecd3de" stroke-width="2"/><path d="${path}" fill="#f7d9e5" stroke="#884866" stroke-width="2.5" stroke-linejoin="round"/>`
+      `<svg viewBox="0 0 320 185" width="100%" aria-hidden="true" style="font:600 13px/1 var(--body-font, system-ui);fill:#6b6170"><path d="M20 150 H300" stroke="#ecd3de" stroke-width="2"/><path d="${path}" fill="#f7d9e5" stroke="#884866" stroke-width="2.5" stroke-linejoin="round"/>`
       + FT(90, 82, '2–3 hungrier days', 'text-anchor="middle" style="fill:#884866"') + FT(250, 82, 'Another spurt', 'text-anchor="middle" style="fill:#884866"') + FT(170, 140, 'Calmer weeks', 'text-anchor="middle"')
       + FT(20, 172, 'Birth') + FT(90, 172, '6 weeks', 'text-anchor="middle"') + FT(250, 172, '3 months', 'text-anchor="middle"') + FT(20, 24, 'Feeds a day') + `</svg>`); };
   const CT_PINK = ['#f7d9e5', '#884866'];
