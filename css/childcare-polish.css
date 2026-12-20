@@ -2,20 +2,13 @@
    Loaded after childcare-cohesive.css and childcare-subs.css. Keeps every card, drawing and bubble;
    only alignment, rhythm and finish change. Rules live in the design skill's brand-system.md. */
 
-/* 1. Question bubbles: one clean left edge, no stagger, no tick marks, icons upright and centered */
-#main .ccx .prompts{padding-left:0;gap:10px;margin-top:14px}
-#main .ccx .prompts:before{display:none}
-#main .ccx .prompt:nth-child(n){padding-left:0}
-#main .ccx .prompt{gap:10px}
-#main .ccx .qicon{width:40px;height:40px;transform:none}
-#main .ccx .qicon svg{width:34px;height:30px;transform:none}
-#main .ccx .bubble{padding:9px 14px}
+/* 1. Question bubbles keep their staggered, conversational layout (Yarden, Dec 20: "it looks better that way") */
 #main .ccs .ccs-qa .q{gap:10px}
 #main .ccs .ccs-qa{gap:12px}
 #main .ccs .ccs-qa p{margin:5px 0 0 14px;font-size:14px;line-height:1.4;color:#57524a}
 
 /* small icons carry no sparkle marks: one decoration per card */
-#main .ccx .qicon svg path[d^="M80 9"],
+
 #main .ccx .rows .ic svg path[d^="M80 9"],
 #main .ccx .cnote svg path[d^="M80 9"],
 #main .ccx .xrow svg path[d^="M80 9"],

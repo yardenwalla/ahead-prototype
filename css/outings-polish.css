@@ -1,21 +1,13 @@
 /* Ahead · Outings design polish (Dec 20, Yarden: "do outings and travel next"). Same rules as childcare-polish.css. */
 
-/* 1. Question bubbles: one clean left edge, no stagger, no tick marks, icons upright and centered */
-#main .oax .prompts{padding-left:0;gap:10px;margin-top:14px}
-#main .oax .prompts:before{display:none}
-#main .oax .prompt:nth-child(n){padding-left:0}
-#main .oax .prompt{gap:10px}
-#main .oax .qicon{width:40px;height:40px;transform:none}
-#main .oax .qicon svg{width:34px;height:30px;transform:none}
-#main .oax .bubble{padding:9px 14px}
+/* 1. Question bubbles keep their staggered, conversational layout (Yarden, Dec 20: "it looks better that way") */
 
 /* small icons carry no sparkle marks: one decoration per card */
-#main .oax .qicon svg path[d^="M80 9"],
 #main .oax .rows .ic svg path[d^="M80 9"],
 #main .oax .cnote svg path[d^="M80 9"],
 #main .oax .xrow svg path[d^="M80 9"],
 #main .oax .ig svg path[d^="M80 9"]{display:none}
-#main .oax .ic svg path[stroke-width],#main .oax .qicon svg path[stroke-width],#main .oax .dgrid .tile svg path[stroke-width],#main .oax .cnote svg path[stroke-width]{display:none}
+#main .oax .ic svg path[stroke-width],#main .oax .dgrid .tile svg path[stroke-width],#main .oax .cnote svg path[stroke-width]{display:none}
 /* destination tiles: a clear icon, centered in its tile */
 #main .oax .dgrid .tile svg{width:48px;height:41px}
 
@@ -80,3 +72,23 @@
 /* 10. Countdown and drive timelines: small lines keep normal spacing */
 #main .oax .drive .d .t small{line-height:1.4;display:block;margin-top:2px}
 #main .oax .drive .d .t{line-height:1.3}
+
+/* 11. Photo tiles (main page, "And before you head out…"): two tappable tiles side by side */
+#main .oax .ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#main .oax .ptiles .pt{display:flex;flex-direction:column;text-align:left;background:#fef2ea;border:0;border-radius:16px;padding:6px 6px 12px;font:inherit;color:inherit;cursor:pointer;min-height:40px}
+#main .oax .ptiles .pt img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+#main .oax .ptiles .pt b{font-size:16px;font-weight:700;margin:8px 6px 0;line-height:1.25}
+#main .oax .ptiles .pt small{font-size:14px;line-height:1.35;margin:2px 6px 0;color:#5a5048}
+
+/* 12. Timelines (Passport to plane, a morning out pumping): dots on a connecting line, like Childcare's countdown.
+       The last stop is filled: that's where you're headed. */
+#main .oax .oa-when{list-style:none;margin:14px 0 0;padding:0}
+#main .oax .oa-when li{position:relative;padding:0 0 16px 28px}
+#main .oax .oa-when li:last-child{padding-bottom:0}
+#main .oax .oa-when li:before{content:'';position:absolute;left:3px;top:4px;width:12px;height:12px;border-radius:50%;background:#fde3d3;border:2px solid #b8714d;box-sizing:border-box;z-index:1}
+#main .oax .oa-when li:after{content:'';position:absolute;left:8.5px;top:15px;bottom:-4px;width:1.5px;background:#f0c8b0}
+#main .oax .oa-when li:last-child:after{display:none}
+#main .oax .oa-when li:last-child:before{background:#8a4a2c;border-color:#8a4a2c}
+#main .oax .oa-when .k{display:block;font-style:normal;font-size:13px;font-weight:700;color:#8a4a2c;line-height:1.3}
+#main .oax .oa-when b{display:block;font-size:16px;font-weight:700;line-height:1.3;margin-top:1px}
+#main .oax .oa-when small{display:block;font-size:14px;line-height:1.4;color:#5a5048;margin-top:2px}
