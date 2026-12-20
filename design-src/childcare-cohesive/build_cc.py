@@ -133,11 +133,11 @@ P['find-care'] = (head(seg=0)
    f'<svg class="spark" viewBox="0 0 30 30" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"><path d="M5 12 8 3M13 15l8-7m-3 16 9-2"/></svg></section>')  # Dec 17: every top card has a picture
  + card('Picture what his days could look like.', '', tiles([('card-center', 'Daycare center', 'Other babies, with teachers.'), ('card-home', 'Home daycare', 'A smaller group, in someone’s home.'),
         ('card-nanny', 'Nanny', 'One-on-one or shared, at home.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure? Take the quick quiz'))
- + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Need an extra pair of hands?</b><small>Babysitters, night nannies and more</small></span><b class="chev">›</b></div></section>'  # Dec 20 (Yarden): moved up so two small link cards never sit back to back
  + card('Now think about your days, too.', 'Your hours, budget and backup options can narrow it down.',
         bubbles([('clock', 'Will it work with my hours?'), ('coin', 'Can we afford it?'), ('heart', 'What if he gets sick?')]) + link('Compare your options') + link('Ways to help pay for care'), 'heartchat')
  + feature('A LITTLE HEADS UP', 'Still deciding? Start looking anyway.', 'Spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
  + card('Starting to find some favorites?', 'After a few visits, it’s surprisingly hard to remember who said what.', link('Your shortlist'), 'chat')
+ + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Need an extra pair of hands?</b><small>Babysitters, night nannies and more</small></span><b class="chev">›</b></div></section>'
  + '<button class="complete">We’ve chosen care</button>' + nxt('once you’ve chosen care', 'His first day is coming.', 'A little practice before the big goodbye.'))
 # ---------- Stage 2 · Get ready ----------
 P['get-ready'] = (head(seg=1)
