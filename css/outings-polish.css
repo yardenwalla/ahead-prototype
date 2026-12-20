@@ -1,0 +1,82 @@
+/* Ahead · Outings design polish (Dec 20, Yarden: "do outings and travel next"). Same rules as childcare-polish.css. */
+
+/* 1. Question bubbles: one clean left edge, no stagger, no tick marks, icons upright and centered */
+#main .oax .prompts{padding-left:0;gap:10px;margin-top:14px}
+#main .oax .prompts:before{display:none}
+#main .oax .prompt:nth-child(n){padding-left:0}
+#main .oax .prompt{gap:10px}
+#main .oax .qicon{width:40px;height:40px;transform:none}
+#main .oax .qicon svg{width:34px;height:30px;transform:none}
+#main .oax .bubble{padding:9px 14px}
+
+/* small icons carry no sparkle marks: one decoration per card */
+#main .oax .qicon svg path[d^="M80 9"],
+#main .oax .rows .ic svg path[d^="M80 9"],
+#main .oax .cnote svg path[d^="M80 9"],
+#main .oax .xrow svg path[d^="M80 9"],
+#main .oax .ig svg path[d^="M80 9"]{display:none}
+#main .oax .ic svg path[stroke-width],#main .oax .qicon svg path[stroke-width],#main .oax .dgrid .tile svg path[stroke-width],#main .oax .cnote svg path[stroke-width]{display:none}
+/* destination tiles: a clear icon, centered in its tile */
+#main .oax .dgrid .tile svg{width:48px;height:41px}
+
+/* 2. Story cards with a drawing: the title keeps the full width; the drawing sits centered beside the lead */
+#main .oax .card:has(>.corner){display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:0 14px}
+#main .oax .card:has(>.corner)>*{grid-column:1/-1}
+#main .oax .card:has(>.corner)>h2{grid-column:1/-1;grid-row:1}
+#main .oax .card:has(>.corner)>.corner+p{grid-column:1;grid-row:2;align-self:start}
+#main .oax .card:has(>.corner)>.corner{grid-column:2;grid-row:2;align-self:center;float:none;width:64px;height:54px;margin:0!important}
+
+/* 3. Safety lines: one quiet strip with a shield, never loose colored text */
+#main .oax p.safe{position:relative;margin-top:12px;background:#fef2ea;border-radius:12px;padding:10px 12px 10px 40px;font-size:14px;line-height:1.4;color:#3c4540}
+#main .oax p.safe:before{content:'';position:absolute;left:12px;top:11px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a4a2c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l7 2.6v5.4c0 4.3-3 7.2-7 8.9-4-1.7-7-4.6-7-8.9V6.1z'/%3E%3Cpath d='M9 12l2.2 2.2L15.5 10'/%3E%3C/svg%3E") center/18px no-repeat}
+
+/* 4. Option tiles: each one a real, tappable tile of equal height */
+#main .oax .tiles{gap:10px;align-items:stretch}
+#main .oax .tiles .t,#main .oax .tiles button.t{align-self:stretch;display:flex;flex-direction:column;text-align:left;background:#fef2ea;border:0;border-radius:16px;padding:6px 6px 12px;cursor:pointer;font:inherit;color:inherit}
+#main .oax .tiles .t img{border-radius:12px}
+#main .oax .tiles .t b{margin:8px 6px 0}
+#main .oax .tiles .t small{margin:2px 6px 0;line-height:1.35}
+
+/* 5. Three steps: columns share the full width so labels don't wrap; arrows sit between them */
+#main .oax .steps3 .ar{flex:0 0 0;width:0;display:flex;justify-content:center;overflow:visible}
+#main .oax .steps3 .s{padding:0 2px}
+
+
+/* 6. Rows and notes: every small icon sits in the same 40px circle, centered on its text */
+#main .oax .xrow{padding:10px 0}
+#main .oax .xrow svg{width:40px;height:40px;padding:5px;border-radius:50%;background:#fde3d3;box-sizing:border-box}
+#main .oax .cnote{align-items:center;gap:12px}
+#main .oax .cnote svg{width:40px;height:40px;padding:5px;border-radius:50%;background:#f3eadf;box-sizing:border-box}
+
+/* 7. The example update looks like a real update from a caregiver */
+#main .oax .update{background:#fff;border:1px solid #f6d9c6;box-shadow:0 6px 16px #5a2a0c12}
+
+
+/* 9. The older detail pages (Car seat, Carrier, Stroller, Diaper bag, Your gear, and the "In more detail" pages)
+      wear the same top card and white cards as the rest of the guide. Their words don't change. */
+#main .oa3 .oa3-head{display:flex;flex-direction:row-reverse;align-items:center;gap:14px;background:var(--year-bg,#fde3d3);border-radius:20px;padding:18px 16px 18px 18px;margin:0 0 12px;box-shadow:none;border:0}
+#main .oa3 .oa3-head>div{flex:1;min-width:0}
+#main .oa3 .oa3-eye{display:block;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--year-ink,#8a4a2c);margin-bottom:4px}
+#main .oa3 .oa3-head h1{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:0;text-wrap:pretty}
+#main .oa3 .oa3-head p{font-size:15px;line-height:1.4;margin:6px 0 0;color:#4a3f38}
+#main .oa3 .oa3-head-ic{flex:none;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#f9c9ad 0,#fde3d3 68%);display:grid;place-items:center;box-shadow:none;border:0}
+#main .oa3 .oa3-head-ic svg{width:42px;height:42px}
+/* section titles sit inside their white card, like every other card title (top-level titles only) */
+#main .oa3.oa3>.hub-h2{background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 10px;margin:12px 0 0!important;font-size:20px!important;font-weight:800!important;line-height:1.2;letter-spacing:-.2px}
+#main .oa3.oa3>.hub-h2+*{margin-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;background:#fff;border-top:0!important;box-shadow:none}
+#main .oa3.oa3>.hub-h2+.oa-psteps,#main .oa3.oa3>.hub-h2+.oa-photo-card{padding:0 12px 12px;border-radius:0 0 20px 20px}
+#main .oa3.oa3>.hub-h2+.oa-photo-card .oa-photo{margin:0}
+#main .oa3 .hub-fig-title{font-size:20px!important;font-weight:800!important;letter-spacing:-.2px}
+/* row icons in the guide's three soft tints, never mint or blue */
+#main .oa3.oa3.oa3 .hub-list>.hub-row:nth-child(3n+1) .hub-dot:not(:has(img)){background:#fde3d3!important}
+#main .oa3.oa3.oa3 .hub-list>.hub-row:nth-child(3n+2) .hub-dot:not(:has(img)){background:#f3eadf!important}
+#main .oa3.oa3.oa3 .hub-list>.hub-row:nth-child(3n+3) .hub-dot:not(:has(img)){background:#ece8f5!important}
+#main .oa3.oa3.oa3 .hub-dot svg{color:#8a4a2c!important;stroke:#8a4a2c}
+/* "One thing to know" reads like the guide's other peach cards */
+#main .oa3 .oa3-one{border-radius:20px;padding:16px;gap:12px;align-items:center}
+#main .oa3 .oa3-one small{font-size:12.5px;letter-spacing:.6px}
+#main .oa3 .oa3-one b{font-size:16px;line-height:1.4}
+
+/* 10. Countdown and drive timelines: small lines keep normal spacing */
+#main .oax .drive .d .t small{line-height:1.4;display:block;margin-top:2px}
+#main .oax .drive .d .t{line-height:1.3}
