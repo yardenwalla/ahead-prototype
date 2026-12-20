@@ -207,3 +207,30 @@
 #main .sfx .card.topv p.after{border-top-color:rgba(121,91,44,.18)}
 #main .sfx .card.helpline{background:#fff;border:1px solid #f0d2c4;box-shadow:none}
 #main .sfx .feature .spot:empty{display:none}
+/* Dec 20 trial: newer card kit on step pages */
+#main .sfx .hero.hasvis{padding-bottom:14px}
+#main .sfx .hero.hasvis .hvis{margin-top:12px;background:#fff;border-radius:18px;padding:6px}
+#main .sfx .hero.hasvis .hvis .pair{margin:0}
+#main .sfx .hero.hasvis .hvis .photo{margin:0}
+#main .sfx .corner.ci{position:relative;width:56px;height:56px;margin:-2px -2px 4px 12px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+#main .sfx .corner.ci svg:not(.spark){width:32px;height:32px}
+#main .sfx .corner.ci .spark{position:absolute;right:-8px;top:-8px;width:18px;height:18px}
+#main .sfx .choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#main .sfx .choice .t{background:var(--soft);border-radius:16px;padding:14px 6px 12px;text-align:center}
+#main .sfx .choice .t:nth-child(2){background:#e9eef7}
+#main .sfx .choice .ic{display:block;margin:0 auto 6px;width:30px;height:30px}
+#main .sfx .choice .ic svg{width:30px;height:30px}
+#main .sfx .choice b{display:block;font:700 15px/1.25 'Inter Display',Inter,sans-serif;color:var(--ink)}
+#main .sfx .choice small{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:3px}
+#main .sfx .hero.hasvis > p{max-width:300px}
+#main .sfx .corner.ci{width:48px;height:48px;margin:2px -2px 2px 10px}
+#main .sfx .corner.ci svg:not(.spark){width:28px;height:28px}
+#main .sfx .card:has(.cit){position:relative}
+#main .sfx .corner.ci.cit{position:absolute;right:14px;top:12px;margin:0;float:none}
+#main .sfx .card h2.hasci{padding-right:58px;min-height:30px}
+#main .sfx .corner.ci.cit{width:40px;height:40px;top:14px}
+#main .sfx .corner.ci.cit svg:not(.spark){width:24px;height:24px}
+#main .sfx .card h2.hasci{min-height:40px;padding-right:52px;display:flex;align-items:center}
+#main .sfx .hero.hasvis h1{margin-top:4px}
+#main .sfx .hero.hasvis > p{font-size:14.5px;line-height:1.45;margin-top:6px}
+#main .sfx .hero.hasvis h1{margin-bottom:0}
