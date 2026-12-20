@@ -694,7 +694,44 @@ const clean=()=>page(
    ${H.tiles3([['cup','Dishwasher','Heated dry'],['redo','Bottle washer','Sanitize setting'],['clock','Boil or steam','5 minutes']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'What about pump parts?',p:'Wash the parts that touch milk after each use. Tubing usually stays dry. If milk gets inside, follow your pump’s instructions.'}));
 
-return {store, storef, ready, clean};
+
+// ---- How much milk · Nipples and bottles · Flange size ----
+// Amounts: AAP HealthyChildren (How often and how much should your baby eat; Amount and schedule of formula feedings), CDC formula page.
+// Flange: Cleveland Clinic, Children's Mercy lactation services, Healthline (measure at the nipple base).
+const help=(...l)=>sec(`<h2>When to get help</h2><p class="urgent2">${l.map(x=>`<span>${x}</span>`).join('')}</p>`);
+const ladder=(l,now)=>`<div class="stat3 ladder">${l.map(([a,b],j)=>`<div class="${j===now?'now':''}">${j===now?'<em>Now</em>':''}<small>${a}</small><strong>${b}</strong></div>`).join('')}</div>`;
+const amount=()=>{
+ const f=(typeof profile!=='undefined'&&profile.feed)||'Both', fm=f==='Formula', d=window.FV3&&FV3.days?FV3.days():3;
+ const now=fm?(d<=7?0:d<=45?1:2):(d<=14?0:d<=60?1:2);
+ const L=fm?[['First week','1–2 oz'],['By 1 month','3–4 oz'],['Each month','+1 oz']]:[['First weeks','1–2 oz'],['By 1 month','3–4 oz'],['By 1 year','4–5 oz']];
+ return page(
+ hero('HOW MUCH MILK','How much should go in the bottle?','A starting point, not a target. Let {o} lead.',ladder(L,now),
+  fm?'Every 2–3 hours at first, then a little less often.':'Breastfed babies usually take smaller, more frequent feeds.')
+ +sec(`<h2>But what if {s} leaves some?</h2>${rows([['hand','Watch {o}, not the bottle.','Relaxed hands, slowing down or turning away can mean {s’s} full.'],['clock','Still hungry?','Offer a little more if {s’s} still showing hunger cues.']])}
+   ${fm?tip('Most babies don’t need more than 32 oz of formula a day.'):''}${lnk('How to tell {s’s} getting enough','enough')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Drinking less than average?',p:'Steady growth and plenty of wet diapers matter more than an exact number.'})
+ +help('Fewer wet diapers or refusing feeds? Call {p} pediatrician.','Too sleepy to feed? Get urgent medical care.'));};
+
+const flow3=`<div class="flow3"><div><b>Too slow</b><span>Sucks hard</span><em>Try faster</em></div><div class="ok"><b>Just right</b><span>Calm sips</span><em>Stay put</em></div><div><b>Too fast</b><span>Gulping</span><em>Try slower</em></div></div>`;
+const nipples=()=>page(
+ hero('NIPPLES AND BOTTLES','So many bottles. Which one?','You don’t need a fancy bottle. Start by watching how {s} {drink|drinks}.',flow3,
+  'Go by {p} cues, not the age on the box.')
+ +sec(`<h2>What about the bottle itself?</h2>${rows([['cup','Wide or narrow?','Either works. Pick one {s} {take|takes} well and that’s easy to clean.'],['drop','Start with a slow-flow nipple.','It’s closer to the pace of nursing.']])}`)
+ +sec(`<h2>Still not loving {p} bottle?</h2>${rows([['redo','Fussy before the milk comes?','Try a different hold or nipple shape.'],['pause','Fussy once it’s flowing?','The flow may be too fast or too slow.']])}${lnk('{S} won’t take a bottle','bottlerefuse')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'A level 1 isn’t always a level 1.',p:'Flow varies by brand. Watch {o} closely after any switch.'})
+ +help('Often coughing, choking or struggling to drink? Call {p} pediatrician.'));
+
+const tun=(nh,areola)=>`<svg viewBox="0 0 96 64" aria-hidden="true"><path d="M2 4 L40 24 H92 M2 60 L40 40 H92" fill="none" stroke="#883b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${areola?'<path d="M4 18 Q30 20 50 25 L50 39 Q30 44 4 46 Z" fill="#eab8c6"/>':''}<rect x="4" y="${32-nh/2}" width="${areola?66:58}" height="${nh}" rx="${nh/2}" fill="#f6d9e3" stroke="#c98599" stroke-width="1.5"/></svg>`;
+const fit3=`<div class="fit3"><div>${tun(16,0)}<b>Too snug</b><span>Rubbing</span></div><div class="ok">${tun(11,0)}<b>Just right</b><span>Moves freely</span></div><div>${tun(8,1)}<b>Too roomy</b><span>Pulls areola in</span></div></div>`;
+const flange=()=>page(
+ hero('FLANGE SIZE','Pumping shouldn’t hurt.','A good fit keeps you comfortable and helps your milk flow.',fit3,
+  'Gentle pulling, no pain and milk flowing? Good signs.')
+ +sec(`<h2>Where do you start?</h2>${rows([['hand','Measure your nipple’s base.','Across, in millimeters, before you pump. Not the areola.'],['chart','Check your pump’s sizing guide.','Brands size differently, and each side can be different.']])}`)
+ +sec(`<h2>Right size, still uncomfortable?</h2>${H.tiles3([['drop','Soft flange','If it rubs'],['up','Wider rim','If it presses'],['redo','Insert','To size down']])}${tip('Try one change at a time, and check it fits your pump.')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bra',h:'Your fit may change.',p:'As your body adjusts to pumping, you may need a different size. Check again if it starts to hurt.'})
+ +help('Pain, damage or not much milk coming out? A lactation consultant can help check your fit.'));
+
+return {store, storef, ready, clean, amount, nipples, flange};
 })();
 
 /* ---------- In the app: pronouns, personalization, stage tabs, and where the page goes ---------- */
@@ -792,7 +829,7 @@ return {store, storef, ready, clean};
           ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
           ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
           ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()],
-          ['nholds"', () => window.FDX_SUBS4.nholds()], ['store"', () => window.FDX_SUBS5.store()], ['store_f"', () => window.FDX_SUBS5.storef()], ['ready2"', () => window.FDX_SUBS5.ready()], ['clean"', () => window.FDX_SUBS5.clean()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
+          ['nholds"', () => window.FDX_SUBS4.nholds()], ['store"', () => window.FDX_SUBS5.store()], ['store_f"', () => window.FDX_SUBS5.storef()], ['ready2"', () => window.FDX_SUBS5.ready()], ['clean"', () => window.FDX_SUBS5.clean()], ['amount_f"', () => window.FDX_SUBS5.amount()], ['amount_b"', () => window.FDX_SUBS5.amount()], ['amount_b_combo"', () => window.FDX_SUBS5.amount()], ['nip"', () => window.FDX_SUBS5.nipples()], ['size"', () => window.FDX_SUBS5.flange()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
         for (const [tpl, fn] of SUBS) {
           const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
           if (st < 0 || en <= st || !window.FDX_SUBS) continue;

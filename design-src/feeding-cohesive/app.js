@@ -93,7 +93,7 @@
           ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
           ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
           ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()],
-          ['nholds"', () => window.FDX_SUBS4.nholds()], ['store"', () => window.FDX_SUBS5.store()], ['store_f"', () => window.FDX_SUBS5.storef()], ['ready2"', () => window.FDX_SUBS5.ready()], ['clean"', () => window.FDX_SUBS5.clean()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
+          ['nholds"', () => window.FDX_SUBS4.nholds()], ['store"', () => window.FDX_SUBS5.store()], ['store_f"', () => window.FDX_SUBS5.storef()], ['ready2"', () => window.FDX_SUBS5.ready()], ['clean"', () => window.FDX_SUBS5.clean()], ['amount_f"', () => window.FDX_SUBS5.amount()], ['amount_b"', () => window.FDX_SUBS5.amount()], ['amount_b_combo"', () => window.FDX_SUBS5.amount()], ['nip"', () => window.FDX_SUBS5.nipples()], ['size"', () => window.FDX_SUBS5.flange()], ['fl_nurse"', () => window.FDX_SUBS4.flnurse()]];
         for (const [tpl, fn] of SUBS) {
           const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
           if (st < 0 || en <= st || !window.FDX_SUBS) continue;
