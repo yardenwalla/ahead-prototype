@@ -104,7 +104,7 @@ def bubbles(items): return ns['bubbles'](items)
 def rows(items):
     return '<div class="rows">' + ''.join(f'<div class="r"><span class="ic" style="background:{TINTS[i % 3]}">{ART[a]}</span><span class="t"><b>{t}</b><small>{s}</small></span><b class="chev">›</b></div>' for i, (a, t, s) in enumerate(items)) + '</div>'
 def tiles(items):
-    return '<div class="tiles">' + ''.join(f'<div class="t"><img src="img/{im}.jpg" alt=""><b>{t} ›</b><small>{s}</small></div>' for im, t, s in items) + '</div>'
+    return '<div class="tiles">' + ''.join(f'<div class="t"><img src="img/{im}.jpg" alt=""><b>{t}</b><small>{s}</small></div>' for im, t, s in items) + '</div>'
 def photo(im, labs, pos='50% 50%'):
     return f'<div class="photo"><img src="img/{im}.jpg" style="object-position:{pos}" alt="">' + ''.join(f'<span class="lab" style="left:{x}%;top:{y}%">{t}</span>' for t, x, y in labs) + '</div>'
 def qa(items):
@@ -132,12 +132,12 @@ P['find-care'] = (head(seg=0)
    f'<div class="oa"><p>Let’s figure out what might work for your family.</p>{FIND_ART}</div>'
    f'<svg class="spark" viewBox="0 0 30 30" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"><path d="M5 12 8 3M13 15l8-7m-3 16 9-2"/></svg></section>')  # Dec 17: every top card has a picture
  + card('Picture what his days could look like.', '', tiles([('card-center', 'Daycare center', 'Other babies, with teachers.'), ('card-home', 'Home daycare', 'A smaller group, in someone’s home.'),
-        ('card-nanny', 'Nanny', 'Care at home, one-on-one or shared.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure which fits? Take the quick quiz'))
+        ('card-nanny', 'Nanny', 'One-on-one or shared, at home.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure? Take the quick quiz'))
  + card('Now think about your days, too.', 'Your hours, budget and backup options can narrow it down.',
         bubbles([('clock', 'Will it work with my hours?'), ('coin', 'Can we afford it?'), ('heart', 'What if he gets sick?')]) + link('Compare your options') + link('Ways to help pay for care'), 'heartchat')
  + feature('A LITTLE HEADS UP', 'Still deciding? Start looking anyway.', 'Infant spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
  + card('Starting to find some favorites?', 'After a few visits, it’s surprisingly hard to remember who said what.', link('Your shortlist'), 'chat')
- + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Just need an extra pair of hands?</b><small>Babysitters, night nannies and other help</small></span><b class="chev">›</b></div></section>'
+ + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Need an extra pair of hands?</b><small>Babysitters, night nannies and more</small></span><b class="chev">›</b></div></section>'
  + '<button class="complete">We’ve chosen care</button>' + nxt('once you’ve chosen care', 'His first day is coming.', 'A little practice before the big goodbye.'))
 # ---------- Stage 2 · Get ready ----------
 P['get-ready'] = (head(seg=1)
@@ -242,8 +242,8 @@ P['nanny'] = (head()
         + para('Do they give him time to warm up, and notice his little cues?'))
  + card('Imagine you’re not in the room.', 'Ask what they’d actually do, not just about experience.', ask([('bottle', 'He keeps pushing his bottle away.'), ('moon', 'He won’t go down for his nap.'), ('heart', 'He’s been crying for a while.')])
         + SAFE('Listen for: on his back in an empty crib, and a calm break, never shaking.') + link('Interview questions &amp; good answers'))
- + card('Before you say yes…', 'Less exciting, but it makes for a happier relationship later.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement, pay &amp; taxes']) + link('Hiring &amp; paying a nanny'))
  + gtk('Then, try an ordinary morning together.', 'A paid trial can tell you things an interview can’t.')
+ + card('Before you say yes…', 'Less exciting, but it makes for a happier relationship later.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement, pay &amp; taxes']) + link('Hiring &amp; paying a nanny'))
  + headsup('Who’s on when they’re off?', 'Nannies get sick and take vacations, too. Have a backup plan.', 'calendar')
  + action() + nxt2('Love the idea, not the price tag?', 'One nanny and two little sidekicks.', 'Nannies usually cost the most. Sharing one can bring the cost down.')
  + EXPLORE)
