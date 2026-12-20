@@ -55,6 +55,15 @@
 
   // Taps inside the page: the day / evening / night switch and the first-food picker.
   document.addEventListener('click', e => {
+    const dd = e.target.closest && e.target.closest('#main .fdx [data-dd]');
+    if (dd) { const i = +dd.dataset.dd, D = window.FDX_DD[i], c = dd.closest('.card');
+      c.querySelectorAll('[data-dd]').forEach(x => x.classList.toggle('on', x === dd));
+      c.querySelector('[data-dw]').textContent = D.wet; c.querySelector('[data-dp]').textContent = D.poop;
+      c.querySelector('[data-dc]').innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`; return; }
+    const tb = e.target.closest && e.target.closest('#main .fdx [data-tab]');
+    if (tb) { const c = tb.closest('section') || tb.parentNode.parentNode, i = tb.dataset.tab;
+      c.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === tb));
+      c.querySelectorAll('[data-pn]').forEach(x => { x.hidden = x.dataset.pn !== i; }); return; }
     const a = e.target.closest && e.target.closest('#main .fdx .todtabs a');
     if (a) { const w = a.closest('.tod'); w.dataset.tod = a.dataset.t; w.querySelectorAll('.todtabs a').forEach(x => x.classList.toggle('on', x === a)); return; }
     const p = e.target.closest && e.target.closest('#main .fdx .picks .t');
@@ -69,6 +78,26 @@
     const base = window.changesRoute; if (!base || base.__fdx) return;
     const wrapped = function (r, ...a) {
       let h = base.call(this, r, ...a);
+      // Newborn subpages rebuilt in the card kit (Dec 18). Each replaces one template, only where that template is shown.
+      if (/^chg:Feeding:mock:v3:/.test(String(r)) && !window.__fdxOld && typeof h === 'string') {
+        const SUBS = [['walk_nurse', () => window.FDX_feedWalk && window.FDX_feedWalk()], ['dayn_0', () => window.FDX_SUBS.dayn()],
+          ['cluster"', () => window.FDX_SUBS.cluster()], ['wake"', () => window.FDX_SUBS.wake()],
+          ['enough3_n', () => window.FDX_SUBS.enough()], ['vd3_n', () => window.FDX_SUBS.vitd()],
+          ['spitup"', () => window.FDX_SUBS2.spitup()], ['tq2"', () => window.FDX_SUBS2.hurts()], ['gas_n', () => window.FDX_SUBS2.gas()],
+          ['hub3_nb', () => window.FDX_SUBS2.challenges()], ['bhub5_pump', () => window.FDX_SUBS2.bottles()],
+          ['deck_pump"', () => window.FDX_pumpWalk(false)], ['deck_pumpe"', () => window.FDX_pumpWalk(true)],
+          ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
+          ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
+          ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()]];
+        for (const [tpl, fn] of SUBS) {
+          const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
+          if (st < 0 || en <= st || !window.FDX_SUBS) continue;
+          const out = fn(); if (!out) break;
+          requestAnimationFrame(() => { if (window.fdxFit) fdxFit(); });
+          const nm = typeof name === 'function' ? name() : 'your baby';
+          return h.slice(0, st) + T(out).replace(/Maya/g, nm) + h.slice(en);
+        }
+      }
       const m = String(r).match(/^chg:Feeding:mock:dirD(?::(\d))?$/);
       if (!m || window.__fdxOld || typeof h !== 'string' || !window.FDX_STAGES) return h;
       const cur = cur6(), g = m[1] == null ? null : +m[1];

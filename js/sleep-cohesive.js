@@ -240,6 +240,9 @@
     return `<section class="card">${inner}</section>`;
   }
 
+  // Shared with js/sleep-subs.js (Dec 19: Newborn subpages in the same kit).
+  window.SLX_KIT = { card, link, A, nomarks, F, go, SPARK, N, lanes };
+
   const TABS = ['Newborn', 'Longer nights', '4 months', '3 naps', '2 naps'];
   const live = () => { try { return typeof isCurrent !== 'function' || isCurrent(); } catch (e) { return true; } };
   // The baby's own nap stage, set by a tap (as Childcare's "We've chosen care").
