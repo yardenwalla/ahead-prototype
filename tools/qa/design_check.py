@@ -10,7 +10,8 @@ and flags anything that breaks the mobile design standard in the design skill's 
   CONTRAST  text too light for its background (WCAG AA: 4.5:1, or 3:1 for large text)
   ICON      a row or card icon not centered on its text (more than 3px off)
   OVERFLOW  anything wider than the screen
-  NOISE     a loud page: two tinted cards back to back, three big photos on one screen, or several bold bits in one short paragraph
+  LAYOUT    information not in its best form (a few short bullets that should be an icon grid)
+  NOISE     a loud page: two tinted cards back to back, three big full-width photos on one screen (a grid of photo choices is fine), or several bold bits in one short paragraph
 
 Run from the repo root:  python3 tools/qa/design_check.py [out.json] [--quick]
 Prints a summary per rule with examples, and writes every finding to out.json.
@@ -89,10 +90,15 @@ if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push({ rul
     if (a.contains(b) || b.contains(a)) continue;
     if (tinted(a) && tinted(b) && !a.classList.contains('hero') && Math.abs(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom) < 40)
       out.push({ rule: 'NOISE', el: name(b), text: 'two tinted cards in a row: ' + (a.querySelector('h1,h2,h3,b') || a).innerText.trim().split('\n')[0].slice(0, 30) + ' / ' + (b.querySelector('h1,h2,h3,b') || b).innerText.trim().split('\n')[0].slice(0, 30) }); }
-  const pics = [...main.querySelectorAll('img')].filter(e => vis(e) && e.getBoundingClientRect().height > 150).map(e => e.getBoundingClientRect().top + scrollY).sort((x, y) => x - y);
+  const pics = [...main.querySelectorAll('img')].filter(e => vis(e) && e.getBoundingClientRect().height > 150 && e.getBoundingClientRect().width > innerWidth * 0.6 && e.getBoundingClientRect().left >= 0 && e.getBoundingClientRect().right <= innerWidth + 1).map(e => e.getBoundingClientRect().top + scrollY).sort((x, y) => x - y);
   for (let i = 2; i < pics.length; i++) if (pics[i] - pics[i - 2] < 700) { out.push({ rule: 'NOISE', el: 'page', text: '3 big photos within one screen' }); break; }
   for (const p of main.querySelectorAll('p')) { if (!vis(p)) continue; const n = p.querySelectorAll('b,strong').length; if (n > 1 && p.innerText.length < 220) out.push({ rule: 'NOISE', el: name(p), text: n + ' bold bits in one short paragraph: ' + p.innerText.trim().slice(0, 40) }); }
 }
+// 7. best form for the information: a bulleted list of a few short items wastes space (use an icon grid)
+for (const ul of main.querySelectorAll('ul,ol')) { if (!vis(ul) || ul.closest('nav')) continue;
+  const li = [...ul.children].filter(e => e.tagName === 'LI' && vis(e)); if (li.length < 2 || li.length > 6) continue;
+  const short = li.every(e => e.innerText.trim().split(/\s+/).length <= 6 && !e.querySelector('img,button,a,input'));
+  if (short && getComputedStyle(li[0]).listStyleType !== 'none' || short && /elist|bul|dots/.test(ul.className)) out.push({ rule: 'LAYOUT', el: name(ul), text: li.length + ' short bullets: ' + li.map(e => e.innerText.trim()).join(' / ').slice(0, 60) }); }
 // font sizes in use (for OFFSCALE)
 const sizes = {}; for (const e of main.querySelectorAll('*')) { if (!vis(e) || !textOf(e) || e.closest('svg')) continue; const fs = parseFloat(getComputedStyle(e).fontSize); sizes[fs] = (sizes[fs] || 0) + 1; }
 out.push({ rule: '_SIZES', sizes });
@@ -150,7 +156,7 @@ async def main():
     by = collections.defaultdict(list)
     for f in findings: by[f['rule']].append(f)
     print(f'Pages checked: {len(pages)}')
-    for rule in ['ERROR', 'OVERFLOW', 'SMALL', 'LONE', 'TAP', 'CONTRAST', 'ICON', 'NOISE']:
+    for rule in ['ERROR', 'OVERFLOW', 'SMALL', 'LONE', 'TAP', 'CONTRAST', 'ICON', 'NOISE', 'LAYOUT']:
         fs = by.get(rule, [])
         uniq = collections.Counter((f.get('el'), f.get('text', '')[:40]) for f in fs)
         print(f'\n{rule}: {len(fs)} ({len(uniq)} distinct)')
