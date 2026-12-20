@@ -207,4 +207,16 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     if ((W.FV3_TPL[id] || '').includes('100.4°F')) check(new RegExp(`\\['${id}', \\(\\) => days\\(\\) >= 91, '[^']*100\\.4°F`).test(js), `Milk feeds page ${id} gives the fever line for 3 months and up`);
 }
 
+// 17. Dec 19 (childcare QA): "How's he doing without you?" read "How's they doing" for a they family. Any question that puts
+//     "'s" before the baby's pronoun needs a they form, and every page that fills in pronouns must have the swap.
+{
+  const fs = require('node:fs'), path = require('node:path');
+  const read = f => fs.readFileSync(path.join(__dirname, '../../js', f), 'utf8');
+  for (const f of ['childcare-cohesive.js', 'childcare-subs.js']) check(read(f).includes("'How are they doing'"), `${f} says "How are they doing" for a they family`);
+  for (const f of ['childcare-cohesive-data.js', 'childcare-subs.js']) {
+    const bad = (read(f).match(/\b(How|What|Where|When|Who)’s \{s\}(?! doing)[^<']{0,30}/g) || []);
+    check(!bad.length, `${f} has no "What’s they" style lines: ${bad.join(' | ')}`);
+  }
+}
+
 console.log(`Promise checks: ${checks} passed`);
