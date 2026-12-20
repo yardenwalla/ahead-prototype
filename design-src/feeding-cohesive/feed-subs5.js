@@ -48,16 +48,16 @@ const ready=()=>page(
  +sec(`<h2>How long does it keep?</h2><p class="lead">In the fridge, the freezer or left after a feed.</p>${lnk('Can I still use this milk?','store')}`));
 
 const vh=t=>`<p class="vh5">${t}</p>`;
+const tabs=(l)=>`<div class="ddays tabs3">${l.map((x,j)=>`<a role="button" tabindex="0" data-tab="${j}" class="${j?'':'on'}">${x[0]}</a>`).join('')}</div>${l.map((x,j)=>`<div class="tpanel" data-pn="${j}"${j?' hidden':''}>${x[1]}</div>`).join('')}`;
 const prows=l=>`<div class="prows">${l.map(([src,b,s])=>`<div><img src="${src}" alt=""><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>`;
 const clean=()=>page(
  hero('CLEANING','So tiny. So many dishes.','Good news: you don’t need to hand-wash every little piece. Here’s what actually matters.',
   H.tiles3([['hand','Take it apart',''],['drop','Wash it',''],['heart','Sanitize','']]))
- +sec(`<h2>First, take everything apart.</h2>${side(F+'clean-apart.jpg','Bottles, nipples, valves, pump parts: <b>anything milk touches</b> needs cleaning after use.')}`)
- +sec(`<h2>Then, pick your washing method.</h2>${prows([[N+'cl-wash.png','By hand','Hot, soapy water in a separate basin. Rinse and air-dry.'],[N+'cl-dw.png','Dishwasher','Use a basket for small parts and a suitable cycle.'],[N+'cl-washer.jpg','Bottle washer','Use its wash cycle and follow the machine’s instructions.']])}`)
- +sec(`<h2>And what about sanitizing?</h2><p class="lead">For babies under 2 months, born early, or with a weakened immune system, sanitize feeding items daily after cleaning.</p>
-   ${vh('You may already be doing both.')}
-   ${rows([['cup','Used the dishwasher?','A hot-water and heated-dry or sanitize cycle does both.'],['redo','Have a bottle washer?','Some do both, too. Check the settings.']])}
-   ${side(F+'clean-sanitize.jpg','<b>Otherwise,</b> boil suitable parts for 5 minutes or use a compatible steam sanitizer.')}`)
+ +sec(`<h2>First, take everything apart.</h2>${side(F+'clean-apart.jpg','Bottles, nipples, valves, pump parts: anything milk touches needs cleaning after use.')}`)
+ +sec(`<h2>Then, pick your washing method.</h2>${tabs([['By hand',side(N+'cl-wash.png','Hot, soapy water in a separate basin. Rinse and air-dry.')],['Dishwasher',side(N+'cl-dw.png','Use a basket for small parts and a suitable cycle.')],['Bottle washer',side(N+'cl-washer.jpg','Use its wash cycle and follow the machine’s instructions.')]])}`)
+ +sec(`<h2>And what about sanitizing?</h2><p class="lead">Do it daily if he’s under 2 months, born early or has a weakened immune system.</p>
+   ${vh('You may already be doing it.')}
+   ${H.tiles3([['cup','Dishwasher','Heated dry'],['redo','Bottle washer','Sanitize setting'],['clock','Boil or steam','5 minutes']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'What about pump parts?',p:'Wash the parts that touch milk after each use. Tubing usually stays dry. If milk gets inside, follow your pump’s instructions.'}));
 
 return {store, storef, ready, clean};
