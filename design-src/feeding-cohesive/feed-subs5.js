@@ -43,19 +43,22 @@ const ready=()=>page(
  hero('GETTING PUMPED MILK READY','Time for a bottle?','Whether it’s frozen or from the fridge, here’s what to do.',
   strip3([[N+'rd-thaw.png','Thaw it','In the fridge overnight.'],[N+'rd-warm.png','Warm it','If he likes it warm.'],[N+'rd-swirl.png','Swirl it','Gently, to mix it.']]),
   'Cold or room-temperature milk is fine, too.')
- +sec(`<h2>A few things to keep it safe.</h2>${rows([['clock','In a hurry?','Thaw it in a bowl of lukewarm water instead.'],['pause','Never use the microwave.','It makes hot spots that can burn his mouth.'],['hand','Test a few drops on your wrist.','It should feel warm, not hot.'],['snow','Never refreeze thawed milk.','Use it, or toss it.']])}`)
+ +sec(`<h2>A few things to keep it safe.</h2>${rows([['clock','In a hurry?','Thaw it in a bowl of lukewarm water instead.'],['pause','Never use the microwave.','It makes hot spots that can burn his mouth.'],['hand','Test a few drops on your wrist.','It should feel warm, not hot.'],['snow','Don’t refreeze thawed milk.','Once fully thawed, use it within 24 hours if refrigerated.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'Once it’s warmed, the clock starts.',p:'Use it within 2 hours. Leftovers, too: 2 hours after he finishes.'})
  +sec(`<h2>How long does it keep?</h2><p class="lead">In the fridge, the freezer or left after a feed.</p>${lnk('Can I still use this milk?','store')}`));
 
+const vh=t=>`<p class="vh5">${t}</p>`;
+const prows=l=>`<div class="prows">${l.map(([src,b,s])=>`<div><img src="${src}" alt=""><div><b>${b}</b><span>${s}</span></div></div>`).join('')}</div>`;
 const clean=()=>page(
- hero('CLEANING','So tiny. So many dishes.','Good news: you don’t need to sanitize after every feed.',
-  `<div class="stat3 two"><div><small>After every use</small><strong>Wash</strong></div><div><small>Once a day, for now</small><strong>Sanitize</strong></div></div>`)
- +sec(`<h2>After every use, wash it.</h2>${strip3([[F+'clean-apart.jpg','Take it apart','Every part milk touches.'],[N+'cl-wash.png','Wash in a basin','Hot, soapy water.'],[F+'clean-dry.jpg','Let it air-dry','On a clean rack or towel.']])}
-   ${tip('Don’t pat parts dry with a dish towel. It can spread germs.')}`)
- +sec(`<h2>Once a day, sanitize it.</h2>${side(F+'clean-sanitize.jpg','<b>Boil for 5 minutes,</b> use a steamer, or run a dishwasher’s sanitize cycle.')}
-   ${rows([['cup','Using the dishwasher?','A hot cycle with heated drying washes and sanitizes.'],['heart','It matters most for now.','Under 2 months, born early or a weaker immune system? Sanitize daily.']])}`)
- +sec(`<h2>Pumping, too?</h2>${rows([['drop','Wash every part that touches milk.','Flanges, valves and bottles, after each session.'],['redo','The tubing usually stays dry.','If milk gets in, wash it and let it dry.']])}`)
- +yellow('Give his dishes their own little basin.','Use a separate basin and brush just for his things. Sinks can hold germs.'));
+ hero('CLEANING','So tiny. So many dishes.','Good news: you don’t need to hand-wash every little piece. Here’s what actually matters.',
+  H.tiles3([['hand','Take it apart',''],['drop','Wash it',''],['heart','Sanitize','']]))
+ +sec(`<h2>First, take everything apart.</h2>${side(F+'clean-apart.jpg','Bottles, nipples, valves, pump parts: <b>anything milk touches</b> needs cleaning after use.')}`)
+ +sec(`<h2>Then, pick your washing method.</h2>${prows([[N+'cl-wash.png','By hand','Hot, soapy water in a separate basin. Rinse and air-dry.'],[N+'cl-dw.png','Dishwasher','Use a basket for small parts and a suitable cycle.'],[N+'cl-washer.jpg','Bottle washer','Use its wash cycle and follow the machine’s instructions.']])}`)
+ +sec(`<h2>And what about sanitizing?</h2><p class="lead">For babies under 2 months, born early, or with a weakened immune system, sanitize feeding items daily after cleaning.</p>
+   ${vh('You may already be doing both.')}
+   ${rows([['cup','Used the dishwasher?','A hot-water and heated-dry or sanitize cycle does both.'],['redo','Have a bottle washer?','Some do both, too. Check the settings.']])}
+   ${side(F+'clean-sanitize.jpg','<b>Otherwise,</b> boil suitable parts for 5 minutes or use a compatible steam sanitizer.')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'What about pump parts?',p:'Wash the parts that touch milk after each use. Tubing usually stays dry. If milk gets inside, follow your pump’s instructions.'}));
 
 return {store, storef, ready, clean};
 })();
