@@ -431,11 +431,11 @@
     seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, away from any active front airbag.', na: true,
       heroVis: () => photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]),
       cards: () =>
-      story('Before {s} {get|gets} in…', 'Use the seat belt or built-in anchors. Your car and car seat manuals show you how to get the fit and angle right.',
-        `<div class="bignum"><span class="ic">${icon('car')}</span><div><strong>${F('1 inch max')}</strong><small>${F('Give the seat a wiggle at the belt path. It shouldn’t move more than this side to side or front to back.')}</small></div></div>`, null)
-      + storyI('Now buckle {o} in.', 'A snug harness keeps {o} secure in a crash. Pinch the strap at {p} shoulder. If you can grab a fold, tighten it.', 'hand')
-      + storyI('What about when it’s cold?', 'A puffy coat can flatten in a crash, leaving {p} straps too loose. Buckle {o} in without it, then tuck a blanket over the straps.', 'snow')
-      + feature('gtk', A.car(), 'GOOD TO KNOW', 'Want someone to check it?', 'A certified technician can check your installation, often for free.', ['Find a technician near you', NHTSA[1]]), next: 'sleep' },
+      story('First, is the seat in tight?', 'Use the seat belt or built-in anchors, following your car and car seat manuals. Then give it a wiggle at the belt path.',
+        `<div class="bignum"><span class="ic">${icon('car')}</span><div><strong>${F('1 inch max')}</strong><small>${F('It shouldn’t move more than this side to side or front to back.')}</small></div></div>`, null)
+      + storyI('How snug should the straps be?', 'Snug enough that you can’t pinch a fold at {p} shoulder. That’s what keeps {o} secure in a crash.', 'hand', '', true)
+      + storyI('But what if it’s cold out?', 'A puffy coat can flatten in a crash, leaving {p} straps too loose. Buckle {o} in without it, then tuck a blanket over the straps.', 'snow')
+      + feature('gtk', A.car(), 'GOOD TO KNOW', 'Not sure you got it right?', 'A certified technician can check your installation, often for free.', ['Find a technician near you', NHTSA[1]]), next: 'sleep' },
     sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it. Soft or loose bedding can block {p} breathing.', cards: () =>
       story('Just two things inside.', 'A firm, flat crib mattress and a fitted sheet. Nothing else.',
         PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'), null)
@@ -457,10 +457,11 @@
     swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'It’s time to say goodbye to the swaddle. {S’ll} need {p} arms free if {s} {roll|rolls} over.', na: true, naLabel: 'We don’t swaddle',
       heroVis: () => PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until then', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From then on'),
       cards: () =>
-      storyI('Same cozy feeling, arms out.', 'A sleep sack without added weights keeps {o} cozy and free to move. Make sure it fits well.', 'sack')
-      + story('What if {s} {roll|rolls} in {p} sleep?', 'Start {o} on {p} back, every sleep. What comes next depends on what {s} can do.',
+      storyI('So what does {s} sleep in now?', 'A sleep sack without added weights keeps {o} just as cozy, with {p} arms free to move. Make sure it fits well.', 'sack', '', true)
+      + storyI('Will {s} sleep as well?', 'It might take a few nights to get used to having {p} arms free. That’s normal.', 'moon')
+      + story('What if {s} {roll|rolls} onto {p} tummy?', 'Keep starting every sleep on {p} back. What comes next depends on what {s} can do.',
         choice('', [['roll', 'Only rolls one way', 'Gently turn {o} back.'], ['star', 'Rolls both ways', 'Let {o} stay put.']]), null)
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Will {s} sleep as well?', 'It might take a few nights to get used to having {p} arms free.'), next: 'bassinet' },
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Naps with someone else?', 'Let anyone who puts {o} down know the new routine: arms out, on {p} back.'), next: 'bassinet' },
     bassinet: { stage: 'Rolling', h1: '{S} still {fit|fits}. Is it time to move?', lead: 'Babies can outgrow a bassinet in more ways than one.', na: true, cards: () =>
       story('It’s not just about {p} size.', 'Even under the weight limit, rolling or pushing up on {p} hands and knees can mean it’s time. Check the bassinet’s instructions too.',
         PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until its first limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'), null, link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
@@ -473,9 +474,10 @@
     small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls can take {o} surprisingly far. And everything {s} {find|finds} seems to go straight into {p} mouth.',
       heroVis: () => PP('small-before', 'Coins and a TV remote on the floor next to a baby’s play mat', 'Coins and a remote', 'Within rolling reach', 'small-after', 'The same floor, clear', 'All clear', 'Room to roll'),
       cards: () =>
-      storyI('Look beyond the play mat.', 'Coins and tiny toys can be choking hazards. An easy trick: if it fits inside a toilet paper tube, keep it out of reach.', 'coins')
-      + storyI('The remote deserves a second look.', 'Make sure {s} can’t open the battery covers on remotes and key fobs, and put loose magnets away, too.', 'battery', '', true)
-      + feature('peach', '', 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can cause serious internal injuries.')
+      storyI('So what can {s} reach now?', 'Get down on the floor and look around. Coins and tiny toys can be choking hazards.', 'coins')
+      + storyI('How small is too small?', 'If it fits inside a toilet paper tube, it’s small enough to choke on. Keep it out of reach.', 'toy')
+      + storyI('What about the TV remote?', 'Remotes and key fobs can hide button batteries. Make sure {s} can’t open the battery covers, and put loose magnets away, too.', 'battery')
+      + feature('peach', '', 'A LITTLE HEADS UP', 'And if {s} swallowed one?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can cause serious internal injuries.')
       + feature('gtk', A.mat(), 'GOOD TO KNOW', 'Now {s} {have|has} room to roll.', 'Give {o} a firm mat on the floor, away from stairs, cords and anything sharp.'), next: 'bags' },
     bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'You’ve cleared the floor, but guests might not think twice about putting a bag down.', na: true, cards: () =>
       story('Give their bags a little home.', 'Think medicines {s} could swallow or gum {s} could choke on. Show guests a high shelf or hook when they arrive.',
