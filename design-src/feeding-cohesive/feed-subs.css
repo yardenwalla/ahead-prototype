@@ -203,3 +203,11 @@
 #main .fdx.fw .stat3.ladder,#main .fdx.fw .flow3,#main .fdx.fw .fit3{grid-template-columns:repeat(3,minmax(0,1fr))}
 #main .fdx.fw .stat3.ladder small{white-space:nowrap}
 #main .fdx.fw .fit3 span,#main .fdx.fw .flow3 span{font-size:12px}
+#main .fdx.fw .stat3.ladder.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#main .fdx.fw .sideart{width:96px;height:96px;flex:none;background:#faf6f2;border-radius:12px;display:flex;align-items:center;justify-content:center}
+#main .fdx.fw .sideart svg{width:84px;height:84px}
+#main .fdx.fw .flow3{grid-template-columns:1fr;gap:8px}
+#main .fdx.fw .flow3>div{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;text-align:left;align-items:center;padding:10px 12px}
+#main .fdx.fw .flow3 b{grid-column:1;grid-row:1}
+#main .fdx.fw .flow3 span{grid-column:1;grid-row:2;font-size:13px;margin-top:1px}
+#main .fdx.fw .flow3 em{grid-column:2;grid-row:1/3;margin:0;white-space:nowrap}

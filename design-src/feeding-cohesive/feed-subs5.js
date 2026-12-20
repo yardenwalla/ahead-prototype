@@ -65,37 +65,38 @@ const clean=()=>page(
 // Amounts: AAP HealthyChildren (How often and how much should your baby eat; Amount and schedule of formula feedings), CDC formula page.
 // Flange: Cleveland Clinic, Children's Mercy lactation services, Healthline (measure at the nipple base).
 const help=(...l)=>sec(`<h2>When to get help</h2><p class="urgent2">${l.map(x=>`<span>${x}</span>`).join('')}</p>`);
-const ladder=(l,now)=>`<div class="stat3 ladder">${l.map(([a,b],j)=>`<div class="${j===now?'now':''}">${j===now?'<em>Now</em>':''}<small>${a}</small><strong>${b}</strong></div>`).join('')}</div>`;
+const ladder=(l,now)=>`<div class="stat3 ladder${l.length===2?" two":""}">${l.map(([a,b],j)=>`<div class="${j===now?'now':''}">${j===now?'<em>Now</em>':''}<small>${a}</small><strong>${b}</strong></div>`).join('')}</div>`;
 const amount=()=>{
  const f=(typeof profile!=='undefined'&&profile.feed)||'Both', fm=f==='Formula', d=window.FV3&&FV3.days?FV3.days():3;
- const now=fm?(d<=7?0:d<=45?1:2):(d<=14?0:d<=60?1:2);
- const L=fm?[['First week','1–2 oz'],['By 1 month','3–4 oz'],['Each month','+1 oz']]:[['First weeks','1–2 oz'],['By 1 month','3–4 oz'],['By 1 year','4–5 oz']];
+ const now=fm?(d<=7?0:1):(d<=30?0:1);
+ const L=fm?[['First week','About 1–2 oz'],['By 1 month','About 3–4 oz']]:[['First weeks','About 1–2 oz'],['After that','Often 3–4 oz']];
  return page(
  hero('HOW MUCH MILK','How much should go in the bottle?','A starting point, not a target. Let him lead.',ladder(L,now),
-  fm?'Every 2–3 hours at first, then a little less often.':'Breastfed babies usually take smaller, more frequent feeds.')
+  fm?'Approximate. Every 2–3 hours at first, then a little less often.':'Approximate. Breastfed babies often take smaller, more frequent feeds.')
  +sec(`<h2>But what if he leaves some?</h2>${rows([['hand','Watch him, not the bottle.','Relaxed hands, slowing down or turning away can mean he’s full.'],['clock','Still hungry?','Offer a little more if he’s still showing hunger cues.']])}
-   ${fm?tip('Most babies don’t need more than 32 oz of formula a day.'):''}${lnk('How to tell he’s getting enough','enough')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Drinking less than average?',p:'Steady growth and plenty of wet diapers matter more than an exact number.'})
+   ${fm?tip('Most babies take no more than about 32 oz of formula a day. Seems to want more? Ask his pediatrician.'):''}${lnk('How to tell he’s getting enough','enough')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'What if he drinks less than that?',p:'Steady growth and plenty of wet diapers matter more than an exact number.'})
  +help('Fewer wet diapers or refusing feeds? Call his pediatrician.','Too sleepy to feed? Get urgent medical care.'));};
 
-const flow3=`<div class="flow3"><div><b>Too slow</b><span>Sucks hard</span><em>Try faster</em></div><div class="ok"><b>Just right</b><span>Calm sips</span><em>Stay put</em></div><div><b>Too fast</b><span>Gulping</span><em>Try slower</em></div></div>`;
+const flow3=`<div class="flow3"><div><b>Too slow</b><span>Working hard, getting frustrated</span><em>Try a faster flow</em></div><div class="ok"><b>Just right</b><span>Calm, steady drinking</span><em>Stay put</em></div><div><b>Too fast</b><span>Gulping, coughing or milk spilling</span><em>Try a slower flow</em></div></div>`;
 const nipples=()=>page(
  hero('NIPPLES AND BOTTLES','So many bottles. Which one?','You don’t need a fancy bottle. Start by watching how he drinks.',flow3,
   'Go by his cues, not the age on the box.')
- +sec(`<h2>What about the bottle itself?</h2>${rows([['cup','Wide or narrow?','Either works. Pick one he takes well and that’s easy to clean.'],['drop','Start with a slow-flow nipple.','It’s closer to the pace of nursing.']])}`)
+ +sec(`<h2>What about the bottle itself?</h2>${rows([['cup','Wide or narrow?','Either works. Pick one he takes well and that’s easy to clean.'],['drop','Start with a slow-flow nipple.','It’s often easier for a newborn to manage. Watch how he drinks.']])}`)
  +sec(`<h2>Still not loving his bottle?</h2>${rows([['redo','Fussy before the milk comes?','Try a different hold or nipple shape.'],['pause','Fussy once it’s flowing?','The flow may be too fast or too slow.']])}${lnk('He won’t take a bottle','bottlerefuse')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'A level 1 isn’t always a level 1.',p:'Flow varies by brand. Watch him closely after any switch.'})
  +help('Often coughing, choking or struggling to drink? Call his pediatrician.'));
 
 const tun=(nh,areola)=>`<svg viewBox="0 0 96 64" aria-hidden="true"><path d="M2 4 L40 24 H92 M2 60 L40 40 H92" fill="none" stroke="#883b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${areola?'<path d="M4 18 Q30 20 50 25 L50 39 Q30 44 4 46 Z" fill="#eab8c6"/>':''}<rect x="4" y="${32-nh/2}" width="${areola?66:58}" height="${nh}" rx="${nh/2}" fill="#f6d9e3" stroke="#c98599" stroke-width="1.5"/></svg>`;
 const fit3=`<div class="fit3"><div>${tun(16,0)}<b>Too snug</b><span>Rubbing</span></div><div class="ok">${tun(11,0)}<b>Just right</b><span>Moves freely</span></div><div>${tun(8,1)}<b>Too roomy</b><span>Pulls areola in</span></div></div>`;
+const measure=`<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="44" r="34" fill="#f6d9e3"/><circle cx="48" cy="44" r="12" fill="#eab8c6" stroke="#c98599" stroke-width="1.5"/><path d="M33 44H63M36 40l-3 4 3 4M60 40l3 4-3 4" fill="none" stroke="#883b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 88H76M20 84v4M30 85v3M40 85v3M48 84v4M56 85v3M66 85v3M76 84v4" stroke="#883b5e" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const flange=()=>page(
- hero('FLANGE SIZE','Pumping shouldn’t hurt.','A good fit keeps you comfortable and helps your milk flow.',fit3,
-  'Gentle pulling, no pain and milk flowing? Good signs.')
- +sec(`<h2>Where do you start?</h2>${rows([['hand','Measure your nipple’s base.','Across, in millimeters, before you pump. Not the areola.'],['chart','Check your pump’s sizing guide.','Brands size differently, and each side can be different.']])}`)
+ hero('FLANGE SIZE','Pumping shouldn’t hurt.','A good fit keeps you comfortable and helps your milk flow.',fit3)
+ +sec(`<h2>So, what size should you try?</h2><div class="side"><div class="sideart">${measure}</div><p>Measure across the base of your nipple, not the areola.</p></div>${tip('Check your pump’s sizing guide. The best starting size can vary by brand.')}`)
+ +sec(`<h2>How do you know it’s right?</h2>${rows([['hand','Your nipple moves freely.','Not rubbing the sides, with little or no areola pulled in.'],['heart','It feels like a gentle pull.','Pinching or pain means it’s worth trying another size.'],['drop','Milk is flowing well.','Steady sprays or drips while you pump.']])}`)
  +sec(`<h2>Right size, still uncomfortable?</h2>${H.tiles3([['drop','Soft flange','If it rubs'],['up','Wider rim','If it presses'],['redo','Insert','To size down']])}${tip('Try one change at a time, and check it fits your pump.')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'bra',h:'Your fit may change.',p:'As your body adjusts to pumping, you may need a different size. Check again if it starts to hurt.'})
- +help('Pain, damage or not much milk coming out? A lactation consultant can help check your fit.'));
+ +help('Pain or sore, damaged nipples? A lactation consultant can help check your fit.'));
 
 return {store, storef, ready, clean, amount, nipples, flange};
 })();
