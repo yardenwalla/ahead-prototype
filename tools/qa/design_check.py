@@ -10,6 +10,7 @@ and flags anything that breaks the mobile design standard in the design skill's 
   CONTRAST  text too light for its background (WCAG AA: 4.5:1, or 3:1 for large text)
   ICON      a row or card icon not centered on its text (more than 3px off)
   OVERFLOW  anything wider than the screen
+  NOISE     a loud page: two tinted cards back to back, three big photos on one screen, or several bold bits in one short paragraph
 
 Run from the repo root:  python3 tools/qa/design_check.py [out.json] [--quick]
 Prints a summary per rule with examples, and writes every finding to out.json.
@@ -81,6 +82,17 @@ for (const row of main.querySelectorAll('.r, .link.step, .card.feature, .sd-row'
   const d = Math.round(C(a) - C(b)); if (Math.abs(d) > 3) out.push({ rule: 'ICON', el: name(row), text: tx.innerText.trim().split('\n')[0].slice(0, 50), off: d }); }
 // 5. sideways overflow
 if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push({ rule: 'OVERFLOW', el: 'page', text: 'page is ' + document.documentElement.scrollWidth + 'px wide' });
+// 6. calm, not loud: tinted cards stacked back to back, too many big photos on one screen, too much bold in one sentence
+{ const cards = [...main.querySelectorAll('section')].filter(e => vis(e) && e.getBoundingClientRect().width > 300);
+  const tinted = e => { const c = rgb(getComputedStyle(e).backgroundColor); return c && c[3] > 0.6 && !(c[0] > 248 && c[1] > 245 && c[2] > 238); };
+  for (let i = 1; i < cards.length; i++) { const a = cards[i - 1], b = cards[i];
+    if (a.contains(b) || b.contains(a)) continue;
+    if (tinted(a) && tinted(b) && !a.classList.contains('hero') && Math.abs(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom) < 40)
+      out.push({ rule: 'NOISE', el: name(b), text: 'two tinted cards in a row: ' + (a.querySelector('h1,h2,h3,b') || a).innerText.trim().split('\n')[0].slice(0, 30) + ' / ' + (b.querySelector('h1,h2,h3,b') || b).innerText.trim().split('\n')[0].slice(0, 30) }); }
+  const pics = [...main.querySelectorAll('img')].filter(e => vis(e) && e.getBoundingClientRect().height > 150).map(e => e.getBoundingClientRect().top + scrollY).sort((x, y) => x - y);
+  for (let i = 2; i < pics.length; i++) if (pics[i] - pics[i - 2] < 700) { out.push({ rule: 'NOISE', el: 'page', text: '3 big photos within one screen' }); break; }
+  for (const p of main.querySelectorAll('p')) { if (!vis(p)) continue; const n = p.querySelectorAll('b,strong').length; if (n > 1 && p.innerText.length < 220) out.push({ rule: 'NOISE', el: name(p), text: n + ' bold bits in one short paragraph: ' + p.innerText.trim().slice(0, 40) }); }
+}
 // font sizes in use (for OFFSCALE)
 const sizes = {}; for (const e of main.querySelectorAll('*')) { if (!vis(e) || !textOf(e) || e.closest('svg')) continue; const fs = parseFloat(getComputedStyle(e).fontSize); sizes[fs] = (sizes[fs] || 0) + 1; }
 out.push({ rule: '_SIZES', sizes });
@@ -138,7 +150,7 @@ async def main():
     by = collections.defaultdict(list)
     for f in findings: by[f['rule']].append(f)
     print(f'Pages checked: {len(pages)}')
-    for rule in ['ERROR', 'OVERFLOW', 'SMALL', 'LONE', 'TAP', 'CONTRAST', 'ICON']:
+    for rule in ['ERROR', 'OVERFLOW', 'SMALL', 'LONE', 'TAP', 'CONTRAST', 'ICON', 'NOISE']:
         fs = by.get(rule, [])
         uniq = collections.Counter((f.get('el'), f.get('text', '')[:40]) for f in fs)
         print(f'\n{rule}: {len(fs)} ({len(uniq)} distinct)')
