@@ -207,3 +207,38 @@
 #main .sfx .card.topv p.after{border-top-color:rgba(121,91,44,.18)}
 #main .sfx .card.helpline{background:#fff;border:1px solid #f0d2c4;box-shadow:none}
 #main .sfx .feature .spot:empty{display:none}
+/* Dec 19 step pages, built like Sleep's subpages: one tinted top card (title, lead, main visual), then white cards with one icon or picture each. */
+#main .sfx.sfs .shero{background:var(--soft);border-radius:20px;padding:16px;margin-bottom:12px;position:relative;display:flex;flex-direction:column;gap:0}
+#main .sfx.sfs .shero .eyebrow{padding-right:30px;margin-bottom:4px}
+#main .sfx.sfs .shero h1{font:800 22px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;color:var(--ink);margin:0 0 5px;padding-right:6px}
+#main .sfx.sfs .shero p.sl{font-size:13.5px;line-height:1.38;color:var(--muted)}
+#main .sfx.sfs .shero .vlab{font:700 14px/1.3 Inter,sans-serif;color:var(--brown);margin:14px 0 8px}
+#main .sfx.sfs .shero .viz{background:#fff;border-radius:14px;padding:12px}
+#main .sfx.sfs .shero .viz>.pair,#main .sfx.sfs .shero .viz>.cribs,#main .sfx.sfs .shero .viz>.bignum{margin-top:0}
+#main .sfx.sfs .shero .viz .bignum{background:var(--soft)}
+#main .sfx.sfs .shero p.cap{font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:10px}
+#main .sfx.sfs .shero .photo{border-radius:14px;overflow:hidden;margin:0}
+#main .sfx.sfs .shero .link{border-top-color:#eadcc0;margin-top:8px}
+#main .sfx.sfs .shero p.after{margin-top:10px;padding-top:10px;border-top:1px solid #eadcc0}
+/* Photo pairs read like Sleep's tiles: one white frame, labels left, ✕/✓ beside the label. */
+#main .sfx.sfs .pair figure{margin:0;background:none;padding:0}
+#main .sfx.sfs .pair img,#main .sfx.sfs .pair.tall img{aspect-ratio:1/.85;object-position:center 40%;border-radius:12px}
+#main .sfx.sfs .pair figcaption{text-align:left;margin-top:7px;padding-left:0}
+#main .sfx.sfs .pair figcaption b{display:inline;font:700 14px/1.25 Inter,sans-serif}
+#main .sfx.sfs .pair figcaption small{font-size:12.5px;color:#5d5a50;margin-top:2px}
+#main .sfx.sfs .pair i{width:16px;height:16px;font-size:9.5px;margin:0 5px 0 0;vertical-align:1px}
+/* Icons in the corner of a white card: the app's line icons, drawn at corner size. */
+#main .sfx.sfs .corner{width:52px;height:52px;margin:2px 0 4px 14px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+#main .sfx.sfs .corner svg{width:30px;height:30px}
+#main .sfx.sfs .feature .spot svg{width:44px;height:44px}
+#main .sfx.sfs h1,#main .sfx.sfs h2,#main .sfx.sfs p,#main .sfx.sfs small,#main .sfx.sfs b{text-wrap:pretty}
+#main .sfx.sfs .donebtn{margin-top:4px}
+#main .sfx.sfs .shero .viz .bignum{background:none;padding:2px 2px}
+#main .sfx.sfs .card .diagram,#main .sfx.sfs .card .cribs{background:var(--soft)}
+#main .sfx.sfs .pair figure{position:relative}
+#main .sfx.sfs .pair figcaption{position:static}
+#main .sfx.sfs .pair i{position:absolute;left:8px;top:8px;width:22px;height:22px;font-size:11.5px;margin:0;box-shadow:0 1px 3px #0002}
+#main .sfx.sfs .pair i.ok{background:#fff;color:#2f6a52}
+#main .sfx.sfs .pair i.no{background:#fff;color:#a2402c}
+#main .sfx.sfs .feature .spot{width:60px;flex:none;display:grid;place-items:center}
+#main .sfx.sfs .feature .spot svg{width:56px;height:50px}

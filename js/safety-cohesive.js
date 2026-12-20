@@ -430,12 +430,12 @@
       + story('Now buckle {o} in.', 'A snug harness keeps {o} securely in {p} seat during a crash.',
         photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]), null,
         after('Pinch the strap at {p} shoulder. If you can grab a fold, tighten it.'))
-      + story('What about when it’s cold?', 'A puffy coat can flatten in a crash, leaving the straps too loose. Buckle {o} in without it, then tuck a blanket over the straps.', '', null, link('Find a certified car seat technician', NHTSA[1])), next: 'sleep' },
+      + storyC('What about when it’s cold?', 'A puffy coat can flatten in a crash, leaving the straps too loose. Buckle {o} in without it, then tuck a blanket over the straps.', icon('snow'), null, link('Find a certified car seat technician', NHTSA[1])), next: 'sleep' },
     sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it. Soft or loose bedding can block {p} breathing.', cards: () =>
       story('Just two things inside.', 'A firm, flat crib mattress and a fitted sheet. Nothing else.',
         PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'), null)
-      + story('But won’t {s} get cold?', 'A well-fitting, unweighted sleep sack or swaddle keeps {o} warm without a loose blanket.', '', null)
-      + story('On {p} back, every sleep.', 'It’s the safest way to lower the risk of SIDS. Skip loungers and inclined sleepers.', '', null), next: 'cribspot' },
+      + storyC('But won’t {s} get cold?', 'A well-fitting, unweighted sleep sack or swaddle keeps {o} warm without a loose blanket.', icon('sack'), null)
+      + storyC('On {p} back, every sleep.', 'It’s the safest way to lower the risk of SIDS. Skip loungers and inclined sleepers.', icon('moon'), null), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: 'Little hands find cords early, and cords can wrap around a neck.', na: true, cards: () =>
       story('Start with the window.', 'Keep {p} crib away from windows and choose cordless shades. Tying cords up isn’t enough.',
         PP('cribspot-before', 'A crib right beside a window with a corded blind', 'Corded blind', 'Right by the crib', 'cribspot-after', 'The crib moved away from the window, which has a cordless shade', 'Cordless shade', 'Crib moved away'), null)
@@ -443,59 +443,69 @@
     changing: { stage: 'First setup', h1: 'Even newborns wiggle.', lead: 'A little setup makes diaper changes easier and safer.', na: true, cards: () =>
       story('Get everything ready first.', 'Keep diapers, wipes and clothes within your reach, not ' + mine() + '.',
         PP('changing-before', 'A changing table with a bare pad and nothing within reach', 'Nothing nearby', 'You’ll have to step away', 'changing-after', 'The same table with a strapped pad and a caddy of diapers and wipes beside it', 'All within reach', 'One hand stays on'), null)
-      + story('One hand stays with {o}.', 'Even with the strap on, a little wiggle could send {o} over the edge. Forgot something? Just bring {o} along.', '', null), next: 'gear' },
+      + storyC('One hand stays with {o}.', 'Even with the strap on, a little wiggle could send {o} over the edge. Forgot something? Just bring {o} along.', icon('hand'), null), next: 'gear' },
     gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'A swing or bouncer is handy while {s’s} awake and you’re nearby.', na: true, cards: () =>
       story('Found a spot for it?', 'Bouncers shift as {s} {move|moves}. Keep them on the floor, and always buckle {o} in.',
         PP('gear-before', 'A baby bouncer sitting on a kitchen counter', 'On the counter', 'It can tip off', 'gear-after', 'The same bouncer on a rug on the floor', 'On the floor', 'Nowhere to fall'), null)
-      + story('What if {s} {drift|drifts} off?', '{P} chin can drop to {p} chest, which makes it hard to breathe. Move {o} to {p} crib or bassinet, on {p} back.', '', null)
-      + story('How long can {s} use it?', '{S} might be ready to climb out before {s’s} too heavy for it. Check your model’s manual so you know when to stop.', '', null), next: 'swaddle' },
+      + storyC('What if {s} {drift|drifts} off?', '{P} chin can drop to {p} chest, which makes it hard to breathe. Move {o} to {p} crib or bassinet, on {p} back.', icon('moon'), null)
+      + storyC('How long can {s} use it?', '{S} might be ready to climb out before {s’s} too heavy for it. Check your model’s manual so you know when to stop.', icon('book'), null), next: 'swaddle' },
     swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'Time to stop swaddling. {S} {need|needs} {p} arms free if {s} {roll|rolls} onto {p} tummy.', na: true, naLabel: 'We don’t swaddle', cards: () =>
       story('Same cozy feeling, arms out.', 'Switch to a well-fitting, unweighted sleep sack that leaves both arms free.',
         PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until then', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From then on'), null)
-      + story('Missing {p} little cocoon?', 'It might take a few nights to get used to sleeping with {p} arms out.', '', null)
-      + story('What if {s} {roll|rolls} in {p} sleep?', 'Always put {o} down on {p} back. Once {s} can roll both ways, {s} can stay put.', '', null), next: 'bassinet' },
+      + storyC('Missing {p} little cocoon?', 'It might take a few nights to get used to sleeping with {p} arms out.', icon('swaddle'), null)
+      + storyC('What if {s} {roll|rolls} in {p} sleep?', 'Always put {o} down on {p} back. Once {s} can roll both ways, {s} can stay put.', icon('roll'), null), next: 'bassinet' },
     bassinet: { stage: 'Rolling', h1: '{S} still {fit|fits}. Is it time to move?', lead: 'Babies can outgrow a bassinet in more ways than one.', na: true, cards: () =>
       story('It’s not just about {p} size.', '{S} may learn to roll or push {r} up before reaching the weight limit. Check {p} bassinet’s manual to see when it’s time to move.',
         PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until its first limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'), null, link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
-      + story('A bigger bed, but the same room.', 'Keep the crib in your room for at least the first six months.', '', null)
+      + storyC('A bigger bed, but the same room.', 'Keep the crib in your room for at least the first six months.', icon('home'), null)
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Using a hand-me-down crib?', 'Skip drop-side cribs and any that have been recalled.'), next: 'mattress' },
     mattress: { stage: 'Rolling', h1: 'Rolling today. Sitting up soon.', lead: 'Let’s get the crib ready for what’s next.', cards: () =>
       story('That rail is about to feel a lot shorter.', 'Sitting up, {s} could lean over the rail and fall. Lower it before then, or when the manual says.', mattressDiagram(1), null)
-      + feature('gtk', '', 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Soon {s’ll} be able to grab it. Take it down by 5 months or as soon as {s} {push|pushes} up on all fours, so {s} can’t get tangled in it.')
-      + story('Before {s} {go|goes} back in…', 'Make sure the mattress support is securely fastened at every corner.', '', null), next: 'small' },
+      + feature('gtk', icon('toy'), 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Soon {s’ll} be able to grab it. Take it down by 5 months or as soon as {s} {push|pushes} up on all fours, so {s} can’t get tangled in it.')
+      + storyC('Before {s} {go|goes} back in…', 'Make sure the mattress support is securely fastened at every corner.', icon('lock'), null), next: 'small' },
     small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls can take {o} surprisingly far. And whatever {s} {find|finds} will probably end up in {p} mouth.', cards: () =>
       story('Look beyond the play mat.', 'Coins and little toys can be choking hazards. A good rule of thumb: if it fits inside a toilet paper tube, keep it out of reach.',
         PP('small-before', 'Coins and a TV remote on the floor next to a baby’s play mat', 'Coins and a remote', 'Within rolling reach', 'small-after', 'The same floor, clear', 'All clear', 'Room to roll'), null)
-      + story('Some of {p} finds hide a surprise.', 'Remotes and key fobs can hide button batteries. Make sure {s} can’t open their covers, and put away loose magnets.', '', null)
-      + feature('peach', '', 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'They can cause serious injuries inside {p} body. Head to the ER right away if you think {s’ve} swallowed one, even if {s} {seem|seems} fine.')
-      + story('Now {s} {have|has} room to roll.', 'Give {o} a firm mat on the floor, away from stairs, cords and sharp edges.', '', null), next: 'bags' },
+      + storyC('Some of {p} finds hide a surprise.', 'Remotes and key fobs can hide button batteries. Make sure {s} can’t open their covers, and put away loose magnets.', icon('battery'), null)
+      + feature('peach', icon('steth'), 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'They can cause serious injuries inside {p} body. Head to the ER right away if you think {s’ve} swallowed one, even if {s} {seem|seems} fine.')
+      + storyC('Now {s} {have|has} room to roll.', 'Give {o} a firm mat on the floor, away from stairs, cords and sharp edges.', icon('mat'), null), next: 'bags' },
     bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'You’ve cleared the floor, but guests might not think twice about putting a bag down.', na: true, cards: () =>
       story('Give their bags a little home.', 'Think medicines {s} could swallow or gum {s} could choke on. Show guests a high shelf or hook when they arrive.',
         PP('bags-before', 'An open handbag on the entryway floor', 'On the floor', 'Easy to dig into', 'bags-after', 'The same entryway with the bag hanging on a wall hook', 'Out of reach', 'On a high hook'), null), next: 'mattress2' },
     mattress2: { stage: 'Pulling up', h1: 'Soon {s’ll} stand in {p} crib.', lead: 'Time to lower that mattress again, before {s} can tumble over the rail.', cards: () =>
       story('All the way down now.', 'Use the lowest setting and make sure the mattress support is secure.', mattressDiagram(2), null)
-      + story('Nothing to give {o} a boost.', 'Keep toys and pillows out so {s} can’t climb on them, and move furniture back.', '', null), next: 'windows' },
+      + storyC('Nothing to give {o} a boost.', 'Keep toys and pillows out so {s} can’t climb on them, and move furniture back.', icon('blocks'), null), next: 'windows' },
     windows: { stage: 'Pulling up', h1: 'Windows are in reach now.', lead: 'A screen keeps bugs out, not babies in.', na: true, cards: () =>
       story('You can still let the fresh air in.', 'Fit stops that open 4 inches or less. On exit windows, use ones an adult can release.',
         PP('windows-before', 'A window swung wide open', 'Wide open', 'Room to fall', 'windows-after', 'The same window held a few inches open by a window stop', 'Window stop', '4 inches or less'), null)
-      + story('What’s underneath the window?', 'Move furniture away so {s} can’t climb up to it.', '', null), next: 'kitchen' },
+      + storyC('What’s underneath the window?', 'Move furniture away so {s} can’t climb up to it.', icon('dresser'), null), next: 'kitchen' },
     kitchen: { stage: 'Pulling up', h1: 'Now {s} can reach the stove.', lead: 'Cooking dinner with a little explorer around takes a few extra precautions.', na: true, cards: () =>
       story('Those knobs look like toys to {o}.', 'Fit compatible knob covers or locks so {s} can’t accidentally turn on a burner.',
         photoAt(PH('stove-annot'), 'A stove with knob covers on every knob and a lock on the oven door', [['Back burners', 69, Y(32), 'l'], ['Knob covers', 40, Y(58), 'r'], ['Oven lock', 89, Y(82), 'l']]), null)
-      + story('And that oven door?', 'It makes a handy climbing step. Fit a compatible oven lock.', '', null)
-      + story('Even a heavy stove can tip.', 'Make sure its anti-tip bracket is installed.', '', null)
-      + story('While dinner’s cooking…', 'Cook on the back burners with handles turned in, so {s} can’t pull hot food down.', '', null), next: null }
+      + storyC('And that oven door?', 'It makes a handy climbing step. Fit a compatible oven lock.', icon('lock'), null)
+      + storyC('Even a heavy stove can tip.', 'Make sure its anti-tip bracket is installed.', icon('stove'), null)
+      + storyC('While dinner’s cooking…', 'Cook on the back burners with handles turned in, so {s} can’t pull hot food down.', icon('pot'), null), next: null }
   };
   function stepStory(id) {
-    const st = STEP_STORY[id], S = window.__sf, v = S.status(id), stepI = (S.STEP[id] || {}).i;
-    // Dec 19 design pass (words unchanged): header on the page like Feeding and Health subpages, the first card is the tinted top card holding the page's main visual.
-    let b = `<header class="shead"><div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p class="sl">${F(st.lead)}</p></header>`;
-    b += st.cards().replace('<section class="card">', '<section class="card topv">');
+    const st = STEP_STORY[id], S = window.__sf, v = S.status(id);
+    // Dec 19 (Yarden: "they don't feel like Sleep"): built like Sleep's subpages, words unchanged.
+    // The tinted top card holds the title, the lead and the page's main visual; the first story's title labels the visual
+    // and its line sits under it. Every other card is white with one icon or picture. The help row lives on the stage pages.
+    const html = st.cards(), cut = html.indexOf('</section>') + 10;
+    const m = /^<section class="card"><h2>([\s\S]*?)<\/h2>(?:<p>([\s\S]*?)<\/p>)?([\s\S]*)<\/section>$/.exec(html.slice(0, cut));
+    let top = '';
+    if (m) {
+      let dev = m[3], tail = '';
+      const li = dev.search(/<button class="link"|<p class="after"/); if (li > -1) { tail = dev.slice(li); dev = dev.slice(0, li); }
+      const bare = /^<figure class="photo"/.test(dev);
+      top = `<div class="vlab">${m[1]}</div>` + (bare ? dev : `<div class="viz">${dev}</div>`) + (m[2] ? `<p class="cap">${m[2]}</p>` : '') + tail;
+    }
+    let b = `<section class="shero">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p class="sl">${F(st.lead)}</p>${top}</section>`;
+    b += m ? html.slice(cut) : html;
     b += v === 'done' ? `<p class="roomdone">${F('✓ Done')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : v === 'na' ? `<p class="roomdone">${F(st.naLabel || 'Doesn’t apply to us')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : `<button class="donebtn" onclick="sfSet('${id}','done')">${F('Mark as done')}</button>` + (st.na ? `<button class="naquiet" onclick="sfSet('${id}','na')">${F(st.naLabel || 'Doesn’t apply to us')}</button>` : '');
-    b += helpRow().replace('card slim', 'card slim helpline');
-    return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" data-sfx-step="${id}" data-sf-step="${id}" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
+    return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" data-sfx-step="${id}" data-sf-step="${id}" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx sfs">${b}</div></div>`;
   }
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {
