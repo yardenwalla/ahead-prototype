@@ -478,3 +478,8 @@
 #main .slx.sls .fadet b{font-size:17px;color:#3d5a86}
 #main .slx h1,#main .slx h2,#main .slx .copy p{text-wrap:pretty}
 #main .slx p,#main .slx small,#main .slx .t b{text-wrap:pretty}
+#main .slx.sls .vside{display:flex;gap:12px;align-items:center}
+#main .slx.sls .vside .vd{width:64px;flex:none}
+#main .slx.sls .vside .vd svg{width:64px;height:64px}
+#main .slx.sls .vside p{font-size:14.5px;margin:0}
+#main .slx.sls .why .dnt{margin-bottom:2px}
