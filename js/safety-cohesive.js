@@ -424,13 +424,13 @@
   const NHTSA = ['Find a certified car-seat check', "window.open('https://www.nhtsa.gov/campaign/right-seat','_blank')"];
   const mine = () => ({ he: 'his', she: 'hers' })[(typeof babyPronouns === 'function' ? babyPronouns() : {}).s] || 'theirs';
   const STEP_STORY = {
-    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true, cards: () =>
-      story('First, get the seat snug.', 'Use the seat belt or lower anchors as directed by your manuals, and check the recline indicator.',
-        `<div class="bignum"><span class="ic">${icon('car')}</span><div><strong>${F('Under 1 inch')}</strong><small>${F('At the belt path, in any direction.')}</small></div></div>`, null)
-      + story('Now buckle {o} in.', 'A snug harness keeps {o} securely in {p} seat during a crash.',
+    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, away from any active front airbag.', na: true, cards: () =>
+      story('Before {s} {get|gets} in…', 'Let’s make sure {p} seat isn’t going anywhere. Follow your car and seat manuals for installation, and check the recline indicator.',
+        `<div class="bignum"><span class="ic">${icon('car')}</span><div><strong>${F('1 inch max')}</strong><small>${F('Give the seat a wiggle at the belt path. It shouldn’t move more than this side to side or front to back.')}</small></div></div>`, null)
+      + story('Now buckle {o} in.', 'A snug harness keeps {o} secure in a crash.',
         photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]), null,
         after('Pinch the strap at {p} shoulder. If you can grab a fold, tighten it.'))
-      + story('What about when it’s cold?', 'A puffy coat can flatten in a crash, leaving the straps too loose. Buckle {o} in without it, then tuck a blanket over the straps.', '', null, link('Find a certified car seat technician', NHTSA[1])), next: 'sleep' },
+      + story('What about when it’s cold?', 'A puffy coat can flatten in a crash, leaving {p} straps too loose. Buckle {o} in without it, then tuck a blanket over the straps.', '', null, link('Find a certified car seat technician', NHTSA[1])), next: 'sleep' },
     sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it. Soft or loose bedding can block {p} breathing.', cards: () =>
       story('Just two things inside.', 'A firm, flat crib mattress and a fitted sheet. Nothing else.',
         PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'), null)
@@ -449,25 +449,25 @@
         PP('gear-before', 'A baby bouncer sitting on a kitchen counter', 'On the counter', 'It can tip off', 'gear-after', 'The same bouncer on a rug on the floor', 'On the floor', 'Nowhere to fall'), null)
       + story('What if {s} {drift|drifts} off?', '{P} chin can drop to {p} chest, which makes it hard to breathe. Move {o} to {p} crib or bassinet, on {p} back.', '', null)
       + story('How long can {s} use it?', '{S} might be ready to climb out before {s’s} too heavy for it. Check your model’s manual so you know when to stop.', '', null), next: 'swaddle' },
-    swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'Time to stop swaddling. {S} {need|needs} {p} arms free if {s} {roll|rolls} onto {p} tummy.', na: true, naLabel: 'We don’t swaddle', cards: () =>
-      story('Same cozy feeling, arms out.', 'Switch to a well-fitting, unweighted sleep sack that leaves both arms free.',
+    swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'It’s time to say goodbye to the swaddle. {S’ll} need {p} arms free if {s} {roll|rolls} over.', na: true, naLabel: 'We don’t swaddle', cards: () =>
+      story('Same cozy feeling, arms out.', 'A well-fitting, unweighted sleep sack keeps {o} cozy while letting {o} move freely.',
         PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until then', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From then on'), null)
-      + story('Missing {p} little cocoon?', 'It might take a few nights to get used to sleeping with {p} arms out.', '', null)
-      + story('What if {s} {roll|rolls} in {p} sleep?', 'Always put {o} down on {p} back. Once {s} can roll both ways, {s} can stay put.', '', null), next: 'bassinet' },
+      + story('Will {s} sleep as well?', 'It might take a few nights to get used to having {p} arms free.', '', null)
+      + story('What if {s} {roll|rolls} in {p} sleep?', 'Keep putting {o} down on {p} back. If {s} {roll|rolls} over but can’t roll back, gently turn {o} back. Once {s} {roll|rolls} both ways, {s} can stay put.', '', null), next: 'bassinet' },
     bassinet: { stage: 'Rolling', h1: '{S} still {fit|fits}. Is it time to move?', lead: 'Babies can outgrow a bassinet in more ways than one.', na: true, cards: () =>
-      story('It’s not just about {p} size.', '{S} may learn to roll or push {r} up before reaching the weight limit. Check {p} bassinet’s manual to see when it’s time to move.',
+      story('It’s not just about {p} size.', 'Even under the weight limit, rolling or pushing up on {p} hands and knees can mean it’s time. Check the bassinet’s instructions too.',
         PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until its first limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'), null, link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
       + story('A bigger bed, but the same room.', 'Keep the crib in your room for at least the first six months.', '', null)
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Using a hand-me-down crib?', 'Skip drop-side cribs and any that have been recalled.'), next: 'mattress' },
-    mattress: { stage: 'Rolling', h1: 'Rolling today. Sitting up soon.', lead: 'Let’s get the crib ready for what’s next.', cards: () =>
-      story('That rail is about to feel a lot shorter.', 'Sitting up, {s} could lean over the rail and fall. Lower it before then, or when the manual says.', mattressDiagram(1), null)
-      + feature('gtk', '', 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Soon {s’ll} be able to grab it. Take it down by 5 months or as soon as {s} {push|pushes} up on all fours, so {s} can’t get tangled in it.')
-      + story('Before {s} {go|goes} back in…', 'Make sure the mattress support is securely fastened at every corner.', '', null), next: 'small' },
-    small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls can take {o} surprisingly far. And whatever {s} {find|finds} will probably end up in {p} mouth.', cards: () =>
-      story('Look beyond the play mat.', 'Coins and little toys can be choking hazards. A good rule of thumb: if it fits inside a toilet paper tube, keep it out of reach.',
+    mattress: { stage: 'Rolling', h1: 'Rolling today. Sitting up soon.', lead: 'Let’s get {p} crib ready for what’s next.', cards: () =>
+      story('Soon that rail won’t seem so high.', '{S} could lean over it and fall, so lower the mattress before {s} {learn|learns} to sit, following {p} crib’s instructions.', mattressDiagram(1), null)
+      + feature('gtk', '', 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Soon {s’ll} be able to grab it. Take it down by 5 months, or sooner if {s} {start|starts} pushing up on all fours, so {s} can’t get tangled in it.')
+      + story('Before {s} {go|goes} back in…', 'Double-check that the mattress support is securely fastened at every corner.', '', null), next: 'small' },
+    small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls can take {o} surprisingly far. And everything {s} {find|finds} seems to go straight into {p} mouth.', cards: () =>
+      story('Look beyond the play mat.', 'Coins and tiny toys can be choking hazards. An easy trick: if it fits inside a toilet paper tube, keep it out of reach.',
         PP('small-before', 'Coins and a TV remote on the floor next to a baby’s play mat', 'Coins and a remote', 'Within rolling reach', 'small-after', 'The same floor, clear', 'All clear', 'Room to roll'), null)
-      + story('Some of {p} finds hide a surprise.', 'Remotes and key fobs can hide button batteries. Make sure {s} can’t open their covers, and put away loose magnets.', '', null)
-      + feature('peach', '', 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'They can cause serious injuries inside {p} body. Head to the ER right away if you think {s’ve} swallowed one, even if {s} {seem|seems} fine.')
+      + story('The remote deserves a second look.', 'Remotes and key fobs can hide button batteries. Make sure their battery covers are secure, and put loose magnets away, too.', '', null)
+      + feature('peach', '', 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can cause serious internal injuries.')
       + story('Now {s} {have|has} room to roll.', 'Give {o} a firm mat on the floor, away from stairs, cords and sharp edges.', '', null), next: 'bags' },
     bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'You’ve cleared the floor, but guests might not think twice about putting a bag down.', na: true, cards: () =>
       story('Give their bags a little home.', 'Think medicines {s} could swallow or gum {s} could choke on. Show guests a high shelf or hook when they arrive.',
@@ -479,12 +479,12 @@
       story('You can still let the fresh air in.', 'Fit stops that open 4 inches or less. On exit windows, use ones an adult can release.',
         PP('windows-before', 'A window swung wide open', 'Wide open', 'Room to fall', 'windows-after', 'The same window held a few inches open by a window stop', 'Window stop', '4 inches or less'), null)
       + story('What’s underneath the window?', 'Move furniture away so {s} can’t climb up to it.', '', null), next: 'kitchen' },
-    kitchen: { stage: 'Pulling up', h1: 'Now {s} can reach the stove.', lead: 'Cooking dinner with a little explorer around takes a few extra precautions.', na: true, cards: () =>
-      story('Those knobs look like toys to {o}.', 'Fit compatible knob covers or locks so {s} can’t accidentally turn on a burner.',
+    kitchen: { stage: 'Pulling up', h1: 'Cooking with a little explorer.', lead: 'As {s} {start|starts} pulling up, things you never thought twice about come within reach.', na: true, cards: () =>
+      story('Those knobs look like toys to {o}.', 'Compatible knob covers or locks can keep {o} from accidentally turning on a burner.',
         photoAt(PH('stove-annot'), 'A stove with knob covers on every knob and a lock on the oven door', [['Back burners', 69, Y(32), 'l'], ['Knob covers', 40, Y(58), 'r'], ['Oven lock', 89, Y(82), 'l']]), null)
-      + story('And that oven door?', 'It makes a handy climbing step. Fit a compatible oven lock.', '', null)
-      + story('Even a heavy stove can tip.', 'Make sure its anti-tip bracket is installed.', '', null)
-      + story('While dinner’s cooking…', 'Cook on the back burners with handles turned in, so {s} can’t pull hot food down.', '', null), next: null }
+      + story('And that oven door?', 'It makes a tempting climbing step. A compatible oven lock can keep it closed.', '', null)
+      + story('Even a heavy stove can tip.', 'Check that its anti-tip bracket is installed, so it can’t topple over if {s} {try|tries} to climb.', '', null)
+      + story('While dinner’s cooking…', 'Use the back burners with pot handles turned inward, so {s} can’t pull hot food down.', '', null), next: null }
   };
   function stepStory(id) {
     const st = STEP_STORY[id], S = window.__sf, v = S.status(id), stepI = (S.STEP[id] || {}).i;
