@@ -236,10 +236,10 @@
     // Yarden's copy, Dec 21 (as sent).
     3: [
       ['short', 'A nap was too short', [
-        ['main', 'First or second nap', ['Awake already?', 'Short naps happen at this age. Give {o} a few minutes to see if {s’ll} settle again.', 'Up for good?', '{P} next nap may come sooner. Watch for tiredness from around 2 hours.']],
+        ['main', 'First or second nap', ['Awake already?', 'Short naps happen at this age. Give {o} a few minutes to see if {s’ll} settle again.', 'Up for good?', 'Watch for tiredness about 2 hours after {s} {wake|wakes} up.']],
         ['cat', 'Catnap', ['Just a little catnap?', 'Perfectly fine. That last nap is only there to help {o} make it to bedtime.', 'Next up: bedtime', 'Keep bedtime around its usual time, or a little earlier if {s’s} tired.']]]],
       ['long', 'A nap ran too long', [
-        ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Near 2 hours? Gently wake {o}, so the next naps fit and bedtime stays on time.']],
+        ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Close to 2 hours asleep? Gently wake {o}, so the rest of the day still fits.']],
         ['cat', 'Catnap', ['That catnap turned into a proper nap!', 'A longer last nap can leave {o} wide awake at bedtime.', 'Should you wake {o}?', 'Keep the catnap short enough to leave roughly 2–3 hours awake before bed.']]], 'cat'],
       ['none', '{S} wouldn’t nap', [
         ['main', 'First or second nap', ['No nap?', 'Take a little break, then try again. Sometimes {s} just {need|needs} a reset.', 'Still no luck?', 'Try again a little later, rather than waiting for the next scheduled nap.']],
@@ -247,15 +247,15 @@
       ['late', 'Bedtime keeps getting later', ['Is that catnap stealing bedtime?', 'If it ends too late, {s} might not be sleepy when bedtime rolls around.', 'Try this', 'Offer the catnap earlier or keep it shorter. Refusing it most days? {S} may be ready for two naps.']]],
     2: [
       ['short', 'A nap was too short', [
-        ['am', 'Morning', ['Awake already?', 'Give {o} a few minutes. {S} might surprise you and fall back asleep.', 'Up for good?', 'Offer {p} afternoon nap a little earlier. Watch {o}, not the clock.']],
-        ['pm', 'Afternoon', ['That was a quick one!', 'A short second nap can make the stretch to bedtime feel extra long.', 'What about bedtime?', 'Move bedtime 15–30 minutes earlier if {s’s} tired. No need for a third nap.']]]],
+        ['am', 'Morning', ['Awake already?', 'Give {o} a few minutes. {S} might surprise you and fall back asleep.', 'Up for good?', 'Offer {p} afternoon nap a little earlier, once {s} {start|starts} looking tired.']],
+        ['pm', 'Afternoon', ['That was a quick one!', 'A short afternoon nap can make the stretch to bedtime feel extra long.', 'What about bedtime?', 'Move bedtime 15–30 minutes earlier if {s’s} tired. No need for a third nap.']]]],
       ['long', 'A nap ran too long', [
-        ['am', 'Morning', ['Still snoozing?', 'A long morning nap is lovely, as long as there’s room for another nap later.', 'Should you wake {o}?', 'Near 2 hours? Gently wake {o}, so nap two still fits and bedtime stays on time.']],
+        ['am', 'Morning', ['Still snoozing?', 'A long morning nap is lovely, as long as there’s room for another nap later.', 'Should you wake {o}?', 'Close to 2 hours asleep? Gently wake {o}, so {p} afternoon nap still fits.']],
         ['pm', 'Afternoon', ['Still asleep late in the day?', '{S} might not be ready for bed at {p} usual time.', 'Should you wake {o}?', 'Gently wake {o} if it’s getting too close to bedtime.']]], 'pm'],
       ['none', '{S} wouldn’t nap', [
         ['am', 'Morning', ['No morning nap?', 'Take a little break. Some quiet play or a cuddle might help reset things.', 'Still no luck?', 'Try again when {s} {seem|seems} ready. The rest of the day can shift with {o}.']],
         ['pm', 'Afternoon', ['No afternoon nap?', 'If there’s still plenty of time before bed, take a break and try again.', 'Getting close to bedtime?', 'Skip the battle. Move bedtime earlier, by 30 minutes or more if {s’s} very tired.']]]],
-      ['late', 'Bedtime keeps getting later', ['Bedtime becoming a moving target?', 'Check when {p} afternoon nap ends. {S} may not have enough time to get sleepy again.', 'Still wide awake?', 'Try ending nap two earlier. If that doesn’t help, {p} bedtime may need adjusting.']]] };
+      ['late', 'Bedtime keeps getting later', ['Bedtime becoming a moving target?', 'Check when {p} afternoon nap ends. {S} may not have enough time to get sleepy again.', 'Try this', 'End {p} afternoon nap earlier. Still wide awake? Bedtime may be too early.']]] };
   let napI = null, napSub = null;
   const napCount = () => stage() >= 4 ? 2 : 3;
   const napOpt = () => NAPQ[napCount()].find(x => x[0] === napI);
@@ -281,7 +281,7 @@
       top = hero('Naps off plan', 'Not every short nap is a problem.', 'That last little catnap just has to get {o} to bedtime.',
         `<div class="viz napbars"><div class="bars">${bars.map(([t, s2, h]) => `<div class="b"><i style="height:${Math.round(h * 62)}px" class="${h < 0.5 ? 'cat' : ''}"></i><b>${t}</b><small>${s2}</small></div>`).join('')}</div><p class="vnote">${F('One possible three-nap day, not target lengths.')}</p></div>`);
     } else {
-      top = hero('Naps off plan', 'Still napping at 4 pm?', 'With two naps, the second one sets up bedtime. Leave enough awake time after it.',
+      top = hero('Naps off plan', 'Still napping at 4 pm?', 'With two naps, the afternoon nap sets up bedtime. Leave enough awake time after it.',
         `<div class="viz napday"><div class="line"><span class="nap">Nap 1</span><span class="gap"></span><span class="nap">Nap 2</span><span class="wake"><em>Awake</em></span><span class="bed">${K().nomarks(K().A.moon())}</span></div><div class="ticks"><span>Morning</span><span>Afternoon</span><span>Bed</span></div><p class="vnote">${F('One possible two-nap day. Awake times vary.')}</p></div>`);
     }
     const pick = `<div class="napi" role="group" data-sw="napi">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === napI}" class="${k === napI ? 'active' : ''}" onclick="slsNap('i','${k}')">${F(t)}</button>`).join('')}</div>`
@@ -291,7 +291,7 @@
     + sec('But what if {s} won’t go down?', 'Sometimes the timing is just a little off.', tiles([
       [S + 'tn-happy.jpg', 'Happy and chatty?', 'Could mean {s’s} not tired yet.', '50% 30%'],
       [S + 'tn-tired.jpg', 'Rubbing eyes?', 'Could mean {s’s} overtired.', '50% 30%']])
-      + after('They’re only clues. Check how long {s’s} been awake, take a break, then try again.'))
+      + after(n === 2 ? 'They’re only clues. Awake less than 2½ hours? {S} may not be tired yet.' : 'They’re only clues. Awake less than 2 hours? {S} may not be tired yet.'))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'That little car nap counts, too.', p: 'Even a short snooze can shift {p} next nap.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep in the car seat or stroller?', p: 'Move {o} to a firm, flat sleep space once it’s safe.' })
     + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
