@@ -118,6 +118,8 @@
     [/tub bath|bath/i, 'tub'], [/diaper|wriggler/i, 'diaper'], [/skin/i, 'drop'], [/dress|weather|cloth/i, 'onesie'], [/nail/i, 'clippers'],
     [/sunscreen/i, 'sunscreen'], [/shade|sun/i, 'sun'], [/teething|teeth/i, 'teether'], [/gums/i, 'gums'], [/first tiny tooth|brush that/i, 'brush'],
     [/brush|dentist|tooth/i, 'tooth'], [/show me how/i, 'hands']];
+  // One topic per label, like Childcare ("BABYSITTER") and Outings ("YOUR GEAR"): drop "· How to" / "· What to know" and the guide name.
+  const cvLabel = ctx => String(ctx || '').replace(/\s*·\s*(how to|what to know)$/i, '').replace(/^Everyday care\s*·\s*/i, '');
   let cvN = 0;
   function cvDraw(ic, title) {
     const hit = CV_PICK.find(([re]) => re.test(title || ''));
@@ -134,7 +136,7 @@
     // Nov 22: one icon style. Page headers use the same line icon in a white square as Feeding, not a flat drawing;
     // every "Is this normal?" page gets the eye, like Feeding's.
     const ic = verdict || k === 'look' ? 'eye' : HEAD_ICON[k];
-    return `<div class="dev-area-head ss-head" style="--area:${c[0]};--area-ink:${c[1]}">${ic && typeof hubArt === 'function' ? `<span class="dev-area-head-art cv-drawn" aria-hidden="true">${cvDraw(ic, title)}</span>` : `<span class="dev-area-head-art"><svg viewBox="0 0 90 40" aria-hidden="true">${ART[k](c)}</svg></span>`}${verdict ? '' : `<p class="hub-context">${F(ctx)}</p>`}<h1>${F(title)}</h1>${verdictChip(verdict)}${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>`; };
+    return `<div class="dev-area-head ss-head" style="--area:${c[0]};--area-ink:${c[1]}">${ic && typeof hubArt === 'function' ? `<span class="dev-area-head-art cv-drawn" aria-hidden="true">${cvDraw(ic, title)}</span>` : `<span class="dev-area-head-art"><svg viewBox="0 0 90 40" aria-hidden="true">${ART[k](c)}</svg></span>`}${verdict ? '' : `<p class="hub-context">${F(cvLabel(ctx))}</p>`}<h1>${F(title)}</h1>${verdictChip(verdict)}${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>`; };
   // Nov 15: every Everyday care page uses the same few blocks, in story order: what's happening, how (steps or a
   // picture), "Good to know" (one list, three rows at most), related pages, and only on a page about a worry, one quiet
   // "When to call" card. The builders still write tips, small print and call boxes in older shapes; this gathers them.
