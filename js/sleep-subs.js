@@ -224,13 +224,40 @@
     + `<section class="card"><h2>${F('And what about your sleep?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
-  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress };
+  /* ---------- Naps off plan (Dec 21): one home for d:shortnap, d:napwake, d:naphelp:skip, :late and :fight ----------
+     Sources: short naps (30–45 min) are common before 5–6 months; move the next sleep earlier; an earlier bedtime after a
+     short or skipped nap; wake gently from a late nap that would push bedtime too late; a fair try, then a break, when a
+     baby won't nap; overtired and under-tired look alike (AAP HealthyChildren; Cleveland Clinic). Awake times match the
+     stage pages' glance tiles. A nap in a car seat or swing: move to a flat, safe space (AAP safe sleep). */
+  const AWAKE = ['', '', '1¼–2½ hours', '2–3 hours', '2½–4 hours'];
+  let napTab = 'short';
+  const NAPS = {
+    short: [[['sl', 0.8, ''], ['up', 4, 'Awake'], ['lt', 3.2, 'Bed']], '{S’ll} get sleepy sooner. Move the next sleep earlier.'],
+    long: [[['sl', 3, 'Nap'], ['up', 4, 'Awake'], ['lt', 1, '']], 'Bedtime moves later. If it would get too late, wake {o} gently.'],
+    none: [[['up', 5.2, 'Awake'], ['lt', 2.8, 'Bed']], 'Bring bedtime about 30 minutes earlier.']
+  };
+  const napViz = k => `${K().lanes([['Usual', [['sl', 2, 'Nap'], ['up', 4, 'Awake'], ['lt', 2, 'Bed']]], ['Today', NAPS[k][0]]])}<p class="vnote">${F(NAPS[k][1])}</p>`;
+  VIEW.nap = napViz;
+  const naps = () => { const k = napTab; napTab = 'short'; const aw = AWAKE[Math.min(Math.max(stage(), 2), 4)];
+    return page('naps',
+    hero('Naps off plan', 'That wasn’t the nap you planned.', 'Short, long or skipped, the fix is usually the same: move the next sleep.',
+      `<div class="viz" data-sw="nap"><p class="vh">${F('The rest of the day · example')}</p>${seg('nap', [['short', 'Short nap'], ['long', 'Long nap'], ['none', 'No nap']], k)}<div data-out="nap">${napViz(k)}</div></div>`)
+    + sec('Won’t nap at all?', 'You can’t make a baby sleep. Aim for a little rest instead.', steps([['clock', 'Try first', '20–30 minutes'], ['heart', 'Take a break', 'Up for a cuddle'], ['crib', 'Try again', 'Or next nap']]))
+    + sec('Too tired, or not tired enough?', 'They can look alike, but the fix is opposite.', pair([['face', 'Happy, chatty', 'Try a little later.'], ['cloud', 'Rubbing eyes', 'Start a little earlier.']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'A nap on the go counts.', p: 'Dozed off in the car seat? Move {o} to a flat, safe spot.' })
+    + `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><div class="corner">${K().A.sun()}</div><p>${F('Keep tomorrow’s wake-up time the same. It resets the day.')}</p></section>`
+    + note(`Before bed, aim for about ${aw} awake, so {s’s} tired enough to settle.`)
+    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`); };
+
+  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps };
   // Older pages that now share one home.
-  const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress' };
+  const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress', 'd:shortnap': 'd:naps', 'd:napwake': 'd:naps', 'd:naphelp:skip': 'd:naps', 'd:naphelp:late': 'd:naps', 'd:naphelp:fight': 'd:naps' };
+  const NAP_TAB = { 'd:shortnap': 'short', 'd:napwake': 'long', 'd:naphelp:late': 'long', 'd:naphelp:skip': 'none' };
   const YOUNG_ONLY = { 'd:rough': true, 'd:daynight': true, 'd:stretch': true, 'd:routine': true, 'd:swaddleoff': true };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
     const m = String(r).match(/^chg:Sleep:(.+)$/), key = m && (SAME[m[1]] && window.SLX_KIT && !window.__slxOld ? SAME[m[1]] : m[1]);
+    if (m && NAP_TAB[m[1]]) napTab = NAP_TAB[m[1]];
     if (key && PAGES[key] && window.SLX_KIT && !window.__slxOld && !(YOUNG_ONLY[key] && stage() > 1)) {
       try { return PAGES[key](); } catch (e) { console.error('sleep-subs', key, e); }
     }
