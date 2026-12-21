@@ -221,3 +221,11 @@
 #main .slx.sls .napbox p{margin:0;font-size:15px;line-height:1.45;color:#4a5360}
 #main .slx.sls .napbox hr{border:0;border-top:1px solid #d6e1f4;margin:12px 0}
 #main .slx.sls .napbox b{display:block;font-size:15px;color:#2e3440;margin-bottom:2px}
+
+/* Dec 21 · Bedtime trouble: awake-time bars */
+#main .slx.sls .bedbars .r{display:grid;grid-template-columns:78px 1fr 98px;align-items:center;gap:8px;margin:8px 0}
+#main .slx.sls .bedbars .t{font-size:13.5px;font-weight:700;color:#2e3440}
+#main .slx.sls .bedbars .bar{height:14px;border-radius:7px;background:#f0f4fb;overflow:hidden}
+#main .slx.sls .bedbars .bar i{display:block;height:100%;border-radius:7px;background:#f3e2c6}
+#main .slx.sls .bedbars .bar i.ok{background:#a9bad6}
+#main .slx.sls .bedbars .o{font-size:13px;color:#4a5360;line-height:1.2}
