@@ -199,7 +199,7 @@
   function cprPage() {
     return page(top('Emergencies', 'Infant CPR, step by step', 'For a baby who won’t wake and isn’t breathing normally.', '', '', '', cprArt())
       // Nov 23 (show and tell): where your hands go (heel of one hand), on a training manikin.
-      + (window.aheadFig ? window.aheadFig('health/cpr', [['Heel of one hand, center of the chest', 'bl', 32, 58], ['Other hand on the forehead', 'tr', 82, 32]], 'Just below the nipple line.', '50%') : '')
+      + (window.aheadFig ? window.aheadFig('health/cpr', [['Heel of one hand, center of the chest', 'bl', 27, 57, 'br'], ['Other hand on the forehead', 'tr', 82, 32, 'l']], 'Just below the nipple line.', '50%') : '')
       // Nov 24 (Health): CPR is hands-on, so each step gets a photo (on a training manikin).
       + h2('If {s} won’t respond') + photoSteps([['health/cpr-1', 'Tap and shout', 'Tap {p} foot and call {p} name. No response? Start now'],
         ['health/cpr-2', 'Get 911 coming', 'Have someone call, or put your phone on speaker. Alone with no phone? Do 2 minutes first'],
