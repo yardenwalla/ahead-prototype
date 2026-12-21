@@ -234,15 +234,15 @@
   // Two naps: two real naps, and the second one shouldn't push bedtime too late.
   const NAPQ = {
     3: [
-      ['mainshort', 'Short main nap', ['Awake already?', '{S} may have slept for just one sleep cycle. Give {o} a moment to see if {s’ll} drift off again.', 'Up for good?', '{S} might get tired a little sooner. Offer {p} next nap a little earlier.']],
+      ['mainshort', 'Short first or second nap', ['Awake already?', '{S} may have slept one sleep cycle. Give {o} a moment to drift off again.', 'Up for good?', '{S} might get tired a little sooner. Offer {p} next nap a little earlier.']],
       ['catshort', 'Short catnap', ['A little catnap might be all {s} {need|needs}!', 'Even 20–30 minutes can take the edge off {p} tiredness.', 'Next up: bedtime', 'Keep it around the usual time, or a little earlier if {s} {seem|seems} tired.']],
       ['catlong', 'Catnap ran long', ['That catnap turned into a proper nap!', 'If bedtime is getting close, you might gently wake {o}.', 'Next up: bedtime', '{S} may need a little more awake time before the night.']],
       ['none', 'Skipped a nap', ['Well, that didn’t happen.', 'Take a little break, then offer another chance to sleep.', 'Getting close to bedtime?', 'Skip the battle and bring bedtime forward instead.']]],
     2: [
-      ['amshort', 'Short morning nap', ['Awake already?', '{S} may have slept for just one sleep cycle. Give {o} a moment to see if {s’ll} drift off again.', 'Up for good?', 'Offer {p} afternoon nap a little earlier.']],
-      ['pmshort', 'Short afternoon nap', ['Awake already?', 'Give {o} a moment to see if {s’ll} drift off again.', 'Next up: bedtime', 'Bring it a little earlier if {s} {seem|seems} tired.']],
-      ['pmlate', 'Late afternoon nap', ['Still snoozing?', 'If it’s getting late, you might gently wake {o}.', 'Next up: bedtime', 'Leave about AW awake before bed, so {s’s} tired enough to settle.']],
-      ['none', 'Skipped a nap', ['Well, that didn’t happen.', 'Take a little break, then offer another chance to sleep.', 'Getting close to bedtime?', 'Skip the battle and bring bedtime forward instead.']]] };
+      ['amshort', 'Short morning nap', ['Awake already?', '{S} may have slept one sleep cycle. Give {o} a moment to drift off again.', 'Up for good?', '{P} afternoon nap may need to happen a little earlier.']],
+      ['pmshort', 'Short afternoon nap', ['A short afternoon nap?', '{S} may be ready for bed a little sooner.', 'Next up: bedtime', 'Move it a little earlier, rather than squeezing in another nap.']],
+      ['pmlate', 'Late afternoon nap', ['Still snoozing late in the day?', 'You might gently wake {o}, so there’s enough awake time before bed.', 'Next up: bedtime', 'It can shift a little later, just not so late that {s’s} overtired.']],
+      ['none', 'Skipped a nap', ['Well, that didn’t happen.', 'Take a little break, then check the clock.', 'Time to try again?', 'If bedtime is hours away, offer one more nap. If not, move bedtime earlier.']]] };
   let napI = null;
   const napCount = () => stage() >= 4 ? 2 : 3;
   const napAns = () => { const a = NAPQ[napCount()].find(x => x[0] === napI)[2], aw = AWAKE[Math.min(Math.max(stage(), 2), 4)];
@@ -259,12 +259,11 @@
     let top;
     if (n === 3) {
       const bars = [['Nap 1', 'Main nap', 1], ['Nap 2', 'Main nap', 0.82], ['Nap 3', 'Catnap', 0.36]];
-      top = hero('Naps off plan', 'Well, that nap didn’t go to plan.', 'Not every short nap is a problem. That last little catnap just has to get {o} to bedtime.',
+      top = hero('Naps off plan', 'Not every short nap is a problem.', 'That last little catnap just has to get {o} to bedtime.',
         `<div class="viz napbars"><div class="bars">${bars.map(([t, s2, h]) => `<div class="b"><i style="height:${Math.round(h * 62)}px" class="${h < 0.5 ? 'cat' : ''}"></i><b>${t}</b><small>${s2}</small></div>`).join('')}</div><p class="vnote">${F('One possible three-nap day, not target lengths.')}</p></div>`);
     } else {
-      const aw = AWAKE[4];
       top = hero('Naps off plan', 'Still napping at 4 pm?', 'With two naps, the second one sets up bedtime. Leave enough awake time after it.',
-        `<div class="viz napday"><div class="line"><span class="nap">Nap 1</span><span class="gap"></span><span class="nap">Nap 2</span><span class="wake"><em>${aw.replace(' hours', ' hrs')}</em></span><span class="bed">${K().nomarks(K().A.moon())}</span></div><div class="ticks"><span>Morning</span><span>Afternoon</span><span>Bed</span></div><p class="vnote">${F('One possible two-nap day, not target times.')}</p></div>`);
+        `<div class="viz napday"><div class="line"><span class="nap">Nap 1</span><span class="gap"></span><span class="nap">Nap 2</span><span class="wake"><em>Awake time</em></span><span class="bed">${K().nomarks(K().A.moon())}</span></div><div class="ticks"><span>Morning</span><span>Afternoon</span><span>Bed</span></div><p class="vnote">${F('One possible two-nap day. Awake times vary.')}</p></div>`);
     }
     const pick = `<div class="napi" role="group" data-sw="napi">${opts.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === napI}" class="${k === napI ? 'active' : ''}" onclick="slsNap('i','${k}')">${F(t)}</button>`).join('')}</div>`
       + `<div class="napans" data-out="napans">${napAns()}</div>`;
@@ -276,7 +275,8 @@
       + after('They’re only clues. Check how long {s’s} been awake, take a break, then try again.'))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'That little car nap counts, too.', p: 'Even a short snooze can shift {p} next nap.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep in the car seat or stroller?', p: 'Move {o} to a firm, flat sleep space once it’s safe.' })
-    + `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('An earlier bedtime might save the evening. Tomorrow, aim for your usual morning.')}</p></section>`
+    + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
+      : `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('Protect the evening. You don’t need to make up every missed minute.')}</p></section>`)
     + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
     napI = null; return html; };
 
