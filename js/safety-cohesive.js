@@ -584,8 +584,8 @@
       heroCap: 'Pressure-fit gates can give way at the top of the stairs.',
       cards: () =>
       story('Give both gates a final check.', '', checks([['Push and pull each gate firmly.', 'It shouldn’t move. The latch should hold.'], ['Open the top gate.', 'It should swing onto the landing, never over the stairs.']]), null)
-      + feature('gtk', '', 'GOOD TO KNOW', 'What about a baby walker?', 'Skip seated walkers with wheels. They can roll down stairs, and they don’t help {o} learn to walk.'), next: null },
-    anchor: { stage: 'Crawling', h1: 'Even the heavy ones can tip.', lead: 'A dresser can topple when {s} {pull|pulls} up or {use|uses} its drawers as steps. Anchor it before {s} {get|gets} there.', na: true,
+      + feature('gtk', '', 'GOOD TO KNOW', 'What about a baby walker?', 'Skip it. Walkers can roll down stairs, and they don’t help babies walk.'), next: null },
+    anchor: { stage: 'Crawling', h1: 'Even the heavy ones can tip.', lead: 'A dresser can tip when {s} {pull|pulls} up on its drawers. Anchor it before {s} {do|does}.', na: true,
       heroVis: () => photoAt(PH('anchor-hero'), 'A baby pulling up on a wooden dresser that is strapped to the wall', [['Anti-tip strap', 90, 14, 'l']]),
       heroCap: 'Use an anti-tip kit suited to your wall and furniture.',
       cards: () =>
@@ -596,22 +596,22 @@
       heroVis: () => PP('storage-before2', 'A baby crawling up to a low cabinet with cleaners inside', 'No latch', '', 'storage-after2', 'The same cabinet closed with a child latch across the doors', 'Latched', ''),
       heroCap: 'Add childproof latches wherever {s} can reach.',
       cards: () =>
-      story('Some things still belong up high.', 'Latches can fail, so keep medicines, cleaners, laundry pods, knives and plastic bags out of reach.', '', null)
-      + story('Some rooms can stay off-limits.', 'Use a gate or a door latch for the bathroom, laundry room and garage, one an adult can open quickly.', '', null)
+      story('Some things still belong up high.', 'Latches can fail, so keep medicines and cleaners up there.', '', null)
+      + story('Some rooms can stay off-limits.', 'Latch the bathroom, laundry room and garage doors, or gate them off.', '', null)
       + story('Try the latch yourself.', '', checks([['Tug each cupboard and drawer.', 'It should open a crack, then catch, every time.']]), null)
       + feature('peach', '', 'IF YOU’RE WORRIED', 'Think {s} got into something?', 'Call Poison Help right now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: null },
     outlets: { stage: 'Crawling', h1: 'Right at {p} eye level.', lead: 'Outlets and dangling cords are just where {s’ll} be exploring.', na: true,
       heroVis: () => PP('outlets-before2', 'A low wall outlet with a charger plugged in and its cord hanging down', 'Within reach', '', 'outlets-after2', 'The same outlet with a sliding cover and no cord', 'Protected', ''),
       cards: () =>
-      story('Which outlet covers work?', '', `<div class="mk">${irow(D.outlet(SAND), '', 'Sliding covers', 'They close by themselves when you unplug, so there’s no cap to lose or choke on.')}${irow(D.shield(PEACH), 'pk', 'Tamper-resistant outlets', 'Replacing outlets? Ask for these. They have built-in shutters.')}</div>`, null)
+      story('Which outlet covers work?', '', `<div class="mk">${irow(D.outlet(SAND), '', 'Sliding covers', 'They shut when you unplug, with no cap to choke on.')}${irow(D.shield(PEACH), 'pk', 'Tamper-resistant outlets', 'Replacing outlets? Ask for these. They have built-in shutters.')}</div>`, null)
       + story('Have a look from the floor.', '', checks([['Try to pull off each cover.', 'It should stay firmly in place.'], ['Look around lamps and chargers.', 'Tuck cords away so {s} can’t pull or chew on them.']]), null), next: null },
     pool: { stage: 'Crawling', h1: 'It doesn’t take a bathtub.', lead: 'Drowning can happen quickly and quietly, in places you might not expect.', na: true,
       heroVis: () => PP('pool-before', 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', '', 'pool-after', 'The same bathroom with the toilet lid locked and no bucket', 'Locked, no bucket', ''),
       heroCap: 'Even an inch of water can be dangerous.',
       cards: () =>
-      story('Anywhere water collects.', 'Keep the bathroom door shut and lock the toilet lid. Empty tubs, buckets and wading pools right after use.', '', null)
-      + story('Have a pool at home?', 'The fence should be at least 4 feet high and keep the pool separate from the house.', photoAt(PH('pool-fence'), 'A backyard pool enclosed on all sides by a mesh safety fence', [['Fence on all 4 sides', 22, 78, 'r'], ['Self-latching gate', 72, 56, 'l']]), null)
-      + feature('gtk', D.hand(), 'GOOD TO KNOW', '{S} still {need|needs} you close.', 'Barriers don’t replace watching. Stay within arm’s reach whenever {s’s} near water.')
+      story('Anywhere water collects.', '', `<div class="mk">${irow(icon('bath'), '', 'Lock the toilet lid.', 'And keep the bathroom door shut.')}${irow(icon('cup'), 'pk', 'Empty standing water.', 'Tubs, buckets and wading pools, right after use.')}</div>`, null)
+      + story('Have a pool at home?', 'Fence it off from the house, at least 4 feet high.', photoAt(PH('pool-fence'), 'A backyard pool enclosed on all sides by a mesh safety fence', [['Fence on all 4 sides', 22, 78, 'r'], ['Self-latching gate', 72, 56, 'l']]), null)
+      + feature('gtk', D.hand(), 'GOOD TO KNOW', '{S} still {need|needs} you close.', 'Barriers don’t replace watching. Stay within arm’s reach.')
       + story('One last check.', '', checks([['Try the toilet-lid lock.', 'It should hold.'], ['Have a pool?', 'Let the gate swing shut. It should latch by itself.']]), null), next: null },
     kitchen: { stage: 'Pulling up', h1: 'Cooking with a little explorer.', lead: 'Now {s’s} pulling up, the stove’s knobs can look like toys to {o}.', na: true,
       heroVis: () => photoAt(PH('stove-annot'), 'A stove with knob covers on every knob and a lock on the oven door', [['Back burners', 69, Y(32), 'l'], ['Knob covers', 40, Y(58), 'r'], ['Oven lock', 89, Y(82), 'l']]),
