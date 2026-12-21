@@ -212,7 +212,7 @@
   };
   const CYC = { before: ['Before', 'Long, deep stretches. Fewer chances to wake.'], now: ['Now', 'More light sleep between cycles, and more chances to wake.'] };
   const cycViz = k => `${wave(k === 'now')}<p class="why">${F(CYC[k][1])}</p>`;
-  const STIR = { stir: [SP + 'night.jpg', '50% 40%', 'Eyes closed, little grunts', 'Give {o} a minute or two. {S} may drift off again.'], awake: [S + 'sm-moment.jpg', '50% 35%', 'Eyes open, getting upset', 'Time to go in. Start with the simple stuff.'] };
+  const STIR = { stir: [SP + 'night.jpg', '50% 40%', 'Eyes closed, a little fuss', 'Grunts or a short cry can happen in sleep. Give {o} a minute or two.'], awake: ['assets/sleep/sm-cry-crib.jpg', '50% 30%', 'Crying harder, not settling', 'Time to go in. Start with the simple stuff.'] };
   const stirViz = k => `<div class="photo"><img src="${STIR[k][0]}" alt="" style="object-position:${STIR[k][1]}"><span class="lab" style="left:10px;bottom:10px">${F(STIR[k][2])}</span></div><p class="why">${F(STIR[k][3])}</p>`;
   const fmtT = m => { const h = Math.floor(m / 60), mm = m % 60; return `${h > 12 ? h - 12 : h}:${String(mm).padStart(2, '0')} pm`; };
   const fadeViz = m => `<p class="fadet"><b>${fmtT(m)}</b> ${F('to start, for example. Then a little earlier every few nights.')}</p>`;
@@ -224,16 +224,15 @@
   const plain = (h, draw, p, links = []) => `<section class="card"><h2>${F(h)}</h2><div class="corner">${K().A[draw]()}</div><p>${F(p)}</p>${links.map(K().link).join('')}</section>`;
 
   const regress = () => page('regress',
-    hero('Changing sleep', 'How long is this going to last?', 'Just when nights were getting easier. The extra waking often eases in a few weeks.',
-      `<div class="viz" data-sw="cyc"><p class="vh">${F('What’s different now?')}</p>${seg('cyc', [['before', 'Before'], ['now', 'Now']], 'now')}<div data-out="cyc">${cycViz('now')}</div></div>`)
+    hero('Changing sleep', 'How long is this going to last?', 'Just when nights were getting easier. The extra waking often eases in a few weeks.')
     + plain('Did we undo all that progress?', 'heart', 'Not at all. You haven’t taught {o} to sleep badly. {P} sleep is changing, not going backward.')
-    + sec('So do we just wait it out?', '', rows([['clock', 'Pause if {s’s} only stirring.', '{S} may settle between cycles.', 'Sleep:d:wakes'], ['moon', 'Keep nighttime boring.', 'Dim lights, quiet voices, little to see.'], ['bottle', 'Feed or comfort {o}.', 'Whenever {s} {need|needs} it. Not every waking is practice.']]))
-    + plain('And if it doesn’t pass?', 'sun', 'If nights stay hard, look at {p} daytime sleep, feeding and comfort, not just the regression.')
+    + sec('So do we just wait it out?', '', rows([['clock', 'Pause before going in.', 'Even a little cry can happen in {p} sleep. Give {o} a moment to see if {s} {settle|settles}.', 'Sleep:d:wakes'], ['moon', 'Keep nighttime boring.', 'Dim lights, quiet voices, little to see.'], ['bottle', 'Feed or comfort {o}.', 'Whenever {s} {need|needs} it. Not every waking is practice.']]))
+    + plain('What if {s’s} still waking this often?', 'sun', 'If nights stay hard, look at {p} daytime sleep, feeding and comfort, not just the regression.')
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'cloud', h: 'No need to sleep train.', p: 'Keep doing what works for your family.' }));
 
   const wakes = () => page('wakes',
     hero('Night wakings', 'Is {s} waking up, or just making noise?', 'Before you rush in, take a look. Babies can be surprisingly noisy in their sleep.',
-      `<div class="viz" data-sw="stir">${seg('stir', [['stir', 'Just stirring'], ['awake', 'Really awake']], 'stir')}<div data-out="stir">${stirViz('stir')}</div></div>`)
+      `<div class="viz" data-sw="stir">${seg('stir', [['stir', 'Cries that settle'], ['awake', 'Crying that builds']], 'stir')}<div data-out="stir">${stirViz('stir')}</div></div>`)
     + sec('{S’s} definitely awake. Now what?', '', rows([['bottle', 'Hungry?', 'Most babies under 6 months still wake to feed.'], ['pajamas', 'Too warm?', 'Feel {p} chest or neck. Sweaty means too warm.'], ['heart', 'Just needs you?', 'Try a quiet voice or a gentle touch.', 'Sleep:d:backtosleep']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Oh, {s} settled without milk?', p: 'Hunger may not have been the reason that time. {S} can still need a feed at the next waking.', flinks: [['How to think about night feeds', 'Sleep:d:nightfeeds']] }));
 
@@ -270,8 +269,8 @@
     hero('Sleep training', 'Do we actually need to do this?', 'No. If how {s} {fall|falls} asleep works for your family, you don’t have to change it.',
       `<div class="viz vside"><div class="vd">${K().A.crib()}</div><p>${F('It’s one way to change how much help {s} {need|needs} to fall asleep. Many families consider it around 4–6 months.')}</p></div>`)
     + `<section class="card"><h2>${F('But what if we’d like to try?')}</h2><p>${F('Think about how hands-on you want to be. Every baby responds differently.')}</p><div class="rows">${METHODS.map(([k, t, sub, cry, to], i) => `<a class="r" role="button" tabindex="0" onclick="${K().go(to)}"><span class="ic c${i}">${icon(k)}</span><span class="t"><b>${F(t)}</b><small>${F(sub)}</small><em class="cry">${F(cry)}</em></span><span class="chev">›</span></a>`).join('')}</div></section>`
-    + `<section class="card"><h2>${F('What if bedtime is the problem?')}</h2><p>${F('Bedtime fading starts when {s} naturally {fall|falls} asleep, then slowly moves earlier. It usually means the least crying.')}</p><div class="fade"><input type="range" min="1200" max="1260" step="15" value="1230" oninput="slsFade(this.value)" aria-label="${esc(F('An example bedtime'))}"><div class="fadeax"><span>8 pm</span><span>9 pm</span></div></div><div data-out="fade">${fadeViz(1230)}</div>${K().link(['Bedtime fading, step by step', 'Sleep:d:method:4'])}</section>`
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Ready to try? Make a plan together.', p: 'Agree on what you’ll each do at wake-ups, then give it about 1⁠–⁠2 weeks. Rethink it if {s’s} ill or it isn’t working.' })
+    + `<section class="card"><h2>${F('What if {s’s} just not tired yet?')}</h2><p>${F('That’s a different fix, not sleep training. Bedtime fading starts when {s} naturally {fall|falls} asleep, then slowly moves earlier, with little crying.')}</p><div class="fade"><input type="range" min="1200" max="1260" step="15" value="1230" oninput="slsFade(this.value)" aria-label="${esc(F('An example bedtime'))}"><div class="fadeax"><span>8 pm</span><span>9 pm</span></div></div><div data-out="fade">${fadeViz(1230)}</div>${K().link(['Bedtime fading, step by step', 'Sleep:d:method:4'])}</section>`
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Ready to try? Make a plan together.', p: 'Agree on what you’ll each do at wake-ups, then give it 2 weeks. Rethink it if {s’s} ill or it isn’t working.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'bottle', h: 'Check with {p} pediatrician first.', p: 'Falling asleep on {p} own doesn’t mean {s} no longer {need|needs} milk at night.' }));
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:backtosleep': backtosleep, 'd:settle4': settle4, 'settle': training };
