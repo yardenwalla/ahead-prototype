@@ -236,7 +236,7 @@
     // Yarden's copy, Dec 21 (as sent).
     3: [
       ['short', 'A nap was too short', [
-        ['main', 'First or second nap', ['Awake already?', 'Short naps happen at this age. Give {o} a few minutes to see if {s’ll} settle again.', 'Up for good?', 'Watch for tiredness about 2 hours after {s} {wake|wakes} up.']],
+        ['main', 'First or second nap', ['Awake already?', 'Short naps are common now. Give {o} a few minutes to resettle.', 'Up for good?', 'Watch for tiredness about 2 hours after {s} {wake|wakes} up.']],
         ['cat', 'Catnap', ['Just a little catnap?', 'Perfectly fine. That last nap is only there to help {o} make it to bedtime.', 'Next up: bedtime', 'Keep bedtime around its usual time, or a little earlier if {s’s} tired.']]]],
       ['long', 'A nap ran too long', [
         ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Close to 2 hours asleep? Gently wake {o}, so the rest of the day still fits.']],
@@ -347,7 +347,7 @@
       ['moon', 'Then help if needed', 'Feed, change or settle, in low light.'],
       ['sack', 'Check {s’s} not too warm', 'A sweaty neck means too warm.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Waking at night is normal for months.', p: young ? 'In the first weeks, often every 2–3 hours to feed.' : 'Longer stretches come, but not in a straight line.', flinks: [['When will {s} sleep through the night?', 'Sleep:d:stretch:young']] })
-    + (young ? `<section class="card"><h2>${F('Hungry, or just stirring?')}</h2><div class="corner">${K().A.bottle()}</div><p>${F('Settles in a minute or two? Let {o} sleep. Still fussing? Feed {o}.')}</p></section>`
+    + (young ? `<section class="card"><h2>${F('Hungry, or just stirring?')}</h2><div class="corner">${K().A.bottle()}</div><p>${F('Settles quickly? Let {o} sleep. Still fussing? Feed {o}.')}</p></section>`
       : `<section class="card"><h2>${F('Hungry, or just stirring?')}</h2><div class="corner">${K().A.bottle()}</div><p>${F('Many babies under 6 months still need a feed or two at night.')}</p>${K().link(['More on night feeds', 'Sleep:d:nightfeeds'])}</section>`)
     + (young ? `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Unusually hard to wake, too sleepy to feed, or a fever of 100.4°F or higher under 3 months? Get care right away. Can’t wake {o}? Call 911.')}</p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>` : '')); };
 
@@ -377,7 +377,7 @@
       'If {s} {get|gets} upset, comfort {o} and try again. You can take this as slowly as you both need.')
     + `<section class="card"><h2>${F('Already fast asleep?')}</h2><div class="corner">${K().A.arms()}</div><p>${F('You can transfer {o} gently, too. Lay {o} on {p} back in the crib.')}</p></section>`
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Feeling sleepy while holding {o}?', p: 'Put {o} in {p} crib, on {p} back. Never doze off together on a sofa or armchair.' })
-    + `<section class="card"><h2>${F('Want a more structured plan?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Only if you’d like one. Sleep training is an option from around 4–6 months.')}</p>${K().link(['Thinking about sleep training?', 'Sleep:settle'])}</section>`
+    + `<section class="card"><h2>${F('Want a more structured plan?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Only if you’d like one. It’s an option from around 4–6 months.')}</p>${K().link(['Thinking about sleep training?', 'Sleep:settle'])}</section>`
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
   /* ---------- Goodnights (Dec 21): replaces the older d:goodbye ----------
@@ -388,7 +388,7 @@
       `<div class="photo"><img src="${SP}pickup.jpg" alt="" style="object-position:50% 35%"></div>`)
     + sec('So, what helps?', 'A short goodnight, the same way every night.', steps([['pajamas', 'Same routine', 'Every night'], ['music', 'Same words', 'Short and sweet'], ['moon', 'Then leave', 'Even if {s} {protest|protests}']]))
     + sec('Should you go back in?', 'You can. Keep it calm and brief.', pair([['moon', 'Settling?', 'Give {o} a moment.'], ['heart', 'Getting more upset?', 'Go back and comfort {o}.']]) + after('Sneaking out can make {o} watch you more, so always say goodnight.'))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'It comes and goes.', p: 'It often peaks around 9–10 months, and can return in the second year.' })
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'It comes and goes.', p: 'Often peaks at 9–10 months, and can return at 18 months.' })
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye };
