@@ -202,28 +202,26 @@
      Was three older pages saying the same thing. Sources: sleep cycles mature around 3–4 months, so babies surface more
      between cycles for a few weeks (Cleveland Clinic, "4-month sleep regression"); pause a minute or two before going in,
      keep night visits dark and brief (AAP HealthyChildren, "Getting your baby to sleep"); night waking often returns with
-     new skills, separation anxiety around 8–10 months, teething or illness (AAP HealthyChildren); ask the pediatrician
-     before dropping night feeds (AAP). */
+     new skills, separation anxiety around 8–10 months, teething or illness (AAP HealthyChildren); babies can grunt, whimper
+     or cry briefly between cycles without fully waking (AAP HealthyChildren). Night-feed questions live on d:nightfeeds. */
   const wakeLane = n => { const l = []; for (let i = 0; i < n; i++) { if (i) l.push(['up', 0.32, '']); l.push(['sl', 1, '']); } return l; };
   const regress = () => page('regress',
-    hero('Sleep regression', 'Up every couple of hours again?', 'It’s called a sleep regression. It means {p} sleep is growing up, and it passes.',
-      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)], ['Soon', wakeLane(2)]])}</div>`,
-      'It usually lasts a few weeks.')
-    + sec('So what changed?', '{P} sleep is starting to come in cycles, like yours. Between them, {s} {surface|surfaces} for a moment.',
-      pair([['moon', 'Newborn sleep', 'Long and deep'], ['clock', 'Sleep now', 'Lighter, with wake-ups']])
-      + after('Drifting back off between cycles takes a little practice.'))
-    + sec('Do you go straight in?', 'Not always. A minute or two can be enough.', rows([
-      ['sound', 'Listen first', 'Many cries settle on their own.'],
+    hero('Sleep regression', 'Up every couple of hours again?', 'It has a name, and it’s a phase: the 4-month sleep regression.',
+      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)], ['Later', wakeLane(3)]])}</div>`,
+      'It often eases within a few weeks.')
+    + sec('Wait. {S} can cry in {p} sleep?', 'Yep. {P} sleep is becoming more like yours, with clearer stages. Between cycles, {s} may grunt, whimper or even cry a little without fully waking.',
+      pair([['moon', 'Still asleep', 'Eyes closed, a cry that fades'], ['face', 'Awake', 'Eyes open, crying builds']]))
+    + sec('So, do you go straight in?', 'Give {o} a minute or two first, as long as {s’s} safe. Then help if {s} {need|needs} you.', rows([
+      ['sound', 'Pause and listen', 'If it fades, {s’s} settling.'],
       ['moon', 'Keep it dark and boring', 'Low light, few words, then out.'],
-      ['bottle', 'Feed if {s’s} hungry', 'Comfort {o} the way you always do.']]))
+      ['bottle', 'Feed or comfort as needed', 'The way you always do.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'No need to start sleep training.', p: 'Keep doing what works for you. This settles on its own.' })
     + sec('And if it comes back later?', 'It might, for a week or two at a time.', tiles([
-      [SP + 'standing.jpg', 'A new skill', 'Like pulling up', '50% 25%'],
-      [SP + 'pickup.jpg', 'Missing you', 'Often at bedtime', '50% 35%'],
-      [S + 'sl-night.jpg', 'Teething', 'Or a cold', '50% 40%']], true)
-      + after('Once {s’s} feeling better, go back to your usual routine.'))
-    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'cloud', h: 'Running on very little sleep?', p: 'Take turns at night if you can, even for one night.', flinks: [['Ways to get more sleep yourself', 'Sleep:d:yoursleep']] })
-    + note('Waking from hunger or habit? Ask {p} pediatrician whether {s} still {need|needs} night feeds.')
+      [SP + 'standing.jpg', 'New skills', 'Rolling, crawling or standing', '50% 25%'],
+      [SP + 'pickup.jpg', 'Separation anxiety', '{S} {notice|notices} when you’re gone', '50% 35%'],
+      [S + 'sl-night.jpg', 'Discomfort', 'Teething, congestion or illness', '50% 40%']], true)
+      + after('Keep things familiar, offer extra comfort when {s} {need|needs} it, and return to your usual rhythm when you can.'))
+    + `<section class="card"><h2>${F('Running on very little sleep yourself?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can, even for one night.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress };
