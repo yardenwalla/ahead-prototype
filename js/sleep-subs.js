@@ -306,7 +306,7 @@
      Clinic). Separation protest at bedtime often starts around 8–10 months (AAP HealthyChildren "Separation anxiety").
      Never fall asleep with a baby on a sofa or armchair (AAP safe sleep). Awake times match the stage pages. */
   const BT = [
-    ['fight', 'Fighting bedtime', ['Bright and chatty?', '{S} might not be tired yet. If this keeps happening, try bedtime 15–30 minutes later.', 'Fussy and rubbing eyes?', '{S} might be overtired. If this keeps happening, try 15–30 minutes earlier.']],
+    ['fight', 'Fighting bedtime', ['Chatty, or fussy?', 'Chatty can mean not tired yet. Fussy and rubbing eyes can mean overtired.', 'Turning into a battle?', 'Take a short, calm break, then try again. Keeps happening? Shift bedtime 15–30 minutes: later if chatty, earlier if fussy.']],
     ['soon', 'Up soon after bed', ['Up 30–60 minutes after bed?', 'That often means {s} went down overtired.', 'Try this', 'Move bedtime 15–30 minutes earlier for a few nights.']],
     ['split', 'Up for an hour at night', ['Wide awake and happy at 2 am?', 'Too much daytime sleep is often the reason.', 'Try this', 'Keep the last nap shorter, and wake {o} at the same time each morning.']],
     ['early', 'Up before 6', ['Up before 6 am?', 'Treat it like night: dark, quiet and brief.', 'Why so early?', 'Often early light, or going to bed overtired. Try blackout curtains or an earlier bedtime.']]];
@@ -356,12 +356,12 @@
      night feeds; shift calories to the day gradually; no bottle in bed, which can cause tooth decay (AAP HealthyChildren
      "Getting your baby to sleep", "Baby bottle tooth decay"). */
   const nightfeeds = () => page('nightfeeds',
-    hero('Night feeds', 'Should you feed {o}?', 'If {s’s} hungry, yes. Many babies still need a feed or two at night for months.',
+    hero('Night feeds', 'Should you feed {o}?', stage() >= 3 ? 'If {s’s} hungry, yes. At this age, some babies still need a night feed and some don’t.' : 'If {s’s} hungry, yes. Many babies still need a feed or two at night for months.',
       `<div class="viz">${tiles([[SP + 'nightfeed.jpg', 'Hungry?', 'Rooting, hands to mouth, crying that builds', '50% 40%'], [S + 'sl-close.jpg', 'Just stirring?', 'Grunts or cries that settle quickly', '40% 30%']])}</div>`)
-    + sec('How do you know {s’s} ready?', 'Watch how {s} {handle|handles} each feed.', pair([['face', 'Still needs a feed', 'Drinks well and settles afterward.'], ['moon', 'May not need this one', 'Often settles without milk.']])
+    + sec('How do you know {s’s} ready?', 'Watch how {s} {handle|handles} each feed.', pair([['face', 'Still needs a feed', 'Regularly drinks well and settles afterward.'], ['moon', 'May be ready to reduce one', 'Often settles without feeding, is growing well, and {p} pediatrician agrees.']])
       + after('Early-morning feeds can be among the last to disappear.'))
-    + sec('Ready to drop one?', 'Ask {p} pediatrician first, to check {s’s} growing well.', rows([
-      ['clock', 'Go slowly', 'Nursing: a few minutes less. Bottle: about an ounce less.'],
+    + sec('Ready to drop one?', 'Go gradually, one feed at a time.', rows([
+      ['clock', 'Shorten it every few nights', 'Nursing: a few minutes less. Bottle: about an ounce less at a time.'],
       ['sun', 'Offer more by day', 'So {s’s} less hungry at night.'],
       ['heart', 'Someone else goes in', 'Some babies settle more easily for a partner.']]))
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'bottle', h: 'Finish the bottle before the crib.', p: 'Falling asleep with milk in {p} mouth can cause cavities.' })
@@ -374,10 +374,10 @@
   const arms = () => page('arms',
     hero('Falling asleep', 'Only falls asleep in your arms?', 'That’s common, and fine if it works for you. Here’s one gentle way to step back.',
       `<div class="viz">${tiles([[SP + 'sleepy.jpg', 'Hold', 'Until sleepy', '50% 40%'], [SP + 'down.jpg', 'Into the crib', 'Hand on chest', '50% 40%'], [SP + 'chair-1.jpg', 'Sit nearby', 'Then by the door', '50% 40%']], true)}</div>`,
-      'Spend a few nights at each step.')
+      'If {s} {get|gets} upset, comfort {o} and try again. You can take this as slowly as you both need.')
     + `<section class="card"><h2>${F('Already asleep in your arms?')}</h2><div class="corner">${K().A.arms()}</div><p>${F('Wait until {s’s} relaxed, then gently lay {o} on {p} back.')}</p></section>`
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Feeling sleepy while holding {o}?', p: 'Put {o} in {p} crib, on {p} back. Never doze off together on a sofa or armchair.' })
-    + `<section class="card"><h2>${F('Want a more structured plan?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Sleep training is one option, from around 4–6 months.')}</p>${K().link(['Thinking about sleep training?', 'Sleep:settle'])}</section>`
+    + `<section class="card"><h2>${F('Want a more structured plan?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Only if you’d like one. Sleep training is an option from around 4–6 months.')}</p>${K().link(['Thinking about sleep training?', 'Sleep:settle'])}</section>`
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
   /* ---------- Goodnights (Dec 21): replaces the older d:goodbye ----------
@@ -387,7 +387,7 @@
     hero('Goodnights', 'Crying as you leave?', 'From about 8 months, {s} {know|knows} when you’re leaving and {want|wants} you close.',
       `<div class="viz">${tiles([[SP + 'book.jpg', 'Same steps', 'Every night', '50% 40%'], [SP + 'goodbye.jpg', 'Same words', 'A short goodnight', '50% 40%'], [SP + 'crib.jpg', 'Then leave', 'Even if {s} {protest|protests}', '50% 40%']], true)}</div>`,
       'A short, predictable goodbye helps most.')
-    + sec('Should you go back in?', 'You can. Keep it calm and brief.', pair([['heart', 'Pop back', 'A pat and the same words'], ['moon', 'Don’t sneak out', 'It can make {o} watch you more']]))
+    + sec('Should you go back in?', 'You can. Keep it calm and brief.', pair([['moon', 'Settling?', 'Give {o} a moment.'], ['heart', 'Getting more upset?', 'Go back and comfort {o}.']]) + after('Sneaking out can make {o} watch you more, so always say goodnight.'))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'It comes and goes.', p: 'It often peaks around 9–10 months, and can return in the second year.' })
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
