@@ -1,0 +1,36 @@
+/* Ahead · Everyday care design polish (Dec 20, Yarden: "can you do everyday care next?").
+   Same finish as Childcare and Outings. Words, photos, steps and icons don't change; question bubbles stay staggered. */
+
+/* 1. Stage pages: drawings sit centered beside the lead, the title keeps the full width */
+#main .ecx .card:has(>.corner){display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:0 14px}
+#main .ecx .card:has(>.corner)>*{grid-column:1/-1}
+#main .ecx .card:has(>.corner)>h2{grid-column:1/-1;grid-row:1}
+#main .ecx .card:has(>.corner)>.corner+p{grid-column:1;grid-row:2;align-self:start}
+#main .ecx .card:has(>.corner)>.corner{grid-column:2;grid-row:2;align-self:center;float:none;width:64px;height:54px;margin:0!important}
+
+/* 2. Safety lines: a soft strip with a shield, like the other guides */
+#main .ecx p.after.safe{position:relative;margin-top:12px;background:#eef7f8;border-radius:12px;padding:10px 12px 10px 40px;font-size:14px;line-height:1.4;color:#33464a}
+#main .ecx p.after.safe:before{content:'';position:absolute;left:12px;top:11px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317697a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l7 2.6v5.4c0 4.3-3 7.2-7 8.9-4-1.7-7-4.6-7-8.9V6.1z'/%3E%3Cpath d='M9 12l2.2 2.2L15.5 10'/%3E%3C/svg%3E") center/18px no-repeat}
+
+/* 3. Subpages: the same care-blue top card as the stage pages, icon on the right in a soft glow */
+#main .care-v2 .dev-area-head.ss-head{display:grid;grid-template-columns:minmax(0,1fr) 56px;column-gap:10px;align-items:center;background:#e6f3f5!important;border-radius:20px;padding:18px 16px 18px 18px;margin-bottom:12px}
+#main .care-v2 .dev-area-head.ss-head>*{grid-column:1}
+#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art{grid-column:2;grid-row:1/span 6;align-self:center;width:56px;height:56px;margin:0;border-radius:50%;background:radial-gradient(circle,#bfe3e8 0,#e6f3f5 70%)!important;box-shadow:none;border:0;display:grid;place-items:center}
+#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art svg{width:32px;height:32px}
+#main .care-v2 .dev-area-head.ss-head .hub-context{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#17697a;margin:0 0 4px}
+#main .care-v2 .dev-area-head.ss-head h1{font-size:24px!important;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:0;text-wrap:pretty}
+#main .care-v2 .dev-area-head.ss-head .care-verdict{margin:6px 0 0}
+#main .care-v2 .dev-area-head.ss-head .hub-lead{font-size:15px;line-height:1.4;margin:6px 0 0}
+
+/* 4. Section titles sit inside their white card, one white and one edge for every card */
+#main .care-v2 .ct-h2,#main .care-v2>.hub-h2,#main .care-v2 .ct-page>.hub-h2{background:#fff;border:1px solid #e7e2dc;border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px 10px;margin:12px 0 0!important;font-size:20px!important;font-weight:800!important;line-height:1.2;letter-spacing:-.2px}
+#main .care-v2 .ct-h2+*,#main .care-v2>.hub-h2+*,#main .care-v2 .ct-page>.hub-h2+*{margin-top:0!important;background:#fff!important;border:1px solid #e7e2dc!important;border-top:0!important;border-radius:0 0 20px 20px!important;box-shadow:none!important}
+#main .care-v2 .ct-h2+.ct-look,#main .care-v2 .ct-h2+.ct-notice,#main .care-v2 .ct-h2+.care-ctiles,#main .care-v2>.hub-h2+.care-ctiles,#main .care-v2 .ct-page>.hub-h2+.care-ctiles{padding:0 12px 12px}
+#main .care-v2 .ct-h2+.ct-look{position:relative}
+#main .care-v2 .ct-h2+.ct-look img{border-radius:14px;display:block}
+#main .care-v2 .ct-h2+.ct-look figcaption{left:12px!important;right:12px!important;bottom:12px!important;border-radius:0 0 14px 14px}
+
+/* 5. "What you'll need" and other cards that carry their own title match the section cards */
+#main .care-v2 .ct-need{background:#fff;border:1px solid #e7e2dc;border-radius:20px;margin-top:12px}
+#main .care-v2 .ct-need>h2{font-size:20px!important;font-weight:800!important;letter-spacing:-.2px;line-height:1.2}
+#main .care-v2 .ct-stepcard,#main .care-v2 .ct-safecard,#main .care-v2 .ct-helps{background:#fff}

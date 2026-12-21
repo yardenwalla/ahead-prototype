@@ -159,7 +159,7 @@ P['early'] = (header('early', '2 months')
  + card('Hello, little tub.',
         '<p>Once his belly button has healed, he’s ready for a bath in water.</p>'
         + photo('tub', [('Shallow, warm water', 'left:10px;top:10px'), ('A hand under his head', 'left:10px;bottom:10px')])
-        + '<p class="after">A few a week are plenty. <b>One hand on him, always,</b> and never leave him alone in water.</p>'
+        + '<p class="after safe">A few a week are plenty. <b>One hand on him, always,</b> and never leave him alone in water.</p>'
         + link('His first tub bath, step by step'))
  + card('And you’re noticing new things.',
         '<p>Little bumps, flaky patches and a quieter diaper.</p>'
@@ -178,7 +178,7 @@ P['wriggle'] = (header('wriggle', '5 months')
         '<p>Drool and chewing start early. Sore, swollen gums are the better clue.</p>'
         + tiles([('teether2', 'Something cool', 'Chilled, not frozen.'),
                  ('gumrub2', 'A gum rub', 'With a clean finger.')])
-        + '<p class="after"><b>Fever?</b> Don’t assume it’s teething.</p>'
+        + '<p class="after safe"><b>Fever?</b> Don’t assume it’s teething.</p>'
         + link('What helps with teething') + link('No teeth yet? Wipe his gums'))  # Dec 18: no corner drawing, the card has photos
  + feature('drop', 'And that wet little chin.', 'Pat drool away, don’t rub. A thin layer of petroleum jelly protects his skin.')
  + card('Then there’s all that rolling.',
@@ -199,7 +199,7 @@ P['older'] = (header('older', '9 months')
         '<p>Wipe his hands, face and neck folds. When a bath is due, he’s ready for a bigger tub.</p>'
         + tiles([('uprighttub', 'Little tub, sitting up', 'Using its sitting side.'),
                  ('bigtub', 'Then, the big tub', 'Shallow, no bath seat.')])
-        + '<p class="after"><b>Never leave him alone in water.</b></p>'
+        + '<p class="after safe"><b>Never leave him alone in water.</b></p>'
         + link('Cleaning up after meals') + link('Moving to the big tub'))
  + card('Then, one new thing before bed.',
         '<p>Brush that first tooth morning and night.</p>'
