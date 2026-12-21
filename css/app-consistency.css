@@ -124,3 +124,14 @@ html body #main .donebtn,html body #main button.complete{min-height:44px!importa
 /* Sparkle dashes (Yarden, Dec 21: "sometimes theyre cropped and dont always show"; she kept today's style).
    They're drawn at the very edge of each drawing's box, so let them draw outside it instead of being cut off. */
 #main svg:has(> path[d^="M80 9l4-7"]),#main svg:has(> path[d^="M5 12 8 3"]),#main svg:has(> g > path[d^="M80 9l4-7"]){overflow:visible}
+
+/* The mark beside the question bubbles was two dashes; it's now the same three-dash mark as everywhere else,
+   mirrored to fan out to the top left (Yarden, Dec 21: "is it only supposed to be two dashes?"). */
+#main .prompts:before{width:20px!important;height:20px!important;top:0!important;left:-4px!important;transform:none!important;border-radius:0!important;background:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27translate%2830%200%29%20scale%28-1%201%29%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012%208%203M13%2015l8-7m-3%2016%209-2%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27translate%2830%200%29%20scale%28-1%201%29%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012%208%203M13%2015l8-7m-3%2016%209-2%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:1!important}
+#main .ecx .prompts:before{background-color:#17697a!important}
+#main .ccx .prompts:before{background-color:#6b561c!important}
+#main .dvx .prompts:before{background-color:#584684!important}
+#main .hc .prompts:before{background-color:#205b42!important}
+#main .fdx .prompts:before{background-color:#883b5e!important}
+#main .oax .prompts:before{background-color:#8a4a2c!important}
+#main .slx .prompts:before{background-color:#3d5a86!important}
