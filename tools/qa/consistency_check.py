@@ -137,6 +137,47 @@ for (const img of main.querySelectorAll('img')) {
   }
   if ([...box.querySelectorAll('svg path[marker-end], svg .arrow, svg.ct-arrows, svg.arrows')].some(vis)) out.push({ rule: 'ARROW', el: name(box), text: img.getAttribute('src') || '', detail: 'arrows on a photo' });
 }
+// Brand guide (Dec 21) rules. PINS: at most three pins per photo, and no two tags touching.
+for (const img of main.querySelectorAll('img')) {
+  if (!vis(img) || img.getBoundingClientRect().width < 150) continue;
+  const tags = [...img.parentElement.querySelectorAll('.ah-pin > span, .sf-pin, .ssw-pin, .pin')].filter(vis);
+  if (tags.length > 3) out.push({ rule: 'PINS', el: name(img.parentElement), text: img.getAttribute('src') || '', detail: tags.length + ' pins (max 3)' });
+  // Compare what you see (the text plus the tag's padding), not the 44px tap area some pins have.
+  const seen = t => { const g = document.createRange(); g.selectNodeContents(t); const r = g.getBoundingClientRect(); return { left: r.left - 9, right: r.right + 9, top: r.top - 3, bottom: r.bottom + 3 }; };
+  for (let i = 0; i < tags.length; i++) for (let j = i + 1; j < tags.length; j++) { const a = seen(tags[i]), b = seen(tags[j]);
+    if (a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom + 2 && b.top < a.bottom + 2) out.push({ rule: 'PINS', el: name(img.parentElement), text: txt(tags[i]) + ' / ' + txt(tags[j]), detail: 'tags touch' }); }
+}
+// BUTTON: the done button is outlined white, 44px tall, 24px corners, 16px 700 (brand guide section 8).
+for (const e of main.querySelectorAll('button, a')) {
+  if (!vis(e)) continue; const t = txt(e);
+  if (!/^(Mark as done|We[’']ve |I[’']ve set this up|We[’']ve done this room)/.test(t)) continue;
+  const c = getComputedStyle(e), r = e.getBoundingClientRect(), bad = [];
+  if (!isWhite(c.backgroundColor)) bad.push('filled ' + c.backgroundColor);
+  if (parseFloat(c.borderTopWidth) < 1) bad.push('no edge');
+  if (Math.abs(r.height - 44) > 2) bad.push(Math.round(r.height) + 'px tall');
+  if (parseFloat(c.borderTopLeftRadius) < 20) bad.push('corner ' + c.borderTopLeftRadius);
+  if (px(c.fontSize) !== 16 || +c.fontWeight < 700) bad.push(c.fontSize + ' ' + c.fontWeight);
+  if (bad.length) out.push({ rule: 'BUTTON', el: name(e), text: t, detail: bad.join('; ') });
+}
+// DRAW: drawings inside white cards are 64px; top cards 112px (TOPCARD checks those).
+for (const card of main.querySelectorAll('section, .card, [class*=card]')) {
+  if (!vis(card) || !isWhite(bg(card)) || card.getBoundingClientRect().width < 300) continue;
+  for (const sv of card.querySelectorAll(':scope svg')) {
+    const r = sv.getBoundingClientRect(); if (!vis(sv) || r.width < 40 || r.width > 100 || sv.closest('button, a, nav, [class*=icon], [class*=tile], [class*=row], .igrid, li, .ic, .combo, [class*=step]')) continue;
+    if (sv.parentElement.closest('svg')) continue;
+    // Two shapes, the same visual weight: square drawings 64×64, wide corner drawings 76×56.
+    const ok = (Math.abs(r.width - 64) <= 3 || Math.abs(r.height - 64) <= 3) || (Math.abs(r.width - 76) <= 3 && Math.abs(r.height - 56) <= 3);
+    if (!ok) out.push({ rule: 'DRAW', el: name(sv.parentElement) + ' > svg' + (sv.getAttribute('class') ? '.' + sv.getAttribute('class').split(' ')[0] : ''), text: txt(card).slice(0, 40), detail: Math.round(r.width) + '×' + Math.round(r.height) + ' (cards use 64×64 or 76×56)' });
+  }
+}
+// CAP: no max-width on text inside a card (section 3, line breaks).
+for (const e of main.querySelectorAll('p, h1, h2, h3, small, span, b')) {
+  if (!vis(e) || !txt(e) || txt(e).length < 25) continue; const mw = getComputedStyle(e).maxWidth;
+  if (mw === 'none' || /%$/.test(mw)) continue; const card = e.closest('section, .card'); if (!card) continue;
+  const par = e.parentElement, pc = getComputedStyle(par); if (/grid/.test(pc.display) && pc.gridTemplateColumns.split(' ').length > 1) continue;
+  const avail = par.getBoundingClientRect().width - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight);
+  if (parseFloat(mw) < avail - 8) out.push({ rule: 'CAP', el: name(e), text: txt(e), detail: 'max-width ' + mw + ' in a ' + Math.round(avail) + 'px space' });
+}
 // Tiles in one grid or flex row should be one height.
 const grids = new Set();
 for (const e of main.querySelectorAll('*')) { const c = getComputedStyle(e); if ((c.display === 'grid' || c.display === 'flex' && c.flexDirection === 'row') && e.children.length >= 2) grids.add(e); }
@@ -248,7 +289,7 @@ async def main():
         c = by_guide.get(g, {}); print(f'  {g:16} ' + (', '.join(f'{r} {n}' for r, n in sorted(c.items())) or 'clean'))
     by = collections.defaultdict(list)
     for f in findings: by[f['rule']].append(f)
-    for rule in ['ERROR', 'TOPCARD', 'TITLE', 'CARD', 'BODY', 'TAG', 'ARROW', 'UNEVEN', 'WRAP']:
+    for rule in ['ERROR', 'TOPCARD', 'TITLE', 'CARD', 'BODY', 'TAG', 'ARROW', 'UNEVEN', 'WRAP', 'PINS', 'BUTTON', 'DRAW', 'CAP']:
         fs = by.get(rule, [])
         uniq = collections.Counter((f.get('guide'), f.get('el'), f.get('detail', '')[:70]) for f in fs)
         print(f'\n{rule}: {len(fs)} ({len(uniq)} distinct)')

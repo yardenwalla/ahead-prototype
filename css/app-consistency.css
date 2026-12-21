@@ -112,3 +112,12 @@ html body #main nav.tabs.is-scroll.is-left{-webkit-mask-image:linear-gradient(90
 html body .hub-page .st-lead{font:400 16px/22.7px Figtree,Inter,sans-serif!important;font-size:16px!important;line-height:22.7px!important;font-weight:400!important;max-width:none!important;color:#3c4540;margin:4px 0 16px;text-wrap:pretty}
 html body #main .stage-note{flex-wrap:wrap!important;row-gap:0!important}
 html body #main .stage-note button.sn-fit{all:unset;order:3;flex:0 0 100%;margin-top:-6px!important;min-height:32px!important;cursor:pointer;font:600 15px/22px Figtree,Inter,sans-serif!important;color:var(--sn-ink,#3c4540);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ---------- Dec 21: brand guide (claude/ahead-brand-guide.md) ---------- */
+/* Section 8: one done button everywhere. Outlined white, 1.5px edge, 44px tall, 24px corners, 16px 700. */
+html body #main .donebtn,html body #main button.complete{min-height:44px!important;height:auto;padding:10px 16px!important;border-width:1.5px!important;border-radius:24px!important;font-size:16px!important;font-weight:700!important;background:#fff!important}
+/* Section 8: keyboard focus shows a ring; pressed rows and buttons darken a little. */
+#main :is(button,a,[role=button],[onclick],summary):focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:inherit}
+#main :is(button,[role=button],[onclick]):active{filter:brightness(.96)}
+/* Section 14: respect reduced motion everywhere. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

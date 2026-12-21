@@ -132,14 +132,14 @@
   // Crawling: seeing your home through his eyes. Pulling up: the same rooms, a new height.
   const Y = y => +(y * 0.8889 + 5.56).toFixed(1), ST = k => `openPage('chg:Safety:d:step:${k}')`, RM = k => `openPage('chg:Safety:d:room:${k}')`;
   const BODY = {
-    setup: () => hero('setup', 'First setup · From birth', 'Ready to bring {o} home?', 'No need to babyproof the whole house yet. A few little spots are all {s} {need|needs}.', [['Bare crib', 15, Y(84), 'r', ST('sleep')], ['Cordless shade', 88, Y(10), 'l', ST('cribspot')], ['Supplies in reach', 10, Y(18), 'r', ST('changing')]])
+    setup: () => hero('setup', 'First setup · From birth', 'Ready to bring {o} home?', 'No need to babyproof the whole house yet. A few little spots are all {s} {need|needs}.', [['Bare crib', 15, Y(84), 'r', ST('sleep')], ['Cordless shade', 88, Y(10), 'l', ST('cribspot')], ['Supplies in reach', 12, Y(27), 'r', ST('changing')]])
       + storyC('First, the ride home.', '{P} very first car ride. A snug, rear-facing seat gets {o} home.', A.car(), ['seat'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Asleep when you get home?', 'Move {o} to {p} crib as soon as you can. Car seats are for the car.')
       + story('Then, somewhere to sleep.', '{P} bed might look a little bare. That’s exactly how you want it.',
         pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'But too much inside', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat and empty', 'ok']]), ['sleep', 'cribspot'])
       + storyC('You’ll change a lot of diapers.', 'Even newborns wiggle. Keep a hand on {o} whenever {s’s} up high.', A.mat(), ['changing', 'gear'])
       + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Still in nesting mode?', 'Furniture straps and cordless blinds are easier to sort before {s} {move|moves}.', ['Start babyproofing early', "openPage('safety-stage:rolling')"]),
-    reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [['Firm, flat mat', 82, Y(64), 'l', ST('small')], ['Clear floor', 64, Y(80), 'l', ST('small')]])
+    reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [['Firm, flat mat', 82, Y(64), 'l', ST('small')], ['Clear floor', 62, Y(89), 'l', ST('small')]])
       + story('Time to free those little arms.', 'As soon as {s} {start|starts} trying to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Turn {o} onto {p} back if you notice. Once {s} {roll|rolls} both ways, {s} can stay put.')

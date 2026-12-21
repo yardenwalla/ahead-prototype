@@ -10,7 +10,8 @@
   var style = document.createElement('style'); style.textContent = CSS; (document.head || document.documentElement || {appendChild: function () {}}).appendChild(style);
 
   // Each guide's filled-pill color, measured Dec 21 from the guides as they were.
-  var INK = { 'Sleep': '#3d5a86', 'Feeding': '#883b5e', 'Safety': '#795b2c', 'Everyday care': '#1a6d7e', 'Development & play': '#5b4888', 'Health': '#24684d', 'Childcare': '#6e5a1f', 'Outings and travel': '#9a5434' };
+  // One ink per guide (brand guide, Dec 21): the same color as the top-card label, so the pill, links, labels and drawings match.
+  var INK = { 'Sleep': '#3d5a86', 'Feeding': '#883b5e', 'Safety': '#795b2c', 'Everyday care': '#17697a', 'Development & play': '#584684', 'Health': '#205b42', 'Childcare': '#6b561c', 'Outings and travel': '#8a4a2c' };
   // A pill's visible name, without the hidden screen-reader words ("3 naps", not "3 naps, where Ari is now").
   function labelOf(el) { var c = el.cloneNode(true); [].slice.call(c.querySelectorAll('.sr-only, .visually-hidden, [class*=sr-], [aria-hidden=true]')).forEach(function (x) { x.remove(); }); return c.textContent.split(',')[0].replace(/\s+/g, ' ').trim(); }
   // Rows wider than the screen scroll, with a soft fade at the edge, and keep the stage you're reading in view.
