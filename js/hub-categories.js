@@ -483,7 +483,7 @@
   };
   // Nov 18 (Safety's pattern: show, don't tell): each area page opens with a photo set in its top card, pins on what she's doing. Each pin opens its milestone.
   const AREA_PHOTO = { 6: {
-    Social: { src: 'area-6-social', alt: 'A mom tickling her laughing baby', pins: [{ t: 'Laughs out loud', x: 80, y: 72, side: 'b', k: 'laughs' }] },
+    Social: { src: 'area-6-social', alt: 'A mom tickling her laughing baby', pins: [{ t: 'Laughs out loud', x: 78, y: 84, side: 'l', k: 'laughs' }] },
     Talking: { src: 'area-6-talking', alt: 'A mom and baby face to face, the baby cooing back', pins: [{ t: 'Answers your sounds', x: 70, y: 87, side: 'l', k: 'takes-turns-making-sounds-with-you' }] },
     Thinking: { src: 'area-6-thinking', alt: 'A baby mouthing a wooden teething ring', pins: [{ t: 'Mouths to explore', x: 53, y: 44, side: 'r', k: 'puts-things-in-mouth-to-explore' }] },
     Movement: { src: 'area-6-movement', alt: 'A baby rolling from tummy onto his side', pins: [{ t: 'Rolls tummy to back', x: 46, y: 50, side: 'r', k: 'rolls-tummy-to-back' }] } } };
