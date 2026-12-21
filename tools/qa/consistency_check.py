@@ -178,6 +178,14 @@ for (const e of main.querySelectorAll('p, h1, h2, h3, small, span, b')) {
   const avail = par.getBoundingClientRect().width - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight);
   if (parseFloat(mw) < avail - 8) out.push({ rule: 'CAP', el: name(e), text: txt(e), detail: 'max-width ' + mw + ' in a ' + Math.round(avail) + 'px space' });
 }
+// SPARK: the corner dashes (Yarden kept them, Dec 21) are never cut off by their drawing's box or by a card.
+for (const pth of main.querySelectorAll('svg path')) {
+  const d = (pth.getAttribute('d') || '').trim(); if (!/^M80 9l4-7|^M5 12 8 3/.test(d)) continue;
+  const pr = pth.getBoundingClientRect(); if (!pr.width && !pr.height) continue; const sv = pth.ownerSVGElement; let cut = '';
+  for (let a = sv; a && a !== main; a = a.parentElement) { const c = getComputedStyle(a); if (c.overflow === 'visible' && a !== sv) continue; if (a === sv && c.overflow === 'visible') continue;
+    const r = a.getBoundingClientRect(); if (pr.left - 1.2 < r.left || pr.right + 1.2 > r.right || pr.top - 1.2 < r.top || pr.bottom + 1.2 > r.bottom) { cut = name(a); break; } }
+  if (cut) out.push({ rule: 'SPARK', el: name(sv.parentElement) + ' > svg', text: txt(sv.closest('section') || sv.parentElement).slice(0, 40), detail: 'dashes cut off by ' + cut });
+}
 // Tiles in one grid or flex row should be one height.
 const grids = new Set();
 for (const e of main.querySelectorAll('*')) { const c = getComputedStyle(e); if ((c.display === 'grid' || c.display === 'flex' && c.flexDirection === 'row') && e.children.length >= 2) grids.add(e); }
@@ -289,7 +297,7 @@ async def main():
         c = by_guide.get(g, {}); print(f'  {g:16} ' + (', '.join(f'{r} {n}' for r, n in sorted(c.items())) or 'clean'))
     by = collections.defaultdict(list)
     for f in findings: by[f['rule']].append(f)
-    for rule in ['ERROR', 'TOPCARD', 'TITLE', 'CARD', 'BODY', 'TAG', 'ARROW', 'UNEVEN', 'WRAP', 'PINS', 'BUTTON', 'DRAW', 'CAP']:
+    for rule in ['ERROR', 'TOPCARD', 'TITLE', 'CARD', 'BODY', 'TAG', 'ARROW', 'UNEVEN', 'WRAP', 'PINS', 'BUTTON', 'DRAW', 'CAP', 'SPARK']:
         fs = by.get(rule, [])
         uniq = collections.Counter((f.get('guide'), f.get('el'), f.get('detail', '')[:70]) for f in fs)
         print(f'\n{rule}: {len(fs)} ({len(uniq)} distinct)')

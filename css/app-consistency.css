@@ -121,3 +121,6 @@ html body #main .donebtn,html body #main button.complete{min-height:44px!importa
 #main :is(button,[role=button],[onclick]):active{filter:brightness(.96)}
 /* Section 14: respect reduced motion everywhere. */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Sparkle dashes (Yarden, Dec 21: "sometimes theyre cropped and dont always show"; she kept today's style).
+   They're drawn at the very edge of each drawing's box, so let them draw outside it instead of being cut off. */
+#main svg:has(> path[d^="M80 9l4-7"]),#main svg:has(> path[d^="M5 12 8 3"]),#main svg:has(> g > path[d^="M80 9l4-7"]){overflow:visible}
