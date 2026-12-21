@@ -209,7 +209,7 @@
     hero('Sleep regression', 'Up every couple of hours again?', 'It has a name, and it’s a phase: the 4-month sleep regression.',
       `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)]])}</div>`,
       'It often gets easier over the next few weeks.')
-    + sec('Wait. {S} can cry in {p} sleep?', 'Yep! A whimper or short cry between sleep cycles doesn’t always mean {s’s} awake.',
+    + sec('Wait. {S} can cry in {p} sleep?', 'Yep! A short cry between sleep cycles doesn’t always mean {s’s} awake.',
       pair([['moon', 'Cry fades', '{S} may still be asleep.'], ['face', 'Cry builds', '{S} probably {need|needs} you.']]))
     + sec('So, do you go straight in?', 'Not if {s’s} settling. Give {o} a moment first.', rows([
       ['sound', 'Pause and listen', 'A minute or two, if {s’s} safe.'],
