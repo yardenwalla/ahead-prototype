@@ -234,3 +234,57 @@
 #main .sfx .hero.hasvis h1{margin-top:4px}
 #main .sfx .hero.hasvis > p{font-size:14.5px;line-height:1.45;margin-top:6px}
 #main .sfx .hero.hasvis h1{margin-bottom:0}
+
+/* Dec 20: drawings from Yarden's story-redesign mock (CSS-only), scoped in .mk */
+#main .sfx .mk .paired{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#main .sfx .mk .tile{text-align:center;overflow:hidden;border-radius:10px;min-width:0;padding:9px 6px 8px;display:flex;flex-direction:column;gap:3px;align-items:center}
+#main .sfx .mk .tile b{font-size:13px;line-height:1.16;font-weight:800}
+#main .sfx .mk .tile small{font-size:11.5px;color:#59554d;line-height:1.2}
+#main .sfx .mk .measure{background:#faf0d9;border-radius:12px;padding:11px 10px;display:grid;grid-template-columns:98px 1fr;gap:11px;align-items:center}
+#main .sfx .mk .measure strong{font-size:25px;line-height:1;font-weight:800;color:#6a532c;letter-spacing:-.85px;display:block;margin-bottom:4px}
+#main .sfx .mk .measure p{font-size:12px;line-height:1.25}
+#main .sfx .mk .wiggle{display:flex;align-items:center;justify-content:center;gap:3px;color:#8f7541}
+#main .sfx .mk .wArrow{font-size:22px;font-weight:700}
+#main .sfx .mk .ruler{height:15px;width:45px;border:1.5px solid #b19a66;display:flex;align-items:flex-start;justify-content:space-around;background:#f9e5b8;border-radius:2px;transform:rotate(-8deg)}
+#main .sfx .mk .ruler i{width:1px;background:#b09a68;height:6px}
+#main .sfx .mk .ruler i:nth-child(2n){height:10px}
+#main .sfx .mk .blush{background:#f9eae3}
+#main .sfx .mk .sage{background:#e8f0e6}
+#main .sfx .mk .butter{background:#faf0d9}
+#main .sfx .mk .lavender{background:#ececf7}
+#main .sfx .mk .strapDiagram{height:47px;width:108px;position:relative;display:grid;place-items:center}
+#main .sfx .mk .webbing{height:46px;width:25px;background:repeating-linear-gradient(90deg,#645d52 0,#645d52 1px,#777065 2px,#777065 4px);border-radius:3px;box-shadow:inset 0 0 0 1px #514b44}
+#main .sfx .mk .fold{height:19px;width:25px;background:#8b8070;border:2px solid #62594e;border-radius:8px;position:absolute;top:15px;left:43px;transform:rotate(-20deg);box-shadow:2px 2px 0 #584f46}
+#main .sfx .mk .pinch{position:absolute;top:18px;width:27px;height:13px;border-radius:12px;background:#d5b596;border:1px solid #b99477}
+#main .sfx .mk .pinch.left{left:12px;transform:rotate(13deg)}
+#main .sfx .mk .pinch.right{right:12px;transform:rotate(-13deg)}
+#main .sfx .mk .folded .pinch.left{left:23px}
+#main .sfx .mk .folded .pinch.right{right:23px}
+#main .sfx .mk .rollIcon{position:relative;display:flex;width:78px;height:46px;align-items:center;justify-content:center}
+#main .sfx .mk .babyHead{width:18px;height:18px;border:1.7px solid #897b5b;background:#f8dfbf;border-radius:50%;position:absolute;top:6px;left:18px;z-index:2}
+#main .sfx .mk .babyBody{height:27px;width:18px;position:absolute;left:19px;top:21px;background:#fffefa;border:1.5px solid #9b8a68;border-radius:10px 10px 8px 8px;transform:rotate(-12deg)}
+#main .sfx .mk .turn{position:absolute;left:38px;top:9px;font-size:30px;color:#857142;line-height:1.2}
+#main .sfx .mk .lavender .turn{color:#79798e}
+#main .sfx .mk .tubeScene{height:112px;background:#faf3e3;border-radius:10px;position:relative;overflow:hidden}
+#main .sfx .mk .tube{position:absolute;width:113px;height:49px;background:linear-gradient(0deg,#b9975f,#e2cba4 47%,#c7a873);border-radius:24px 5px 5px 24px;transform:rotate(-12deg);top:18px;left:49%;box-shadow:0 5px 11px #b99b6d55}
+#main .sfx .mk .rim{position:absolute;left:-7px;top:0;width:36px;height:49px;border:5px solid #c4a87c;border-radius:50%;background:#886d45;box-shadow:inset 4px 1px 7px #715633}
+#main .sfx .mk .coin{position:absolute;left:25%;top:51px;width:30px;height:30px;border:3px double #af8a48;border-radius:50%;background:linear-gradient(130deg,#e8d295,#ad8847);display:grid;place-items:center;transform:rotate(-18deg);font-weight:800;color:#8d6b34;font-size:16px}
+#main .sfx .mk .coinArrow{position:absolute;left:36%;top:45px;font-size:25px;color:#928056}
+#main .sfx .mk .sceneCaption{position:absolute;bottom:8px;text-align:center;left:0;right:0;font-size:11px;color:#705d3c;font-weight:700}
+#main .sfx .mk .item{display:grid;grid-template-columns:51px 1fr;align-items:center;gap:10px}
+#main .sfx .mk .item+.item{border-top:1px solid #ebe6da;padding-top:8px}
+#main .sfx .mk .item b{font-size:14px;line-height:1.12;display:block;margin-bottom:2px}
+#main .sfx .mk .item p{font-size:13px;line-height:1.3}
+#main .sfx .mk .iconTile{background:#f5ebd3;width:51px;height:49px;border-radius:10px;position:relative;display:grid;place-items:center}
+#main .sfx .mk .remote{position:absolute;top:6px;left:9px;width:17px;height:33px;border-radius:5px;background:repeating-linear-gradient(0deg,#5a554b 0 3px,#918c80 3px 4px,#5a554b 4px 7px);transform:rotate(-12deg)}
+#main .sfx .mk .cell{position:absolute;left:26px;top:26px;width:18px;height:17px;border:2px solid #938d80;border-radius:50%;background:linear-gradient(140deg,#f8f5ed,#c7beae);box-shadow:0 2px 0 #aca293}
+#main .sfx .mk .magnet{background:#f2ece6}
+#main .sfx .mk .magnet i{height:24px;width:23px;border:7px solid #b47c5e;border-bottom:0;border-radius:14px 14px 0 0;transform:rotate(-30deg);position:relative}
+#main .sfx .mk .magnet i:before,#main .sfx .mk .magnet i:after{content:'';position:absolute;width:7px;height:7px;background:#8b9598;top:13px;left:-7px}
+#main .sfx .mk .magnet i:after{left:auto;right:-7px}
+#main .sfx .mk{margin-top:12px}
+#main .sfx .mk .tile b{color:var(--ink)}
+#main .sfx .mk .item p{margin:0;color:var(--muted)}
+#main .sfx .mk .item b{color:var(--ink)}
+#main .sfx .hero.hasvis p.hcap{max-width:none;margin:10px 2px 0;font-size:14px}
+#main .sfx .card p.why{margin-top:10px;font-size:14px;color:var(--muted)}

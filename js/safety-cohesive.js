@@ -427,16 +427,19 @@
   const cornerI = n => `<div class="corner ci">${SPARK}${icon(n)}</div>`;
   const storyI = (h, p, n, extra = '', low) => `<section class="card">${low ? '' : cornerI(n).replace('corner ci', 'corner ci cit')}<h2 class="${low ? '' : 'hasci'}">${F(h)}</h2>${low ? cornerI(n) : ''}${p ? `<p>${F(p)}</p>` : ''}${extra}</section>`;
   const choice = (p, tiles, after2) => `<div class="choice">${tiles.map(([n, t, sub]) => `<div class="t"><span class="ic">${icon(n)}</span><b>${F(t)}</b><small>${F(sub)}</small></div>`).join('')}</div>${after2 ? `<p class="after">${F(after2)}</p>` : ''}`;
+  const mkMeasure = (h, p) => `<div class="mk"><div class="measure"><div class="wiggle" role="img" aria-label="Arrows show movement side to side and front to back at the belt path."><span class="wArrow">↔</span><span class="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="wArrow">↕</span></div><div><strong>${F(h)}</strong><p>${F(p)}</p></div></div></div>`;
+  const mkPinch = () => `<div class="mk"><div class="paired"><div class="tile blush"><div class="strapDiagram folded" aria-hidden="true"><div class="webbing"></div><div class="fold"></div><span class="pinch left"></span><span class="pinch right"></span></div><b>${F('Can pinch a fold?')}</b><small>${F('Tighten the straps.')}</small></div><div class="tile sage"><div class="strapDiagram flat" aria-hidden="true"><div class="webbing"></div><span class="pinch left"></span><span class="pinch right"></span></div><b>${F('No extra fabric?')}</b><small>${F('That’s snug.')}</small></div></div></div>`;
+  const mkRoll = () => `<div class="mk"><div class="paired"><div class="tile butter"><div class="rollIcon" aria-hidden="true"><span class="babyHead"></span><span class="babyBody"></span><span class="turn">↷</span></div><b>${F('Rolls one way')}</b><small>${F('Gently turn {o} back.')}</small></div><div class="tile lavender"><div class="rollIcon" aria-hidden="true"><span class="babyHead"></span><span class="babyBody"></span><span class="turn">↔</span></div><b>${F('Rolls both ways')}</b><small>${F('{S} can stay where {s} {roll|rolls}.')}</small></div></div></div>`;
+  const mkTube = () => `<div class="mk"><div class="tubeScene" role="img" aria-label="A coin beside the opening of an empty toilet paper tube"><div class="tube"><div class="rim"></div></div><div class="coin">¢</div><span class="coinArrow">↗</span><span class="sceneCaption">${F('An empty toilet paper tube')}</span></div></div>`;
+  const mkItems = () => `<div class="mk"><div class="item"><span class="iconTile battery"><i class="remote"></i><i class="cell"></i></span><div><b>${F('Button batteries')}</b><p>${F('Keep remotes and key fobs away if their battery covers aren’t locked with a screw.')}</p></div></div><div class="item"><span class="iconTile magnet"><i></i></span><div><b>${F('Loose magnets')}</b><p>${F('Put them well out of reach.')}</p></div></div></div>`;
   const STEP_STORY = {
-    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, away from any front airbag.', na: true,
+    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true,
       heroVis: () => photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]),
       cards: () =>
-      story('First, is the seat in tight?', 'Install it as your manuals show, then give it a wiggle at the belt path.',
-        `<div class="bignum"><span class="ic">${icon('car')}</span><div><strong>${F('1 inch max')}</strong><small>${F('Side to side or front to back.')}</small></div></div>`, null)
-      + story('How snug should the straps be?', 'Try to pinch a fold at {p} shoulder.',
-        choice('', [['hand', 'You can pinch it', 'Tighten the straps.'], ['star', 'You can’t', 'Just right.']]), null)
-      + storyI('But what if it’s cold out?', 'A puffy coat leaves the straps loose in a crash. Buckle {o} in without it, then add a blanket.', 'snow')
-      + feature('gtk', A.car(), 'GOOD TO KNOW', 'Not sure you got it right?', 'A certified technician can check it, often for free.', ['Find a technician near you', NHTSA[1]]), next: 'sleep' },
+      story('Give {p} seat a little wiggle.', 'Use a locked seat belt or lower anchors. Follow both manuals and check the recline indicator.', mkMeasure('1 inch max', 'Hold it at the belt path. Wiggle side to side and front to back.'), null)
+      + story('Now try the pinch test.', 'Pinch the harness at {p} shoulder.', mkPinch(), null, `<p class="why">${F('A snug harness keeps {o} secure in a crash.')}</p>`)
+      + storyI('And if it’s cold out?', 'Puffy coats can flatten in a crash, leaving straps loose. Buckle {o} in without one, then tuck a blanket over the straps.', 'snow')
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'A second pair of eyes.', 'A certified technician can check your installation, often for free.', ['Find a technician near you', NHTSA[1]]), next: 'sleep' },
     sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it. Soft or loose bedding can block {p} breathing.', cards: () =>
       story('Just two things inside.', 'A firm, flat crib mattress and a fitted sheet. Nothing else.',
         PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'), null)
@@ -455,14 +458,13 @@
         PP('gear-before', 'A baby bouncer sitting on a kitchen counter', 'On the counter', 'It can tip off', 'gear-after', 'The same bouncer on a rug on the floor', 'On the floor', 'Nowhere to fall'), null)
       + story('What if {s} {drift|drifts} off?', '{P} chin can drop to {p} chest, which makes it hard to breathe. Move {o} to {p} crib or bassinet, on {p} back.', '', null)
       + story('How long can {s} use it?', '{S} might be ready to climb out before {s’s} too heavy for it. Check your model’s manual so you know when to stop.', '', null), next: 'swaddle' },
-    swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'Time to say goodbye to the swaddle. {S’ll} need {p} arms free.', na: true, naLabel: 'We don’t swaddle',
-      heroVis: () => PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until then', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From then on'),
+    swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'Time to stop swaddling. {S} {need|needs} {p} arms free if {s} {roll|rolls} over.', na: true, naLabel: 'We don’t swaddle',
+      heroVis: () => PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until now', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From now on'),
+      heroCap: 'Choose a well-fitting, unweighted sleep sack that lets {o} move freely.',
       cards: () =>
-      storyI('So what does {s} sleep in now?', 'A sleep sack keeps {o} just as cozy. Skip weighted ones.', 'sack', '', true)
-      + storyI('Will {s} sleep as well?', 'Give {o} a few nights to get used to it.', 'moon')
-      + story('What if {s} {roll|rolls} onto {p} tummy?', 'Always start {o} on {p} back.',
-        choice('', [['roll', 'Only rolls one way', 'Gently turn {o} back.'], ['star', 'Rolls both ways', 'Let {o} stay put.']]), null)
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Naps with someone else?', 'Tell them: arms out, on {p} back.'), next: 'bassinet' },
+      storyI('But will {s} sleep as well?', 'Those little arms might take a few nights to get used to.', 'moon')
+      + story('And if {s} {roll|rolls} in {p} sleep?', 'Always start {o} on {p} back, on a firm, flat mattress with nothing else in {p} crib.', mkRoll(), null)
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Naps at Grandma’s?', 'Let everyone who puts {o} down know the new routine: arms free, on {p} back.'), next: 'bassinet' },
     bassinet: { stage: 'Rolling', h1: '{S} still {fit|fits}. Is it time to move?', lead: 'Babies can outgrow a bassinet in more ways than one.', na: true, cards: () =>
       story('It’s not just about {p} size.', 'Even under the weight limit, rolling or pushing up on {p} hands and knees can mean it’s time. Check the bassinet’s instructions too.',
         PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until its first limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'), null, link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
@@ -472,14 +474,13 @@
       story('Soon that rail won’t seem so high.', 'Lower the mattress before {s} can sit up, so {s} can’t fall over the rail. Your crib’s instructions show how.', mattressDiagram(1), null)
       + feature('gtk', '', 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Take it down by 5 months, or sooner if {s} {push|pushes} up on all fours, so {s} can’t get tangled in it.')
       + story('Before {s} {go|goes} back in…', 'Double-check that the mattress support is securely fastened at every corner.', '', null), next: 'small' },
-    small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls go surprisingly far, and everything goes in {p} mouth.',
-      heroVis: () => PP('small-before', 'Coins and a TV remote on the floor next to a baby’s play mat', 'Coins and a remote', 'Within rolling reach', 'small-after', 'The same floor, clear', 'All clear', 'Room to roll'),
+    small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls can take {o} off the mat. Get down to {p} level and see what’s in reach.',
+      heroVis: () => PP('small-before', 'Coins and a TV remote on the floor next to a baby’s play mat', 'Within reach', 'Coins, remote, bag', 'small-after', 'The same floor, clear', 'All clear', 'Room to roll'),
       cards: () =>
-      storyI('So what can {s} reach now?', 'Get down on the floor and take a look.', 'coins')
-      + storyI('How small is too small?', 'If it fits in a toilet paper tube, it’s a choking risk.', 'toy')
-      + storyI('What about the TV remote?', 'Remotes and key fobs hide button batteries. Keep the covers shut.', 'battery')
-      + feature('peach', '', 'A LITTLE HEADS UP', 'And if {s} swallowed one?', 'Go to the ER right away, even if {s} {seem|seems} fine. The same goes for magnets.')
-      + feature('gtk', A.mat(), 'GOOD TO KNOW', 'Now {s} {have|has} room to roll.', 'Give {o} a firm mat, away from stairs and cords.'), next: 'bags' },
+      story('How small is too small?', '', mkTube(), null, `<p class="why">${F('If a toy or object fits inside, keep it away from {o}: it could be a choking hazard.')}</p>`)
+      + story('Some things hide in plain sight.', '', mkItems(), null)
+      + feature('peach', '', 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can cause serious internal injuries.')
+      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Now {s} {have|has} room to roll.', 'Give {o} a firm mat on the floor, away from stairs, cords and anything sharp.'), next: 'bags' },
     bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'You’ve cleared the floor, but guests might not think twice about putting a bag down.', na: true, cards: () =>
       story('Give their bags a little home.', 'Think medicines {s} could swallow or gum {s} could choke on. Show guests a high shelf or hook when they arrive.',
         PP('bags-before', 'An open handbag on the entryway floor', 'On the floor', 'Easy to dig into', 'bags-after', 'The same entryway with the bag hanging on a wall hook', 'Out of reach', 'On a high hook'), null), next: 'mattress2' },
@@ -501,7 +502,7 @@
     const st = STEP_STORY[id], S = window.__sf, v = S.status(id), stepI = (S.STEP[id] || {}).i;
     // Dec 19 design pass (words unchanged): header on the page like Feeding and Health subpages, the first card is the tinted top card holding the page's main visual.
     let b = st.heroVis
-      ? `<section class="hero hasvis">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p>${F(st.lead)}</p><div class="hvis">${st.heroVis()}</div></section>` + st.cards()
+      ? `<section class="hero hasvis">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p>${F(st.lead)}</p><div class="hvis">${st.heroVis()}</div>${st.heroCap ? `<p class="hcap">${F(st.heroCap)}</p>` : ''}</section>` + st.cards()
       : `<header class="shead"><div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p class="sl">${F(st.lead)}</p></header>` + st.cards().replace('<section class="card">', '<section class="card topv">');
     b += v === 'done' ? `<p class="roomdone">${F('✓ Done')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : v === 'na' ? `<p class="roomdone">${F(st.naLabel || 'Doesn’t apply to us')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
