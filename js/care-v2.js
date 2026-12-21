@@ -1181,7 +1181,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       return `<path d="M${sx} ${sy} Q${(mx - dy * bend).toFixed(0)} ${(my + dx * bend).toFixed(0)} ${ex} ${ey}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" marker-end="url(#ctah)" filter="drop-shadow(0 1px 2px rgba(0,0,0,.35))"/>`; }).join('')}</svg>`;
   // Dec 20 (Yarden: "none of the other guides use the arrows... keep it consistent"): photo labels are Childcare's
   // tags, placed on or right beside what they name (left/top in % of the photo), never arrows.
-  const CT_TAG_AT = { 'A hand on {o}': [6, 52], 'Clean diaper ready': [62, 46], 'A damp cloth, no soaking': [5, 62], 'Feel the neck': [60, 66],
+  const CT_TAG_AT = { 'A hand on {o}': [6, 52], 'Clean diaper ready': [52, 50], 'A damp cloth, no soaking': [5, 62], 'Feel the neck': [62, 54],
     'Light layers': [8, 78], 'Just the white tip': [60, 8], 'Pad pressed back': [5, 82], '{P} head on your arm': [5, 24], 'Canopy up': [50, 12],
     'A toy to hold': [10, 84], 'A hand on {p} tummy': [56, 26], 'A smear the size of a grain of rice': [16, 24], 'Wide-brim hat': [60, 10],
     'Sunscreen on bare skin': [4, 86] };

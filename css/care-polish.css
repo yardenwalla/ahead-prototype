@@ -47,4 +47,6 @@
 #main .care-v2 .ct-hero .ct-tag{position:absolute;z-index:2;font:750 13px/18px Inter,sans-serif;padding:3px 9px;border-radius:20px;background:#fffaf0;color:#17697a;box-shadow:0 2px 6px rgba(0,0,0,.133);white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
 #main .care-v2 .ct-hero .ct-tag.is-tl{left:3%;top:4%} #main .care-v2 .ct-hero .ct-tag.is-tr{right:3%;top:4%} #main .care-v2 .ct-hero .ct-tag.is-bl{left:3%;bottom:4%} #main .care-v2 .ct-hero .ct-tag.is-br{right:3%;bottom:4%}
 #main .care-v2 .ct-hero .ct-arrows{display:none}
-#main .care-v2 .ct-hero .ct-seehow{left:auto;right:12px;bottom:12px}
+#main .care-v2 .ct-hero button.ct-seehow{left:auto;right:3%;bottom:4%;min-height:0!important;height:auto!important;gap:5px;padding:4px 11px 4px 7px;border-radius:20px;background:#fffaf0;color:#17697a;font:750 13px/18px Inter,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.133)}
+#main .care-v2 .ct-hero button.ct-seehow svg{width:16px;height:16px}
+#main .care-v2 .ct-hero button.ct-seehow::before{content:"";position:absolute;inset:-8px}
