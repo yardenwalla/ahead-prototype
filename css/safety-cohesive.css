@@ -336,3 +336,13 @@
 #main .sfx section.hero.hasvis{gap:0}
 #main .sfx section.hero.hasvis > h1{font-size:22px}
 #main .sfx section.hero.hasvis > .hvis{margin-top:12px}
+/* Dec 20: step-page additions on the app's type scale (merged from main): top title 24, body 16, top-card lead 15, secondary 14 */
+#main .sfx section.hero.hasvis > h1{font-size:24px}
+#main .sfx section.hero.hasvis > p:not(.hcap){font-size:15px}
+#main .sfx .hero.hasvis p.hcap{font-size:15px}
+#main .sfx .card p.why{font-size:16px}
+#main .sfx .mk .tile b{font-size:16px}
+#main .sfx .mk .tile small,#main .sfx .mk .measure p,#main .sfx .mk .sceneCaption,#main .sfx .strip span,#main .sfx .mk .diag small,#main .sfx .mk .item p,#main .sfx .mk .flow b,#main .sfx .cribt small.q{font-size:14px}
+#main .sfx .mk .item b,#main .sfx .mk .diag b,#main .sfx .strip b{font-size:16px}
+#main .sfx .choice small{font-size:14px}
+#main .sfx .cribt small{font-size:14px}

@@ -472,21 +472,21 @@
   const mkPinch = () => `<div class="mk"><div class="paired">${tile2('blush', D.fold(), 'Can pinch a fold?', 'Tighten the straps.')}${tile2('sage', D.flat(), 'No extra fabric?', 'That’s snug.')}</div></div>`;
   const mkRoll = () => `<div class="mk"><div class="paired">${tile2('butter', D.oneway(), 'Rolls one way', 'Gently turn {o} back.')}${tile2('lavender', D.bothways(), 'Rolls both ways', '{S} can stay put.')}</div></div>`;
   const mkTube = () => `<div class="mk"><div class="tubeD" role="img" aria-label="A small toy beside an empty toilet paper tube">${D.tube()}<span class="sceneCaption">${F('An empty toilet paper tube')}</span></div></div>`;
-  const mkItems = () => `<div class="mk"><div class="item"><span class="iconTile">${D.remote(SAND)}</span><div><b>${F('Button batteries')}</b><p>${F('Keep remotes and key fobs away if their battery covers aren’t locked with a screw.')}</p></div></div><div class="item"><span class="iconTile pk">${D.magnet(PEACH)}</span><div><b>${F('Loose magnets')}</b><p>${F('Put them well out of reach.')}</p></div></div></div>`;
+  const mkItems = () => `<div class="mk"><div class="item"><span class="iconTile">${D.remote(SAND)}</span><div><b>${F('Button batteries')}</b><p>${F('Keep remotes and key fobs away unless a screw locks the battery cover.')}</p></div></div><div class="item"><span class="iconTile pk">${D.magnet(PEACH)}</span><div><b>${F('Loose magnets')}</b><p>${F('Put them well out of reach.')}</p></div></div></div>`;
   const STEP_STORY = {
     seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true,
       heroVis: () => photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]),
       cards: () =>
-      story('Give {p} seat a little wiggle.', 'Use a locked seat belt or lower anchors. Follow both manuals and check the recline indicator.', mkMeasure('1 inch max', 'Hold it at the belt path. Wiggle side to side and front to back.'), null)
-      + story('Now try the pinch test.', 'Pinch the harness at {p} shoulder.', mkPinch(), null, `<p class="why">${F('A snug harness keeps {o} secure in a crash.')}</p>`)
-      + storyD('And if it’s cold out?', 'Puffy coats flatten in a crash, leaving straps loose. Buckle {o} in without one, then add a blanket on top.', D.coat())
+      story('Give {p} seat a little wiggle.', 'Use a locked seat belt or lower anchors. Follow both manuals, and check the recline indicator.', mkMeasure('1 inch max', 'Hold it at the belt path. Wiggle side to side and front to back.'), null)
+      + story('Now try the pinch test.', 'Pinch the harness at {p} shoulder.', mkPinch(), null, `<p class="why">${F('A snug harness keeps {o} safe and secure in a crash.')}</p>`)
+      + storyD('And if it’s cold out?', 'Puffy coats flatten in a crash. Buckle {o} in without one, then add a blanket on top.', D.coat())
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'A second pair of eyes.', 'A certified technician can check your installation, often for free.', ['Find a technician near you', NHTSA[1]]), next: 'sleep' },
     sleep: { stage: 'First setup', h1: 'It might look a little bare.', lead: 'And that’s exactly how you want it. Just a firm, flat crib mattress and a fitted sheet.',
       heroVis: () => PP('sleep-before', 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'Too much inside', 'sleep-after', 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat, empty'),
       heroCap: 'Soft things can block {p} breathing.',
       cards: () =>
       storyD('But won’t {s} get cold?', 'A well-fitting, unweighted sleep sack or swaddle keeps {o} warm without a loose blanket.', D.sack())
-      + storyD('On {p} back, every sleep.', 'Even if {s} {spit|spits} up, back sleeping is safest and lowers the risk of SIDS. Skip loungers and inclined sleepers.', D.moon()), next: 'cribspot' },
+      + storyD('On {p} back, every sleep.', 'Back sleeping lowers the risk of SIDS, even if {s} {spit|spits} up. Skip loungers and inclined sleepers.', D.moon()), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: '{S’ll} be reaching for things sooner than you think, even cords. One could wrap around {p} neck.', na: true,
       heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 72, 20, 'l'], ['Crib away from the window', 30, 50, 'r'], ['Monitor 3 feet away', 91, 40, 'l']]),
       cards: () =>
@@ -495,12 +495,13 @@
     changing: { stage: 'First setup', h1: 'Even newborns wiggle.', lead: 'Set out the diaper, wipes and clothes before you put {o} down. Keep them within your reach, not ' + mine() + '.', na: true,
       heroVis: () => photoAt(PH('changing-hero'), 'A parent changing a smiling baby, one hand on his tummy, with diapers, wipes and clothes laid out beside the pad', [['Supplies in reach', 12, 80, 'r'], ['One hand on {o}', 60, 66, 'r']]),
       cards: () =>
-      storyD('One hand stays with {o}.', 'Buckle the safety strap if there is one, but keep a hand on {o}. Never leave {o} on a raised surface.', D.hand())
+      storyD('One hand stays with {o}.', 'Buckle the strap if there is one, but keep a hand on {o}. Never leave {o} on a raised surface.', D.hand())
       + feature('gtk', D.wipes(), 'GOOD TO KNOW', 'Forgot the wipes?', 'Take {o} with you. A changing mat on the floor is a handy option as {s} {get|gets} wigglier.'), next: 'gear' },
     gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'A swing or bouncer can be handy while {s’s} awake and you’re nearby.', na: true,
       heroVis: () => photoAt(PH('gear-hero'), 'A baby in a bouncer on the living room rug with a parent sitting right beside it', [['Straps fastened', 28, 64, 'r'], ['On the floor', 22, 88, 'r'], ['You’re right there', 92, 46, 'l']]),
+      heroCap: 'Never on a counter, table or bed. It could tip off.',
       cards: () =>
-      story('What if {s} {drift|drifts} off?', '', flow(D.sleepy(), 'Falls asleep', A.crib(), 'Back to {p} crib'), null, `<p class="why">${F('{P} head can slump forward, making breathing harder. Move {o} to {p} crib or bassinet, on {p} back, as soon as {s} {fall|falls} asleep.')}</p>`)
+      story('What if {s} {drift|drifts} off?', '', flow(D.sleepy(), 'Falls asleep', A.crib(), 'Back to {p} crib'), null, `<p class="why">${F('{P} head can slump forward, making breathing harder. Once {s’s} asleep, move {o} to {p} crib, on {p} back.')}</p>`)
       + story('How long can {s} use it?', '', `<div class="mk">${irow(D.bouncer(SAND), '', 'Bouncer', 'Stop when {s} {start|starts} trying to sit up.')}${irow(D.swing(PEACH), 'pk', 'Swing', 'Stop when {s} {try|tries} to climb out.')}</div>`, null, strip('{S} might outgrow it before {s’s} too heavy for it.', 'Follow your product’s instructions, including its weight limit or any earlier stopping point.')), next: 'swaddle' },
     swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'Time to stop swaddling. {S} {need|needs} {p} arms free if {s} {roll|rolls} over.', na: true, naLabel: 'We don’t swaddle',
       heroVis: () => PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until now', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From now on'),
@@ -515,25 +516,25 @@
       story('So when is it time?', '', `<div class="mk">${irow(D.scale(SAND), '', '{S} {reach|reaches} the weight limit.', 'Find it in {p} bassinet’s manual.')}${irow(D.crawl(PEACH), 'pk', '{S} {push|pushes} up on hands and knees.', 'Those low sides can become a fall risk.')}</div>`, null,
         strip('Whichever comes first.', 'Some models have an earlier limit, like trying to roll. Check your instructions.') + link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
       + storyD('A bigger bed, but the same room.', 'Keep the crib in your room for at least the first six months.', D.moon())
-      + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Using a hand-me-down crib?', 'Skip drop-side cribs, recalled models and any with broken or missing parts.', ['Check for recalls', "window.open('https://www.cpsc.gov/Recalls','_blank')"]), next: 'mattress' },
+      + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Hand-me-down crib?', 'Skip drop-side cribs, recalled models and any with broken or missing parts.', ['Check for recalls', "window.open('https://www.cpsc.gov/Recalls','_blank')"]), next: 'mattress' },
     mattress: { stage: 'Rolling', h1: 'Rolling today. Sitting up soon.', lead: 'Soon that rail won’t seem so high. Lower the mattress before {s} can sit up, so {s} can’t lean over it and fall.',
       heroVis: () => mattressDiagram(1), heroCap: 'Follow your crib’s instructions for each height.',
       cards: () =>
-      feature('peach', D.mobile(), 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Take it down by 5 months, or sooner if {s} {get|gets} up on hands and knees, so {s} can’t get tangled in it.')
+      feature('peach', D.mobile(), 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'By 5 months, or once {s’s} on hands and knees, take it down so {s} can’t get tangled.')
       + story('Before {s} {go|goes} back in…', '', diag(D.support(), 'Mattress support', 'Four attachment points'), null, `<p class="why">${F('Double-check that the support is securely attached at all four corners.')}</p>`), next: 'small' },
     small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls can take {o} off the mat. Get down to {p} level and see what’s in reach.',
       heroVis: () => photoAt(PH('small-hero'), 'A baby on a round play mat with a charging cord, a TV remote and coins on the floor around it', [['Charging cord', 16, 14, 'r'], ['Remote', 76, 16, 'l'], ['Coins', 24, 84, 'r']]),
       cards: () =>
       story('How small is too small?', '', mkTube(), null, `<p class="why">${F('If a toy or object fits inside, keep it away from {o}: it could be a choking hazard.')}</p>`)
       + story('Some things hide in plain sight.', '', mkItems(), null)
-      + feature('peach', '', 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can cause serious internal injuries.')
-      + feature('gtk', A.house(), 'GOOD TO KNOW', 'Now {s} {have|has} room to roll.', 'Give {o} a firm mat on the floor, away from stairs, cords and anything sharp.'), next: 'bags' },
+      + feature('peach', '', 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can badly hurt {o} inside.')
+      + storyD('Now {s} {have|has} room to roll.', 'Give {o} a firm mat on the floor, away from stairs, cords and anything sharp.', A.house()), next: 'bags' },
     bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'You’ve babyproofed {p} play space. Your guests’ bags may be another story.',
       heroVis: () => PP('bags-before', 'An open handbag on the entryway floor', 'On the floor', 'Easy to dig into', 'bags-after', 'The same entryway with the bag hanging on a wall hook', 'Out of reach', 'On a high hook'),
       heroCap: 'A bag might hide medicines {s} could swallow or gum {s} could choke on.',
       cards: () =>
-      feature('gtk', D.bag(), 'GOOD TO KNOW', 'Give their bags a little home.', 'Show guests a high shelf or hook as they arrive. “Bags can go up here!”')
-      + feature('peach', '', 'IF YOU’RE WORRIED', 'Think {s} got into medicine?', 'Call Poison Help now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: 'mattress2' },
+      storyD('Give their bags a little home.', 'Show guests a high shelf or hook as they arrive. “Bags can go up here!”', D.bag())
+      + feature('peach', '', 'IF YOU’RE WORRIED', 'Think {s} got into medicine?', 'Call Poison Help right now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: 'mattress2' },
     mattress2: { stage: 'Pulling up', h1: 'Soon {s’ll} stand in {p} crib.', lead: 'Before {s} {start|starts} pulling up, set the mattress to its lowest position, so {s} can’t tumble over the rail.',
       heroVis: () => mattressDiagram(2), heroCap: 'Follow your crib’s instructions and secure the mattress support.',
       cards: () =>
@@ -542,12 +543,12 @@
       heroVis: () => photoAt(PH('windows-hero'), 'A window held open a few inches by a window stop', [['Window stop', 40, 40, 'r'], ['4 inches at most', 58, 66, 'r']]),
       cards: () =>
       story('Watch what’s under the window, too.', '', diag(D.move(), 'Move it back', 'Move furniture away so {s} can’t climb up to the window.'), null)
-      + feature('gtk', D.window(), 'GOOD TO KNOW', 'You can still let the breeze in.', 'Open windows from the top when possible. On escape windows, use devices adults can release easily.'), next: 'kitchen' },
+      + feature('gtk', D.window(), 'GOOD TO KNOW', 'You can still let the breeze in.', 'Open windows from the top when you can. Escape windows need stops adults can release.'), next: 'kitchen' },
     kitchen: { stage: 'Pulling up', h1: 'Cooking with a little explorer.', lead: 'Now {s’s} pulling up, the stove’s knobs can look like toys to {o}.', na: true,
       heroVis: () => photoAt(PH('stove-annot'), 'A stove with knob covers on every knob and a lock on the oven door', [['Back burners', 69, Y(32), 'l'], ['Knob covers', 40, Y(58), 'r'], ['Oven lock', 89, Y(82), 'l']]),
       cards: () =>
       storyD('And that oven door?', 'It makes a tempting climbing step. A compatible lock can keep it closed.', D.lock())
-      + story('Even a heavy stove can tip.', '', diag(D.tip(), 'Anti-tip bracket', 'Secures the rear foot'), null, `<p class="why">${F('Check your stove’s manual to make sure its anti-tip bracket is installed and engaged.')}</p>`)
+      + story('Even a heavy stove can tip.', '', diag(D.tip(), 'Anti-tip bracket', 'Secures the rear foot'), null, `<p class="why">${F('Check your stove’s manual to make sure the bracket is installed and engaged.')}</p>`)
       + story('While dinner’s cooking…', '', diag(D.burners(), 'Use the back burners.', 'Turn pot handles toward the back, away from other burners, so {s} can’t pull hot food down.'), null), next: null }
   };
   function stepStory(id) {
