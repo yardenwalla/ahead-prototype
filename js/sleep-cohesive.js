@@ -43,7 +43,7 @@
   /* ---------- The pictures in the top cards ---------- */
   const lanes = rows => rows.map(([who, parts]) => `<div class="lane"><b>${F(who)}</b><div class="bar">${parts.map(([k, flex, t]) => `<i class="${k}" style="flex:${flex}">${t ? F(t) : ''}</i>`).join('')}</div></div>`).join('');
   const VIZ = {
-    nb: () => `<div class="viz"><p class="vh">${F('One little stretch · example')}</p>${lanes([['Him', [['up', 1, 'Feed'], ['sl', 4, 'Asleep'], ['up', 1, 'Up']]], ['You', [['up', 2, 'Up'], ['sl', 3, 'Asleep'], ['up', 1, 'Up']]]])}</div>`,
+    nb: () => `<div class="viz"><p class="vh">${F('One little stretch · example')}</p>${lanes([['{S}', [['up', 1, 'Feed'], ['sl', 4, 'Asleep'], ['up', 1, 'Up']]], ['You', [['up', 2, 'Up'], ['sl', 3, 'Asleep'], ['up', 1, 'Up']]]])}</div>`,
     ln: () => `<div class="viz"><p class="vh">${F('One example of how nights stretch')}</p>${lanes([['Before', [['lt', 2, '2 hrs'], ['gap', 4, '']]], ['Now', [['sl', 4, '4 hrs'], ['gap', 2, '']]]])}</div>`,
     sm: () => `<div class="viz"><p class="vh">${F('What happens in a stretch of sleep')}</p><div class="wave"><svg viewBox="0 0 300 92" aria-hidden="true"><text x="0" y="20" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Lighter')}</text><text x="0" y="84" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Deeper')}</text><path d="M52 24 C72 24 78 80 102 80 S132 24 152 24 S182 80 202 80 S232 24 252 24 S276 50 296 56" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="152" cy="24" r="5" fill="#e0a64e"/><text x="152" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a26" font-family="Inter,sans-serif">${F('May wake here')}</text></svg></div></div>`,
     tn: () => {
@@ -90,8 +90,8 @@
           after: 'Early on, wake {o} for feeds as advised.',
           links: [['Spot {p} sleepy signs', 'Sleep:d:steps0'], ['When can I stop waking {o}?', 'Feeding:mock:v3:wake']] },
         { h: 'Goodness, {s’s} a noisy sleeper.', p: 'You’ve finally put {o} down. Is {s} actually waking up?',
-          qrows: [['sound', 'Grunting and wriggling?', '{S} might still be asleep.', 'Sleep:d:wakes'], ['face', 'Arms suddenly flying up?', 'That may be {p} startle reflex.', 'Sleep:d:swaddle'], ['bottle', 'Hungry again?', 'Look for {p} hunger cues.', 'Feeding:d:cues']],
-          links: [['Only sleeps on you, or won’t settle?', 'Sleep:d:rough']] },
+          qrows: [['sound', 'Grunting and wriggling?', '{S} might still be asleep.', 'Sleep:d:wakes'], ['face', 'Arms suddenly flying up?', 'That may be {p} startle reflex.', 'Sleep:d:swaddle'], ['bottle', 'Hungry again?', 'Look for {p} hunger cues.', 'Feeding:mock:v3:feeddeck']],
+          links: [['Only sleeps on you, or won’t settle?', 'Sleep:d:rough:young']] },
         { h: 'Asleep in your arms. Wide awake in the bassinet.', p: '{Wake|Wakes} as you put {o} down? Go slower.',
           tiles: [[N + 'nb-close-b.jpg', 'Walk with {o}', 'About 5 minutes'], [N + 'sl-close.jpg', 'Sit together', '5–8 minutes more'], [N + 'sl-bottom.jpg', 'Lay {o} down', 'Gently, on {p} back']],
           links: [['Putting {o} down without waking', 'Sleep:d:transfer'], ['A safe little spot to sleep', 'Sleep:safe']] },
@@ -108,17 +108,17 @@
       cards: [
         { h: 'Day and night. It’s starting to click.', p: 'The same feed can feel quite different at different times.',
           pair: [['sun', 'During the day', 'Light, chats and play.'], ['moon', 'At night', 'Dim, quiet and boring.']],
-          links: [['Helping {o} learn day from night', 'Sleep:d:daynight'], ['When will {s} sleep through the night?', 'Sleep:d:stretch']] },
+          links: [['Helping {o} learn day from night', 'Sleep:d:daynight:young'], ['When will {s} sleep through the night?', 'Sleep:d:stretch:young']] },
         { h: 'And now, a little bedtime routine.', p: 'A few familiar steps can tell {o} night is coming.',
           steps: [['pajamas', 'Pajamas', 'Lights low'], ['bottle', 'A calm feed', 'Nice and quiet'], ['music', 'Song & bed', 'Settle {o}']],
           after: 'Same little steps, even if the time changes.',
-          links: [['Building {p} bedtime routine', 'Sleep:d:routine']] },
+          links: [['Building {p} bedtime routine', 'Sleep:d:routine:young']] },
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
-          flinks: [['Fussy evenings and bedtimes', 'Sleep:d:rough']] },
+          flinks: [['Fussy evenings and bedtimes', 'Sleep:d:rough:young']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, the swaddle comes off.',
           p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
-          flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff']] }],
+          flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }],
       next: ['around 4 months', 'Weren’t we sleeping better?', '{P} sleep is growing up. Nights may get bumpier.', 'stage:2']
     },
     { // Sleep matures
@@ -128,7 +128,7 @@
       link: ['What’s changing and how to help', 'Sleep:d:regress'],
       cards: [
         { h: 'So what do you do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
-          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:wakes'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:rough']] },
+          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:wakes'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:props']] },
         { h: 'Could {s} learn to fall back asleep?', p: 'Bedtime is a good place to start practicing.',
           tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
           after: 'Still needs you? That’s okay. Try another night.',
