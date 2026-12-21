@@ -4,3 +4,17 @@
 /* Guides page: every guide tile is the same size, whatever the guide's name or this month's line. */
 #main .category-directory{grid-auto-rows:1fr!important;align-items:stretch}
 html body #main .category-directory>.category-directory-row,html body #main .category-directory>.category-directory-row[data-new]{height:100%;min-height:150px!important;justify-content:flex-start}
+
+/* Photo pin (Dec 20, Yarden: "we need the small ring to know what its pointing to"). The one way to label a photo,
+   in every guide: a 10px white ring with a 2.5px edge in the guide ink sits on the exact spot, and Childcare's cream tag
+   sits beside it (left, right, above or below). Position = the ring's center, in % of the photo. No arrows.
+   Each guide sets --pin-ink (ring edge and text) and --pin-edge (tag outline). Measured from Safety's main page. */
+.ah-pin{position:absolute;z-index:2;display:flex;width:max-content;align-items:center;gap:0;transform:translate(-50%,-50%);font:750 13px/18px Inter,sans-serif;color:var(--pin-ink,#57471a);white-space:nowrap;pointer-events:none}
+.ah-pin i{width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--pin-ink,#795b2c);flex:none;box-shadow:0 1px 3px #0003}
+.ah-pin span{background:#fffaf0;border:1px solid var(--pin-edge,#e3d3a0);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
+.ah-pin.is-r{transform:translate(-7.5px,-50%)} .ah-pin.is-r span{margin-left:5px}
+.ah-pin.is-l{flex-direction:row-reverse;transform:translate(calc(-100% + 7.5px),-50%)} .ah-pin.is-l span{margin-right:5px}
+.ah-pin.is-t{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 7.5px))} .ah-pin.is-t span{margin-bottom:4px}
+.ah-pin.is-b{flex-direction:column;transform:translate(-50%,-7.5px)} .ah-pin.is-b span{margin-top:4px}
+/* guide colors */
+#main .care-v2,#main .ecx{--pin-ink:#17697a;--pin-edge:#bfe3e8}

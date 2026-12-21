@@ -1179,14 +1179,14 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const ctArrows = calls => `<svg class="ct-arrows" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ctah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker></defs>${calls.map(([, at, x, y]) => {
       const [sx, sy] = CT_START[at], ex = x * 4, ey = y * 3, mx = (sx + ex) / 2, my = (sy + ey) / 2, dx = ex - sx, dy = ey - sy, bend = at === 'tl' || at === 'br' ? 0.25 : -0.25;
       return `<path d="M${sx} ${sy} Q${(mx - dy * bend).toFixed(0)} ${(my + dx * bend).toFixed(0)} ${ex} ${ey}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" marker-end="url(#ctah)" filter="drop-shadow(0 1px 2px rgba(0,0,0,.35))"/>`; }).join('')}</svg>`;
-  // Dec 20 (Yarden: "none of the other guides use the arrows... keep it consistent"): photo labels are Childcare's
-  // tags, placed on or right beside what they name (left/top in % of the photo), never arrows.
-  const CT_TAG_AT = { 'A hand on {o}': [6, 52], 'Clean diaper ready': [52, 50], 'A damp cloth, no soaking': [5, 62], 'Feel the neck': [62, 54],
-    'Light layers': [8, 78], 'Just the white tip': [60, 8], 'Pad pressed back': [5, 82], '{P} head on your arm': [5, 24], 'Canopy up': [50, 12],
-    'A toy to hold': [10, 84], 'A hand on {p} tummy': [56, 26], 'A smear the size of a grain of rice': [16, 24], 'Wide-brim hat': [60, 10],
-    'Sunscreen on bare skin': [4, 86] };
-  const ctTags = calls => calls.map(([l, at]) => { const p = CT_TAG_AT[l];
-    return p ? `<span class="ct-tag" style="left:${p[0]}%;top:${p[1]}%">${F(l)}</span>` : `<span class="ct-tag is-${at}">${F(l)}</span>`; }).join('');
+  // Dec 20: photo labels are the app-wide pin (css/app-consistency.css): a ring on the exact spot (x, y in % of the
+  // photo, the point each label names) with the cream tag beside it. CT_PIN_SIDE picks the side where the tag stays
+  // off faces and inside the photo; otherwise the tag goes toward the middle.
+  const CT_PIN_SIDE = { 'A hand on {o}': 'l', 'Clean diaper ready': 'b', 'Feel the neck': 'l', 'Pad pressed back': 't', 'Just the white tip': 'l',
+    '{P} head on your arm': 'b', 'Canopy up': 'l', 'A toy to hold': 'l', 'A hand on {p} tummy': 't', 'A smear the size of a grain of rice': 't',
+    'Wide-brim hat': 't', 'Sunscreen on bare skin': 'l', 'A damp cloth, no soaking': 'r', 'Light layers': 'r' };
+  const ctTags = calls => calls.map(([l, at, x, y]) => { const side = CT_PIN_SIDE[l] || (x > 50 ? 'l' : 'r');
+    return `<span class="ah-pin is-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(l)}</span></span>`; }).join('');
   const ctPhoto2 = sh => { const calls = val(sh.call) || []; return `<figure class="ct-hero">${ctImg(sh.img, sh.alt)}${ctTags(calls)}</figure>`; };
   // "Have nearby" as small icons, the way the mockup shows it.
   const NEAR_ICON = { 'Towel': 'towel', 'Washcloth': 'folded', 'Warm water': 'basin', 'Bowl of warm water': 'basin', 'Clean diaper': 'diaper', 'Diaper': 'diaper', 'Little tub': 'bath', 'Mild soap': 'soap', 'Clean clothes': 'shirt',
@@ -1779,7 +1779,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     safe: [['hand', 'Keep a hand on {o} in the bath', 'Never leave {o} alone in the water']] });
   [[TPL['h:diapers:0'], true], [TPL['h:diapers:1'], false]].forEach(([q, cord]) => HT(q, {
     why: 'Set everything within reach first. In a few days, it’s automatic.',
-    call: [['A hand on {o}', 'bl', 40, 46], ['Clean diaper ready', 'br', 74, 34]],
+    call: [['A hand on {o}', 'bl', 36, 42], ['Clean diaper ready', 'br', 79, 42]],
     nearby: ['Clean diaper', 'Wipes', 'Changing pad'],
     moves: [[PH('dn-under'), 'Slide the clean one under', 'Roll {o} gently to one side and tuck it under the dirty diaper'],
       [PH('dn-2'), 'Open and wipe', 'Wipe front to back. Lots of poop? Wipe most of it off with the dirty diaper first. Let the skin air-dry for a moment'],
@@ -1788,7 +1788,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       : anatomy() === 'girl' && cord && careAge() < 1 ? 'A little white discharge or a spot of blood in her diaper is normal in the first weeks. It comes from pregnancy hormones.' : 'Let the skin air-dry for a moment before the clean diaper goes on.',
     safe: [['hand', 'Keep a hand on {o} the whole time', 'Never step away from a changing table or bed']] }));
   HT(TPL['h:diapers:2'], { why: 'Once {s} {roll|rolls}, keep {o} busy and keep a hand on {o}.',
-    call: [['A toy to hold', 'bl', 30, 60], ['A hand on {p} tummy', 'tr', 62, 44]],
+    call: [['A toy to hold', 'bl', 37, 70], ['A hand on {p} tummy', 'tr', 63, 61]],
     nearby: ['Clean diaper', 'Wipes', 'Small toy'],
     moves: [[PH('wg-1'), 'Set up before you start', 'Open the clean diaper and put the wipes within reach'],
       [PH('wg-2'), 'Give {o} something to hold', 'A toy, or the same song each time, keeps {o} busy'],
@@ -1818,7 +1818,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       [PH('gm-2'), 'Wipe the top and bottom gums', 'Gently, in the morning and at night']] });
   Object.assign(val(TPL['p:brush'].show), { img: 'show-paste', alt: 'A tiny smear of toothpaste on a soft toothbrush, next to one grain of rice' });
   HT(TPL['p:brush'], { why: 'As soon as the first tooth shows, brush twice a day with a little fluoride toothpaste.',
-    call: [['A smear the size of a grain of rice', 'tl', 47, 42]],
+    call: [['A smear the size of a grain of rice', 'tl', 45, 40]],
     nearby: ['Soft toothbrush', 'Fluoride toothpaste'],
     moves: [[PH('br-1'), 'Add a tiny smear', 'Fluoride toothpaste, no more than the photo shows'],
       [PH('br-2'), 'Brush each tooth gently', 'Front and back, twice a day. Do the last brush after the bedtime feed'],
@@ -1834,7 +1834,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     good: ['Choose broad-spectrum, SPF 30 or higher. Mineral (zinc oxide) is gentlest. Skip sprays', 'On hot days, offer extra milk feeds and a few sips of water'],
     safe: [['thermo', 'Hot, floppy or hard to wake? Call 911', 'Then move {o} to shade and cool {p} skin with water'], ['sun', 'Any sunburn before age 1? Call your pediatrician', '']], urgent: undefined });
   HT(shade, { title: 'Keep {o} in the shade', why: 'Under 6 months, skin burns fast. Shade does most of the work.',
-    call: [['Canopy up', 'tr', 40, 24]],
+    call: [['Canopy up', 'tr', 76, 22]],
     nearby: ['Stroller canopy', 'Light layers', 'Wide-brim hat'],
     moves: [[PH('shade-early'), 'Go out early or late', 'The sun is strongest from late morning to mid-afternoon'],
       [PH('shade-sleeves'), 'Cover {p} arms and legs', 'Light, loose long sleeves and a wide-brim hat'],
