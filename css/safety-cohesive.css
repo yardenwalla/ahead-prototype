@@ -288,3 +288,44 @@
 #main .sfx .mk .item b{color:var(--ink)}
 #main .sfx .hero.hasvis p.hcap{max-width:none;margin:10px 2px 0;font-size:14px}
 #main .sfx .card p.why{margin-top:10px;font-size:14px;color:var(--muted)}
+/* Dec 20: line drawings replace the mock's CSS drawings */
+#main .sfx .mk .tile{border-radius:14px;padding:10px 6px}
+#main .sfx .mk .blush{background:#fbeee8}
+#main .sfx .mk .sage{background:var(--soft)}
+#main .sfx .mk .butter{background:var(--soft)}
+#main .sfx .mk .lavender{background:#fbeee8}
+#main .sfx .mk .tile .td{display:block;width:76px;height:64px}
+#main .sfx .mk .tile .td svg,#main .sfx .mk .wdraw svg,#main .sfx .mk .tubeD svg,#main .sfx .beside .bd svg{width:100%;height:100%;overflow:visible}
+#main .sfx .mk .tile b{font-size:14.5px}
+#main .sfx .mk .tile small{font-size:13px;color:var(--muted)}
+#main .sfx .mk .measure{background:var(--soft);border-radius:14px;grid-template-columns:96px 1fr}
+#main .sfx .mk .wdraw{width:96px;height:72px}
+#main .sfx .mk .measure p{font-size:13px;color:var(--muted);margin:0}
+#main .sfx .mk .measure strong{color:var(--ink)}
+#main .sfx .mk .tubeD{background:var(--soft);border-radius:14px;position:relative;height:124px;display:grid;place-items:center;padding:6px 0 22px}
+#main .sfx .mk .tubeD svg{width:120px;height:96px}
+#main .sfx .mk .sceneCaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--ink);font-weight:600}
+#main .sfx .mk .iconTile{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+#main .sfx .mk .iconTile.pk{background:#fbeee8}
+#main .sfx .mk .iconTile svg{width:26px;height:26px}
+#main .sfx .mk .item{grid-template-columns:44px 1fr;gap:12px}
+#main .sfx .beside{display:flex;align-items:center;gap:12px}
+#main .sfx .beside p{flex:1;margin:0}
+#main .sfx .beside .bd{flex:none;width:64px;height:56px}
+#main .sfx .mk .tile .td{width:88px;height:70px}
+#main .sfx .mk .item+.item{margin-top:8px}
+#main .sfx .strip{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:12px}
+#main .sfx .strip b{display:block;font-size:14.5px;color:var(--ink)}
+#main .sfx .strip span{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:2px}
+#main .sfx .mk .diag{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:14px}
+#main .sfx .mk .diag .dd{flex:none;width:108px;height:88px}
+#main .sfx .mk .diag .dd svg{width:100%;height:100%;overflow:visible}
+#main .sfx .mk .diag b{display:block;font-size:15px;color:var(--ink)}
+#main .sfx .mk .diag small{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:2px}
+#main .sfx .cribt small.q{color:var(--muted)}
+#main .sfx .mk .flow{background:var(--soft);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:space-around}
+#main .sfx .mk .flow span{display:flex;flex-direction:column;align-items:center;gap:4px}
+#main .sfx .mk .flow i{display:block;width:80px;height:64px}
+#main .sfx .mk .flow i svg{width:100%;height:100%;overflow:visible}
+#main .sfx .mk .flow b{font-size:13.5px;color:var(--ink)}
+#main .sfx .mk .flow em{font-style:normal;font-size:22px;color:var(--ink)}
