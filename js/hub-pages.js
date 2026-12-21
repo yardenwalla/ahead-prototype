@@ -518,7 +518,7 @@
       ['Feeding', 'bottle', 'Storing and warming milk', 'chg:Feeding:d:storage', 'storage store storing pumped pump pumping expressed thaw freeze fridge warm warming'],
       ['Feeding', 'bottle', 'Getting a good latch', 'chg:Feeding:d:latch', 'latch latching nursing breastfeeding sore nipples'],
       ['Feeding', 'bottle', 'Is my baby getting enough?', 'chg:Feeding:mock:enough', 'enough wet diapers weight gain hungry'],
-      ['Feeding', 'bottle', 'Hunger and fullness cues', 'chg:Feeding:d:cues', 'hunger hungry full fullness cues'],
+      ['Feeding', 'bottle', 'Hunger and fullness cues', 'chg:Feeding:mock:v3:feeddeck', 'hunger hungry full fullness cues'],
       ['Feeding', 'bottle', 'Vitamin D and iron', 'chg:Feeding:d:vitd', 'vitamin vitamins d iron drops supplement supplements anemia'],
       ['Feeding', 'bottle', 'Paced bottle feeding', 'chg:Feeding:d:pace', 'paced pacing bottle'],
       ['Feeding', 'bowl', 'Signs of readiness for solids', 'chg:Feeding:d:signs', 'ready readiness signs solids start starting'],
