@@ -485,9 +485,9 @@
       + storyD('On {p} back, every sleep.', 'Even if {s} {spit|spits} up, back sleeping is safest and lowers the risk of SIDS. Skip loungers and inclined sleepers.', D.moon()), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: '{S’ll} be reaching for things sooner than you think, even cords. One could wrap around {p} neck.', na: true,
       heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 72, 20, 'l'], ['Crib away from the window', 30, 50, 'r'], ['Monitor 3 feet away', 91, 40, 'l']]),
-      heroCap: 'Tying cords up isn’t enough. Go cordless.',
       cards: () =>
-      story('And that baby monitor?', '', cribDiagram(), null, `<p class="why">${F('Keep both the monitor and its cord at least 3 feet from any part of {p} sleep space, even if the monitor is wall-mounted.')}</p>`), next: 'changing' },
+      story('And that baby monitor?', '', cribDiagram(), null, `<p class="why">${F('Keep both the monitor and its cord at least 3 feet from any part of {p} sleep space, even if the monitor is wall-mounted.')}</p>`)
+      + feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can come loose and still form a loop. Cordless shades are the safest choice.'), next: 'changing' },
     changing: { stage: 'First setup', h1: 'Even newborns wiggle.', lead: 'Set out the diaper, wipes and clothes before you put {o} down. Keep them within your reach, not ' + mine() + '.', na: true,
       heroVis: () => photoAt(PH('changing-hero'), 'A parent changing a smiling baby, one hand on his tummy, with diapers, wipes and clothes laid out beside the pad', [['Supplies in reach', 12, 80, 'r'], ['One hand on {o}', 60, 66, 'r']]),
       cards: () =>
