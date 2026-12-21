@@ -239,18 +239,18 @@
         ['main', 'First or second nap', ['Awake already?', 'Short naps happen at this age. Give {o} a few minutes to see if {s’ll} settle again.', 'Up for good?', '{P} next nap may come sooner. Watch for tiredness from around 2 hours.']],
         ['cat', 'Catnap', ['Just a little catnap?', 'Perfectly fine. That last nap is only there to help {o} make it to bedtime.', 'Next up: bedtime', 'Keep bedtime around its usual time, or a little earlier if {s’s} tired.']]]],
       ['long', 'A nap ran too long', [
-        ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Usually, let {o} sleep. If it’s leaving too little time for the remaining naps, gently wake {o}.']],
+        ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Near 2 hours? Gently wake {o}, so the next naps fit and bedtime stays on time.']],
         ['cat', 'Catnap', ['That catnap turned into a proper nap!', 'A longer last nap can leave {o} wide awake at bedtime.', 'Should you wake {o}?', 'Keep the catnap short enough to leave roughly 2–3 hours awake before bed.']]], 'cat'],
       ['none', '{S} wouldn’t nap', [
         ['main', 'First or second nap', ['No nap?', 'Take a little break, then try again. Sometimes {s} just {need|needs} a reset.', 'Still no luck?', 'Try again a little later, rather than waiting for the next scheduled nap.']],
-        ['cat', 'Catnap', ['Fighting that last nap?', 'This one’s often the trickiest. Even a short nap can help {o} make it to bedtime.', 'Still not happening?', 'Try a stroller walk. Getting too close to bedtime? Move bedtime earlier instead.']]]],
+        ['cat', 'Catnap', ['Fighting that last nap?', 'This one’s often the trickiest. Even a short nap can help {o} make it to bedtime.', 'Still not happening?', 'A stroller walk can help {o} drift off. Or skip it and move bedtime earlier.']]]],
       ['late', 'Bedtime keeps getting later', ['Is that catnap stealing bedtime?', 'If it ends too late, {s} might not be sleepy when bedtime rolls around.', 'Try this', 'Offer the catnap earlier or keep it shorter. Refusing it most days? {S} may be ready for two naps.']]],
     2: [
       ['short', 'A nap was too short', [
         ['am', 'Morning', ['Awake already?', 'Give {o} a few minutes. {S} might surprise you and fall back asleep.', 'Up for good?', 'Offer {p} afternoon nap a little earlier. Watch {o}, not the clock.']],
         ['pm', 'Afternoon', ['That was a quick one!', 'A short second nap can make the stretch to bedtime feel extra long.', 'What about bedtime?', 'Move bedtime 15–30 minutes earlier if {s’s} tired. No need for a third nap.']]]],
       ['long', 'A nap ran too long', [
-        ['am', 'Morning', ['Still snoozing?', 'A long morning nap is lovely, as long as there’s room for another nap later.', 'Should you wake {o}?', 'Usually, let {o} sleep. If it’s leaving too little time for nap two, gently wake {o}.']],
+        ['am', 'Morning', ['Still snoozing?', 'A long morning nap is lovely, as long as there’s room for another nap later.', 'Should you wake {o}?', 'Near 2 hours? Gently wake {o}, so nap two still fits and bedtime stays on time.']],
         ['pm', 'Afternoon', ['Still asleep late in the day?', '{S} might not be ready for bed at {p} usual time.', 'Should you wake {o}?', 'Gently wake {o} if it’s getting too close to bedtime.']]], 'pm'],
       ['none', '{S} wouldn’t nap', [
         ['am', 'Morning', ['No morning nap?', 'Take a little break. Some quiet play or a cuddle might help reset things.', 'Still no luck?', 'Try again when {s} {seem|seems} ready. The rest of the day can shift with {o}.']],
