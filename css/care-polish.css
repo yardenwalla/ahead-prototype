@@ -1,0 +1,52 @@
+/* Ahead · Everyday care design polish (Dec 20, Yarden: "can you do everyday care next?").
+   Same finish as Childcare and Outings. Words, photos, steps and icons don't change; question bubbles stay staggered. */
+
+/* 1. Stage pages: drawings sit centered beside the lead, the title keeps the full width */
+#main .ecx .card:has(>.corner){display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:0 14px}
+#main .ecx .card:has(>.corner)>*{grid-column:1/-1}
+#main .ecx .card:has(>.corner)>h2{grid-column:1/-1;grid-row:1}
+#main .ecx .card:has(>.corner)>.corner+p{grid-column:1;grid-row:2;align-self:start}
+#main .ecx .card:has(>.corner)>.corner{grid-column:2;grid-row:2;align-self:center;float:none;width:64px;height:54px;margin:0!important}
+
+/* 2. Safety lines: a soft strip with a shield, like the other guides */
+#main .ecx p.after.safe{position:relative;margin-top:12px;background:#eef7f8;border-radius:12px;padding:10px 12px 10px 40px;font-size:14px;line-height:1.4;color:#33464a}
+#main .ecx p.after.safe:before{content:'';position:absolute;left:12px;top:11px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317697a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l7 2.6v5.4c0 4.3-3 7.2-7 8.9-4-1.7-7-4.6-7-8.9V6.1z'/%3E%3Cpath d='M9 12l2.2 2.2L15.5 10'/%3E%3C/svg%3E") center/18px no-repeat}
+
+/* 3. Subpages: the exact top card of Childcare, Outings and Care's stage pages (measured Dec 20):
+   16px padding, 12.5 caps label, Inter Display 24/26.4 title, 15/20.7 lead, 112px drawing centered on the whole text block. */
+#main .care-v2 .dev-area-head.ss-head{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-items:start;align-content:center;background:#e6f3f5!important;border-radius:20px;padding:16px!important;margin:-6px -4px 12px;box-shadow:none;border:0}
+#main .care-v2 .dev-area-head.ss-head>*{grid-column:1;margin-left:0;margin-right:0}
+#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art{grid-column:2;grid-row:1/span 6;align-self:center;justify-self:end;width:112px;height:112px;margin:0!important;border-radius:0;background:none!important;box-shadow:none;border:0;display:block;overflow:visible;position:static}
+#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art svg{width:112px;height:112px;display:block;overflow:visible}
+#main .care-v2 .dev-area-head.ss-head>.hub-context,#main .care-v2 .dev-area-head.ss-head>.care-verdict{grid-row:1;display:flex;align-items:center;gap:5px;font:700 12.5px/18.75px Figtree,Inter,sans-serif!important;letter-spacing:.625px;text-transform:uppercase;color:#17697a;margin:0 0 4px!important}
+#main .care-v2 .dev-area-head.ss-head>.care-verdict.is-ok{color:#2f6b47}
+#main .care-v2 .dev-area-head.ss-head>.care-verdict.is-watch{color:#955711}
+#main .care-v2 .dev-area-head.ss-head>.care-verdict svg{width:15px;height:15px;stroke-width:2.2}
+#main .care-v2 .dev-area-head.ss-head>h1{grid-row:2;font:800 24px/26.4px 'Inter Display',Inter,sans-serif!important;letter-spacing:-.5px;color:#191c20;margin:0 0 5px!important;text-wrap:pretty}
+#main .care-v2 .dev-area-head.ss-head>.hub-lead{grid-row:3;font:400 15px/20.7px Figtree,Inter,sans-serif!important;color:#3c4540;margin:0!important;text-wrap:pretty}
+
+/* 4. Section cards: the same white card as Childcare and Outings (measured Dec 20): no edge, faint shadow,
+   16px inset, Inter Display 20/23 titles, 12px between cards, 16/22.7 body in #3c4540. */
+#main .care-v2.care-v2{margin-left:-4px;margin-right:-4px}
+#main .care-v2 .dev-area-head.ss-head{margin:-6px 0 12px!important}
+#main .care-v2 .ct-h2,#main .care-v2>.hub-h2,#main .care-v2 .ct-page>.hub-h2{background:#fff;border:0;border-radius:20px 20px 0 0;box-shadow:0 -1px 6px rgba(37,55,43,.027);padding:16px 16px 8px;margin:12px 0 0!important;font:800 20px/23px 'Inter Display',Inter,sans-serif!important;letter-spacing:-.42px!important;color:#191c20!important}
+#main .care-v2 .ct-h2+*,#main .care-v2>.hub-h2+*,#main .care-v2 .ct-page>.hub-h2+*{margin-top:0!important;background:#fff!important;border:0!important;border-radius:0 0 20px 20px!important;box-shadow:0 4px 6px rgba(37,55,43,.027)!important}
+#main .care-v2 .ct-h2+.ct-look,#main .care-v2 .ct-h2+.ct-notice,#main .care-v2 .ct-h2+.care-ctiles,#main .care-v2>.hub-h2+.care-ctiles,#main .care-v2 .ct-page>.hub-h2+.care-ctiles{padding:4px 16px 16px}
+#main .care-v2 .ct-h2+.ct-look{position:relative}
+#main .care-v2 .ct-h2+.ct-look img{border-radius:14px;display:block}
+#main .care-v2 .ct-h2+.ct-look figcaption{left:16px!important;right:16px!important;bottom:16px!important;border-radius:0 0 14px 14px}
+
+/* 5. Cards that carry their own title ("What you'll need", steps, safety) match the section cards */
+#main .care-v2 .ct-need,#main .care-v2 .ct-stepcard,#main .care-v2 .ct-safecard,#main .care-v2 .ct-helps{background:#fff;border:0!important;border-radius:20px;box-shadow:0 2px 6px rgba(37,55,43,.027)!important}
+#main .care-v2 .ct-need{margin-top:12px;padding:16px 16px 13px!important}
+#main .care-v2 .ct-need>h2{font:800 20px/23px 'Inter Display',Inter,sans-serif!important;letter-spacing:-.42px;color:#191c20;margin:0 0 8px!important}
+#main .care-v2 .ct-page p:not(.care-verdict):not(.hub-context):not(.hub-lead),#main .care-v2 .ct-page li{color:#3c4540}
+
+/* 6. Photo labels: the same tag as Childcare and Outings photos (measured Dec 20): 13px Inter 750, 3px 9px, pill,
+   cream with the guide's ink, soft shadow, one line, placed on what it names. No arrows. A video photo adds only the "See how it's done" pill. */
+#main .care-v2 .ct-hero .ct-tag{position:absolute;z-index:2;font:750 13px/18px Inter,sans-serif;padding:3px 9px;border-radius:20px;background:#fffaf0;color:#17697a;box-shadow:0 2px 6px rgba(0,0,0,.133);white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+#main .care-v2 .ct-hero .ct-tag.is-tl{left:3%;top:4%} #main .care-v2 .ct-hero .ct-tag.is-tr{right:3%;top:4%} #main .care-v2 .ct-hero .ct-tag.is-bl{left:3%;bottom:4%} #main .care-v2 .ct-hero .ct-tag.is-br{right:3%;bottom:4%}
+#main .care-v2 .ct-hero .ct-arrows{display:none}
+#main .care-v2 .ct-hero button.ct-seehow{left:auto;right:3%;bottom:4%;min-height:0!important;height:auto!important;gap:5px;padding:4px 11px 4px 7px;border-radius:20px;background:#fffaf0;color:#17697a;font:750 13px/18px Inter,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.133)}
+#main .care-v2 .ct-hero button.ct-seehow svg{width:16px;height:16px}
+#main .care-v2 .ct-hero button.ct-seehow::before{content:"";position:absolute;inset:-8px}

@@ -237,7 +237,7 @@
       checks: ['Push down on each corner. The mattress shouldn’t shift or tilt.'],
       more: ['When to do it', 'clock', 'Signs it’s time', 'What to watch for, in Sleep', "openPage('chg:Sleep:d:mattress')"] },
     cribspot: {
-      ba: [[PH('cribspot-before'), 'A crib under a window with a corded blind, its cord hanging beside the crib', ['Blind cord', 43, 60, 'r']], [PH('cribspot-after'), 'The same room with the crib moved away from the window, and a cordless shade on it', ['Cordless shade', 74, 30, 'b']]],
+      ba: [[PH('cribspot-before'), 'A crib under a window with a corded blind, its cord hanging beside the crib', ['Blind cord', 43, 60, 'r']], [PH('cribspot-after'), 'The same room with the crib moved away from the window, and a cordless shade on it', ['Cordless shade', 80, 30, 'l']]],
       spotTiles: [['window', 'A window', 'Under or right beside the crib'], ['cord', 'Corded blinds', 'Loops can reach into the crib'], ['plug', 'Monitor cords', 'Often plugged in right beside it']],
       fixPhoto: [PH('cribspot-fix'), 'A crib against an inside wall, away from a window with a cordless shade', [['Cordless shade', 20, 12, 'r']]],
       fix: [['window', 'Cordless blinds and shades', 'Tying up the cord isn’t enough'], ['plug', 'Monitor cords 3 feet away', 'From the crib or bassinet'], ['crib', 'Crib away from windows', 'Not under or right beside one']],
@@ -256,7 +256,7 @@
       checks: ['Buckle the straps and tug. They should stay shut.'] },
     small: {
       ba: [[PH('small-before'), 'Coins and a TV remote on the floor next to a play mat', ['Coins', 23, 64, 'r']], [PH('small-after'), 'The same floor, cleared', null]],
-      spotPhoto: [PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 't']]],
+      spotPhoto: [PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 82, 62, 'l']]],
       spotLine: 'If it fits through an empty toilet-paper tube, it’s small enough to choke on.',
       fix: [['coin', 'The tube test', 'If it fits through a toilet-paper tube, it goes up high'], ['mat', 'A firm play mat', 'On the floor, away from edges and cords'], ['battery', 'Battery covers screwed shut', 'On remotes, key fobs and musical toys']],
       notes: [['', 'Swallowed a button battery or magnet?', 'Call 911 or go to the ER right away']],

@@ -77,11 +77,66 @@
   const VERDICT_ICON = { ok: '<path d="M8 12.5l2.6 2.6L16 9.6"/>', watch: '<path d="M12 7.5v5.5M12 16.4v.1"/>' };
   const verdictChip = v => v ? `<p class="care-verdict is-${v[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${VERDICT_ICON[v[0]]}</svg>${F(v[1])}</p>` : '';
   const HEAD_ICON = { lookhub: 'eye', diapers: 'diaper', down: 'diaper', bath: 'bath', skin: 'drop', clothes: 'shirt', sun: 'sun', teeth: 'tooth', nails: 'nail', cord: 'cord', need: 'bag' };
+  // Dec 20 (Yarden: "the illustrations don't look right … a lot smaller than … outings and childcare"):
+  // every subpage top card gets its own topic drawing, in the same style and size as Childcare's and the stage
+  // pages' top cards: cream shapes in a 3.2 line, aqua accents, a soft aqua glow and three + marks.
+  // Everyday care top-card drawings, 96x82 grid, same style as Childcare's (cream shapes, aqua accents).
+  const W = '#fffaf6', A = '#bfe3e8', L = '#e1eff2';
+  const face = (eyes) => `<circle cx="48" cy="44" r="26" fill="${W}"/><path d="M45 18c1-5 7-6 9-2"/>` + (eyes === 'open'
+    ? `<circle cx="39" cy="42" r="2.4" fill="#17697a" stroke="none"/><circle cx="57" cy="42" r="2.4" fill="#17697a" stroke="none"/><path d="M43 54q5 4 10 0"/>`
+    : `<path d="M35 42q4 3 8 0M53 42q4 3 8 0"/><path d="M44 54q4 3 8 0"/>`);
+  const tub = `<path d="M12 38h72l-5 24a10 10 0 0 1-10 8H27a10 10 0 0 1-10-8Z" fill="${W}"/><path d="M17 46q8-5 15 0t15 0 15 0 15 0" />`;
+  const CV_ART = {
+    acne: face() + [[33,50],[38,55],[60,49],[64,54],[56,56],[42,33]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${A}"/>`).join(''),
+    cradle: face() + `<path d="M24 38a24 24 0 0 1 48 0c-6-4-14-6-24-6s-18 2-24 6Z" fill="${A}"/><path d="M33 26l3 2M47 23v3M60 27l-3 2"/>`,
+    cream: `<rect x="26" y="34" width="44" height="32" rx="8" fill="${W}"/><rect x="22" y="22" width="52" height="12" rx="5" fill="${A}"/><path d="M48 42c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z" fill="${L}"/>`,
+    foot: `<path d="M40 30c10-2 20 2 20 16 0 9-3 13-3 19 0 6-4 9-10 9s-11-4-11-12c0-6 2-9 2-15 0-8-4-15 2-17Z" fill="${W}"/>` + [[39,20,4.5],[48,16,4],[56,17,3.5],[62,21,3],[66,27,2.6]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${W}"/>`).join('') + `<path d="M42 62l5-2M44 68l6-2"/>`,
+    yellow: face('open') + `<circle cx="80" cy="16" r="7" fill="${A}"/><path d="M80 3v3M80 26v3M67 16h3M90 16h3"/>`,
+    diaper: `<path d="M16 26 8 22v12l8 3ZM80 26l8-4v12l-8 3Z" fill="${A}"/><path d="M16 26h64c0 22-13 44-32 44S16 48 16 26Z" fill="${W}"/><path d="M24 33h48" stroke-dasharray="3 5"/>`,
+    rash: `<path d="M16 26 8 22v12l8 3ZM80 26l8-4v12l-8 3Z" fill="${A}"/><path d="M16 26h64c0 22-13 44-32 44S16 48 16 26Z" fill="${W}"/><path d="M24 33h48" stroke-dasharray="3 5"/>` + [[38,46],[46,52],[56,45],[50,60],[60,55]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${A}"/>`).join(''),
+    colors: `<circle cx="34" cy="50" r="16" fill="${W}"/><circle cx="62" cy="50" r="16" fill="${A}"/><circle cx="48" cy="28" r="16" fill="${L}"/>`,
+    magnify: `<circle cx="42" cy="38" r="22" fill="${W}"/><circle cx="42" cy="38" r="13" fill="${L}"/><path d="M58 54l18 18" stroke-width="5"/>`,
+    cord: `<path d="M18 68c3-22 14-38 30-38s27 16 30 38Z" fill="${W}"/><circle cx="48" cy="52" r="6" fill="${A}"/><path d="M48 46v-8"/><rect x="38" y="32" width="20" height="7" rx="3.5" fill="${L}"/>`,
+    sponge: `<rect x="18" y="34" width="52" height="32" rx="10" fill="${W}"/><circle cx="32" cy="46" r="3" fill="${A}"/><circle cx="46" cy="54" r="3" fill="${A}"/><circle cx="58" cy="44" r="3" fill="${A}"/><circle cx="74" cy="22" r="8" fill="${L}"/><circle cx="60" cy="16" r="5" fill="${L}"/><circle cx="84" cy="36" r="4" fill="${L}"/>`,
+    tub: tub + `<circle cx="34" cy="24" r="6" fill="${L}"/><circle cx="48" cy="16" r="4" fill="${L}"/><circle cx="62" cy="26" r="5" fill="${L}"/>`,
+    bigtub: tub + `<ellipse cx="58" cy="36" rx="12" ry="7" fill="${W}"/><circle cx="64" cy="24" r="7" fill="${W}"/><path d="M71 24l6 1-6 3" fill="${A}"/>`,
+    drop: `<path d="M48 12c13 17 20 28 20 37a20 20 0 0 1-40 0c0-9 7-20 20-37Z" fill="${W}"/><path d="M40 52a9 9 0 0 0 8 7" />`,
+    onesie: `<path d="M34 14 16 24l7 13 9-4v20c0 7 6 15 16 15s16-8 16-15V33l9 4 7-13-18-10c-2 6-8 9-14 9s-12-3-14-9Z" fill="${W}"/><path d="M44 62h8" />`,
+    clippers: `<rect x="14" y="44" width="62" height="14" rx="7" fill="${W}"/><path d="M20 42 74 26l3 7-52 14" fill="${A}"/><circle cx="70" cy="51" r="3" fill="${L}"/>`,
+    sun: `<circle cx="48" cy="41" r="15" fill="${W}"/><path d="M48 11v8M48 63v8M18 41h8M70 41h8M27 20l6 6M63 56l6 6M69 20l-6 6M33 56l-6 6"/>`,
+    sunscreen: `<path d="M30 70h36l-4-48H34Z" fill="${W}"/><rect x="36" y="10" width="24" height="12" rx="3" fill="${A}"/><circle cx="48" cy="46" r="7" fill="${L}"/><path d="M48 33v3M48 56v3M35 46h3M58 46h3"/>`,
+    gums: `<path d="M20 30q7-6 14 0t14 0 14 0 14 0v32q-7-6-14 0t-14 0-14 0-14 0Z" fill="${W}"/><path d="M20 44q7-6 14 0t14 0 14 0 14 0" stroke="${A}" stroke-width="4"/><path d="M84 22c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z" fill="${L}"/>`,
+    teether: `<circle cx="44" cy="44" r="24" fill="${W}"/><circle cx="44" cy="44" r="10" fill="${L}"/><circle cx="72" cy="20" r="9" fill="${A}"/><circle cx="72" cy="20" r="3"/>`,
+    brush: `<rect x="10" y="50" width="56" height="12" rx="6" fill="${W}" transform="rotate(-24 38 56)"/><path d="M62 30l18-8 6 12-18 8Z" fill="${A}"/><path d="M66 26v-8M72 24v-8M78 21v-8"/>`,
+    tooth: `<path d="M34 16c6-3 9 1 14 1s8-4 14-1 8 10 7 17c-1 7-4 11-5 19-1 7-3 11-6 11s-4-4-5-9c-1-4-2-6-5-6s-4 2-5 6c-1 5-2 9-5 9s-5-4-6-11c-1-8-4-12-5-19-1-7 1-14 7-17Z" fill="${W}"/><path d="M78 14v8M74 18h8"/>`,
+    bib: `<path d="M30 18c0 10 8 16 18 16s18-6 18-16h8c0 8-2 13-6 17 4 6 6 13 6 20 0 10-11 17-26 17S22 65 22 55c0-7 2-14 6-20-4-4-6-9-6-17Z" fill="${W}"/><path d="M48 46c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z" fill="${A}"/>`,
+    hands: `<rect x="16" y="16" width="64" height="50" rx="12" fill="${W}"/><path d="M42 30v22l18-11Z" fill="${A}"/>`
+  };
+  
+  const CV_PICK = [[/acne/i, 'acne'], [/cradle/i, 'cradle'], [/eczema/i, 'cream'], [/drool/i, 'bib'], [/peel|dry skin/i, 'foot'], [/yellow/i, 'yellow'],
+    [/diaper rash/i, 'rash'], [/poop/i, 'colors'], [/look odd|is this normal/i, 'magnify'], [/cord/i, 'cord'], [/sponge/i, 'sponge'], [/big tub/i, 'bigtub'],
+    [/tub bath|bath/i, 'tub'], [/diaper|wriggler/i, 'diaper'], [/skin/i, 'drop'], [/dress|weather|cloth/i, 'onesie'], [/nail/i, 'clippers'],
+    [/sunscreen/i, 'sunscreen'], [/shade|sun/i, 'sun'], [/teething|teeth/i, 'teether'], [/gums/i, 'gums'], [/first tiny tooth|brush that/i, 'brush'],
+    [/brush|dentist|tooth/i, 'tooth'], [/show me how/i, 'hands']];
+  // One topic per label, like Childcare ("BABYSITTER") and Outings ("YOUR GEAR"): drop "· How to" / "· What to know" and the guide name.
+  const cvLabel = ctx => String(ctx || '').replace(/\s*·\s*(how to|what to know)$/i, '').replace(/^Everyday care\s*·\s*/i, '');
+  let cvN = 0;
+  function cvDraw(ic, title) {
+    const hit = CV_PICK.find(([re]) => re.test(title || ''));
+    const body = hit ? CV_ART[hit[1]] : null;
+    if (!body) return typeof hubArt === 'function' ? hubArt(ic, CAT) : '';
+    const id = 'cvg' + (++cvN % 9);
+    return `<svg class="cv-art" viewBox="16 18 168 168" aria-hidden="true"><defs><filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>`
+      + `<g filter="url(#${id})" opacity=".95"><circle cx="96" cy="110" r="60" fill="#9fd4df"/><circle cx="128" cy="84" r="40" fill="#bfe3ea"/><circle cx="72" cy="134" r="36" fill="#86c7d5"/></g>`
+      + `<g transform="translate(100 104) scale(1.85) translate(-48 -42)" fill="none" stroke="#17697a" stroke-width="1.73" stroke-linecap="round" stroke-linejoin="round">${body}</g>`
+      + `<g stroke="#17697a" stroke-width="2.6" stroke-linecap="round"><path d="M36 54v12M30 60h12"/><path d="M168 132v10M163 137h10"/><path d="M156 36v8M152 40h8"/></g></svg>`;
+  }
+
   const head = (k, ctx, title, lead, verdict) => { const c = COL[k];
     // Nov 22: one icon style. Page headers use the same line icon in a white square as Feeding, not a flat drawing;
     // every "Is this normal?" page gets the eye, like Feeding's.
     const ic = verdict || k === 'look' ? 'eye' : HEAD_ICON[k];
-    return `<div class="dev-area-head ss-head" style="--area:${c[0]};--area-ink:${c[1]}">${ic && typeof hubArt === 'function' ? `<span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt(ic, CAT)}</span>` : `<span class="dev-area-head-art"><svg viewBox="0 0 90 40" aria-hidden="true">${ART[k](c)}</svg></span>`}${verdict ? '' : `<p class="hub-context">${F(ctx)}</p>`}<h1>${F(title)}</h1>${verdictChip(verdict)}${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>`; };
+    return `<div class="dev-area-head ss-head" style="--area:${c[0]};--area-ink:${c[1]}">${ic && typeof hubArt === 'function' ? `<span class="dev-area-head-art cv-drawn" aria-hidden="true">${cvDraw(ic, title)}</span>` : `<span class="dev-area-head-art"><svg viewBox="0 0 90 40" aria-hidden="true">${ART[k](c)}</svg></span>`}${verdict ? '' : `<p class="hub-context">${F(cvLabel(ctx))}</p>`}<h1>${F(title)}</h1>${verdictChip(verdict)}${lead ? `<p class="hub-lead">${F(lead)}</p>` : ''}</div>`; };
   // Nov 15: every Everyday care page uses the same few blocks, in story order: what's happening, how (steps or a
   // picture), "Good to know" (one list, three rows at most), related pages, and only on a page about a worry, one quiet
   // "When to call" card. The builders still write tips, small print and call boxes in older shapes; this gathers them.
@@ -1124,7 +1179,15 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const ctArrows = calls => `<svg class="ct-arrows" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ctah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker></defs>${calls.map(([, at, x, y]) => {
       const [sx, sy] = CT_START[at], ex = x * 4, ey = y * 3, mx = (sx + ex) / 2, my = (sy + ey) / 2, dx = ex - sx, dy = ey - sy, bend = at === 'tl' || at === 'br' ? 0.25 : -0.25;
       return `<path d="M${sx} ${sy} Q${(mx - dy * bend).toFixed(0)} ${(my + dx * bend).toFixed(0)} ${ex} ${ey}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" marker-end="url(#ctah)" filter="drop-shadow(0 1px 2px rgba(0,0,0,.35))"/>`; }).join('')}</svg>`;
-  const ctPhoto2 = sh => { const calls = val(sh.call) || []; return `<figure class="ct-hero">${ctImg(sh.img, sh.alt)}${calls.length ? ctArrows(calls) : ''}${calls.map(([l, at]) => `<span class="ct-callout is-${at}">${F(l)}</span>`).join('')}</figure>`; };
+  // Dec 20: photo labels are the app-wide pin (css/app-consistency.css): a ring on the exact spot (x, y in % of the
+  // photo, the point each label names) with the cream tag beside it. CT_PIN_SIDE picks the side where the tag stays
+  // off faces and inside the photo; otherwise the tag goes toward the middle.
+  const CT_PIN_SIDE = { 'A hand on {o}': 'l', 'Clean diaper ready': 'b', 'Feel the neck': 'l', 'Pad pressed back': 't', 'Just the white tip': 'l',
+    '{P} head on your arm': 'b', 'Canopy up': 'l', 'A toy to hold': 'l', 'A hand on {p} tummy': 't', 'A smear the size of a grain of rice': 't',
+    'Wide-brim hat': 't', 'Sunscreen on bare skin': 'l', 'A damp cloth, no soaking': 'r', 'Light layers': 'r' };
+  const ctTags = calls => calls.map(([l, at, x, y]) => { const side = CT_PIN_SIDE[l] || (x > 50 ? 'l' : 'r');
+    return `<span class="ah-pin is-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(l)}</span></span>`; }).join('');
+  const ctPhoto2 = sh => { const calls = val(sh.call) || []; return `<figure class="ct-hero">${ctImg(sh.img, sh.alt)}${ctTags(calls)}</figure>`; };
   // "Have nearby" as small icons, the way the mockup shows it.
   const NEAR_ICON = { 'Towel': 'towel', 'Washcloth': 'folded', 'Warm water': 'basin', 'Bowl of warm water': 'basin', 'Clean diaper': 'diaper', 'Diaper': 'diaper', 'Little tub': 'bath', 'Mild soap': 'soap', 'Clean clothes': 'shirt',
     'Non-slip mat': 'mat', 'Unscented wipes': 'folded', 'Wipes': 'folded', 'Zinc diaper cream': 'soap', 'Small toy': 'toy', 'Toy': 'toy', 'Bath toys': 'duck', 'Pull-on diaper': 'diaper', 'Nail clippers or a file': 'nail',
@@ -1146,9 +1209,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const ctNeed = items => `<section class="ct-need"><h2>${F('What you’ll need')}</h2><div>${items.map((t, i) => `<span><i style="background:${SOFT[i % SOFT.length]}">${hubArt(NEAR_ICON[t] || 'heart', CAT)}</i><small>${F(t)}</small></span>`).join('')}</div></section>`;
   const ctSteps3 = mv => `<ol class="ct-steps3">${mv.map(([th, t, sub], i) => `<li><span class="ct-th3">${/^photo:/.test(th) ? `<img src="assets/${th.slice(6)}.jpg?v=5" alt="" loading="lazy">` : `<i style="background:${SOFT[(i + 2) % SOFT.length]}">${hubArt(th, CAT)}</i>`}</span><span class="ct-tx3"><em>${i + 1}</em><b>${F(val(t))}</b>${sub ? `<small>${ctSent(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
   const ctHero = (sh, video) => { const calls = val(sh.call) || [];
-    return `<figure class="ct-hero${video ? ' has-video' : ''}">${ctImg(sh.img, sh.alt)}${calls.length ? ctArrows(calls) : ''}${calls.map(([l, at]) => `<span class="ct-callout is-${at}">${F(l)}</span>`).join('')}`
-      + (video ? `<button class="ct-play" onclick="ctPlayHero(this,'${video[0]}')" aria-label="${F('Play video: ' + video[1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></button>`
-        + `<button class="ct-seehow" onclick="ctPlayHero(this,'${video[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.3v7.4l6-3.7Z" fill="currentColor"/></svg>${F('See how it’s done')}</button>` : '')
+    return `<figure class="ct-hero${video ? ' has-video' : ''}">${ctImg(sh.img, sh.alt)}${ctTags(calls)}`
+      + (video ? `<button class="ct-seehow" onclick="ctPlayHero(this,'${video[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.3v7.4l6-3.7Z" fill="currentColor"/></svg>${F('See how it’s done')}</button>` : '')
       + `</figure>`; };
   window.ctPlayHero = function (btn, id) { const fig = btn.closest('.ct-hero'); if (!fig) return;
     fig.classList.add('is-playing'); fig.innerHTML = `<iframe class="ct-hero-frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
@@ -1682,7 +1744,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
      what to do, the photo labels name the same things as the steps, and Good to know adds something the steps don't. */
   const HT = (q, o) => { if (o.call) showAs(q, o.call); delete o.call; Object.assign(q, o); };
   HT(TPL['p:sponge'], { why: 'Until the cord stump falls off, wash {o} with a damp cloth, not in water.',
-    call: [['Wrapped in a towel', 'br', 72, 72], ['A damp cloth, no soaking', 'bl', 34, 52]],
+    call: [['A damp cloth, no soaking', 'tl', 30, 50]],
     nearby: ['Towel', 'Washcloth', 'Bowl of warm water', 'Mild soap'],
     moves: [[PH('sp-1'), 'Get everything ready', 'Undress {o} on a towel in a warm room, and wrap {o} up. Test the water on your wrist: warm, not hot'],
       [PH('sp-2'), 'Wipe {p} eyes and face', 'Use plain water, and a clean corner of the cloth for each eye'],
@@ -1691,7 +1753,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     safe: [['hand', 'Keep a hand on {o} the whole time', 'Never step away from a changing table or bed']] });
   Object.assign(val(TPL['p:tub'].show), { alt: 'A parent bathes a baby wrapped in a thin cloth in a small tub, her forearm behind the baby’s shoulders and her hand behind the head' });
   HT(TPL['p:tub'], { why: () => careAge() < 1 ? 'Once the cord stump falls off and the belly button heals, {s} can have a real bath. Two or three a week is plenty.' : 'Two or three short baths a week is plenty.',
-    call: [['{P} head on your arm', 'tr', 53, 38]],
+    call: [['{P} head on your arm', 'tl', 40, 33]],
     nearby: ['Little tub', 'Towel', 'Washcloth', 'Mild soap'],
     moves: [[PH('tb-1'), 'Fill about 2 inches of water', 'Test it on your wrist. It should feel warm, not hot'],
       [PH('tb-hold'), 'Lower {o} in, feet first', 'Then rest {p} head and neck on your arm, like this'],
@@ -1717,7 +1779,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     safe: [['hand', 'Keep a hand on {o} in the bath', 'Never leave {o} alone in the water']] });
   [[TPL['h:diapers:0'], true], [TPL['h:diapers:1'], false]].forEach(([q, cord]) => HT(q, {
     why: 'Set everything within reach first. In a few days, it’s automatic.',
-    call: [['A hand on {o}', 'bl', 40, 46], ['Clean diaper ready', 'tr', 82, 84]],
+    call: [['A hand on {o}', 'bl', 36, 42], ['Clean diaper ready', 'br', 79, 42]],
     nearby: ['Clean diaper', 'Wipes', 'Changing pad'],
     moves: [[PH('dn-under'), 'Slide the clean one under', 'Roll {o} gently to one side and tuck it under the dirty diaper'],
       [PH('dn-2'), 'Open and wipe', 'Wipe front to back. Lots of poop? Wipe most of it off with the dirty diaper first. Let the skin air-dry for a moment'],
@@ -1726,7 +1788,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       : anatomy() === 'girl' && cord && careAge() < 1 ? 'A little white discharge or a spot of blood in her diaper is normal in the first weeks. It comes from pregnancy hormones.' : 'Let the skin air-dry for a moment before the clean diaper goes on.',
     safe: [['hand', 'Keep a hand on {o} the whole time', 'Never step away from a changing table or bed']] }));
   HT(TPL['h:diapers:2'], { why: 'Once {s} {roll|rolls}, keep {o} busy and keep a hand on {o}.',
-    call: [['A toy to hold', 'tr', 34, 56], ['A hand on {p} tummy', 'br', 62, 46]],
+    call: [['A toy to hold', 'bl', 37, 70], ['A hand on {p} tummy', 'tr', 63, 61]],
     nearby: ['Clean diaper', 'Wipes', 'Small toy'],
     moves: [[PH('wg-1'), 'Set up before you start', 'Open the clean diaper and put the wipes within reach'],
       [PH('wg-2'), 'Give {o} something to hold', 'A toy, or the same song each time, keeps {o} busy'],
@@ -1756,7 +1818,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       [PH('gm-2'), 'Wipe the top and bottom gums', 'Gently, in the morning and at night']] });
   Object.assign(val(TPL['p:brush'].show), { img: 'show-paste', alt: 'A tiny smear of toothpaste on a soft toothbrush, next to one grain of rice' });
   HT(TPL['p:brush'], { why: 'As soon as the first tooth shows, brush twice a day with a little fluoride toothpaste.',
-    call: [['A smear the size of a grain of rice', 'tl', 47, 42]],
+    call: [['A smear the size of a grain of rice', 'tl', 45, 40]],
     nearby: ['Soft toothbrush', 'Fluoride toothpaste'],
     moves: [[PH('br-1'), 'Add a tiny smear', 'Fluoride toothpaste, no more than the photo shows'],
       [PH('br-2'), 'Brush each tooth gently', 'Front and back, twice a day. Do the last brush after the bedtime feed'],
@@ -1772,7 +1834,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     good: ['Choose broad-spectrum, SPF 30 or higher. Mineral (zinc oxide) is gentlest. Skip sprays', 'On hot days, offer extra milk feeds and a few sips of water'],
     safe: [['thermo', 'Hot, floppy or hard to wake? Call 911', 'Then move {o} to shade and cool {p} skin with water'], ['sun', 'Any sunburn before age 1? Call your pediatrician', '']], urgent: undefined });
   HT(shade, { title: 'Keep {o} in the shade', why: 'Under 6 months, skin burns fast. Shade does most of the work.',
-    call: [['Canopy up', 'tr', 40, 24]],
+    call: [['Canopy up', 'tr', 76, 22]],
     nearby: ['Stroller canopy', 'Light layers', 'Wide-brim hat'],
     moves: [[PH('shade-early'), 'Go out early or late', 'The sun is strongest from late morning to mid-afternoon'],
       [PH('shade-sleeves'), 'Cover {p} arms and legs', 'Light, loose long sleeves and a wide-brim hat'],

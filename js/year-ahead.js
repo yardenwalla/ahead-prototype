@@ -407,7 +407,7 @@
   const VSTART = { tl: [80, 56], tr: [320, 56], bl: [80, 244], br: [320, 244] };
   const vPhoto = (img, call, cap, pos) => { const src = img.includes('/') ? img : 'timeline/' + img; const arr = (call || []).map(([, at, x, y]) => { const [sx, sy] = VSTART[at], ex = x * 4, ey = y * 3, mx = (sx + ex) / 2, my = (sy + ey) / 2, dx = ex - sx, dy = ey - sy, b = at === 'tl' || at === 'br' ? 0.25 : -0.25;
       return `<path d="M${sx} ${sy} Q${(mx - dy * b).toFixed(0)} ${(my + dx * b).toFixed(0)} ${ex} ${ey}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" marker-end="url(#yaah)" filter="drop-shadow(0 1px 2px rgba(0,0,0,.35))"/>`; }).join('');
-    return `<figure class="ct-hero ya-photo"><img src="assets/${src}.jpg?v=1" alt="${F(cap || (call && call[0] && call[0][0]) || '').replace(/"/g, '&quot;')}" loading="lazy" style="object-position:50% ${pos || '40%'}"><svg class="ct-arrows" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="yaah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker></defs>${arr}</svg>${(call || []).map(([l, at]) => `<span class="ct-callout is-${at}">${F(l)}</span>`).join('')}</figure>${cap ? `<p class="ya-cap">${F(cap)}</p>` : ''}`; };
+    return `<figure class="ct-hero ya-photo"><img src="assets/${src}.jpg?v=1" alt="${F(cap || (call && call[0] && call[0][0]) || '').replace(/"/g, '&quot;')}" loading="lazy" style="object-position:50% ${pos || '40%'}">${(call || []).map(([l, at, x, y, side]) => side === 'cap' ? `<span class="ah-cap">${F(l)}</span>` : `<span class="ah-pin is-${side || (x > 50 ? 'l' : 'r')}" style="left:${x}%;top:${y}%"><i></i><span>${F(l)}</span></span>`).join('')}</figure>${cap ? `<p class="ya-cap">${F(cap)}</p>` : ''}`; };
   // Shared with other guides' pages (Health's rectal temperature, Feeding's vitamin D): one photo, pointing labels, a caption.
   window.aheadFig = vPhoto;
   const vH2 = t => `<h2 class="hub-h2">${F(t)}</h2>`;
@@ -474,7 +474,7 @@
       ,
   };
   const VIS = {
-    tooth: () => vPhoto('tooth', [['Two little bottom teeth', 'br', 52, 60]], '', '35%'),
+    tooth: () => vPhoto('tooth', [['Two little bottom teeth', 'br', 52, 60, 'cap']], '', '35%'),
     // Nov 28 (Yarden's mockup): a photo that shows where to look, the three limits as photo tiles, bent legs as a reassurance, then the next seat.
     carseat: () => {
       const ic = d => `<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></i>`;
@@ -493,10 +493,10 @@
         + `<p>${F('Keep {o} facing the back until {s} {reach|reaches} that seat’s rear-facing limit, often 40–50 lb.')}</p>`
         + `<button class="cs-next-go" onclick="openPage('chg:Out and about:d:car')">${F('Car seat guide')} ›</button></section>`;
     },
-    sep: () => vPhoto('sep', [['Reaching for you as you go', 'tl', 53, 36]], '', '35%'),
+    sep: () => vPhoto('sep', [['Reaching for you as you go', 'tl', 53, 36, 'cap']], '', '35%'),
     crying: () => vPhoto('sleep/overtired', [['Going red in the face', 'tr', 52, 32]], '', '25%'),
-    words: () => vPhoto('dev/tile-12-talking', [['Waving to tell you something', 'tr', 32, 34]], '', '30%'),
-    smile: () => vPhoto('smile', [['Smiling back at you', 'tr', 59, 54]], '', '45%'),
+    words: () => vPhoto('dev/tile-12-talking', [['Waving to tell you something', 'tr', 32, 34, 'cap']], '', '30%'),
+    smile: () => vPhoto('smile', [['Smiling back at you', 'tr', 59, 54, 'cap']], '', '45%'),
     pull: () => vPhoto('pull', [['Standing while holding on', 'tl', 55, 40]], '', '40%'),
     milk: () => vSteps('Getting ready', [['bottle', 'Breast milk or formula', 'Until 12 months'], ['cup', 'Cup practice', 'From 6 months, with a little water'], ['cup', 'Whole milk in a cup', 'From 12 months. No juice needed']]),
   };
