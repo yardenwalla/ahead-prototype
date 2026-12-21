@@ -45,7 +45,7 @@
     : `<span class="pin pin-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(label)}</span></span>`; }).join('');
   const photo = (src, alt, list) => `<figure class="photo"><img src="${src}" alt="${esc(F(alt))}" loading="lazy">${pins(list)}</figure>`;
   // Two photos side by side. mark: 'ok'/'no' adds ✓ or ✕; '' keeps a neutral caption (two right answers at two ages).
-  const pair = (items, tall) => `<div class="pair${tall ? ' tall' : ''}">${items.map(([src, alt, t, sub, mark]) => `<figure><img src="${src}" alt="${esc(F(alt))}" loading="lazy"><figcaption>${mark ? `<i class="${mark}" aria-hidden="true">${mark === 'ok' ? '✓' : '✕'}</i>` : ''}<b>${F(t)}</b><small>${F(sub)}</small></figcaption></figure>`).join('')}</div>`;
+  const pair = (items, tall) => `<div class="pair${tall ? ' tall' : ''}">${items.map(([src, alt, t, sub, mark]) => `<figure><img src="${src}" alt="${esc(F(alt))}" loading="lazy"><figcaption>${mark ? `<i class="${mark}" aria-hidden="true">${mark === 'ok' ? '✓' : '✕'}</i>` : ''}<b>${F(t)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</figcaption></figure>`).join('')}</div>`;
   const corner = d => `<div class="corner">${d}</div>`;
   const link = (t, go) => `<button class="link" onclick="${go}"><span>${F(t)}</span><b>›</b></button>`;
   // Dec 18: a row in a list of icon rows gets an icon too, so the list lines up.
@@ -557,35 +557,34 @@
       story('Watch what’s under the window, too.', '', diag(D.move(), 'Move it back', 'Move furniture away so {s} can’t climb up to the window.'), null)
       + feature('gtk', D.window(), 'GOOD TO KNOW', 'You can still let the breeze in.', 'Open windows from the top when you can. Escape windows need stops adults can release.'), next: 'kitchen' },
     gates: { stage: 'Crawling', h1: 'Two gates. One important difference.', lead: 'Put a gate at both ends of the stairs, before {s} {start|starts} crawling.', na: true,
-      heroVis: () => PPn('gate-screwed', 'A wooden gate screwed into the wall at the top of the stairs', 'At the top', 'Screw-in only', 'gate-pressure-mesh', 'A mesh pressure gate at the bottom of the stairs', 'At the bottom', 'Either kind works'),
-      heroCap: 'A pressure-fit gate can give way at the top. Use a screw-in gate made for the top of stairs.',
+      heroVis: () => PPn('gate-screwed', 'A wooden gate screwed into the wall at the top of the stairs', 'Top of stairs', 'Screw-in only', 'gate-pressure-mesh', 'A mesh pressure gate at the bottom of the stairs', 'Bottom of stairs', 'Either kind works'),
+      heroCap: 'Pressure-fit gates can give way at the top of stairs. Use a screw-in gate designed for the top.',
       cards: () =>
       story('Give both gates a final check.', '', checks([['Push and pull each gate firmly.', 'It shouldn’t move. The latch should hold.'], ['Open the top gate.', 'It should swing onto the landing, never over the stairs.']]), null)
       + feature('gtk', '', 'GOOD TO KNOW', 'What about a baby walker?', 'Skip seated walkers with wheels. They can roll down stairs, and they don’t help {o} learn to walk.'), next: null },
     anchor: { stage: 'Crawling', h1: 'Even the heavy ones can tip.', lead: 'A dresser can topple when {s} {pull|pulls} up or {use|uses} its drawers as steps. Anchor it before {s} {get|gets} there.', na: true,
       heroVis: () => photoAt(PH('anchor-hero'), 'A baby pulling up on a wooden dresser that is strapped to the wall', [['Anti-tip strap', 90, 14, 'l']]),
-      heroCap: 'Use the right anti-tip kit for your wall and furniture, and follow its instructions for both ends of the strap.',
+      heroCap: 'Choose an anti-tip kit suited to your wall and furniture. Follow the instructions for securing both ends.',
       cards: () =>
       story('Look beyond {p} nursery.', '', `<div class="mk">${irow(D.dresser(SAND), '', 'Dressers, bookcases and shelves', 'Anchor them to the wall, even if they feel sturdy.')}${irow(D.tv(PEACH), 'pk', 'And the TV, too.', 'Wall-mount it, or anchor it and its stand to the wall.')}</div>`, null)
       + feature('gtk', '', 'GOOD TO KNOW', 'Nothing worth climbing for.', 'Keep toys and remotes off high furniture, so {s’s} not tempted to climb.')
       + story('Before you move on…', '', checks([['Check both ends of each strap.', 'Gently pull it at the wall and at the furniture. Nothing should shift or sag.']]), null), next: null },
     storage: { stage: 'Crawling', h1: 'A closed cupboard isn’t a locked one.', lead: 'Every low door and drawer is suddenly within reach.', na: true,
-      heroVis: () => PP('storage-before', 'A low wooden cabinet with plain doors', 'Closed', 'Easy to open', 'storage-after', 'The same cabinet with a child latch across the doors', 'Latched', 'Harder to get inside'),
-      heroCap: 'Fit childproof latches to the cupboards and drawers {s} can reach.',
+      heroVis: () => PP('storage-before', 'A low wooden cabinet with plain doors', 'Closed', '', 'storage-after', 'The same cabinet with a child latch across the doors', 'Latched', ''),
+      heroCap: 'Fit childproof latches to any cupboards and drawers {s} can reach.',
       cards: () =>
       storyD('Some things still belong up high.', 'Lock away medicines, cleaners and laundry pods up high, along with knives and plastic bags.', D.lock())
       + story('Some rooms can stay off-limits.', 'Use a gate or a door latch for the bathroom, laundry room and garage, one an adult can open quickly.', '', null)
       + story('Try the latch yourself.', '', checks([['Tug each cupboard and drawer.', 'It should catch, every time.']]), null)
       + feature('peach', '', 'IF YOU’RE WORRIED', 'Think {s} got into something?', 'Call Poison Help right now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: null },
     outlets: { stage: 'Crawling', h1: 'Right at {p} eye level.', lead: 'Outlets and dangling cords are just where {s’ll} be exploring.', na: true,
-      heroVis: () => PP('outlets-before', 'A bare wall outlet with a cord trailing to the floor', 'Within reach', 'A tempting cord', 'outlets-after', 'The same outlet with a cover and no cord', 'Protected', 'Covered, no cord'),
-      heroCap: 'Tuck lamp and charger cords away where {s} can’t pull or chew them.',
+      heroVis: () => PP('outlets-before', 'A bare wall outlet with a cord trailing to the floor', 'Within reach', '', 'outlets-after', 'The same outlet with a cover and no cord', 'Protected', ''),
       cards: () =>
       story('Which outlet covers work?', '', `<div class="mk">${irow(D.outlet(SAND), '', 'Sliding covers', 'They slide shut on their own when you unplug something.')}${irow(D.shield(PEACH), 'pk', 'Tamper-resistant outlets', 'Replacing outlets? Ask for these. They have built-in shutters.')}</div>`, null)
-      + story('Get down to {p} level.', '', checks([['Try to pull off each cover.', 'It should stay put, with no small parts to choke on.'], ['Look around lamps and chargers.', 'Every cord should be out of reach.']]), null), next: null },
+      + story('Get down to {p} level.', '', checks([['Try to pull off each cover.', 'It should stay put, with no small parts to choke on.'], ['Look around lamps and chargers.', 'Tuck cords away so {s} can’t pull or chew on them.']]), null), next: null },
     pool: { stage: 'Crawling', h1: 'It doesn’t take a bathtub.', lead: 'Even a little standing water is dangerous. Drowning can happen quickly and quietly.', na: true,
-      heroVis: () => PP('pool-before', 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'pool-after', 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket emptied'),
-      heroCap: 'Even an inch of water is enough. Empty tubs, buckets and wading pools right after use.',
+      heroVis: () => PP('pool-before', 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', '', 'pool-after', 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked, bucket empty', ''),
+      heroCap: 'Even an inch of water is enough for a baby to drown. Empty tubs, buckets and wading pools right after use.',
       cards: () =>
       storyD('Start with the bathroom.', 'Keep the door shut, and lock the toilet lid.', D.lock())
       + story('Have a pool at home?', 'Fence it off from the house on all four sides, with a gate that closes and latches by itself.', photoAt(PH('pool-fence'), 'A backyard pool enclosed on all sides by a mesh safety fence', [['Fence on all 4 sides', 22, 78, 'r'], ['Self-latching gate', 72, 56, 'l']]), null)
