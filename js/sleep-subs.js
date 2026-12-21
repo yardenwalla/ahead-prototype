@@ -207,8 +207,8 @@
   const wakeLane = n => { const l = []; for (let i = 0; i < n; i++) { if (i) l.push(['up', 0.32, '']); l.push(['sl', 1, '']); } return l; };
   const regress = () => page('regress',
     hero('Sleep regression', 'Up every couple of hours again?', 'It has a name, and it’s a phase: the 4-month sleep regression.',
-      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)], ['Settling', wakeLane(3)]])}</div>`,
-      'It often eases within a few weeks.')
+      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)]])}</div>`,
+      'It often gets easier over the next few weeks.')
     + sec('Wait. {S} can cry in {p} sleep?', 'Yep! A grunt, whimper or even a short cry can happen between sleep cycles. It doesn’t always mean {s’s} awake.',
       pair([['moon', 'Cry fades', '{S} may still be asleep.'], ['face', 'Cry builds', '{S} probably {need|needs} you.']]))
     + sec('So, do you go straight in?', 'Not always.', rows([
