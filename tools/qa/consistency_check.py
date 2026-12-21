@@ -12,7 +12,7 @@ Rules
   TITLE    a section title isn't the section-title style
   CARD     a white card isn't the card style (corner, padding, edge, width)
   BODY     body text isn't the body font
-  TAG      a label on a photo isn't the photo tag style
+  TAG      a label on a photo isn't the photo pin style (ring + one-line tag inside the photo)
   ARROW    a photo uses arrows (no guide does)
   UNEVEN   tiles in one grid or row have different heights
   ONEOFF   a building block that appears in only one guide
@@ -115,13 +115,18 @@ for (const img of main.querySelectorAll('img')) {
   if (!vis(img)) continue; const box = img.parentElement; const ir = img.getBoundingClientRect(); if (ir.width < 150) continue;
   for (const e of box.querySelectorAll('span, b, em, small, button, div')) {
     if (e === img || !vis(e) || e.contains(img)) continue; const c = getComputedStyle(e);
-    if (c.position !== 'absolute' || !txt(e) || txt(e).length > 48 || e.children.length > 2) continue;
-    const S = SPEC.tag, bad = [];
-    if (fam(c) !== S.family) bad.push('font ' + fam(c));
-    if (px(c.fontSize) !== S.size) bad.push('size ' + c.fontSize);
-    if (+c.fontWeight < 700) bad.push('weight ' + c.fontWeight);
-    if (Math.abs(parseFloat(c.borderTopLeftRadius) - S.radius) > 2 && parseFloat(c.borderTopLeftRadius) < 99) bad.push('corner ' + c.borderTopLeftRadius);
-    if (e.getBoundingClientRect().height > 34) bad.push('wraps to ' + Math.round(e.getBoundingClientRect().height) + 'px tall');
+    if (c.position !== 'absolute' || !txt(e) || txt(e).length > 48 || e.children.length > 2 || e.closest('.ah-pin, .sf-pin, .ssw-pin') !== e && e.closest('.ah-pin, .sf-pin, .ssw-pin')) continue;
+    // a pin is a ring (<i>) plus a tag (<span>): check the tag, and that the ring is there
+    const isPin = e.matches('.ah-pin, .sf-pin, .ssw-pin'); const tag = isPin ? e.querySelector(':scope > span') : e; if (!tag) continue;
+    const S = SPEC.tag, bad = []; const tc = getComputedStyle(tag);
+    if (fam(tc) !== S.family) bad.push('font ' + fam(tc));
+    if (px(tc.fontSize) !== S.size) bad.push('size ' + tc.fontSize);
+    if (+tc.fontWeight < 700) bad.push('weight ' + tc.fontWeight);
+    if (Math.abs(parseFloat(tc.borderTopLeftRadius) - S.radius) > 2 && parseFloat(tc.borderTopLeftRadius) < 99) bad.push('corner ' + tc.borderTopLeftRadius);
+    if (tag.getBoundingClientRect().height > 30) bad.push('wraps to ' + Math.round(tag.getBoundingClientRect().height) + 'px tall');
+    const br = box.getBoundingClientRect(), tr = tag.getBoundingClientRect();
+    if (tr.left < br.left - 1 || tr.right > br.right + 1 || tr.top < br.top - 1) bad.push('runs off the photo');
+    if (isPin && !e.querySelector(':scope > i')) bad.push('no ring');
     if (bad.length) out.push({ rule: 'TAG', el: name(e), text: txt(e), detail: bad.join('; ') });
     blocks.push('photo-tag');
   }

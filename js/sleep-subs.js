@@ -103,7 +103,7 @@
   /* ---------- 5 · Swaddling ---------- */
   const swaddle = () => page('swaddle',
     hero('Swaddling', 'A little snug, a little loose.', 'A swaddle can help {o} settle without those little startles waking {o} up.',
-      `<div class="photo swph"><img src="${S}nb-swaddle.jpg" alt=""><span class="lab" style="left:10px;top:12px">${F('Snug around {p} arms')}</span><span class="lab" style="right:10px;bottom:12px">${F('Loose at {p} hips')}</span></div>`)
+      `<div class="photo swph"><img src="${S}nb-swaddle.jpg" alt=""><span class="ah-pin is-r" style="left:42%;top:38%"><i></i><span>${F('Snug around {p} arms')}</span></span><span class="ah-pin is-r" style="left:50%;top:72%"><i></i><span>${F('Loose at {p} hips')}</span></span></div>`)
     + sec('First, grab a thin, light blanket.', '', tiles([[SP + 'swaddle-1.jpg', 'Lay it as a diamond', 'Top corner folded down', '50% 50%', 1], [SP + 'swaddle-lay.jpg', 'Lay {o} on {p} back', 'Shoulders below the fold', '50% 40%', 2], [SP + 'swaddle-2.jpg', 'One side across', 'Arm down, tucked under', '50% 40%', 3], [SP + 'swaddle-3.jpg', 'Then the other side', 'Bottom folded up loosely', '50% 40%', 4]])
       + `<a class="link" href="https://www.youtube.com/watch?v=pJCQf2Xxlrk" target="_blank" rel="noopener"><span>${F('Watch a swaddle')}</span><small class="src">${F('Video · Mount Sinai')}</small><b>›</b></a>`)
     + sec('Did I wrap {o} too tightly?', '', pair([['heart', 'Check {p} chest', 'Room for two fingers.'], ['swaddle', 'Check {p} legs', 'Bend up and out.']]) + after('Always on {p} back, never on {p} tummy or side.'))

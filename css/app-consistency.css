@@ -10,11 +10,46 @@ html body #main .category-directory>.category-directory-row,html body #main .cat
    sits beside it (left, right, above or below). Position = the ring's center, in % of the photo. No arrows.
    Each guide sets --pin-ink (ring edge and text) and --pin-edge (tag outline). Measured from Safety's main page. */
 .ah-pin{position:absolute;z-index:2;display:flex;width:max-content;align-items:center;gap:0;transform:translate(-50%,-50%);font:750 13px/18px Inter,sans-serif;color:var(--pin-ink,#57471a);white-space:nowrap;pointer-events:none}
-.ah-pin i{width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--pin-ink,#795b2c);flex:none;box-shadow:0 1px 3px #0003}
-.ah-pin span{background:#fffaf0;border:1px solid var(--pin-edge,#e3d3a0);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
+.ah-pin i{width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--pin-ring,#795b2c);flex:none;box-shadow:0 1px 3px #0003}
+.ah-pin span{background:var(--pin-bg,#fffaf0);border:1px solid var(--pin-edge,#e3d3a0);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
 .ah-pin.is-r{transform:translate(-7.5px,-50%)} .ah-pin.is-r span{margin-left:5px}
 .ah-pin.is-l{flex-direction:row-reverse;transform:translate(calc(-100% + 7.5px),-50%)} .ah-pin.is-l span{margin-right:5px}
 .ah-pin.is-t{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 7.5px))} .ah-pin.is-t span{margin-bottom:4px}
 .ah-pin.is-b{flex-direction:column;transform:translate(-50%,-7.5px)} .ah-pin.is-b span{margin-top:4px}
 /* guide colors */
-#main .care-v2,#main .ecx{--pin-ink:#17697a;--pin-edge:#bfe3e8}
+
+/* Each guide's pin colors, taken from that guide's own photo tag (its .lab). */
+#main{--pin-ink:#3c4540;--pin-ring:#5f6a66;--pin-bg:#fdfcfa;--pin-edge:#e2ddd5}
+#main .ccx,#main .ccs,#main .sfx,#main .sf-photo,#main .sf-ba,#main .sf-card,#main [class*=sf-]{--pin-ink:#57471a;--pin-ring:#795b2c;--pin-bg:#fffaf0;--pin-edge:#e3d3a0}
+#main .oax,#main .oa3{--pin-ink:#5c3f30;--pin-ring:#b8714d;--pin-bg:#fff8f3;--pin-edge:#f0c8b2}
+#main .ecx,#main .care-v2,#main .care-show-photo{--pin-ink:#24576b;--pin-ring:#17697a;--pin-bg:#fbfdfe;--pin-edge:#c9dde5}
+#main .dvx,#main .dvx-photo,#main .dev-area-photo{--pin-ink:#54427f;--pin-ring:#6b58a0;--pin-bg:#fcfbfe;--pin-edge:#d2c9e5}
+#main .fdx,#main [class*=fv3]{--pin-ink:#7c3253;--pin-ring:#9b4a6e;--pin-bg:#fefbfc;--pin-edge:#edcada}
+#main .slx,#main .sls,#main .ssw-photo,#main [class*=ssw]{--pin-ink:#34507a;--pin-ring:#4a6aa0;--pin-bg:#fbfcfe;--pin-edge:#cbd7ec}
+
+/* Older ring labels (Safety and Development photos, Sleep's "show me" photos): the same ring and tag. */
+#main .sf-pin,#main .ssw-pin{font:750 13px/18px Inter,sans-serif!important}
+#main .sf-pin i,#main .ssw-pin i{width:10px!important;height:10px!important;border-radius:50%;background:#fff!important;border:2.5px solid var(--pin-ring)!important;box-shadow:0 1px 3px #0003!important;box-sizing:content-box}
+#main .sf-pin span,#main .ssw-pin span,#main .sf-pin>span{background:var(--pin-bg)!important;border:1px solid var(--pin-edge)!important;color:var(--pin-ink)!important;font:750 13px/18px Inter,sans-serif!important;padding:3px 9px!important;border-radius:20px!important;box-shadow:0 2px 6px #0002!important;white-space:nowrap!important}
+
+/* Tags placed on a photo (.lab) get the ring on their left, on the spot they name. A tag sitting at the photo's edge
+   (10–12px in) names the whole photo, so it's a caption and has no ring. */
+#main .photo .lab,#main .scene .lab{overflow:visible;white-space:nowrap}
+#main .photo .lab::before,#main .scene .lab::before{content:"";position:absolute;left:-15px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2.5px solid var(--pin-ring);box-shadow:0 1px 3px #0003;box-sizing:content-box}
+#main .photo .lab:is([style*="left:10px"],[style*="left:12px"],[style*="right:10px"],[style*="right:12px"])::before{content:none}
+#main .slx.sls .photo .lab{font-size:13px}
+
+/* Feeding's wide photos had a dot inside the pill: the ring now sits outside it, like everywhere else. */
+#main .fdx.fw .wide .pin{background:var(--pin-bg)!important;border:1px solid var(--pin-edge);color:var(--pin-ink)!important;font:750 13px/18px Inter,sans-serif!important;padding:3px 9px!important;gap:0!important;overflow:visible;white-space:nowrap}
+#main .fdx.fw .wide .pin::before{position:absolute;left:-15px;top:50%;width:10px!important;height:10px!important;margin-top:-5px;background:#fff!important;border:2.5px solid var(--pin-ring);box-shadow:0 1px 3px #0003;box-sizing:content-box}
+/* A page shared between guides takes its pin colors from the guide it belongs to. */
+#main [data-overview="Feeding"]{--pin-ink:#7c3253;--pin-ring:#9b4a6e;--pin-bg:#fefbfc;--pin-edge:#edcada}
+#main [data-overview="Sleep"]{--pin-ink:#34507a;--pin-ring:#4a6aa0;--pin-bg:#fbfcfe;--pin-edge:#cbd7ec}
+#main [data-overview="Development"]{--pin-ink:#54427f;--pin-ring:#6b58a0;--pin-bg:#fcfbfe;--pin-edge:#d2c9e5}
+#main [data-overview="Health"],#main .hc{--pin-ink:#205b42;--pin-ring:#2f7a55;--pin-bg:#fbfdfb;--pin-edge:#c4e2d0}
+#main [data-overview="Safety"]{--pin-ink:#57471a;--pin-ring:#795b2c;--pin-bg:#fffaf0;--pin-edge:#e3d3a0}
+/* Long tags whose ring sits near one side: the tag hangs below the ring and runs toward the middle. */
+.ah-pin.is-br{flex-direction:column;align-items:flex-start;transform:translate(-7.5px,-7.5px)} .ah-pin.is-br span{margin-top:4px}
+.ah-pin.is-bl{flex-direction:column;align-items:flex-end;transform:translate(calc(-100% + 7.5px),-7.5px)} .ah-pin.is-bl span{margin-top:4px}
+/* A caption names the whole photo: the same tag, no ring, at the bottom-left corner. */
+.ah-cap{position:absolute;z-index:2;left:12px;bottom:12px;font:750 13px/18px Inter,sans-serif;color:var(--pin-ink);background:var(--pin-bg);border:1px solid var(--pin-edge);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
