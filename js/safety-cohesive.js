@@ -458,7 +458,7 @@
     swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'Time to say goodbye to the swaddle. {S’ll} need {p} arms free.', na: true, naLabel: 'We don’t swaddle',
       heroVis: () => PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until then', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From then on'),
       cards: () =>
-      storyI('So what does {s} sleep in now?', 'A sleep sack, just as cozy. Skip weighted ones.', 'sack', '', true)
+      storyI('So what does {s} sleep in now?', 'A sleep sack keeps {o} just as cozy. Skip weighted ones.', 'sack', '', true)
       + storyI('Will {s} sleep as well?', 'Give {o} a few nights to get used to it.', 'moon')
       + story('What if {s} {roll|rolls} onto {p} tummy?', 'Always start {o} on {p} back.',
         choice('', [['roll', 'Only rolls one way', 'Gently turn {o} back.'], ['star', 'Rolls both ways', 'Let {o} stay put.']]), null)
@@ -478,7 +478,7 @@
       storyI('So what can {s} reach now?', 'Get down on the floor and take a look.', 'coins')
       + storyI('How small is too small?', 'If it fits in a toilet paper tube, it’s a choking risk.', 'toy')
       + storyI('What about the TV remote?', 'Remotes and key fobs hide button batteries. Keep the covers shut.', 'battery')
-      + feature('peach', '', 'A LITTLE HEADS UP', 'And if {s} swallowed one?', 'Go to the ER right away, even if {s} {seem|seems} fine. Magnets too.')
+      + feature('peach', '', 'A LITTLE HEADS UP', 'And if {s} swallowed one?', 'Go to the ER right away, even if {s} {seem|seems} fine. The same goes for magnets.')
       + feature('gtk', A.mat(), 'GOOD TO KNOW', 'Now {s} {have|has} room to roll.', 'Give {o} a firm mat, away from stairs and cords.'), next: 'bags' },
     bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'You’ve cleared the floor, but guests might not think twice about putting a bag down.', na: true, cards: () =>
       story('Give their bags a little home.', 'Think medicines {s} could swallow or gum {s} could choke on. Show guests a high shelf or hook when they arrive.',
