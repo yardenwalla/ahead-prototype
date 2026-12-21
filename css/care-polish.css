@@ -12,15 +12,19 @@
 #main .ecx p.after.safe{position:relative;margin-top:12px;background:#eef7f8;border-radius:12px;padding:10px 12px 10px 40px;font-size:14px;line-height:1.4;color:#33464a}
 #main .ecx p.after.safe:before{content:'';position:absolute;left:12px;top:11px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317697a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l7 2.6v5.4c0 4.3-3 7.2-7 8.9-4-1.7-7-4.6-7-8.9V6.1z'/%3E%3Cpath d='M9 12l2.2 2.2L15.5 10'/%3E%3C/svg%3E") center/18px no-repeat}
 
-/* 3. Subpages: the same care-blue top card as the stage pages, icon on the right in a soft glow */
-#main .care-v2 .dev-area-head.ss-head{display:grid;grid-template-columns:minmax(0,1fr) 56px;column-gap:10px;align-items:center;background:#e6f3f5!important;border-radius:20px;padding:18px 16px 18px 18px;margin-bottom:12px}
-#main .care-v2 .dev-area-head.ss-head>*{grid-column:1}
-#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art{grid-column:2;grid-row:1/span 6;align-self:center;width:56px;height:56px;margin:0;border-radius:50%;background:radial-gradient(circle,#bfe3e8 0,#e6f3f5 70%)!important;box-shadow:none;border:0;display:grid;place-items:center}
-#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art svg{width:32px;height:32px}
-#main .care-v2 .dev-area-head.ss-head .hub-context{font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#17697a;margin:0 0 4px}
-#main .care-v2 .dev-area-head.ss-head h1{font-size:24px!important;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:0;text-wrap:pretty}
+/* 3. Subpages: the same care-blue top card as the stage pages, with the topic drawing on the right at the size Childcare and Outings use */
+#main .care-v2 .dev-area-head.ss-head{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:2px;align-items:center;align-content:start;background:#e6f3f5!important;border-radius:20px;padding:18px 16px 16px 18px;margin-bottom:12px}
+#main .care-v2 .dev-area-head.ss-head>*{grid-column:1/-1}
+#main .care-v2 .dev-area-head.ss-head>.hub-lead{grid-column:1;grid-row:3;align-self:center}
+#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art{grid-column:2;grid-row:3;align-self:center;justify-self:end;width:112px;height:112px;margin:-14px -10px -10px -16px;border-radius:0;background:none!important;box-shadow:none;border:0;display:block;overflow:visible}
+#main .care-v2 .dev-area-head.ss-head>.dev-area-head-art svg{width:112px;height:112px;display:block;overflow:visible}
+#main .care-v2 .dev-area-head.ss-head>.care-verdict{grid-column:1/-1;grid-row:1;margin:0 0 4px!important}
+#main .care-v2 .dev-area-head.ss-head:not(:has(>.hub-lead))>.dev-area-head-art{grid-row:1/span 2;margin:-8px -10px -8px -16px}
+#main .care-v2 .dev-area-head.ss-head:not(:has(>.hub-lead))>:not(.dev-area-head-art){grid-column:1}
+#main .care-v2 .dev-area-head.ss-head>.hub-context{grid-row:1;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#17697a;margin:0 0 4px}
+#main .care-v2 .dev-area-head.ss-head>h1{grid-row:2;font-size:24px!important;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:0;text-wrap:pretty}
 #main .care-v2 .dev-area-head.ss-head .care-verdict{margin:6px 0 0}
-#main .care-v2 .dev-area-head.ss-head .hub-lead{font-size:15px;line-height:1.4;margin:6px 0 0}
+#main .care-v2 .dev-area-head.ss-head .hub-lead{font-size:15px;line-height:1.4;margin:6px 0 0;text-wrap:pretty}
 
 /* 4. Section titles sit inside their white card, one white and one edge for every card */
 #main .care-v2 .ct-h2,#main .care-v2>.hub-h2,#main .care-v2 .ct-page>.hub-h2{background:#fff;border:1px solid #e7e2dc;border-bottom:0;border-radius:20px 20px 0 0;padding:16px 16px 10px;margin:12px 0 0!important;font-size:20px!important;font-weight:800!important;line-height:1.2;letter-spacing:-.2px}
