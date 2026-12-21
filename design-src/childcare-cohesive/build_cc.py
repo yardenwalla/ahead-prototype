@@ -37,56 +37,56 @@ def recolor(s):
 
 EXTRA = '''
 .hero.cc{background:#f6ecc6}.hero.cc .eyebrow{color:#6b561c}
-.ttl{padding:6px 2px 12px}.ttl .eyebrow{font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.6px;color:#6b561c;margin-bottom:6px}
-.ttl h1{font:800 23px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin-bottom:6px}.ttl p{font-size:14px;color:#3c4540}
+.ttl{padding:6px 2px 12px}.ttl .eyebrow{font:800 12.5px/1.2 Inter,sans-serif;letter-spacing:.6px;color:#6b561c;margin-bottom:6px}
+.ttl h1{font:800 24px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin-bottom:6px}.ttl p{font-size:16px;color:#3c4540}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tiles .t img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-.tiles .t b{display:block;font:750 14px/1.2 Inter,sans-serif;margin-top:6px}.tiles .t small{display:block;font-size:12.5px;color:#5d5a50;margin-top:1px}
+.tiles .t b{display:block;font:750 16px/1.2 Inter,sans-serif;margin-top:6px}.tiles .t small{display:block;font-size:14px;color:#5d5a50;margin-top:1px}
 .photo{position:relative;margin-top:12px}.photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
-.photo .lab{position:absolute;background:#fffaf0;border:1px solid #e3d3a0;border-radius:20px;padding:3px 9px;font:750 11.5px Inter,sans-serif;color:#57471a;box-shadow:0 2px 6px #0002;white-space:nowrap}
+.photo .lab{position:absolute;background:#fffaf0;border:1px solid #e3d3a0;border-radius:20px;padding:3px 9px;font:750 13px Inter,sans-serif;color:#57471a;box-shadow:0 2px 6px #0002;white-space:nowrap}
 .steps3{display:flex;align-items:flex-start;justify-content:space-between;margin-top:14px;text-align:center}
-.steps3 .s{flex:1}.steps3 .s svg{width:56px;height:48px}.steps3 b{display:block;font:750 13.5px Inter,sans-serif;margin-top:4px}.steps3 small{display:block;font-size:12px;color:#5d5a50}
-.steps3 .ar{color:#a8935a;font-size:18px;margin-top:16px}
+.steps3 .s{flex:1}.steps3 .s svg{width:56px;height:48px}.steps3 b{display:block;font:750 15px Inter,sans-serif;margin-top:4px}.steps3 small{display:block;font-size:13.5px;color:#5d5a50}
+.steps3 .ar{color:#73653d;font-size:20px;margin-top:16px}
 .rows .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}.rows .r:first-child{border-top:0}
 .rows .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}.rows .ic svg{width:30px;height:28px}
-.rows .r span.t{flex:1}.rows .r b{display:block;font:750 14.5px/1.25 Inter,sans-serif}.rows .r small{display:block;font-size:12.5px;color:#5d5a50}
-.rows .chev,.xrow .chev{color:#7a6526;font:20px/1 Arial}
+.rows .r span.t{flex:1}.rows .r b{display:block;font:750 16px/1.25 Inter,sans-serif}.rows .r small{display:block;font-size:14px;color:#5d5a50}
+.rows .chev,.xrow .chev{color:#7a6526;font:22px/1 Arial}
 .qa{margin-top:12px}.qa .q{border-top:1px solid var(--rule);padding:11px 0}.qa .q:first-child{border-top:0;padding-top:2px}
-.qa .bubble{display:inline-block}.qa .lf{display:flex;gap:10px;margin-top:7px;font-size:13px;color:#3c4540}
-.qa .lf i{font:800 9.5px/1.9 Inter,sans-serif;letter-spacing:.5px;color:#7a6526;font-style:normal;white-space:nowrap}
+.qa .bubble{display:inline-block}.qa .lf{display:flex;gap:10px;margin-top:7px;font-size:14px;color:#3c4540}
+.qa .lf i{font:800 12.5px/1.9 Inter,sans-serif;letter-spacing:.5px;color:#7a6526;font-style:normal;white-space:nowrap}
 .cream{background:#f6ecc6}
 .update{background:#fffaf0;border:1px solid #eadcae;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
-.update .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.6px;color:#7a6526}.update h3{font:800 15px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
+.update .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.6px;color:#7a6526}.update h3{font:800 16px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
 .alertc{background:#fbede7;border:1px solid #f0cdbf}.alertc h2{color:#8a3a27}.alertc .link{border-top-color:#efcfc3;color:#8a3a27}.alertc .link b{color:#8a3a27}
 section.hero.artopen{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:0 12px;align-items:center;position:relative}.artopen>.eyebrow,.artopen>h1,.artopen .oa p{grid-column:1;padding-right:0}.artopen>.eyebrow{margin-bottom:4px}.artopen .oa{display:contents}.artopen .oa p{margin:0;align-self:start}.artopen .sd-art{position:static;transform:none;grid-column:2;grid-row:1 / span 3;width:112px;height:112px;margin:0 -6px 0 0;align-self:center;overflow:visible}.artopen>svg.spark{display:none}
-.twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.twin div{background:#f6ecc6;border-radius:12px;padding:10px 12px}.twin b{display:block;font:750 13.5px Inter,sans-serif}.twin small{font-size:12.5px;color:#5d5a50}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.twin div{background:#f6ecc6;border-radius:12px;padding:10px 12px}.twin b{display:block;font:750 15px Inter,sans-serif}.twin small{font-size:14px;color:#5d5a50}
 
-.qlab{font:800 10.5px Inter,sans-serif;letter-spacing:.5px;color:#7a6526;margin:12px 0 2px}
+.qlab{font:800 12.5px Inter,sans-serif;letter-spacing:.5px;color:#7a6526;margin:12px 0 2px}
 .qrows .qr{padding:10px 0;border-top:1px solid var(--rule)}.qrows .qr:first-child{border-top:0}
-.qrows b{display:block;font:750 14.5px/1.3 Inter,sans-serif}.qrows span{display:block;font-size:13.5px;color:#6b561c;margin-top:2px}
+.qrows b{display:block;font:750 16px/1.3 Inter,sans-serif}.qrows span{display:block;font-size:15px;color:#6b561c;margin-top:2px}
 .ftiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ftiles div{background:#f8f1da;border-radius:12px;padding:10px 12px}
-.ftiles b{display:block;font:750 14px Inter,sans-serif;margin-bottom:2px}.ftiles span{font-size:13px;color:#3c4540;line-height:1.35}
-.solo{display:flex;align-items:center;padding:4px 14px 18px;font-weight:700;font-size:14.5px;color:#6b561c}.solo span{flex:1}.solo b{font:20px/1 Arial}
+.ftiles b{display:block;font:750 16px Inter,sans-serif;margin-bottom:2px}.ftiles span{font-size:14px;color:#3c4540;line-height:1.35}
+.solo{display:flex;align-items:center;padding:4px 14px 18px;font-weight:700;font-size:16px;color:#6b561c}.solo span{flex:1}.solo b{font:22px/1 Arial}
 p.more{margin-top:10px}
-.card.peach{background:#fbeae0}.card.peach .eyebrow{color:#9a5a3c}.card.peach .link{border-top-color:#f0d3c2}
-p.dots{margin-top:10px;font:650 13.5px/1.5 Inter,sans-serif;color:#2b2a24}
-.cta{display:block;width:100%;margin:14px 0 3px;border:0;border-radius:24px;min-height:44px;background:#6b561c;color:#fff;font:750 15px Inter,sans-serif}
+.card.peach{background:#fbeae0}.card.peach .eyebrow{color:#935639}.card.peach .link{border-top-color:#f0d3c2}
+p.dots{margin-top:10px;font:650 15px/1.5 Inter,sans-serif;color:#2b2a24}
+.cta{display:block;width:100%;margin:14px 0 3px;border:0;border-radius:24px;min-height:44px;background:#6b561c;color:#fff;font:750 16px Inter,sans-serif}
 
 .card.gtk{background:#e2efe6}.card.gtk .eyebrow{color:#2f6a52}.card.gtk .spot svg path,.card.gtk .spot svg circle{stroke:#2f6a52}
-ul.elist{list-style:none;padding:0;margin:10px 0 2px}ul.elist li{position:relative;padding:5px 0 5px 18px;font-size:14.5px}
+ul.elist{list-style:none;padding:0;margin:10px 0 2px}ul.elist li{position:relative;padding:5px 0 5px 18px;font-size:16px}
 ul.elist li:before{content:'';position:absolute;left:3px;top:13px;width:6px;height:6px;border-radius:50%;background:#a8935a}
-p.safe{margin-top:10px;font-size:13.5px;color:#6b561c}
+p.safe{margin-top:10px;font-size:15px;color:#6b561c}
 
 .artopen{gap:0}.artopen .eyebrow{margin-bottom:6px}.artopen .oa{display:flex;align-items:center;gap:8px;margin-top:0}.artopen .oa p{flex:1}.artopen .sd-art{width:84px;height:84px;flex:none;margin:-22px -10px -22px 0}
-.say{background:#fffaf6;border-radius:12px;padding:10px 12px;margin:12px 0 0}.say .eyebrow{font:800 10px Inter,sans-serif;letter-spacing:.5px;color:#9a5a3c;margin-bottom:3px}.say p{font-size:14px;color:#2b2a24;font-style:italic}
+.say{background:#fffaf6;border-radius:12px;padding:10px 12px;margin:12px 0 0}.say .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.5px;color:#935639;margin-bottom:3px}.say p{font-size:16px;color:#2b2a24;font-style:italic}
 .card.peach.feature:has(.say){flex-wrap:wrap}.card.peach.feature .say{flex-basis:100%}
 .sched{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid #efe4c2}
-.sch-h,.sch-r{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;padding:5px 8px}.sch-h{background:#f8f1da;font:750 13px Inter,sans-serif}.sch-h b{text-align:center}
-.sch-r .tm{font:650 12.5px Inter,sans-serif;color:#7a6a3c}.sch-r .c{text-align:center;border-radius:8px;padding:5px 4px;font-size:12.5px;font-weight:600}
+.sch-h,.sch-r{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;padding:5px 8px}.sch-h{background:#f8f1da;font:750 14px Inter,sans-serif}.sch-h b{text-align:center}
+.sch-r .tm{font:650 14px Inter,sans-serif;color:#736439}.sch-r .c{text-align:center;border-radius:8px;padding:5px 4px;font-size:14px;font-weight:600}
 .c.o{background:#f1ece0}.c.p{background:#f6ebc4}.c.n{background:#e9ecf6}.c.f{background:#f8e1d6}.c.w{background:#e2efe6}
 .card.gtkw{background:#e2efe6}
-.explore{text-align:center;padding:6px 0 22px;font:700 14px Inter,sans-serif;color:#6b561c}
-.cnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-size:13.5px;color:#3c4540}.cnote svg{width:26px;height:24px;flex:none}
+.explore{text-align:center;padding:6px 0 22px;font:700 16px Inter,sans-serif;color:#6b561c}
+.cnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-size:15px;color:#3c4540}.cnote svg{width:26px;height:24px;flex:none}
 '''
 CSS2 = recolor(CSS + EXTRA).replace('font:14px/1.42 Inter,Arial,sans-serif','font:14px/1.42 Figtree,Inter,sans-serif')  # the app's body font
 
@@ -104,7 +104,7 @@ def bubbles(items): return ns['bubbles'](items)
 def rows(items):
     return '<div class="rows">' + ''.join(f'<div class="r"><span class="ic" style="background:{TINTS[i % 3]}">{ART[a]}</span><span class="t"><b>{t}</b><small>{s}</small></span><b class="chev">›</b></div>' for i, (a, t, s) in enumerate(items)) + '</div>'
 def tiles(items):
-    return '<div class="tiles">' + ''.join(f'<div class="t"><img src="img/{im}.jpg" alt=""><b>{t} ›</b><small>{s}</small></div>' for im, t, s in items) + '</div>'
+    return '<div class="tiles">' + ''.join(f'<div class="t"><img src="img/{im}.jpg" alt=""><b>{t}</b><small>{s}</small></div>' for im, t, s in items) + '</div>'
 def photo(im, labs, pos='50% 50%'):
     return f'<div class="photo"><img src="img/{im}.jpg" style="object-position:{pos}" alt="">' + ''.join(f'<span class="lab" style="left:{x}%;top:{y}%">{t}</span>' for t, x, y in labs) + '</div>'
 def qa(items):
@@ -132,12 +132,12 @@ P['find-care'] = (head(seg=0)
    f'<div class="oa"><p>Let’s figure out what might work for your family.</p>{FIND_ART}</div>'
    f'<svg class="spark" viewBox="0 0 30 30" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"><path d="M5 12 8 3M13 15l8-7m-3 16 9-2"/></svg></section>')  # Dec 17: every top card has a picture
  + card('Picture what his days could look like.', '', tiles([('card-center', 'Daycare center', 'Other babies, with teachers.'), ('card-home', 'Home daycare', 'A smaller group, in someone’s home.'),
-        ('card-nanny', 'Nanny', 'Care at home, one-on-one or shared.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure which fits? Take the quick quiz'))
+        ('card-nanny', 'Nanny', 'One-on-one or shared, at home.'), ('card-family', 'Family care', 'A face he already knows.')]) + link('Not sure? Take the quick quiz'))
  + card('Now think about your days, too.', 'Your hours, budget and backup options can narrow it down.',
         bubbles([('clock', 'Will it work with my hours?'), ('coin', 'Can we afford it?'), ('heart', 'What if he gets sick?')]) + link('Compare your options') + link('Ways to help pay for care'), 'heartchat')
- + feature('A LITTLE HEADS UP', 'Still deciding? Start looking anyway.', 'Infant spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
+ + feature('A LITTLE HEADS UP', 'Still deciding? Start looking anyway.', 'Spots can fill months ahead. Ask about waitlists and fees.', 'calendar', link('When to start looking'))
  + card('Starting to find some favorites?', 'After a few visits, it’s surprisingly hard to remember who said what.', link('Your shortlist'), 'chat')
- + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Just need an extra pair of hands?</b><small>Babysitters, night nannies and other help</small></span><b class="chev">›</b></div></section>'
+ + f'<section class="card xcard"><div class="xrow">{ART["heart"]}<span><b>Need an extra pair of hands?</b><small>Babysitters, night nannies and more</small></span><b class="chev">›</b></div></section>'
  + '<button class="complete">We’ve chosen care</button>' + nxt('once you’ve chosen care', 'His first day is coming.', 'A little practice before the big goodbye.'))
 # ---------- Stage 2 · Get ready ----------
 P['get-ready'] = (head(seg=1)
@@ -172,7 +172,27 @@ COMPARE = solo('Compare other kinds of care')
 # → Discovery (the parent's questions, ends in a link) → Heads up (peach) → Good to know (mint) → Practical essentials
 # (one list in a white card, ends in a link) → Action (outlined, only when there's something to save) → Next (dashed, last).
 def opening(k, h, p, img, pos='50% 50%'): return hero(k, h, p, img, pos)
-def elist(items): return '<ul class="elist">' + ''.join(f'<li>{t}</li>' for t in items) + '</ul>'
+_ICON_PATHS = {'clock':'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+'coin':'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-1-3.9-1.4-4.3.6-.4 2.3 4.6 1.3 4.3 3.7-.3 2-3.4 2-4.5.6M12 6.5V8M12 16v1.5"/>',
+'heart':'<path d="M12 19s-7-4.3-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 1.8C19 14.7 12 19 12 19z"/>',
+'calendar':'<rect x="4" y="6" width="16" height="14" rx="2.5"/><path d="M4 10.5h16M8.5 4v4M15.5 4v4"/>',
+'shield':'<path d="M12 3.5l7 2.6v5.4c0 4.3-3 7.2-7 8.9-4-1.7-7-4.6-7-8.9V6.1z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+'cpr':'<path d="M12 19s-7-4.3-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 1.8C19 14.7 12 19 12 19z"/><path d="M8 12.2h2l1-2 1.6 4 1-2H16"/>',
+'doc':'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/>',
+'card':'<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><circle cx="8.5" cy="11" r="1.8"/><path d="M6 15.5c.6-1.6 4.4-1.6 5 0M13.5 10H18M13.5 13h3"/>',
+'car':'<path d="M5 15l1.5-5a2 2 0 0 1 1.9-1.5h7.2a2 2 0 0 1 1.9 1.5L19 15"/><rect x="4" y="15" width="16" height="3.5" rx="1.5"/><circle cx="8" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/>',
+'people':'<circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.3"/><path d="M3.5 19c.6-3.3 3-5 5.5-5s4.9 1.7 5.5 5M14 14.6c2.6-.6 5.6.8 6.3 4.4"/>',
+'license':'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
+'plug':'<path d="M9 3.5v4M15 3.5v4M7 7.5h10v3a5 5 0 0 1-10 0z"/><path d="M12 15.5V20"/>',
+'crib':'<path d="M4 6v14M20 6v14M4 9h16M4 17h16M8 9v8M12 9v8M16 9v8"/>',
+'small':'<circle cx="8" cy="15" r="2.5"/><circle cx="15" cy="12" r="2"/><circle cx="12.5" cy="18" r="1.4"/><path d="M3.5 20.5h17"/>',
+'stairs':'<path d="M4 19h4v-4h4v-4h4V7h4"/>'}
+ICON24 = {k: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + v + '</svg>' for k, v in _ICON_PATHS.items()}
+# Dec 19 (Yarden): short lists are icon grids, not bullets (2 by 2 when every label is short, else one column).
+# The live data was converted with the same markup; icons are 24-grid line drawings in the guide's ink.
+def elist(items, icons=None):
+    two = len(items) == 4 and all(len(t) <= 22 for t in items)
+    return f'<div class="igrid{" two" if two else ""}">' + ''.join(f'<div class="ig"><span class="ic">{ICON24.get(k, "")}</span><span>{t}</span></div>' for t, k in zip(items, icons or [''] * len(items))) + '</div>'
 def headsup(h, p, art): return f'<section class="card peach feature"><div class="spot">{ART[art]}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>{h}</h2><p>{p}</p></div></section>'
 def gtk(h, p): return f'<section class="card gtk feature"><div class="spot">{ART["sun"]}</div><div class="copy"><div class="eyebrow">GOOD TO KNOW</div><h2>{h}</h2><p>{p}</p></div></section>'
 def action(t='Save to your shortlist'): return f'<button class="complete">{t}</button>'
@@ -222,8 +242,8 @@ P['nanny'] = (head()
         + para('Do they give him time to warm up, and notice his little cues?'))
  + card('Imagine you’re not in the room.', 'Ask what they’d actually do, not just about experience.', ask([('bottle', 'He keeps pushing his bottle away.'), ('moon', 'He won’t go down for his nap.'), ('heart', 'He’s been crying for a while.')])
         + SAFE('Listen for: on his back in an empty crib, and a calm break, never shaking.') + link('Interview questions &amp; good answers'))
- + card('Before you say yes…', 'Less exciting, but it makes for a happier relationship later.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement, pay &amp; taxes']) + link('Hiring &amp; paying a nanny'))
  + gtk('Then, try an ordinary morning together.', 'A paid trial can tell you things an interview can’t.')
+ + card('Before you say yes…', 'Less exciting, but it makes for a happier relationship later.', elist(['References &amp; background checks', 'Infant CPR', 'A written agreement, pay &amp; taxes']) + link('Hiring &amp; paying a nanny'))
  + headsup('Who’s on when they’re off?', 'Nannies get sick and take vacations, too. Have a backup plan.', 'calendar')
  + action() + nxt2('Love the idea, not the price tag?', 'One nanny and two little sidekicks.', 'Nannies usually cost the most. Sharing one can bring the cost down.')
  + EXPLORE)
@@ -231,7 +251,7 @@ P['nanny'] = (head()
 P['home-daycare'] = (head()
  + opening2('HOME DAYCARE', 'A little home away from home.', 'A smaller, mixed-age group with one familiar grown-up.', 'home')
  + card('First, find the good ones.', 'Good spots often fill by word of mouth. Start earlier than you think.', link('Check licensing &amp; inspections'), 'phone2')
- + card('See it through his eyes.', 'On the visit, picture his whole day.', photo('room-home', [('A crib for naps', 44, 6), ('Mixed ages', 3, 46), ('One grown-up', 62, 82)])
+ + card('See it through his eyes.', 'On the visit, picture his whole day.', photo('room-home2', [('A crib for naps', 56, 4), ('Mixed ages', 3, 86), ('One grown-up', 3, 4)])
         + para('How are babies kept safe around older kids, pets and stairs?'))
  + card('But it’s someone’s home…', 'It’s natural to wonder what his day would really look like.', ask([('people', 'Who else will be here?'), ('moon', 'Where will he nap?'), ('calendar', 'What happens if you’re sick?')]) + link('Questions &amp; what to listen for'))
  + headsup('Ask who fills in.', 'With one caregiver, a sick day can mean no care at all.', 'calendar')
@@ -255,10 +275,10 @@ P['family-care'] = (head()
 P['babysitter'] = (head()
  + opening2('BABYSITTER', 'Remember date night? It’s back.', 'Or dinner with friends, or time alone. Nice to have that again.', 'sitter')
  + card('Start with a quick chat.', 'Book a week or two ahead. Ask about babies, rates and infant CPR.', link('Where to find a sitter'), 'phone2')
- + card('Meet before you leave.', 'Let him warm up to them with you nearby.', photo('help-helper', [('Meet and play', 6, 70), ('You nearby', 60, 12)])
-        + para('Show them how he sleeps, eats and settles.'))
  + card('Imagine you’re out for the night.', 'Ask what they’d actually do.', ask([('heart', 'He’s been crying for a while.'), ('moon', 'He wakes up and won’t settle.'), ('therm', 'He feels warm.')])
         + SAFE('Listen for: a calm break, never shaking, and 911 first in an emergency.') + link('Babysitter questions &amp; good answers'))
+ + card('Meet before you leave.', 'Let him warm up to them with you nearby.', photo('sitter-meet', [('Meet and play', 3, 85), ('You nearby', 58, 3)])
+        + para('Show them how he sleeps, eats and settles.'))
  + card('Before you head out…', 'Give your sitter a little cheat sheet on all things Theo.', SAFE('Include safe sleep: on his back, in a bare crib, every time.') + link('Make his care card'), 'idcard')
  + f'<section class="card gtk feature"><div class="spot">{ART["heart"]}</div><div class="copy"><h2>And go enjoy yourself.</h2><p>Keep the first outing short. No need to check your phone all night.</p></div></section>'
  + action('Save this sitter to your shortlist')

@@ -28,36 +28,36 @@ EXTRA = '''
 .card.gtk{box-shadow:none}
 .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
-.card.hu{background:#fbeae0;border:1px solid #f3cdb9}.card.hu .eyebrow{color:#a0532f}.card.hu .spot svg path,.card.hu .spot svg circle,.card.hu .spot svg rect{stroke:#a0532f}
+.card.hu{background:#fbeae0;border:1px solid #f3cdb9}.card.hu .eyebrow{color:#9c512e}.card.hu .spot svg path,.card.hu .spot svg circle,.card.hu .spot svg rect{stroke:#a0532f}
 .card.act{background:#fdeceb;border:1px solid #f1c3bd}.card.act h2{color:#a23b2c}.card.act .eyebrow{color:#a23b2c}
-.agecard .eyebrow{font:800 10.5px Inter,sans-serif;letter-spacing:.6px;color:#8a4a2c;margin-bottom:4px}
-.agecard .photo img{aspect-ratio:16/10}.agecard .soon{margin-top:10px;font-size:13px;color:#6b5a50}.agecard .soon b{color:#8a4a2c}
+.agecard .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.6px;color:#8a4a2c;margin-bottom:4px}
+.agecard .photo img{aspect-ratio:16/10}.agecard .soon{margin-top:10px;font-size:14px;color:#6b5a50}.agecard .soon b{color:#8a4a2c}
 .dest{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:10px}.dest div{display:flex;gap:10px;align-items:center;padding:7px 0}
 .dest .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}.dest .ic svg{width:30px;height:28px}
-.dest b{display:block;font:750 14px/1.2 Inter,sans-serif}.dest small{display:block;font-size:12px;color:#6b5a50;line-height:1.3}
+.dest b{display:block;font:750 16px/1.2 Inter,sans-serif}.dest small{display:block;font-size:13.5px;color:#6b5a50;line-height:1.3}
 .drive{margin-top:12px;border-radius:14px;background:#fef2ea;padding:4px 12px}
 .drive .d{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f6d9c9}.drive .d:first-child{border-top:0}
 .drive .d .ic{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.drive .d .ic svg{width:24px;height:22px}
-.drive .d span.t{flex:1}.drive b{display:block;font:750 14px Inter,sans-serif}.drive small{font-size:12.5px;color:#6b5a50}.drive i{font:650 12.5px Inter,sans-serif;font-style:normal;color:#8a4a2c}
+.drive .d span.t{flex:1}.drive b{display:block;font:750 16px Inter,sans-serif}.drive small{font-size:14px;color:#6b5a50}.drive i{font:650 14px Inter,sans-serif;font-style:normal;color:#8a4a2c}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pair figure{margin:0}
-.pair .tag{display:block;text-align:center;font:800 10px Inter,sans-serif;letter-spacing:.5px;border-radius:8px;padding:4px 0;margin-bottom:6px}
-.pair .no .tag{background:#fdeceb;color:#a23b2c}.pair .ok .tag{background:#e2efe6;color:#2f6a52}.pair .mid .tag{background:#f6ebe4;color:#8f6a55}
+.pair .tag{display:block;text-align:center;font:800 12.5px Inter,sans-serif;letter-spacing:.5px;border-radius:8px;padding:4px 0;margin-bottom:6px}
+.pair .no .tag{background:#fdeceb;color:#a23b2c}.pair .ok .tag{background:#e2efe6;color:#2f6a52}.pair .mid .tag{background:#f6ebe4;color:#7f5e4b}
 .pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
-.pair b{display:block;font:750 14px Inter,sans-serif;margin-top:7px}.pair small{display:block;font-size:12.5px;color:#5d5a50;line-height:1.35}
+.pair b{display:block;font:750 16px Inter,sans-serif;margin-top:7px}.pair small{display:block;font-size:14px;color:#5d5a50;line-height:1.35}
 .clock{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.clock div{border-radius:12px;padding:12px}
-.clock div:first-child{background:#fde3d3}.clock div:last-child{background:#e9ecf6}.clock b{display:block;font:800 26px 'Inter Display',Inter,sans-serif}.clock small{font-size:12.5px;color:#4b4540}
+.clock div:first-child{background:#fde3d3}.clock div:last-child{background:#e9ecf6}.clock b{display:block;font:800 28px 'Inter Display',Inter,sans-serif}.clock small{font-size:14px;color:#4b4540}
 .when{margin-top:10px}.when .w{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}.when .w:first-child{border-top:0}
-.when .t{flex:1}.when b{display:block;font:750 14.5px Inter,sans-serif}.when small{display:block;font-size:12.5px;color:#5d5a50}.when i{font:700 12.5px Inter,sans-serif;font-style:normal;color:#8a4a2c;white-space:nowrap}
+.when .t{flex:1}.when b{display:block;font:750 16px Inter,sans-serif}.when small{display:block;font-size:14px;color:#5d5a50}.when i{font:700 14px Inter,sans-serif;font-style:normal;color:#8a4a2c;white-space:nowrap}
 
 .dgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.dgrid div{text-align:center}
 .dgrid .tile{height:64px;border-radius:14px;display:grid;place-items:center}.dgrid .tile svg{width:46px;height:40px}
-.dgrid b{display:block;font:700 13px/1.2 Inter,sans-serif;margin-top:6px}
+.dgrid b{display:block;font:700 14px/1.2 Inter,sans-serif;margin-top:6px}
 .scene{position:relative;margin-top:12px;border-radius:14px;background:#fff8f3;height:178px;overflow:hidden}.scene svg.big{position:absolute;inset:0;width:100%;height:100%}
-.scene .lab{position:absolute;background:#fffaf6;border:1px solid #f0c8b2;border-radius:20px;padding:3px 9px;font:750 11.5px Inter,sans-serif;color:#5c3f30;box-shadow:0 2px 6px #0001;white-space:nowrap}
+.scene .lab{position:absolute;background:#fffaf6;border:1px solid #f0c8b2;border-radius:20px;padding:3px 9px;font:750 13px Inter,sans-serif;color:#5c3f30;box-shadow:0 2px 6px #0001;white-space:nowrap}
 .kits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.kits div{background:#fef2ea;border-radius:14px;padding:12px}
 .kits .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:6px}.kits .ic svg{width:28px;height:26px}
-.kits b{display:block;font:750 14.5px Inter,sans-serif}.kits small{display:block;font-size:12.5px;color:#5d5a50;line-height:1.4;margin-top:2px}
-.drive .d i.k{display:block;font:700 11.5px Inter,sans-serif;color:#8a4a2c;margin-bottom:1px}
+.kits b{display:block;font:750 16px Inter,sans-serif}.kits small{display:block;font-size:14px;color:#5d5a50;line-height:1.4;margin-top:2px}
+.drive .d i.k{display:block;font:700 13px Inter,sans-serif;color:#8a4a2c;margin-bottom:1px}
 '''
 CSSO = orec(CSS2 + EXTRA)
 INK = '#8a4a2c'
@@ -113,8 +113,8 @@ EXPLORE = '<div class="explore">Explore other outings ›</div>'
 DT = ['#fef2ea'] * 6   # one tint, like Childcare
 def dgrid(items): return '<div class="dgrid">' + ''.join(f'<div><span class="tile" style="display:grid;background:{DT[i]}">{ART[a]}</span><b>{t}</b></div>' for i, (a, t) in enumerate(items)) + '</div>'
 def kits(items): return '<div class="kits">' + ''.join(f'<div><span class="ic">{ART[a]}</span><b>{t}</b><small>{d}</small></div>' for a, t, d in items) + '</div>'
-def path(items):  # a little timeline: kicker time, title, line
-    return '<div class="drive">' + ''.join(f'<div class="d"><span class="ic">{ART[a]}</span><span class="t"><i class="k">{k}</i><b>{t}</b><small>{d}</small></span></div>' for a, k, t, d in items) + '</div>'
+def path(items):  # a little timeline: kicker time, title, line. Dec 20 (Yarden): a connecting line, not icons, "so it feels like a timeline"
+    return '<ol class="oa-when">' + ''.join(f'<li><i class="k">{k}</i><b>{t}</b><small>{d}</small></li>' for a, k, t, d in items) + '</ol>'
 def scene(inner, labs): return '<div class="scene">' + inner + ''.join(f'<span class="lab" style="left:{x}%;top:{y}%">{t}</span>' for t, x, y in labs) + '</div>'
 CAFE = ('<svg class="big" viewBox="0 0 340 178" fill="none" stroke="#8a4a2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
         '<circle cx="250" cy="70" r="60" fill="#fde3d3" stroke="none" opacity=".7"/><circle cx="90" cy="120" r="44" fill="#fbe6da" stroke="none"/>'
@@ -139,7 +139,8 @@ P['main'] = (head()
  + opening(ag((0, 2, 'FIRST OUTINGS'), (2, 6, 'GETTING OUT MORE'), (6, 99, 'ON THE GO')), 'Ready to get out of the house?', 'Even a quick coffee can feel like a little expedition at first.', 'main')
  + card('Where are we headed?', '', dgrid([('cupx', 'Around town'), ('car', 'Road trips'), ('plane', 'Flying'), ('crib', 'Staying away'), ('passport', 'Going abroad'), ('waves', 'Pool or beach')]))
  + card('It’s the little logistics, isn’t it?', 'Get them ready once, then use them again and again.', rows([('kit', 'His everyday diaper bag', 'The bag that’s always ready'), ('bottle', 'Feeding away from home', 'Nursing, pumping and bottles'), ('checklist', 'Trip packing list', 'For a little longer away')]))
- + card('And before you head out…', '', rows([('cart', 'Your gear', ag((0, 4, 'Car seat, stroller and carrier'), (4, 6, 'Ready to face out? Check your carrier'), (6, 9, 'Car seat, stroller and carrier'), (9, 12, 'Head near the top? Check his car seat'), (12, 99, 'Still rear-facing after his birthday'))), ('sun', 'Hot and cold days', 'What to wear and bring')]))
+ + card('And before you head out…', '', ptiles([  # Dec 20 (Yarden: vary the main page's formats): two photo tiles
+   # was rows([('cart', 'Your gear', ag((0, 4, 'Car seat, stroller and carrier'), (4, 6, 'Ready to face out? Check your carrier'), (6, 9, 'Car seat, stroller and carrier'), (9, 12, 'Head near the top? Check his car seat'), (12, 99, 'Still rear-facing after his birthday'))), ('sun', 'Hot and cold days', 'What to wear and bring')]))
  + mint('A little outing counts.', 'Try a short walk or coffee after a feed. You can always head back.', label='GOOD TO KNOW'))
 
 P['town'] = (head()
@@ -217,7 +218,7 @@ P['away'] = (head()
  + EXPLORE)
 
 P['abroad'] = (head()
- + opening('GOING ABROAD', 'Passports aren’t just for grown-ups.', 'A few extra things to sort. Start early, then enjoy the planning.', 'abroad')
+ + opening('GOING ABROAD', '{S} needs a passport, too.', 'A few extra things to sort. Start early, then enjoy the planning.', 'abroad')
  + card('Passport to plane.', 'A little countdown to take the pressure off.', path([('passport', 'As soon as you can', 'Passport &amp; entry rules', 'And consent papers, if one parent travels.'),
         ('therm', '4–6 weeks before', 'Travel health visit', 'Vaccines and advice for the trip.'), ('kit', 'Before you go', 'The last little logistics', 'Emergency number, a clinic, insurance.'),
         ('plane', 'Departure day', 'You’re on your way', 'Documents and feeding supplies close by.')]))
@@ -240,7 +241,7 @@ P['water'] = (head()
 
 WSEG = ('Hot days', 'Cold days')
 P['hot'] = (head(0, WSEG)
- + opening('HOT AND COLD DAYS', 'Hot days call for a little care.', 'Shade, fewer layers and cooler hours make all the difference.', 'hot')
+ + opening('HOT AND COLD DAYS', 'Hot days call for a little care.', 'Shade, fewer layers and cooler hours really help.', 'hot')
  + card('First, find the cooler part of the day.', 'Early or late is easier. On very hot days, keep it short or stay in.', '', 'clock')
  + card('A little shade makes a big difference.', 'Keep air moving around him.', pair([('no', 'SKIP THIS', 'shade-before', 'Blanket over stroller', 'Heat builds up underneath.'), ('ok', 'TRY THIS', 'shade-after', 'Canopy, in the shade', 'Air can still move.')]))
  + card('And sunscreen?', ag((0, 6, 'Under 6 months, shade first. If needed, a little on small spots.'), (6, 99, 'From 6 months, SPF 30+. Again every 2 hours and after a swim.')), link('Sun protection by age'), 'sun')

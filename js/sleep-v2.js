@@ -103,9 +103,9 @@
       vis('A gentler landing', 'About 15 minutes', photos([['../sleep_new/nb-close-b.jpg', 'Walk with {o}', 'About 5 minutes'], ['../sleep_new/sl-close.jpg', 'Sit together', '5–8 minutes more'], ['../sleep_new/sl-bottom.jpg', 'Lay {o} down', 'Gently, on {p} back']]))
       + note('Why it works', 'Walking calms {o}, and a few more minutes in your arms lets {o} settle into deeper sleep before the move.')
       + note('Getting sleepy holding {o}?', 'Put {o} in {p} crib, on {p} back. Never sleep with {o} on a sofa or armchair.', 'crib', 'is-safe') + foot('Some nights it still won’t work. That’s okay.')),
-    // Dec 12 (Three naps "Two hours and counting?"). Mayo Clinic: let babies nap as long as they want unless they have trouble
+    // Dec 12 (Three naps "Still awake after two hours?"). Mayo Clinic: let babies nap as long as they want unless they have trouble
     // falling asleep at night. The ~2½ hours awake before bed matches the Three naps catnap card (CHOC wake windows).
-    'd:napwake': () => page('Naps', 'Two hours and counting?', 'A long nap is fine. It’s okay to wake {o} if long naps make bedtime hard.',
+    'd:napwake': () => page('Naps', 'Still awake after two hours?', 'A long nap is fine. It’s okay to wake {o} if long naps make bedtime hard.',
       rows('Should you wake {o}?', [['moon', 'Bedtime going smoothly?', 'Let {o} sleep. There’s no need to wake {o}.'], ['clock', 'Bedtime getting harder?', 'Wake {o} gently from the last nap of the day.']])
       + note('Leave time before bed.', 'Around 2½ hours awake before bedtime gives {o} a chance to get sleepy again.', 'clock') + foot('Every baby moves at {p} own pace.')),
     'd:props': () => page('Night sleep', 'Only falls asleep on you?', 'That’s common now. Let {o} drift off on you, then move {o} to {p} crib.',
@@ -145,7 +145,7 @@
       vis('A fair try, then a break', '', photos([['nap.jpg', 'Try 20–30 min', 'In a dark, calm room'], ['sleepy.jpg', 'Take a break', 'Up for a cuddle'], ['back.jpg', 'Try again', 'Or wait for the next nap']]))
       + `<h2 class="hub-h2">${F('Then check the timing')}</h2>` + two(['sun', 'hero-1.jpg', 'Not tired yet', 'Happy and chatty', '', 'Try a little later', ''], ['lav', OT(), 'Overtired', 'Eye rubs, arching', '', 'Start earlier', ''])
       + note('A nap on the go counts.', 'If {s} falls asleep in a car seat or swing, move {o} to a flat, safe space.', 'crib', 'is-safe') + foot('Every baby moves at {p} own pace.')),
-    'd:naphelp:skip': () => page('Naps', 'What if a nap doesn’t happen?', 'It happens, and that’s okay. An earlier bedtime keeps {o} from getting overtired.',
+    'd:naphelp:skip': () => page('Naps', 'What if a nap just doesn’t happen?', 'It happens, and that’s okay. An earlier bedtime keeps {o} from getting overtired.',
       vis('Two possible evenings', '', two(['lav', 'nap.jpg', 'Usually better', 'Earlier bedtime', 'Helps {o} catch up, often a calmer night'], ['sun', OT(), 'Often harder', 'Usual bedtime', 'Often overtired by then']))
       + rows('What to do', [['', 'Move bedtime earlier', 'About 30 minutes earlier than usual.'], ['', 'Keep the usual routine', 'The same steps, just a bit earlier.'], ['', 'Watch for sleepy cues', '{S} may be ready sooner than usual.']], true)
       + foot('Every baby moves at {p} own pace.')),

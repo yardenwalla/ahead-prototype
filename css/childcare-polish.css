@@ -1,0 +1,61 @@
+/* Ahead · Childcare design polish (Dec 19, Yarden: "make it look like a very polished consumer app").
+   Loaded after childcare-cohesive.css and childcare-subs.css. Keeps every card, drawing and bubble;
+   only alignment, rhythm and finish change. Rules live in the design skill's brand-system.md. */
+
+/* 1. Question bubbles keep their staggered, conversational layout (Yarden, Dec 20: "it looks better that way") */
+#main .ccs .ccs-qa .q{gap:10px}
+#main .ccs .ccs-qa{gap:12px}
+#main .ccs .ccs-qa p{margin:5px 0 0 14px;font-size:14px;line-height:1.4;color:#57524a}
+
+/* small icons carry no sparkle marks: one decoration per card */
+
+#main .ccx .rows .ic svg path[d^="M80 9"],
+#main .ccx .cnote svg path[d^="M80 9"],
+#main .ccx .xrow svg path[d^="M80 9"],
+#main .ccx .ig svg path[d^="M80 9"]{display:none}
+
+/* 2. Story cards with a drawing: the title keeps the full width; the drawing sits centered beside the lead */
+#main .ccx .card:has(>.corner){display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:0 14px}
+#main .ccx .card:has(>.corner)>*{grid-column:1/-1}
+#main .ccx .card:has(>.corner)>h2{grid-column:1/-1;grid-row:1}
+#main .ccx .card:has(>.corner)>.corner+p{grid-column:1;grid-row:2;align-self:start}
+#main .ccx .card:has(>.corner)>.corner{grid-column:2;grid-row:2;align-self:center;float:none;width:64px;height:54px;margin:0!important}
+#main .ccs .ccs-two{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:0 14px;align-items:center}
+#main .ccs .ccs-two>div:first-child{display:contents}
+#main .ccs .ccs-two h2{grid-column:1/-1;grid-row:1}
+#main .ccs .ccs-two p{grid-column:1;grid-row:2;align-self:start}
+#main .ccs .ccs-two>.ccs-corner{grid-column:2;grid-row:2}
+#main .ccs .ccs-corner,#main .ccs .ccs-corner svg{width:64px;height:54px}
+
+/* 3. Safety lines: one quiet strip with a shield, never loose colored text */
+#main .ccx p.safe{position:relative;margin-top:12px;background:#fbf5e1;border-radius:12px;padding:10px 12px 10px 40px;font-size:14px;line-height:1.4;color:#3c4540}
+#main .ccx p.safe:before{content:'';position:absolute;left:12px;top:11px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b561c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l7 2.6v5.4c0 4.3-3 7.2-7 8.9-4-1.7-7-4.6-7-8.9V6.1z'/%3E%3Cpath d='M9 12l2.2 2.2L15.5 10'/%3E%3C/svg%3E") center/18px no-repeat}
+
+/* 4. Option tiles: each one a real, tappable tile of equal height */
+#main .ccx .tiles{gap:10px;align-items:stretch}
+#main .ccx .tiles .t,#main .ccx .tiles button.t{align-self:stretch;display:flex;flex-direction:column;text-align:left;background:#fbf6e8;border:0;border-radius:16px;padding:6px 6px 12px;cursor:pointer;font:inherit;color:inherit}
+#main .ccx .tiles .t img{border-radius:12px}
+#main .ccx .tiles .t b{margin:8px 6px 0}
+#main .ccx .tiles .t small{margin:2px 6px 0;line-height:1.35}
+
+/* 5. Three steps: columns share the full width so labels don't wrap; arrows sit between them */
+#main .ccx .steps3 .ar{flex:0 0 0;width:0;display:flex;justify-content:center;overflow:visible}
+#main .ccx .steps3 .s{padding:0 2px}
+#main .ccx .steps3 small{white-space:nowrap}
+
+/* 6. Rows and notes: every small icon sits in the same 40px circle, centered on its text */
+#main .ccx .xrow{padding:10px 0}
+#main .ccx .xrow svg{width:40px;height:40px;padding:5px;border-radius:50%;background:#f6ebc4;box-sizing:border-box}
+#main .ccx .cnote{align-items:center;gap:12px}
+#main .ccx .cnote svg{width:40px;height:40px;padding:5px;border-radius:50%;background:#fbebdf;box-sizing:border-box}
+
+/* 7. The example update looks like a real update from a caregiver */
+#main .ccx .update{background:#fff;border:1px solid #efe4c2;box-shadow:0 6px 16px #4a3a0c12}
+
+/* 8. A row that follows tiles gets its own divider, like a link would */
+#main .ccs .ccs-tiles + .rows{margin-top:12px;border-top:1px solid var(--rule)}
+
+
+/* 9. Day one subpage: the care-card card in cream, like on Get ready (Yarden kept this; she preferred the icon steps and the original Find care order) */
+#main .ccx .ccs-plain.cream{background:#f6ecc6}
+#main .ccx .ccs-plain.cream .link{border-color:#e8d9a6}

@@ -3,12 +3,12 @@
 #main.is-onboarding { padding-bottom: 30px }
 #main .aw { padding-top: 0 }
 #main .aw h1 span { display: block }
-#main.is-onboarding .eyebrow { font-size: 10px; letter-spacing: .1em; font-weight: 700; color: var(--muted) }
-#main.is-onboarding h1 { font: 800 30px/1.16 var(--display-font); letter-spacing: -.5px; color: var(--ink); margin-top: 8px; text-wrap: balance }
+#main.is-onboarding .eyebrow { font-size: 12.5px; letter-spacing: .1em; font-weight: 700; color: var(--muted) }
+#main.is-onboarding h1 { font: 800 32px/1.16 var(--display-font); letter-spacing: -.5px; color: var(--ink); margin-top: 8px; text-wrap: balance }
 #main .aw-intro { display: flex; justify-content: space-between; align-items: center; height: 78px }
 #main .aw-baby { width: 76px; align-self: end }
 #main .aw-baby svg { width: 76px; height: 85px }
-#main .aw-lead { margin-top: 12px; font-size: 15px; line-height: 1.55; color: var(--muted) }
+#main .aw-lead { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--muted) }
 #main .aw-spectrum { display: flex; gap: 4px; margin: 20px 0 4px }
 #main .aw-spectrum span { height: 4px; flex: 1; border-radius: 10px; background: #b4a5dc }
 #main .aw-spectrum span:nth-child(2) { background: #d5a4b8 }
@@ -23,27 +23,27 @@
 #main .aw-point:nth-child(2) .aw-point-icon { background: #efedff; color: #625084 }
 #main .aw-point:nth-child(3) .aw-point-icon { background: #ecf6fa; color: #2a6078 }
 #main .aw-point svg { width: 19px; height: 19px; margin: 0; color: inherit }
-#main .aw-point h3 { font: 700 15px/1.4 var(--ui-font); color: var(--ink) }
-#main .aw-point p { font-size: 13px; line-height: 1.5; margin-top: 4px; color: var(--muted) }
+#main .aw-point h3 { font: 700 16px/1.4 var(--ui-font); color: var(--ink) }
+#main .aw-point p { font-size: 14px; line-height: 1.5; margin-top: 4px; color: var(--muted) }
 #main .aw-start { width: 100%; margin-top: 24px }
 #main.is-onboarding .primary { min-height: 50px; font-weight: 650 }
 #main.is-onboarding .back { margin-bottom: 16px }
 #main .aw-steps { display: flex; align-items: center; gap: 10px; margin-bottom: 22px }
-#main .aw-steps span { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px }
+#main .aw-steps span { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13.5px }
 #main .aw-steps b { font-weight: 500 }
 #main .aw-steps i { flex: 1; height: 1px; background: var(--line) }
 #main .aw-steps .current { color: #625084; font-weight: 800 }
 #main .aw-steps .current b { font-weight: 700 }
 #main .aw-steps .complete { color: #356651 }
 #main .aw-setup-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 19px 20px; border-radius: 22px; background: #f1eee8 }
-#main .aw-setup-heading h1 { font-size: 27px }
+#main .aw-setup-heading h1 { font-size: 28px }
 #main .aw-setup-art { flex: none; width: 65px }
 #main .aw-setup-art svg { width: 65px; height: 76px }
 #main.is-onboarding:has(#feed) .aw-setup-heading { background: #fceef3 }
 #main.is-onboarding:has(#feed) .aw-setup-art { display: grid; place-items: center; width: 55px; height: 55px; border-radius: 50%; background: #fffafc; color: #884866 }
 #main.is-onboarding:has(#feed) .aw-setup-art svg { width: 48px; height: 48px }
-#main.is-onboarding .form label { margin-top: 18px; font-size: 13px; font-weight: 650; color: var(--ink) }
-#main.is-onboarding .form input:not([type=checkbox]), #main.is-onboarding .form select { border: 1px solid var(--line); border-radius: 14px; background: var(--white, #fffefb); padding: 12px 14px; min-height: 48px; font-size: 15px }
+#main.is-onboarding .form label { margin-top: 18px; font-size: 14px; font-weight: 650; color: var(--ink) }
+#main.is-onboarding .form input:not([type=checkbox]), #main.is-onboarding .form select { border: 1px solid var(--line); border-radius: 14px; background: var(--white, #fffefb); padding: 12px 14px; min-height: 48px; font-size: 16px }
 #main.is-onboarding .form .checkbox { font-weight: 500; margin-top: 20px; padding: 13px 14px; border-radius: 14px; background: #eef8f1 }
 #main.is-onboarding .form input[type=checkbox] { flex: none; min-height: 18px; accent-color: #625084 }
 #main.is-onboarding .form .primary { margin-top: 24px }
@@ -88,8 +88,8 @@
 #main .ob-welcome .aw-lead { margin-top: 12px }
 #main .ob-collage { position: relative; height: 262px; margin: 18px -20px 4px; background: radial-gradient(ellipse 62% 56% at 50% 56%, #f3ebfb 0%, #fbeff0 52%, rgba(251,239,240,0) 78%) }
 #main .ob-mini { position: absolute; top: 34px; width: 112px; padding: 12px 12px 14px; border-radius: 18px; background: #fffdfb; box-shadow: 0 8px 22px rgba(43,40,64,.10), 0 0 0 1px rgba(43,40,64,.04) }
-#main .ob-mini b { display: block; font: 700 14px/1.2 var(--ui-font); color: var(--ink) }
-#main .ob-mini small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.3; color: var(--muted) }
+#main .ob-mini b { display: block; font: 700 16px/1.2 var(--ui-font); color: var(--ink) }
+#main .ob-mini small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.3; color: var(--muted) }
 #main .ob-mini-tl { left: calc(50% - 158px); transform: rotate(-7deg); height: 178px }
 #main .ob-mini-guides { right: calc(50% - 158px); left: auto; transform: rotate(7deg); height: 178px }
 #main .ob-mini-home { left: 50%; top: 10px; width: 150px; margin-left: -75px; z-index: 2; padding: 14px 13px 14px; box-shadow: 0 14px 30px rgba(43,40,64,.14), 0 0 0 1px rgba(43,40,64,.04) }
@@ -109,7 +109,7 @@
 #main .ob-tl span { height: 6px; border-radius: 4px; background: #ece6e0 }
 #main .ob-tl span:nth-of-type(2) { width: 70% }
 #main .ob-welcome .aw-start { margin-top: 18px }
-#main .ob-time { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted) }
+#main .ob-time { margin-top: 10px; text-align: center; font-size: 14px; color: var(--muted) }
 
 /* Setup: back arrow + progress on one row */
 #main .ob-top { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; margin: -4px 0 0 }
@@ -119,10 +119,10 @@
 #main .ob-top .ob-back::before { content: ""; width: 10px; height: 10px; border-left: 2.2px solid currentColor; border-bottom: 2.2px solid currentColor; transform: translateX(2px) rotate(45deg); border-radius: 1px }
 #main .ob-top .ob-back:has(svg)::before { display: none }
 #main .ob-progress { display: grid; grid-template-columns: auto 92px auto; align-items: end; column-gap: 12px }
-#main .ob-step { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted) }
+#main .ob-step { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; color: var(--muted) }
 #main .ob-step b { font-weight: 500 }
 #main .ob-step.on b, #main .ob-step.done b { color: var(--ink); font-weight: 700 }
-#main .ob-step i { width: 14px; height: 14px; border-radius: 50%; border: 1.6px solid #c9c2d6; background: #fffdfb; font-style: normal; font-size: 8px; line-height: 11px; text-align: center; color: #fff }
+#main .ob-step i { width: 14px; height: 14px; border-radius: 50%; border: 1.6px solid #c9c2d6; background: #fffdfb; font-style: normal; font-size: 13px; line-height: 11px; text-align: center; color: #fff }
 #main .ob-step.on i { border: 0; background: #2f2a52; box-shadow: inset 0 0 0 3.5px #2f2a52, inset 0 0 0 5px #fff }
 #main .ob-step.done i { border: 0; background: #2f2a52; line-height: 14px; font-weight: 800 }
 #main .ob-line { height: 2px; margin-bottom: 6px; border-radius: 2px; background: linear-gradient(90deg, #2f2a52 50%, #e2dde8 50%) }
@@ -134,29 +134,29 @@
 #main .ob-hero img { display: block; width: 100%; height: 100%; object-fit: cover }
 #main .ob-hero-baby img { object-position: 30% 50% }
 #main .ob-hero-milk img { object-position: 30% 50% }
-#main.is-onboarding h1.ob-q { font-size: 30px !important; margin-top: 8px !important }
+#main.is-onboarding h1.ob-q { font-size: 32px !important; margin-top: 8px !important }
 
 /* Setup fields */
 #main .ob-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-top: 8px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--white, #fffefb) }
-#main .ob-seg button { min-height: 40px; padding: 0 6px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: 500 14.5px/1 var(--ui-font); cursor: pointer }
+#main .ob-seg button { min-height: 40px; padding: 0 6px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: 500 16px/1 var(--ui-font); cursor: pointer }
 #main .ob-seg button[aria-checked="true"] { background: #f0ebfa; color: #3f2f6e; font-weight: 700 }
 #main .ob-early { display: flex; flex-direction: column; gap: 3px }
 #main .ob-early b { font-weight: 650; color: var(--ink) }
-#main .ob-early small { font-size: 12.5px; line-height: 1.4; color: var(--muted); font-weight: 400 }
+#main .ob-early small { font-size: 14px; line-height: 1.4; color: var(--muted); font-weight: 400 }
 #main.is-onboarding .form .checkbox:has(.ob-early) { align-items: flex-start }
 #main.is-onboarding .form .checkbox:has(.ob-early) input { margin-top: 2px }
-#main .ob-sub { margin: 8px 0 4px; font-size: 15px; line-height: 1.5; color: var(--muted) }
+#main .ob-sub { margin: 8px 0 4px; font-size: 16px; line-height: 1.5; color: var(--muted) }
 #main .ob-milk { display: flex; flex-direction: column; gap: 10px; margin-top: 16px }
 #main .ob-milk button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 16px 10px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--white, #fffefb); text-align: left; cursor: pointer; color: var(--ink) }
 #main .ob-milk button[aria-checked="true"] { border: 1.6px solid #6b5aa8; background: #f8f5ff; padding: 9.4px 15.4px 9.4px 11.4px }
 #main .ob-milk-ic { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center }
 #main .ob-milk-ic svg { width: 22px; height: 22px }
-#main .ob-ic-drop { background: #f3ecfb; color: #7c5fb4 }
-#main .ob-ic-bottle { background: #eaf1fb; color: #4c6b99 }
-#main .ob-ic-both { background: #e8f5ef; color: #3f7a5f }
+#main .ob-ic-drop { background: #f3ecfb; color: #7355af }
+#main .ob-ic-bottle { background: #eaf1fb; color: #4a6996 }
+#main .ob-ic-both { background: #e8f5ef; color: #3a7057 }
 #main .ob-milk-t { flex: 1; display: flex; flex-direction: column; gap: 2px }
-#main .ob-milk-t b { font: 650 16px/1.25 var(--ui-font) }
-#main .ob-milk-t small { font-size: 12.5px; color: var(--muted) }
+#main .ob-milk-t b { font: 650 17px/1.25 var(--ui-font) }
+#main .ob-milk-t small { font-size: 14px; color: var(--muted) }
 #main .ob-milk i { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.6px solid #c9c2d6 }
 #main .ob-milk button[aria-checked="true"] i { border: 0; background: #6b5aa8; box-shadow: inset 0 0 0 4.5px #6b5aa8, inset 0 0 0 6px #fff }
 #main .ob-need .ob-milk button { border-color: #d9a3a3 }
@@ -165,7 +165,7 @@
 @media (max-width: 360px) {
   #main .ob-mini-tl { left: calc(50% - 150px) } #main .ob-mini-guides { right: calc(50% - 150px) }
   #main .ob-mini { width: 100px } #main .ob-mini-home { width: 138px; margin-left: -69px }
-  #main .ob-welcome h1 { font-size: 29px !important }
+  #main .ob-welcome h1 { font-size: 32px !important }
 }
 /* Collage: side cards peek out further so their titles read; text left-aligned like the real cards */
 #main .ob-mini { text-align: left }
@@ -173,12 +173,12 @@
 #main .ob-mini-tl { left: calc(50% - 178px) } #main .ob-mini-guides { right: calc(50% - 178px) }
 #main .ob-mini-home { width: 144px; margin-left: -72px }
 #main .ob-mini-guides { padding-left: 34px } #main .ob-mini-tl { padding-right: 30px }
-#main .ob-how button { font-size: 13.5px; white-space: nowrap; padding: 0 2px }
+#main .ob-how button { font-size: 15px; white-space: nowrap; padding: 0 2px }
 @media (max-width: 360px) {
   #main .ob-mini-tl, #main .ob-mini-guides { width: 112px }
   #main .ob-mini-tl { left: calc(50% - 158px) } #main .ob-mini-guides { right: calc(50% - 158px) }
   #main .ob-mini-home { width: 132px; margin-left: -66px }
-  #main .ob-how button { font-size: 12.5px }
+  #main .ob-how button { font-size: 14px }
 }
 #main .ob-mini b, #main .ob-mini small { text-align: left !important }
 
@@ -186,13 +186,13 @@
 body.ob-steps #shell > header.top { display: none !important }
 body.ob-steps #main.is-onboarding { padding-top: 10px !important }
 #main .ob-hero { height: 136px; margin-top: 4px }
-#main.is-onboarding h1.ob-q { font-size: 27px !important; line-height: 1.12 !important; margin: 6px 0 2px !important }
+#main.is-onboarding h1.ob-q { font-size: 28px !important; line-height: 1.12 !important; margin: 6px 0 2px !important }
 #main.is-onboarding #setupForm label:not(.checkbox) { margin-top: 12px !important }
 #main.is-onboarding #setupForm input:not([type=checkbox]) { min-height: 48px !important; height: 48px }
 #main .ob-seg { margin-top: 6px } #main .ob-seg button { min-height: 38px }
 #main.is-onboarding #setupForm .checkbox { margin-top: 14px !important; padding-top: 12px !important; padding-bottom: 12px !important }
 #main.is-onboarding #setupForm button.primary { margin-top: 16px !important }
-#main .ob-sub { margin: 4px 0 2px; font-size: 14.5px }
+#main .ob-sub { margin: 4px 0 2px; font-size: 16px }
 #main .ob-milk { gap: 8px; margin-top: 12px }
 #main .ob-milk button { min-height: 56px; padding-top: 7px; padding-bottom: 7px }
 #main .ob-milk button[aria-checked="true"] { padding-top: 6.4px; padding-bottom: 6.4px }
@@ -210,16 +210,16 @@ body.ob-steps #main.is-onboarding { padding-top: 10px !important }
   #main .ob-mini-home { width: 140px; margin-left: -70px } #main .ob-mini-month { height: 108px }
   #main .ob-mini-tl, #main .ob-mini-guides { width: 116px; height: 180px }
   #main .ob-mini-tl { left: calc(50% - 160px) } #main .ob-mini-guides { right: calc(50% - 160px) }
-  #main .ob-welcome h1 { font-size: 30px !important }
+  #main .ob-welcome h1 { font-size: 32px !important }
 }
 body.ob-steps #main.is-onboarding { padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important }
-#main .ob-help { margin: 6px 0 0; font-size: 13px; color: var(--muted) }
+#main .ob-help { margin: 6px 0 0; font-size: 14px; color: var(--muted) }
 #main .ob-how { grid-auto-flow: row; grid-template-columns: 1fr 1fr }
-#main .ob-how button { font-size: 14px }
+#main .ob-how button { font-size: 16px }
 /* Date fields: "Select a date" + calendar icon; the real input sits on top, invisible, so the phone's picker opens */
 #main .ob-date { position: relative; margin-top: 8px }
 #main .ob-date input[type=date] { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; opacity: 0; cursor: pointer; z-index: 2; -webkit-appearance: none; appearance: none }
-#main .ob-date .ob-date-text { display: flex; align-items: center; min-height: 48px; padding: 0 48px 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--white, #fffefb); font-size: 16px; color: #9a94a3 }
+#main .ob-date .ob-date-text { display: flex; align-items: center; min-height: 48px; padding: 0 48px 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--white, #fffefb); font-size: 17px; color: #696373 }
 #main .ob-date.has-value .ob-date-text { color: var(--ink) }
 #main .ob-date .ob-date-ic { position: absolute; right: 15px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: #5d5670; pointer-events: none }
 #main .ob-date:focus-within .ob-date-text { border-color: #6b5aa8; box-shadow: 0 0 0 3px rgba(107,90,168,.15) }
@@ -228,7 +228,7 @@ body.ob-steps #main.is-onboarding { padding-top: calc(10px + env(safe-area-inset
 #main.is-onboarding #setupForm .ob-early-card > label.checkbox { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important }
 #main.is-onboarding .ob-early-card #dueBox { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line) }
 #main.is-onboarding .ob-early-card #dueBox > label { margin-top: 0 !important }
-#main.is-onboarding .ob-early-card #dueBox .hint { margin: 8px 0 0; font-size: 12.5px }
+#main.is-onboarding .ob-early-card #dueBox .hint { margin: 8px 0 0; font-size: 14px }
 /* Click anywhere on a date field to open the calendar (works inside the preview frame too): the browser's own
    calendar button is stretched invisibly over the whole field. */
 #main .ob-date input[type=date]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; opacity: 0; cursor: pointer }
@@ -240,25 +240,25 @@ body:has(#main .ob-welcome) { background: radial-gradient(circle at 105% -2%, #f
 #main .ob-mini { background: rgba(255,252,250,.92); border-radius: 22px; box-shadow: 0 18px 40px rgba(110,80,90,.10), 0 0 0 1px rgba(110,80,90,.05) }
 #main .ob-mini-tl, #main .ob-mini-guides { top: 38px; height: 232px }
 #main .ob-mini-home { top: 6px; width: 172px; margin-left: -86px; padding: 15px 13px 10px }
-#main .ob-mini em { font-style: normal; font-size: 10.5px; line-height: 1.25; color: var(--ink); font-weight: 500 }
+#main .ob-mini em { font-style: normal; font-size: 13px; line-height: 1.25; color: var(--ink); font-weight: 500 }
 #main .ob-tl { row-gap: 11px; margin-top: 14px }
 #main .ob-tl i { background: #d6c8ee }
 #main .ob-cap { display: block; margin: 9px 0 0 6px }
 #main .ob-mini-month { position: relative; height: 128px; margin: 10px 0 6px; background: linear-gradient(170deg, #f7f1ec, #efe6df) }
 #main .ob-mini-month img { position: absolute; right: -6px; bottom: -4px; width: 74%; height: auto; object-fit: contain }
-#main .ob-mini-month span { position: absolute; left: 9px; top: 9px; width: 78%; font-size: 9.5px; line-height: 1.3; color: var(--ink); z-index: 1 }
-#main .ob-mini-month span i { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 99px; background: #ece4f6; font: 700 11.5px/1.3 var(--ui-font); font-style: normal; color: var(--ink) }
+#main .ob-mini-month span { position: absolute; left: 9px; top: 9px; width: 78%; font-size: 13px; line-height: 1.3; color: var(--ink); z-index: 1 }
+#main .ob-mini-month span i { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 99px; background: #ece4f6; font: 700 13px/1.3 var(--ui-font); font-style: normal; color: var(--ink) }
 #main .ob-mini-row { margin-top: 0; padding: 6px 0; gap: 8px }
 #main .ob-mini-row + .ob-mini-row { border-top: 1px solid #efe8e4 }
 #main .ob-mini-row em { flex: 1; min-width: 0 }
 #main .ob-ic { flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center }
 #main .ob-ic svg { width: 14px; height: 14px }
-#main .ob-ic-p { background: #f8e8da; color: #b07a4c } #main .ob-ic-l { background: #ece4f6; color: #7c64ad }
-#main .ob-chev { font-style: normal; color: #b4adb8; font-size: 13px }
+#main .ob-ic-p { background: #f8e8da; color: #855c3a } #main .ob-ic-l { background: #ece4f6; color: #7157a5 }
+#main .ob-chev { font-style: normal; color: #b4adb8; font-size: 14px }
 #main .ob-mini-mem { position: absolute; left: 14px; bottom: 14px; width: 62px; padding: 5px 5px 4px; border-radius: 10px; background: #fffdfb; box-shadow: 0 6px 14px rgba(110,80,90,.10), 0 0 0 1px rgba(110,80,90,.05); transform: rotate(-5deg) }
 #main .ob-mem-pol { display: block; height: 44px; border-radius: 6px; overflow: hidden }
 #main .ob-mem-pol img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50% }
-#main .ob-mini-mem b { display: block; margin-top: 3px; font: 600 9.5px/1.2 var(--ui-font); color: var(--ink); text-align: center }
+#main .ob-mini-mem b { display: block; margin-top: 3px; font: 600 13px/1.2 var(--ui-font); color: var(--ink); text-align: center }
 #main .ob-welcome .aw-start { border-radius: 99px; margin-top: 22px }
 #main .ob-mini-month span i { display: table }
 html:has(#main .ob-welcome), html:has(#main .ob-welcome) body, html:has(#main .ob-welcome) #main { background: radial-gradient(circle at 108% -4%, #f6e4dc 0 30%, transparent 30.2%), radial-gradient(circle at 110% 100%, #f2e8ef 0 24%, transparent 24.2%), linear-gradient(180deg, #fbf5f2, #f8f1f0) !important }
@@ -284,19 +284,19 @@ html:has(#main .ob-welcome), html:has(#main .ob-welcome) body { background: radi
 #main .ob-mini-tl { padding-right: 22px; width: 136px; left: calc(50% - 188px) }
 #main .ob-mini-tl small { white-space: nowrap }
 #main .ob-mini-tl { left: calc(50% - 180px) }
-#main .ob-mini-tl { left: calc(50% - 186px) } #main .ob-mini-tl small { font-size: 10px }
+#main .ob-mini-tl { left: calc(50% - 186px) } #main .ob-mini-tl small { font-size: 13px }
 
 /* Nov 25 (Yarden): the mini Home shows the real month card: month color wash, eyebrow, "Month 4.", the teaser and the baby. */
 #main .ob-mc { background: linear-gradient(160deg, #e6efe6, #f2f7f3) }
 #main .ob-mc img { inset: auto -10px -8px auto; width: 64%; height: auto; object-fit: contain }
-#main .ob-mc span { left: 9px; top: 9px; width: 62%; font-size: 8.5px; line-height: 1.3; color: #4a4a52 }
-#main .ob-mc span small { display: block; margin: 0 0 3px; font-size: 6.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #436144 }
-#main .ob-mc span i { display: block; margin: 0 0 3px; padding: 0; background: none; border-radius: 0; font: 800 15px/1.05 var(--ui-font); color: var(--ink) }
-#main .ob-mc span u { display: inline-block; margin-top: 7px; padding: 3px 7px; border-radius: 99px; background: rgba(255,255,255,.85); text-decoration: none; font-size: 8px; font-weight: 650; color: var(--ink) }
+#main .ob-mc span { left: 9px; top: 9px; width: 62%; font-size: 13px; line-height: 1.3; color: #4a4a52 }
+#main .ob-mc span small { display: block; margin: 0 0 3px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #436144 }
+#main .ob-mc span i { display: block; margin: 0 0 3px; padding: 0; background: none; border-radius: 0; font: 800 16px/1.05 var(--ui-font); color: var(--ink) }
+#main .ob-mc span u { display: inline-block; margin-top: 7px; padding: 3px 7px; border-radius: 99px; background: rgba(255,255,255,.85); text-decoration: none; font-size: 13px; font-weight: 650; color: var(--ink) }
 /* Nov 25 (Yarden): the setup steps share the welcome's soft blush background. */
 html:has(#main.is-onboarding), html:has(#main.is-onboarding) body { background: radial-gradient(circle 190px at 112% -2%, #f6e6de 99%, transparent 100%), radial-gradient(circle 170px at 112% 100%, #f3eaf1 99%, transparent 100%), linear-gradient(180deg, #fbf6f3, #f8f2f0) !important }
 html:has(#main.is-onboarding) #shell, html:has(#main.is-onboarding) #main { background: transparent !important }
 #main.is-onboarding .ob-milk button, #main.is-onboarding .ob-seg, #main.is-onboarding input, #main.is-onboarding .ob-early-card { background: rgba(255,253,251,.9) }
 html:has(#main.is-onboarding):not(:has(#main .ob-welcome)), html:has(#main.is-onboarding):not(:has(#main .ob-welcome)) body { background: radial-gradient(circle 170px at 112% 100%, #f3eaf1 99%, transparent 100%), linear-gradient(180deg, #fbf6f3, #f8f2f0) !important }
 /* Nov 25 (Yarden's iPhone): iOS zooms into any field under 16px and stays zoomed, so every field is 16px. */
-input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important }
+input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 17px !important }

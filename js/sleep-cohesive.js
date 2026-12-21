@@ -174,10 +174,10 @@
           bubbles: [['sun', 'Awake way too early?', 'Sleep:d:hiccup:early'], ['clock', 'A very short nap?', 'Sleep:d:shortnap'], ['moon', 'Missed the second nap?', 'Sleep:d:naphelp:skip']],
           after: 'Missed one? Try again, or make bedtime earlier.',
           links: [['When naps go off plan', 'Sleep:d:naphelp:fight']] },
-        { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Sometimes, it’s not the schedule.',
+        { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Sometimes it’s not the schedule at all.',
           p: 'The crib is now a gym. Or {s} just {do|does}n’t want you to go.',
           flinks: [['New moves at bedtime', 'Sleep:d:nightwake'], ['When goodbye gets a little harder', 'Sleep:d:goodbye']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Time to lower that mattress.',
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Now, lower that mattress.',
           p: 'Lower it before {s} sits, and all the way before {s} stands.',
           flinks: [['Lowering {p} crib mattress', 'Sleep:d:mattress']] }],
       next: ['usually 12–18 months', 'One big nap, right in the middle.', 'Your mornings are about to open up.', null]
@@ -239,6 +239,9 @@
     if (c.links) inner += c.links.map(link).join('');
     return `<section class="card">${inner}</section>`;
   }
+
+  // Shared with js/sleep-subs.js (Dec 19: Newborn subpages in the same kit).
+  window.SLX_KIT = { card, link, A, nomarks, F, go, SPARK, N, lanes };
 
   const TABS = ['Newborn', 'Longer nights', '4 months', '3 naps', '2 naps'];
   const live = () => { try { return typeof isCurrent !== 'function' || isCurrent(); } catch (e) { return true; } };

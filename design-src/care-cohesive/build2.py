@@ -140,7 +140,7 @@ P['newborn'] = (header('newborn', '2 weeks')
         + link('How to change a diaper') + link('Caring for his belly button'))
  + card('While he’s undressed…',
         '<p>Wipe his face, ears and the folds where milk hides. Pat dry.</p>'
-        + rows([('tub', 'Does he need a full bath?', '<em>Not every day!</em> A few sponge baths a week until his cord heals.'),
+        + rows([('tub', 'Does he need a full bath?', 'Not every day. A few sponge baths a week until his cord heals.'),
                 ('jar', 'What about lotion?', 'Usually not. A dab of fragrance-free cream for dry patches.')]),
         corner='cloth')
  + card('And back into something cozy.',
@@ -155,7 +155,7 @@ P['newborn'] = (header('newborn', '2 weeks')
 
 P['early'] = (header('early', '2 months')
  + hero('1–3 MONTHS', 'You’re getting the hang of it.',
-        'The routines feel familiar now. But he’s still full of surprises.', 'duck')
+        'Routines feel familiar now. He’s still full of surprises.', 'duck')
  + card('Hello, little tub.',
         '<p>Once his belly button has healed, he’s ready for a bath in water.</p>'
         + photo('tub', [('Shallow, warm water', 'left:10px;top:10px'), ('A hand under his head', 'left:10px;bottom:10px')])
@@ -227,16 +227,16 @@ for a, b in COL.items():
 EXTRA = """
 body{margin:0;background:#eae7e2;font-family:Figtree,Inter,Arial,sans-serif;color:#191c20;-webkit-font-smoothing:antialiased}
 .board{display:grid;grid-template-columns:repeat(4,390px);gap:24px;justify-content:center;padding:18px;align-items:start}
-.boardlabel{font:750 20px Inter;color:#17697a;margin:0 0 9px 4px;letter-spacing:-.4px}
+.boardlabel{font:750 22px Inter;color:#17697a;margin:0 0 9px 4px;letter-spacing:-.4px}
 #main{background:#f8f5ef;padding:12px 20px 22px}
-#main .ecx .eyebrow{font-size:12px;font-weight:700}
-#main .ecx .hero .eyebrow{font-size:12px}
+#main .ecx .eyebrow{font-size:13.5px;font-weight:700}
+#main .ecx .hero .eyebrow{font-size:13.5px}
 #main .ecx a{color:inherit;text-decoration:none}
 #main .ecx .brand{padding:0 4px;margin-bottom:4px}
 #main .ecx .head{margin:6px 0 12px}
 #main .ecx .seg a.active{background:#1a6d7e;color:#fff;border-radius:22px}
 #main .ecx .seg a{color:#1a6d7e}
-#main .ecx .tabs a{font-size:12.5px}
+#main .ecx .tabs a{font-size:14px}
 #main .ecx .link{color:#1a6d7e}
 #main .ecx p.after{margin-top:10px}
 #main .ecx .photo{margin-bottom:0}
@@ -244,16 +244,16 @@ body{margin:0;background:#eae7e2;font-family:Figtree,Inter,Arial,sans-serif;colo
 #main .ecx .tiles{margin-top:12px;clear:both}
 #main .ecx .photo,#main .ecx p.after{clear:both}
 #main .ecx .tiles .t img,#main .ecx .tiles .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-#main .ecx .tiles .ph{background:#dfe3e2;display:grid;place-items:center;font-size:12px;color:#6a706e}
+#main .ecx .tiles .ph{background:#dfe3e2;display:grid;place-items:center;font-size:13.5px;color:#636866}
 #main .ecx .rows{margin-top:6px;clear:both}
 #main .ecx .rows .r small em{font-style:normal;font-weight:700;color:#191c20}
 #main .ecx .c0{background:#e1eff2}
 #main .ecx .qicon svg{width:36px;height:31px}
 #main .ecx .rows .ic svg{width:32px;height:30px}
-#main .ecx .flink{display:block;margin-top:6px;font:700 14px Inter,sans-serif;color:#1a6d7e}
+#main .ecx .flink{display:block;margin-top:6px;font:700 16px Inter,sans-serif;color:#1a6d7e}
 #main .ecx .celebrate{margin-bottom:12px}
 #main .ecx .celebrate p{margin-top:3px}
-#main .ecx .feature .copy p{font-size:14px}
+#main .ecx .feature .copy p{font-size:16px}
 """
 board = ''.join(f'<article id="{sid}"><div class="boardlabel">{lab}</div><div id="main"><div class="ecx">{P[sid]}</div></div></article>'
                 for sid, lab, _ in STAGES)

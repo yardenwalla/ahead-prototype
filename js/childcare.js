@@ -371,6 +371,7 @@
   }
   const WHY = { center: 'Set hours, other babies, and built-in backup.', home: 'A smaller group, often with more flexible hours.', nanny: 'One-on-one, on your schedule.', share: 'Close to one-on-one, with the cost split.', family: 'Someone you trust, with flexible days.' };
 
+  window.ccFitResults = fitResults; window.ccFitWhy = WHY;   // Dec 19: the redesigned quiz page (childcare-subs.js) shows the same matches
   function careCardButton(card) {
     return `<button class="hub-rough-card cc-card-button" onclick="openPage('chg:${CAT}:d:card')"><span class="hub-rough-moon" aria-hidden="true">${hubArt('notepad', CAT)}</span><span class="hub-rough-copy"><b>${F(`${name()}’s care card`)}</b><small>${F(card.saved ? (ccCur() === 2 ? 'Keep it current as routines change' : 'Ready to send to any caregiver') : 'Feeds, naps and who to call, ready to share')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button>`;
   }
@@ -871,6 +872,9 @@
     if (ok && typeof hubToast === 'function') hubToast('Link copied', 'Paste it into a text or email.');
   };
 
+  // Dec 19: the redesigned subpages (childcare-subs.js) keep this file's questions, care card fields and storage.
+  window.ccQuestions = k => questions(k).map(x => ({ key: x.key, q: x.own ? esc3(x.q) : F(x.q), a: x.a || x.own ? F(hint(x)) : '' }));
+  window.CC_CARD = { card, secs: CARD_SECS, sum: secSummary, edit: secEdit, open: () => cardEdit, data: () => cardData() };
   /* ---------- routes ---------- */
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {

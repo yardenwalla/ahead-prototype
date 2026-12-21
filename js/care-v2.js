@@ -272,7 +272,7 @@
   // The glass test for the one rash that's an emergency.
   // Nov 24 (Everyday care): the glass test is something a parent does, so it's shown in photos. The fever rule lives once, in When to call.
   // Nov 24 (Everyday care review): the how-to line comes before the two results it explains.
-  const glassTest = () => `<div class="care-glass-note" style="margin:0 4px 10px;font-size:13.5px;line-height:1.4;color:#5f6b74">${F('Press the side of a clear glass firmly. On darker skin, check the palms and soles too.')}</div>`
+  const glassTest = () => `<div class="care-glass-note" style="margin:0 4px 10px;font-size:15px;line-height:1.4;color:#5d6871">${F('Press the side of a clear glass firmly. On darker skin, check the palms and soles too.')}</div>`
     + H().TPLB.photoGrid([['care/glass-fade', '✓ Fades under the glass', 'Usually fine, if {s} {seem|seems} well'], ['care/glass-nofade', '✕ Doesn’t fade', 'Call 911 or go to the ER']]);
   // Poop colors, in the swatch style from the Feeding pages.
   // Nov 15: poop colors as circles. Normal colors with what usually explains them; colors that mean a call, with when.
@@ -1219,10 +1219,10 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const NOT_QUITE = { acne: ['heat', 'Heat rash', 'Tiny bumps where the skin gets sweaty'], heat: ['acne', 'Baby acne', 'Bumps on the cheeks and nose'],
     cradle: ['eczema', 'Eczema', 'Dry, rough patches that itch'], eczema: ['drool', 'Drool rash', 'Only where saliva touches the chin and neck'],
     drool: ['eczema', 'Eczema', 'Dry patches beyond the chin'], newborn: ['acne', 'Baby acne', 'Bumps that start around 2–4 weeks'],
-    peeling: ['eczema', 'Eczema', 'Dry patches that keep coming back'], diaper: ['yeast', 'Possible yeast rash', 'Bright red in the folds, with spots at the edges'],
+    peeling: ['eczema', 'Eczema', 'Dry patches that keep coming back'], diaper: ['yeast', 'Maybe a yeast rash', 'Bright red in the folds, with spots at the edges'],
     yeast: ['diaper', 'Diaper rash', 'Red where the diaper rubs, the folds spared'] };
   const diaperVs = () => { const card = (id, t, chip, cls) => `<figure class="care-vs-card">${(rashMap(id).match(/<svg[\s\S]*?<\/svg>/) || [''])[0]}<figcaption><b>${F(t)}</b><span>${F(LOOKS[id])}.</span><em class="${cls}">${F(chip)}</em></figcaption></figure>`;
-    return `<div class="care-vs">${card('diaper', 'Diaper rash', 'Usually better with zinc cream', 'is-ok')}${card('yeast', 'Possible yeast rash', 'Ask about an antifungal', 'is-ask')}</div>`; };
+    return `<div class="care-vs">${card('diaper', 'Diaper rash', 'Usually better with zinc cream', 'is-ok')}${card('yeast', 'Maybe a yeast rash', 'Ask about an antifungal', 'is-ask')}</div>`; };
   const rc = ped => ({ calls: { ped } });
   const RASH_CALLS = { ped: ['A rash that spreads, oozes or blisters', 'FEVER'] };
   const RASH_911 = 'Tiny purple-red dots that don’t fade when you press on them.';
@@ -1611,7 +1611,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       moves: [['Apply before going out', 'About 15–30 minutes beforehand'], ['Cover bare skin', 'Cheeks, ears, feet and back of neck'], ['Reapply', 'Every 2 hours, and after water']],
       good: 'Look for “broad-spectrum” on the label. Mineral (zinc oxide) sunscreen is gentlest on young skin. Skip sprays.',
       safe: sunSafe(false), urgent: SUN_911 },
-    dress: { topic: 'Clothes', title: 'Dress {o} for the weather', why: 'Use {p} neck or chest, not cold hands, as your clue.',
+    dress: { topic: 'Clothes', title: 'Dress for the weather', why: 'Use {p} neck or chest, not cold hands, as your clue.',
       show: { img: 'show-dress', alt: 'A parent feels the back of an awake baby’s neck; the baby lies on a firm, bare changing pad', tags: [['Light layers', 'bl'], ['Feel the neck', 'tr']], t: 'The simple check', line: 'Feel the back of the neck: sweaty means too warm.' },
       moves: [['One more layer than you', 'Comfy in a T-shirt? Add a light layer for {o}'], ['Check {p} neck', 'Sweaty: take a layer off. Feels cool: add one'], ['At bedtime', 'Sleepwear or a wearable blanket (sleep sack), no loose blankets']],
       good: 'No hats indoors. In the car seat, skip puffy coats under the straps: buckle in, then a blanket on top.',
@@ -2006,7 +2006,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     { const ICON = { Diapers: 'diaper', 'Wet diapers': 'diaper', 'Sponge baths': 'bath', 'Tub baths': 'tub', Baths: 'tub', 'Nail trims': 'nail', 'Gum wipes': 'tooth', Brushing: 'tooth' };
       const PAL = [['#e3ecf7', '#3f5f8a'], ['#f4e6ee', '#87496a'], ['#e5f0e7', '#3f7350']];
       // Built exactly like Feeding's glance (same markup and styles): heading above, three tiles of label, number, line.
-      const CSS = `<style>#main .fd-gl-h{margin:18px 2px 10px}#main .fd-glance{padding:10px!important}#main .fd-glance .fd-gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#main .fd-gl>*{all:unset;box-sizing:border-box;display:block;border-radius:12px;background:var(--sm-bg);padding:10px 10px 11px;min-width:0}#main .fd-gl small{display:block;font-size:11px;font-weight:700;color:var(--sm-ink);line-height:1.25}#main .fd-gl b{display:block;font-size:17px;line-height:1.2;letter-spacing:-.2px;color:var(--ink,#2b2732);margin-top:5px;overflow-wrap:break-word}#main .fd-gl span{display:block;font-size:11.5px;line-height:1.3;color:#6d666d;margin-top:4px}</style>`;
+      const CSS = `<style>#main .fd-gl-h{margin:18px 2px 10px}#main .fd-glance{padding:10px!important}#main .fd-glance .fd-gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#main .fd-gl>*{all:unset;box-sizing:border-box;display:block;border-radius:12px;background:var(--sm-bg);padding:10px 10px 11px;min-width:0}#main .fd-gl small{display:block;font-size:13.5px;font-weight:700;color:var(--sm-ink);line-height:1.25}#main .fd-gl b{display:block;font-size:18px;line-height:1.2;letter-spacing:-.2px;color:var(--ink,#2b2732);margin-top:5px;overflow-wrap:break-word}#main .fd-gl span{display:block;font-size:13.5px;line-height:1.3;color:#6a646a;margin-top:4px}</style>`;
       b += CSS + `<h2 class="hub-h2 fd-gl-h">${F('Care at a glance')}</h2><section class="hub-card hub-glance is-static fd-glance"><div class="fd-gl">${OFTEN[v].map(([l, n, per], i) => `<div style="--sm-bg:${PAL[i][0]};--sm-ink:${PAL[i][1]}"><small>${F(l)}</small><b>${F(n)}</b><span>${F(per)}</span></div>`).join('')}</div></section>`; }
     // Right now (Nov 13 redesign, built like Feeding's "Right now for Maya"): this stage's how-tos on the page itself, not
     // behind a "How do I…?" door. Up to four rows; the one the New now card already opens is left out. Each row's line says how,
@@ -2044,7 +2044,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   // "How do I…?" (Nov 12): how-tos named as the task ("Give a tub bath"), the ones useful at this age first; then the
   // care routine one tap down; then any other topic.
   const HOWTO = [
-    [['bath', 'Give a sponge bath', '2–3 a week, until the cord falls off', 'p:sponge'], ['diapers', 'Change a diaper', '8–12 changes a day at first', 'h:diapers:0'], ['cord', 'Keep the cord stump clean', 'Diaper folded below it, and let it fall off', 'cord'], ['nails', 'Trim tiny nails', 'Check once or twice a week', 't:nails:0'], ['clothes', 'Dress {o} for the weather', 'One layer more than you', 't:clothes:0'], ['paci', 'Offer a pacifier', () => live() && profile.feed === 'Formula' ? 'At naps and bedtime, from the start' : 'At sleep, once feeding is going well', 'p:pacifier']],
+    [['bath', 'Give a sponge bath', '2–3 a week, until the cord falls off', 'p:sponge'], ['diapers', 'Change a diaper', '8–12 changes a day at first', 'h:diapers:0'], ['cord', 'Keep the cord stump clean', 'Diaper folded below it, and let it fall off', 'cord'], ['nails', 'Trim tiny nails', 'Check once or twice a week', 't:nails:0'], ['clothes', 'Dress for the weather', 'One layer more than you', 't:clothes:0'], ['paci', 'Offer a pacifier', () => live() && profile.feed === 'Formula' ? 'At naps and bedtime, from the start' : 'At sleep, once feeding is going well', 'p:pacifier']],
     [['bath', 'Give a tub bath', 'About 3 a week, with a safe hold', 'p:tub'], ['diapers', 'Change a diaper', 'About 6–10 changes a day', 'h:diapers:1'], ['skin', 'Care for {p} skin', 'Plain water, and cream for dry patches', 'h:skin:1'], ['nails', 'Trim tiny nails', 'Check once or twice a week', 't:nails:1'], ['teeth', 'Wipe {p} gums', 'A soft cloth, twice a day', 'h:gums:1'], ['sun', 'Keep {o} in the shade', 'Shade and clothing first', 't:sun:1'], ['paci', 'Offer a pacifier', 'Safe at sleep, and your choice', 'p:pacifier']],
     [['diapers', 'Change a wriggler', 'Set up first, and a hand on {o}', 'h:diapers:2'], ['teeth', 'Soothe sore gums', 'What helps, and what to skip', 'p:teething'], ['bath', 'Make bath part of bedtime', 'About 3 a week, often at bedtime', 't:bath:2'], ['skin', 'Care for {p} skin', 'Plain water, and cream for dry patches', 'h:skin:2'], ['nails', 'Trim tiny nails', 'Check once or twice a week', 't:nails:2'], ['sun', 'Keep {o} in the shade', 'Shade, then sunscreen from 6 months', 't:sun:2']],
     [['teeth', 'Brush that first tiny tooth', 'Twice a day, a rice-grain smear', 'p:brush'], ['bath', 'Move to the big tub', 'About 3 a week, once {s} {sit|sits} steadily', 't:bath:3'], ['clothes', 'Let {o} go barefoot', 'Soft shoes once walking outside', 'p:feet'], ['nails', 'Trim tiny nails', 'Check once or twice a week', 't:nails:3'], ['sun', 'Add sunscreen from 6 months', 'SPF 30, again every 2 hours', 't:sun:3']]
@@ -2057,7 +2057,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     [['Brushing', '2', 'A day'], ['Baths', 'About 3', 'A week'], ['Nail trims', '1', 'A week']]
   ];
   // Every topic named as the task, like the how-tos above it.
-  const TASK = { diapers: 'Change a diaper', bath: 'Give a bath', skin: 'Care for {p} skin', clothes: 'Dress {o} for the weather', sun: 'Keep {o} in the shade', teeth: 'Care for gums and teeth', nails: 'Trim nails, clean ears and nose' };
+  const TASK = { diapers: 'Change a diaper', bath: 'Give a bath', skin: 'Care for {p} skin', clothes: 'Dress for the weather', sun: 'Keep {o} in the shade', teeth: 'Care for gums and teeth', nails: 'Trim nails, clean ears and nose' };
   const TASK_SUB = { diapers: 'Wipe front to back, and let it dry', bath: 'About 3 a week', skin: 'Plain water, and moisturizer for dry patches', clothes: 'One layer more than you', sun: 'Shade and clothing first', teeth: 'Wipe gums twice a day', nails: 'Files, clippers and tiny fingers' };
   // Step-by-step pages for the How do I… rows that used to open a chart or a picker: one way to do the task,
   // then a single link to what's normal. Same shape as every other how-to.

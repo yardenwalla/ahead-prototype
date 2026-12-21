@@ -119,7 +119,7 @@
   const beforeAfter = (b, a, rows, pos = ['50%', '50%']) => `<section class="oa-photo-card"><div class="oa-ba">${[b, a].map(([src, alt, label, pin], k) => `<figure><figcaption class="${k ? 'is-after' : 'is-before'}"><span class="oa-mark" aria-hidden="true">${k ? '✓' : '✕'}</span>${F(label || (k ? 'After' : 'Before'))}</figcaption><div class="oa-ba-img"><img src="${src}" alt="${F(alt)}" loading="lazy" style="object-position:${pos[k]} 50%">${pin ? pinsHtml([pin]) : ''}</div></figure>`).join('')}</div>${rows ? checkRows(rows) : ''}</section>`;
   // Two choices side by side, each a photo with its verdict under it.
   // Every page's header shows its own photo beside the headline (her inspiration and Sleep's mockup), in place of the flat art.
-  const PAGE_PHOTO = { errands: 'town', road: 'road', fly: 'fly', away: 'away', abroad: 'abroad', water: 'beach', hot: 'hot-head', cold: 'cold-head', car: 'car-head', bigger: 'car-head', after1: 'car-head', carry: 'gear-carrier', stroller: 'gear-stroller', bag: 'gear-bag' };
+  const PAGE_PHOTO = { errands: 'town', road: 'road', fly: 'fly', away: 'away', abroad: 'abroad', water: 'beach', hot: 'hot-head', cold: 'cold-head', car: 'car-head', bigger: 'car-head', after1: 'car-head', carry: 'gear-carrier', stroller: 'gear-stroller', bag: 'gear-bag2' };
   let headPhoto = null;
   // Things that come in order (seats, ways to carry), as photo cards side by side with when and one line under each.
   const photoSteps = (title, items) => `<h2 class="hub-h2">${F(title)}</h2><div class="oa-psteps" style="--n:${items.length}">${items.map(([src, alt, when, line]) => `<figure><img src="${src}" alt="${F(alt)}" loading="lazy"><figcaption><b>${F(when)}</b><small>${F(line)}</small></figcaption></figure>`).join('')}</div>`;
@@ -166,7 +166,7 @@
   // Hot or cold isn't a place, so it's one quiet card for the season, under the places.
   const seasonCard = () => { const k = season(), c = PAL[k]; return `<button class="hub-next oa-season" style="background:${c[0]}" onclick="${open('weather')}"><span><small style="color:${c[1]}">${F('This season')}</small><b>${F(k === 'hot' ? 'Hot days out: shade, drinks and the car' : 'Cold days out: layers and the car seat')}</b></span><span class="hub-chev" aria-hidden="true">›</span></button>`; };
   const GEAR_C = { car: ['#e7effc', '#46638c'], stroller: ['#e6f5ec', '#356651'], carrier: ['#fdeef2', '#a24d6a'], bag: ['#fff3dc', '#8a6a2a'], snack: ['#fdeee6', '#9a5a3c'] };
-  const GEAR_PH = { car: 'seat-infant', stroller: 'gear-stroller', carrier: 'gear-carrier', bag: 'gear-bag' };
+  const GEAR_PH = { car: 'seat-infant', stroller: 'gear-stroller', carrier: 'gear-carrier', bag: 'gear-bag2' };
   const gearRow = (icon, key, title, sub, id, chip) => `<button class="hub-row oa-row${SHOW() ? ' has-photo' : ''}" style="--hl-bg:${GEAR_C[key][0]};--hl-ink:${GEAR_C[key][1]}" onclick="${open(id)}">${SHOW() ? `<span class="oa-gear-img"><img src="${PH(GEAR_PH[key])}" alt="" loading="lazy"></span>` : `<span class="oa-dot">${hubArt(icon, CAT)}</span>`}<span class="hub-row-copy"><b>${F(title)}</b><small>${F(sub)}</small>${chip ? `<span class="hub-chip">${F(chip)}</span>` : ''}</span><span class="hub-chev" aria-hidden="true">›</span></button>`;
   function gear(v) {
     const n = bagItems(ageNow()).length, on = bagItems(ageNow()).filter(i => bagGet().includes(i[1])).length;
@@ -477,10 +477,12 @@
   const view3 = {};
   window.oaView = (id, k) => { view3[id] = k; const y = scrollY; render(); scrollTo(0, y); };
   const TILE3 = TILE_PHOTO_ALL;
+  // Dec 20 (Yarden: Outings polish): every top card has a short label naming where you are, like the rest of the guide
+  const OA3_EYE = { 'Diaper bag': 'Before you head out', 'Your gear': 'Before you head out', 'Car seat': 'Your gear', 'Carrier': 'Your gear', 'Stroller': 'Your gear', 'Flying': 'In more detail', 'Going abroad': 'In more detail', 'Pool or beach': 'In more detail' };
   function page3(key, icon, title, lead, inner) {
     const c = PAL.gear;   // Nov 24: every Outings detail page wears the guide's peach, like Car seat (tiles keep their own colors)
     return `<div class="quiet-category hub-page hub-detail oa3" data-overview="${CAT}" data-ss="1" data-oa-page="${key}" style="${yearTheme(CAT)};--ss-bg:${c[0]};--ss-ink:${c[1]}">${detailPageTop(CAT)}`
-      + `<header class="oa3-head"><span class="oa3-head-ic">${hubArt(icon, CAT)}</span><div><h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</div></header>` + inner + `</div>`;
+      + `<header class="oa3-head"><span class="oa3-head-ic">${hubArt(icon, CAT)}</span><div>${OA3_EYE[title] ? `<small class="oa3-eye">${F(OA3_EYE[title])}</small>` : ''}<h1>${F(title)}</h1>${lead ? `<p>${F(lead)}</p>` : ''}</div></header>` + inner + `</div>`;
   }
   const chips3 = (id, opts, view) => `<div class="hub-seg oa-seg oa3-chips" role="tablist">${opts.map(([k, t]) => `<button role="tab" aria-selected="${view === k}" class="${view === k ? 'is-on' : ''}" onclick="oaView('${id}','${k}')">${F(t)}</button>`).join('')}</div>`;
   const one3 = text => `<section class="oa3-one"><span class="oa3-one-ic">${hubArt('idea', CAT)}</span><div><small>${F('One thing to know')}</small><b>${F(text)}</b></div></section>`;
@@ -507,7 +509,7 @@
     const k = season();
     // Dec 1 (Yarden's mockup): the trip list, gear and weather together under "Get ready to go", the trip list first with its photo.
     b += `<h2 class="hub-h2">${F('Get ready to go')}</h2>`
-      + `<button class="oa4-trip" onclick="oaTripOpen()"><img src="assets/outings/trip-bag-cut.png?v=1" alt=""><span><b>${F('Trip packing list')}</b><small>${F('One checklist, tailored to your trip.')}</small></span><i aria-hidden="true">›</i></button>`
+      + `<button class="oa4-trip" onclick="oaTripOpen()"><img src="assets/outings/trip-bag-cut2.png" alt=""><span><b>${F('Trip packing list')}</b><small>${F('One checklist, tailored to your trip.')}</small></span><i aria-hidden="true">›</i></button>`
       + `<div class="hub-list oa3-more oa4-ready">`
       // Nov 22: like the place tiles (and Health's rows), Outings orange icons on the background of the page each row opens.
       + h.row({ icon: 'bag', cat: CAT, title: 'Your gear', sub: 'Car seat, stroller, carrier and diaper bag', onclick: open('gear') }).replace('<span class="hub-dot">', `<span class="hub-dot" style="background:${PAL.gear[0]}">`)
@@ -644,7 +646,7 @@
     const askCard = nights.replace(/<\/section>$/, `<button class="oa-tmake" onclick="oaTripMake()">${F(made ? 'Update my list' : 'Make my list')}</button></section>`);
     // Dec 1 (Yarden: the header "looks wrong and not designed"): the same peach and packed-bag cut-out as the Trip
     // packing list card on the Outings page, so tapping the card lands somewhere that looks like it.
-    const head = `<header class="oa-thead2"><div><small>${F('Trip packing list')}</small><h1>${F('Pack for your trip')}</h1><p>${F(asking ? 'Answer three quick questions and get a list made for Maya.' : 'Tick things off as you pack.')}</p></div><img src="assets/outings/trip-bag-cut.png?v=1" alt=""></header>`;
+    const head = `<header class="oa-thead2"><div><small>${F('Trip packing list')}</small><h1>${F('Pack for your trip')}</h1><p>${F(asking ? 'Answer three quick questions and get a list made for Maya.' : 'Tick things off as you pack.')}</p></div><img src="assets/outings/trip-bag-cut2.png" alt=""></header>`;
     return page3('tripbag', 'bag', 'Pack for your trip', 'Let’s get Maya ready for the adventure.', (asking ? askCard : listCard
       + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.')))
       .replace(/<header class="oa3-head">[\s\S]*?<\/header>/, head);
@@ -772,7 +774,7 @@
       + good([['moon', 'Asleep in the carrier', 'Move {o} to a flat bed when you can.'], ['cup', 'Away from the stove', 'And from hot drinks, while {s’s} in the carrier.']]));
 
     if (id === 'stroller') return page3('gear', 'stroller', 'Stroller', 'A quick check before every walk.',
-      `<h2 class="hub-h2">${F('The quick check')}</h2>` + fig3('stroller', 'A baby reclined in a stroller in a park, harness buckled, canopy open for shade', [['Harness buckled', 60, 64, 'r'], ['Canopy for shade', 50, 12, 'b']])
+      `<h2 class="hub-h2">${F('The quick check')}</h2>` + fig3('stroller', 'A baby reclined in a stroller in a park, harness buckled, canopy open for shade', [['Harness buckled', 55, 66, 'r'], ['Canopy for shade', 50, 12, 'b']])
       + one3('Brakes on whenever you stop, and no bags on the handles. They can tip it back.')
       // Nov 24 flag 11: two short lines don't need a fold. Shown as the same small timeline the older stroller page used.
       + timeline('Lying back, then sitting up', [['From birth', 'stroller', 'Lying back, or with the infant car seat clicked on.'], ['Sits steadily', 'back', 'Sitting up, if the stroller’s instructions allow it.']], 'Lying back from birth, or with the infant car seat clicked on. Sitting up once the baby sits steadily, if the stroller allows it.')

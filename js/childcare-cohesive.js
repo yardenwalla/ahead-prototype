@@ -20,7 +20,7 @@
     const they = pr.s === 'they', cap = s => s.charAt(0).toUpperCase() + s.slice(1);
     const ss = () => (they ? 'they’re' : pr.s + '’s');
     const nm = typeof name === 'function' ? name() : 'your baby';
-    return String(html).replace(/\{(s|S)’s\} been/g, (_, c) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' been').replace(/\{s’s\}/g, ss()).replace(/\{S’s\}/g, cap(ss()))
+    return String(html).replace(/How’s \{s\} doing/g, they ? 'How are they doing' : 'How’s {s} doing').replace(/\{(s|S)’s\} been/g, (_, c) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' been').replace(/\{s’s\}/g, ss()).replace(/\{S’s\}/g, cap(ss()))
       .replace(/\{(s|o|p|r)\}/g, (_, k) => pr[k]).replace(/\{S\}/g, cap(pr.s)).replace(/\{P\}/g, cap(pr.p))
       .replace(/Maya/g, esc(nm))
       // The example share family's baby is "Mia"; never give it this baby's own name.
@@ -36,11 +36,12 @@
     + '#main .ccx button.t{background:none;border:0;padding:0;width:100%;font-size:inherit}'
     + '#main .ccx button.xrow{background:none;border:0;width:100%;font-size:inherit}'
     + '#main .ccx button.next{width:100%;font-size:inherit}#main .ccx button.explore{display:block;width:100%;background:none;border:0;text-align:center}'
-    + '#main .ccx button.complete{text-align:center;font:750 15px Inter,sans-serif;color:#1c1a14}'
+    + '#main .ccx button.complete{text-align:center;font:750 16px Inter,sans-serif;color:#1c1a14}'
     + '#main .ccx .tabs a{cursor:pointer;position:relative}#main .ccx .tabs a.is-now:not(.active)::after{content:"";position:absolute;top:6px;right:9px;width:6px;height:6px;border-radius:50%;background:#6b561c}'
     + '#main .ccx .steps3 .s svg{display:block;margin:0 auto;width:56px;height:48px}#main .ccx .steps3 .ar{align-self:flex-start;margin-top:14px}#main .ccx .steps3 .s:last-child svg{transform:scale(.84)}'
-    + '#main .ccx .ccx-short{margin:0 0 12px}#main .ccx .ccx-short .r b{font-size:14.5px}'
+    + '#main .ccx .ccx-short{margin:0 0 12px}#main .ccx .ccx-short .r b{font-size:16px}'
     + '#main .ccx .ccx-empty{background:#fff;border-radius:20px;padding:16px 18px;margin:0 0 12px;color:#3c4540}</style>';
+  window.CCX_FIX = FIX;   // shared with the subpages (childcare-subs.js)
   const wrap = (inner, key) => `<div class="quiet-category hub-page ccx eyebrow-raw" data-overview="${CAT}" data-ccx="${key}" style="${typeof yearTheme === 'function' ? yearTheme(CAT) : ''}">${FIX}${typeof monthlyPageHeader === 'function' ? monthlyPageHeader(CAT) : ''}${inner}</div>`;
   const cur = () => (typeof ccCurStage === 'function' ? ccCurStage() : 0);
   const shortlist = () => ld('ahead-childcare-shortlist', {});

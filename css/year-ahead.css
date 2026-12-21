@@ -1,16 +1,16 @@
 /* Timeline reimagined: coming up next as cards, the year as a path */
 #main .ya-page { padding-bottom: 8px }
 #main .ya-page h1 { margin: 2px 0 6px }
-#main .ya-h2 { margin: 22px 0 10px; font-size: 19px }
+#main .ya-h2 { margin: 22px 0 10px; font-size: 20px }
 #main .ya-next { display: flex; flex-direction: column; gap: 8px }
 #main .ya-card { display: flex; gap: 14px; align-items: center; width: 100%; padding: 12px 14px; border: 0; border-radius: 18px; background: linear-gradient(135deg, var(--year-pale, #f3effb), #fffdf9); box-shadow: 0 1px 2px rgba(43,40,64,.06); text-align: left; font: inherit; color: inherit; cursor: pointer }
 #main .ya-card-art { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; background: #fff }
 #main .ya-card-art svg { width: 26px; height: 26px }
 #main .ya-card-copy { flex: 1; min-width: 0 }
-#main .ya-card-copy small { display: block; font-size: 12.5px; font-weight: 700; color: var(--year-ink, #5b4a8b) }
-#main .ya-card-copy b { display: block; margin: 1px 0; font-size: 16.5px; line-height: 1.2 }
-#main .ya-card-copy > span { display: block; font-size: 13.5px; color: #5c5466 }
-#main .ya-card-copy em { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--year-ink, #5b4a8b) }
+#main .ya-card-copy small { display: block; font-size: 14px; font-weight: 700; color: var(--year-ink, #5b4a8b) }
+#main .ya-card-copy b { display: block; margin: 1px 0; font-size: 18px; line-height: 1.2 }
+#main .ya-card-copy > span { display: block; font-size: 15px; color: #5c5466 }
+#main .ya-card-copy em { display: block; margin-top: 8px; font-style: normal; font-size: 15px; font-weight: 600; color: var(--year-ink, #5b4a8b) }
 #main .ya-path { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative }
 #main .ya-path::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: #e6dfd4; border-radius: 2px }
 #main .ya-path li { position: relative }
@@ -19,52 +19,52 @@
 #main .ya-row-art { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--year-pale, #f3effb) }
 #main .ya-row-art svg { width: 24px; height: 24px }
 #main .ya-row-copy { flex: 1; min-width: 0 }
-#main .ya-row-copy b { display: block; font-size: 15.5px; line-height: 1.25 }
-#main .ya-row-copy small { display: block; margin-top: 1px; font-size: 12.5px; color: #8a8494 }
+#main .ya-row-copy b { display: block; font-size: 17px; line-height: 1.25 }
+#main .ya-row-copy small { display: block; margin-top: 1px; font-size: 14px; color: #696372 }
 #main .ya-bar { position: relative; display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: #f1ece5 }
 #main .ya-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--year-ink, #5b4a8b); opacity: .45 }
 #main .ya-bar u { position: absolute; top: -3px; width: 2px; height: 12px; background: #2B2840; border-radius: 1px }
 #main .ya-row.is-past { opacity: .45 }
 #main .ya-row.is-now .ya-node { border-color: var(--year-ink, #5b4a8b); background: var(--year-ink, #5b4a8b) }
-#main .ya-pin { padding: 8px 0 8px 2px; font-size: 13px; color: #8a8494 }
+#main .ya-pin { padding: 8px 0 8px 2px; font-size: 14px; color: #696372 }
 #main .ya-pin .ya-node { top: 11px; width: 8px; height: 8px; left: -15px; border-width: 2px }
 #main .ya-pin.is-past { opacity: .5 }
 #main .ya-here { display: flex; align-items: baseline; gap: 8px; padding: 12px 0 12px 2px }
 #main .ya-here .ya-node { top: 14px; left: -20px; width: 18px; height: 18px; background: #2B2840; border: 4px solid #fff; box-shadow: 0 0 0 2px #2B2840 }
-#main .ya-here b { font-size: 16px }
-#main .ya-here small { font-size: 13px; color: #8a8494 }
+#main .ya-here b { font-size: 17px }
+#main .ya-here small { font-size: 14px; color: #696372 }
 
 /* Later on: month cards to swipe, with the baby growing */
-#main .ya-sub { margin: -4px 0 10px; font-size: 14px; color: #8a8494 }
+#main .ya-sub { margin: -4px 0 10px; font-size: 16px; color: #696372 }
 #main .ya-months { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 14px; scrollbar-width: none }
 #main .ya-months::-webkit-scrollbar { display: none }
 #main .ya-month { scroll-snap-align: start; display: flex; flex-direction: column; border-radius: 22px; background: #fffdf9; box-shadow: 0 1px 2px rgba(43,40,64,.06), 0 6px 16px rgba(43,40,64,.06); overflow: hidden }
 #main .ya-month-art { display: block; background: #f6f1fb; height: 150px }
 #main .ya-month-art svg { display: block; width: 100%; height: 100% }
 #main .ya-month-head { padding: 12px 14px 4px }
-#main .ya-month-head b { display: block; font-size: 18px }
-#main .ya-month-head small { font-size: 13px; color: #8a8494 }
+#main .ya-month-head b { display: block; font-size: 20px }
+#main .ya-month-head small { font-size: 14px; color: #696372 }
 #main .ya-month-list { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 14px }
-#main .ya-chip { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: var(--year-pale, #f3effb); font: inherit; font-size: 14px; font-weight: 600; color: #3e3650; text-align: left; cursor: pointer }
+#main .ya-chip { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: var(--year-pale, #f3effb); font: inherit; font-size: 16px; font-weight: 600; color: #3e3650; text-align: left; cursor: pointer }
 #main .ya-chip span { display: grid; place-items: center; width: 24px; height: 24px; flex: none }
 #main .ya-chip svg { width: 20px; height: 20px }
-#main .ya-month-pin { padding: 2px 4px; font-size: 12.5px; color: #8a8494 }
+#main .ya-month-pin { padding: 2px 4px; font-size: 14px; color: #696372 }
 
 /* How changes connect: the areas each change touches */
 #main .ya-touch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
-#main .ya-touch-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 4px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; color: var(--year-ink, #5b4a8b) }
+#main .ya-touch-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 4px; border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; color: var(--year-ink, #5b4a8b) }
 #main .ya-touch-pill .cat-icon { width: 16px; height: 16px }
 #main .ya-chip em { flex: 1; font-style: normal }
 #main .ya-chip-areas { display: inline-flex; gap: 2px; font-style: normal }
 #main .ya-chip-areas .cat-icon { width: 16px; height: 16px }
-#main .ya-connect { margin: 4px 2px 0; font-size: 14.5px; line-height: 1.45; color: #5c5466 }
+#main .ya-connect { margin: 4px 2px 0; font-size: 16px; line-height: 1.45; color: #5c5466 }
 
 /* What it changes: the change, with a line branching to each area it touches */
 #main .ya-web { margin: 0 0 16px }
 #main .ya-web-root { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 999px; background: var(--year-pale, #f3effb); position: relative; z-index: 1 }
 #main .ya-web-root span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff }
 #main .ya-web-root svg { width: 22px; height: 22px }
-#main .ya-web-root b { font-size: 16px }
+#main .ya-web-root b { font-size: 17px }
 #main .ya-web-list { list-style: none; margin: 0; padding: 6px 0 0 26px; position: relative }
 #main .ya-web-list::before { content: ""; position: absolute; left: 26px; top: -4px; bottom: 30px; width: 2px; background: var(--year-ink, #5b4a8b); opacity: .25; border-radius: 2px }
 #main .ya-web-list li { position: relative; padding: 8px 0 0 22px }
@@ -74,10 +74,10 @@
 #main .ya-web-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--year-pale, #f3effb) }
 #main .ya-web-ic .cat-icon { width: 26px; height: 26px }
 #main .ya-web-copy { flex: 1; min-width: 0 }
-#main .ya-web-copy small { display: block; font-size: 12px; font-weight: 700; color: var(--year-ink, #5b4a8b) }
-#main .ya-web-copy b { display: block; font-size: 15.5px; line-height: 1.25 }
-#main .ya-web-copy span { display: block; margin-top: 1px; font-size: 13px; color: #7a7484 }
-#main .ya-chip em small { display: block; font-size: 12px; font-weight: 500; color: #8a8494 }
+#main .ya-web-copy small { display: block; font-size: 13.5px; font-weight: 700; color: var(--year-ink, #5b4a8b) }
+#main .ya-web-copy b { display: block; font-size: 17px; line-height: 1.25 }
+#main .ya-web-copy span { display: block; margin-top: 1px; font-size: 14px; color: #686371 }
+#main .ya-chip em small { display: block; font-size: 13.5px; font-weight: 500; color: #696372 }
 
 /* Month cards, compact: a small picture of the baby beside the month, the changes underneath */
 #main .ya-months { align-items: start; grid-auto-columns: 78% }
@@ -86,7 +86,7 @@
 #main .ya-month-art { position: relative; flex: none; width: 76px; height: 76px; border-radius: 20px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(43,40,64,.08) }
 #main .ya-month-art .home-month-scene, #main .ya-month-art svg { position: absolute; left: 50%; top: 52%; width: 150px; height: auto; transform: translate(-50%, -50%) }
 #main .ya-month-head { padding: 0 }
-#main .ya-month-head b { font-size: 19px }
+#main .ya-month-head b { font-size: 20px }
 #main .ya-month-list { padding: 8px 12px 12px }
 
 /* Timeline's own illustrations: one object per month for what's coming (Home keeps the growing baby) */
@@ -117,28 +117,28 @@
 #main .ya-pathpage .ya-row.is-next button{padding:14px 12px 14px 14px;border:1px solid var(--line);background:#fff;box-shadow:none;margin:6px 0}
 #main .ya-pathpage .ya-row.is-next .ya-row-art{width:46px;height:46px;border-radius:15px}
 #main .ya-pathpage .ya-row.is-next .ya-row-art svg{width:26px;height:26px}
-#main .ya-pathpage .ya-row.is-next b{font-size:16.5px;margin:1px 0}
+#main .ya-pathpage .ya-row.is-next b{font-size:18px;margin:1px 0}
 #main .ya-pathpage .ya-row.is-next .ya-node{top:30px;border-color:var(--year-ink);background:#fff}
 #main .ya-pathpage .ya-when{color:var(--year-ink)!important;font-weight:700}
-#main .ya-pathpage .ya-why{display:block;font-size:13.5px;line-height:1.35;color:#5c5466}
+#main .ya-pathpage .ya-why{display:block;font-size:15px;line-height:1.35;color:#5c5466}
 #main .ya-pathpage .ya-bar u{background:#2B2840}
 #main .ya-pathpage .ya-row:not(.is-next) button{background:transparent;box-shadow:none;padding:8px 10px;margin:0}
 #main .ya-pathpage .ya-row:not(.is-next) .ya-node{top:22px;width:8px;height:8px;left:-15px}
 #main .ya-pathpage .ya-row:not(.is-next) .ya-row-art{width:34px;height:34px;border-radius:12px}
 #main .ya-pathpage .ya-row:not(.is-next) .ya-row-art svg{width:20px;height:20px}
-#main .ya-pathpage .ya-row:not(.is-next) b{font-size:14.5px;font-weight:600}
-#main .ya-pathpage .ya-pin{padding:16px 0 4px 2px;font-size:13px;color:#8a8494}
-#main .ya-pathpage .ya-pin b{color:#2B2840;font-size:15px}
+#main .ya-pathpage .ya-row:not(.is-next) b{font-size:16px;font-weight:600}
+#main .ya-pathpage .ya-pin{padding:16px 0 4px 2px;font-size:14px;color:#696372}
+#main .ya-pathpage .ya-pin b{color:#2B2840;font-size:16px}
 #main .ya-pathpage .ya-pin .ya-node{top:20px}
 #main .ya-pathpage .ya-end .ya-node{background:#F0B3CB;border-color:#F0B3CB}
 #main .ya-behind{position:relative;padding:0 0 4px 2px}
 #main .ya-behind .ya-node{position:absolute;left:-15px;top:10px;width:8px;height:8px;border-radius:50%;background:#e6dfd4;border:2px solid #e6dfd4}
-#main .ya-behind>button{border:0;background:none;padding:4px 0;font:500 13px Figtree,system-ui,sans-serif;color:#8a8494;cursor:pointer}
+#main .ya-behind>button{border:0;background:none;padding:4px 0;font:500 14px Figtree,system-ui,sans-serif;color:#696372;cursor:pointer}
 #main .ya-behind>button span{display:inline-block;transition:transform .2s}
 #main .ya-behind.is-open>button span{transform:rotate(90deg)}
 #main .ya-behind-list{display:none;padding:2px 0 6px}
 #main .ya-behind.is-open .ya-behind-list{display:block}
-#main .ya-behind-list button{display:flex;align-items:center;gap:8px;width:100%;padding:5px 0;border:0;background:none;font:500 13.5px Figtree,system-ui,sans-serif;color:#8a8494;text-align:left;cursor:pointer}
+#main .ya-behind-list button{display:flex;align-items:center;gap:8px;width:100%;padding:5px 0;border:0;background:none;font:500 15px Figtree,system-ui,sans-serif;color:#696372;text-align:left;cursor:pointer}
 #main .ya-behind-list span{display:grid;place-items:center;width:24px;height:24px;opacity:.6}
 #main .ya-behind-list svg{width:18px;height:18px}
 
@@ -146,14 +146,14 @@
 /* A change's page: where it sits in the year */
 #main .ya-yearstrip{display:block;width:100%;margin:4px 0 14px;padding:12px 14px 10px;border:1px solid var(--line);border-radius:18px;background:#fff;font:inherit;color:inherit;text-align:left;cursor:pointer}
 #main .ya-ys-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-#main .ya-ys-top b{font-size:13px;font-weight:700;color:var(--year-ink)}
-#main .ya-ys-top em{font-style:normal;font-size:12.5px;font-weight:600;color:#7a4f6d}
+#main .ya-ys-top b{font-size:14px;font-weight:700;color:var(--year-ink)}
+#main .ya-ys-top em{font-style:normal;font-size:14px;font-weight:600;color:#7a4f6d}
 #main .ya-ys-bar{position:relative;display:block;height:8px;margin:26px 0 6px;border-radius:4px;background:#f1ece5}
 #main .ya-ys-bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--year-accent)}
 #main .ya-ys-bar u{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#2B2840}
-#main .ya-ys-bar u small{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#2B2840;text-decoration:none}
+#main .ya-ys-bar u small{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:#2B2840;text-decoration:none}
 #main .ya-ys-ticks{position:relative;display:block;height:14px}
-#main .ya-ys-ticks span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:#8a8494}
+#main .ya-ys-ticks span{position:absolute;transform:translateX(-50%);font-size:13px;color:#696372}
 #main .ya-ys-ticks span:first-child{transform:none}
 
 /* Icons only (Nov 9): item squares match the guides' rows (.hub-dot): 42px soft square, 13px corners, drawing filling it */
@@ -170,45 +170,45 @@
 
 /* Nov 14: "Signs it's close" as its own short list under the top card. */
 #main .ya-signs { list-style: none; margin: 0 0 18px; padding: 6px 16px; background: #fff; border: 1px solid var(--line, #efeaf2); border-radius: 20px }
-#main .ya-signs li { position: relative; padding: 10px 0 10px 18px; font-size: 14.5px; line-height: 21px; color: var(--ink, #2b2840) }
+#main .ya-signs li { position: relative; padding: 10px 0 10px 18px; font-size: 16px; line-height: 21px; color: var(--ink, #2b2840) }
 #main .ya-signs li + li { border-top: 1px solid var(--line, #efeaf2) }
 #main .ya-signs li::before { content: ''; position: absolute; left: 2px; top: 18px; width: 6px; height: 6px; border-radius: 50%; background: var(--year-ink, #7a4f6d) }
-#main .ya-signs-note { margin: -8px 2px 18px; font-size: 13px; line-height: 19px; color: var(--ink2, #5e5a75) }
+#main .ya-signs-note { margin: -8px 2px 18px; font-size: 14px; line-height: 19px; color: var(--ink2, #5e5a75) }
 
 /* Nov 23: read-ahead visuals. A photo with a pointing label, or a small chart: a curve, bars, dots, an example day, a strip. */
 #main .ya-photo { margin: 0 0 6px }
-#main .ya-cap { margin: 2px 4px 16px; font-size: 13px; line-height: 1.4; color: var(--muted, #6f6a65) }
+#main .ya-cap { margin: 2px 4px 16px; font-size: 14px; line-height: 1.4; color: var(--muted, #6f6a65) }
 #main .ya-curve { margin: 0 0 18px; padding: 16px 14px 12px; background: #fff; border: 1px solid var(--line, #efeaf2); border-radius: 20px }
 #main .ya-curve svg { display: block; width: 100%; height: 110px }
 #main .ya-curve figcaption { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px }
-#main .ya-curve figcaption span { font-size: 12.5px; line-height: 1.3; color: var(--muted, #6f6a65) }
+#main .ya-curve figcaption span { font-size: 14px; line-height: 1.3; color: var(--muted, #6f6a65) }
 #main .ya-curve figcaption span:nth-child(2) { text-align: center }
 #main .ya-curve figcaption span:last-child { text-align: right }
-#main .ya-curve figcaption b { display: block; color: var(--year-ink); font-size: 13px }
+#main .ya-curve figcaption b { display: block; color: var(--year-ink); font-size: 14px }
 #main .ya-bars, #main .ya-dots, #main .ya-days { margin: 0 0 18px; padding: 10px 14px; background: #fff; border: 1px solid var(--line, #efeaf2); border-radius: 20px }
 #main .ya-bars div { padding: 8px 0 }
 #main .ya-bars div + div { border-top: 1px solid var(--line, #efeaf2) }
-#main .ya-bars small { display: block; font-size: 13px; color: var(--muted, #6f6a65); margin-bottom: 6px }
+#main .ya-bars small { display: block; font-size: 14px; color: var(--muted, #6f6a65); margin-bottom: 6px }
 #main .ya-bars span { display: block; height: 26px; border-radius: 13px; background: var(--year-pale) }
-#main .ya-bars i { display: block; height: 100%; min-width: 64px; border-radius: 13px; background: var(--year-ink); color: #fff; font: 600 12.5px/26px inherit; font-style: normal; text-align: right; padding: 0 10px; box-sizing: border-box }
+#main .ya-bars i { display: block; height: 100%; min-width: 64px; border-radius: 13px; background: var(--year-ink); color: #fff; font: 600 14px/26px inherit; font-style: normal; text-align: right; padding: 0 10px; box-sizing: border-box }
 #main .ya-dots div { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 10px 0 }
 #main .ya-dots div + div { border-top: 1px solid var(--line, #efeaf2) }
-#main .ya-dots b { font-size: 14px }
+#main .ya-dots b { font-size: 16px }
 #main .ya-dots span { grid-row: 2; display: flex; gap: 5px }
 #main .ya-dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--year-accent) }
-#main .ya-dots small { grid-row: 2; font-size: 13px; color: var(--muted, #6f6a65) }
+#main .ya-dots small { grid-row: 2; font-size: 14px; color: var(--muted, #6f6a65) }
 #main .ya-days div { padding: 8px 0 }
-#main .ya-days b { display: block; font-size: 13.5px; margin-bottom: 6px }
+#main .ya-days b { display: block; font-size: 15px; margin-bottom: 6px }
 #main .ya-days div > span { position: relative; display: block; height: 22px; border-radius: 11px; background: var(--year-pale) }
 #main .ya-days i { position: absolute; top: 0; bottom: 0; border-radius: 11px; background: var(--year-ink) }
-#main .ya-days p { display: flex; justify-content: space-between; margin: 4px 0 0; font-size: 12px; color: var(--muted, #6f6a65) }
+#main .ya-days p { display: flex; justify-content: space-between; margin: 4px 0 0; font-size: 13.5px; color: var(--muted, #6f6a65) }
 #main .ya-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 18px; padding: 14px 10px; background: #fff; border: 1px solid var(--line, #efeaf2); border-radius: 20px; counter-reset: s }
 #main .ya-steps li { position: relative; text-align: center }
-#main .ya-steps li + li::before { content: '→'; position: absolute; left: -10px; top: 14px; color: var(--muted, #9a948e); font-size: 14px }
+#main .ya-steps li + li::before { content: '→'; position: absolute; left: -10px; top: 14px; color: var(--muted, #9a948e); font-size: 16px }
 #main .ya-steps i { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 6px; border-radius: 50%; background: var(--year-pale) }
 #main .ya-steps i svg { width: 26px; height: 26px; stroke: var(--year-ink); color: var(--year-ink) }
-#main .ya-steps b { display: block; font-size: 13.5px; line-height: 1.25 }
-#main .ya-steps small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.3; color: var(--muted, #6f6a65) }
+#main .ya-steps b { display: block; font-size: 15px; line-height: 1.25 }
+#main .ya-steps small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.3; color: var(--muted, #6f6a65) }
 
 #main .ya-grid4 .ph-grid { grid-template-columns: repeat(2, 1fr) }
 #main .ya-tex .ph-ages { grid-template-columns: repeat(3, 1fr) }
@@ -218,44 +218,44 @@
 #main .cs-lim-h { display: flex; align-items: center; gap: 6px; margin: 0 0 6px }
 #main .cs-lim-h i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--year-pale, #fdeee6); color: var(--year-ink, #8a4b2e) }
 #main .cs-lim-h i svg { width: 16px; height: 16px }
-#main .cs-lim-h b { font-size: 14px; font-weight: 700; color: var(--ink, #2c2833) }
-#main .cs-lims p { flex: 1; margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: #5e5a66 }
+#main .cs-lim-h b { font-size: 16px; font-weight: 700; color: var(--ink, #2c2833) }
+#main .cs-lims p { flex: 1; margin: 0 0 10px; font-size: 14px; line-height: 1.4; color: #5e5a66 }
 #main .cs-lim-img { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #e9e4dd }
 #main .cs-lim-img img { width: 100%; height: 100%; object-fit: cover; display: block }
-#main .cs-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); font-style: normal; background: #f7f4ee; color: #2c2833; border-radius: 6px; padding: 4px 8px; font-size: 10px; font-weight: 600; line-height: 1.15; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.35) }
-#main .cs-tag b { display: block; font-size: 14px }
+#main .cs-tag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); font-style: normal; background: #f7f4ee; color: #2c2833; border-radius: 6px; padding: 4px 8px; font-size: 13px; font-weight: 600; line-height: 1.15; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.35) }
+#main .cs-tag b { display: block; font-size: 16px }
 #main .cs-gap { position: absolute; left: 30%; right: 8%; top: 13%; height: 0; border-top: 2px dashed #d9ecc6 }
 #main .cs-legs { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 10px; border-radius: 20px; background: var(--year-pale, #fdeee6) }
 #main .cs-legs-img { position: relative; flex: none; width: 46%; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden }
 #main .cs-legs-img img { width: 100%; height: 100%; object-fit: cover; display: block }
 #main .cs-legs-img i { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #4f8a5b; color: #fff; box-shadow: 0 0 0 2px #fff }
 #main .cs-legs-img i svg { width: 16px; height: 16px }
-#main .cs-legs b { display: block; font-size: 15px; font-weight: 700; color: var(--ink, #2c2833); margin: 0 0 4px }
-#main .cs-legs p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #5e5a66 }
+#main .cs-legs b { display: block; font-size: 16px; font-weight: 700; color: var(--ink, #2c2833); margin: 0 0 4px }
+#main .cs-legs p { margin: 0; font-size: 15px; line-height: 1.45; color: #5e5a66 }
 #main .cs-next { background: #fffdf9; border: 1px solid var(--line, #ebe5de); border-radius: 20px; padding: 14px; margin: 0 0 18px }
 #main .cs-next-seats { display: flex; align-items: center; gap: 6px; margin: 0 0 12px }
-#main .cs-next-seats > span { flex: none; color: var(--year-ink, #8a4b2e); font-size: 18px }
+#main .cs-next-seats > span { flex: none; color: var(--year-ink, #8a4b2e); font-size: 20px }
 #main .cs-next figure { flex: 1; margin: 0; text-align: center; min-width: 0 }
 #main .cs-next figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; display: block; margin: 0 0 8px }
-#main .cs-next figcaption { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--year-pale, #fdeee6); font-size: 12px; line-height: 1.3; color: #5e5a66 }
-#main .cs-next figcaption b { display: block; font-size: 13px; color: var(--ink, #2c2833) }
-#main .cs-next > p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #3d3944 }
-#main .cs-next-go { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--year-ink, #8a4b2e); cursor: pointer }
+#main .cs-next figcaption { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--year-pale, #fdeee6); font-size: 13.5px; line-height: 1.3; color: #5e5a66 }
+#main .cs-next figcaption b { display: block; font-size: 14px; color: var(--ink, #2c2833) }
+#main .cs-next > p { margin: 0 0 10px; font-size: 16px; line-height: 1.5; color: #3d3944 }
+#main .cs-next-go { background: none; border: 0; padding: 0; font: inherit; font-size: 16px; font-weight: 600; color: var(--year-ink, #8a4b2e); cursor: pointer }
 #main .cs-lims { gap: 7px }
 #main .cs-lims section { padding: 10px 9px 9px }
 #main .cs-lim-h { gap: 5px }
 #main .cs-lim-h i { width: 24px; height: 24px }
 #main .cs-lim-h i svg { width: 14px; height: 14px }
-#main .cs-lim-h b { font-size: 13.5px }
+#main .cs-lim-h b { font-size: 15px }
 #main .cs-lim-img { aspect-ratio: 1 }
 #main .cs-tag { white-space: nowrap; padding: 5px 9px }
 #main .cs-legs-img { width: 42% }
-#main .cs-next-go { color: #9a5a3c }
+#main .cs-next-go { color: #935639 }
 #main .cs-tag b { white-space: nowrap !important; display: block; min-width: 3.2em }
 /* Car seat v2: hero with a callout; markers drawn on the limit photos */
 #main .cs-hero { position: relative; margin: 0 0 22px; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; background: #ece7e0 }
 #main .cs-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block }
-#main .cs-hero-call { position: absolute; top: 12px; right: 12px; max-width: 46%; font-style: normal; background: rgba(255,253,249,.95); color: #3d3944; border-radius: 14px; padding: 8px 11px; font-size: 13px; font-weight: 600; line-height: 1.3; box-shadow: 0 1px 4px rgba(0,0,0,.12) }
+#main .cs-hero-call { position: absolute; top: 12px; right: 12px; max-width: 46%; font-style: normal; background: rgba(255,253,249,.95); color: #3d3944; border-radius: 14px; padding: 8px 11px; font-size: 14px; font-weight: 600; line-height: 1.3; box-shadow: 0 1px 4px rgba(0,0,0,.12) }
 #main .cs-hero-arrow { position: absolute; top: 30px; right: 30%; width: 30%; height: auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)) }
 #main .cs-lims section { border-color: #efe9e2 }
 #main .cs-dash { position: absolute; height: 0; border-top: 2px dashed #e4f1d6; font-style: normal; filter: drop-shadow(0 0 1px rgba(0,0,0,.5)) }
@@ -266,12 +266,12 @@
 #main .cs-next { border: 0; background: transparent; padding: 0 }
 #main .cs-hero-call { left: 12px; right: auto; top: 14px; max-width: 38% }
 #main .cs-hero-arrow { top: 0; left: 0; right: auto; width: 100%; height: 100% }
-#main button.cs-next-go { color: #9a5a3c !important }
+#main button.cs-next-go { color: #935639 !important }
 /* Nov 28: read-ahead page blocks (Yarden's mockups) */
 #main .ya-pr .ya-go { cursor: pointer; grid-template-columns: 64px 1fr auto }
-#main .ya-chev { font-style: normal; color: #b3aca6; font-size: 20px; padding-left: 4px }
+#main .ya-chev { font-style: normal; color: #b3aca6; font-size: 22px; padding-left: 4px }
 #main .ya-tip { margin: 0 0 12px }
-#main .ya-tip-go { all: unset; display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--year-ink, #5b4a8a); cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+#main .ya-tip-go { all: unset; display: block; margin-top: 6px; font-size: 16px; font-weight: 600; color: var(--year-ink, #5b4a8a); cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
 #main .ya-grid { padding: 12px; margin: 0 0 12px }
 #main .ya-grid-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
 #main .ya-grid.is-two .ya-grid-row { grid-template-columns: 1fr 1fr }
@@ -279,44 +279,44 @@
 #main .ya-grid figure > span { display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #f3ece4 }
 #main .ya-grid figure img { width: 100%; height: 100%; object-fit: cover; display: block }
 #main .ya-grid figcaption { margin-top: 6px }
-#main .ya-grid figcaption b { display: block; font-size: 14px; font-weight: 700; color: var(--ink) }
-#main .ya-grid figcaption small { display: block; font-size: 12.5px; color: #5d5764; line-height: 1.3 }
-#main .ya-grid > p { margin: 10px 2px 0; font-size: 14px; line-height: 1.45; color: #3d3944 }
+#main .ya-grid figcaption b { display: block; font-size: 16px; font-weight: 700; color: var(--ink) }
+#main .ya-grid figcaption small { display: block; font-size: 14px; color: #5d5764; line-height: 1.3 }
+#main .ya-grid > p { margin: 10px 2px 0; font-size: 16px; line-height: 1.45; color: #3d3944 }
 #main .ya-grid .ya-tip-go { margin: 8px 2px 0 }
 #main .yb-card { padding: 14px; margin: 0 0 12px }
 #main .yb-h { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px }
 #main .yb-h + .yb-bar { margin-bottom: 14px }
-#main .yb-h b { font-size: 14.5px; font-weight: 700; color: var(--ink) }
-#main .yb-h small { font-size: 13px; color: #5d5764 }
+#main .yb-h b { font-size: 16px; font-weight: 700; color: var(--ink) }
+#main .yb-h small { font-size: 14px; color: #5d5764 }
 #main .yb-bar { position: relative; height: 22px; border-radius: 8px; background: transparent; overflow: hidden }
 #main .yb-bar i, #main .yb-key i { position: absolute; top: 0; bottom: 0; border-radius: 6px }
 #main .yb-bar .is-wake { background: #e8ecf3; border-radius: 8px }
 #main .yb-bar .is-nap, #main .yb-bar .is-sleep { background: #a397cc }
 #main .yb-bar .is-woke { background: #e9b9a1; border-radius: 3px; top: 3px; bottom: 3px }
 #main .yb-key .is-woke { background: #e9b9a1 }
-#main .yb-ends { display: flex; justify-content: space-between; margin: -8px 0 10px; font-size: 12.5px; color: #5d5764 }
-#main .yb-key { display: flex; gap: 16px; margin: 2px 0 8px; font-size: 13px; color: #5d5764 }
+#main .yb-ends { display: flex; justify-content: space-between; margin: -8px 0 10px; font-size: 14px; color: #5d5764 }
+#main .yb-key { display: flex; gap: 16px; margin: 2px 0 8px; font-size: 14px; color: #5d5764 }
 #main .yb-key span { display: inline-flex; align-items: center; gap: 6px }
 #main .yb-key i { position: static; display: inline-block; width: 12px; height: 12px; border-radius: 3px }
 #main .yb-key .is-wake { background: #e8ecf3 } 
 #main .yb-key .is-nap, #main .yb-key .is-sleep { background: #a397cc }
-#main .yb-card > p { margin: 0; font-size: 14px; line-height: 1.45; color: #3d3944 }
+#main .yb-card > p { margin: 0; font-size: 16px; line-height: 1.45; color: #3d3944 }
 #main .ya-feature { padding: 12px; margin: 0 0 12px }
 #main .ya-feature > span { display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; margin: 0 0 10px }
 #main .ya-feature img { width: 100%; height: 100%; object-fit: cover; display: block }
-#main .ya-feature b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 2px 4px }
-#main .ya-feature p { margin: 0 2px; font-size: 14px; line-height: 1.45; color: #3d3944 }
+#main .ya-feature b { display: block; font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 2px 4px }
+#main .ya-feature p { margin: 0 2px; font-size: 16px; line-height: 1.45; color: #3d3944 }
 #main .ya-feature > span { aspect-ratio: 2 / 1 }
 #main .ya-when > :last-child, #main .ya-when > :last-child > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important }
 #main .ya-two { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 0 0 12px }
 #main .ya-two > div { background: #fffdf9; border: 1px solid var(--line, #ebe5de); border-radius: 16px; padding: 12px 14px; min-height: 78px }
-#main .ya-two small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--year-ink, #8a4b6b); margin: 0 0 4px }
-#main .ya-two b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--ink) }
-#main .ya-two > span { color: #b3aca6; font-size: 18px }
+#main .ya-two small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--year-ink, #8a4b6b); margin: 0 0 4px }
+#main .ya-two b { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ink) }
+#main .ya-two > span { color: #b3aca6; font-size: 20px }
 #main .ya-grid.is-short figure > span { aspect-ratio: 4 / 3 }
 #main .ya-two > div { display: grid; grid-template-columns: 44px 1fr; column-gap: 10px; align-items: center }
 #main .ya-two-img { grid-row: span 2; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: #f3ece4 }
 #main .ya-two-img img { width: 100%; height: 100%; object-fit: cover; display: block }
 #main .ya-two { grid-template-columns: 1fr 14px 1fr; gap: 6px }
 #main .ya-two > div { padding: 10px }
-#main .ya-two b { font-size: 13.5px }
+#main .ya-two b { font-size: 15px }
