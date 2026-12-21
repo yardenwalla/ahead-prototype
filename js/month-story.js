@@ -188,7 +188,7 @@
   }
   function blocks() {
     var a = blob('#e98a6b', '#f6b39a', '#c96a4e'), b = blob('#7fae95', '#a9d0bb', '#5b8c73'), c = blob('#ffd98a', '#fff0c4', '#e9b85a');
-    var face = function (x, y, s, f, t, col) { return '<g class="st-stack" style="--i:' + t + '"><rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="18" fill="' + f + '"/><text x="' + (x + s / 2) + '" y="' + (y + s * .68) + '" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="' + (s * .52) + '" fill="' + col + '">' + ['A', 'B', 'C'][t] + '</text></g>'; };
+    var face = function (x, y, s, f, t, col) { return '<g class="st-stack" style="--i:' + t + '"><rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="18" fill="' + f + '"/><text x="' + (x + s / 2) + '" y="' + (y + s * .68) + '" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="' + (s * .52) + '" fill="' + col + '">' + ['A', 'B', 'C'][t] + '</text></g>'; };
     return svg('0 0 240 230', a.def + b.def + c.def, shadow(120, 220, 100) + face(24, 120, 96, a.url, 0, '#fffaf3') + face(122, 120, 96, b.url, 1, '#fffaf3') + face(72, 24, 96, c.url, 2, '#c4502f'));
   }
   var OBJ = { bunny: bunny, rings: rings, teether: teether, bottle: bottle, ball: ball, bowl: bowl, cup: cup, blocks: blocks };
@@ -289,7 +289,7 @@
     smile: function () { var w = blob('#fff3e6', '#ffffff', '#ecd6c3'); return '<div class="st-vis st-smile">' + svg('0 0 200 200', w.def, '<circle cx="100" cy="104" r="84" fill="' + w.url + '"/><circle cx="72" cy="92" r="7" fill="#2B2840"/><circle cx="128" cy="92" r="7" fill="#2B2840"/><ellipse cx="58" cy="120" rx="13" ry="8" fill="#f6c2cf"/><ellipse cx="142" cy="120" rx="13" ry="8" fill="#f6c2cf"/><path class="st-smilepath" d="M70 128 Q100 128 130 128" fill="none" stroke="#2B2840" stroke-width="7" stroke-linecap="round"/>') + '</div>'; }
   };
   function blocksPair() { var a = blob('#e98a6b', '#f6b39a', '#c96a4e'), b = blob('#7fae95', '#a9d0bb', '#5b8c73');
-    return '<span class="st-bl">' + svg('0 0 100 100', a.def, '<rect x="4" y="4" width="92" height="92" rx="18" fill="' + a.url + '"/><text x="50" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="50" fill="#fffaf3">A</text>') + '</span><span class="st-br">' + svg('0 0 100 100', b.def, '<rect x="4" y="4" width="92" height="92" rx="18" fill="' + b.url + '"/><text x="50" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="50" fill="#fffaf3">B</text>') + '</span>'; }
+    return '<span class="st-bl">' + svg('0 0 100 100', a.def, '<rect x="4" y="4" width="92" height="92" rx="18" fill="' + a.url + '"/><text x="50" y="68" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="50" fill="#fffaf3">A</text>') + '</span><span class="st-br">' + svg('0 0 100 100', b.def, '<rect x="4" y="4" width="92" height="92" rx="18" fill="' + b.url + '"/><text x="50" y="68" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="50" fill="#fffaf3">B</text>') + '</span>'; }
   // Each "coming up next" gets its own little scene.
   var NEXT = {
     babble: ['Ba-ba-ba!', 'Babbling strings of sounds is on the way. Answer her and she’ll babble right back.', 'babbling', 'babble'],
@@ -647,12 +647,12 @@
         head(100, 90, 42, 'closed', 'smile', true) +
         '<path d="M74 52 L78 26 L90 40 L100 20 L110 40 L122 26 L126 52 Z" fill="' + y.url + '"/><circle cx="100" cy="22" r="5" fill="#e98a6b"/>',
       2: sit({ mouth: 'o', arms: el(58, 150, 11, 22, S, 22) + el(146, 128, 11, 22, S, -50) + hand(156, 112) }) +
-        '<rect x="134" y="20" width="58" height="34" rx="14" fill="' + INK + '"/><path d="M146 52 l-6 12 l14 -12z" fill="' + INK + '"/><text x="163" y="43" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="#fffaf3">ooh!</text>',
+        '<rect x="134" y="20" width="58" height="34" rx="14" fill="' + INK + '"/><path d="M146 52 l-6 12 l14 -12z" fill="' + INK + '"/><text x="163" y="43" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="17" fill="#fffaf3">ooh!</text>',
       3: sit({ mouth: 'grin', eyes: 'closed', arms: el(52, 120, 11, 24, S, 40) + hand(42, 100) + el(148, 120, 11, 24, S, -40) + hand(158, 100) }) +
         '<rect x="22" y="40" width="9" height="9" rx="2" fill="#e98a6b" transform="rotate(20 26 44)"/><rect x="166" y="34" width="9" height="9" rx="2" fill="#ffd98a" transform="rotate(-15 170 38)"/><rect x="40" y="16" width="8" height="8" rx="2" fill="#7d6597"/><rect x="150" y="62" width="8" height="8" rx="2" fill="#7fae95" transform="rotate(30 154 66)"/>',
       4: el(116, 168, 54, 24, O) + el(158, 146, 10, 24, S, -38) + el(170, 128, 13, 9, S, -38) + el(146, 150, 10, 22, S, -20) + el(152, 130, 12, 9, S, -20) +
         el(62, 184, 24, 9, S) + el(96, 186, 22, 9, S) + '<g transform="rotate(-6 74 128)">' + head(74, 128, 40, 'wide', 'o') + '</g>' +
-        '<text x="140" y="66" font-family="Nunito,sans-serif" font-weight="900" font-size="34" fill="#ffd98a">✦</text><text x="118" y="38" font-family="Nunito,sans-serif" font-weight="900" font-size="20" fill="#e98a6b">✦</text>',
+        '<text x="140" y="66" font-family="Figtree,sans-serif" font-weight="900" font-size="34" fill="#ffd98a">✦</text><text x="118" y="38" font-family="Figtree,sans-serif" font-weight="900" font-size="20" fill="#e98a6b">✦</text>',
       5: sit({ legsUp: true, mouth: 'grin', arms: el(50, 132, 11, 22, S, 70) + hand(32, 124, 10) + el(150, 132, 11, 22, S, -70) + hand(168, 124, 10),
         over: el(78, 178, 12, 24, S, 60) + el(122, 178, 12, 24, S, -60) + el(56, 166, 15, 11, S, 30) + el(144, 166, 15, 11, S, -30) +
           '<circle cx="46" cy="160" r="3.6" fill="#de9d79"/><circle cx="52" cy="156" r="3.2" fill="#de9d79"/><circle cx="154" cy="160" r="3.6" fill="#de9d79"/><circle cx="148" cy="156" r="3.2" fill="#de9d79"/>' +

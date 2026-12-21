@@ -34,14 +34,14 @@ GUIDES = ['Health', 'Development', 'Sleep', 'Daily rhythm', 'Out and about', 'Ch
 # Measured Dec 20 from Childcare (d:sitter, d:pay) and Outings (d:hot). Tolerance is in px.
 SPEC = {
     'topcard': {'width': WIDTH - 32, 'pad': 16, 'radius': 20,
-                'title': {'family': 'Inter Display', 'size': 24, 'weight': 800, 'color': 'rgb(25, 28, 32)'},
+                'title': {'family': 'Figtree', 'size': 24, 'weight': 800, 'color': 'rgb(25, 28, 32)'},
                 'label': {'family': 'Figtree', 'size': 12.5, 'weight': 700, 'transform': 'uppercase'},
                 'lead': {'family': 'Figtree', 'size': 15, 'color': 'rgb(60, 69, 64)'},
                 'art': 112},
-    'title': {'family': 'Inter Display', 'size': 20, 'weight': 800, 'color': 'rgb(25, 28, 32)'},
+    'title': {'family': 'Figtree', 'size': 20, 'weight': 800, 'color': 'rgb(25, 28, 32)'},
     'card': {'width': WIDTH - 32, 'pad': 16, 'radius': 20, 'border': 0},
     'body': {'family': 'Figtree', 'sizes': [14, 15, 16]},
-    'tag': {'family': 'Inter', 'size': 13, 'weight': 750, 'radius': 20, 'nowrap': True},
+    'tag': {'family': 'Figtree', 'size': 13, 'weight': 750, 'radius': 20, 'nowrap': True},
 }
 
 MEASURE = r"""(SPEC) => {

@@ -1198,7 +1198,7 @@
 .story-card { position: relative; box-sizing: border-box; width: min(380px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: #FAF8F5; border-radius: 28px; padding: 20px 16px 16px; text-align: center }
 .story-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; font-size: 28px; line-height: 1; color: #5E5A75; cursor: pointer }
 .story-eyebrow { margin: 0 44px 2px; font-size: 14px; font-weight: 600; color: #5E5A75 }
-.story-card h2 { margin: 0 36px 12px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2 }
+.story-card h2 { margin: 0 36px 12px; font-family: Figtree, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2 }
 .story-seg { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 999px; background: #EFEAF2 }
 .story-seg button { min-width: 84px; min-height: 36px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 16px; font-weight: 600; color: #5E5A75; cursor: pointer }
 .story-seg button.is-on { background: #fff; color: #2B2840; box-shadow: 0 1px 2px rgba(43, 40, 64, .12) }
@@ -1601,7 +1601,7 @@ label:has(> .hub-photo-input:focus-visible) { outline: 2px solid #884866; outlin
 #main .mem-pick { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 60px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer }
 #main .mem-pick-tile { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; background: #efe8e4; box-sizing: border-box }
 #main .mem-pick-tile img { width: 100%; height: 100%; object-fit: cover; display: block }
-#main .mem-pick-tile b { font-family: Nunito, Figtree, sans-serif; font-size: 22px; font-weight: 700; color: #b9aaa6 }
+#main .mem-pick-tile b { font-family: Figtree, sans-serif; font-size: 22px; font-weight: 700; color: #b9aaa6 }
 #main .mem-pick small { font-size: 13px; font-weight: 600; color: #696372; white-space: nowrap }
 #main .mem-pick i { width: 4px; height: 4px; border-radius: 50%; background: transparent }
 #main .mem-pick i.has { background: #c9a5b8 }
@@ -1609,7 +1609,7 @@ label:has(> .hub-photo-input:focus-visible) { outline: 2px solid #884866; outlin
 #main .mem-pick.is-on small { color: #7a4f6d; font-weight: 750 }
 #main .mem-card { margin: 0 0 16px; padding: 18px 18px 14px; border-radius: 24px; background: #fffdf9; border: 1px solid #ece4dc }
 #main .mem-card-label { margin: 0; font-size: 14px; font-weight: 650; color: #6e655b }
-#main .mem-page h2.mem-card-title { margin: 2px 0 14px; font-family: Nunito, Figtree, sans-serif; font-size: 28px !important; font-weight: 800 !important; line-height: 1.15 !important; color: #302d3c }
+#main .mem-page h2.mem-card-title { margin: 2px 0 14px; font-family: Figtree, sans-serif; font-size: 28px !important; font-weight: 800 !important; line-height: 1.15 !important; color: #302d3c }
 #main .mem-card-media { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0 16px; border-radius: 18px; background: #f7efe9 }
 #main .mem-card-story { position: relative; display: block; width: 58%; padding: 0; border: 0; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #f5e8e2; box-shadow: 0 8px 20px rgba(43,40,64,.14); cursor: pointer }
 #main .mem-card-story img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s }
@@ -1726,7 +1726,7 @@ label:has(> .hub-photo-input:focus-visible) { outline: 2px solid #884866; outlin
 #main .care-often { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px }
 #main .care-often > div { border-radius: 16px; background: var(--sm-bg); padding: 12px 11px; display: flex; flex-direction: column; gap: 2px }
 #main .care-often small { font-size: 14px; font-weight: 650; color: var(--sm-ink) }
-#main .care-often b { font-family: Nunito, ui-rounded, sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; color: var(--ink, #302d3c); margin-top: 2px }
+#main .care-often b { font-family: Figtree, ui-rounded, sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; color: var(--ink, #302d3c); margin-top: 2px }
 #main .care-often span { font-size: 14px; color: var(--ink-2, #625f6d) }
 
 /* Rash pages: the rash's own small picture in the top card */

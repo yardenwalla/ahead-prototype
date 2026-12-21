@@ -36,7 +36,7 @@
     + '#main .ccx button.t{background:none;border:0;padding:0;width:100%;font-size:inherit}'
     + '#main .ccx button.xrow{background:none;border:0;width:100%;font-size:inherit}'
     + '#main .ccx button.next{width:100%;font-size:inherit}#main .ccx button.explore{display:block;width:100%;background:none;border:0;text-align:center}'
-    + '#main .ccx button.complete{text-align:center;font:750 16px Inter,sans-serif;color:#1c1a14}'
+    + '#main .ccx button.complete{text-align:center;font:750 16px Figtree,sans-serif;color:#1c1a14}'
     + '#main .ccx .tabs a{cursor:pointer;position:relative}#main .ccx .tabs a.is-now:not(.active)::after{content:"";position:absolute;top:6px;right:9px;width:6px;height:6px;border-radius:50%;background:#6b561c}'
     + '#main .ccx .steps3 .s svg{display:block;margin:0 auto;width:56px;height:48px}#main .ccx .steps3 .ar{align-self:flex-start;margin-top:14px}#main .ccx .steps3 .s:last-child svg{transform:scale(.84)}'
     + '#main .ccx .ccx-short{margin:0 0 12px}#main .ccx .ccx-short .r b{font-size:16px}'
