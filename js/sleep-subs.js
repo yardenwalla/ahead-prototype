@@ -307,9 +307,9 @@
      Never fall asleep with a baby on a sofa or armchair (AAP safe sleep). Awake times match the stage pages. */
   const BT = [
     ['fight', 'Fighting bedtime', ['Chatty, or fussy?', 'Chatty can mean not tired yet. Fussy and rubbing eyes can mean overtired.', 'Turning into a battle?', 'Take a short, calm break, then try again. If this keeps happening, look at how long {s’s} been awake before bed.']],
-    ['soon', 'Up soon after bed', ['Up 30–60 minutes after bed?', 'That often means {s} went down overtired.', 'So, what helps?', 'Move bedtime 15–30 minutes earlier.']],
-    ['split', 'Up for an hour at night', ['Wide awake and happy at 2 am?', 'Too much daytime sleep is often the reason.', 'So, what helps?', 'Keep the last nap shorter, and wake {o} at the same time each morning.']],
-    ['early', 'Up before 6', ['Up before 6 am?', 'Treat it like night: dark, quiet and brief.', 'So, what helps?', 'Often early light or overtiredness. Try blackout curtains or an earlier bedtime.']]];
+    ['soon', 'Up soon after bed', ['Up 30–60 minutes after bed?','Sometimes {s’s} overtired. Other times, {s} {weren’t|wasn’t} quite ready for bed.','So, what helps?','If {s’s} been awake a long time, try bedtime 15–30 minutes earlier. If {s} {weren’t|wasn’t} sleepy, try a little later.']],
+    ['split', 'Up for an hour at night', ['Wide awake in the middle of the night?','If this keeps happening, {s} may be getting more sleep during the day than {s} {need|needs}.','So, what helps?','Keep nighttime dark and boring. If it’s becoming a pattern, try shortening {p} last nap a little.']],
+    ['early', 'Up before 6', ['Up before 6 am?','Treat it like nighttime. Keep things dark, quiet and calm.','Still happening?','Check for early morning light and whether {s’s} getting enough sleep during the day. Sometimes bedtime needs adjusting, too.']]];
   let btI = null, btGo = null;
   const btAns = () => { const a = BT.find(x => x[0] === btI)[2];
     return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>`; };
