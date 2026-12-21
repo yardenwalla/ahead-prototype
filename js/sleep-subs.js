@@ -327,12 +327,12 @@
     const html = page('bedtime',
       hero('Bedtime trouble', 'Bedtime turned into a battle?', 'It’s usually timing. The stretch awake before bed is too short or too long.', chart)
       + `<section class="card"><h2>${F('So, what’s happening?')}</h2>${pick}</section>`
+      + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One change at a time.', p: 'Give each change a few nights before trying another.' })
       + `<div id="bt-arms">` + sec('Only falls asleep in your arms?', 'That’s common, and fine if it works for you. To step back, go slowly.', tiles([[SP + 'sleepy.jpg', 'Hold', 'Until sleepy', '50% 40%'], [SP + 'down.jpg', 'Into the crib', 'Hand on chest', '50% 40%'], [SP + 'chair-1.jpg', 'Sit nearby', 'Then by the door', '50% 40%']], true)
         + after('Already asleep? Wait for limp arms and slow breathing before laying {o} down.')) + `</div>`
       + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Feeling sleepy while holding {o}?', p: 'Put {o} in {p} crib, on {p} back. Never doze off together on a sofa or armchair.' })
       + (st >= 3 ? `<div id="bt-bye">` + sec('Crying as you leave?', 'Often from around 8 months. It shows how attached {s} {are|is}.', tiles([[SP + 'book.jpg', 'Same steps', 'Every night', '50% 40%'], [SP + 'goodbye.jpg', 'Same words', 'A short goodnight', '50% 40%'], [SP + 'crib.jpg', 'Then leave', 'Even if {s} {protest|protests}', '50% 40%']], true)
         + after('Pop back if needed, calm and brief. Sneaking out can make {o} watch you more.')) + `</div>` : '')
-      + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One change at a time.', p: 'Give each change a few nights before trying another.' })
       + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Waking comes with a fever, pain or poor feeding? Call {p} pediatrician. Trouble breathing or hard to wake? Call 911.')}</p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`
       + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
     const go = btGo; btI = null; btGo = null;
@@ -361,10 +361,10 @@
      night feeds; shift calories to the day gradually; no bottle in bed, which can cause tooth decay (AAP HealthyChildren
      "Getting your baby to sleep", "Baby bottle tooth decay"). */
   const nightfeeds = () => page('nightfeeds',
-    hero('Night feeds', 'Still feeding at night?', 'That’s normal. Many babies need one or two night feeds for months.',
-      `<div class="viz">${steps([['moon', 'Around 3 months', 'Still common'], ['clock', 'Around 6 months', 'Often fewer'], ['sun', 'Later in year one', 'Often none']])}</div>`,
-      'The feed closest to morning is usually the last to go.')
-    + `<section class="card"><h2>${F('Hungry, or just stirring?')}</h2><div class="corner">${K().A.bottle()}</div><p>${F('Settles in a minute without a feed? It was a stir, not hunger.')}</p></section>`
+    hero('Night feeds', 'Should you feed {o}?', 'If {s’s} hungry, yes. Many babies still need a feed or two at night for months.',
+      `<div class="viz">${tiles([[SP + 'nightfeed.jpg', 'Hungry', 'Hands to mouth, crying builds', '50% 40%'], [S + 'sl-close.jpg', 'Just stirring', 'Noises that fade in a minute', '40% 30%']])}</div>`)
+    + sec('So when do night feeds stop?', 'Slowly, over the first year.', steps([['moon', 'Around 3 months', 'Still common'], ['clock', 'Around 6 months', 'Often fewer'], ['sun', 'Later in year one', 'Often none']])
+      + after('The feed closest to morning is usually the last to go.'))
     + sec('Ready to drop one?', 'Ask {p} pediatrician first, to check {s’s} growing well.', rows([
       ['clock', 'Go slowly', 'A little shorter or smaller every few nights.'],
       ['sun', 'More by day', 'Full feeds while {s’s} awake.'],
