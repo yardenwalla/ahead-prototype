@@ -209,19 +209,19 @@
     hero('Sleep regression', 'Up every couple of hours again?', 'It has a name, and it’s a phase: the 4-month sleep regression.',
       `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)], ['Later', wakeLane(3)]])}</div>`,
       'It often eases within a few weeks.')
-    + sec('Wait. {S} can cry in {p} sleep?', 'Yep. {P} sleep is becoming more like yours, with clearer stages. Between cycles, {s} may grunt, whimper or even cry a little without fully waking.',
-      pair([['moon', 'Still asleep', 'Eyes closed, a cry that fades'], ['face', 'Awake', 'Eyes open, crying builds']]))
-    + sec('So, do you go straight in?', 'Give {o} a minute or two first, as long as {s’s} safe. Then help if {s} {need|needs} you.', rows([
-      ['sound', 'Pause and listen', 'If it fades, {s’s} settling.'],
-      ['moon', 'Keep it dark and boring', 'Low light, few words, then out.'],
+    + sec('Wait. {S} can cry in {p} sleep?', 'Yep. Between sleep cycles, {s} may whimper or cry without fully waking.',
+      pair([['moon', 'Still asleep', 'The cry fades'], ['face', 'Awake', 'The cry builds']]))
+    + sec('So, do you go straight in?', 'Not always.', rows([
+      ['sound', 'Pause and listen', 'A minute or two, if {s’s} safe.'],
+      ['moon', 'Keep it dark and boring', 'Low light, few words.'],
       ['bottle', 'Feed or comfort as needed', 'The way you always do.']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'No need to start sleep training.', p: 'Keep doing what works for you. This settles on its own.' })
-    + sec('And if it comes back later?', 'It might, for a week or two at a time.', tiles([
-      [SP + 'standing.jpg', 'New skills', 'Rolling, crawling or standing', '50% 25%'],
-      [SP + 'pickup.jpg', 'Separation anxiety', '{S} {notice|notices} when you’re gone', '50% 35%'],
-      [S + 'sl-night.jpg', 'Discomfort', 'Teething, congestion or illness', '50% 40%']], true)
-      + after('Keep things familiar, offer extra comfort when {s} {need|needs} it, and return to your usual rhythm when you can.'))
-    + `<section class="card"><h2>${F('Running on very little sleep yourself?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can, even for one night.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'No need to start sleep training.', p: 'Keep doing what works. This passes.' })
+    + sec('And if it comes back later?', 'It might, for a week or two.', tiles([
+      [SP + 'standing.jpg', 'New skills', 'Like standing', '50% 25%'],
+      [SP + 'pickup.jpg', 'Separation anxiety', 'Missing you', '50% 35%'],
+      [S + 'sl-night.jpg', 'Discomfort', 'Teeth or a cold', '50% 40%']], true)
+      + after('Keep things familiar, and comfort {o} a little more.'))
+    + `<section class="card"><h2>${F('Running on very little sleep yourself?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress };
