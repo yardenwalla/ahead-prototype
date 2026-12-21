@@ -327,11 +327,11 @@
     const html = page('bedtime',
       hero('Bedtime trouble', 'Bedtime turned into a battle?', 'It’s usually timing. The stretch awake before bed is too short or too long.', chart)
       + `<section class="card"><h2>${F('So, what’s happening?')}</h2>${pick}</section>`
-      + `<div id="bt-arms">` + sec('Only falls asleep in your arms?', 'That’s common. You can step back slowly, a few nights at a time.', steps([['heart', 'Hold', 'Until sleepy'], ['crib', 'Into the crib', 'Hand on chest'], ['moon', 'Sit nearby', 'Then by the door']])
-        + after('Feeding or rocking to sleep is fine, too, if it works for you.')) + `</div>`
+      + `<div id="bt-arms">` + sec('Only falls asleep in your arms?', 'That’s common, and fine if it works for you. To step back, go slowly.', tiles([[SP + 'sleepy.jpg', 'Hold', 'Until sleepy', '50% 40%'], [SP + 'down.jpg', 'Into the crib', 'Hand on chest', '50% 40%'], [SP + 'chair-1.jpg', 'Sit nearby', 'Then by the door', '50% 40%']], true)
+        + after('Already asleep? Wait for limp arms and slow breathing before laying {o} down.')) + `</div>`
       + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Feeling sleepy while holding {o}?', p: 'Put {o} in {p} crib, on {p} back. Never doze off together on a sofa or armchair.' })
-      + (st >= 3 ? `<div id="bt-bye">` + sec('Crying as you leave?', 'Often from around 8 months. It shows how attached {s} {are|is}.', pair([['heart', 'Same goodnight', 'Every night'], ['moon', 'Then leave', 'Even if {s} {protest|protests}']])
-        + after('Sneaking out can make {o} watch you more closely, so keep it predictable.')) + `</div>` : '')
+      + (st >= 3 ? `<div id="bt-bye">` + sec('Crying as you leave?', 'Often from around 8 months. It shows how attached {s} {are|is}.', tiles([[SP + 'book.jpg', 'Same steps', 'Every night', '50% 40%'], [SP + 'goodbye.jpg', 'Same words', 'A short goodnight', '50% 40%'], [SP + 'crib.jpg', 'Then leave', 'Even if {s} {protest|protests}', '50% 40%']], true)
+        + after('Pop back if needed, calm and brief. Sneaking out can make {o} watch you more.')) + `</div>` : '')
       + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One change at a time.', p: 'Give each change a few nights before trying another.' })
       + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Waking comes with a fever, pain or poor feeding? Call {p} pediatrician. Trouble breathing or hard to wake? Call 911.')}</p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`
       + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
