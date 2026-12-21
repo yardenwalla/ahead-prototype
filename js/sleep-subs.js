@@ -307,9 +307,9 @@
      Never fall asleep with a baby on a sofa or armchair (AAP safe sleep). Awake times match the stage pages. */
   const BT = [
     ['fight', 'Fighting bedtime', ['Chatty, or fussy?', 'Chatty can mean not tired yet. Fussy and rubbing eyes can mean overtired.', 'Turning into a battle?', 'Take a short, calm break, then try again. If this keeps happening, look at how long {s’s} been awake before bed.']],
-    ['soon', 'Up soon after bed', ['Up 30–60 minutes after bed?','Sometimes {s’s} overtired. Other times, {s} {weren’t|wasn’t} quite ready for bed.','So, what helps?','If {s’s} been awake a long time, try bedtime 15–30 minutes earlier. If {s} {weren’t|wasn’t} sleepy, try a little later.']],
-    ['split', 'Up for an hour at night', ['Wide awake in the middle of the night?','If this keeps happening, {s} may be getting more sleep during the day than {s} {need|needs}.','So, what helps?','Keep nighttime dark and boring. If it’s becoming a pattern, try shortening {p} last nap a little.']],
-    ['early', 'Up before 6', ['Up before 6 am?','Treat it like nighttime. Keep things dark, quiet and calm.','Still happening?','Check for early morning light and whether {s’s} getting enough sleep during the day. Sometimes bedtime needs adjusting, too.']]];
+    ['soon', 'Up soon after bed', ['Up 30–60 minutes after bed?','Sometimes {s’s} overtired. Other times, {s} {weren’t|wasn’t} quite ready for bed.','So, what helps?','Long day? Try bedtime 15–30 minutes earlier. Not sleepy? Try a little later.']],
+    ['split', 'Up for an hour at night', ['Wide awake at 2 am?','Keeps happening? {S} may be getting more daytime sleep than {s} {need|needs}.','So, what helps?','Keep nights dark and boring. Becoming a pattern? Try a slightly shorter last nap.']],
+    ['early', 'Up before 6', ['Up before 6 am?','Early light, daytime sleep or bedtime timing can all play a part.','So, what helps?','Keep it dark and calm. Still happening? Start with blackout curtains.']]];
   let btI = null, btGo = null;
   const btAns = () => { const a = BT.find(x => x[0] === btI)[2];
     return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>`; };
