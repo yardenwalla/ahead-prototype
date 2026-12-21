@@ -41,3 +41,10 @@
 #main .care-v2 .ct-need{margin-top:12px;padding:16px 16px 13px!important}
 #main .care-v2 .ct-need>h2{font:800 20px/23px 'Inter Display',Inter,sans-serif!important;letter-spacing:-.42px;color:#191c20;margin:0 0 8px!important}
 #main .care-v2 .ct-page p:not(.care-verdict):not(.hub-context):not(.hub-lead),#main .care-v2 .ct-page li{color:#3c4540}
+
+/* 6. Photo labels: the same tag as Childcare and Outings photos (measured Dec 20): 13px Inter 750, 3px 9px, pill,
+   cream with the guide's ink, soft shadow, one line, placed on what it names. No arrows. A video photo adds only the "See how it's done" pill. */
+#main .care-v2 .ct-hero .ct-tag{position:absolute;z-index:2;font:750 13px/18px Inter,sans-serif;padding:3px 9px;border-radius:20px;background:#fffaf0;color:#17697a;box-shadow:0 2px 6px rgba(0,0,0,.133);white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+#main .care-v2 .ct-hero .ct-tag.is-tl{left:3%;top:4%} #main .care-v2 .ct-hero .ct-tag.is-tr{right:3%;top:4%} #main .care-v2 .ct-hero .ct-tag.is-bl{left:3%;bottom:4%} #main .care-v2 .ct-hero .ct-tag.is-br{right:3%;bottom:4%}
+#main .care-v2 .ct-hero .ct-arrows{display:none}
+#main .care-v2 .ct-hero .ct-seehow{left:auto;right:12px;bottom:12px}

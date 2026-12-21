@@ -1179,7 +1179,15 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const ctArrows = calls => `<svg class="ct-arrows" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ctah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker></defs>${calls.map(([, at, x, y]) => {
       const [sx, sy] = CT_START[at], ex = x * 4, ey = y * 3, mx = (sx + ex) / 2, my = (sy + ey) / 2, dx = ex - sx, dy = ey - sy, bend = at === 'tl' || at === 'br' ? 0.25 : -0.25;
       return `<path d="M${sx} ${sy} Q${(mx - dy * bend).toFixed(0)} ${(my + dx * bend).toFixed(0)} ${ex} ${ey}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" marker-end="url(#ctah)" filter="drop-shadow(0 1px 2px rgba(0,0,0,.35))"/>`; }).join('')}</svg>`;
-  const ctPhoto2 = sh => { const calls = val(sh.call) || []; return `<figure class="ct-hero">${ctImg(sh.img, sh.alt)}${calls.length ? ctArrows(calls) : ''}${calls.map(([l, at]) => `<span class="ct-callout is-${at}">${F(l)}</span>`).join('')}</figure>`; };
+  // Dec 20 (Yarden: "none of the other guides use the arrows... keep it consistent"): photo labels are Childcare's
+  // tags, placed on or right beside what they name (left/top in % of the photo), never arrows.
+  const CT_TAG_AT = { 'A hand on {o}': [6, 52], 'Clean diaper ready': [62, 46], 'A damp cloth, no soaking': [5, 62], 'Feel the neck': [60, 66],
+    'Light layers': [8, 78], 'Just the white tip': [60, 8], 'Pad pressed back': [5, 82], '{P} head on your arm': [5, 24], 'Canopy up': [50, 12],
+    'A toy to hold': [10, 84], 'A hand on {p} tummy': [56, 26], 'A smear the size of a grain of rice': [16, 24], 'Wide-brim hat': [60, 10],
+    'Sunscreen on bare skin': [4, 86] };
+  const ctTags = calls => calls.map(([l, at]) => { const p = CT_TAG_AT[l];
+    return p ? `<span class="ct-tag" style="left:${p[0]}%;top:${p[1]}%">${F(l)}</span>` : `<span class="ct-tag is-${at}">${F(l)}</span>`; }).join('');
+  const ctPhoto2 = sh => { const calls = val(sh.call) || []; return `<figure class="ct-hero">${ctImg(sh.img, sh.alt)}${ctTags(calls)}</figure>`; };
   // "Have nearby" as small icons, the way the mockup shows it.
   const NEAR_ICON = { 'Towel': 'towel', 'Washcloth': 'folded', 'Warm water': 'basin', 'Bowl of warm water': 'basin', 'Clean diaper': 'diaper', 'Diaper': 'diaper', 'Little tub': 'bath', 'Mild soap': 'soap', 'Clean clothes': 'shirt',
     'Non-slip mat': 'mat', 'Unscented wipes': 'folded', 'Wipes': 'folded', 'Zinc diaper cream': 'soap', 'Small toy': 'toy', 'Toy': 'toy', 'Bath toys': 'duck', 'Pull-on diaper': 'diaper', 'Nail clippers or a file': 'nail',
@@ -1201,9 +1209,8 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
   const ctNeed = items => `<section class="ct-need"><h2>${F('What you’ll need')}</h2><div>${items.map((t, i) => `<span><i style="background:${SOFT[i % SOFT.length]}">${hubArt(NEAR_ICON[t] || 'heart', CAT)}</i><small>${F(t)}</small></span>`).join('')}</div></section>`;
   const ctSteps3 = mv => `<ol class="ct-steps3">${mv.map(([th, t, sub], i) => `<li><span class="ct-th3">${/^photo:/.test(th) ? `<img src="assets/${th.slice(6)}.jpg?v=5" alt="" loading="lazy">` : `<i style="background:${SOFT[(i + 2) % SOFT.length]}">${hubArt(th, CAT)}</i>`}</span><span class="ct-tx3"><em>${i + 1}</em><b>${F(val(t))}</b>${sub ? `<small>${ctSent(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
   const ctHero = (sh, video) => { const calls = val(sh.call) || [];
-    return `<figure class="ct-hero${video ? ' has-video' : ''}">${ctImg(sh.img, sh.alt)}${calls.length ? ctArrows(calls) : ''}${calls.map(([l, at]) => `<span class="ct-callout is-${at}">${F(l)}</span>`).join('')}`
-      + (video ? `<button class="ct-play" onclick="ctPlayHero(this,'${video[0]}')" aria-label="${F('Play video: ' + video[1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></button>`
-        + `<button class="ct-seehow" onclick="ctPlayHero(this,'${video[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.3v7.4l6-3.7Z" fill="currentColor"/></svg>${F('See how it’s done')}</button>` : '')
+    return `<figure class="ct-hero${video ? ' has-video' : ''}">${ctImg(sh.img, sh.alt)}${ctTags(calls)}`
+      + (video ? `<button class="ct-seehow" onclick="ctPlayHero(this,'${video[0]}')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.3v7.4l6-3.7Z" fill="currentColor"/></svg>${F('See how it’s done')}</button>` : '')
       + `</figure>`; };
   window.ctPlayHero = function (btn, id) { const fig = btn.closest('.ct-hero'); if (!fig) return;
     fig.classList.add('is-playing'); fig.innerHTML = `<iframe class="ct-hero-frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
@@ -1737,7 +1744,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
      what to do, the photo labels name the same things as the steps, and Good to know adds something the steps don't. */
   const HT = (q, o) => { if (o.call) showAs(q, o.call); delete o.call; Object.assign(q, o); };
   HT(TPL['p:sponge'], { why: 'Until the cord stump falls off, wash {o} with a damp cloth, not in water.',
-    call: [['Wrapped in a towel', 'br', 72, 72], ['A damp cloth, no soaking', 'bl', 34, 52]],
+    call: [['A damp cloth, no soaking', 'tl', 30, 50]],
     nearby: ['Towel', 'Washcloth', 'Bowl of warm water', 'Mild soap'],
     moves: [[PH('sp-1'), 'Get everything ready', 'Undress {o} on a towel in a warm room, and wrap {o} up. Test the water on your wrist: warm, not hot'],
       [PH('sp-2'), 'Wipe {p} eyes and face', 'Use plain water, and a clean corner of the cloth for each eye'],
@@ -1746,7 +1753,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     safe: [['hand', 'Keep a hand on {o} the whole time', 'Never step away from a changing table or bed']] });
   Object.assign(val(TPL['p:tub'].show), { alt: 'A parent bathes a baby wrapped in a thin cloth in a small tub, her forearm behind the baby’s shoulders and her hand behind the head' });
   HT(TPL['p:tub'], { why: () => careAge() < 1 ? 'Once the cord stump falls off and the belly button heals, {s} can have a real bath. Two or three a week is plenty.' : 'Two or three short baths a week is plenty.',
-    call: [['{P} head on your arm', 'tr', 53, 38]],
+    call: [['{P} head on your arm', 'tl', 40, 33]],
     nearby: ['Little tub', 'Towel', 'Washcloth', 'Mild soap'],
     moves: [[PH('tb-1'), 'Fill about 2 inches of water', 'Test it on your wrist. It should feel warm, not hot'],
       [PH('tb-hold'), 'Lower {o} in, feet first', 'Then rest {p} head and neck on your arm, like this'],
@@ -1772,7 +1779,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     safe: [['hand', 'Keep a hand on {o} in the bath', 'Never leave {o} alone in the water']] });
   [[TPL['h:diapers:0'], true], [TPL['h:diapers:1'], false]].forEach(([q, cord]) => HT(q, {
     why: 'Set everything within reach first. In a few days, it’s automatic.',
-    call: [['A hand on {o}', 'bl', 40, 46], ['Clean diaper ready', 'tr', 82, 84]],
+    call: [['A hand on {o}', 'bl', 40, 46], ['Clean diaper ready', 'br', 74, 34]],
     nearby: ['Clean diaper', 'Wipes', 'Changing pad'],
     moves: [[PH('dn-under'), 'Slide the clean one under', 'Roll {o} gently to one side and tuck it under the dirty diaper'],
       [PH('dn-2'), 'Open and wipe', 'Wipe front to back. Lots of poop? Wipe most of it off with the dirty diaper first. Let the skin air-dry for a moment'],
@@ -1781,7 +1788,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
       : anatomy() === 'girl' && cord && careAge() < 1 ? 'A little white discharge or a spot of blood in her diaper is normal in the first weeks. It comes from pregnancy hormones.' : 'Let the skin air-dry for a moment before the clean diaper goes on.',
     safe: [['hand', 'Keep a hand on {o} the whole time', 'Never step away from a changing table or bed']] }));
   HT(TPL['h:diapers:2'], { why: 'Once {s} {roll|rolls}, keep {o} busy and keep a hand on {o}.',
-    call: [['A toy to hold', 'tr', 34, 56], ['A hand on {p} tummy', 'br', 62, 46]],
+    call: [['A toy to hold', 'bl', 30, 60], ['A hand on {p} tummy', 'tr', 62, 44]],
     nearby: ['Clean diaper', 'Wipes', 'Small toy'],
     moves: [[PH('wg-1'), 'Set up before you start', 'Open the clean diaper and put the wipes within reach'],
       [PH('wg-2'), 'Give {o} something to hold', 'A toy, or the same song each time, keeps {o} busy'],
