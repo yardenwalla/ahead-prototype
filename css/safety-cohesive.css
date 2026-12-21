@@ -176,3 +176,173 @@
 #main .sfx .ic.sos{background:#fbe9e3}
 #main .sfx a.link{text-decoration:none}
 #main .sfx .urgent h2{color:#a2402c}
+/* Room pages: one "done" per room (Dec 18) */
+#main .sfx .roomdone{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0 14px;font:700 15px Inter,sans-serif;color:var(--brown)}
+#main .sfx .roomdone .undo{border:0;background:none;font:600 14px Inter,sans-serif;color:#7a6f5a;text-decoration:underline;padding:6px;cursor:pointer}
+#main .sfx .room em:empty{display:none}
+#main .sfx .naquiet{display:block;margin:-2px auto 12px;border:0;background:none;font:500 14px Inter,sans-serif;color:#7a6f5a;padding:8px;cursor:pointer}
+#main .sfx .card p.after{margin-top:12px}
+/* Crib heights: three tiles (Dec 19) */
+#main .sfx .cribs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#main .sfx .cribt{text-align:center}
+#main .sfx .cribt .cbox{background:#f4f0e8;border-radius:12px;padding:10px 6px}
+#main .sfx .cribt.on .cbox{background:#f2e6c4}
+#main .sfx .cribt svg{width:100%;height:auto;display:block}
+#main .sfx .cribt b{display:block;margin-top:8px;font:500 13px Inter,sans-serif;color:#6b5f48;white-space:nowrap}
+#main .sfx .cribt.on b{font-weight:700;color:#4a3d24}
+#main .sfx .cribt small{display:block;margin-top:2px;font:500 12.5px Inter,sans-serif;color:#4f7a4a;white-space:nowrap}
+/* Dec 19 design pass on step pages: same skeleton as Feeding and Health subpages, words unchanged */
+#main .sfx .shead{padding:6px 6px 16px}
+#main .sfx .shead .eyebrow{margin-bottom:6px}
+#main .sfx .shead h1{font:800 22px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;color:var(--ink);margin:0}
+#main .sfx .shead p.sl{font-size:15px;max-width:315px;line-height:1.45;color:var(--muted);margin:6px 0 0}
+#main .sfx .card.topv{background:var(--sand);box-shadow:none}
+#main .sfx .card.topv p{color:#4a3f2c}
+#main .sfx .card.topv .pair figure{background:#fff;border-radius:16px;padding:6px 6px 10px;margin:0}
+#main .sfx .card.topv .photo,#main .sfx .card.topv .diagram,#main .sfx .card.topv .cribs,#main .sfx .card.topv .bignum{background:#fff;border-radius:16px}
+#main .sfx .card.topv .photo{padding:6px}
+#main .sfx .card.topv .photo img{border-radius:12px}
+#main .sfx .card.topv .cribs{padding:10px}
+#main .sfx .card.topv .cribt:not(.on) .cbox{background:#fbf6ec}
+#main .sfx .card.topv p.after{border-top-color:rgba(121,91,44,.18)}
+#main .sfx .card.helpline{background:#fff;border:1px solid #f0d2c4;box-shadow:none}
+#main .sfx .feature .spot:empty{display:none}
+/* Dec 20 trial: newer card kit on step pages */
+#main .sfx .hero.hasvis{padding-bottom:14px}
+#main .sfx .hero.hasvis .hvis{margin-top:12px;background:#fff;border-radius:18px;padding:6px}
+#main .sfx .hero.hasvis .hvis .pair{margin:0}
+#main .sfx .hero.hasvis .hvis .photo{margin:0}
+#main .sfx .corner.ci{position:relative;width:56px;height:56px;margin:-2px -2px 4px 12px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+#main .sfx .corner.ci svg:not(.spark){width:32px;height:32px}
+#main .sfx .corner.ci .spark{position:absolute;right:-8px;top:-8px;width:18px;height:18px}
+#main .sfx .choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#main .sfx .choice .t{background:var(--soft);border-radius:16px;padding:14px 6px 12px;text-align:center}
+#main .sfx .choice .t:nth-child(2){background:#e9eef7}
+#main .sfx .choice .ic{display:block;margin:0 auto 6px;width:30px;height:30px}
+#main .sfx .choice .ic svg{width:30px;height:30px}
+#main .sfx .choice b{display:block;font:700 15px/1.25 'Inter Display',Inter,sans-serif;color:var(--ink)}
+#main .sfx .choice small{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:3px}
+#main .sfx .hero.hasvis > p{max-width:300px}
+#main .sfx .corner.ci{width:48px;height:48px;margin:2px -2px 2px 10px}
+#main .sfx .corner.ci svg:not(.spark){width:28px;height:28px}
+#main .sfx .card:has(.cit){position:relative}
+#main .sfx .corner.ci.cit{position:absolute;right:14px;top:12px;margin:0;float:none}
+#main .sfx .card h2.hasci{padding-right:58px;min-height:30px}
+#main .sfx .corner.ci.cit{width:40px;height:40px;top:14px}
+#main .sfx .corner.ci.cit svg:not(.spark){width:24px;height:24px}
+#main .sfx .card h2.hasci{min-height:40px;padding-right:52px;display:flex;align-items:center}
+#main .sfx .hero.hasvis h1{margin-top:4px}
+#main .sfx .hero.hasvis > p{font-size:14.5px;line-height:1.45;margin-top:6px}
+#main .sfx .hero.hasvis h1{margin-bottom:0}
+
+/* Dec 20: drawings from Yarden's story-redesign mock (CSS-only), scoped in .mk */
+#main .sfx .mk .paired{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#main .sfx .mk .tile{text-align:center;overflow:hidden;border-radius:10px;min-width:0;padding:9px 6px 8px;display:flex;flex-direction:column;gap:3px;align-items:center}
+#main .sfx .mk .tile b{font-size:13px;line-height:1.16;font-weight:800}
+#main .sfx .mk .tile small{font-size:11.5px;color:#59554d;line-height:1.2}
+#main .sfx .mk .measure{background:#faf0d9;border-radius:12px;padding:11px 10px;display:grid;grid-template-columns:98px 1fr;gap:11px;align-items:center}
+#main .sfx .mk .measure strong{font-size:25px;line-height:1;font-weight:800;color:#6a532c;letter-spacing:-.85px;display:block;margin-bottom:4px}
+#main .sfx .mk .measure p{font-size:12px;line-height:1.25}
+#main .sfx .mk .wiggle{display:flex;align-items:center;justify-content:center;gap:3px;color:#8f7541}
+#main .sfx .mk .wArrow{font-size:22px;font-weight:700}
+#main .sfx .mk .ruler{height:15px;width:45px;border:1.5px solid #b19a66;display:flex;align-items:flex-start;justify-content:space-around;background:#f9e5b8;border-radius:2px;transform:rotate(-8deg)}
+#main .sfx .mk .ruler i{width:1px;background:#b09a68;height:6px}
+#main .sfx .mk .ruler i:nth-child(2n){height:10px}
+#main .sfx .mk .blush{background:#f9eae3}
+#main .sfx .mk .sage{background:#e8f0e6}
+#main .sfx .mk .butter{background:#faf0d9}
+#main .sfx .mk .lavender{background:#ececf7}
+#main .sfx .mk .strapDiagram{height:47px;width:108px;position:relative;display:grid;place-items:center}
+#main .sfx .mk .webbing{height:46px;width:25px;background:repeating-linear-gradient(90deg,#645d52 0,#645d52 1px,#777065 2px,#777065 4px);border-radius:3px;box-shadow:inset 0 0 0 1px #514b44}
+#main .sfx .mk .fold{height:19px;width:25px;background:#8b8070;border:2px solid #62594e;border-radius:8px;position:absolute;top:15px;left:43px;transform:rotate(-20deg);box-shadow:2px 2px 0 #584f46}
+#main .sfx .mk .pinch{position:absolute;top:18px;width:27px;height:13px;border-radius:12px;background:#d5b596;border:1px solid #b99477}
+#main .sfx .mk .pinch.left{left:12px;transform:rotate(13deg)}
+#main .sfx .mk .pinch.right{right:12px;transform:rotate(-13deg)}
+#main .sfx .mk .folded .pinch.left{left:23px}
+#main .sfx .mk .folded .pinch.right{right:23px}
+#main .sfx .mk .rollIcon{position:relative;display:flex;width:78px;height:46px;align-items:center;justify-content:center}
+#main .sfx .mk .babyHead{width:18px;height:18px;border:1.7px solid #897b5b;background:#f8dfbf;border-radius:50%;position:absolute;top:6px;left:18px;z-index:2}
+#main .sfx .mk .babyBody{height:27px;width:18px;position:absolute;left:19px;top:21px;background:#fffefa;border:1.5px solid #9b8a68;border-radius:10px 10px 8px 8px;transform:rotate(-12deg)}
+#main .sfx .mk .turn{position:absolute;left:38px;top:9px;font-size:30px;color:#857142;line-height:1.2}
+#main .sfx .mk .lavender .turn{color:#79798e}
+#main .sfx .mk .tubeScene{height:112px;background:#faf3e3;border-radius:10px;position:relative;overflow:hidden}
+#main .sfx .mk .tube{position:absolute;width:113px;height:49px;background:linear-gradient(0deg,#b9975f,#e2cba4 47%,#c7a873);border-radius:24px 5px 5px 24px;transform:rotate(-12deg);top:18px;left:49%;box-shadow:0 5px 11px #b99b6d55}
+#main .sfx .mk .rim{position:absolute;left:-7px;top:0;width:36px;height:49px;border:5px solid #c4a87c;border-radius:50%;background:#886d45;box-shadow:inset 4px 1px 7px #715633}
+#main .sfx .mk .coin{position:absolute;left:25%;top:51px;width:30px;height:30px;border:3px double #af8a48;border-radius:50%;background:linear-gradient(130deg,#e8d295,#ad8847);display:grid;place-items:center;transform:rotate(-18deg);font-weight:800;color:#8d6b34;font-size:16px}
+#main .sfx .mk .coinArrow{position:absolute;left:36%;top:45px;font-size:25px;color:#928056}
+#main .sfx .mk .sceneCaption{position:absolute;bottom:8px;text-align:center;left:0;right:0;font-size:11px;color:#705d3c;font-weight:700}
+#main .sfx .mk .item{display:grid;grid-template-columns:51px 1fr;align-items:center;gap:10px}
+#main .sfx .mk .item+.item{border-top:1px solid #ebe6da;padding-top:8px}
+#main .sfx .mk .item b{font-size:14px;line-height:1.12;display:block;margin-bottom:2px}
+#main .sfx .mk .item p{font-size:13px;line-height:1.3}
+#main .sfx .mk .iconTile{background:#f5ebd3;width:51px;height:49px;border-radius:10px;position:relative;display:grid;place-items:center}
+#main .sfx .mk .remote{position:absolute;top:6px;left:9px;width:17px;height:33px;border-radius:5px;background:repeating-linear-gradient(0deg,#5a554b 0 3px,#918c80 3px 4px,#5a554b 4px 7px);transform:rotate(-12deg)}
+#main .sfx .mk .cell{position:absolute;left:26px;top:26px;width:18px;height:17px;border:2px solid #938d80;border-radius:50%;background:linear-gradient(140deg,#f8f5ed,#c7beae);box-shadow:0 2px 0 #aca293}
+#main .sfx .mk .magnet{background:#f2ece6}
+#main .sfx .mk .magnet i{height:24px;width:23px;border:7px solid #b47c5e;border-bottom:0;border-radius:14px 14px 0 0;transform:rotate(-30deg);position:relative}
+#main .sfx .mk .magnet i:before,#main .sfx .mk .magnet i:after{content:'';position:absolute;width:7px;height:7px;background:#8b9598;top:13px;left:-7px}
+#main .sfx .mk .magnet i:after{left:auto;right:-7px}
+#main .sfx .mk{margin-top:12px}
+#main .sfx .mk .tile b{color:var(--ink)}
+#main .sfx .mk .item p{margin:0;color:var(--muted)}
+#main .sfx .mk .item b{color:var(--ink)}
+#main .sfx .hero.hasvis p.hcap{max-width:none;margin:10px 2px 0;font-size:14px}
+#main .sfx .card p.why{margin-top:10px;font-size:14px;color:var(--muted)}
+/* Dec 20: line drawings replace the mock's CSS drawings */
+#main .sfx .mk .tile{border-radius:14px;padding:10px 6px}
+#main .sfx .mk .blush{background:#fbeee8}
+#main .sfx .mk .sage{background:var(--soft)}
+#main .sfx .mk .butter{background:var(--soft)}
+#main .sfx .mk .lavender{background:#fbeee8}
+#main .sfx .mk .tile .td{display:block;width:76px;height:64px}
+#main .sfx .mk .tile .td svg,#main .sfx .mk .wdraw svg,#main .sfx .mk .tubeD svg,#main .sfx .beside .bd svg{width:100%;height:100%;overflow:visible}
+#main .sfx .mk .tile b{font-size:14.5px}
+#main .sfx .mk .tile small{font-size:13px;color:var(--muted)}
+#main .sfx .mk .measure{background:var(--soft);border-radius:14px;grid-template-columns:96px 1fr}
+#main .sfx .mk .wdraw{width:96px;height:72px}
+#main .sfx .mk .measure p{font-size:13px;color:var(--muted);margin:0}
+#main .sfx .mk .measure strong{color:var(--ink)}
+#main .sfx .mk .tubeD{background:var(--soft);border-radius:14px;position:relative;height:124px;display:grid;place-items:center;padding:6px 0 22px}
+#main .sfx .mk .tubeD svg{width:120px;height:96px}
+#main .sfx .mk .sceneCaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--ink);font-weight:600}
+#main .sfx .mk .iconTile{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+#main .sfx .mk .iconTile.pk{background:#fbeee8}
+#main .sfx .mk .iconTile svg{width:26px;height:26px}
+#main .sfx .mk .item{grid-template-columns:44px 1fr;gap:12px}
+#main .sfx .beside{display:flex;align-items:center;gap:12px}
+#main .sfx .beside p{flex:1;margin:0}
+#main .sfx .beside .bd{flex:none;width:64px;height:56px}
+#main .sfx .mk .tile .td{width:88px;height:70px}
+#main .sfx .mk .item+.item{margin-top:8px}
+#main .sfx .strip{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:12px}
+#main .sfx .strip b{display:block;font-size:14.5px;color:var(--ink)}
+#main .sfx .strip span{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:2px}
+#main .sfx .mk .diag{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:14px}
+#main .sfx .mk .diag .dd{flex:none;width:108px;height:88px}
+#main .sfx .mk .diag .dd svg{width:100%;height:100%;overflow:visible}
+#main .sfx .mk .diag b{display:block;font-size:15px;color:var(--ink)}
+#main .sfx .mk .diag small{display:block;font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:2px}
+#main .sfx .cribt small.q{color:var(--muted)}
+#main .sfx .mk .flow{background:var(--soft);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:space-around}
+#main .sfx .mk .flow span{display:flex;flex-direction:column;align-items:center;gap:4px}
+#main .sfx .mk .flow i{display:block;width:80px;height:64px}
+#main .sfx .mk .flow i svg{width:100%;height:100%;overflow:visible}
+#main .sfx .mk .flow b{font-size:13.5px;color:var(--ink)}
+#main .sfx .mk .flow em{font-style:normal;font-size:22px;color:var(--ink)}
+/* Dec 20: top card spacing matches Sleep and Childcare (eyebrow → title 6px, title → lead 4px), title 24px per the type scale */
+#main .sfx section.hero.hasvis > .eyebrow{margin:0}
+#main .sfx section.hero.hasvis > h1{font-size:24px;line-height:1.15;margin:6px 0 0;padding:0}
+#main .sfx section.hero.hasvis > p:not(.hcap){margin:4px 0 0;padding:0}
+#main .sfx section.hero.hasvis{gap:0}
+#main .sfx section.hero.hasvis > h1{font-size:22px}
+#main .sfx section.hero.hasvis > .hvis{margin-top:12px}
+/* Dec 20: step-page additions on the app's type scale (merged from main): top title 24, body 16, top-card lead 15, secondary 14 */
+#main .sfx section.hero.hasvis > h1{font-size:24px}
+#main .sfx section.hero.hasvis > p:not(.hcap){font-size:15px}
+#main .sfx .hero.hasvis p.hcap{font-size:15px}
+#main .sfx .card p.why{font-size:16px}
+#main .sfx .mk .tile b{font-size:16px}
+#main .sfx .mk .tile small,#main .sfx .mk .measure p,#main .sfx .mk .sceneCaption,#main .sfx .strip span,#main .sfx .mk .diag small,#main .sfx .mk .item p,#main .sfx .mk .flow b,#main .sfx .cribt small.q{font-size:14px}
+#main .sfx .mk .item b,#main .sfx .mk .diag b,#main .sfx .strip b{font-size:16px}
+#main .sfx .choice small{font-size:14px}
+#main .sfx .cribt small{font-size:14px}
