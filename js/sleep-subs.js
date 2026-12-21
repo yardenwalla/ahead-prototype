@@ -211,16 +211,16 @@
       'It often gets easier over the next few weeks.')
     + sec('Wait. {S} can cry in {p} sleep?', 'Yep! A grunt, whimper or even a short cry can happen between sleep cycles. It doesn’t always mean {s’s} awake.',
       pair([['moon', 'Cry fades', '{S} may still be asleep.'], ['face', 'Cry builds', '{S} probably {need|needs} you.']]))
-    + sec('So, do you go straight in?', 'Not always.', rows([
+    + sec('So, do you go straight in?', 'Not if {s’s} settling. Give {o} a moment first.', rows([
       ['sound', 'Pause and listen', 'A minute or two, if {s’s} safe.'],
       ['moon', 'Keep it dark and boring', 'Low light, few words.'],
       ['bottle', 'Feed or comfort as needed', 'The way you always do.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'No need to start sleep training.', p: 'Keep doing what works. This passes.' })
-    + sec('And if it comes back later?', 'It might, for a week or two.', tiles([
+    + sec('And if it comes back later?', 'New skills, separation anxiety or discomfort can interrupt sleep again.', tiles([
       [SP + 'standing.jpg', 'New skills', 'Like standing', '50% 25%'],
       [SP + 'pickup.jpg', 'Separation anxiety', 'Missing you', '50% 35%'],
       [S + 'sl-night.jpg', 'Discomfort', 'Teeth or a cold', '50% 40%']], true)
-      + after('Keep things familiar, and comfort {o} a little more.'))
+      + after('Keep {p} routine familiar, and offer extra comfort when {s} {need|needs} it.'))
     + `<section class="card"><h2>${F('And what about your sleep?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
