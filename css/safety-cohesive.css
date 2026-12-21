@@ -329,3 +329,10 @@
 #main .sfx .mk .flow i svg{width:100%;height:100%;overflow:visible}
 #main .sfx .mk .flow b{font-size:13.5px;color:var(--ink)}
 #main .sfx .mk .flow em{font-style:normal;font-size:22px;color:var(--ink)}
+/* Dec 20: top card spacing matches Sleep and Childcare (eyebrow → title 6px, title → lead 4px), title 24px per the type scale */
+#main .sfx section.hero.hasvis > .eyebrow{margin:0}
+#main .sfx section.hero.hasvis > h1{font-size:24px;line-height:1.15;margin:6px 0 0;padding:0}
+#main .sfx section.hero.hasvis > p:not(.hcap){margin:4px 0 0;padding:0}
+#main .sfx section.hero.hasvis{gap:0}
+#main .sfx section.hero.hasvis > h1{font-size:22px}
+#main .sfx section.hero.hasvis > .hvis{margin-top:12px}
