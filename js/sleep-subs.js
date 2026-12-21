@@ -236,14 +236,15 @@
     long: [[['sl', 3, 'Nap'], ['up', 4, 'Awake'], ['lt', 1, '']], 'Bedtime moves later. If it would get too late, wake {o} gently.'],
     none: [[['up', 5.2, 'Awake'], ['lt', 2.8, 'Bed']], 'Bring bedtime about 30 minutes earlier.']
   };
-  const napViz = k => `${K().lanes([['Usual', [['sl', 2, 'Nap'], ['up', 4, 'Awake'], ['lt', 2, 'Bed']]], ['Today', NAPS[k][0]]])}<p class="vnote">${F(NAPS[k][1])}</p>`;
+  const napNote = k => k === 'short' && stage() <= 3 ? 'Common until about 5–6 months. Move the next sleep earlier.' : NAPS[k][1];
+  const napViz = k => `${K().lanes([['Usual', [['sl', 2, 'Nap'], ['up', 4, 'Awake'], ['lt', 2, 'Bed']]], ['Today', NAPS[k][0]]])}<p class="vnote">${F(napNote(k))}</p>`;
   VIEW.nap = napViz;
   const naps = () => { const k = napTab; napTab = 'short'; const aw = AWAKE[Math.min(Math.max(stage(), 2), 4)];
     return page('naps',
     hero('Naps off plan', 'That wasn’t the nap you planned.', 'Short, long or skipped, the fix is usually the same: move the next sleep.',
       `<div class="viz" data-sw="nap"><p class="vh">${F('The rest of the day · example')}</p>${seg('nap', [['short', 'Short nap'], ['long', 'Long nap'], ['none', 'No nap']], k)}<div data-out="nap">${napViz(k)}</div></div>`)
     + sec('Won’t nap at all?', 'You can’t make a baby sleep. Aim for a little rest instead.', steps([['clock', 'Try first', '20–30 minutes'], ['heart', 'Take a break', 'Up for a cuddle'], ['crib', 'Try again', 'Or next nap']]))
-    + sec('Too tired, or not tired enough?', 'They can look alike, but the fix is opposite.', pair([['face', 'Happy, chatty', 'Try a little later.'], ['cloud', 'Rubbing eyes', 'Start a little earlier.']]))
+    + sec('Too tired, or not tired enough?', 'They can look alike, but the fix is opposite.', tiles([[SP + 'ill/happy.jpg', 'Happy, chatty', 'Try a little later', '50% 35%'], [SP + 'ill/overtired.jpg', 'Rubbing eyes', 'Start a little earlier', '50% 35%']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'A nap on the go counts.', p: 'Dozed off in the car seat? Move {o} to a flat, safe spot.' })
     + `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><div class="corner">${K().A.sun()}</div><p>${F('Keep tomorrow’s wake-up time the same. It resets the day.')}</p></section>`
     + note(`Before bed, aim for about ${aw} awake, so {s’s} tired enough to settle.`)
