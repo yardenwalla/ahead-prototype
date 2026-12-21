@@ -226,7 +226,7 @@
   const regress = () => page('regress',
     hero('Changing sleep', 'How long is this going to last?', 'Just when nights were getting easier. The extra waking often eases in a few weeks.',
       `<div class="viz" data-sw="cyc"><p class="vh">${F('What’s different now?')}</p>${seg('cyc', [['before', 'Before'], ['now', 'Now']], 'now')}<div data-out="cyc">${cycViz('now')}</div></div>`)
-    + plain('Did we do something wrong?', 'heart', 'No. This change is part of how {p} sleep develops. You haven’t undone {p} progress.')
+    + plain('Did we undo all that progress?', 'heart', 'Not at all. You haven’t taught {o} to sleep badly. {P} sleep is changing, not going backward.')
     + sec('So do we just wait it out?', '', rows([['clock', 'Pause if {s’s} only stirring.', '{S} may settle between cycles.', 'Sleep:d:wakes'], ['moon', 'Keep nighttime boring.', 'Dim lights, quiet voices, little to see.'], ['bottle', 'Feed or comfort {o}.', 'Whenever {s} {need|needs} it. Not every waking is practice.']]))
     + plain('And if it doesn’t pass?', 'sun', 'If nights stay hard, look at {p} daytime sleep, feeding and comfort, not just the regression.')
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'cloud', h: 'No need to sleep train.', p: 'Keep doing what works for your family.' }));
@@ -235,7 +235,7 @@
     hero('Night wakings', 'Is {s} waking up, or just making noise?', 'Before you rush in, take a look. Babies can be surprisingly noisy in their sleep.',
       `<div class="viz" data-sw="stir">${seg('stir', [['stir', 'Just stirring'], ['awake', 'Really awake']], 'stir')}<div data-out="stir">${stirViz('stir')}</div></div>`)
     + sec('{S’s} definitely awake. Now what?', '', rows([['bottle', 'Hungry?', 'Most babies under 6 months still wake to feed.'], ['pajamas', 'Too warm?', 'Feel {p} chest or neck. Sweaty means too warm.'], ['heart', 'Just needs you?', 'Try a quiet voice or a gentle touch.', 'Sleep:d:backtosleep']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Was {s} really hungry?', p: 'If {s} {settle|settles} in a minute or two without a feed, probably not that time.', flinks: [['How to think about night feeds', 'Sleep:d:nightfeeds']] }));
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Oh, {s} settled without milk?', p: 'Hunger may not have been the reason that time. {S} can still need a feed at the next waking.', flinks: [['How to think about night feeds', 'Sleep:d:nightfeeds']] }));
 
   const nightfeeds = () => page('nightfeeds',
     hero('Night feeds', 'Is {s} hungry every time {s} {wake|wakes}?', 'Maybe. Four-month-olds can still need milk overnight, even when they’re waking more.',
@@ -271,7 +271,7 @@
       `<div class="viz vside"><div class="vd">${K().A.crib()}</div><p>${F('It’s one way to change how much help {s} {need|needs} to fall asleep. Many families consider it around 4–6 months.')}</p></div>`)
     + `<section class="card"><h2>${F('But what if we’d like to try?')}</h2><p>${F('Think about how hands-on you want to be. Every baby responds differently.')}</p><div class="rows">${METHODS.map(([k, t, sub, cry, to], i) => `<a class="r" role="button" tabindex="0" onclick="${K().go(to)}"><span class="ic c${i}">${icon(k)}</span><span class="t"><b>${F(t)}</b><small>${F(sub)}</small><em class="cry">${F(cry)}</em></span><span class="chev">›</span></a>`).join('')}</div></section>`
     + `<section class="card"><h2>${F('What if bedtime is the problem?')}</h2><p>${F('Bedtime fading starts when {s} naturally {fall|falls} asleep, then slowly moves earlier. It usually means the least crying.')}</p><div class="fade"><input type="range" min="1200" max="1260" step="15" value="1230" oninput="slsFade(this.value)" aria-label="${esc(F('An example bedtime'))}"><div class="fadeax"><span>8 pm</span><span>9 pm</span></div></div><div data-out="fade">${fadeViz(1230)}</div>${K().link(['Bedtime fading, step by step', 'Sleep:d:method:4'])}</section>`
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Picked an approach? Give it some time.', p: 'Try about 1–2 weeks, with every caregiver doing the same. Rethink it if {s’s} ill or it isn’t working.' })
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Ready to try? Make a plan together.', p: 'Agree on what you’ll each do at wake-ups, then give it about 1⁠–⁠2 weeks. Rethink it if {s’s} ill or it isn’t working.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'bottle', h: 'Check with {p} pediatrician first.', p: 'Falling asleep on {p} own doesn’t mean {s} no longer {need|needs} milk at night.' }));
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:backtosleep': backtosleep, 'd:settle4': settle4, 'settle': training };
