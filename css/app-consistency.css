@@ -53,3 +53,6 @@ html body #main .category-directory>.category-directory-row,html body #main .cat
 .ah-pin.is-bl{flex-direction:column;align-items:flex-end;transform:translate(calc(-100% + 7.5px),-7.5px)} .ah-pin.is-bl span{margin-top:4px}
 /* A caption names the whole photo: the same tag, no ring, at the bottom-left corner. */
 .ah-cap{position:absolute;z-index:2;left:12px;bottom:12px;font:750 13px/18px Inter,sans-serif;color:var(--pin-ink);background:var(--pin-bg);border:1px solid var(--pin-edge);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
+
+/* Feeding's packing photo: its three corner captions in the caption style. */
+#main .fv3-pk .x-pph :is(.x-l1,.x-l2,.x-l3){font:750 13px/18px Inter,sans-serif!important;color:var(--pin-ink)!important;background:var(--pin-bg)!important;border:1px solid var(--pin-edge)!important;border-radius:20px!important;padding:3px 9px!important;box-shadow:0 2px 6px #0002!important;white-space:nowrap}

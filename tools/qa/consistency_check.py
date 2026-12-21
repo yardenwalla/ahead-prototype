@@ -55,9 +55,10 @@ const near = (a, b) => { const x = (a.match(/\d+/g) || []).map(Number), y = (b.m
 const urgent = c => { const x = (c.match(/\d+/g) || []).map(Number); return x[0] > 120 && x[1] < 90 && x[2] < 80; };  // red titles on urgent cards are the urgent-card style
 const blocks = [];  // signatures of building blocks on this page, for ONEOFF
 // Top card: the first tinted, rounded, full-width block holding the page's h1.
-const h1 = [...main.querySelectorAll('h1')].find(vis);
+const cardOf = h => { let c = h.parentElement; while (c && c !== main && !(tinted(bg(c)) && parseFloat(getComputedStyle(c).borderTopLeftRadius) >= 12)) c = c.parentElement; return c && c !== main ? c : null; };
+const h1 = [...main.querySelectorAll('h1')].find(h => vis(h) && cardOf(h));
 if (h1) {
-  let card = h1.parentElement; while (card && card !== main && !(tinted(bg(card)) && parseFloat(getComputedStyle(card).borderTopLeftRadius) >= 12)) card = card.parentElement;
+  let card = cardOf(h1);
   if (card && card !== main) {
     const c = getComputedStyle(card), r = card.getBoundingClientRect(), t = getComputedStyle(h1), S = SPEC.topcard, bad = [];
     if (Math.abs(r.width - S.width) > 2) bad.push('width ' + Math.round(r.width));
@@ -78,8 +79,9 @@ if (h1) {
       if (px(l.fontSize) !== S.lead.size) bad.push('lead size ' + l.fontSize);
       if (fam(l) !== S.lead.family) bad.push('lead font ' + fam(l));
       if (!near(l.color, S.lead.color)) bad.push('lead color ' + l.color); }
-    const art = [...card.querySelectorAll('svg, img')].filter(vis).map(e => e.getBoundingClientRect()).filter(b => b.width >= 30).sort((a, b) => b.width - a.width)[0];
-    if (art && art.width < r.width * 0.8 && Math.abs(art.width - S.art) > 8) bad.push('drawing ' + Math.round(art.width) + 'px');
+    // the top card's picture is a 112px drawing (or a full-width photo), never a small icon in a box
+    const art = [...card.querySelectorAll('svg, img')].filter(e => vis(e) && !e.closest('button, .eyebrow, .care-verdict, .hub-context')).map(e => e.getBoundingClientRect()).filter(b => b.width >= 16).sort((a, b) => b.width - a.width)[0];
+    if (art && art.width < r.width * 0.8 && Math.abs(art.width - S.art) > 8) bad.push(art.width < 70 ? 'small icon instead of a drawing (' + Math.round(art.width) + 'px)' : 'drawing ' + Math.round(art.width) + 'px');
     if (bad.length) out.push({ rule: 'TOPCARD', el: name(card), text: txt(h1), detail: bad.join('; ') });
     blocks.push('topcard');
   }
@@ -115,9 +117,9 @@ for (const img of main.querySelectorAll('img')) {
   if (!vis(img)) continue; const box = img.parentElement; const ir = img.getBoundingClientRect(); if (ir.width < 150) continue;
   for (const e of box.querySelectorAll('span, b, em, small, button, div')) {
     if (e === img || !vis(e) || e.contains(img)) continue; const c = getComputedStyle(e);
-    if (c.position !== 'absolute' || !txt(e) || txt(e).length > 48 || e.children.length > 2 || e.closest('.ah-pin, .sf-pin, .ssw-pin') !== e && e.closest('.ah-pin, .sf-pin, .ssw-pin')) continue;
+    if (c.position !== 'absolute' || !txt(e) || txt(e).length > 48 || e.children.length > 2 || e.closest('.ah-pin, .sf-pin, .ssw-pin, .pin') !== e && e.closest('.ah-pin, .sf-pin, .ssw-pin, .pin') || e.matches('.nb, button.lab.hs')) continue;  // .nb = step numbers, .lab.hs = tappable photo buttons
     // a pin is a ring (<i>) plus a tag (<span>): check the tag, and that the ring is there
-    const isPin = e.matches('.ah-pin, .sf-pin, .ssw-pin'); const tag = isPin ? e.querySelector(':scope > span') : e; if (!tag) continue;
+    const isPin = e.matches('.ah-pin, .sf-pin, .ssw-pin, .pin') && !!e.querySelector(':scope > i'); const tag = isPin ? e.querySelector(':scope > span') : e; if (!tag) continue;
     const S = SPEC.tag, bad = []; const tc = getComputedStyle(tag);
     if (fam(tc) !== S.family) bad.push('font ' + fam(tc));
     if (px(tc.fontSize) !== S.size) bad.push('size ' + tc.fontSize);
