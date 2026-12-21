@@ -45,13 +45,18 @@
     note.className = 'stage-note'; note.setAttribute('data-k', key); note.setAttribute('role', 'status');
     var eb = hero.querySelector('.eyebrow'); var ink = nav.style.getPropertyValue('--tab-ink') || (eb ? getComputedStyle(eb).color : '');
     if (ink) note.style.setProperty('--sn-ink', ink);
-    var txt = document.createElement('span'); txt.textContent = ahead ? 'Looking ahead' : 'Looking back'; note.appendChild(txt);
+    var txt = document.createElement('span'); txt.textContent = ahead ? 'Looking ahead' : 'Looking back';
+    // Dec 21: the parent can still set this stage: a quiet link on its own line under "Looking ahead", so the row reads like the mock.
+    if (make) { var fitb = document.createElement('button'); fitb.type = 'button'; fitb.className = 'sn-fit'; fitb.textContent = make.textContent.trim();
+      fitb.onclick = function () { make.click(); }; }
+    note.appendChild(txt);
     var b = document.createElement('button'); b.type = 'button';
     var nowName = now ? labelOf(now) : '';
     if (!nowName && back && /next checkup/i.test(back.textContent)) nowName = 'your next checkup';
     b.textContent = 'Back to ' + (nowName || 'now') + ' ›';
     b.onclick = function () { if (now) now.click(); else if (back) back.click(); };
     note.appendChild(b);
+    if (typeof fitb !== 'undefined' && make) note.appendChild(fitb);
     nav.insertAdjacentElement('afterend', note);
   }
   var t = null;

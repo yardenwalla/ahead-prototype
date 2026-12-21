@@ -79,3 +79,36 @@ html body #main nav.tabs.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000
 /* Rows that fit spread evenly across the width, like the mock; rows that scroll fade at whichever edge has more. */
 html body #main nav.tabs:not(.is-scroll){justify-content:space-between!important}
 html body #main nav.tabs.is-scroll.is-left{-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+
+/* ---------- Dec 21: Safety design pass ---------- */
+/* Subpage top card with a drawing (room pages, "Here's who to call"): the measured spec, like Childcare and Care. */
+#main .sfx section.hero.sftop{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-items:center;gap:0 12px;padding:16px}
+#main .sfx section.hero.sftop .sftop-copy{min-width:0}
+#main .sfx section.hero.sftop .eyebrow{font:700 12.5px/18.75px Figtree,Inter,sans-serif;letter-spacing:.625px;text-transform:uppercase;color:var(--brown);padding:0;margin:0 0 4px}
+#main .sfx section.hero.sftop h1{font:800 24px/26.4px 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;color:#191c20;margin:0 0 5px;padding:0;text-wrap:pretty}
+#main .sfx section.hero.sftop p{font:400 15px/20.7px Figtree,Inter,sans-serif;color:#3c4540;margin:0;max-width:none;text-wrap:pretty}
+#main .sfx section.hero.sftop .sftop-art{width:112px;height:112px;display:block}
+#main .sfx section.hero.sftop .sftop-art svg{width:112px;height:112px;display:block;overflow:visible}
+#main .sfx section.hero.sftop .spark{display:none}
+
+/* The stages page ("Safety stages", and every guide's): month-story's purple circle leaked onto its cards. */
+#main .st-list .st-card::before,#main .st-list .st-card:before{content:none!important;display:none!important}
+
+/* Early line breaks (Yarden, Dec 21: "make sure text doesnt wrap funny"): text inside a card uses the card's full width.
+   No max-width caps on leads, captions or card text; text-wrap:pretty keeps a single word off the last line. */
+#main .sfx .hero.hasvis > p,#main .sfx .shead p.sl,#main .sfx .hero p,#main .sfx .card p,#main .sfx .card h2,#main .sfx .feature p{max-width:none}
+#main .sfx p,#main .sfx h1,#main .sfx h2,#main .sfx small,#main .sfx b,#main .sf-step p,#main .sf-step h1,#main .sf-step b,#main .sf-step small{text-wrap:pretty}
+
+/* Crib mattress tiles: one line each, all three the same height. */
+#main .sfx .cribs{gap:8px}
+#main .sfx .cribt b,#main .sfx .cribt small{white-space:nowrap}
+/* Hands-on checks inside a Safety story card ("Push and pull the top gate hard. It shouldn't shift.") */
+#main .sfx ul.sfchecks{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #e8eae5;display:grid;gap:10px}
+#main .sfx ul.sfchecks li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font:400 16px/22.7px Figtree,Inter,sans-serif;color:#3c4540}
+#main .sfx ul.sfchecks i{width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.6px solid #b8a77f;position:relative}
+#main .sfx ul.sfchecks i::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #795b2c;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+/* Stages page intro ("Each new skill brings…"): the lead size used across the app, not a 22px headline. */
+/* month-story.css sets .st-lead to 22px !important for its story slides; the stages page shares the class name. */
+html body .hub-page .st-lead{font:400 16px/22.7px Figtree,Inter,sans-serif!important;font-size:16px!important;line-height:22.7px!important;font-weight:400!important;max-width:none!important;color:#3c4540;margin:4px 0 16px;text-wrap:pretty}
+html body #main .stage-note{flex-wrap:wrap!important;row-gap:0!important}
+html body #main .stage-note button.sn-fit{all:unset;order:3;flex:0 0 100%;margin-top:-6px!important;min-height:32px!important;cursor:pointer;font:600 15px/22px Figtree,Inter,sans-serif!important;color:var(--sn-ink,#3c4540);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
