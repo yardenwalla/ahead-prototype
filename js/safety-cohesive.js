@@ -580,8 +580,8 @@
       story('Watch what’s under the window, too.', '', diag(D.move(), 'Move it back', 'Move furniture away so {s} can’t climb up to the window.'), null)
       + feature('gtk', D.window(), 'GOOD TO KNOW', 'You can still let the breeze in.', 'Open windows from the top when you can. Escape windows need stops adults can release.'), next: 'kitchen' },
     gates: { stage: 'Crawling', h1: 'Two gates, with one important difference.', lead: 'Put a gate at both ends of the stairs, before {s} {start|starts} crawling.', na: true, naLabel: 'No stairs at home',
-      heroVis: () => PPn('gate-screwed', 'A wooden gate screwed into the wall at the top of the stairs', 'Top of stairs', 'Screw-in only', 'gate-pressure-mesh', 'A mesh pressure gate at the bottom of the stairs', 'Bottom of stairs', 'Either kind works'),
-      heroCap: 'Pressure-fit gates can give way at the top of the stairs.',
+      heroVis: () => PPn('gate-screwed', 'A wooden gate screwed into the wall at the top of the stairs', 'Top of stairs', 'Screw-in only', 'gate-pressure-mesh', 'A mesh pressure gate at the bottom of the stairs', 'Bottom of stairs', 'Pressure-fit is fine'),
+      heroCap: 'Pressure-fit gates just press against the walls, so they can give way at the top.',
       cards: () =>
       story('Give both gates a final check.', '', checks([['Push and pull each gate firmly.', 'It shouldn’t move. The latch should hold.'], ['Open the top gate.', 'It should swing onto the landing, never over the stairs.']]), null)
       + feature('gtk', '', 'GOOD TO KNOW', 'What about a baby walker?', 'Skip it. Walkers can roll down stairs, and they don’t help babies walk.'), next: null },
@@ -603,7 +603,7 @@
     outlets: { stage: 'Crawling', h1: 'Right at {p} eye level.', lead: 'Outlets and dangling cords are just where {s’ll} be exploring.', na: true,
       heroVis: () => PP('outlets-before2', 'A low wall outlet with a charger plugged in and its cord hanging down', 'Within reach', '', 'outlets-after2', 'The same outlet with a sliding cover and no cord', 'Protected', ''),
       cards: () =>
-      story('Which outlet covers work?', '', `<div class="mk">${irow(D.outlet(SAND), '', 'Sliding covers', 'They shut when you unplug, with no cap to choke on.')}${irow(D.shield(PEACH), 'pk', 'Tamper-resistant outlets', 'Replacing outlets? Ask for these. They have built-in shutters.')}</div>`, null)
+      story('Which outlet covers work?', '', `<div class="mk">${irow(D.outlet(SAND), '', 'Sliding covers', 'They shut when you unplug, with no cap to choke on.')}${irow(D.shield(PEACH), 'pk', 'Tamper-resistant outlets', 'Replacing outlets? Ask your electrician for these. Shutters come built in.')}</div>`, null)
       + story('Have a look from the floor.', '', checks([['Try to pull off each cover.', 'It should stay firmly in place.'], ['Look around lamps and chargers.', 'Tuck cords away so {s} can’t pull or chew on them.']]), null), next: null },
     pool: { stage: 'Crawling', h1: 'It doesn’t take a bathtub.', lead: 'Drowning can happen quickly and quietly, in places you might not expect.', na: true,
       heroVis: () => PP('pool-before', 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', '', 'pool-after', 'The same bathroom with the toilet lid locked and no bucket', 'Locked, no bucket', ''),
