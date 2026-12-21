@@ -452,6 +452,17 @@
     swing: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14M8 3l2 10M16 3l-2 10"/><path d="M7 13h10l-1 5H8Z" fill="${c}"/><circle cx="12" cy="10" r="2" fill="#fff"/></svg>`,
     pillow: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8q8-4 16 0v8q-8 4-16 0Z" fill="${c}"/><path d="M4 8 2 6M20 8l2-2M4 16l-2 2M20 16l2 2"/></svg>`,
     chair: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v8H6Z" fill="${c}"/><path d="M5 12h14v3H5ZM7 15v6M17 15v6"/></svg>`,
+    gateTop: () => art(`<path d="M6 30h38v12h12v12h12v12h22"/><rect x="34" y="8" width="16" height="22" rx="2" fill="#fff"/><path d="M38 8v22M42 8v22M46 8v22"/><circle cx="34" cy="12" r="1.6" fill="${INK}"/><circle cx="34" cy="26" r="1.6" fill="${INK}"/>`),
+    gateBottom: () => art(`<path d="M6 18h14v12h12v12h12v12h44"/><rect x="50" y="32" width="16" height="22" rx="2" fill="#fff"/><path d="M54 32v22M58 32v22M62 32v22"/>`),
+    anchor: () => art(`<path d="M14 4v70M8 74h82"/><rect x="34" y="26" width="50" height="42" rx="3" fill="${SAND}"/><path d="M38 40h42M38 54h42M56 33h6M56 47h6M56 61h6M38 68v6M80 68v6"/><path d="M14 18 38 26" stroke-width="3.6"/><circle cx="14" cy="18" r="2.4" fill="${INK}"/>`),
+    water: () => art(`<path fill="#fff" d="M18 14h60l-6 56H24Z"/><path fill="#cfe3e6" d="M23 60h50l-1 10H24Z"/><path d="M84 58v12M81 61l3-3 3 3M81 67l3 3 3-3" stroke-width="1.8"/>`),
+    dresser: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="13" rx="1.5" fill="${c}"/><path d="M4 9.5h16M4 14h16M11 7.5h2M11 12h2M11 16h2M6 18v2M18 18v2"/></svg>`,
+    tv: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="1.5" fill="${c}"/><path d="M9 20h6M12 16v4"/></svg>`,
+    outlet: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3" fill="${c}"/><path d="M10 9v2M14 9v2M10 15h4"/></svg>`,
+    shield: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z" fill="${c}"/><path d="m9 12 2 2 4-4"/></svg>`,
+    lockI: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2" fill="${c}"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
+    door: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6Z" fill="${c}"/><path d="M15 12h.5M3 21h18"/></svg>`,
+    walker: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.5" fill="${c}"/><path d="M6 12h12l-2 6H8Z" fill="${c}"/><circle cx="8" cy="20" r="1.4"/><circle cx="16" cy="20" r="1.4"/></svg>`,
     scale: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" fill="${c}"/><path d="M8.5 11a3.5 3.5 0 0 1 7 0M12 11l1.6-2"/></svg>`,
     crawl: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="9" r="3" fill="${c}"/><path d="M9 11h8a3 3 0 0 1 3 3v1M10 12l-1 7M17 15l1 4M3 19h18"/></svg>`,
     oneway: () => art(`<circle cx="32" cy="24" r="10" fill="${PEACH}"/><rect x="22" y="36" width="20" height="34" rx="10" fill="#fff"/><path d="M54 26q20 0 20 22M74 48l-6-4M74 48l5-6"/>`),
@@ -466,6 +477,7 @@
   const strip = (t, sub) => `<div class="strip"><b>${F(t)}</b><span>${F(sub)}</span></div>`;
   const diag = (d, t, sub) => `<div class="mk"><div class="diag"><span class="dd">${d}</span><div><b>${F(t)}</b><small>${F(sub)}</small></div></div></div>`;
   const flow = (a, ta, b, tb) => `<div class="mk"><div class="flow"><span><i>${a}</i><b>${F(ta)}</b></span><em>→</em><span><i>${b}</i><b>${F(tb)}</b></span></div></div>`;
+  const checks = list => `<div class="mk ck">${list.map(([t, sub]) => `<div class="item"><span class="cki">✓</span><div><b>${F(t)}</b><p>${F(sub)}</p></div></div>`).join('')}</div>`;
   const storyD = (h, p, d) => `<section class="card"><h2>${F(h)}</h2><div class="beside"><p>${F(p)}</p><span class="bd">${d}</span></div></section>`;
   const mkMeasure = (h, p) => `<div class="mk"><div class="measure"><div class="wdraw" role="img" aria-label="A car seat with arrows for side to side and front to back">${D.wiggle()}</div><div><strong>${F(h)}</strong><p>${F(p)}</p></div></div></div>`;
   const tile2 = (cls, d, t, sub) => `<div class="tile ${cls}"><span class="td">${d}</span><b>${F(t)}</b><small>${F(sub)}</small></div>`;
@@ -544,6 +556,41 @@
       cards: () =>
       story('Watch what’s under the window, too.', '', diag(D.move(), 'Move it back', 'Move furniture away so {s} can’t climb up to the window.'), null)
       + feature('gtk', D.window(), 'GOOD TO KNOW', 'You can still let the breeze in.', 'Open windows from the top when you can. Escape windows need stops adults can release.'), next: 'kitchen' },
+    gates: { stage: 'Crawling', h1: 'Two gates. One important difference.', lead: 'Put a gate at both ends of the stairs, before {s} {start|starts} crawling.', na: true,
+      heroVis: () => PPn('gate-screwed', 'A wooden gate screwed into the wall at the top of the stairs', 'At the top', 'Screw-in only', 'gate-pressure-mesh', 'A mesh pressure gate at the bottom of the stairs', 'At the bottom', 'Either kind works'),
+      heroCap: 'A pressure-fit gate can give way at the top. Use a screw-in gate made for the top of stairs.',
+      cards: () =>
+      story('Give both gates a final check.', '', checks([['Push and pull each gate firmly.', 'It shouldn’t move. The latch should hold.'], ['Open the top gate.', 'It should swing onto the landing, never over the stairs.']]), null)
+      + feature('gtk', '', 'GOOD TO KNOW', 'What about a baby walker?', 'Skip seated walkers with wheels. They can roll down stairs, and they don’t help {o} learn to walk.'), next: null },
+    anchor: { stage: 'Crawling', h1: 'Even the heavy ones can tip.', lead: 'A dresser can topple when {s} {pull|pulls} up or {use|uses} its drawers as steps. Anchor it before {s} {get|gets} there.', na: true,
+      heroVis: () => photoAt(PH('anchor-hero'), 'A baby pulling up on a wooden dresser that is strapped to the wall', [['Anti-tip strap', 90, 14, 'l']]),
+      heroCap: 'Use the right anti-tip kit for your wall and furniture, and follow its instructions for both ends of the strap.',
+      cards: () =>
+      story('Look beyond {p} nursery.', '', `<div class="mk">${irow(D.dresser(SAND), '', 'Dressers, bookcases and shelves', 'Anchor them to the wall, even if they feel sturdy.')}${irow(D.tv(PEACH), 'pk', 'And the TV, too.', 'Wall-mount it, or anchor it and its stand to the wall.')}</div>`, null)
+      + feature('gtk', '', 'GOOD TO KNOW', 'Nothing worth climbing for.', 'Keep toys and remotes off high furniture, so {s’s} not tempted to climb.')
+      + story('Before you move on…', '', checks([['Check both ends of each strap.', 'Gently pull it at the wall and at the furniture. Nothing should shift or sag.']]), null), next: null },
+    storage: { stage: 'Crawling', h1: 'A closed cupboard isn’t a locked one.', lead: 'Every low door and drawer is suddenly within reach.', na: true,
+      heroVis: () => PP('storage-before', 'A low wooden cabinet with plain doors', 'Closed', 'Easy to open', 'storage-after', 'The same cabinet with a child latch across the doors', 'Latched', 'Harder to get inside'),
+      heroCap: 'Fit childproof latches to the cupboards and drawers {s} can reach.',
+      cards: () =>
+      storyD('Some things still belong up high.', 'Lock away medicines, cleaners and laundry pods up high, along with knives and plastic bags.', D.lock())
+      + story('Some rooms can stay off-limits.', 'Use a gate or a door latch for the bathroom, laundry room and garage, one an adult can open quickly.', '', null)
+      + story('Try the latch yourself.', '', checks([['Tug each cupboard and drawer.', 'It should catch, every time.']]), null)
+      + feature('peach', '', 'IF YOU’RE WORRIED', 'Think {s} got into something?', 'Call Poison Help right now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: null },
+    outlets: { stage: 'Crawling', h1: 'Right at {p} eye level.', lead: 'Outlets and dangling cords are just where {s’ll} be exploring.', na: true,
+      heroVis: () => PP('outlets-before', 'A bare wall outlet with a cord trailing to the floor', 'Within reach', 'A tempting cord', 'outlets-after', 'The same outlet with a cover and no cord', 'Protected', 'Covered, no cord'),
+      heroCap: 'Tuck lamp and charger cords away where {s} can’t pull or chew them.',
+      cards: () =>
+      story('Which outlet covers work?', '', `<div class="mk">${irow(D.outlet(SAND), '', 'Sliding covers', 'They slide shut on their own when you unplug something.')}${irow(D.shield(PEACH), 'pk', 'Tamper-resistant outlets', 'Replacing outlets? Ask for these. They have built-in shutters.')}</div>`, null)
+      + story('Get down to {p} level.', '', checks([['Try to pull off each cover.', 'It should stay put, with no small parts to choke on.'], ['Look around lamps and chargers.', 'Every cord should be out of reach.']]), null), next: null },
+    pool: { stage: 'Crawling', h1: 'It doesn’t take a bathtub.', lead: 'Even a little standing water is dangerous. Drowning can happen quickly and quietly.', na: true,
+      heroVis: () => PP('pool-before', 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'pool-after', 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket emptied'),
+      heroCap: 'Even an inch of water is enough. Empty tubs, buckets and wading pools right after use.',
+      cards: () =>
+      storyD('Start with the bathroom.', 'Keep the door shut, and lock the toilet lid.', D.lock())
+      + story('Have a pool at home?', 'Fence it off from the house on all four sides, with a gate that closes and latches by itself.', photoAt(PH('pool-fence'), 'A backyard pool enclosed on all sides by a mesh safety fence', [['Fence on all 4 sides', 22, 78, 'r'], ['Self-latching gate', 72, 56, 'l']]), null)
+      + feature('gtk', D.hand(), 'GOOD TO KNOW', '{S} still {need|needs} you close.', 'Barriers don’t replace watching. Stay within arm’s reach of {o} near water.')
+      + story('One last check.', '', checks([['Try the toilet-lid lock.', 'It should hold.'], ['Have a pool?', 'Let it swing shut. It should latch.']]), null), next: null },
     kitchen: { stage: 'Pulling up', h1: 'Cooking with a little explorer.', lead: 'Now {s’s} pulling up, the stove’s knobs can look like toys to {o}.', na: true,
       heroVis: () => photoAt(PH('stove-annot'), 'A stove with knob covers on every knob and a lock on the oven door', [['Back burners', 69, Y(32), 'l'], ['Knob covers', 40, Y(58), 'r'], ['Oven lock', 89, Y(82), 'l']]),
       cards: () =>
