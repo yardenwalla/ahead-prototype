@@ -3,6 +3,7 @@
    interaction → story cards (one device each) → Good to know / A little heads up → note. The live interactions stay:
    sleepy-sign tabs, the night-sharing switch, the 5–8 minute ring, tap-a-spot on the safe bed and the warmth switch.
    Routes: d:steps0 · d:yoursleep · d:transfer · safe · d:swaddle · d:rough (Newborn and Longer nights) · d:safegrow.
+   Dec 21: d:regress (sleep regression and night waking), also opened by d:nightwake and e:1.
    "When can I stop waking him?" stays on Feeding's page, its one home. Copy uses {s}/{o}/{p} pronoun tokens. */
 (function () {
   const K = () => window.SLX_KIT;
@@ -197,11 +198,41 @@
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Next thing you know, {s’s} on {p} tummy.', p: 'What happens when {s} {start|starts} rolling in {p} sleep?', flinks: [['Keeping {o} safe as {s} {grow|grows}', 'Sleep:d:safegrow']] })
     + (swDone() ? `<button class="complete done">${F('{S’s} in a sleep sack ✓')}</button>` : `<button class="complete" onclick="slsSack()">${F('{S’s} in a sleep sack now')}</button>`));
 
-  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff };
+  /* ---------- Sleep regression and night waking (Dec 21): one home for d:regress, d:nightwake and e:1 ----------
+     Was three older pages saying the same thing. Sources: sleep cycles mature around 3–4 months, so babies surface more
+     between cycles for a few weeks (Cleveland Clinic, "4-month sleep regression"); pause a minute or two before going in,
+     keep night visits dark and brief (AAP HealthyChildren, "Getting your baby to sleep"); night waking often returns with
+     new skills, separation anxiety around 8–10 months, teething or illness (AAP HealthyChildren); ask the pediatrician
+     before dropping night feeds (AAP). */
+  const wakeLane = n => { const l = []; for (let i = 0; i < n; i++) { if (i) l.push(['up', 0.32, '']); l.push(['sl', 1, '']); } return l; };
+  const regress = () => page('regress',
+    hero('Sleep regression', 'Up every couple of hours again?', 'It’s called a sleep regression. It means {p} sleep is growing up, and it passes.',
+      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)], ['Soon', wakeLane(2)]])}</div>`,
+      'It usually lasts a few weeks.')
+    + sec('So what changed?', '{P} sleep is starting to come in cycles, like yours. Between them, {s} {surface|surfaces} for a moment.',
+      pair([['moon', 'Newborn sleep', 'Long and deep'], ['clock', 'Sleep now', 'Lighter, with wake-ups']])
+      + after('Drifting back off between cycles takes a little practice.'))
+    + sec('Do you go straight in?', 'Not always. A minute or two can be enough.', rows([
+      ['sound', 'Listen first', 'Many cries settle on their own.'],
+      ['moon', 'Keep it dark and boring', 'Low light, few words, then out.'],
+      ['bottle', 'Feed if {s’s} hungry', 'Comfort {o} the way you always do.']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'No need to start sleep training.', p: 'Keep doing what works for you. This settles on its own.' })
+    + sec('And if it comes back later?', 'It might, for a week or two at a time.', tiles([
+      [SP + 'standing.jpg', 'A new skill', 'Like pulling up', '50% 25%'],
+      [SP + 'pickup.jpg', 'Missing you', 'Often at bedtime', '50% 35%'],
+      [S + 'sl-night.jpg', 'Teething', 'Or a cold', '50% 40%']], true)
+      + after('Once {s’s} feeling better, go back to your usual routine.'))
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'cloud', h: 'Running on very little sleep?', p: 'Take turns at night if you can, even for one night.', flinks: [['Ways to get more sleep yourself', 'Sleep:d:yoursleep']] })
+    + note('Waking from hunger or habit? Ask {p} pediatrician whether {s} still {need|needs} night feeds.')
+    + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
+
+  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress };
+  // Older pages that now share one home.
+  const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress' };
   const YOUNG_ONLY = { 'd:rough': true, 'd:daynight': true, 'd:stretch': true, 'd:routine': true, 'd:swaddleoff': true };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
-    const m = String(r).match(/^chg:Sleep:(.+)$/), key = m && m[1];
+    const m = String(r).match(/^chg:Sleep:(.+)$/), key = m && (SAME[m[1]] && window.SLX_KIT && !window.__slxOld ? SAME[m[1]] : m[1]);
     if (key && PAGES[key] && window.SLX_KIT && !window.__slxOld && !(YOUNG_ONLY[key] && stage() > 1)) {
       try { return PAGES[key](); } catch (e) { console.error('sleep-subs', key, e); }
     }
