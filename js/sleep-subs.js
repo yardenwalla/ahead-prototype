@@ -207,10 +207,10 @@
   const wakeLane = n => { const l = []; for (let i = 0; i < n; i++) { if (i) l.push(['up', 0.32, '']); l.push(['sl', 1, '']); } return l; };
   const regress = () => page('regress',
     hero('Sleep regression', 'Up every couple of hours again?', 'It has a name, and it’s a phase: the 4-month sleep regression.',
-      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)], ['Later', wakeLane(3)]])}</div>`,
+      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)], ['Settling', wakeLane(3)]])}</div>`,
       'It often eases within a few weeks.')
-    + sec('Wait. {S} can cry in {p} sleep?', 'Yep. Between sleep cycles, {s} may whimper or cry without fully waking.',
-      pair([['moon', 'Still asleep', 'The cry fades'], ['face', 'Awake', 'The cry builds']]))
+    + sec('Wait. {S} can cry in {p} sleep?', 'Yep! A grunt, whimper or even a short cry can happen between sleep cycles. It doesn’t always mean {s’s} awake.',
+      pair([['moon', 'Cry fades', '{S} may still be asleep.'], ['face', 'Cry builds', '{S} probably {need|needs} you.']]))
     + sec('So, do you go straight in?', 'Not always.', rows([
       ['sound', 'Pause and listen', 'A minute or two, if {s’s} safe.'],
       ['moon', 'Keep it dark and boring', 'Low light, few words.'],
@@ -221,7 +221,7 @@
       [SP + 'pickup.jpg', 'Separation anxiety', 'Missing you', '50% 35%'],
       [S + 'sl-night.jpg', 'Discomfort', 'Teeth or a cold', '50% 40%']], true)
       + after('Keep things familiar, and comfort {o} a little more.'))
-    + `<section class="card"><h2>${F('Running on very little sleep yourself?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
+    + `<section class="card"><h2>${F('And what about your sleep?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress };
