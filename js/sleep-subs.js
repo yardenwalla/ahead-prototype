@@ -229,26 +229,63 @@
      short or skipped nap; wake gently from a late nap that would push bedtime too late; a fair try, then a break, when a
      baby won't nap; overtired and under-tired look alike (AAP HealthyChildren; Cleveland Clinic). Awake times match the
      stage pages' glance tiles. A nap in a car seat or swing: move to a flat, safe space (AAP safe sleep). */
-  const AWAKE = ['', '', '1¼–2½ hours', '2–3 hours', '2½–4 hours'];
-  let napTab = 'short';
-  const NAPS = {
-    short: [[['sl', 0.8, ''], ['up', 4, 'Awake'], ['lt', 3.2, 'Bed']], '{S’ll} get sleepy sooner. Move the next sleep earlier.'],
-    long: [[['sl', 3, 'Nap'], ['up', 4, 'Awake'], ['lt', 1, '']], 'Bedtime moves later. If it would get too late, wake {o} gently.'],
-    none: [[['up', 5.2, 'Awake'], ['lt', 2.8, 'Bed']], 'Bring bedtime about 30 minutes earlier.']
+  // Built from Yarden's Dec 21 mock (ahead-naps-three-stage): pick the nap, then what happened.
+  // Two-nap babies (Two naps stage) get First / Second; everyone else gets the three-nap version.
+  const NAPQ = {
+    3: {
+      first: {
+        short: ['Awake already?', '{S} may have slept for just one sleep cycle. Give {o} a moment to see if {s’ll} drift off again.', 'Up for good?', '{S} might get tired a little sooner. Offer {p} second nap earlier if {s} {need|needs} it.'],
+        long: ['Still snoozing?', 'A lovely long nap isn’t necessarily a problem. Consider waking {o} gently if it starts interfering with feeds or bedtime.', 'The rest of the day', '{P} second nap may naturally happen a little later.'],
+        none: ['Well, that didn’t happen.', 'Take a little break, then offer another chance to sleep when {s’s} ready.', 'The rest of the day', 'You may need to move the remaining naps earlier and bring bedtime forward if {s’s} tired.'] },
+      second: {
+        short: ['Awake already?', '{S} may have slept for just one sleep cycle. Give {o} a moment to see if {s’ll} drift off again.', 'Up for good?', '{S} might get tired a little sooner. Offer {p} third nap earlier if {s} {need|needs} it.'],
+        long: ['Still snoozing?', 'A lovely long nap isn’t necessarily a problem. Consider waking {o} gently if it starts interfering with feeds or bedtime.', 'The rest of the day', '{S} might only need a little catnap before bedtime.'],
+        none: ['Well, that didn’t happen.', 'Take a little break, then offer another chance to sleep when {s’s} ready.', 'The rest of the day', 'You may need to move the remaining nap earlier and bring bedtime forward if {s’s} tired.'] },
+      third: {
+        short: ['A little catnap might be all {s} {need|needs}!', 'Even 20–30 minutes can be enough to take the edge off {p} tiredness.', 'Next up: bedtime', 'Keep it around the usual time, or a little earlier if {s} {seem|seems} tired.'],
+        long: ['That catnap turned into a proper nap!', 'If {s’s} still sleeping and bedtime is getting close, you might gently wake {o}.', 'Next up: bedtime', '{S} may need a little more awake time before {s’s} ready for the night.'],
+        none: ['The tricky third nap.', 'If bedtime is still a long way off, try offering a short nap again.', 'Getting close to bedtime?', 'Skip the battle and bring bedtime forward instead.'] } },
+    2: {
+      first: {
+        short: ['Awake already?', '{S} may have slept for just one sleep cycle. Give {o} a moment to see if {s’ll} drift off again.', 'Up for good?', '{S} might get tired a little sooner. Offer {p} second nap earlier if {s} {need|needs} it.'],
+        long: ['Still snoozing?', 'A lovely long nap isn’t necessarily a problem. Consider waking {o} gently if it starts interfering with feeds or bedtime.', 'The rest of the day', '{P} second nap may naturally happen a little later.'],
+        none: ['Well, that didn’t happen.', 'Take a little break, then offer another chance to sleep when {s’s} ready.', 'The rest of the day', 'You may need to move {p} second nap earlier and bring bedtime forward if {s’s} tired.'] },
+      second: {
+        short: ['Awake already?', '{S} may have slept for just one sleep cycle. Give {o} a moment to see if {s’ll} drift off again.', 'Next up: bedtime', 'Bring it a little earlier if {s} {seem|seems} tired.'],
+        long: ['Still snoozing?', 'If bedtime is getting close, you might gently wake {o}.', 'Next up: bedtime', '{S} may need a little more awake time before {s’s} ready for the night.'],
+        none: ['Well, that didn’t happen.', 'If bedtime is still a long way off, try offering a short nap again.', 'Getting close to bedtime?', 'Skip the battle and bring bedtime forward instead.'] } } };
+  let napN = null, napI = 'short';
+  const napCount = () => stage() >= 4 ? 2 : 3;
+  const napAns = () => { const a = NAPQ[napCount()][napN][napI];
+    return `<h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p>`; };
+  window.slsNap = (kind, k) => {
+    const root = document.querySelector('#main .sls'); if (!root) return;
+    if (kind === 'n') napN = k; else napI = k;
+    root.querySelectorAll(`[data-sw="nap${kind}"] [data-k]`).forEach(x => { x.classList.toggle('active', x.dataset.k === k); x.setAttribute('aria-pressed', x.dataset.k === k); });
+    const out = root.querySelector('[data-out="napans"]'); if (out) out.innerHTML = napAns();
   };
-  const napNote = k => k === 'short' && stage() <= 3 ? 'Common until about 5–6 months. Move the next sleep earlier.' : NAPS[k][1];
-  const napViz = k => `${K().lanes([['Usual', [['sl', 2, 'Nap'], ['up', 4, 'Awake'], ['lt', 2, 'Bed']]], ['Today', NAPS[k][0]]])}<p class="vnote">${F(napNote(k))}</p>`;
-  VIEW.nap = napViz;
-  const naps = () => { const k = napTab; napTab = 'short'; const aw = AWAKE[Math.min(Math.max(stage(), 2), 4)];
-    return page('naps',
-    hero('Naps off plan', 'That wasn’t the nap you planned.', 'Short, long or skipped, the fix is usually the same: move the next sleep.',
-      `<div class="viz" data-sw="nap"><p class="vh">${F('The rest of the day · example')}</p>${seg('nap', [['short', 'Short nap'], ['long', 'Long nap'], ['none', 'No nap']], k)}<div data-out="nap">${napViz(k)}</div></div>`)
-    + sec('Won’t nap at all?', 'You can’t make a baby sleep. Aim for a little rest instead.', steps([['clock', 'Try first', '20–30 minutes'], ['heart', 'Take a break', 'Up for a cuddle'], ['crib', 'Try again', 'Or next nap']]))
-    + sec('Too tired, or not tired enough?', 'They can look alike, but the fix is opposite.', tiles([[S + 'tn-happy.jpg', 'Happy, chatty', 'Try a little later', '50% 30%'], [S + 'tn-tired.jpg', 'Rubbing eyes', 'Start a little earlier', '50% 30%']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'A nap on the go counts.', p: 'Dozed off in the car seat? Move {o} to a flat, safe spot.' })
-    + `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><div class="corner">${K().A.sun()}</div><p>${F('Keep tomorrow’s wake-up time the same. It resets the day.')}</p></section>`
-    + note(`Before bed, aim for about ${aw} awake, so {s’s} tired enough to settle.`)
-    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`); };
+  const NAPNAMES = { first: 'First nap', second: 'Second nap', third: 'Third nap' };
+  const naps = () => { const n = napCount(), keys = n === 2 ? ['first', 'second'] : ['first', 'second', 'third'];
+    if (!napN || !keys.includes(napN)) napN = keys[keys.length - 1];
+    const bars = n === 2 ? [['Nap 1', 'Main nap', 1], ['Nap 2', 'Main nap', 0.85]] : [['Nap 1', 'Main nap', 1], ['Nap 2', 'Main nap', 0.82], ['Nap 3', 'Catnap', 0.36]];
+    const chart = `<div class="viz napbars"><div class="bars">${bars.map(([t, s2, h]) => `<div class="b"><i style="height:${Math.round(h * 62)}px" class="${h < 0.5 ? 'cat' : ''}"></i><b>${t}</b><small>${s2}</small></div>`).join('')}</div><p class="vnote">${F(n === 2 ? 'One possible two-nap day, not target lengths.' : 'One possible three-nap day, not target lengths.')}</p></div>`;
+    const pick = `<div class="napn seg" role="group" data-sw="napn">${keys.map(k => `<a role="button" tabindex="0" data-k="${k}" aria-pressed="${k === napN}" class="${k === napN ? 'active' : ''}" onclick="slsNap('n','${k}')">${NAPNAMES[k]}</a>`).join('')}</div>`
+      + `<div class="napi" role="group" data-sw="napi">${[['short', 'clock', 'Too short'], ['long', 'moon', 'Too long'], ['none', 'sun', 'Skipped']].map(([k, ic, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === napI}" class="${k === napI ? 'active' : ''}" onclick="slsNap('i','${k}')"><span class="ic">${K().nomarks(K().A[ic]())}</span>${t}</button>`).join('')}</div>`
+      + `<div class="napans" data-out="napans">${napAns()}</div>`;
+    const html = page('naps',
+    hero('Naps off plan', 'Well, that nap didn’t go to plan.', n === 2 ? 'Not every short nap is a problem. What matters is how the rest of the day goes.' : 'Not every short nap is a problem. That last little catnap just has to get {o} to bedtime.', chart)
+    + `<section class="card"><h2>${F('So which nap went off plan?')}</h2>${pick}</section>`
+    + sec('But what if {s} won’t go down?', 'Sometimes the timing is just a little off.', tiles([
+      [S + 'tn-happy.jpg', 'Happy and chatty', '{S} may need more awake time.', '50% 30%'],
+      [S + 'tn-tired.jpg', 'Fussy, rubbing eyes', '{S} may be overtired.', '50% 30%']])
+      + after('Look at {p} mood alongside how long {s’s} been awake.'))
+    + sec('Still not happening?', 'A cuddle or some quiet play can help reset things.', steps([['clock', 'Give it a try', ''], ['heart', 'Take a break', ''], ['moon', 'Try again', '']])
+      + after('You don’t have to spend the whole afternoon trying to get {o} to sleep.'))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'That little car nap counts, too.', p: 'Even a short snooze can shift {p} next nap.' })
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep in the car seat or stroller?', p: 'Move {o} to a firm, flat sleep space once it’s safe.' })
+    + `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('An earlier bedtime might save the evening. Tomorrow, aim for your usual morning.')}</p></section>`
+    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
+    napN = null; return html; };
 
   const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps };
   // Older pages that now share one home.
@@ -258,7 +295,8 @@
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
     const m = String(r).match(/^chg:Sleep:(.+)$/), key = m && (SAME[m[1]] && window.SLX_KIT && !window.__slxOld ? SAME[m[1]] : m[1]);
-    if (m && NAP_TAB[m[1]]) napTab = NAP_TAB[m[1]];
+    if (m && NAP_TAB[m[1]]) napI = NAP_TAB[m[1]]; else if (m && SAME[m[1]] === 'd:naps') napI = 'short';
+    if (m && m[1] === 'd:naphelp:skip' && stage() >= 4) napN = 'second';
     if (key && PAGES[key] && window.SLX_KIT && !window.__slxOld && !(YOUNG_ONLY[key] && stage() > 1)) {
       try { return PAGES[key](); } catch (e) { console.error('sleep-subs', key, e); }
     }
