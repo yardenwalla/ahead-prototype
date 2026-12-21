@@ -485,17 +485,16 @@
       + storyD('On {p} back, every sleep.', 'Even if {s} {spit|spits} up, back sleeping is safest and lowers the risk of SIDS. Skip loungers and inclined sleepers.', D.moon()), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: '{S’ll} be reaching for things sooner than you think, even cords. One could wrap around {p} neck.', na: true,
       heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 72, 20, 'l'], ['Crib away from the window', 30, 50, 'r'], ['Monitor 3 feet away', 91, 40, 'l']]),
-      heroCap: 'Keep {p} crib away from windows and choose cordless shades. Tying cords up isn’t enough.',
+      heroCap: 'Tying cords up isn’t enough. Go cordless.',
       cards: () =>
       story('And that baby monitor?', '', cribDiagram(), null, `<p class="why">${F('Keep both the monitor and its cord at least 3 feet from any part of {p} sleep space, even if the monitor is wall-mounted.')}</p>`), next: 'changing' },
     changing: { stage: 'First setup', h1: 'Even newborns wiggle.', lead: 'Set out the diaper, wipes and clothes before you put {o} down. Keep them within your reach, not ' + mine() + '.', na: true,
-      heroVis: () => photoAt(PH('changing-hero'), 'A parent changing a smiling baby, one hand on his tummy, with diapers, wipes and clothes laid out beside the pad', [['Supplies in reach', 14, 30, 'r'], ['One hand on {o}', 60, 66, 'r']]),
+      heroVis: () => photoAt(PH('changing-hero'), 'A parent changing a smiling baby, one hand on his tummy, with diapers, wipes and clothes laid out beside the pad', [['Supplies in reach', 12, 80, 'r'], ['One hand on {o}', 60, 66, 'r']]),
       cards: () =>
       storyD('One hand stays with {o}.', 'Buckle the safety strap if there is one, but keep a hand on {o}. Never leave {o} on a raised surface.', D.hand())
       + feature('gtk', D.wipes(), 'GOOD TO KNOW', 'Forgot the wipes?', 'Take {o} with you. A changing mat on the floor is a handy option as {s} {get|gets} wigglier.'), next: 'gear' },
     gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'A swing or bouncer can be handy while {s’s} awake and you’re nearby.', na: true,
-      heroVis: () => photoAt(PH('gear-hero'), 'A baby in a bouncer on the living room rug with a parent sitting right beside it', [['Straps fastened', 30, 56, 'r'], ['On the floor', 22, 86, 'r'], ['You’re right there', 84, 30, 'l']]),
-      heroCap: 'Keep it on the floor, and always fasten the straps snugly.',
+      heroVis: () => photoAt(PH('gear-hero'), 'A baby in a bouncer on the living room rug with a parent sitting right beside it', [['Straps fastened', 28, 64, 'r'], ['On the floor', 22, 88, 'r'], ['You’re right there', 92, 46, 'l']]),
       cards: () =>
       story('What if {s} {drift|drifts} off?', '', flow(D.sleepy(), 'Falls asleep', A.crib(), 'Back to {p} crib'), null, `<p class="why">${F('{P} head can slump forward, making breathing harder. Move {o} to {p} crib or bassinet, on {p} back, as soon as {s} {fall|falls} asleep.')}</p>`)
       + story('How long can {s} use it?', '', `<div class="mk">${irow(D.bouncer(SAND), '', 'Bouncer', 'Stop when {s} {start|starts} trying to sit up.')}${irow(D.swing(PEACH), 'pk', 'Swing', 'Stop when {s} {try|tries} to climb out.')}</div>`, null, strip('{S} might outgrow it before {s’s} too heavy for it.', 'Follow your product’s instructions, including its weight limit or any earlier stopping point.')), next: 'swaddle' },
@@ -537,13 +536,11 @@
       story('Nothing to give {o} a boost.', '', `<div class="mk">${irow(D.pillow(SAND), '', 'Toys and pillows can become a step.', 'Keep {p} crib empty.')}${irow(D.chair(PEACH), 'pk', 'Look just outside the crib, too.', 'Move nearby furniture back.')}</div>`, null), next: 'windows' },
     windows: { stage: 'Pulling up', h1: 'Windows are in reach now.', lead: 'A screen keeps bugs out, not babies in.', na: true,
       heroVis: () => photoAt(PH('windows-hero'), 'A window held open a few inches by a window stop', [['Window stop', 40, 40, 'r'], ['4 inches at most', 58, 66, 'r']]),
-      heroCap: 'Fit window stops so they open 4 inches at most.',
       cards: () =>
       story('Watch what’s under the window, too.', '', diag(D.move(), 'Move it back', 'Move furniture away so {s} can’t climb up to the window.'), null)
       + feature('gtk', D.window(), 'GOOD TO KNOW', 'You can still let the breeze in.', 'Open windows from the top when possible. On escape windows, use devices adults can release easily.'), next: 'kitchen' },
     kitchen: { stage: 'Pulling up', h1: 'Cooking with a little explorer.', lead: 'Now {s’s} pulling up, the stove’s knobs can look like toys to {o}.', na: true,
       heroVis: () => photoAt(PH('stove-annot'), 'A stove with knob covers on every knob and a lock on the oven door', [['Back burners', 69, Y(32), 'l'], ['Knob covers', 40, Y(58), 'r'], ['Oven lock', 89, Y(82), 'l']]),
-      heroCap: 'Child-resistant knob covers that fit your stove help stop {o} turning a burner on.',
       cards: () =>
       storyD('And that oven door?', 'It makes a tempting climbing step. A compatible lock can keep it closed.', D.lock())
       + story('Even a heavy stove can tip.', '', diag(D.tip(), 'Anti-tip bracket', 'Secures the rear foot'), null, `<p class="why">${F('Check your stove’s manual to make sure its anti-tip bracket is installed and engaged.')}</p>`)
