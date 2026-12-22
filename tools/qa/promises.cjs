@@ -277,4 +277,19 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   }
 }
 
+// 21. Dec 22 (Yarden: "we repeat a few toys are plenty on every stage"): the Good to know and heads-up cards on Play ideas, Toys
+//     and Books say something new at every age. Play ideas shows four ideas for each of three moods, and Montessori is answered.
+{
+  const said = { more: [], toys: [], books: [] };
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age);
+    for (const k of Object.keys(said)) for (const m of open(a, `chg:Development:d:${k}:${ref}`).matchAll(/class="card (?:mint|peach) feature"[\s\S]*?<h2>([^<]+)</g)) said[k].push(m[1]);
+    const play = open(a, `chg:Development:d:more:${ref}`);
+    check((play.match(/onclick="dvlMood\(/g) || []).length === 3 && (play.match(/chg:Development:d:idea:/g) || []).length === 12, `Play ideas at ${age} months: three moods, four ideas each`);
+    check(open(a, `chg:Development:d:toys:${ref}`).includes(`chg:Development:d:montessori:${ref}`), `Toys at ${age} months links to Montessori, explained`);
+    const m = text(open(a, `chg:Development:d:montessori:${ref}`)); check(/is it better for/.test(m) && /no proof of that for babies/.test(m) && !/\{[^}]*\}|undefined/.test(m), `Montessori at ${age} months says what it is and whether it helps`);
+  }
+  for (const k of Object.keys(said)) check(new Set(said[k]).size === said[k].length, `${k}: no tip repeats from age to age (${said[k].join(' · ')})`);
+}
+
 console.log(`Promise checks: ${checks} passed`);

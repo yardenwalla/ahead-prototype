@@ -110,12 +110,6 @@
 #main .dvst .dvc{overflow:hidden}
 #main .dvst .dvc .dvc-card{padding:0;min-width:0}
 
-#main .dvx .dvl-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-#main .dvx .dvl-pair button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;background:#f8f5ef;border-radius:16px;padding:18px 8px 16px;text-align:center;font-size:16px;line-height:1.25;color:#191c20}
-#main .dvx .dvl-pair i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#ebe6f8}
-#main .dvx .dvl-pair i.c1{background:#fbeae0}
-#main .dvx .dvl-pair i svg{width:28px;height:28px}
-#main .dvx .dvl-pair b{font-weight:750}
 #main .dvst .dz-signs .dz-sign{all:revert;cursor:pointer;display:block;font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;overflow:visible;text-align:center}
 #main .dvst .dz-signs .dz-sign[hidden]{display:none}
 #main .dvst .dz-signs .dz-sign b{padding:0;font-size:16px}
@@ -127,3 +121,17 @@
 #main .dvst .dvc .hub-embed{margin:4px 0 0}
 #main .dvst .dz-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px}
 #main .dvst .dz-chips button{flex:none;min-height:40px;padding:0 15px;font-size:15px;display:inline-flex;align-items:center}
+
+#main .dvx .dvl-ask{margin:4px 0 0;font-size:16px;font-weight:700;color:#2c2838}
+#main .dvx .dvl-moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:0}
+#main .dvx .dvl-moods button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;border-radius:14px;background:#fff;color:#4b3f6e;font-size:15px;font-weight:700;text-align:center;line-height:1.2}
+#main .dvx .dvl-moods button svg{width:26px;height:26px}
+#main .dvx .dvl-moods button[aria-pressed="true"]{background:#584684;color:#fff}
+#main .dvx .dvl-moods button[aria-pressed="true"] svg{stroke:#fff}
+#main .dvx .dvl-top{display:flex;flex-wrap:wrap;align-items:center;width:100%;background:#fff;border-radius:16px;overflow:hidden}
+#main .dvx .dvl-top[hidden],#main .dvx [data-mood][hidden]{display:none}
+#main .dvx .dvl-top img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+#main .dvx .dvl-top .t{flex:1;min-width:0;padding:12px 0 13px 14px}
+#main .dvx .dvl-top b{display:block;font-size:17px;font-weight:750;color:#191c20;line-height:1.25}
+#main .dvx .dvl-top small{display:block;font-size:14px;color:#55605f;margin-top:2px}
+#main .dvx .dvl-top .chev{flex:none;margin:0 14px 0 8px;font-size:22px;color:#584684}
