@@ -104,7 +104,7 @@
         { h: 'And all those little pushes?', p: 'They’re helping {o} get ready to sit.',
           media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance, like a little tripod.'],
           links: [['How sitting develops', 'chg:Development:d:sitting:6']] }],
-      firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null, 'hands:6'],
+      firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null, 'feet'],
         ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i, 'sounds:6'],
         ['smile', 'Laughing out loud', 'Try peekaboo or silly sounds.', 'Social', /laugh/i, 'smiles:6']]],
       next: ['6–8 months', 'A whole new way to play.', 'Soon, both hands are free to explore.']
@@ -120,7 +120,7 @@
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'Soon, {s’ll} be on the move.', p: 'Rolling, scooting or crawling, {s’ll} find {p} own way. Babyproof before {s} {get|gets} there.',
           flinks: [['Get the house ready', 'topic:Safety'], ['How babies get moving', 'chg:Development:d:moving']] }],
       firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i, 'figuring:9'],
-        ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i, 'sounds:9'],
+        ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i, 'name'],
         ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i, 'sounds:9']]],
       signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. Start with these three.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
       next: ['9–11 months', 'Look who’s getting up in the world.', 'The sofa might become {p} favorite playground.']
@@ -137,7 +137,7 @@
         { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is the tricky bit.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
       firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i, 'hands:12'],
         ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i, 'sounds:12'],
-        ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i, 'hellos:12']]],
+        ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i, 'waving']]],
       signs: ['And {s} has more to say.', 'Add a few new signs to the ones {s} {know|knows}.', [['eat', 'Eat'], ['water', 'Water'], ['help', 'Help']], 'More baby signs'],
       next: ['from 12 months', 'Those first wobbly steps.', 'Walking, climbing and getting into everything.', true]
     }
