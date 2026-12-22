@@ -130,8 +130,7 @@ P['car'] = (
        'Facing back, the seat catches his head, neck and back in a sudden stop.',
        pair([('mid', 'FROM BIRTH', 'seat-infant.jpg', 'Infant seat', 'Clicks in and out'),
              ('mid', 'MORE ROOM TO GROW', 'seat-convertible.jpg', 'Convertible seat', 'Faces back for years')]))
- + card('Ready to install it?', 'Once it’s in, grip it where the seat belt goes through and tug. It should move less than 1 inch.',
-        pins('seat-wiggle.svg', [('Hold here', 45.75, 55, 't'), ('Less than 1 inch', 55.5, 89, 'r')], '50% 50%')
+ + card('Ready to install it?', '', bignum('1', ' inch', 'The most it should move when you wiggle it at the belt.')
         + cnote('shield', 'Skip extras like head pillows. They weren’t crash-tested.')
         + cnote('snow', 'Puffy coat off before you buckle. It squashes in a crash, leaving the straps loose.')
         + link('Install it and check his fit', "openPage('chg:Safety:d:step:seat')") + link('Find a free car seat check', WEB('https://www.nhtsa.gov/car-seats-and-booster-seats')))
@@ -161,10 +160,9 @@ P['stroller'] = (
  vhero('STROLLER', 'All buckled in? Let’s go.', 'Buckle him in, even for a quick ride. Most stroller injuries are falls.',
        pins('stroller.jpg', [('Canopy for shade', 38, 12, 'r'), ('Harness buckled', 56, 66, 'r')], '50% 45%'))
  + card('Use the canopy, not a blanket.', 'The canopy shades him and lets air move. A blanket over the top traps heat underneath.', '', 'sun')
- + card('He won’t always be lying down.', '', kits([('flat', 'At first', 'Lying back flat, or his infant seat clicked on.'),
+ + card('He won’t always be lying down.', '', kits([('flat', 'At first', 'Lying back flat, or his infant seat clicked on. Tug it to check.'),
                                                        ('upright', 'Once he’s ready', 'Sitting up, once his head is steady and the stroller allows it.')]))
- + card('From the car, or onto a bus?', '', rows([('seat', 'His car seat on the frame', 'Listen for the click, then tug to check.'),
-                                            ('bus', 'On a bus or train', 'Brakes on, and a hand on it the whole ride.')]))
+ + card('Taking the bus or train?', 'Put the brakes on, and keep a hand on the stroller the whole ride.', '', 'bus')
  + gk('Stopping for a minute?', 'Brakes on, and the bag in the basket. Hung on the handles, it can tip the stroller.', 'bag')
  + card('What if the walk turns into a nap?', 'As soon as you can, move him onto his back in a firm, flat sleep space.', '', 'moon')
  + EXPLORE)
