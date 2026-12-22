@@ -239,6 +239,8 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 //     share one, no story shows an unfilled word, and the old area routes (Home, Timeline, search) open a story too.
 {
   const ya = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/year-ahead.js'), 'utf8');
+  const nap = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/sleep-subs.js'), 'utf8').split('window.slsNap =')[1].split('};')[0];
+  check(/aria-pressed="true"[\s\S]*napI = lit\.dataset\.k[\s\S]*kind === 's'/.test(nap), 'Naps off plan: tapping Morning, Afternoon or Catnap first changes the answer');
   check(/Reaching while sitting builds balance', "openPage\('chg:Development:d:sitting:6'\)/.test(ya), 'Timeline: the sitting tip opens the sitting story');
   check(/A toy just out of reach helps', "openPage\('chg:Development:d:moving'\)/.test(ya), 'Timeline: the crawling tip opens How babies get moving');
   const eyebrow = h => ((h.match(/data-dev-story="[\s\S]*?<div class="eyebrow">([^<]+)</) || [])[1] || '');
