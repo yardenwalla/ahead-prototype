@@ -335,7 +335,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 // 25. Dec 22: every Sleep page opens in the one design at every age, old addresses land on the page that answers them,
 // and the Crying page Home points to keeps its safety lines and the fever rule for the baby's age.
 {
-  const SL = ['settle', 'safe', ...[0, 1, 2, 3, 4].map(i => `d:method:${i}`), ...'steps0 yoursleep transfer swaddle safegrow daynight stretch routine swaddleoff regress naps bedtime wakes nightfeeds arms goodbye predictable day:2 catnap day:3 where mattress challenges away crying after rough crib lovey earlybed napsearly rolling hiccups nightwake props settle4 shortnap'.split(' ').map(x => 'd:' + x)];
+  const SL = ['settle', 'safe', ...[0, 1, 2, 3, 4].map(i => `d:method:${i}`), ...'steps0 yoursleep transfer swaddle safegrow daynight stretch routine swaddleoff regress naps bedtime wakes nightfeeds arms goodbye predictable day:2 catnap day:3 where mattress challenges away crying after rough crib lovey earlybed napsearly rolling hiccups nightwake props settle4 shortnap method cues day hiccup naphelp frequent skills wakefeed'.split(' ').map(x => 'd:' + x)];
   for (const age of [0.5, 2.5, 5, 7, 10]) { const a = family(age);
     for (const r of SL) { const h = open(a, `chg:Sleep:${r}`), plain = h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '');
       check(/class="slx sls/.test(h) && !/\{[^}]*\}|undefined|NaN/.test(plain), `Sleep ${r} at ${age} months opens in the Sleep design with no unfilled words`);
