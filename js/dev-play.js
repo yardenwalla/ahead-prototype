@@ -227,7 +227,7 @@
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {
     const [, cat, screen, a, b, c] = p.split(':');
-    if ((cat === 'Development' || cat === 'Daily rhythm') && screen === 'd' && a === 'more') return ideasPage(devRef(Number(b)));
+    if ((cat === 'Development' || cat === 'Daily rhythm') && screen === 'd' && a === 'more') return ideasPage(DEV_STAGES[b] ? Number(b) : devRef(Number(b))); // Dec 21: b is a stage (2, 4, 6, 9, 12), so 9 is 6–8 months, not the next stage
     // All milestones for an age, the four areas on one page (Nov 11). Each area opens its own page to mark what Maya does.
     if (cat === 'Development' && screen === 'd' && a === 'all') { const ref = DEV_STAGES[b] ? Number(b) : devRef(Number(b)), seen = window.devSkillSeen || (() => false), hb = window.hubBabyify || (x => x);
       const NAMES = { Social: 'Social and feelings', Talking: 'Talking and listening', Thinking: 'Thinking and learning', Movement: 'Movement' };

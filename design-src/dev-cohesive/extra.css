@@ -60,3 +60,18 @@
 #main .dvx .feature .link{border-top-width:0;padding-top:0;margin-top:10px}
 #main .dvx .feature .link+.link{border-top-width:1px;border-top-style:solid;padding-top:10px;margin-top:10px}
 #main .dvx .fit{white-space:normal}
+
+/* Dec 21: story pages (js/dev-stories.js) */
+#main .dvx .dvst-photo{position:relative}
+#main .dvx .dvst-photo .heroimage{aspect-ratio:1/1}
+#main .dvx .dvst-dot{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#584684;border:2.5px solid #fff;box-shadow:0 1px 4px #0004;box-sizing:content-box}
+#main .dvx .dvst-lab{position:absolute;left:3%;transform:translateY(-50%);background:#fff;color:#2c2838;font-weight:700;font-size:14px;line-height:1;padding:8px 11px;border-radius:99px;box-shadow:0 1px 5px #0002}
+#main .dvx .rows .r.still{cursor:default}
+#main .dvx .hub-seen{flex:none;border:1px solid #cfc5e8;border-radius:99px;padding:0 14px;min-height:40px;background:#fff;font-size:14px;font-weight:700;color:#584684}
+#main .dvx .t .hub-seen,.dvx .t .hub-chip{margin-top:10px}
+#main .dvx .dvst-pic{display:block;position:relative;width:100%;padding:0;border:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#ebe6f8}
+#main .dvx .dvst-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#main .dvx .dvst-pic i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #0003}
+#main .dvx .dvst-pic i:after{content:"";position:absolute;left:16px;top:12px;border-left:12px solid #584684;border-top:8px solid transparent;border-bottom:8px solid transparent}
+#main .dvx .dvst-media{margin-top:12px}
+#main .dvx .dvst-wide{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:50% 90%;border-radius:14px;margin-top:12px}

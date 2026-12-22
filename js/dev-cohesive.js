@@ -103,7 +103,7 @@
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That first roll can surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
         { h: 'And all those little pushes?', p: 'They’re helping {o} get ready to sit.',
           media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance, like a little tripod.'],
-          links: [['How sitting develops', area(6, 'Movement')]] }],
+          links: [['How sitting develops', 'chg:Development:d:sitting:6']] }],
       firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null],
         ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i],
         ['smile', 'Laughing out loud', 'Try peekaboo or silly sounds.', 'Social', /laugh/i]]],
@@ -116,9 +116,9 @@
       cards: [
         { h: 'From balancing to playing.', p: 'At first, {p} hands are busy holding {o} up.',
           tiles: [[D + 'm6-leans-on-hands.jpg', 'Hands down', 'Finding {p} balance'], [D + 'sit-hands.jpg', 'Hands free', 'Ready to play']],
-          after: 'Try passing a ring, emptying a toy basket or tapping two blocks.', links: [['How sitting develops', area(9, 'Movement')]] },
+          after: 'Try passing a ring, emptying a toy basket or tapping two blocks.', links: [['How sitting develops', 'chg:Development:d:sitting:9']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'Soon, {s’ll} be on the move.', p: 'Rolling, scooting or crawling, {s’ll} find {p} own way. Babyproof before {s} {get|gets} there.',
-          flinks: [['Get the house ready', 'topic:Safety'], ['How babies get moving', area(9, 'Movement')]] }],
+          flinks: [['Get the house ready', 'topic:Safety'], ['How babies get moving', 'chg:Development:d:moving']] }],
       firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i],
         ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i],
         ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i]]],
@@ -208,6 +208,8 @@
     if (c.links) inner += c.links.map(l => link(l)).join('');
     return `<section class="card">${inner}</section>`;
   }
+
+  window.DVX_KIT = { F, A, nomarks, link, card, go }; // shared with the story pages (js/dev-stories.js)
 
   /* ---------- The page ---------- */
   const base = window.developmentJourneyOverview;

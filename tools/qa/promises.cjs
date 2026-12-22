@@ -219,4 +219,20 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   }
 }
 
+// 18. Dec 21 (Development): Play ideas and Toys opened the NEXT stage's ideas (a 6-month-old got cruising toys), and
+//     "How sitting develops" opened a page about four other things. A link on a stage page opens that stage, and that topic.
+{
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age), main = open(a, 'topic:Development');
+    const more = (main.match(/chg:Development:d:more:\d+/) || [])[0];
+    check(more && text(open(a, more)).toLowerCase().includes(`by ${ref} months`), `Play ideas at ${age} months are the ones for by ${ref} months`);
+    for (const [, r, label] of main.matchAll(/openPage\('(chg:Development:d:(?:sitting|moving)[^']*)'\)"><span class="fit">([^<]+)</g))
+      check(open(a, r).toLowerCase().includes(label.toLowerCase()), `“${label}” opens a page about that (${age} months)`);
+  }
+  const b = family(7); open(b, 'chg:Development:d:sitting:9');
+  check(/before he can sit without support/.test(text(b.html())), 'Sitting page: lower the crib mattress before he sits');
+  b.run(`hubSeen('sits-without-support')`);
+  check(/Time to lower his crib mattress/.test(text(open(b, 'chg:Development:d:sitting:9'))), 'Sitting page: once he sits, the crib card says to do it now');
+}
+
 console.log(`Promise checks: ${checks} passed`);
