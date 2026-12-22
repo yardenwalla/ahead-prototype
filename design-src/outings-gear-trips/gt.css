@@ -1,0 +1,88 @@
+/* Outings gear and trip pages (Dec 21): the few pieces the Outings guide didn't have yet, in the brand guide's sizes. */
+#main .oax .gt-top .lead{font-size:15px;line-height:20.7px;color:#3c4540;margin:5px 0 0}
+#main .oax .gt-top .ptiles{margin-top:14px}
+#main .oax .gt-top .ptiles .pt{background:#fff}
+#main .oax .ptiles.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#main .oax .ptiles.three .pt{padding:5px 5px 10px}
+#main .oax .ptiles.three .pt img{aspect-ratio:1/1;border-radius:10px}
+#main .oax .ptiles.three .pt b{font-size:15px;margin:7px 4px 0}
+#main .oax .ptiles.three .pt small{font-size:13px;margin:2px 4px 0}
+#main .oax div.pt{cursor:default}
+#main .oax .gt-big{background:#fef2ea;border-radius:14px;padding:12px 14px;margin-top:12px}
+#main .oax .gt-big b{display:block;font:800 32px/1.1 Figtree,sans-serif;color:#8a4a2c;letter-spacing:-.5px}
+#main .oax .gt-big b span{font-size:20px;letter-spacing:0}
+#main .oax .gt-big small{display:block;font-size:14px;line-height:1.4;color:#3c4540;margin-top:4px}
+#main .oax .gt-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .oax .gt-label{margin-top:12px;border:1.5px dashed #e8b096;background:#fef2ea;border-radius:14px;padding:12px 14px}
+#main .oax .gt-label small{display:block;font:700 12.5px/18.75px Figtree,sans-serif;letter-spacing:.625px;text-transform:uppercase;color:#8a4a2c}
+#main .oax .gt-label b{display:block;font:700 16px/1.4 Figtree,sans-serif;color:#191c20;margin-top:2px}
+#main .oax .gt-prog{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;font-size:14px;color:#5d6660}
+#main .oax .gt-prog b{font-size:14px;color:#8a4a2c;font-weight:700}
+#main .oax .gt-bar{height:6px;border-radius:6px;background:#f6ebe4;margin-top:8px;overflow:hidden}
+#main .oax .gt-bar i{display:block;height:100%;width:0;background:#b8714d}
+#main .oax .gt-ckh{font:700 12.5px/18.75px Figtree,sans-serif;letter-spacing:.625px;text-transform:uppercase;color:#8a4a2c;margin:18px 0 2px}
+#main .oax button.ck{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;min-height:48px;border:0;border-top:1px solid #e8eae5;border-radius:0;background:none;box-shadow:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+#main .oax .gt-ck .ck:first-child{border-top:0}
+#main .oax button.ck:active{background:#0000000a}
+#main .oax .ck .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+#main .oax .ck .ic svg{width:30px;height:28px}
+#main .oax .ck .t{flex:1;min-width:0}
+#main .oax .ck b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20}
+#main .oax .ck small{display:block;font-size:14px;line-height:1.35;color:#5d6660;margin-top:1px}
+#main .oax .ck i{position:relative;width:22px;height:22px;border-radius:50%;border:1.5px solid #e8b096;flex:none;background:#fff;box-sizing:border-box}
+#main .oax .ck.is-on i{background:#8a4a2c;border-color:#8a4a2c}
+#main .oax .ck.is-on i:after{content:'';position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#main .oax .ck.is-on b{color:#5d6660}
+#main .oax .gt-ph{display:flex;justify-content:space-between;align-items:baseline}
+#main .oax .gt-ph h2{margin:0}
+#main .oax .gt-edit{border:0;background:none;font:700 16px Figtree,sans-serif;color:#8a4a2c;padding:8px 0 8px 12px;min-height:40px}
+#main .oax .gt-chips{display:flex;gap:8px;margin:2px 0 4px}
+#main .oax .gt-chips span{font:700 13px/24px Figtree,sans-serif;color:#8a4a2c;background:#fde3d3;border-radius:24px;padding:0 10px}
+#main .oax .gt-groups .grp{border-top:1px solid #e8eae5}
+#main .oax .gt-groups summary{list-style:none;cursor:pointer}
+#main .oax .gt-groups summary::-webkit-details-marker{display:none}
+#main .oax .gt-groups .grp:first-child{border-top:0}
+#main .oax .gt-groups .gh{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:44px}
+#main .oax .gt-groups .gh .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+#main .oax .gt-groups .gh .ic svg{width:30px;height:28px}
+#main .oax .gt-groups .gh b{flex:1;font:700 16px Figtree,sans-serif;color:#191c20}
+#main .oax .gt-groups span.chip{display:inline-block!important;height:24px!important;min-height:0!important;white-space:nowrap;font:700 13px/24px Figtree,sans-serif!important;color:#8a4a2c;background:#fde3d3;border-radius:24px;padding:0 10px!important;margin:0!important;border:0!important}
+#main .oax .gt-groups .car{width:9px;height:9px;border:solid #965435;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 6px;flex:none}
+#main .oax .gt-groups .grp[open] .car{transform:rotate(-135deg);margin-top:6px}
+#main .oax .gt-groups .grp .ck{padding-left:52px}
+#main .oax .gt-groups .grp .ck:last-child{margin-bottom:4px}
+#main .oax .gt-ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
+#main .oax .gt-ig .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px}
+#main .oax .gt-ig .ic svg{width:32px;height:30px}
+#main .oax .gt-ig b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20}
+#main .oax .gt-ig small{display:block;font-size:14px;line-height:1.35;color:#5d6660;margin-top:2px}
+#main .oax .gt-curve{margin-top:12px;background:#fef2ea;border-radius:14px;padding:12px 10px 12px}
+#main .oax .gt-curve svg{display:block;width:100%;height:auto}
+#main .oax .gt-curve .lbl{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:4px}
+#main .oax .gt-curve .lbl b{display:block;font:700 15px Figtree,sans-serif;color:#191c20}
+#main .oax .gt-curve .lbl small{display:block;font-size:13px;color:#5d6660}
+#main .oax .photo img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:14px;display:block}
+#main .oax .photo{position:relative;margin-top:12px}
+#main .oax button.explore + button.explore{margin-top:0}
+#main .oax .gt-top h1{margin-bottom:0}
+#main .oax .hero.gt-top h1{margin:0 0 5px!important;min-height:0!important}#main .oax .hero.gt-top{display:block!important}
+#main .oax .gt-big b span{font-size:20px}
+#main .oax .gt-clear{display:block;border:0;background:none;font:700 14px Figtree,sans-serif;color:#8a4a2c;padding:10px 0 0;min-height:40px;cursor:pointer}
+#main .oax .gt-q h2{margin-bottom:4px}
+#main .oax .gt-ql{display:block;font:700 16px Figtree,sans-serif;color:#191c20;margin:16px 0 8px}
+#main .oax .gt-nights{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#main .oax .gt-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#main .oax .gt-opt{min-height:44px;border:1.5px solid #e8b096;border-radius:24px;background:#fff;font:700 16px Figtree,sans-serif;color:#8a4a2c;cursor:pointer;padding:0}
+#main .oax .gt-opt.is-on{background:#8a4a2c;border-color:#8a4a2c;color:#fff}
+#main .oax .gt-q .gt-ck{margin-top:-4px}
+#main .oax .gt-done{display:block;width:100%;min-height:44px;margin-top:16px;border:1.5px solid #e8b096;border-radius:24px;background:#fff;font:700 16px Figtree,sans-serif;color:#191c20;cursor:pointer}
+#main .oax .gt-opt,#main .oax .gt-done{display:grid;place-items:center;text-align:center;width:100%}
+#main .oax .gt-q .ck.is-on b{color:#191c20}
+/* Only two tabs (Hot days/Cold days, Pool/Beach): keep them together on the left instead of at each edge. Same rule as app-consistency on the brand-guide branch. */
+html body #main nav.tabs:not(.is-scroll):has(>:nth-child(2):last-child){justify-content:flex-start!important;gap:18px!important}
+/* Dec 21: teaching visual inside the top card, like Development's story pages */
+#main .oax .gt-vis>.photo,#main .oax .gt-vis>.pair,#main .oax .gt-vis>.gt-curve,#main .oax .gt-vis>.gt-ig{margin-top:14px}
+#main .oax .gt-vis>.gt-curve,#main .oax .gt-vis>.gt-ig{background:#fff;border-radius:14px;padding:12px}
+#main .oax .gt-vis>.pair figure{background:transparent}
+#main .oax .gt-vis>p:not(.lead){margin:10px 2px 0}
+#main .oax .gt-calls>div:last-child{background:#fdecea}#main .oax .gt-calls>div:last-child b{color:#b3261e}

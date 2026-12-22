@@ -36,7 +36,8 @@
     sprout: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M44 62V40m0 4c-9 0-13-5-13-12 9 0 13 4 13 12Zm0-6c0-7 5-11 13-11 0 7-5 11-13 11Z"/>`, false),
     hand: f => art(`<circle cx="44" cy="42" r="28" fill="${f || BLUE}"/><path d="M36 46V30a3 3 0 0 1 6 0v12m0-14a3 3 0 0 1 6 0v14m0-11a3 3 0 0 1 6 0v17a12 12 0 0 1-12 12c-6 0-9-3-12-8l-4-7a3 3 0 0 1 5-3l3 4"/>`, false),
     foot: f => art(`<circle cx="44" cy="42" r="28" fill="${f || BLUE}"/><path d="M41 64c-6 0-9-5-8-12 1-6 3-11 8-11s7 5 7 11c0 4 1 6 1 8 0 3-3 4-8 4Z"/><circle cx="36" cy="32" r="2.2"/><circle cx="42" cy="29" r="2.4"/><circle cx="48" cy="31" r="2.2"/><circle cx="53" cy="35" r="1.9"/>`, false),
-    pinch: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M30 56q2-14 12-18l8-8a3 3 0 0 1 4 4l-6 7 8-2a3 3 0 0 1 2 5l-10 4"/><circle cx="58" cy="28" r="3" fill="${INK}"/>`, false)
+    pinch: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M30 56q2-14 12-18l8-8a3 3 0 0 1 4 4l-6 7 8-2a3 3 0 0 1 2 5l-10 4"/><circle cx="58" cy="28" r="3" fill="${INK}"/>`, false),
+    mouth: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M35 34v2M53 34v2"/><circle cx="44" cy="53" r="8" fill="#fff"/><circle cx="44" cy="53" r="3"/>`, false)
   };
   /* Drawings from the shared Health / Childcare / Everyday care set (design-src/care-cohesive/icon-library.md), in Development ink */
   const LIB = {
@@ -69,10 +70,10 @@
           after: 'Not {p} favorite thing? Try your chest, or take a break if {s} {get|gets} upset.',
           links: [['Making tummy time easier', 'chg:Development:d:idea:2:tummy-picture']] },
         { h: 'Then one day, that little head comes up!', corner: 'head', p: 'Just for a moment at first. By 2 months, look for {o} lifting {p} head on {p} tummy.',
-          links: [['How head control develops', area(2, 'Movement')]] }],
-      firsts: ['{P} favorite thing to look at? You.', [['eye', 'Watching your face', 'Get close and talk to {o}.', 'Social', /face/i],
-        ['heart', '{P} first real smile', 'Smile, then give {o} a moment.', 'Social', /smile/i],
-        ['chat', 'Those first little coos', 'Coo back and see what {s} {do|does}.', 'Talking', /sounds/i]]],
+          links: [['How head control develops', 'chg:Development:d:head:2']] }],
+      firsts: ['{P} favorite thing to look at? You.', [['eye', 'Watching your face', 'Get close and talk to {o}.', 'Social', /face/i, 'smiles:2'],
+        ['heart', '{P} first real smile', 'Smile, then give {o} a moment.', 'Social', /smile/i, 'smiles:2'],
+        ['chat', 'Those first little coos', 'Coo back and see what {s} {do|does}.', 'Talking', /sounds/i, 'sounds:2']]],
       next: ['2–3 months', 'Playtime is becoming a two‑way thing.', '{S’s} going to start joining in.']
     },
     4: {
@@ -85,11 +86,11 @@
           after: 'A smile or a wiggle counts as an answer.', links: [['More ways to chat with {o}', 'chg:Development:d:idea:4:sound-answer']] },
         { h: 'Wait, did {s} just swipe at that?', p: 'First a swipe, then a toy {s} can hold. Give {o} something easy to reach.',
           tiles: [[D + 'toy-gym.jpg', 'Toy overhead', 'Look and swipe'], [D + 'toy-rattle.jpg', 'Light rattle', 'Hold and shake'], [D + 'toy-mirror.jpg', 'Baby mirror', 'A face to study']],
-          links: [['How grasping develops', area(4, 'Movement')]] },
+          links: [['How grasping develops', 'chg:Development:d:hands:4']] },
         { tint: 'mint', eyebrow: 'Good to know', spot: 'eye', h: 'Looking away? Take a break.', p: '{S’s} letting you know it’s enough for now. Wait until {s} {look|looks} back.' }],
-      firsts: ['Look what else {s’s} figuring out.', [['sprout', 'A steadier little head', 'Watch when you hold {o} upright.', 'Movement', /head/i],
-        ['hand', 'Looking at {p} hands', 'Imagine discovering you have hands!', 'Thinking', /hands/i],
-        ['smile', 'That first chuckle', 'Try a silly face.', 'Social', /chuckle|laugh/i]]],
+      firsts: ['Look what else {s’s} figuring out.', [['sprout', 'A steadier little head', 'Watch when you hold {o} upright.', 'Movement', /head/i, 'head:4'],
+        ['hand', 'Looking at {p} hands', 'Imagine discovering you have hands!', 'Thinking', /hands/i, 'hands:4'],
+        ['smile', 'That first chuckle', 'Try a silly face.', 'Social', /chuckle|laugh/i, 'smiles:4']]],
       next: ['4–5 months', 'Look who’s learning to roll.', 'Those toys are about to give {o} a reason to move.']
     },
     6: {
@@ -99,14 +100,15 @@
       cards: [
         { h: 'One little toy, two big moves.', p: 'Give {o} a reason to reach.',
           tiles: [[D + 'play-roll-interest.jpg', 'At {p} side', '{S’ll} turn to reach it'], [D + 'reaching-6.jpg', 'Out in front', '{S’ll} push up to see it']],
-          links: [['How rolling develops', area(6, 'Movement')]] },
+          links: [['How rolling develops', 'chg:Development:d:rolling']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That first roll can surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
         { h: 'And all those little pushes?', p: 'They’re helping {o} get ready to sit.',
           media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance, like a little tripod.'],
-          links: [['How sitting develops', area(6, 'Movement')]] }],
-      firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null],
-        ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i],
-        ['smile', 'Laughing out loud', 'Try peekaboo or silly sounds.', 'Social', /laugh/i]]],
+          links: [['How sitting develops', 'chg:Development:d:sitting:6']] }],
+      firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null, 'feet'],
+        ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i, 'sounds:6'],
+        ['smile', 'Laughing out loud', 'Try peekaboo or silly sounds.', 'Social', /laugh/i, 'smiles:6'],
+        ['mouth', 'Tasting everything', 'That’s how {s} {learn|learns} what it is.', 'Thinking', null, 'mouthing']]],
       next: ['6–8 months', 'A whole new way to play.', 'Soon, both hands are free to explore.']
     },
     9: {
@@ -116,12 +118,12 @@
       cards: [
         { h: 'From balancing to playing.', p: 'At first, {p} hands are busy holding {o} up.',
           tiles: [[D + 'm6-leans-on-hands.jpg', 'Hands down', 'Finding {p} balance'], [D + 'sit-hands.jpg', 'Hands free', 'Ready to play']],
-          after: 'Try passing a ring, emptying a toy basket or tapping two blocks.', links: [['How sitting develops', area(9, 'Movement')]] },
+          after: 'Try passing a ring, emptying a toy basket or tapping two blocks.', links: [['How sitting develops', 'chg:Development:d:sitting:9']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'Soon, {s’ll} be on the move.', p: 'Rolling, scooting or crawling, {s’ll} find {p} own way. Babyproof before {s} {get|gets} there.',
-          flinks: [['Get the house ready', 'topic:Safety'], ['How babies get moving', area(9, 'Movement')]] }],
-      firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i],
-        ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i],
-        ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i]]],
+          flinks: [['Get the house ready', 'topic:Safety'], ['How babies get moving', 'chg:Development:d:moving']] }],
+      firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i, 'figuring:9'],
+        ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i, 'name'],
+        ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i, 'sounds:9']]],
       signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. Start with these three.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
       next: ['9–11 months', 'Look who’s getting up in the world.', 'The sofa might become {p} favorite playground.']
     },
@@ -133,11 +135,12 @@
         { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may move along the furniture.',
           tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Something sturdy'], [D + 'walk-cruise.jpg', 'Cruising', 'Sideways steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
           after: 'A clear floor, stable furniture and bare feet help.',
-          links: [['How standing and first steps develop', area(12, 'Movement')], ['Ways to support early steps', 'chg:Development:d:more:12']] },
+          links: [['How standing and first steps develop', 'chg:Development:d:steps']] },
         { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is the tricky bit.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
-      firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i],
-        ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i],
-        ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i]]],
+      firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i, 'hands:12'],
+        ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i, 'sounds:12'],
+        ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i, 'waving'],
+        ['eye', 'Copying you', 'Yes, even the phone.', 'Social', null, 'copying']]],
       signs: ['And {s} has more to say.', 'Add a few new signs to the ones {s} {know|knows}.', [['eat', 'Eat'], ['water', 'Water'], ['help', 'Help']], 'More baby signs'],
       next: ['from 12 months', 'Those first wobbly steps.', 'Walking, climbing and getting into everything.', true]
     }
@@ -209,6 +212,8 @@
     return `<section class="card">${inner}</section>`;
   }
 
+  window.DVX_KIT = { F, A, nomarks, link, card, go }; // shared with the story pages (js/dev-stories.js)
+
   /* ---------- The page ---------- */
   const base = window.developmentJourneyOverview;
   window.developmentJourneyOverview = developmentJourneyOverview = function (selected = null) {
@@ -231,7 +236,7 @@
 
     const [fh, rows] = st.firsts;
     const firsts = `<section class="card"><h2>${F(fh)}</h2><div class="rows">${rows.map((r, i) =>
-      `<a class="r" role="button" tabindex="0" onclick="${focusFor(ref, r[3], r[4])}${go(area(ref, r[3]))}"><span class="ic c${i}">${A[r[0]]('#fff')}</span><span class="t"><b>${F(r[1])}</b><small>${F(r[2])}</small></span><span class="chev">›</span></a>`).join('')}</div>`
+      `<a class="r" role="button" tabindex="0" onclick="${go('chg:Development:d:' + r[5])}"><span class="ic c${i}">${A[r[0]]('#fff')}</span><span class="t"><b>${F(r[1])}</b><small>${F(r[2])}</small></span><span class="chev">›</span></a>`).join('')}</div>`
       + link([`All milestones · by ${ref} months`, 'chg:Development:d:all:' + ref]) + `</section>`;
 
     const sg = st.signs;

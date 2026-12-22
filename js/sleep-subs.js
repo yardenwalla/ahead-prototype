@@ -269,6 +269,8 @@
   const AWAKE = ['', '', '1¼–2½ hours', '2–3 hours', '2½–4 hours'];
   window.slsNap = (kind, k) => {
     const root = document.querySelector('#main .sls'); if (!root) return;
+    // The page forgets its situation once drawn, so read it back from the button that's lit up.
+    const lit = root.querySelector('[data-sw="napi"] [aria-pressed="true"]'); if (lit) napI = lit.dataset.k;
     if (kind === 's') napSub = k; else { napI = k; napSub = null; }
     root.querySelectorAll('[data-sw="napi"] [data-k]').forEach(x => { x.classList.toggle('active', x.dataset.k === napI); x.setAttribute('aria-pressed', x.dataset.k === napI); });
     const out = root.querySelector('[data-out="napans"]'); if (out) out.innerHTML = napAns();

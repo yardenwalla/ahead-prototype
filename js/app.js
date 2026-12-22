@@ -2000,7 +2000,7 @@ function restoreReadingState(){const main=document.querySelector('#main'),state=
 // Connected educational journeys. Records are explicit; age and reading never imply completion.
 let journeyNotice=null,journeyError='',journeyFormCounter=0;
 function journeyKey(){return 'ahead-v4-journey:'+(profile.id||profile.dob)+':'+(profile.example?'example':'baby');}
-function journeyData(){try{const data=JSON.parse(localStorage.getItem(journeyKey())||'{}');return {records:Array.isArray(data.records)?data.records:[],questions:data.questions||{},checks:data.checks||{},celebrated:data.celebrated||{},visitNotes:data.visitNotes||{}};}catch{return {records:[],questions:{},checks:{},celebrated:{},visitNotes:{}};}}
+function journeyData(){try{const data=JSON.parse(localStorage.getItem(journeyKey())||'{}');return {records:Array.isArray(data.records)?data.records:[],questions:data.questions||{},checks:data.checks||{},celebrated:data.celebrated||{},visitNotes:data.visitNotes||{},answers:data.answers||{}};}catch{return {records:[],questions:{},checks:{},celebrated:{},visitNotes:{}};}}
 function saveJourneyData(data){try{localStorage.setItem(journeyKey(),JSON.stringify(data));journeyError='';return true;}catch{journeyError='This device couldn’t save the change. Please try again.';return false;}}
 // Dates read the way people say them: "October 25", with the year only when it isn't this year.
 function journeyDateLabel(date){const d=new Date(date+'T12:00:00');return d.toLocaleDateString('en-US',d.getFullYear()===NOW.getFullYear()?{month:'long',day:'numeric'}:{month:'long',day:'numeric',year:'numeric'})}
@@ -2373,7 +2373,7 @@ function conceptConnections(){
  const groups=[['Feeding','Sleep','Health'],['Development','Daily rhythm','Feeding'],['Development','Daily rhythm','Health'],['Development','Daily rhythm','Sleep'],['Development','Daily rhythm','Sleep'],['Development','Daily rhythm','Safety'],['Feeding','Health','Daily rhythm'],['Development','Daily rhythm','Sleep'],['Development','Daily rhythm','Safety'],['Development','Daily rhythm','Health'],['Development','Daily rhythm','Safety'],['Development','Daily rhythm','Feeding'],['Health','Feeding','Daily rhythm']];
  const rows=groups[month].map(conceptTopic),play=playStageModel(),ideas=play.primary;
  const playIndex=rows.findIndex(r=>r.topic==='Daily rhythm');
- if(playIndex>=0&&ideas.length){const pool=ideas.concat(play.more||[]),idea=pool[Math.floor(NOW/864e5)%pool.length];rows[playIndex]={topic:'Daily rhythm',title:idea.title,body:conceptPlaySuggestion(idea),action:`openPage('chg:Development:d:more:${play.phase.lo}')`};}
+ if(playIndex>=0&&ideas.length){const pool=ideas.concat(play.more||[]),idea=pool[Math.floor(NOW/864e5)%pool.length];rows[playIndex]={topic:'Daily rhythm',title:idea.title,body:conceptPlaySuggestion(idea),action:`openPage('chg:Development:d:more:${devRef(play.phase.lo)}')`};}
  if(month===5&&!(profile.early&&developmentMonth()!==month)){
   const reported=homeReportedMovement(),movement=reported==='trying'?'reaching':reported||'reaching';
   const skillKey={reaching:'reaches-to-grab-a-toy',rolling:'rolls-tummy-to-back',moving:'gets-into-sitting',pulling:'pulls-up-to-stand'}[movement];

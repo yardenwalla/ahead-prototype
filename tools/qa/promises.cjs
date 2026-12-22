@@ -219,4 +219,40 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   }
 }
 
+// 18. Dec 21 (Development): Play ideas and Toys opened the NEXT stage's ideas (a 6-month-old got cruising toys), and
+//     "How sitting develops" opened a page about four other things. A link on a stage page opens that stage, and that topic.
+{
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age), main = open(a, 'topic:Development');
+    const more = (main.match(/chg:Development:d:more:\d+/) || [])[0];
+    check(more && text(open(a, more)).toLowerCase().includes(`by ${ref} months`), `Play ideas at ${age} months are the ones for by ${ref} months`);
+    for (const [, r, label] of main.matchAll(/openPage\('(chg:Development:d:(?:sitting|moving)[^']*)'\)"><span class="fit">([^<]+)</g))
+      check(open(a, r).toLowerCase().includes(label.toLowerCase()), `“${label}” opens a page about that (${age} months)`);
+  }
+  const b = family(7); open(b, 'chg:Development:d:sitting:9');
+  check(/before he can sit without support/.test(text(b.html())), 'Sitting page: lower the crib mattress before he sits');
+  b.run(`hubSeen('sits-without-support')`);
+  check(/Time to lower his crib mattress/.test(text(open(b, 'chg:Development:d:sitting:9'))), 'Sitting page: once he sits, the crib card says to do it now');
+}
+
+// 19. Dec 21 (Development, "one page, one job"): every row on a stage page opens a story of its own, no two rows on a page
+//     share one, no story shows an unfilled word, and the old area routes (Home, Timeline, search) open a story too.
+{
+  const ya = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/year-ahead.js'), 'utf8');
+  const nap = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/sleep-subs.js'), 'utf8').split('window.slsNap =')[1].split('};')[0];
+  check(/aria-pressed="true"[\s\S]*napI = lit\.dataset\.k[\s\S]*kind === 's'/.test(nap), 'Naps off plan: tapping Morning, Afternoon or Catnap first changes the answer');
+  check(/Reaching while sitting builds balance', "openPage\('chg:Development:d:sitting:6'\)/.test(ya), 'Timeline: the sitting tip opens the sitting story');
+  check(/A toy just out of reach helps', "openPage\('chg:Development:d:moving'\)/.test(ya), 'Timeline: the crawling tip opens How babies get moving');
+  const eyebrow = h => ((h.match(/data-dev-story="[\s\S]*?<div class="eyebrow">([^<]+)</) || [])[1] || '');
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age), main = open(a, 'topic:Development');
+    const rows = [...main.matchAll(/class="r"[^>]*openPage\('(chg:Development:d:[^']+)'\)/g)].map(m => m[1]);
+    check(rows.length >= 3, `Development at ${age} months has its rows`);
+    const names = rows.map(r => eyebrow(open(a, r)));
+    if (ref !== 2) check(new Set(names).size === names.length, `Development at ${age} months: every row opens its own story (${names.join(', ')})`);
+    for (const r of rows) check(!/\{[^}]*\}|undefined/.test(text(open(a, r))), `${r} has no unfilled words`);
+    for (const d of ['Social', 'Talking', 'Thinking', 'Movement']) check(/data-dev-story=/.test(open(a, `development-domain:${ref}:${d}`)), `The old ${d} page by ${ref} months opens a story`);
+  }
+}
+
 console.log(`Promise checks: ${checks} passed`);
