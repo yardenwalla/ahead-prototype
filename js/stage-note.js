@@ -19,7 +19,10 @@
   function apply() {
     var main = document.getElementById('main'); if (!main) return;
     // Older detail headers: their drawing takes the guide's ink from the header's own label.
-    [].slice.call(main.querySelectorAll('.dev-area-head')).forEach(function (h) { var lab = h.querySelector('.hub-context'); if (lab) h.style.setProperty('--ah-ink', getComputedStyle(lab).color); });
+    // Older detail headers: the label and the drawing use the guide's one ink (brand guide, section 2).
+    var GUIDE_INK = { 'Sleep': '#3d5a86', 'Feeding': '#883b5e', 'Safety': '#795b2c', 'Everyday care': '#17697a', 'Development & play': '#584684', 'Health': '#205b42', 'Childcare': '#6b561c', 'Outings and travel': '#8a4a2c' };
+    var gh = main.querySelector('.monthly-page-header h1'), gi = gh && GUIDE_INK[gh.textContent.trim()];
+    [].slice.call(main.querySelectorAll('.dev-area-head')).forEach(function (h) { var lab = h.querySelector('.hub-context'); var ink = gi || (lab && getComputedStyle(lab).color); if (ink) { h.style.setProperty('--ah-ink', ink); h.style.setProperty('--ah-label', ink); } });
     var hero = main.querySelector('section.hero'); if (!hero) return;
     var navs = [].slice.call(main.querySelectorAll('nav.tabs')).filter(function (n) {
       return n.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING;

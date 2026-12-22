@@ -157,3 +157,10 @@ html body #main .donebtn,html body #main button.complete{min-height:44px!importa
 #main .hub-page h2.hub-h2,#main .hub-page h2.hub-h2.fd-gl-h{font:800 20px/23px Figtree,sans-serif!important;letter-spacing:-.42px!important;color:#191c20!important}
 /* Feeding's pages were 8px wider than every other guide (366 vs 358). Same 16px side margins now. */
 html body #main div.fdx.fdx{margin:0!important}
+/* Dec 21 type check (Yarden: "can you confirm that the text and font across all these pages is the same?").
+   Every top-card title, label and lead now matches to the pixel: title 24/26.4 #191c20, label 12.5/18.75 in the guide ink, lead 15/20.7. */
+#main :is(section.hero,.dev-area-head,.hub-detail-head) h1{line-height:26.4px!important;color:#191c20!important}
+#main :is(section.hero,.dev-area-head,.hub-detail-head) .eyebrow,#main .sfx section.hero .eyebrow{line-height:18.75px!important}
+#main .sfx section.hero.hasvis>p,#main .sfx section.hero>p{line-height:20.7px!important}
+#main :is(section.card,section) h2{color:#191c20}
+#main .hub-page:not(.care-v2) .dev-area-head>.hub-context{color:var(--ah-label,currentColor)!important}
