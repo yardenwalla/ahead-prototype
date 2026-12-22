@@ -190,3 +190,21 @@
 #main .hsk .hlast i{display:block;height:14px;border-radius:7px;background:#7fb394}
 #main .hsk .hlast small{font-size:14px;color:#55605a;margin-top:3px}
 #main .hsk .hshots{align-items:start}
+#main .hsk .hlev .z1 i{background:#e9a58f}#main .hsk .hlev .z1 b{color:#8a3a27}#main .hsk .hlev .z2 i{background:#b9462f}
+#main .hsk .card .hviz{padding:0;margin-top:12px}
+#main .hsk .hbot small{line-height:1.35;margin-top:2px}
+#main .hsk .hshots.is-pair img{aspect-ratio:1}
+#main .hsk .hbreath{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#main .hsk .hbreath svg{width:100%;height:auto;display:block;border-radius:12px;background:#f6f1e6}
+#main .hsk .hbreath b{display:block;font-size:16px;font-weight:750;margin-top:9px;color:#205b42}
+#main .hsk .hbreath .act b{color:#8a3a27}
+#main .hsk .hbreath small{display:block;font-size:14px;line-height:1.35;color:#55605a;margin-top:2px}
+@media (prefers-reduced-motion:no-preference){
+.hsk .hsk-belly{transform-box:fill-box;transform-origin:center;animation:hskBelly 2.6s ease-in-out infinite}
+.hsk .act .hsk-belly{animation-duration:1.3s}
+.hsk .hsk-dips{animation:hskDips 1.3s ease-in-out infinite}
+}
+@keyframes hskBelly{50%{transform:scale(1.06,1.1)}}
+@keyframes hskDips{0%,100%{opacity:1}50%{opacity:.25}}
+#main .hsk .hpress small{line-height:1.35;margin-top:2px}
+#main .hsk .hero .hshots.is-pair img{aspect-ratio:4/3}
