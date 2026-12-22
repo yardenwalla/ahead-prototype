@@ -143,7 +143,7 @@
       `<div class="tiles outfit arrowed"><div class="t"><img src="${S}nb-swaddle.jpg" alt="" style="object-position:50% 40%"><b>${F('The swaddle')}</b><small>${F('For now')}</small></div><span class="plus">→</span><div class="t"><img src="${SP}swaddle-after.jpg" alt="" style="object-position:50% 50%"><b>${F('A sleep sack')}</b><small>${F('Arms free')}</small></div></div>`)
     + sec('Wait. {S’s} sleeping on {p} tummy?', 'Do you need to turn {o} back over? It depends on what {s’ve} learned to do.',
       pair([['arms', 'Only rolls one way', 'Gently turn {o} over.'], ['face', 'Rolls both ways', 'You can let {o} sleep where {s} is.']])
-      + after('Either way, start every sleep on {p} back.'))
+      + after('Either way, start every sleep on {p} back. No wedges or positioners.'))
     + `<section class="card"><h2>${F('Getting too big for the bassinet?')}</h2><div class="corner">${K().A.crib()}</div><p>${F('Check its weight and movement limits. Once {s} {reach|reaches} either, it’s time for the crib.')}</p></section>`
     + sec('And as {s} {get|gets} higher, the mattress goes lower.', '', cribs() + `<p class="cribp">${F('Lower it before {s} can sit, and all the way down before {s} can pull to stand.')}</p>`,
       [['Lowering {p} crib mattress', 'Sleep:d:mattress']])
@@ -401,7 +401,7 @@
     hero('Sleep training', 'Thinking about sleep training?', 'It’s a choice, not a must. The methods differ in how close you stay.',
       `<div class="viz trainscale"><div class="sc"><i></i></div><div class="ends"><span><b>${F('You stay close')}</b><small>${F('Less crying, often slower')}</small></span><span><b>${F('You step out')}</b><small>${F('More crying, often faster')}</small></span></div></div>`,
       'They all can work. Pick the one you can stick with.')
-    + sec('Is {s} ready?', 'Usually from around 4–6 months.', rows([
+    + sec('Is {s} ready?', stage() >= 3 ? 'At this age, it can work any time.' : 'Usually from around 4–6 months.', rows([
       ['heart', '{S’s} healthy', 'Not sick, and growing well.'],
       ['face', '{P} pediatrician agrees', 'Especially if {s} still {feed|feeds} at night.'],
       ['moon', 'You’re ready, too', 'A calm couple of weeks, with no trips.']]))
@@ -514,10 +514,56 @@
       ['heart', 'Some wobbly days', 'A short extra nap is okay sometimes.']]))
     + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
 
-  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3 };
+  /* ---------- Room, mattress, challenges, travel (Dec 21): replace d:where, d:mattress, d:rough (4+ months), d:hiccups, d:away ----------
+     Sources: share a room, not a bed, for at least the first 6 months; room around 68–72°F, dress in one more layer than
+     an adult, white noise at a low volume away from the crib; lower the crib mattress before sitting and to its lowest
+     before pulling up; keep cribs away from windows, blinds and cords (AAP safe sleep; AAP HealthyChildren "Crib safety",
+     "Window covering cords"). Travel: a safe flat sleep space, familiar routine, shift 15 minutes a day for small time
+     changes, switch to local time with morning light for bigger ones (AAP HealthyChildren "Travel"; Cleveland Clinic). */
+  const where = () => page('where',
+    hero('Own room', 'Thinking about the move?', 'After 6 months, it’s your call. Many families share a room for longer.',
+      `<div class="photo"><img src="${SP}room.jpg" alt="" style="object-position:50% 45%"></div>`)
+    + sec('How do you set up {p} room?', 'Cool, dark and calm.', rows([
+      ['clock', 'About 68–72°F', 'Comfy for you in a T-shirt.'],
+      ['sack', 'One layer more than you', 'A sleep sack over pajamas.'],
+      ['sound', 'White noise, low', 'Across the room, not by the crib.'],
+      ['moon', 'Dark for night', 'A dim light for feeds.']]))
+    + sec('So, how do you make the move?', 'A little at a time.', steps([['sun', 'Naps there first', 'For a few days'], ['pajamas', 'Same routine', 'Same order'], ['moon', 'Then nights', 'Same bare crib']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'sound', h: 'Hearing every squeak on the monitor?', p: 'Many noises settle on their own. Give {o} a minute first.', flinks: [['Grunting, squeaking, wriggling?', 'Sleep:d:wakes']] })
+    + `<p class="foot">${F('Every family moves at its own pace.')}</p>`);
+  // Two steps, each before a new skill: lower it before sitting (mattressLowered, Safety's "mattress" step), all the way
+  // before pulling up (mattressLowest, Safety's "mattress2"). Done here or in Safety shows in both.
+  const mattress = () => { const A = typeof answers !== 'undefined' ? answers : {}, mo = typeof actualMonth === 'function' ? actualMonth() : 0;
+    const low = A.pullUp === 'Yes' || mo >= 8 || A.mattressLowest === 'Yes', key = low ? 'mattressLowest' : 'mattressLowered', done = A[key] === 'Yes';
+    return page('mattress',
+    hero('Crib mattress', low ? 'Time to lower it all the way?' : 'Time to lower it?', 'Once {s} can sit and pull up, a high mattress makes it easy to climb over the rail.',
+      `<div class="viz">${cribs()}</div>`, low ? 'Getting up on {p} knees or pulling up on furniture? It’s time.' : 'Pushing up on {p} hands and knees, or almost sitting? It’s time.')
+    + `<section class="card"><h2>${F(low ? 'So, how do you lower it?' : 'So, how far down?')}</h2><div class="corner">${K().A.crib()}</div><p>${F(low ? 'All the way down. It only takes a few minutes.' : 'One step now. All the way before {s} {stand|stands}.')}</p>${K().link(['Step by step, in Safety', low ? 'Safety:d:step:mattress2' : 'Safety:d:step:mattress'])}${done ? `<p class="slsdone on">✓ ${F(low ? 'The mattress is at its lowest' : 'The mattress is lowered')}</p>` : `<button class="slsdone" onclick="setAnswer('${key}','Yes')">${F(low ? 'Done: it’s at the lowest' : 'Done: it’s lowered')}</button>`}</section>`
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Pulling up means reaching, too.', p: 'Move the crib away from windows, blinds and cords.' })
+    + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`); };
+  const challenges = () => { const st = stage();
+    return page('challenges',
+    hero('Sleep challenges', 'What’s keeping {o} up?', 'Pick what you’re noticing. Most of it is common, and fixable.',
+      `<div class="viz">${rows([
+        ['moon', 'Waking often at night', 'Every hour or two', 'Sleep:d:regress'],
+        ['clock', 'Naps going off plan', 'Short, long or skipped', 'Sleep:d:naps'],
+        ['sun', 'Bedtime trouble', 'Fighting it, or up early', 'Sleep:d:bedtime'],
+        ['arms', 'Only falls asleep in your arms', 'Rocking, feeding or holding', 'Sleep:d:arms'],
+        ...(st >= 4 ? [['heart', 'Crying as you leave', 'Goodnights got harder', 'Sleep:d:goodbye']] : []),
+        ['cloud', 'Traveling, or the clocks change', 'Somewhere new', 'Sleep:d:away']])}</div>`)
+    + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Fever, pain or poor feeding, or loud snoring with pauses in breathing? Call {p} pediatrician. Trouble breathing, blue lips, or floppy and hard to wake? Call 911.')}</p></section>`); };
+  const away = () => page('away',
+    hero('Travel', 'Sleeping somewhere new?', 'Sleep may be off for a few days. A safe spot and your usual steps help most.',
+      `<div class="viz">${steps([['sack', 'Sleep sack', 'Plus white noise'], ['crib', 'A bare spot', 'Play yard or crib'], ['pajamas', 'Same routine', 'Same order']])}</div>`)
+    + sec('And a new time zone?', 'It depends on how far.', pair([['clock', 'An hour or two', 'Shift 15 minutes a day, or just switch.'], ['sun', 'A bigger jump', 'Go local from day 1. Bright mornings help.']]))
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep in the car seat?', p: 'Move {o} to a firm, flat spot once you arrive.' })
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Clocks changing?', p: 'The same works for daylight saving time.' })
+    + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
+
+  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3, 'd:where': where, 'd:mattress': mattress, 'd:challenges': challenges, 'd:away': away };
   // Older pages that now share one home.
   const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress', 'd:shortnap': 'd:naps', 'd:napwake': 'd:naps', 'd:naphelp:skip': 'd:naps', 'd:naphelp:late': 'd:naps', 'd:naphelp:fight': 'd:naps',
-    'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:hiccup:early': 'd:bedtime', 'd:props': 'd:arms', 'd:settle4': 'd:arms' };
+    'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:hiccup:early': 'd:bedtime', 'd:props': 'd:arms', 'd:settle4': 'd:arms', 'd:rolling': 'd:safegrow', 'd:hiccups': 'd:challenges' };
   const BT_TAB = { 'd:hiccup:bedtime': ['fight'], 'd:hiccup:soon': ['soon'], 'd:hiccup:split': ['split'], 'd:hiccup:early': ['early'] };
   const NAP_TAB = { 'd:shortnap': ['short'], 'd:napwake': ['long'], 'd:naphelp:late': ['long', 'cat', 'pm'], 'd:naphelp:skip': ['none'], 'd:naphelp:fight': ['none'] };
   const YOUNG_ONLY = { 'd:rough': true, 'd:daynight': true, 'd:stretch': true, 'd:routine': true, 'd:swaddleoff': true };
@@ -526,7 +572,9 @@
     let m = String(r).match(/^chg:Sleep:(.+)$/), young = false;
     // ':young' links come from the Newborn and Longer nights stage pages, so they always open the newer pages.
     if (m && /:young$/.test(m[1])) { young = true; m = [m[0], m[1].replace(/:young$/, '')]; }
-    const key = m && (SAME[m[1]] && window.SLX_KIT && !window.__slxOld ? SAME[m[1]] : m[1]);
+    let key = m && (SAME[m[1]] && window.SLX_KIT && !window.__slxOld ? SAME[m[1]] : m[1]);
+    // Older babies get the Sleep challenges picker; Newborn and Longer nights keep their own rough-nights page.
+    if (key === 'd:rough' && stage() > 1 && !young) key = 'd:challenges';
     if (m && NAP_TAB[m[1]]) { const t = NAP_TAB[m[1]]; napI = t[0]; napSub = t.length > 1 ? (stage() >= 4 ? t[2] : t[1]) : null; }
     if (m && BT_TAB[m[1]]) { btI = BT_TAB[m[1]][0]; btGo = BT_TAB[m[1]][1] || null; }
     if (key && PAGES[key] && window.SLX_KIT && !window.__slxOld && !(YOUNG_ONLY[key] && stage() > 1 && !young)) {
