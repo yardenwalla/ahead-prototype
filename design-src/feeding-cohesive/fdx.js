@@ -1,7 +1,7 @@
 (function(){
 const GOA=k=>(k&&window.FV3&&window.FV3.goAttr?window.FV3.goAttr(k):''), FM=()=>window.__fdxFM===true, N='assets/feeding_new/', O='assets/feeding/';
 const INK='#883b5e',TINT='#f6dae7',PEACH='#fdeee6',LAV='#ecebf7',SUN='#f4dd8a',CREAM='#fff6dc',MINTF='#fbe3ea';
-const MARKS='<path d="M80 9l4-7M86 17l8-3M84 27l7 1" stroke-width="2.4"/>';
+const MARKS='<path class="mk" d="M80 9l4-7M86 17l8-3M84 27l7 1" stroke-width="2.4"/>';
 const art=(b,m=true)=>`<svg viewBox="0 0 96 82" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}${m?MARKS:''}</svg>`;
 const A={
  bottle:f=>art(`<path fill="#fff" d="M38 20h20v6l4 6v34a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V32l4-6Z"/><path fill="${f||TINT}" d="M34 46h28v20a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6Z"/><path d="M42 20v-6a6 6 0 0 1 12 0v6M42 38h8"/>`),
@@ -53,7 +53,7 @@ function card(c){
  return `<section class="card">${i}</section>`;
 }
 const TABS=['Newborn','Milk feeds','Ready','First foods','Learning','Meals'];
-window.FDX_card=card;window.FDX_link=link;window.FDX_SPARK=SPARK;window.FDX_TABS=TABS;
+window.FDX_card=card;window.FDX_ART=A;window.FDX_link=link;window.FDX_SPARK=SPARK;window.FDX_TABS=TABS;
 
 window.fdxPage=function(v){const s=window.FDX_STAGES[v];
  const tabs=`<nav class="tabs ftabs">${TABS.map((l,i)=>`<a class="${i===v?'active':''}">${l}</a>`).join('')}</nav>`;

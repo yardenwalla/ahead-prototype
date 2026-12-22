@@ -33,7 +33,7 @@ LINKS = {
     'Foods to wait on': 'rfswaiton', 'Gagging or choking?': 'rfsgag',
     # First foods
     'Find something to try': 'foodlist', 'From kitchen to high chair': 'rfsways', 'Water & his first cup': 'rfscups',
-    'How to read his cues': 'ffface', 'Wait, that’s all he ate?': 'ffamount', 'How to introduce & combine foods': 'ffday',
+    'How to read his cues': 'ffface', 'Wait, that’s all he ate?': 'ffamount', 'How to introduce & combine foods': 'combine',
     'Introducing allergens safely': 'ffallergens',
     # Learning to eat
     'Getting beyond smooth purées': 'fftextures', 'Finger foods, spoons & cups': 'mlfingers', 'Gagging vs. choking': 'rfsgag',

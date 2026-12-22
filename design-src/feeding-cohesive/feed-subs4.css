@@ -197,3 +197,15 @@
 #main .fdx.fw .strip figcaption{font-size:13px;letter-spacing:-.3px}
 #main .fdx.fw .num{font-size:13px}
 @media (max-width:350px){#main .fdx.fw .ddays{gap:4px}#main .fdx.fw .ddays a{font-size:13px;letter-spacing:-.4px;padding:0 1px}#main .fdx.fw .trio{gap:5px}#main .fdx.fw .trio b{font-size:14px;letter-spacing:-.5px}#main .fdx.fw .wgrid{grid-template-columns:50px repeat(4,minmax(0,1fr));gap:4px}#main .fdx.fw .wgrid small{letter-spacing:-.7px}#main .fdx.fw .ddays a,#main .fdx.fw .trio a{min-width:0}}
+/* a small card for a small answer: words left, drawing right */
+#main .fdx.fw .mini .mtop{display:flex;align-items:center;gap:12px}
+#main .fdx.fw .mini .mtop>div{flex:1;min-width:0}
+#main .fdx.fw .mini .mart{flex:none;width:66px;height:64px;display:block}
+#main .fdx.fw .mini .mart svg{width:66px;height:64px;display:block}
+#main .fdx.fw .bars.wkb{grid-template-columns:repeat(7,1fr);gap:4px}
+#main .fdx.fw .bars.wkb i{width:26px;background:#d9a5ba}
+/* the little dash marks belong to the top card only, once a page (Dec 21) */
+#main .fdx.fw .spot:before,#main .fdx.fw .spot:after{display:none}
+#main .fdx.fw .card .mk{display:none}
+#main .fdx.fw .cmp2:has(.plus){position:relative}
+#main .fdx.fw .cmp2 .plus{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;color:#883b5e;font:700 19px/30px Inter,sans-serif;text-align:center}
