@@ -323,12 +323,12 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   }
 }
 
-// 24. Dec 22 (Yarden: photos instead of videos on Baby signs): every sign has our own photo, or a start and a finish, and no video.
+// 24. Dec 22 (Yarden: photos instead of videos on Baby signs): every sign has two of our own photos, start and finish, and no video.
 {
   const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '../..'), h = open(family(8), 'chg:Development:d:sign:milk:all'), cards = h.split('class="dvc-card"').slice(1);
   check(cards.length === 15, `All 15 signs open (${cards.length})`);
   for (const c of cards) { const w = (c.match(/<h1>([^<]+)/) || [])[1], pics = [...c.matchAll(/<img[^>]*src="([^"?]*gen\/sign-[^"?]+)/g)].map(m => m[1]);
-    check(pics.length >= 1 && pics.every(x => fs.existsSync(path.join(root, x))) && !/youtube|ytimg|hub-embed|Sign ’n Grow/i.test(c) && /version look like/.test(c), `The sign for ${w}: ${pics.length} photo(s), no video`); }
+    check(pics.length === 2 && pics.every(x => fs.existsSync(path.join(root, x))) && !/youtube|ytimg|hub-embed|Sign ’n Grow/i.test(c) && /version look like/.test(c), `The sign for ${w}: ${pics.length} photo(s), no video`); }
   check(!/to watch it/.test(open(family(8), 'chg:Development:d:signs')), 'Baby signs never says to watch');
 }
 
