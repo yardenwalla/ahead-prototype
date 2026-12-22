@@ -336,9 +336,9 @@
       + v.g.map(([h, p, l]) => S().sec(h, p, l.length === 1 ? lone(ref, l[0]) : picks(l.map(id => toyTile(ref, id)), l.length === 3))).join('')); };
   const montessori = ref => { const m = MONT[ref];
     return S().page('montessori', S().hero('Montessori toys', 'Fancy name. Simple toys.', 'Montessori is a way of teaching where kids learn by doing. The toys follow the same idea.',
-        S().tiles([['toy-balldrop', 'One job', 'Ball in, ball out', 'A wooden ball drop box'], ['toy-treasure', 'Real things', 'Wood and metal', 'A basket of household objects'], ['toy-puzzle', 'No buttons', 'No batteries', 'A wooden knob puzzle']]))
-      + `<section class="card"><h2>${F('So, is it better for {o}?')}</h2><div class="corner">${K().A.sprout()}</div><p>${F('There’s no proof of that for babies. The good studies are of Montessori schools, with older kids.')}</p></section>`
-      + S().sec('But here’s what does help.', 'Simple toys, with you playing along. That’s what pediatricians suggest, Montessori or not.', S().round([['hand', 'Hands-on', 'Not a screen'], ['sit', 'Fits {p} age', 'Not too hard'], ['heart', 'With you', 'The best part']]))
+        S().tiles([['toy-balldrop', 'One job', 'Ball in, ball out', 'A wooden ball drop box'], ['toy-treasure', 'Real things', 'Wood, metal', 'A basket of household objects'], ['toy-puzzle', 'No buttons', 'No batteries', 'A wooden knob puzzle']]))
+      + `<section class="card"><h2>${F('So, is it better for {o}?')}</h2><p>${F('There’s no proof of that for babies. The good studies are of Montessori schools, with older kids.')}</p></section>`
+      + S().sec('But here’s what does help.', 'Simple toys, with you playing along. Pediatricians suggest the same.', S().round([['hand', 'Hands-on', 'Not a screen'], ['sit', 'Fits {p} age', 'Not too hard'], ['heart', 'With you', 'The best part']]))
       + S().sec('What’s worth getting now?', m[0], picks(m[1].map(id => toyTile(ref, id)), m[1].length === 3))
       + good(BLOCKS, 'Don’t pay extra for the word.', 'Any brand can use it. A pot and a wooden spoon count, too.', ['All toys for this age', 'chg:Development:d:toylist:' + ref])); };
   const WIDE = new Set(['balldrop', 'bathcups', 'busy', 'clothbook', 'crayons', 'drum', 'grabball', 'links', 'mirror', 'mobile', 'popup', 'pull', 'puzzle', 'roller', 'scarfbox', 'shaker', 'softblocks', 'teether', 'woodblocks', 'wrist']); // larger 3:2 photos, Dec 22
