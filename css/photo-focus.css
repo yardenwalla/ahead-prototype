@@ -1,0 +1,36 @@
+/* Photo focus points (Dec 21 photo pass). Each photo gets one focus point that keeps
+ faces and heads inside the frame in every place it appears. Measured with face detection,
+ then checked by eye. Add a line here instead of setting object-position on a single page. 
+ Photos with pin labels are left alone: their pins point at parts of the photo, so moving the crop moves what they point at. */
+#main img[src*="care/bigtub-sit.jpg"]{object-position:50% 42%!important}
+#main img[src*="dev/m4-elbows.jpg"]{object-position:50% 28%!important}
+#main img[src*="dev/m6-leans-on-hands.jpg"]{object-position:50% 16%!important}
+#main img[src*="dev/m6-mirror.jpg"]{object-position:50% 38%!important}
+#main img[src*="dev/m6-straight-arms.jpg"]{object-position:50% 0%!important}
+#main img[src*="dev/ms/m2-sounds.jpg"]{object-position:50% 42%!important}
+#main img[src*="dev/ms/m4-head-steady.jpg"]{object-position:50% 30%!important}
+#main img[src*="dev/play-cruise-toy.jpg"]{object-position:50% 40%!important}
+#main img[src*="dev/play-roll-interest.jpg"]{object-position:50% 0%!important}
+#main img[src*="dev/play-signs.jpg"]{object-position:50% 40%!important}
+#main img[src*="dev/play-song-listen.jpg"]{object-position:50% 18%!important}
+#main img[src*="dev/sign-dad.jpg"]{object-position:50% 0%!important}
+#main img[src*="dev/sign-mom.jpg"]{object-position:50% 20%!important}
+#main img[src*="dev/walk-cruise.jpg"]{object-position:50% 26%!important}
+#main img[src*="dev/walk-steps.jpg"]{object-position:50% 34%!important}
+#main img[src*="feeding/fw/g/full-relax2.jpg"]{object-position:50% 16%!important}
+#main img[src*="feeding/meal-1.jpg"]{object-position:50% 30%!important}
+#main img[src*="feeding/sign-head.jpg"]{object-position:50% 8%!important}
+#main img[src*="feeding_new/ff-cue-open.jpg"]{object-position:50% 0%!important}
+#main img[src*="feeding_new/rs-ban-hand.jpg"]{object-position:50% 0%!important}
+#main img[src*="feeding_new/rs-spoon-use.jpg"]{object-position:50% 0%!important}
+#main img[src*="feeding_new/ryb-away-n.jpg"]{object-position:50% 0%!important}
+#main img[src*="health/cohesive/checkup-6.jpg"]{object-position:50% 0%!important}
+#main img[src*="safety/steps/swaddle-after.jpg"]{object-position:50% 8%!important}
+#main img[src*="safety/steps/swaddle-before.jpg"]{object-position:50% 22%!important}
+#main img[src*="sleep/back.jpg"]{object-position:50% 14%!important}
+#main img[src*="sleep/hero-1.jpg"]{object-position:50% 0%!important}
+#main img[src*="sleep/hero-2.jpg"]{object-position:50% 6%!important}
+#main img[src*="sleep/night.jpg"]{object-position:50% 8%!important}
+#main img[src*="sleep/swaddle-2.jpg"]{object-position:50% 0%!important}
+#main img[src*="sleep/swaddle-3.jpg"]{object-position:50% 4%!important}
+#main img[src*="sleep_new/sl-bed-crib.jpg"]{object-position:50% 2%!important}

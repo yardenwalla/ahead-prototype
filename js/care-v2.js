@@ -2168,7 +2168,7 @@ const sunAges = () => typeof hubAgeTiles === 'function' ? hubAgeTiles({ title: '
     // Dec 1 (Yarden's "Show me how" inspiration): every how-to for this age as a photo tile, two across, this age's first.
     // Each tile is its object photo over a soft color band with the task; the bands take turns through soft colors.
     const BAND = ['#e5efe2', '#fbf0d4', '#e3ecf7', '#f6e5ec', '#ece6f6', '#fde8da'];
-    b += `<div class="care-howgrid">${all.map(([k, t, sub, r], i) => `<button onclick="${cgo(r)}" style="--band:${BAND[i % BAND.length]}"><span class="care-howgrid-ph"><img src="assets/care/tile-${PIC(r)}.jpg?v=1" alt="" loading="lazy"></span><span class="care-howgrid-t"><b>${F(t)}</b><i aria-hidden="true">›</i></span></button>`).join('')}</div>`;
+    b += `<div class="care-howgrid">${all.map(([k, t, sub, r], i) => `<button onclick="${cgo(r)}" style="--band:${BAND[i % BAND.length]}"><span class="care-howgrid-ph"><img src="assets/care/tile-${PIC(r)}.jpg?v=2" alt="" loading="lazy"></span><span class="care-howgrid-t"><b>${F(t)}</b><i aria-hidden="true">›</i></span></button>`).join('')}</div>`;
     return page('bath', b);
   };
   window.careRoutine = v => careHow(v);   // the routine is the "How often" glance now

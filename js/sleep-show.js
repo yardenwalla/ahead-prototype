@@ -576,7 +576,7 @@
     h.textContent = F('You place, {s} {roll|rolls}');
     const keep = body.querySelector('.tpl-notes'); body.innerHTML = pair(
       ['back.jpg', 'A baby asleep on their back in a sleep sack in a bare crib', '1 · You place {o}', 'Always on {p} back, every sleep', 'is-before'],
-      ['tummy.jpg', 'A baby asleep on their tummy in a sleep sack in a bare crib', '2 · {S} {roll|rolls} over', 'Can roll both ways? Let {o} stay', 'is-after']).replace('<div class="ssw-pair">', '<div class="ssw-pair has-arrow">')
+      ['tummy-v2.jpg', 'A baby asleep on their tummy in a sleep sack in a bare crib', '2 · {S} {roll|rolls} over', 'Can roll both ways? Let {o} stay', 'is-after']).replace('<div class="ssw-pair">', '<div class="ssw-pair has-arrow">')
       + (keep ? keep.outerHTML : '');
     body.classList.add('care-tpl-card', 'ssw-card');
   };
@@ -691,10 +691,10 @@
         'd:predictable': 'Naps start to settle', 'd:settle4': 'Practice falling asleep', 'd:swaddleoff': 'At the first try to roll', 'd:wakes': 'What to do when {s} stirs',
         'settle': 'Five ways, side by side', 'd:rolling': 'When to let {o} be', 'd:mattress': 'Before {s} sits or pulls up', 'd:nightfeeds': 'When and how',
         'd:catnap': 'Signs {s}’s ready', 'd:earlybed': 'Why it often helps', 'd:nightwake': 'New skills, a short phase', 'd:goodbye': 'Easier at bedtime too' };
-      const PIC = { 'd:daynight': 'nightfeed.jpg', 'd:stretch': 'night.jpg', 'd:regress': 'tummy.jpg', 'd:wakes': 'night.jpg', 'd:nightfeeds': nursing() ? 'feed-nurse.jpg' : 'feed.jpg', 'd:nightwake': 'nightwake.jpg',
+      const PIC = { 'd:daynight': 'nightfeed.jpg', 'd:stretch': 'night.jpg', 'd:regress': 'tummy-v2.jpg', 'd:wakes': 'night.jpg', 'd:nightfeeds': nursing() ? 'feed-nurse.jpg' : 'feed.jpg', 'd:nightwake': 'nightwake.jpg',
         'd:napsearly': 'bassinetnap.jpg', 'd:predictable': 'nap.jpg', 'd:shortnap': 'nap.jpg', 'd:catnap': 'nap10.jpg',
         'd:steps0': 'yawn.jpg', 'd:routine': 'pajamas.jpg', 'd:settle4': 'down.jpg', 'settle': 'goodbye.jpg', 'd:earlybed': 'book.jpg', 'd:goodbye': 'goodbye.jpg',
-        'd:swaddle': 'swaddle-3.jpg', 'd:swaddleoff': 'swaddle-after.jpg', 'd:where': 'room.jpg', 'd:mattress': 'mattress.jpg', 'd:rolling': 'tummy.jpg' };
+        'd:swaddle': 'swaddle-3.jpg', 'd:swaddleoff': 'swaddle-after.jpg', 'd:where': 'room.jpg', 'd:mattress': 'mattress.jpg', 'd:rolling': 'tummy-v2.jpg' };
       const all = Object.values(TOPICS).flatMap(t => t.items), find = r => all.find(x => x[0] === r);
       const hpEl = hero.querySelector('.ssw-hero-photo img'), heroPic = hpEl ? hpEl.getAttribute('src') : '';
       const used = [];
