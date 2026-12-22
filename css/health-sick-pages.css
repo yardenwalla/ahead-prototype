@@ -71,13 +71,6 @@
 #main .hsk .hsym{width:52px;height:52px;border-radius:50%;background:#e3f0e6;display:grid;place-items:center}
 #main .hsk .hsym svg{width:38px;height:33px}
 #main .hsk .hsay p{font-size:16px!important;font-weight:650;line-height:1.4!important;color:#191c20!important}
-#main .hsk .fscale{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}
-#main .hsk .fscale .z0{background:#cfe6d7}#main .hsk .fscale .z1{background:#f6dfae}#main .hsk .fscale .z2{background:#dc8b76}
-#main .hsk .fnums{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
-#main .hsk .fnums b{display:block;font-size:22px;font-weight:800;line-height:1.1;color:#191c20;letter-spacing:-.3px}
-#main .hsk .fnums .fcall b{color:#8a3a27}
-#main .hsk .fnums .fcall{text-align:right}
-#main .hsk .fnums small{display:block;font-size:14px;color:#55605a;margin-top:3px}
 #main .hsk .lan{display:flex;align-items:center;gap:10px;margin-top:8px}
 #main .hsk .lan>b{width:62px;font-size:14px;font-weight:700;color:#191c20}
 #main .hsk .lan>div{flex:1;display:flex;justify-content:space-between;height:28px}
@@ -97,3 +90,52 @@
 /* Dashes live in the top card only (brand guide, section 13) */
 #main .hsk .prompts:before{display:none}
 #main .hsk .prompts{padding-left:0}
+
+/* ---------- Design polish (Dec 21, evening) ---------- */
+/* Icons: drawn on a 96 grid, so small ones need a heavier line to read like the app's 24-grid icons */
+#main .hsk .hic svg svg,#main .hsk .hic>svg,#main .hsk .qicon>svg,#main .hsk .hsym>svg{stroke-width:4.6}
+/* Rows end where the text ends */
+#main .hsk .hrows .hr:last-child,#main .hsk .hsteps li:last-child{padding-bottom:4px}
+/* Icon grid at the app's size: 36px circle, 16px label */
+#main .hsk .hgrid{gap:12px 10px}
+#main .hsk .hgrid>div{gap:10px}
+#main .hsk .hgrid .hic{width:36px;height:36px}
+#main .hsk .hgrid .hic svg{width:26px;height:23px}
+#main .hsk .hgrid b{font-size:16px;font-weight:400;line-height:1.3;color:#3c4540}
+/* Fever: equal steps */
+#main .hsk .fzones{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#main .hsk .fzones.n2{grid-template-columns:1fr 1fr}
+#main .hsk .fzones i{display:block;height:14px;border-radius:4px;margin-bottom:9px}
+#main .hsk .fzones>div:first-child i{border-radius:8px 4px 4px 8px}#main .hsk .fzones>div:last-child i{border-radius:4px 8px 8px 4px}
+#main .hsk .fzones .z0 i{background:#cfe6d7}#main .hsk .fzones .z1 i{background:#f6dfae}#main .hsk .fzones .z2 i{background:#dc8b76}
+#main .hsk .fzones b{display:block;font-size:16px;font-weight:750;line-height:1.2;color:#191c20}
+#main .hsk .fzones .z2 b{color:#8a3a27}
+#main .hsk .fzones small{display:block;font-size:14px;line-height:1.3;color:#55605a;margin-top:2px}
+/* When to get help: a white card, one row per level, 911 on the pink band */
+#main .hsk .hcalls{padding-bottom:0}
+#main .hsk .hcall{display:flex;align-items:center;gap:12px;padding:11px 0}
+#main .hsk .hcall+.hcall:not(.is-911){border-top:1px solid var(--rule)}
+#main .hsk .hcall .hic{background:#e5f2e9}
+#main .hsk .hcall.is-911{background:#fbe9e3;margin:8px -16px 0;padding:13px 16px 14px}
+#main .hsk .hcalls h2+.is-911{margin-top:12px}
+#main .hsk .hcall.is-911 .hic{background:#fff}
+#main .hsk .hcall.is-911 b{color:#8a3a27}
+#main .hsk .hcall.is-911 small{color:#5b463e}
+#main .hsk .hcalls .link{margin-top:2px!important;margin-bottom:4px!important}
+#main .hsk .hgrid+.is-911{margin-top:16px}
+/* Photo pair in the top card */
+#main .hsk .hpp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .hsk .hpp img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+#main .hsk .hpp b{display:block;font-size:16px;font-weight:750;line-height:1.2;color:#205b42;margin-top:9px}
+#main .hsk .hpp small{display:block;font-size:14px;line-height:1.35;color:#55605a;margin-top:2px}
+#main .hsk .hpp .act b{color:#8a3a27}
+#main .hsk .card .hph{margin-top:12px}
+#main .hsk .card .hph img{aspect-ratio:8/5}
+/* What to say: a speech bubble under the photo */
+#main .hsk .hsay{position:relative}
+#main .hsk .hph+.hsay:before{content:'';position:absolute;top:-8px;left:28px;width:18px;height:18px;background:#fff;border-radius:4px 0 0 0;transform:rotate(45deg)}
+#main .hsk .hsay p{position:relative}
+#main .hsk .hside+.hrows{margin-top:12px;border-top:1px solid var(--rule)}
+#main .hsk .card h2+.hside,#main .hsk .card p+.hside{margin-top:12px}
+#main .hsk .hcalls.has-more{padding-bottom:13px}
+#main .hsk .is-911+.link{border-top:0!important;margin-top:2px!important;margin-bottom:0!important}
