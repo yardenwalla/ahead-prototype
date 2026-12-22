@@ -469,7 +469,52 @@
       + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Often the least crying.', p: 'It can take 1–2 weeks to reach your goal.' })
       + mfoot('Times are examples, not target bedtimes.')) })[k];
 
-  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4) };
+  /* ---------- Nap schedules (Dec 21): replaces d:predictable, d:day:2, d:catnap, d:day:3 ----------
+     Sources: naps become more predictable around 3–4 months; most babies take 3 naps around 4–6 months and drop the
+     third between 6 and 9 months, with an earlier bedtime during the switch; a steady wake-up time anchors the day
+     (AAP HealthyChildren "Getting your baby to sleep"; Cleveland Clinic "Baby sleep schedule"). The example days and the
+     "Plan today" tool are the same ones as before (js/dec1.js). */
+  const dayParts = () => window.dzDayParts || { example: () => '', plan: () => '' };
+  const dayLane = l => l.map(([k, w]) => [k, w, '']);
+  const predictable = () => page('predictable',
+    hero('Nap times', 'Pencil, not pen.', 'Around now, {s} {get|gets} sleepy at about the same times most days.',
+      `<div class="viz"><p class="vh">${F('Naps on three days · example')}</p>${K().lanes([['Mon', dayLane([['up', 2], ['sl', 1.2], ['up', 2.2], ['sl', 1.2], ['up', 2.1], ['sl', 0.5], ['up', 2.4]])], ['Tue', dayLane([['up', 2.2], ['sl', 1], ['up', 2.1], ['sl', 1.3], ['up', 2], ['sl', 0.5], ['up', 2.5]])], ['Wed', dayLane([['up', 1.9], ['sl', 1.3], ['up', 2.3], ['sl', 1.1], ['up', 2.2], ['sl', 0.4], ['up', 2.4]])]])}</div>`,
+      'About the same times, give or take.')
+    + sec('So, how do you find {p} times?', 'Let {o} show you.', steps([['clock', 'Watch a few days', 'Note sleepy times'], ['moon', 'Wind down first', 'A few calm minutes'], ['crib', 'Down at those times', 'Most days']]))
+    + `<section class="card"><h2>${F('And if {s} won’t settle?')}</h2><div class="corner">${K().A.face()}</div><p>${F('Not tired yet? Try again a little later.')}</p></section>`
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'sun', h: 'It starts with the morning.', p: 'A steady wake-up time helps the naps fall into place.', flinks: [['What a three-nap day can look like', 'Sleep:d:day:2']] })
+    + `<p class="foot">${F('Times are examples. Every baby moves at {p} own pace.')}</p>`);
+  const day2 = () => page('day2',
+    hero('Three naps', 'So, what might a day look like?', 'Two longer naps, and a short catnap to get {o} to bedtime.', `<div class="viz dzwrap">${dayParts().example(2)}</div>`,
+      'An example, not a fixed schedule.')
+    + `<section class="card dzwrap"><h2>${F('Today looks different?')}</h2><p>${F('Start from {p} last nap.')}</p>${dayParts().plan(2)}</section>`
+    + sec('What matters more than the clock?', '', rows([
+      ['moon', 'The first two naps', 'Often 1–2 hours each.'],
+      ['clock', 'A short catnap', 'Wake {o} after about 45 minutes.'],
+      ['sun', 'A flexible afternoon', 'A short nap shifts the rest of the day.']]))
+    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
+  const catnap = () => page('catnap',
+    hero('Two naps', 'Saying goodbye to the catnap?', 'Usually between 6 and 9 months. Bedtime may move a little earlier at first.',
+      `<div class="viz"><p class="vh">${F('Before → after · example')}</p>${K().lanes([['3 naps', dayLane([['up', 2], ['sl', 1.2], ['up', 2.2], ['sl', 1.2], ['up', 2.1], ['sl', 0.5], ['up', 2.3]])], ['2 naps', dayLane([['up', 2.7], ['sl', 1.3], ['up', 3.2], ['sl', 1.3], ['up', 3.4]])]])}</div>`,
+      'The catnap’s spot becomes awake time.')
+    + sec('So, how do you make the switch?', 'Let the day stretch a little.', rows([
+      ['sun', 'Keep wake-up steady', 'It anchors both naps.'],
+      ['clock', 'Push the first nap later', 'Often 2½–3 hours after waking.'],
+      ['moon', 'Bedtime a bit earlier', 'About 30 minutes, on two-nap days.']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Cranky by late afternoon?', p: 'That’s the gap the catnap used to fill. An earlier bedtime helps.' })
+    + `<section class="card"><h2>${F('How long until it settles?')}</h2><div class="corner">${K().A.clock()}</div><p>${F('Often 1–2 weeks of bumpy days, then a new rhythm.')}</p>${K().link(['What a two-nap day can look like', 'Sleep:d:day:3'])}</section>`
+    + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
+  const day3 = () => page('day3',
+    hero('Two naps', 'Ready to make some plans?', 'Start with the same wake-up time. The naps tend to follow.', `<div class="viz dzwrap">${dayParts().example(3)}</div>`,
+      'An example, not a fixed schedule.')
+    + `<section class="card dzwrap"><h2>${F('Today looks different?')}</h2><p>${F('Start from {p} last nap.')}</p>${dayParts().plan(3)}</section>`
+    + sec('What feels different now?', '', rows([
+      ['sun', 'A later first nap', 'Often 2½–3 hours after waking.'],
+      ['moon', 'A longer last stretch', 'Bedtime may come a bit earlier for a while.'],
+      ['heart', 'Some wobbly days', 'A short extra nap is okay sometimes.']]))
+    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
+
+  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3 };
   // Older pages that now share one home.
   const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress', 'd:shortnap': 'd:naps', 'd:napwake': 'd:naps', 'd:naphelp:skip': 'd:naps', 'd:naphelp:late': 'd:naps', 'd:naphelp:fight': 'd:naps',
     'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:hiccup:early': 'd:bedtime', 'd:props': 'd:arms', 'd:settle4': 'd:arms' };

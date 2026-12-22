@@ -514,3 +514,7 @@
 .slx .trainscale .ends span:last-child { text-align: right; }
 .slx .trainscale .ends b { font-size: 15px; color: #1f2a44; }
 .slx .trainscale .ends small { font-size: 13px; color: #5b6478; line-height: 1.35; }
+
+/* Day planner inside the Sleep card kit (Dec 21) */
+#main .slx.sls .dzwrap .dz-sseg button { white-space: nowrap; font-size: 14px; padding-left: 6px; padding-right: 6px; }
+#main .slx.sls .card.dzwrap .hub-h2 { font-size: 16px; margin: 14px 0 8px; }

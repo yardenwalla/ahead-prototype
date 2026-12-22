@@ -247,6 +247,7 @@
       + `<div class="dz-ex-key"><span><i class="is-awake"></i>${F('Awake')}</span><span><i class="is-nap"></i>${F('Nap')}</span><span><i class="is-night"></i>${F('Night')}</span></div>`
       + tl(items) + `</section>`;
   }
+  window.dzDayParts = { example: v => exampleCard(v), plan: v => `<div id="dz-plan-${v}">${planBody(v)}</div>` };
   const SEGIC = { ex: '<path d="M4 7h16M4 12h10M4 17h13"/>', plan: '<path d="M4 20l4-1 10-10-3-3L5 16l-1 4zM13 8l3 3"/>' };
   function dayTabs(v, html) {
     const i = html.indexOf('<div class="sv2">'); if (i < 0) return html;
