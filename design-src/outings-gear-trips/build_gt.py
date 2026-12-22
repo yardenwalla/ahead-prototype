@@ -187,7 +187,7 @@ P['fx-book'] = (tabs(FK, FL, 0)
          pair([('ok', 'SAFEST CHOICE', 'seat-own.jpg', 'His own seat', 'In a plane-approved car seat'),
                ('mid', 'ANOTHER OPTION', 'seat-lap.jpg', 'On your lap', 'Often free under 2, less safe')]))
  + card('Flying with him on your lap?', 'Lap seats are only for babies under 2, so add him to your booking and bring proof.', kits([('idcard', 'Proof of age', 'His birth certificate or passport.'),
-                                                  ('crib', 'A bassinet?', 'Some planes have one. Ask its weight limit.')]))
+                                                  ('crib', 'A plane bassinet', 'A small bed that clips to the wall in front of you. Ask when you book.')]))
  + ag((0, 2, gk('Flying in the first weeks?', 'Ideally wait until 2 to 3 months. Flying sooner? Ask his pediatrician first.', 'steth')))
  + card('Can his car seat come too?', 'Look for this line on its sticker, usually on the side or back.', label('This restraint is certified for use in motor vehicles and aircraft.') + link('Car seats on planes', FAA))
  + card('Pack for a delay, not just the flight.', '', igrid([('kit', 'Extra feeds', 'Diapers and clothes'), ('therm', 'Thermometer', 'And fever medicine'), ('shirt', 'A top for you', 'Spit-up happens')])
