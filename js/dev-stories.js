@@ -82,7 +82,7 @@
         tiles([['play-toy-beside-knee', 'Toy by {p} knee', 'Lean, then back up', 'A baby leaning toward a toy, a parent’s hands at the waist'], early ? ['sit-support', 'Your hands there', 'Hold {p} hips steady', 'A parent’s hands holding a baby’s hips'] : ['play-empty-basket', 'Basket in front', 'Both hands get busy', 'A baby taking toys out of a basket']]), ['More ways to play', 'chg:Development:d:more:' + ref])
       + crib()
       + (early ? sec('And then, look: no hands!', 'Most babies lean on their hands by 6 months, and sit without help by 9.', rows([['tripod', 'Leans on {p} hands', 'Like a little tripod.', 'Leans on hands when sitting'], ['sit', 'Sits without help', 'Both hands free to play.', 'Sits without support']]))
-        : sec('And then, look: no hands!', 'Two big moments to watch for. Most babies do both by 9 months.', rows([['sit', 'Sits without help', 'Both hands free to play.', 'Sits without support'], ['up', 'Sits up on {p} own', 'From lying down to sitting.', 'Gets into sitting']]) + after('Not sitting on {p} own by 9 months? Bring it up at {p} checkup.'), ['What those free hands do next', 'chg:Development:d:hands:9'])));
+        : sec('And then, look: no hands!', 'Two big moments to watch for. Most babies do both by 9 months.', rows([['sit', 'Sits without help', 'Both hands free to play.', 'Sits without support'], ['up', 'Sits up on {p} own', 'From lying down to sitting.', 'Gets into sitting']]) + after('Not sitting on {p} own by 9 months? Ask {p} pediatrician. No need to wait for a checkup.'), ['What those free hands do next', 'chg:Development:d:hands:9'])));
   }
 
   /* ---------- How babies get moving ---------- */
@@ -186,7 +186,7 @@
         tiles([['tile-9-talking', '“Bababa”', 'By 9 months', 'A baby babbling at a parent'], ['tile-12-talking', '“Mama”', 'By 12 months', 'A baby waving']]))
       + say('Answer like it’s a real word.', 'Say it back, then add one. “Bababa? Ball! You see the ball.”')
       + media('Your sing-song voice helps.', '', 'play-open-close', 'Slow, with real words.', 'It helps {o} listen and pick out the sounds.')
-      + one(9, 'So chatty.', 'babble', ['chat', 'Babbles', 'Like “bababa.”', 'Makes repeated babbles'], 'No babbling by 9 months? Bring it up at {p} checkup.')),
+      + one(9, 'So chatty.', 'babble', ['chat', 'Babbles', 'Like “bababa.”', 'Makes repeated babbles'], 'No babbling by 9 months? Ask {p} pediatrician. No need to wait for a checkup.')),
     12: () => page('sounds', hero('First words', 'This time, “mama” means you.', 'So does “dada,” or whatever {s} {call|calls} you. If {s} {mean|means} it, it counts.', big('play-song-pause', 'A dad and baby talking on the floor', '50% 35%'))
       + sec('Name what {s’s} looking at.', 'Follow {p} eyes or {p} pointing finger. It sticks better when it’s {p} idea.', tiles([['play-leaf-watch', 'Out and about', '“A leaf! A green leaf.”', 'A mom and baby looking up at leaves'], ['play-action-book', 'In a book', 'Whatever {s} {pat|pats}', 'A dad and baby with a picture book']]))
       + say('{S’ll} learn it from you, not a screen.', 'Words come from people talking with {o}. Video calls with family are the exception.')
@@ -198,7 +198,7 @@
     + say('Say it once. Then wait.', 'Pick a quiet moment, and give {o} a few seconds to turn.')
     + sec('Make it worth turning for.', 'If {p} name means something good is coming, {s’ll} look more often.', tiles([['play-peek-corner', 'A game', '“Maya… peekaboo!”', 'A mom peeking around a sofa'], ['play-ball-turns', 'A turn', '“Maya, ready?”', 'A dad and baby rolling a ball']]))
     + good('eye', 'Did {s} just ignore you?', 'A good toy can win. Try again when {s’s} not so busy.')
-    + one(9, 'Try it today.', 'look when you call their name', ['ear', 'Looks at {p} name', 'When you call it.', 'Looks when you call their name'], 'Rarely turns by 9 months? Bring it up at {p} checkup.'));
+    + one(9, 'Try it today.', 'look when you call their name', ['ear', 'Looks at {p} name', 'When you call it.', 'Looks when you call their name'], 'Rarely turns by 9 months? Ask {p} pediatrician. No need to wait for a checkup.'));
 
   const understands = () => page('understands', hero('What {s} already {understand|understands}', '{S’s} been listening.', '{S} {know|knows} far more words than {s} can say.', big('play-follow-point', 'A mom and baby looking where she points', '50% 30%'))
     + sec('Want to see it?', 'Ask, then wait. {P} eyes may answer before {p} hands do.', tiles([['play-roll-ball', '“Where’s the ball?”', 'Watch where {s} {look|looks}', 'A baby with a ball'], ['play-hello-wave', '“Say bye-bye!”', 'You might get a wave', 'A mom and baby waving']]))

@@ -12,6 +12,7 @@
   const F = str => {
     const pr = P(), they = pr.s === 'they';
     let out = String(str == null ? '' : str)
+      .replace(/\{([sS])’s\} (had|been|got|outgrown)\b/g, '{$1’ve} $2') // “they’ve had”, not “they’re had”
       .replace(/\{s’(s|ve|ll)\}/g, (_, k) => they ? 'they’' + ({ s: 're', ve: 've', ll: 'll' })[k] : pr.s + '’' + ({ s: 's', ve: 's', ll: 'll' })[k])
       .replace(/\{S’(s|ve|ll)\}/g, (_, k) => cap(they ? 'they’' + ({ s: 're', ve: 've', ll: 'll' })[k] : pr.s + '’' + ({ s: 's', ve: 's', ll: 'll' })[k]))
       .replace(/\{([A-Za-z’'-]+)\|([A-Za-z’'-]+)\}/g, (_, a, b) => they ? a : b)

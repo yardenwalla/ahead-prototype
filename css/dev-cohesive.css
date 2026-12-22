@@ -410,3 +410,13 @@
 #main .dvx .dvl-top b{display:block;font-size:17px;font-weight:750;color:#191c20;line-height:1.25}
 #main .dvx .dvl-top small{display:block;font-size:14px;color:#55605f;margin-top:2px}
 #main .dvx .dvl-top .chev{flex:none;margin:0 14px 0 8px;font-size:22px;color:#584684}
+
+/* Dec 22: Toys as a story (three picks as photo rows), and a newborn's-eye view of two toys. */
+#main .dvx .dvl-bests{margin-top:6px}
+#main .dvx .dvl-best{padding:10px 0;margin:0;border-radius:0}
+#main .dvx .dvl-best+.dvl-best{border-top:1px solid #e8eae5}
+#main .dvx .dvl-best:last-child{padding-bottom:2px}
+#main .dvx .dvl-best img{width:72px;height:72px}
+#main .dvx .dvl-blur .t img{filter:blur(4px) saturate(.35) contrast(.9);clip-path:inset(0 round 14px)}
+#main .dvx .dvl-toyw{aspect-ratio:3/2}
+#main .dvst .media + .link{min-height:44px}

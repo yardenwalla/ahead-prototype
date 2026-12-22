@@ -263,7 +263,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     const a = family(age), main = open(a, 'topic:Development');
     for (const k of ['more', 'toys', 'books']) check(main.includes(`chg:Development:d:${k}:${ref}'`), `Development at ${age} months links to its own ${k} page`);
     for (const [k, kid, n] of [['more', 'idea', 10], ['toys', 'toy', 6]]) {
-      const pg = open(a, `chg:Development:d:${k}:${ref}`), l = [...new Set([...pg.matchAll(new RegExp(`chg:Development:d:${kid}:${ref}:[a-z-]+`, 'g'))].map(m => m[0]))];
+      const pg = open(a, `chg:Development:d:${k === 'toys' ? 'toylist' : k}:${ref}`), l = [...new Set([...pg.matchAll(new RegExp(`chg:Development:d:${kid}:${ref}:[a-z-]+`, 'g'))].map(m => m[0]))];
       check(l.length >= n, `${k} at ${age} months shows all of them (${l.length})`);
       for (const r of l) { const h = open(a, r); check(!/\{[^}]*\}|undefined|<h1><\/h1>/.test(h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '')) && h.includes(`data-dev-story="${kid}"`), `${r} opens its own finished page`); }
     }
@@ -271,7 +271,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     if (ref >= 9) { const h = open(a, 'chg:Development:d:signs'), pics = [...h.matchAll(/<img src="([^"]*sign-[^"]*)"/g)].map(m => m[1]);
       check(pics.length >= 18 && pics.every(x => /gen\/photo-sign-/.test(x) && require('node:fs').existsSync(require('node:path').join(__dirname, '../..', x))), 'Baby signs: every sign shows its arm photo, like the main page');
       check(/data-dev-story="sign"/.test(open(a, 'chg:Development:d:sign:sleep:day')), 'A sign opens its own page'); }
-    for (const k of ['books', 'all', 'toys', 'more']) check(!/\{[^}]*\}|undefined/.test(text(open(a, `chg:Development:d:${k}:${ref}`))), `${k} at ${age} months has no unfilled words`);
+    for (const k of ['books', 'all', 'toys', 'toylist', 'more']) check(!/\{[^}]*\}|undefined/.test(text(open(a, `chg:Development:d:${k}:${ref}`))), `${k} at ${age} months has no unfilled words`);
     const seenIt = (open(a, `chg:Development:d:all:${ref}`).match(/onclick="hubSeen\(/g) || []).length;
     check(seenIt === { 2: 11, 4: 13, 6: 12, 9: 13, 12: 10 }[ref], `All milestones by ${ref} months keeps every "Seen it" (${seenIt})`);
   }
@@ -290,6 +290,25 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     const m = text(open(a, `chg:Development:d:montessori:${ref}`)); check(/is it better for/.test(m) && /no proof of that for babies/.test(m) && !/\{[^}]*\}|undefined/.test(m), `Montessori at ${age} months says what it is and whether it helps`);
   }
   for (const k of Object.keys(said)) check(new Set(said[k]).size === said[k].length, `${k}: no tip repeats from age to age (${said[k].join(' · ')})`);
+}
+
+// 22. Dec 22 (Yarden: "cohesive, and the same quality bar"): Toys was a catalog and every toy page had the same two headings. Toys
+//     shows three picks and links to the rest; Play ideas, Toys and All milestones open with a different line at each age; each toy
+//     page has its own headings; and no Development page says to wait for a checkup when a milestone is late.
+{
+  const lead = { more: [], toys: [], all: [] }, how = [], look = [], dv = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/dev-stories.js'), 'utf8');
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age), toys = open(a, `chg:Development:d:toys:${ref}`);
+    check((toys.match(/dvl-best"/g) || []).length === 3 && toys.includes(`chg:Development:d:toylist:${ref}`), `Toys at ${age} months: three picks, then all of them a tap away`);
+    for (const k of Object.keys(lead)) lead[k].push(...((open(a, `chg:Development:d:${k}:${ref}`).match(/class="herocopy">[\s\S]*?<p>([^<]+)</) || [])[1] || '').split(/(?<=[.?!]) /).filter(x => !/usually up for|Most babies do these|suits the moment/.test(x)));
+    for (const m of new Set(open(a, `chg:Development:d:toylist:${ref}`).match(/toy:\d+:toy-[a-z-]+/g))) { const h = [...open(a, 'chg:Development:d:' + m).matchAll(/<h2>([^<]+)</g)].map(x => x[1]); how.push(h[0]); look.push(h[2]); check(h.length === 3, `${m} has its how, its trick and what to check`); }
+  }
+  for (const k of Object.keys(lead)) check(lead[k].length >= 5 && new Set(lead[k]).size === lead[k].length, `${k}: opens with a new line at every age (${lead[k].join(' · ')})`);
+  check(new Set(how).size === how.length && new Set(look).size === look.length, 'Every toy page has its own headings');
+  { const h = require('node:fs'), src = h.readdirSync(require('node:path').join(__dirname, '../../js')).includes('they-grammar.js'); check(src, 'they/them grammar file is there');
+    const c = { window: {}, document: undefined }; require('node:vm').runInNewContext(h.readFileSync(require('node:path').join(__dirname, '../../js/they-grammar.js'), 'utf8').replace('render = function', 'function'), c);
+    check(c.window.theyGrammar('Once they’re had it. They’re been busy. They’re done.') === 'Once they’ve had it. They’ve been busy. They’re done.', 'they/them: “they’ve had”, never “they’re had”'); }
+  check(!/Bring it up at/.test(dv), 'A late milestone never waits for the next checkup');
 }
 
 console.log(`Promise checks: ${checks} passed`);
