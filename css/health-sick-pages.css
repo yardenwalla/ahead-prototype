@@ -75,11 +75,6 @@
 #main .hsk .lan>b{width:62px;font-size:14px;font-weight:700;color:#191c20}
 #main .hsk .lan>div{flex:1;display:flex;justify-content:space-between;height:28px}
 #main .hsk .lan i{background:#7fb394;border-radius:9px;display:block}
-#main .hsk .hpress{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#main .hsk .hpress svg{width:100%;height:auto;display:block}
-#main .hsk .hpress b{display:block;font-size:16px;font-weight:750;color:#205b42;margin-top:8px}
-#main .hsk .hpress small{display:block;font-size:14px;color:#55605a}
-#main .hsk .hpress .act b{color:#8a3a27}
 #main .hsk button.link,#main .hsk a.link{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;width:100%;margin:12px 0 0;padding:11px 0 0;min-height:0;text-align:left;font-family:inherit;text-decoration:none;cursor:pointer;justify-content:flex-start}
 #main .hsk .hurg button.link,#main .hsk .hurg a.link{border-top-color:#efcfc3}
 #main .hsk .feature button.link{border-top:0;padding-top:0;margin-top:8px}
@@ -164,10 +159,6 @@
 #main .hsk .card .hph img{aspect-ratio:4/3}
 #main .hsk .hafter{font-size:16px!important}
 #main .hsk .htip{display:block;width:100%;height:auto;margin-top:10px}
-#main .hsk .hbot{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
-#main .hsk .hbot svg{width:100%;height:auto;display:block}
-#main .hsk .hbot b{display:block;font-size:16px;font-weight:750;margin-top:8px;color:#191c20}
-#main .hsk .hbot small{display:block;font-size:14px;color:#55605a}
 #main .hsk .hnote{background:#fdf5da;border-radius:14px;padding:12px 14px 6px;margin-top:12px}
 #main .hsk .hnote p{font-size:14px;font-weight:700;color:#6d5a1c}
 #main .hsk .hnote>div{display:flex;gap:10px;padding:8px 0;border-top:1px solid #efe2b4}
@@ -184,27 +175,14 @@
 #main .hsk .hcalls>p{margin-bottom:4px}
 #main .hsk .hero .hpair{margin-top:0}
 #main .hsk .symptoms small{text-wrap:pretty;padding:0 2px}
-#main .hsk .hlast{display:grid;gap:10px;margin-top:14px}
-#main .hsk .hlast>div{display:grid;grid-template-columns:78px 1fr;align-items:center;column-gap:10px}
-#main .hsk .hlast b{font-size:16px;font-weight:750;color:#191c20;grid-row:1/3}
-#main .hsk .hlast i{display:block;height:14px;border-radius:7px;background:#7fb394}
-#main .hsk .hlast small{font-size:14px;color:#55605a;margin-top:3px}
 #main .hsk .hshots{align-items:start}
-#main .hsk .hlev .z1 i{background:#e9a58f}#main .hsk .hlev .z1 b{color:#8a3a27}#main .hsk .hlev .z2 i{background:#b9462f}
 #main .hsk .card .hviz{padding:0;margin-top:12px}
-#main .hsk .hbot small{line-height:1.35;margin-top:2px}
 #main .hsk .hshots.is-pair img{aspect-ratio:1}
-#main .hsk .hbreath{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#main .hsk .hbreath svg{width:100%;height:auto;display:block;border-radius:12px;background:#f6f1e6}
-#main .hsk .hbreath b{display:block;font-size:16px;font-weight:750;margin-top:9px;color:#205b42}
-#main .hsk .hbreath .act b{color:#8a3a27}
-#main .hsk .hbreath small{display:block;font-size:14px;line-height:1.35;color:#55605a;margin-top:2px}
-@media (prefers-reduced-motion:no-preference){
-.hsk .hsk-belly{transform-box:fill-box;transform-origin:center;animation:hskBelly 2.6s ease-in-out infinite}
-.hsk .act .hsk-belly{animation-duration:1.3s}
-.hsk .hsk-dips{animation:hskDips 1.3s ease-in-out infinite}
-}
-@keyframes hskBelly{50%{transform:scale(1.06,1.1)}}
-@keyframes hskDips{0%,100%{opacity:1}50%{opacity:.25}}
-#main .hsk .hpress small{line-height:1.35;margin-top:2px}
 #main .hsk .hero .hshots.is-pair img{aspect-ratio:4/3}
+
+/* Numbered labels, as on Development's sitting page */
+#main .hsk .hspots img{aspect-ratio:1/1}
+#main .hsk .hspots i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#205b42;border:2.5px solid #fff;box-shadow:0 1px 4px #0004;box-sizing:content-box}
+#main .hsk .hspots span{position:absolute;left:3%;transform:translateY(-50%);background:#fff;color:#1f2a25;font-weight:700;font-size:14px;line-height:1;padding:8px 11px;border-radius:99px;box-shadow:0 1px 5px #0002}
+#main .hsk .hpeach{background:#fbeae0}
+#main .hsk .hpeach .eyebrow{color:#935639}
