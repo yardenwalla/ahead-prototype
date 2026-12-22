@@ -131,13 +131,13 @@ P['car'] = (
        'Facing back, the seat catches his head, neck and back in a sudden stop.',
        pair([('mid', 'PORTABLE', 'seat-infant.jpg', 'Infant seat', 'Clicks in and out'),
              ('mid', 'STAYS IN THE CAR', 'seat-convertible.jpg', 'Convertible seat', 'Faces back for years')]))
- + card('When is it time for a bigger seat?', 'When he hits his seat’s height, weight or headroom limit, not a set age. The bigger one still faces back, often past 2.',
-        cnote('car', 'Feet touching the seat back? That’s fine. His knees just bend.'))
- + card('Give it a little wiggle.', 'Grip it where the belt or anchors go through. Tug side to side and front to back.',
-        bignum('1', ' inch', 'The most it should move.')
+ + card('When is it time for a bigger seat?', '', igrid([('growth', 'Height', 'Too tall'), ('scale', 'Weight', 'Too heavy'), ('face', 'Headroom', 'Near the top')])
+        + para('Whichever comes first. The bigger seat still faces back.')
+        + cnote('car', 'Feet touching the seat back? That’s fine. His knees just bend.'))
+ + card('Give it a little wiggle.', '', bignum('1', ' inch', 'The most it should move, held at the belt.')
         + link('Install it and check his fit', "openPage('chg:Safety:d:step:seat')") + link('Find a free car seat check', WEB('https://www.nhtsa.gov/car-seats-and-booster-seats')))
- + card('Before you buckle him in.', '', rows([('snow', 'Puffy coat off', 'It squashes in a crash and leaves the straps loose. Add a blanket over the buckled straps.'),
-                                              ('shield', 'Skip head pillows and extras', 'Anything that didn’t come with the seat wasn’t crash-tested with it.')]))
+ + card('Before you buckle him in.', '', kits([('snow', 'Coat off', 'Tuck a blanket over the straps instead.'),
+                                              ('shield', 'No extras', 'Only what came with the seat.')]))
  + card('Riding in someone else’s car?', '', rows([('car', 'A taxi or a friend’s car', 'Bring his seat. Some work without the base. Check yours.'),
                                                    ('shield', 'Borrowing a seat?', 'Never crashed, not expired or recalled, and no missing parts.')]))
  + gk('One last look before you walk away.', 'Never leave him in the car, even for a minute. It heats up fast.', 'eye')
