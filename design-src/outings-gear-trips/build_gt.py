@@ -141,7 +141,7 @@ P['car'] = (
 P['carry'] = (
  opening('CARRIER', 'Close enough to kiss?', ag((0, 3, 'High, snug and upright, head supported.'), (3, 99, 'Wear him high, snug and upright.')), 'carrier')
  + card('Can you see his face?', 'Keep his nose and mouth clear and his chin up, so he can breathe. Glance down often.',
-        pins('carry-in.jpg', [('Face in view', 55, 17, 'l'), ('Knees up', 44, 72, 'l')], '50% 0%')
+        pins('carry-in.jpg', [('Face in view', 54, 14, 'l'), ('Knees up', 46, 81, 'l')], '50% 0%')
         + cnote('steth', 'Born early or has breathing concerns? Ask his pediatrician first.'))
  + card('When he wants to see everything.', 'Each position needs a carrier that allows it. Check its manual for the age and size limits.',
         ptiles([('carry-0.jpg', '62% 30%', 'Facing you', 'From birth, if it fits his size', ''),
