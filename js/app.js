@@ -2000,7 +2000,7 @@ function restoreReadingState(){const main=document.querySelector('#main'),state=
 // Connected educational journeys. Records are explicit; age and reading never imply completion.
 let journeyNotice=null,journeyError='',journeyFormCounter=0;
 function journeyKey(){return 'ahead-v4-journey:'+(profile.id||profile.dob)+':'+(profile.example?'example':'baby');}
-function journeyData(){try{const data=JSON.parse(localStorage.getItem(journeyKey())||'{}');return {records:Array.isArray(data.records)?data.records:[],questions:data.questions||{},checks:data.checks||{},celebrated:data.celebrated||{},visitNotes:data.visitNotes||{}};}catch{return {records:[],questions:{},checks:{},celebrated:{},visitNotes:{}};}}
+function journeyData(){try{const data=JSON.parse(localStorage.getItem(journeyKey())||'{}');return {records:Array.isArray(data.records)?data.records:[],questions:data.questions||{},checks:data.checks||{},celebrated:data.celebrated||{},visitNotes:data.visitNotes||{},answers:data.answers||{}};}catch{return {records:[],questions:{},checks:{},celebrated:{},visitNotes:{}};}}
 function saveJourneyData(data){try{localStorage.setItem(journeyKey(),JSON.stringify(data));journeyError='';return true;}catch{journeyError='This device couldn’t save the change. Please try again.';return false;}}
 // Dates read the way people say them: "October 25", with the year only when it isn't this year.
 function journeyDateLabel(date){const d=new Date(date+'T12:00:00');return d.toLocaleDateString('en-US',d.getFullYear()===NOW.getFullYear()?{month:'long',day:'numeric'}:{month:'long',day:'numeric',year:'numeric'})}
