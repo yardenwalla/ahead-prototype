@@ -46,9 +46,9 @@
   const weight = () => page('weight',
     hero('First-week weight', '{S} packed a little extra water.', 'It comes off first, so the scale dips. Then milk brings {p} weight back up.', dipChart())
     + sec('So, how much is a normal dip?', 'Often up to 7–10% of {p} birth weight. For an 8-pound baby, that looks like this:', `<div class="hckpair"><div><b>8 lb</b><small>At birth</small></div><i>→</i><div><b>7 lb 3 oz</b><small>At a 10% dip</small></div></div>`)
-    + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', 'The climb starts by day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
+    + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', '{S’ll} start gaining by day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
     + sec('No scale? Check the diapers.', 'What goes in comes out. Look for at least:', `<div class="hckdays">${[[1, 'Day 1'], [3, 'Day 3'], [5, 'Day 5']].map(([n, d]) => `<div><b>${n}+</b><small>wet</small><span>${d}</span></div>`).join('')}</div>`, [['Is {s} getting enough milk?', "openPage('chg:Feeding:milk')"]])
-    + gtk('Not back up yet?', 'Some babies take closer to 3 weeks. They may just weigh {o} again.', 'scale')
+    + gtk('Still under {p} birth weight?', 'Some babies take closer to 3 weeks. They may just weigh {o} again.', 'scale')
     + corner('Dress {o} for a quick change.', '{S’ll} be weighed with nothing on, so pick clothes that come off fast.', 'shirt')
     + foot('Fewer wet diapers, or too sleepy to eat? Call today.'));
 
@@ -77,7 +77,7 @@
     hero('{P} first blood tests', 'One tiny poke, a few drops.', 'It’s usually a quick prick on {p} finger. {S} can stay right there on your lap.', photo('health/finger-prick', 'A baby on her dad’s lap looks at her finger while a nurse holds her hand', [], '50% 30%'), 'It’s a longer visit, so pack a snack for after.')
     + sec('What are they looking for?', 'Two things you can’t always see at home.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Low iron</b><small>${F('{P} growing brain needs it.')}</small></div><div><span class="qicon c1">${A.house}</span><b>Lead</b><small>${F('Even a little can affect learning.')}</small></div></div>`)
     + sec('Will {s} need the lead test?', 'Some states test every baby. If yours doesn’t, mention any of these.', trio([['paint', 'Old paint', 'Homes before 1978'], ['tap', 'Old pipes', 'Lead in the water'], ['soil', 'Bare soil', 'By a busy road']]))
-    + corner('What if they call you back?', 'It may just be a recheck. Lead on {p} skin can throw off a finger prick.', 'phone')
+    + corner('What if a result comes back high?', 'They may just need to recheck it. Lead on {p} skin can throw off a finger prick.', 'phone')
     + media('And if {p} iron is low?', 'feeding/ing-beans', 'A bowl of beans', 'It often starts with food.', 'Meat, beans and iron-fortified cereal help. {S} may need drops, too.', [['Foods with plenty of iron', "openPage('chg:Feeding:mock:z_iron')"]])
     + foot('Ask when you’ll hear, good news or not.'));
 
@@ -113,11 +113,11 @@
       heroArt('Vaccines and screenings', 'Time to catch up, if you need to.', 'Up to date? There may be nothing due today.', 'syringe')
       + sec('What could still be left?', 'Either one can happen any time from 6 to 18 months.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Hepatitis B</b><small>${F('{P} third dose')}</small></div><div><span class="qicon c1">${A.arms}</span><b>Polio</b><small>${F('{P} third dose')}</small></div></div>`)
       + winter(age)
-      + corner('And that questionnaire?', 'It’s about talking, moving and playing. It isn’t a test {s} can fail.', 'pen', [['What babies do by 9 months', "openPage('chg:Development:d:all:9')"]])
+      + corner('What’s the questionnaire for?', 'It’s about talking, moving and playing. It isn’t a test {s} can fail.', 'pen', [['What babies do by 9 months', "openPage('chg:Development:d:all:9')"]])
       + foot(sure));
     if (age === 12) return page('vaccines',
       hero(e, 'Some brand new ones.', 'Three are firsts and two are boosters. Some offices save a few for 15 months.', held(), comfort(age))
-      + sec('So, what’s new?', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]) + after('Why not sooner? Protection from pregnancy can get in the way.'))
+      + sec('So, what’s new?', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]) + after('Why not sooner? Protection left from pregnancy can stop them from working.'))
       + sec('And the boosters?', 'One more dose helps the protection last.', `<div class="hck2"><div><span class="qicon c0">${A.head}</span><b>Hib</b><small>One kind of meningitis</small></div><div><span class="qicon c2">${A.ear}</span><b>Pneumococcal</b><small>Pneumonia and ear infections</small></div></div>`, [['After {p} shots: when to call', D(12, 'after')]])
       + winter(age) + sniffle() + foot(sure));
     const HEAD = { 2: ['Six vaccines, fewer pokes.', 'Some come combined, so it’s often 2 to 4 shots, plus drops by mouth.'], 4: ['Same ones, second dose.', 'It’s often just 2 or 3 shots, plus the drops by mouth.'], 6: ['Third time around.', 'You know this list by now. Some brands only need two doses.'] }[age];
@@ -138,8 +138,8 @@
     return page('after',
       hero('After {p} shots', 'Extra snuggly tonight?', '{P} body is learning to fight something new. That’s tiring work.', photo('health/after-shots', 'A sleepy baby resting on a parent’s chest, with a small bandage on one thigh', [], '50% 35%') + bars(u3))
       + sec('What helps?', 'Mostly you. Eating a bit less for a day is common.', trio([['cloth', 'Cool cloth', 'On the sore spot'], ['arms', 'Extra cuddles', 'Skin to skin'], [nurse() ? 'drop' : 'bottle', 'More milk', 'Little and often']]))
-      + (age === 12 ? headsup('A rash, a week later?', 'A mild fever or a few spots can show up 1 to 2 weeks on, or later. The MMR rash can’t spread.', 'spots') : '')
-      + corner('Can I give {o} something for it?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'If {s’s} miserable, acetaminophen can help. Ask for {p} dose at the visit.' : 'If {s’s} miserable, acetaminophen or ibuprofen can help. Ask for {p} dose.', 'med', [['Giving {o} medicine', H('medicine')]])
+      + (age === 12 ? headsup('Spots or a fever next week?', 'It could be from the MMR or chickenpox shot. Both can show up a week or more later, and usually fade in a few days.', 'spots') : '')
+      + corner('Can I give {o} medicine?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'If {s’s} miserable, acetaminophen can help. Ask for {p} dose at the visit.' : 'If {s’s} miserable, acetaminophen or ibuprofen can help. Ask for {p} dose.', 'med', [['Giving {o} medicine', H('medicine')]])
       + calls({ h: 'When to call', lead: 'Call {p} pediatrician for any of these.',
         plus: [['thermo', `A fever of ${t} (${C[t]}) or higher`, u3 ? 'Right away, day or night.' : 'Or any fever that lasts over 24 hours.'],
           ['sad', 'Crying for 3 hours straight', 'Without a break, and nothing helps.'],
@@ -183,8 +183,8 @@
     return page('you',
       hero('Looking after you', 'And how are you, really?', 'Everyone asks about the baby. This one’s about you.', photo('health/you', 'A mom holding a warm mug by the window while her partner holds their baby', [], '50% 30%'))
       + sec('Is it tired, or something more?', 'Look at most of your days, not the worst one.', `<div class="hpair"><div class="ok"><b>Worn out</b><p>Weepy or snappy, with good moments, too.</p></div><div class="act"><b>Something more</b><p>Low or worried most days, or you can’t cope.</p></div></div>`, [['Talk to someone today', "document.getElementById('hck-talk').scrollIntoView({behavior:'smooth',block:'center'})"]])
-      + (m < 2 ? sec('How long is too long?', 'Two weeks is the point to tell someone.', `<div class="fzones n2"><div class="z0"><i></i><b>First 2 weeks</b><small>Weepy is common</small></div><div class="z1"><i></i><b>After 2 weeks</b><small>Time to tell someone</small></div></div>` + after('It happens to dads and partners, too.'))
-        : corner('Isn’t it late for that?', 'No. It can start any time in the first year, for partners, too. Over 2 weeks? Tell someone.', 'cal'))
+      + (m < 2 ? sec('When should I tell someone?', 'If you’ve felt low for more than 2 weeks.', `<div class="fzones n2"><div class="z0"><i></i><b>First 2 weeks</b><small>Weepy is common</small></div><div class="z1"><i></i><b>After 2 weeks</b><small>Time to tell someone</small></div></div>` + after('Dads and partners can feel this way, too.'))
+        : corner('Could it be postpartum depression?', 'It can start any time in the first year, and partners can get it, too. If you’ve felt low for over 2 weeks, tell someone.', 'cal'))
       + sec('Who do I tell, and how?', '“I haven’t been feeling like myself” is enough.', rows([['steth', 'Your own doctor', 'It’s common, and it can be treated.'], ['chat', '{P} pediatrician', 'They ask parents about this all the time.'], ['heart', 'Someone you trust', 'They can make the call with you.']]))
       + sec('What might make today easier?', 'Small things count.', trio([['moon', 'One long sleep', 'Take shifts'], ['house', 'A yes to help', 'A meal, a nap'], m < 3 ? ['cal', 'Your checkup', 'Even if you feel fine'] : ['clock', 'A real break', 'Hand {o} over']]), [['Two ways to share the night', "openPage('chg:Sleep:d:yoursleep')"]])
       + `<section class="card hcalls" id="hck-talk"><h2>${F('Want to talk to someone today?')}</h2><p>${F('The National Maternal Mental Health Hotline is free, day or night.')}</p>${link(['Call 1-833-852-6262', 'tel:18338526262'])}${link(['Text them instead', 'sms:18338526262'])}<div class="hckurg"><b>${F('Thinking about hurting yourself or Maya?')}</b><p>${F('Call or text 988, or call 911, right now.')}</p>${link(['Call 988', 'tel:988'])}</div></section>`);
