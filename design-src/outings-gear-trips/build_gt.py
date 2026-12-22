@@ -116,7 +116,7 @@ P['gear'] = (
  '<p class="lead">Each one has a few things worth knowing.</p>'
  + ptiles([('seat-infant.jpg', '50% 50%', 'Car seat', 'Which seat, and when to move up', GO('car')),
            ('gear-stroller.jpg', '50% 50%', 'Stroller', 'Harness, brakes and recline', GO('stroller')),
-           ('carry-0.jpg', '50% 35%', 'Carrier', 'Fit, and which way he faces', GO('carry')),
+           ('carry-in.jpg', '55% 0%', 'Carrier', 'Fit, and which way he faces', GO('carry')),
            ('gear-bag2.jpg', '50% 50%', 'Diaper bag', 'What stays packed', GO('bag'))]) + '</section>'
  + gk('He’s growing faster than his gear.', 'The height and weight limits on each label, not his age, tell you when to move up.', 'eye')
  + EXPLORE)
@@ -141,10 +141,10 @@ P['car'] = (
 P['carry'] = (
  opening('CARRIER', 'Close enough to kiss?', ag((0, 3, 'High, snug and upright, head supported.'), (3, 99, 'Wear him high, snug and upright.')), 'carrier')
  + card('Can you see his face?', 'Keep his nose and mouth clear and his chin up, so he can breathe. Glance down often.',
-        pins('carry-0.jpg', [('Face in view', 62, 30, 'r'), ('Knees up', 70, 76, 'r')], '50% 40%')
+        pins('carry-in.jpg', [('Face in view', 55, 17, 'l'), ('Knees up', 44, 72, 'l')], '50% 0%')
         + cnote('steth', 'Born early or has breathing concerns? Ask his pediatrician first.'))
  + card('When he wants to see everything.', 'Each position needs a carrier that allows it. Check its manual for the age and size limits.',
-        ptiles([('carry-2.jpg', '50% 35%', 'Facing you', 'From birth, if it fits his size', ''),
+        ptiles([('carry-0.jpg', '62% 30%', 'Facing you', 'From birth, if it fits his size', ''),
                 ('carry-out.jpg', '50% 30%', 'Facing out', 'Once his head is steady', ''),
                 ('carry-back.jpg', '40% 35%', 'On your back', 'Once he sits steadily', '')], three=True))
  + card('And if he falls asleep?', 'When you can, lay him on his back somewhere firm and flat, so his chin can’t drop to his chest.', '', 'moon')
