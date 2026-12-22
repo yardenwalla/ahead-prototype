@@ -136,7 +136,7 @@ window.FDX_STAGES=[
   {h:'Before {p} first bite.',p:'Three things worth knowing first.',qrows:[['egg','Peanut, egg & other allergens','Early, and one at a time.','rfsallergens'],['shield','Foods to wait on','What to skip for now.','rfswaiton'],['heart','Gagging or choking?','What to look for, and what to do.','rfsgag']]}],
  next:['around 6 months','So, what’s {p} first food going to be?','Let’s find something in the kitchen.']},
 {eyebrow:'First foods · around 6 months',title:'So, what’s {p} first food going to be?',lead:'Chances are, it’s in your kitchen. Start with iron, since {p} stores run low around now.',
- viz:`<div class="viz"><p class="vh">No perfect first food. Just easy picks.</p><div class="tiles three picks"><div class="t pk on" data-i="0"><img src="assets/feeding_new/ff-oat.jpg" alt=""><b>Fortified oats</b></div><div class="t pk" data-i="1"><img src="assets/feeding_new/ff-lentil.jpg" alt=""><b>Lentils</b></div><div class="t pk" data-i="2"><img src="assets/feeding_new/ff-avo.jpg" alt=""><b>Avocado</b></div></div><div class="fbub" style="--x:16.6%"><b>Iron in every spoonful.</b><span>Stir iron-fortified baby oatmeal into his usual milk until smooth.</span></div></div>`,
+ viz:`<div class="viz"><p class="vh">No perfect first food. Just easy picks.</p><div class="tiles three picks"><div class="t pk on" data-i="0"><img src="assets/feeding_new/ff-oat.jpg" alt=""><b>Fortified oats</b></div><div class="t pk" data-i="1"><img src="assets/feeding_new/ff-lentil.jpg" alt=""><b>Lentils</b></div><div class="t pk" data-i="2"><img src="assets/feeding_new/ff-avo.jpg" alt=""><b>Avocado</b></div></div><div class="fbub" style="--x:16.6%"><b>Iron in every spoonful.</b><span>Stir iron-fortified baby oatmeal into {p} usual milk until smooth.</span></div></div>`,
  link:'Find something to try',linkGo:'foodlist',
  cards:[
   {h:'Picked one? Let’s try it.',p:'After {p} milk, when {s’s} awake and happy.',steps:[['bottle','Usual milk','Keep it going'],['bowl','Little taste','Soft & safe',1],['sun','Back to play','At {p} pace']],after:'Start with one little offering a day.',links:[['From kitchen to high chair','rfsways'],['Gagging or choking?','rfsgag']]},
@@ -667,7 +667,7 @@ return {poop, allergy, pullaway, bottlerefuse, weight, topup, clog, toomuch};
     const p = e.target.closest && e.target.closest('#main .fdx .picks .t');
     if (p) { const i = +p.dataset.i, X = ['16.6%', '50%', '83.4%'], w = p.closest('.viz'), b = w.querySelector('.fbub');
       w.querySelectorAll('.picks .t').forEach(x => { x.classList.toggle('on', x === p); x.setAttribute('aria-pressed', x === p); });
-      b.style.setProperty('--x', X[i]); b.querySelector('b').textContent = window.FDX_PICKS[i][0]; b.querySelector('span').textContent = window.FDX_PICKS[i][1]; }
+      b.style.setProperty('--x', X[i]); const Fx = t => (window.__hub && window.__hub.F ? window.__hub.F(t) : t); b.querySelector('b').innerHTML = Fx(window.FDX_PICKS[i][0]); b.querySelector('span').innerHTML = Fx(window.FDX_PICKS[i][1]); }
   });
   addEventListener('resize', () => { if (document.querySelector('#main .fdx') && window.fdxFit) fdxFit(); });
 
