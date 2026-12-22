@@ -1,0 +1,85 @@
+/* Ahead · Everyday care subpages (Dec 22): the Health subpage kit in Everyday care blue. Colors only; shapes come from the Health kit.
+   Generated from health-cohesive.css, health-sick-pages.css and health-checkup-pages.css. */
+#main .hc.ckc{--green:#17697a;--mint:#e6f3f5}
+#main .hc.ckc .seg span{color:#17697a}
+#main .hc.ckc .seg .active,#main .hc.ckc .tabs .active{background:#17697a}
+#main .hc.ckc .tabs a{color:#17697a}
+#main .hc.ckc .eyebrow{color:#17697a}
+#main .hc.ckc .link{color:#17697a}
+#main .hc.ckc .link b{color:#17697a}
+#main .hc.ckc .prompts:before{background:linear-gradient(#17697a,#17697a) 0 0/2.4px 7px no-repeat,linear-gradient(#17697a,#17697a) 6px 7px/2.4px 6px no-repeat}
+#main .hc.ckc .c0{background:#e6f3f5}
+#main .hc.ckc .bubble{background:#e6f3f5}
+#main .hc.ckc .prompt[aria-pressed=true] .save{fill:#17697a;color:#17697a}
+#main .hc.ckc .prompt[aria-pressed=true] .bubble{background:#cde3eb}
+#main .hc.ckc .mint{background:#e6f3f5}
+#main .hc.ckc .spot:before{background:linear-gradient(#17697a,#17697a) 2px 0/2.4px 8px no-repeat,linear-gradient(#17697a,#17697a) 9px 6px/8px 2.4px no-repeat}
+#main .hc.ckc .pairitem small{color:#3f5d64}
+#main .hc.ckc .transition>div:last-child{background:#e6f3f5}
+#main .hc.ckc .complete{border:1.5px solid #17697a}
+#main .hc.ckc .complete.done{background:#d6e8ee}
+#main .hc.ckc .next{border:1.5px dashed #9fc0cc}
+#main .hc.ckc .next small{color:#17697a}
+#main .hc.ckc .next b{color:#17697a}
+#main .hc.ckc .celebrate{background:#e6f3f5}
+#main .hc.ckc .seg a{color:#17697a}
+#main .hc.ckc .chev{color:#17697a}
+#main .hc.ckc .bubble.two small{color:#3f5d64}
+#main .hsk.ckc .hvh{color:#17697a!important}
+#main .hsk.ckc .hsp em{background:#17697a}
+#main .hsk.ckc .hpair .ok{background:#e6f3f5}
+#main .hsk.ckc .hpair b{color:#17697a}
+#main .hsk.ckc .hpair strong{color:#17697a}
+#main .hsk.ckc .hsym{background:#e6f3f5}
+#main .hsk.ckc .lan i{background:#6fb3c1}
+#main .hsk.ckc .fzones .z0 i{background:#c9e4ea}
+#main .hsk.ckc .hcall .hic{background:#e6f3f5}
+#main .hsk.ckc .hpp b{color:#17697a}
+#main .hsk.ckc .hshots.is-pair .t:first-child b{color:#17697a}
+#main .hsk.ckc .hspots i{background:#17697a}
+#main .hsk.ckc .hdec em{background:#e6f3f5;color:#17697a}
+#main .hsk.ckc .hseg{background:#eef6f8}
+#main .hsk.ckc .hseg button{color:#17697a}
+#main .hsk.ckc .hseg button.active{background:#17697a}
+#main .hsk.ckc .hckpair>div{background:#e6f3f5}
+#main .hsk.ckc .hckpair small{color:#3f5d64}
+#main .hsk.ckc .hckdays>div{background:#eef6f8}
+#main .hsk.ckc .hckdays b{color:#17697a}
+#main .hsk.ckc .hck100 i.me,#main .hsk.ckc .hckey i.me{background:#17697a}
+#main .hsk.ckc .hckbars u.on{background:#6fb3c1}
+#main .hsk.ckc .hckbars u.may{background:#c9e4ea}
+#main .hsk.ckc .hq-tick{border:1.8px solid #9fc0cc}
+#main .hsk.ckc .hq.is-on .hq-tick{background:#17697a;border-color:#17697a}
+#main .hsk.ckc .hq-add summary{color:#17697a}
+#main .hsk.ckc .h2-save{background:#17697a}
+/* How-to steps: one big photo each, so you can follow along with a hand on the baby (Yarden, Dec 22: how-tos need to be larger, and not in the top card) */
+#main .ckst{list-style:none;margin:12px 0 0;padding:0}
+#main .ckst li+li{margin-top:18px}
+#main .ckst figure{position:relative;margin:0 0 9px}
+#main .ckst img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+#main .ckst figure>i{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#17697a;color:#fff;font:750 16px/30px Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2.5px #fff}
+#main .ckst b{display:block;font-size:17px;font-weight:750;line-height:1.25;color:#191c20}
+#main .ckst small{display:block;font-size:16px;line-height:1.4;color:#3c4540;margin-top:2px}
+/* The top card's drawing, as on the care stage pages */
+#main .ckc .ckart{width:112px;height:112px;flex:none}#main .ckc .ckart svg{width:112px;height:112px;display:block;overflow:visible}
+/* Poop colors */
+#main .ckcol{display:grid;gap:12px 6px;grid-template-columns:repeat(5,1fr);text-align:center}
+#main .ckcol.n3{grid-template-columns:repeat(3,1fr);border-top:1px solid #e8eae5;margin-top:12px;padding-top:12px}
+#main .ckcol i{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 0 0 1px #0000001a}
+#main .ckcol b{display:block;font-size:14px;font-weight:700;line-height:1.25;color:#191c20}
+#main .ckcol small{display:block;font-size:13px;line-height:1.3;color:#55605a}
+#main .ckcap{font-size:14px!important;font-weight:750;color:#17697a!important;margin:0 0 10px!important}#main .ckcol.n3 .ckcap,#main .ckcol .ckcap{grid-column:1/-1;text-align:left}#main .ckcap.act{color:#8a3a27!important}
+/* Find-it tiles */
+#main .ckfind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#main .ckfind button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px;border:0;border-radius:14px;background:#f3f8f9;box-shadow:none;text-align:left;font:700 15px/1.25 Inter,sans-serif;color:#191c20;cursor:pointer}
+#main .ckfind .hic{width:38px;height:38px}
+#main .ckchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#main .ckchips button{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#eef6f8;color:#17697a;font:700 14px/1 Inter,sans-serif;cursor:pointer;box-shadow:none}
+#main .ckchips button.active{background:#1a6d7e;color:#fff}
+#main .ckc .hshots .t[hidden]{display:none}
+#main .cktiles{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:12px}
+#main .cktiles button{display:block;padding:0;border:0;background:none;box-shadow:none;text-align:left;cursor:pointer;min-width:0}
+#main .cktiles button[hidden]{display:none}
+#main .cktiles img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+#main .cktiles b{display:block;font:700 15px/1.25 Inter,sans-serif;color:#191c20;margin:7px 2px 0}
+#main .ckdp svg{display:block;width:100%;height:auto}
