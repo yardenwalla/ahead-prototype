@@ -850,6 +850,7 @@
     const calls = (d.c || []).filter(x => x && (x[0] || x[1])).map(x => x.filter(Boolean).join(' '));
     if (calls.length) L.push(`Backup: ${calls.join(' · ')}`);
     if (d.doc && (d.doc[0] || d.doc[1])) L.push(`Pediatrician: ${d.doc.filter(Boolean).join(' ')}`);
+    L.push('If the crying won’t stop, lay the baby in the crib and take a minute. Never shake a baby.', 'In an emergency, call 911 first.');
     if (d.a) L.push(d.a);
     L.push('', `Full card: ${ccCardLink()}`);
     return L.join('\n');
