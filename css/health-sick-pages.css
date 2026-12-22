@@ -1,0 +1,96 @@
+/* Ahead · Health's sick-day pages (Dec 21). Sits on health-cohesive.css; only what those cards don't have. */
+#main .hsk .harto{flex-direction:row;align-items:center;gap:12px}
+#main .hsk .art112{width:112px;height:112px;flex:none}
+#main .hsk .art112>svg{width:112px;height:112px;overflow:visible;display:block}
+#main .hsk .harto h1{padding-right:0}
+#main .hsk h1,#main .hsk h2,#main .hsk p,#main .hsk small,#main .hsk .ht b{text-wrap:pretty}
+#main .hsk .hero .hcap{margin-top:-2px}
+#main .hsk .hph{position:relative;margin:0}
+#main .hsk .hph img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
+#main .hsk .hviz{background:#fff;border-radius:14px;padding:12px}
+#main .hsk .hvh{font-size:14px!important;font-weight:750;color:#205b42!important;margin:0 0 10px!important}
+#main .hsk .hrows{margin-top:6px;clear:both}
+#main .hsk .hr{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--rule);background:none;border-radius:0;box-shadow:none;text-align:left;font:inherit;color:inherit;min-height:0}
+#main .hsk .hr:first-child{border-top:0}
+#main .hsk button.hr{cursor:pointer}
+#main .hsk .hic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+#main .hsk .hic svg{width:32px;height:28px;display:block}
+#main .hsk .ht{flex:1;min-width:0}
+#main .hsk .ht b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
+#main .hsk .ht small{display:block;font-size:14px;line-height:1.38;color:#55605a;margin-top:2px}
+#main .hsk .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:14px;clear:both}
+#main .hsk .hgrid>div{display:flex;align-items:center;gap:9px;min-width:0}
+#main .hsk .hgrid .hic{width:40px;height:40px}
+#main .hsk .hgrid .hic svg{width:28px;height:25px}
+#main .hsk .hgrid b{font-size:14px;line-height:1.28;font-weight:650;color:#191c20;text-wrap:pretty}
+#main .hsk .hafter{margin-top:12px!important;font-size:15px!important}
+#main .hsk .hrows+.hafter{margin-top:4px!important;padding-top:11px;border-top:1px solid var(--rule)}
+#main .hsk .hsteps{list-style:none;margin:8px 0 0;padding:0}
+#main .hsk .hsteps li{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+#main .hsk .hsteps li:first-child{border-top:0}
+#main .hsk .hsp{position:relative;flex:none;width:92px;height:92px}
+#main .hsk .hsp img{width:92px;height:92px;object-fit:cover;border-radius:14px;display:block}
+#main .hsk .hsp em{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#205b42;color:#fff;font-style:normal;font-weight:800;font-size:13px;line-height:22px;text-align:center}
+#main .hsk .htiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;clear:both}
+#main .hsk .htiles>*{min-width:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+#main .hsk .htiles button{cursor:pointer}
+#main .hsk .htiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+#main .hsk .htiles b{display:block;font-size:15px;font-weight:750;line-height:1.25;margin-top:6px;color:#191c20}
+#main .hsk .htiles small{display:block;font-size:14px;line-height:1.32;color:#55605a;margin-top:1px}
+#main .hsk .hpair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;clear:both}
+#main .hsk .hviz .hpair{margin-top:0}
+#main .hsk .hpair>div{border-radius:14px;padding:12px;display:flex;flex-direction:column}
+#main .hsk .hpair .ok{background:#e5f2e9}
+#main .hsk .hpair .act{background:#fbe9e3}
+#main .hsk .hpair b{font-size:16px;font-weight:750;line-height:1.22;color:#205b42}
+#main .hsk .hpair .act b,#main .hsk .hpair .act strong{color:#8a3a27}
+#main .hsk .hpair p{font-size:14px;line-height:1.4;margin-top:4px}
+#main .hsk .hpair strong{font-size:14px;font-weight:700;line-height:1.3;color:#205b42;margin-top:auto;padding-top:8px}
+#main .hsk .hpeach{background:#fdeee6;box-shadow:none}
+#main .hsk .hyellow{background:#fdf5da;box-shadow:none}
+#main .hsk .feature .copy p{font-size:15px;line-height:1.4}
+#main .hsk .feature .spot{width:64px;height:64px}
+#main .hsk .feature .spot svg{width:64px;height:58px}
+#main .hsk .feature .spot:before{display:none}
+#main .hsk .hurg{background:#fbe9e3;box-shadow:none}
+#main .hsk .hurg h2{color:#8a3a27}
+#main .hsk .hurg p+p{margin-top:8px}
+#main .hsk .hurg .link{color:#8a3a27;border-top-color:#efcfc3}
+#main .hsk .hurg .link b{color:#8a3a27}
+#main .hsk .hulist{list-style:none;margin:8px 0 0;padding:0}
+#main .hsk .hulist li{display:flex;align-items:center;gap:12px;padding:8px 0}
+#main .hsk .hulist .hic{background:#fff;width:40px;height:40px}
+#main .hsk .hulist .hic svg{width:28px;height:25px}
+#main .hsk .card:not(.hurg) .hulist .hic{background:#fbebdf}
+#main .hsk .prompt.still{cursor:default}
+#main .hsk .hside{display:flex;gap:14px;align-items:center;margin-top:10px}
+#main .hsk .hside img{width:92px;height:92px;border-radius:14px;object-fit:cover;object-position:60% 40%;flex:none}
+#main .hsk .hx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#main .hsk .hx span{background:#f6f4ee;border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.25;font-weight:650;color:#3c4540}
+#main .hsk .hx span:before{content:'✕';display:block;color:#a2402c;font-size:14px;margin-bottom:3px}
+#main .hsk .hsym{width:52px;height:52px;border-radius:50%;background:#e3f0e6;display:grid;place-items:center}
+#main .hsk .hsym svg{width:38px;height:33px}
+#main .hsk .hsay p{font-size:16px!important;font-weight:650;line-height:1.4!important;color:#191c20!important}
+#main .hsk .fscale{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}
+#main .hsk .fscale .z0{background:#cfe6d7}#main .hsk .fscale .z1{background:#f6dfae}#main .hsk .fscale .z2{background:#dc8b76}
+#main .hsk .fnums{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+#main .hsk .fnums b{display:block;font-size:22px;font-weight:800;line-height:1.1;color:#191c20;letter-spacing:-.3px}
+#main .hsk .fnums .fcall b{color:#8a3a27}
+#main .hsk .fnums .fcall{text-align:right}
+#main .hsk .fnums small{display:block;font-size:14px;color:#55605a;margin-top:3px}
+#main .hsk .lan{display:flex;align-items:center;gap:10px;margin-top:8px}
+#main .hsk .lan>b{width:62px;font-size:14px;font-weight:700;color:#191c20}
+#main .hsk .lan>div{flex:1;display:flex;justify-content:space-between;height:28px}
+#main .hsk .lan i{background:#7fb394;border-radius:9px;display:block}
+#main .hsk .hpress{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#main .hsk .hpress svg{width:100%;height:auto;display:block}
+#main .hsk .hpress b{display:block;font-size:16px;font-weight:750;color:#205b42;margin-top:8px}
+#main .hsk .hpress small{display:block;font-size:14px;color:#55605a}
+#main .hsk .hpress .act b{color:#8a3a27}
+#main .hsk button.link,#main .hsk a.link{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;width:100%;margin:12px 0 0;padding:11px 0 0;min-height:0;text-align:left;font-family:inherit;text-decoration:none;cursor:pointer;justify-content:flex-start}
+#main .hsk .hurg button.link,#main .hsk .hurg a.link{border-top-color:#efcfc3}
+#main .hsk .feature button.link{border-top:0;padding-top:0;margin-top:8px}
+#main .hsk .hero.hurg{gap:0}
+#main .hsk .hero.hurg .eyebrow,#main .hsk .hero.hurg h1{color:#8a3a27}
+#main .hsk .hurg .hgrid .hic{background:#fff}
+#main .hsk .htop{margin-top:14px!important;padding-top:12px;border-top:1px solid #efcfc3}
