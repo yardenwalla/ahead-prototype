@@ -17,35 +17,84 @@
 
   /* ---------- Play ideas ---------- */
   // Every idea in view, sorted by the moment it suits. Hero lines: [headline, photo, focus].
+  // Dec 22 (Yarden: "too busy, it's a lot of pictures"): one photo at the top; ideas are icon rows, pairs are icon tiles. Photos live on each idea.
   const PLAY = {
     2: { h: 'You’re the best toy in the house.', img: ['play-floor-company', '60% 45%', 'A dad lying on the floor, face to face with a baby'], g: [
-      ['Wide awake and looking around?', 'Good timing. {S’s} ready to take it all in.', ['close-face', 'smile-pause', 'bold-picture', 'floor-company']],
-      ['Happiest in your arms?', 'Then play right there.', ['chest-chat', 'song-listen', 'book-voices', 'slow-song']],
-      ['Too much to do today?', 'Play can happen along the way.', ['change-chat', 'outside-pause']]] },
+      ['Wide awake and looking around?', 'Good timing. {S’s} ready to take it all in.', ['close-face', 'smile-pause', 'bold-picture', 'floor-company'], 'Wide awake'],
+      ['Happiest in your arms?', 'Then play right there.', ['chest-chat', 'song-listen', 'book-voices', 'slow-song'], 'In your arms'],
+      ['Too much to do today?', 'Play can happen along the way.', ['change-chat', 'outside-pause'], 'Along the way']] },
     4: { h: 'Now {s} {play|plays} back.', img: ['play-crinkle-book', '50% 60%', 'A baby on the floor reaching for a crinkle book'], g: [
-      ['Give those hands a job.', '{S’s} starting to grab, squeeze and shake.', ['easy-grip', 'crinkle-book']],
-      ['Head for the floor.', 'It gives {o} the most room to move.', ['barefoot-kicks', 'tummy-picture', 'follow-toy', 'touch-rhyme']],
-      ['Go for a giggle.', 'Funny faces and silly voices work well.', ['mirror-company', 'sock-puppet']],
-      ['Need something quieter?', 'Cuddle up with one of these.', ['page-pat', 'lap-sway']]] },
-    6: { h: 'Everything’s a game now.', img: ['play-mirror-faces', '60% 45%', 'A mom and baby making faces in a mirror'], g: [
-      ['Get {o} moving.', 'It’s all practice for rolling and sitting.', ['supported-reach', 'roll-interest', 'two-hands', 'feet-discovery']],
-      ['Want to hear that laugh?', 'Your face is all you need.', ['peek-face', 'mirror-faces']],
-      ['Make a little noise.', '{S’s} finding out what {s} can do.', ['floor-drum', 'sound-side']],
-      ['Winding down?', 'Something slow to look at and listen to.', ['rhyming-page', 'leaf-watch']]] },
-    9: { h: 'Again? Again!', img: ['play-knock-stack', '50% 40%', 'A laughing baby with two soft blocks'], g: [
-      ['Make something disappear.', '{S’s} learning that it’s still there, even when it’s hidden.', ['hidden-toy', 'peek-corner']],
-      ['Give {o} something to do.', 'Dump it, bang it, knock it over.', ['empty-basket', 'knock-stack', 'spoon-bowl', 'lift-flap']],
-      ['Pass it back and forth.', 'It’s a first taste of conversation.', ['ball-turns', 'roll-ball', 'hello-wave', 'song-pause']]] },
+      ['Give those hands a job.', '{S’s} starting to grab, squeeze and shake.', ['easy-grip', 'crinkle-book'], 'Busy hands'],
+      ['Got a little floor time?', 'It’s where {s} {get|gets} the most room to move.', ['barefoot-kicks', 'tummy-picture', 'follow-toy', 'touch-rhyme'], 'Floor time'],
+      ['Or are we staying cozy?', 'All good from your lap.', ['mirror-company', 'sock-puppet', 'page-pat', 'lap-sway'], 'On your lap']] },
+    6: { h: '{S’s} up. What’ll it be?', img: ['play-mirror-faces', '60% 45%', 'A mom and baby making faces in a mirror'], g: [
+      ['Want to hear that laugh?', 'Your face is all you need.', ['peek-face', 'mirror-faces'], 'For a laugh'],
+      ['Lots of energy?', 'Down to the floor to wiggle it out.', ['supported-reach', 'roll-interest', 'floor-drum', 'feet-discovery'], 'On the move'],
+      ['Or something calmer?', 'Little things to hold, hear and look at.', ['two-hands', 'sound-side', 'rhyming-page', 'leaf-watch'], 'Slow it down']] },
+    9: { h: 'Again? Okay, again.', img: ['play-knock-stack', '50% 40%', 'A laughing baby with two soft blocks'], g: [
+      ['Make something disappear.', '{S’s} learning that it’s still there, even when it’s hidden.', ['hidden-toy', 'peek-corner'], 'Hide and find'],
+      ['Let {o} make a mess.', 'Dump it, bang it, knock it over.', ['empty-basket', 'knock-stack', 'spoon-bowl', 'lift-flap'], 'Happy messes'],
+      ['Then take turns.', 'It’s a first taste of conversation.', ['ball-turns', 'roll-ball', 'hello-wave', 'song-pause'], 'Taking turns']] },
     12: { h: 'Whatever you’re doing, {s} {want|wants} in.', img: ['play-stir-bowl', '50% 55%', 'A dad and baby stirring bowls together'], g: [
-      ['Let {o} do what you do.', 'Copying you is how pretend play starts.', ['pretend-cup', 'feed-teddy', 'stir-bowl', 'action-book']],
-      ['Put it in. Take it out. Repeat.', 'Letting go in the right spot takes practice.', ['put-in', 'two-baskets', 'stack-pair', 'open-close']],
-      ['Give it a name.', 'Point, say the word, and see what {s} {do|does}.', ['follow-point', 'body-song']]] }
+      ['Let {o} do what you do.', 'Copying you is how pretend play starts.', ['pretend-cup', 'feed-teddy', 'stir-bowl', 'action-book'], 'Just like you'],
+      ['Put it in. Take it out. Repeat.', 'Letting go in the right spot takes practice.', ['put-in', 'two-baskets', 'stack-pair', 'open-close'], 'In and out'],
+      ['Now give it a name.', 'Say the word, and see what {s} {do|does}.', ['follow-point', 'body-song'], 'Naming things']] }
   };
+  // Icons not in the story set (24-unit grid, same line).
+  const X = {
+    book: '<path d="M12 7C9.5 5 6.5 4.5 3.5 5.200v12.500c3-.7 6-.2 8.5 1.800M12 7c2.5-2 5.5-2.5 8.5-1.800v12.500c-3-.7-6-.2-8.5 1.800ZM12 7v12.5"/>',
+    card: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 7.500h6M9 11h6M9 14.500h6"/>',
+    diaper: '<path d="M4 7h16c0 6-3 11-8 11S4 13 4 7Z"/><path d="M4 10.500c3 0 5 2.5 5.5 6.500M20 10.500c-3 0-5 2.5-5.5 6.5"/>',
+    window: '<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M12 3.500v17M5 12h14"/>',
+    rattle: '<circle cx="9" cy="8.5" r="5"/><path d="m12.5 12 6 6.500M17 20l3-3M7.5 8.500h.01M10.5 7h.01"/>',
+    page: '<path d="M6 3.500h8l4 4v13H6Z"/><path d="M14 3.500v4h4M9 12.500h6M9 16h4"/>',
+    foot: '<path d="M9 10c-2 2-2 5-1.5 7.5.4 2 1.5 3 3.2 3 2.3 0 3.3-1.5 3.3-3.8 0-2 1.5-3 1.5-5.200C15.5 9 11 8 9 10Z"/><path d="M8 6.500h.01M10.5 5h.01M13 5h.01M15.5 6.500h.01"/>',
+    sock: '<path d="M9 3.500h6v8.500l3 3.500c1.5 2-1 5-3.5 4L8 16.500c-1-.5-1-1.5-1-2.500l2-2.500ZM9 7h6"/>',
+    sway: '<path d="M6 4c-3 5-3 11 0 16M18 4c3 5 3 11 0 16"/><path d="M12 15.500s-4-2.3-4-5a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 2.7-4 5-4 5Z"/>',
+    reach: '<path d="M4 12h11m-4-4 4 4-4 4"/><circle cx="19" cy="12" r="1.8"/>',
+    turn: '<path d="M5 13a7 7 0 0 1 13-3.5"/><path d="M19 4.500v5h-5"/><path d="M4 19.500h16"/>',
+    hands: '<path d="M9 19v-7L6 8M15 19v-7l3-4"/><circle cx="12" cy="8.5" r="3"/><path d="M7 19h4M13 19h4"/>',
+    drum: '<ellipse cx="12" cy="10" rx="7.5" ry="3"/><path d="M4.5 10v6c0 1.7 3.3 3 7.5 3s7.5-1.3 7.5-3v-6M9 7l-4-4M15 7l4-4"/>',
+    leaf: '<path d="M5 19C4 11 9 5 19.5 4.5 20 14 14 20 7 17.5"/><path d="M5 19c2-5 5-8 9-10"/>',
+    cloth: '<path d="M4 17c0-6 3-11 8-11s8 5 8 11c-1.5 1.5-2.5 0-4 0s-2.5 1.5-4 1.500S9.5 17 8 17s-2.5 1.5-4 0Z"/>',
+    chair: '<path d="M7 3.500V13h10V8.500M7 13v7.500M17 13v7.500M7 9h6"/>',
+    basket: '<path d="M4 10h16l-2 9.500H6ZM8 10l3-6M16 10l-3-6M9 13v3.500M12 13v3.500M15 13v3.5"/>',
+    blocks: '<rect x="8" y="3.5" width="8" height="8" rx="1.5"/><rect x="3.5" y="12.5" width="8" height="8" rx="1.5"/><rect x="12.5" y="12.5" width="8" height="8" rx="1.5"/>',
+    flap: '<rect x="4" y="9" width="16" height="11.5" rx="1.5"/><path d="M4 9 8 3.500h12L20 9"/>',
+    roll2: '<circle cx="15" cy="13" r="5.5"/><path d="M3 9.500h4M3 13h3.500M3 16.500h4M3 20.500h18"/>',
+    swap: '<path d="M4 8.500h14m-3.5-3.5 3.5 3.5-3.5 3.500M20 16H6m3.5-3.500L6 16l3.5 3.5"/>',
+    teddy: '<circle cx="12" cy="13" r="6.5"/><circle cx="6.5" cy="6.5" r="2.3"/><circle cx="17.5" cy="6.5" r="2.3"/><path d="M10 12h.01M14 12h.01M10.5 15.500c1 .8 2 .8 3 0"/>',
+    bowl: '<path d="M4 11.500h16c0 4.5-3 7.5-8 7.500s-8-3-8-7.500ZM14 11.500l4.5-7"/>',
+    stack: '<rect x="7.5" y="4" width="9" height="7.5" rx="1.5"/><rect x="6" y="12.5" width="12" height="8" rx="1.5"/>',
+    openb: '<path d="M6 4.500h10v15H6ZM16 6.500l4-1.500v13l-4 1.5"/><path d="M9 8.500h4"/>',
+    point: '<path d="M4 12.500h9.500l5-1.500a1.3 1.3 0 0 0-.6-2.500L11 10l1.5-3.500c.5-1.5-1.5-2.2-2.2-1L7 11H4Z"/><path d="M4 18h7c1.5 0 2.5-1.5 1.5-3"/>'
+  };
+  // Each idea's icon and one line. Unique icons within a page.
+  const LINE = {
+    'close-face': ['face', 'Smile, then see what {s} {do|does}'], 'smile-pause': ['clock', 'Give {o} time to answer'], 'bold-picture': ['card', 'Big black-and-white shapes'], 'floor-company': ['belly', 'Tummy time, with company'],
+    'chest-chat': ['heart', 'On your chest while you lean back'], 'song-listen': ['note', 'Leave {o} a little gap'], 'book-voices': ['book', 'Do all the characters'], 'slow-song': ['sway', 'No singing talent needed'],
+    'change-chat': ['diaper', 'Tell {o} what’s next'], 'outside-pause': ['window', 'Name what you hear'],
+    'easy-grip': ['rattle', 'Grab, shake, repeat'], 'crinkle-book': ['page', 'Squeeze it and it talks'],
+    'barefoot-kicks': ['foot', 'Socks off, legs free'], 'tummy-picture': ['card', 'Something worth looking up for'], 'follow-toy': ['eye', 'Nice and slow, side to side'], 'touch-rhyme': ['hand', 'Same words, same touches'],
+    'mirror-company': ['mirror', 'A very interesting baby'], 'sock-puppet': ['sock', 'All you need is a sock'], 'page-pat': ['book', 'Close enough to touch'], 'lap-sway': ['sway', 'Any song you know well'],
+    'peek-face': ['laugh', 'It never gets old'], 'mirror-faces': ['mirror', 'Copy whatever {s} {do|does}'],
+    'supported-reach': ['sit', 'Hands on {p} waist, toy to the side'], 'roll-interest': ['turn', 'A toy just off to one side'], 'two-hands': ['swap', 'Hold it, turn it, pass it over'], 'feet-discovery': ['foot', 'Look what {s} just found'],
+    'floor-drum': ['drum', 'A plastic bowl will do'], 'sound-side': ['ear', 'Hear it, then find it'], 'rhyming-page': ['book', 'Bad rhymes welcome'], 'leaf-watch': ['leaf', 'Free, and always different'],
+    'hidden-toy': ['cloth', 'Under a small cloth'], 'peek-corner': ['chair', 'A new spot for peekaboo'],
+    'empty-basket': ['basket', 'Out is the whole game'], 'knock-stack': ['blocks', 'You build, {s} {crash|crashes}'], 'spoon-bowl': ['bowl', 'Tap it, turn it, chew it'], 'lift-flap': ['flap', 'Peekaboo, in a book'],
+    'ball-turns': ['ball', 'Your turn, then {p} turn'], 'roll-ball': ['roll2', 'Slow enough to catch'], 'hello-wave': ['arms', 'Wave at people, toys, the cat'], 'song-pause': ['note', 'Stop right before the good part'],
+    'pretend-cup': ['cup', 'With an empty cup'], 'feed-teddy': ['teddy', 'Teddy’s hungry, too'], 'stir-bowl': ['bowl', 'Dinner’s nearly ready'], 'action-book': ['clap', 'Clap when they clap'],
+    'put-in': ['box', 'Blocks into a big bin'], 'two-baskets': ['basket', 'Moving day for the toys'], 'stack-pair': ['stack', 'You go first'], 'open-close': ['openb', '{S’s} in charge of the cover'],
+    'follow-point': ['point', 'Then follow {p} eyes, too'], 'body-song': ['note', 'Point as you sing']
+  };
+  const icon = k => S().ic(k === 'clock' ? '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>' : S().I[k] && !X[k] ? S().I[k] : X[k]);
+  const ideaRows = (ref, l) => `<div class="rows">${l.map((id, i) => `<a class="r" role="button" tabindex="0" onclick="${go(`chg:Development:d:idea:${ref}:${id}`)}"><span class="ic c${i}">${icon(LINE[id][0])}</span><span class="t"><b>${F(P().title(id))}</b><small>${F(LINE[id][1])}</small></span><span class="chev" aria-hidden="true">›</span></a>`).join('')}</div>`;
+  const ideaPair = (ref, l) => `<div class="dvl-pair">${l.map((id, i) => `<button onclick="${go(`chg:Development:d:idea:${ref}:${id}`)}"><i class="c${i}">${icon(LINE[id][0])}</i><b>${F(P().title(id))}</b></button>`).join('')}</div>`;
   const ideaIds = ref => PLAY[ref].g.flatMap(g => g[2]);
-  const ideaGroup = (ref, id) => (PLAY[ref].g.find(g => g[2].includes(id)) || [''])[0];
+  const ideaGroup = (ref, id) => (PLAY[ref].g.find(g => g[2].includes(id)) || [0, 0, 0, 'Play idea'])[3];
   const more = ref => { const v = PLAY[ref], w = P().awake(ref);
     return S().page('more', S().hero('Play ideas · ' + AGE[ref], v.h, w ? `{S’s} usually up for ${w} at a time. A few minutes of play is plenty.` : 'A few minutes of play is plenty. Pick whatever suits the moment.', S().big(v.img[0], v.img[2], v.img[1]))
-      + v.g.map(([h, p, l]) => S().sec(h, p, picks(l.map(id => [P().file(id), P().title(id), go(`chg:Development:d:idea:${ref}:${id}`)])))).join('')
+      + v.g.map(([h, p, l]) => S().sec(h, p, l.length === 2 ? ideaPair(ref, l) : ideaRows(ref, l))).join('')
       + good(K().A.clock(), 'How do you know {s’s} done?', 'Looking away or fussing means “enough for now.”')); };
 
   /* Each idea: [why it's worth it, [what to do], what the baby may do]. */
@@ -102,7 +151,7 @@
     'body-song': ['A song with moves helps the words stick.', ['Sing about hands and feet while you point to your own.', 'Pause, and let {o} join in.'], '{S} may move a hand, look at your feet or just enjoy the show.']
   };
   const ideaCard = (ref, id) => { const c = IDEA[id], ahead = P().ahead(ref);
-    return `<article class="dvc-card" aria-label="${F(P().title(id))}">${S().hero(ideaGroup(ref, id).replace(/[.?!]$/, '') + ahead, P().title(id), c[0], `<img class="heroimage dvl-square" src="${D + P().file(id)}" alt="">`)}`
+    return `<article class="dvc-card" aria-label="${F(P().title(id))}">${S().hero(ideaGroup(ref, id) + ahead, P().title(id), c[0], `<img class="heroimage dvl-square" src="${D + P().file(id)}" alt="">`)}`
       + steps('Here’s how it goes.', c[1]) + S().say('What might {s} do?', c[2]) + '</article>'; };
   function idea(ref, id) {
     let list = ideaIds(ref); if (!IDEA[id]) return null;
@@ -118,24 +167,25 @@
      Fit by age, simple over electronic, small-parts size: AAP toys report (2018), HealthyChildren.org, CPSC. */
   const TOYS = {
     2: { h: '{S} {don’t|doesn’t} need much yet.', p: '{S} {see|sees} bold shapes best, and your face beats any toy.', img: ['play-bold-picture', '50% 45%', 'A newborn looking at a striped card'], g: [
-      ['Something to look at.', 'Black-and-white shapes are the easiest for {o} to see.', ['cards', 'clothbook', 'mobile']],
-      ['A spot on the floor.', 'It makes tummy time a lot more fun.', ['mat', 'mirror']],
-      ['A soft little sound.', 'Quiet enough that {s} {want|wants} to find it.', ['soft-rattle', 'wrist']]] },
+      ['So start with something to look at.', 'Black-and-white shapes are the easiest for {o} to see.', ['cards', 'clothbook']],
+      ['Then a spot to stretch out.', 'And a soft sound or two to listen for.', ['mat', 'soft-rattle', 'wrist']]],
+      m: ['Hang the mobile over the mat, and lean the mirror beside it.', ['mobile', 'mirror']] },
     4: { h: '{P} hands want in.', p: 'Now that {s} can grab, anything light and easy to hold is fun.', img: ['play-easy-grip', '50% 45%', 'A baby reaching for a ring rattle'], g: [
-      ['Easy to grab.', 'Look for rings and holes {p} fingers can hook onto.', ['ring-rattle', 'grabball', 'links']],
-      ['Fun to swipe, squeeze and chew.', 'It’s all going in {p} mouth, so pick ones that can take it.', ['gym', 'crinkle', 'teether']]] },
+      ['So make it easy to grab.', 'Look for holes and loops {p} fingers can hook onto.', ['grabball', 'links']],
+      ['And yes, it’s going in {p} mouth.', 'So pick ones that can take it.', ['crinkle', 'teether']]],
+      m: ['Plain wood gives {o} one thing to think about: reaching it.', ['ring-rattle', 'gym']] },
     6: { h: 'If it makes a noise, {s’s} in.', p: '{S} {reach|reaches}, {bang|bangs} and {chew|chews} everything. Good toys can handle all three.', img: ['play-floor-drum', '50% 45%', 'A baby patting an upside-down tub'], g: [
-      ['Shake it. Bang it.', '{S’s} finding out that {s} made that sound.', ['rattle', 'shaker', 'bowl']],
-      ['Pull it, pour it, knock it over.', 'Same game: what happens if I do this?', ['scarfbox', 'bathcups', 'softblocks']],
-      ['And one for your lap.', 'Thick pages {s} can grab, chew and help you turn.', ['books']]] },
+      ['Shake it. Shake it again.', '{S’s} finding out that {s} made that sound.', ['rattle', 'shaker']],
+      ['Need something quieter?', 'One to knock down, one for the tub, one for your lap.', ['softblocks', 'bathcups', 'books']]],
+      m: ['Real things from your house count, too.', ['bowl', 'scarfbox']] },
     9: { h: 'In, out, and all over the floor.', p: 'Now that {s} can sit and play, {s} {want|wants} toys that do something.', img: ['play-empty-basket', '50% 55%', 'A baby emptying a basket of toys'], g: [
-      ['Things that fit together.', 'In, on and under are big ideas right now.', ['cups', 'rings', 'balldrop']],
-      ['Something to chase.', 'A toy that rolls away is a good reason to get moving.', ['ball', 'roller']],
-      ['Push, open, bang.', 'One little move, and something happens.', ['popup', 'flap', 'busy', 'drum']]] },
+      ['Roll it, stack it, chase it.', 'A toy that gets away is a good reason to move.', ['cups', 'ball', 'roller']],
+      ['Push, open, bang.', 'One little move, and something happens.', ['popup', 'flap', 'busy', 'drum']]],
+      m: ['The ball drop box is the famous one. The basket is free.', ['balldrop', 'rings', 'treasure']] },
     12: { h: 'Busy hands, busy feet.', p: '{S’s} on the move and copying everything you do. The best toys let {o} do both.', img: ['play-stack-pair', '50% 50%', 'A baby stacking two soft blocks'], g: [
-      ['For a baby on the move.', 'One to push now, one to pull once {s’s} walking.', ['push', 'pull']],
-      ['For those clever fingers.', 'Fitting, stacking and lining things up takes real thought.', ['sorter', 'puzzle', 'woodblocks']],
-      ['For doing what you do.', 'Real life is {p} favorite game.', ['pretend', 'crayons']]] }
+      ['Something to take for a walk.', 'One to push now, one to pull once {s’s} walking.', ['push', 'pull']],
+      ['Something to do like you.', 'Build it, draw it, feed it to Teddy.', ['woodblocks', 'crayons', 'pretend']]],
+      m: ['One shape, one hole, and {s} can tell when it’s right.', ['sorter', 'puzzle']] }
   };
   /* Each toy: [name, headline, why it fits now, [how to play], what makes a good one]. */
   const TOY = {
@@ -174,16 +224,17 @@
     'puzzle': ['Knob puzzle', 'It goes… right… there.', 'Each piece has one spot, and {s} {get|gets} to find it.', ['Take out just one piece.', 'Show {o} where it goes, then let {o} try.', 'Say the name of each shape as it goes in.'], 'Big knobs, fixed on tight.'],
     'woodblocks': ['Wooden blocks', '{S’ll} still love these at five.', 'First {s} {knock|knocks} it down. Then, one day, {s} {add|adds} a block.', ['Build a tower of two or three.', 'Let {o} add one, or flatten it.', 'Line some up and call it a train.'], 'Smooth edges, baby-safe paint, and too big to fit in {p} mouth.'],
     'crayons': ['Chunky crayons', '{P} first masterpiece.', '{S} {move|moves} {p} hand and a line shows up. That never gets old.', ['Tape some paper to the table.', 'Make one scribble, then hand {o} the crayon.', 'Stay close, since it may go straight in {p} mouth.'], 'Chunky, non-toxic, and made for under-3s.'],
+    'treasure': ['Treasure basket', 'You can make this one in two minutes.', 'Real things feel different: cold metal, smooth wood, soft cloth. {S} {get|gets} to compare.', ['Fill a low basket with five or six big, safe things from around the house.', 'Sit nearby and let {o} pick. No showing needed.', 'Swap a few things out each week.'], 'Big, smooth and clean, with no cords or loose parts. Stay close while {s} {explore|explores}.'],
     'pretend': ['Cup, spoon and teddy', 'Dinner is served, Teddy.', 'Doing what you do is how pretend play starts.', ['Pretend to feed Teddy.', 'Hand {o} the spoon and see what happens.', 'Next, give Teddy a nap or a big hug.'], 'A soft toy with stitched eyes, plus a baby cup and spoon.']
   };
   const TUBE = () => S().heads(S().PIN, 'Is it too small?', 'If it fits inside a toilet paper tube, {s} could choke on it. Check for loose parts, too.', ['What’s too small?', 'chg:Safety:d:step:small']);
   const SHORT = { cards: 'Bold cards', clothbook: 'Cloth book', mobile: 'Mobile' }; // on the three-across tiles; the page keeps the full name
   const toyTile = (ref, id) => [`toy-${id}.jpg?v=4`, SHORT[id] || TOY[id][0], go(`chg:Development:d:toy:${ref}:toy-${id}`)];
-  const lone = (ref, id) => `<button class="media dvl-lone" onclick="${go(`chg:Development:d:toy:${ref}:toy-${id}`)}"><img src="${D}toy-${id}.jpg?v=4" alt=""><div><b>${F(TOY[id][0])}</b></div><span class="chev" aria-hidden="true">›</span></button>`;
   const toys = ref => { const v = TOYS[ref];
     return S().page('toys', S().hero('Toys · ' + AGE[ref], v.h, v.p, S().big(v.img[0], v.img[2], v.img[1]))
-      + v.g.map(([h, p, l], i) => S().sec(h, p + (i ? '' : ' Tap one to see how to play.'), l.length === 1 ? lone(ref, l[0]) : picks(l.map(id => toyTile(ref, id)), l.length === 3))
-        + (i ? '' : good(BLOCKS, 'A few toys are plenty.', 'Swap them around, and old toys feel new again.'))).join('') + TUBE()); };
+      + v.g.map(([h, p, l], i) => S().sec(h, p + (i ? '' : ' Tap one to see how to play.'), picks(l.map(id => toyTile(ref, id)), l.length === 3))
+        + (i ? '' : good(BLOCKS, 'A few toys are plenty.', 'Swap them around, and old toys feel new again.'))).join('')
+      + S().sec('Like the Montessori ones?', v.m[0], picks(v.m[1].map(id => toyTile(ref, id)), v.m[1].length === 3)).replace(/<\/section>$/, S().after('Any brand can say “Montessori.” Look for simple and sturdy, with one thing to do.') + '</section>') + TUBE()); };
   const toy = (ref, id) => { const t = TOY[id];
     return S().page('toy', S().hero(t[0], t[1], t[2], `<img class="heroimage dvl-toy" src="${D}toy-${id}.jpg?v=4" alt="${F(t[0])}">`) + steps('Start simple.', t[3])
       + good(BLOCKS, 'What makes a good one?', t[4], ['More toys for this age', 'chg:Development:d:toys:' + ref])); };
@@ -192,29 +243,62 @@
      Read together from birth; what fits changes with age (AAP early literacy; HealthyChildren.org). */
   const BOOKS = {
     2: { h: '{S’s} here for your voice.', p: 'The story can wait. Read {o} anything you like, and enjoy the cuddle.', img: ['play-book-voices', '50% 40%', 'A mom reading to a newborn on her lap'],
-      w: ['So, what do you read?', 'Bold pictures for {p} eyes, and words that are fun to say.', [['toy-cards', 'High contrast', 'Bold shapes'], ['book-rhymes', 'Rhymes', 'Sing them, too'], ['toy-crinkle', 'Cloth books', 'Soft to hold']]],
-      how: ['Where do you hold it?', 'play-tummy-picture', '8 to 12 inches away.', 'That’s where {s} {see|sees} best, in a cuddle or at tummy time.'],
-      gtk: ['Looked away already?', 'That means “enough for now.” A page or two still counts.'] },
+      w: ['So, what do you read?', 'Bold pictures for {p} eyes, and words that are fun to say.', [['toy-cards', 'Bold shapes', 'Easiest to see'], ['book-rhymes', 'Rhymes', 'Sing them, too'], ['toy-crinkle', 'Cloth books', 'Soft to hold']]],
+      how: ['Where do you hold it?', 'play-tummy-picture', '8 to 12 inches away.', 'That’s where {s} {see|sees} best, even at tummy time.'],
+      r: ['Is {s} even enjoying this?', 'Watch closely. {S’s} telling you.', [['eye', 'Wide eyes', '“What’s that?”'], ['kick', 'Kicking', '“Keep going!”'], ['stop', 'Looking away', '“All done.”']]],
+      gtk: ['One page counts.', 'It’s {p} very first story. There’s no need to finish it.'] },
     4: { h: 'Yes, {s’s} eating the book.', p: 'Grabbing, patting and chewing are how {s} {check|checks} it out.', img: ['play-page-pat', '50% 35%', 'A mom and baby with a board book'],
-      w: ['So pick ones that can take it.', 'Soft or sturdy, and safe to chew.', [['toy-crinkle', 'Cloth and crinkle', 'Fun to squeeze'], ['book-faces', 'Baby faces', 'Always a hit'], ['toy-cards', 'High contrast', 'Still a favorite']]],
+      w: ['So pick ones that can take it.', 'Soft or sturdy, and safe to chew.', [['toy-crinkle', 'Cloth', 'Fun to squeeze'], ['book-faces', 'Baby faces', 'Always a hit'], ['toy-cards', 'Bold shapes', 'Still a favorite']]],
       how: ['Let {o} hold it.', 'play-crinkle-book', 'You do the talking.', 'Tell {o} what’s in the picture while {s} {pat|pats} it.'],
+      r: ['Go on, ham it up.', '{S’s} watching you as much as the book.', [['face', 'Your face', 'Big smiles'], ['chat', 'Your voice', 'High, low, silly'], ['point', 'Your finger', 'Point and name']]],
       gtk: ['You don’t have to finish it.', 'Skip pages, go backward or stop after two.'] },
     6: { h: '“Look, a dog!”', p: 'Point to a picture and say what it is. That’s how {s} {learn|learns} the words.', img: ['books-hero', '50% 40%', 'A mom reading a board book with a baby on her lap'],
-      w: ['Board books are your friend.', 'They’re easy to grab, and they survive the chewing.', [['toy-books', 'Board books', 'Thick pages'], ['book-faces', 'Baby faces', 'Real photos'], ['toy-crinkle', 'Touch and feel', 'New textures']]],
+      w: ['Board books are your friend.', 'They’re easy to grab, and they survive the chewing.', [['toy-books', 'Board books', 'Thick pages'], ['book-faces', 'Baby faces', 'Real photos'], ['toy-crinkle', 'Textures', 'Things to feel']]],
       how: ['{S} {want|wants} to turn the page.', 'play-rhyming-page', 'Lift it a little.', 'Then {s} can push it over. Backward is fine.'],
+      r: ['Now, be the dog.', 'Act it out, and {s} may copy you.', [['chat', 'Say it', '“Woof, woof!”'], ['face', 'Make the face', 'Tongue out'], ['clock', 'Then wait', 'It’s {p} turn']]],
       gtk: ['Won’t sit still?', 'Keep reading while {s} {play|plays} beside you.'] },
-    9: { h: '“Where’s the dog?”', p: 'Ask, then wait. {S} may look for it first. Pointing comes later.', img: ['play-lift-flap', '50% 60%', 'A dad and baby with a lift-the-flap book'],
-      w: ['Look for a little surprise.', 'Something to find, something to name, something to say again.', [['toy-flap', 'Lift the flap', 'Who’s in there?'], ['book-words', 'First words', 'One per page'], ['book-rhymes', 'Rhymes', 'Easy to learn']]],
-      how: ['Nothing yet?', 'play-page-pat', 'Find it together.', 'Point and say, “There’s the dog!” {S’ll} catch on.'],
-      gtk: ['One page is all {s} {want|wants}?', 'Then stay on it. A few minutes here and there is plenty.'] },
+    9: { h: '“Where’s the dog?”', p: '{S} can’t answer yet. Ask anyway. That’s how conversations start.', img: ['play-lift-flap', '50% 60%', 'A dad and baby with a lift-the-flap book'],
+      w: ['Look for a little surprise.', 'Something to find, something to name, something to say again.', [['toy-flap', 'Lift the flap', 'Who’s in there?'], ['book-words', 'First words', 'Ball, cup, dog'], ['book-rhymes', 'Rhymes', 'Easy to learn']]],
+      how: ['Let {o} pick.', 'play-page-pat', 'Hold up two books.', 'See which one {s} {reach|reaches} for. That’s the one.'],
+      r: ['Then follow {p} lead.', '{S} may have {p} own plans for this book.', [['hand', 'Patting it?', 'Say what it is'], ['turn', 'Flipping?', 'Go with {o}'], ['eye', 'Distracted?', 'Point together']]],
+      gtk: ['One page is all {s} {want|wants}?', 'Then stay on it. A few minutes is plenty.'] },
     12: { h: 'This one? Again?', p: 'Yes, again. Hearing the same words over and over helps {o} learn them.', img: ['play-open-close', '50% 40%', 'A mom and baby opening a board book'],
-      w: ['Pick ones you won’t mind repeating.', 'Short books about things {s} {know|knows} are great right now.', [['toy-flap', 'Lift the flap', '{P} turn now'], ['book-stories', 'Short stories', 'They repeat'], ['book-words', 'Point and name', 'Cup. Dog. Ball.']]],
+      w: ['Pick ones you won’t mind repeating.', 'Short books about things {s} {know|knows} are great right now.', [['toy-flap', 'Lift the flap', '{P} turn now'], ['book-stories', 'Stories', 'Nice and short'], ['book-words', 'First words', 'Cup. Dog. Ball.']]],
       how: ['Let {o} be in charge.', 'play-action-book', '{S} {pick|picks}. {S} {turn|turns}.', 'Talk about whatever page {s} {land|lands} on.'],
+      r: ['And one before bed?', 'Same time each night, and {s’ll} know what comes next.', [['bookx', 'A book', 'A few minutes'], ['heart', 'A cuddle', 'Lights low'], ['moon', 'Then bed', 'Still awake']]],
       gtk: ['Know it by heart?', 'Leave off the last word. {S} may fill it in with a sound.'] }
   };
+  const roundX = l => `<div class="symptoms">${l.map(([k, b, t], i) => `<div><span class="qicon c${i}">${k === 'moon' ? S().ic('<path d="M19.5 14.500A8 8 0 1 1 10 4.500a6.5 6.5 0 0 0 9.5 10Z"/>') : icon(k === 'bookx' ? 'book' : k)}</span><strong>${F(b)}</strong><small>${F(t)}</small></div>`).join('')}</div>`;
   const books = ref => { const b = BOOKS[ref];
     return S().page('books', S().hero('Books · ' + AGE[ref], b.h, b.p, S().big(b.img[0], b.img[2], b.img[1]))
-      + S().sec(b.w[0], b.w[1], S().tiles(b.w[2])) + S().media(b.how[0], '', b.how[1], b.how[2], b.how[3]) + good(BOOK, b.gtk[0], b.gtk[1])); };
+      + S().sec(b.w[0], b.w[1], S().tiles(b.w[2])) + S().media(b.how[0], '', b.how[1], b.how[2], b.how[3]) + S().sec(b.r[0], b.r[1], roundX(b.r[2])) + good(BOOK, b.gtk[0], b.gtk[1])); };
+
+  /* ---------- Baby signs ----------
+     Teaching from 6–7 months, signing back a couple of months later, talking while signing: HealthyChildren.org
+     ("These Hands Were Made for Talking"). The arm photos match the main page's (Yarden, Dec 22). Data: js/dec1.js. */
+  const SG = () => window.DEV_SIGNS, signPic = k => `${D}gen/photo-sign-${k}.png`;
+  const signTile = (k, set) => { const s = SG().SIGNS[k], start = set === 'start';
+    return `<button class="t dz-sign2${start ? '' : ' dz-sign'}"${!start && SG().START.includes(k) ? ' data-start="1" hidden' : ''} data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}:'+(${start ? "'start'" : "(this.closest('.dz-signs')||{dataset:{}}).dataset.g||'all'"}))"><img src="${signPic(k)}" alt="" loading="lazy"><b>${F(s.w)}</b></button>`; };
+  const signs = () => { const early = typeof earlyBday === 'function' && earlyBday();
+    return S().page('signs', S().hero('Baby signs', 'Give little hands a way to talk', 'Simple signs let {o} tell you what {s} {want|wants}, before the words come.', S().big('play-signs', 'A dad signing “more” to a baby in a high chair', '50% 30%'))
+      + S().sec('Start with three.', 'They’re the ones {s’ll} want most. Tap one to watch it.', `<div class="tiles three signs dvl-picks">${SG().START.map(k => signTile(k, 'start')).join('')}</div>`)
+      + S().sec('So how do you teach it?', 'Do it when it’s happening, not as a lesson.', S().round([['chat', 'Say it, too', '“More?”'], ['cup', 'Every time', 'At each meal'], ['arms', 'Everyone', 'Same sign']]))
+      + good(K().A.clock(), 'When will {s} sign back?', early ? 'Start at 6 or 7 months, and give it a couple of months. Born early? Often a little later.' : 'Start at 6 or 7 months, and you may see one by 8 or 9.')
+      + S().media('Wait, was that a sign?', '', 'tile-12-social', 'It won’t look like yours.', 'If a messy clap gets {o} more banana, it’s working.')
+      + S().say('But will {s} still learn to talk?', 'Yes. Signing won’t slow it down, as long as you keep saying the words.')
+      + `<section class="card dz-signs" data-g="all"><h2>${F('Ready for a few more?')}</h2><p>${F('Pick what {s} {love|loves} or {ask|asks} for all day.')}</p><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
+      + `<div class="dz-chips" role="group" aria-label="${F('Sign groups')}">${SG().GROUPS.map(([g, l]) => `<button data-g="${g}" aria-pressed="${g === 'all'}" onclick="dzSignFilter(this,'${g}')">${F(l)}</button>`).join('')}</div>`
+      + `<div class="tiles three signs dvl-picks">${Object.keys(SG().SIGNS).map(k => signTile(k)).join('')}</div><p class="dz-none" hidden>${F('No sign with that name yet.')}</p></section>`); };
+  const signCard = k => { const s = SG().SIGNS[k];
+    return `<article class="dvc-card" aria-label="${F(s.w)}">${S().hero('Baby signs', s.w, s.means, hubEmbed(s.yt, 'The sign for ' + s.w.toLowerCase(), 'Sign ’n Grow'))}`
+      + `<section class="card"><h2>${F('Now you try.')}</h2><div class="media"><img src="${signPic(k)}" alt=""><div><span>${F(s.how)}</span></div></div></section>`
+      + `<section class="card"><h2>${F('When do you use it?')}</h2><div class="rows dvl-when">${s.today.map(([, t, sub]) => `<div class="r still"><span class="t"><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div></section></article>`; };
+  const deck = (kind, word, list, i, all, card) => { const W = word[0].toUpperCase() + word.slice(1);
+    setTimeout(() => { const t = document.querySelector('#main .dvc-track'); if (t) { t.scrollLeft = i * t.children[0].offsetWidth; dvcSync(t); } }, 0);
+    return S().page(kind, `<div class="dvc" data-i="-1"><div class="dvc-top"><p class="dvc-count">${F(W)} <b>${i + 1}</b> ${F('of')} ${list.length}</p><button class="dvc-all" onclick="(typeof historyStack!=='undefined'&&historyStack[historyStack.length-1]==='${all}')?back():openPage('${all}')">${F(`All ${word}s`)} <span aria-hidden="true">×</span></button></div>`
+      + `<div class="dvc-track" onscroll="dvcSync(this)">${list.map(card).join('')}</div>`
+      + `<div class="dvc-nav"><button class="dvc-prev" onclick="dvcGo(this,-1)" aria-label="${F(`Previous ${word}`)}"><span aria-hidden="true">‹</span> ${F('Previous')}</button><span class="dvc-dots" aria-hidden="true">${list.map((_, k) => `<i${k === i ? ' class="is-on"' : ''}></i>`).join('')}</span><button class="dvc-next" onclick="dvcGo(this,1)">${F(`Next ${word}`)} <span aria-hidden="true">›</span></button></div></div>`); };
+  const sign = (k, set) => { const l = SG().signSet(set).slice(); if (!l.includes(k)) l.unshift(k); return deck('sign', 'sign', l, l.indexOf(k), 'chg:Development:d:signs', signCard); };
 
   /* ---------- All milestones ----------
      The one full checklist. Ahead's own photo where one shows the skill; the CDC photo or video still opens on tap. */
@@ -236,8 +320,10 @@
   const base = window.changesRoute;
   window.changesRoute = function (p) {
     const [, cat, screen, a, b, c] = String(p).split(':');
-    if ((cat === 'Development' || cat === 'Daily rhythm') && screen === 'd' && window.DVST && window.DEV_PLAY && !window.__dvxOld && ['more', 'idea', 'toys', 'toy', 'books', 'all'].includes(a)) {
+    if ((cat === 'Development' || cat === 'Daily rhythm') && screen === 'd' && window.DVST && window.DEV_PLAY && !window.__dvxOld && ['more', 'idea', 'toys', 'toy', 'books', 'all', 'signs', 'sign'].includes(a)) {
       const ref = PLAY[b] ? Number(b) : devRef(b === undefined || b === '' ? developmentMonth(actualMonth()) : Number(b));
+      if (a === 'signs' && window.DEV_SIGNS) return signs();
+      if (a === 'sign' && window.DEV_SIGNS && DEV_SIGNS.SIGNS[b]) return sign(b, c);
       if (a === 'more') return more(ref);
       if (a === 'idea') { const h = idea(ref, c); if (h) return h; }
       if (a === 'toys') return toys(ref);
@@ -247,5 +333,6 @@
     }
     return base.apply(this, arguments);
   };
-  window.DEV_LIB = { PLAY, IDEA, TOYS, TOY, BOOKS };
+  Object.values(TOYS).forEach(v => { v.all = v.g.flatMap(g => g[2]).concat(v.m[1]); });
+  window.DEV_LIB = { PLAY, IDEA, TOYS, TOY, BOOKS, LINE };
 })();

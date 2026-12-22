@@ -384,3 +384,21 @@
 #main .dvst .dvc .dvc-all span{margin-left:6px}
 #main .dvst .dvc{overflow:hidden}
 #main .dvst .dvc .dvc-card{padding:0;min-width:0}
+
+#main .dvx .dvl-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#main .dvx .dvl-pair button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;background:#f8f5ef;border-radius:16px;padding:18px 8px 16px;text-align:center;font-size:16px;line-height:1.25;color:#191c20}
+#main .dvx .dvl-pair i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#ebe6f8}
+#main .dvx .dvl-pair i.c1{background:#fbeae0}
+#main .dvx .dvl-pair i svg{width:28px;height:28px}
+#main .dvx .dvl-pair b{font-weight:750}
+#main .dvst .dz-signs .dz-sign{all:revert;cursor:pointer;display:block;font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;overflow:visible;text-align:center}
+#main .dvst .dz-signs .dz-sign[hidden]{display:none}
+#main .dvst .dz-signs .dz-sign b{padding:0;font-size:16px}
+#main .dvst .dz-signs .tiles{margin-top:4px}
+#main .dvst .dz-find{margin-top:12px;background:#fff}
+#main .dvst .dz-chips{margin:0 -2px 12px;padding:0 2px}
+#main .dvst .dz-chips button{background:#f3effb;color:#4b4552;padding:9px 14px;border-radius:999px}
+#main .dvst .dz-chips button[aria-pressed="true"]{background:#584684;color:#fff}
+#main .dvst .dvc .hub-embed{margin:4px 0 0}
+#main .dvst .dz-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px}
+#main .dvst .dz-chips button{flex:none;min-height:40px;padding:0 15px;font-size:15px;display:inline-flex;align-items:center}

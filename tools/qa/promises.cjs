@@ -267,6 +267,10 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
       check(l.length >= n, `${k} at ${age} months shows all of them (${l.length})`);
       for (const r of l) { const h = open(a, r); check(!/\{[^}]*\}|undefined|<h1><\/h1>/.test(h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '')) && h.includes(`data-dev-story="${kid}"`), `${r} opens its own finished page`); }
     }
+    check(/Montessori/.test(text(open(a, `chg:Development:d:toys:${ref}`))), `Toys at ${age} months has its Montessori section`);
+    if (ref >= 9) { const h = open(a, 'chg:Development:d:signs'), pics = [...h.matchAll(/<img src="([^"]*sign-[^"]*)"/g)].map(m => m[1]);
+      check(pics.length >= 18 && pics.every(x => /gen\/photo-sign-/.test(x) && require('node:fs').existsSync(require('node:path').join(__dirname, '../..', x))), 'Baby signs: every sign shows its arm photo, like the main page');
+      check(/data-dev-story="sign"/.test(open(a, 'chg:Development:d:sign:sleep:day')), 'A sign opens its own page'); }
     for (const k of ['books', 'all', 'toys', 'more']) check(!/\{[^}]*\}|undefined/.test(text(open(a, `chg:Development:d:${k}:${ref}`))), `${k} at ${age} months has no unfilled words`);
     const seenIt = (open(a, `chg:Development:d:all:${ref}`).match(/onclick="hubSeen\(/g) || []).length;
     check(seenIt === { 2: 11, 4: 13, 6: 12, 9: 13, 12: 10 }[ref], `All milestones by ${ref} months keeps every "Seen it" (${seenIt})`);

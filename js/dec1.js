@@ -76,6 +76,7 @@
   const signSet = set => { const keys = Object.keys(SIGNS); if (set === 'start') return START.slice();
     if (set && set !== 'all') { const g = keys.filter(k => SIGNS[k].g === set); if (g.length) return g; }
     return START.concat(keys.filter(k => !START.includes(k))); };
+  window.DEV_SIGNS = { SIGNS, GROUPS, START, signSet }; // Dec 22: drawn by js/dev-library.js now
   function signPage(k, set) {
     if (!SIGNS[k]) return null;
     const list = signSet(set); if (!list.includes(k)) list.unshift(k);
