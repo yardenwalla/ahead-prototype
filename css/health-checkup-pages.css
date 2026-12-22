@@ -29,19 +29,7 @@
 #main .hsk .hck2 .qicon svg{width:34px;height:30px;stroke-width:4;transform:none}
 #main .hsk .hck2 b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
 #main .hsk .hck2 small{display:block;font-size:14px;line-height:1.38;color:#55605a;margin-top:3px}
-/* What each vaccine protects, on the baby */
-#main .hsk .hckbody{position:relative;margin:0}
-#main .hsk .hckbody img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
-#main .hsk .hckbody i,#main .hsk .hckjobs li>i{width:26px;height:26px;border-radius:50%;background:#205b42;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center;font-style:normal;flex:none}
-#main .hsk .hckbody i{position:absolute;margin:-13px;box-shadow:0 0 0 2.5px #fff,0 2px 6px #0004}
-#main .hsk .hckjobs{padding:12px 14px 2px;background:#fff;border-radius:14px}
-#main .hsk .hckjobs>p{font-size:14px!important;font-weight:700;color:#205b42!important}
-#main .hsk .hckjobs ol{list-style:none;margin:0;padding:0}
-#main .hsk .hckjobs li{display:flex;gap:12px;align-items:center;padding:11px 0}
-#main .hsk .hckjobs li+li{border-top:1px solid var(--rule)}
-#main .hsk .hckjobs b{font-size:16px;font-weight:750;color:#191c20;display:block;line-height:1.25}
-#main .hsk .hckjobs em{display:block;font-style:normal;font-size:14px;font-weight:650;color:#205b42;margin-top:1px}
-#main .hsk .hckjobs small{display:block;font-size:14px;line-height:1.35;color:#55605a;margin-top:1px}
+#main .hsk .hckfor{gap:18px 14px}
 /* How long it lasts: one square a day */
 #main .hsk .hckbars>div+div{margin-top:12px}
 #main .hsk .hckbars p{display:flex;justify-content:space-between;font-size:14px!important;margin:0 0 5px!important}
@@ -85,3 +73,4 @@
 #main .hsk .hcalls .hckurg a.link{margin-top:12px}
 #main .hsk button.link,#main .hsk a.link{box-sizing:border-box;min-height:44px;padding:11px 0 6px;margin-bottom:-6px}
 #main .hsk .feature button.link{padding-top:6px;margin-top:4px}
+#main .hsk #hck-talk a.link{margin-top:12px!important}
