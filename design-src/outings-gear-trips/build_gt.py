@@ -78,6 +78,9 @@ def ptiles(items, three=False):
     return f'<div class="ptiles{" three" if three else ""}">' + ''.join(
         f'<{"button" if on else "div"} class="pt"{f" onclick=\"{on}\"" if on else ""}><img src="assets/outings/{im}" alt="" style="object-position:{pos}"><b>{t}</b><small>{s}</small></{"button" if on else "div"}>'
         for im, pos, t, s, on in items) + '</div>'
+def calls(items):
+    # the app's normal-vs-call boxes: two side by side, the right one more urgent
+    return '<div class="kits gt-calls">' + ''.join(f'<div><span class="ic">{ART[a]}</span><b>{t}</b><small>{d}</small></div>' for a, t, d in items) + '</div>'
 def igrid(items):
     T = ['#fde3d3', '#e9ecf6', '#f6ebe4']
     return '<div class="gt-ig">' + ''.join(f'<div><span class="ic" style="background:{T[i % 3]}">{ART[a]}</span><b>{t}</b><small>{s}</small></div>' for i, (a, t, s) in enumerate(items)) + '</div>'
@@ -183,13 +186,11 @@ P['fx-book'] = (tabs(FK, FL, 0)
  + vhero('BOOK THE FLIGHT', 'Does he need his own seat?', 'Laps are allowed, but in strong turbulence arms can’t hold on. A car seat can.',
          pair([('ok', 'SAFEST CHOICE', 'seat-own.jpg', 'His own seat', 'In a plane-approved car seat'),
                ('mid', 'ANOTHER OPTION', 'seat-lap.jpg', 'On your lap', 'Often free under 2, less safe')]))
- + card('Flying with him on your lap?', 'Either way, add him to the booking.', rows([('idcard', 'Bring proof of his age', 'His birth certificate or passport.'),
-                                                  ('crib', 'Ask about a bassinet', 'Some planes have one. Ask its weight limit and when it’s allowed.')]))
+ + card('Flying with him on your lap?', 'Either way, add him to the booking.', kits([('idcard', 'Proof of age', 'His birth certificate or passport.'),
+                                                  ('crib', 'A bassinet?', 'Some planes have one. Ask its weight limit.')]))
  + ag((0, 2, gk('Flying in the first weeks?', 'Ideally wait until 2 to 3 months. Flying sooner? Ask his pediatrician first.', 'steth')))
  + card('Can his car seat come too?', 'Look for this line on its sticker, usually on the side or back.', label('This restraint is certified for use in motor vehicles and aircraft.') + link('Car seats on planes', FAA))
- + card('Pack for a delay, not just the flight.', '', rows([('kit', 'In your carry-on', 'Feeds, diapers and spare clothes for him.'),
-                                                           ('therm', 'A thermometer and fever medicine', 'One his pediatrician okayed, plus its syringe.'),
-                                                           ('shirt', 'A spare top for you', 'If his clothes need changing, yours might too.')])
+ + card('Pack for a delay, not just the flight.', '', igrid([('kit', 'Extra feeds', 'Diapers and clothes'), ('therm', 'Thermometer', 'And fever medicine'), ('shirt', 'A top for you', 'Spit-up happens')])
         + link('Full trip packing list', "oaTripOpenFor('fly')"))
  + nxt('Getting through the airport', 'fx-airport') + EXPLORE)
 SEC = F(n='Pumped milk and ice packs can go over the liquid limit. Just tell security.', p='His milk and ice packs can go over the liquid limit. Just tell security.', f='His formula, water and ice packs can go over the liquid limit. Just tell security.')
@@ -204,8 +205,8 @@ P['fx-airport'] = (tabs(FK, FL, 1)
  + nxt('You’re on board', 'fx-board') + EXPLORE)
 P['fx-board'] = (tabs(FK, FL, 2)
  + vhero('ON BOARD', 'Those little ears might need a hand.', 'Swallowing helps his ears pop. Offer a feed or pacifier going up and down.', curve())
- + card('During takeoff and landing.', '', rows([('moon', 'Already asleep?', 'No need to wake him. Sleeping babies swallow, too.'),
-                                                ('plane', 'In the carrier?', 'Take him out while the plane moves on the ground, takes off and lands.')]))
+ + card('During takeoff and landing.', '', kits([('moon', 'Already asleep?', 'Let him sleep. Sleeping babies swallow, too.'),
+                                                ('plane', 'In the carrier?', 'Take him out for takeoff and landing.')]))
  + card('And the rest of the flight?', '', rows([('moon', 'He’s fallen asleep', 'In his own seat, keep him buckled in his car seat. On your lap, keep holding him.'),
                                                ('diaper', 'He needs a fresh diaper', 'Ask which bathroom has a changing table.')]))
  + gk('He’s allowed to be on that plane, too.', 'If he cries, comfort him however works. Most people get it.', 'heart')
@@ -251,7 +252,7 @@ P['ax-there'] = (tabs(AK, AL, 2)
          igrid([('drop', 'Safe water', 'Bottled or boiled'), ('ice', 'No ice', 'It’s made from tap water'), ('fruit', 'Hot food', 'Or fruit you peel')])
          + para(agc((0, 6, 'These are for your meals for now.'), (6, 99, 'For him too, in textures he can manage.'))))
  + card('And if he gets a tummy bug?', agc((0, 6, 'Keep offering his usual milk, since babies dry out fast. A doctor may suggest a rehydration drink.'), (6, 99, 'Keep offering his milk, and familiar foods if he wants them. A doctor may suggest a rehydration drink.')), '', 'bottle')
- + card('When to call a doctor.', '', rows([('phone', 'Call soon', 'Fewer wet diapers, a dry mouth, or diarrhea or vomiting that won’t stop.'),
+ + card('When to call a doctor.', '', calls([('phone', 'Call soon', 'Fewer wet diapers, a dry mouth, or diarrhea or vomiting that won’t stop.'),
                                           ('therm', 'Get care now', ag((0, 3, '100.4°F or higher, blood in his poop, or a fever after a malaria-risk area.'), (3, 99, 'Blood in his poop, or any fever after a malaria-risk area.')))])
         + link('Advice for where you’re going', WEB('https://wwwnc.cdc.gov/travel/')))
  + act('Get help right away.', 'Hard to wake, struggling to breathe, blue or gray lips, or very few wet diapers? Call the local emergency number.')
