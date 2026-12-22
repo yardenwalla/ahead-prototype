@@ -242,7 +242,7 @@
       + `<div class="dv-signs">${sg[2].map(([k, n, how]) => `<figure><img src="${D}gen/photo-sign-${k}.png" alt="${F('A hand making the sign for ' + n.toLowerCase())}"><b>${F(n)}</b><span>${F(how)}</span></figure>`).join('')}</div>`
       + `<p class="dv-signtip">${T(sg[3])}</p><button class="dv-reset dv-lk" onclick="${go('chg:Development:d:signs')}"><span>${F(sg[4])}</span>${chev}</button></section>` : '';
 
-    const toysGo = `openPage('chg:Development:d:more:${ref}');setTimeout(function(){var t=document.querySelector('#main .dev-toys');if(t)t.scrollIntoView({block:'start'})},80)`;
+    const toysGo = `openPage('chg:Development:d:toys:${ref}')`;
     const ways = `<h2 class="x-s5">${T('{S’s} awake. Now what?')}</h2><div class="dv-tiles">`
       + [['play', 'Play ideas', '#ece6fb', go('chg:Development:d:more:' + ref)], ['toy', 'Toys', '#e3eef8', toysGo], ['book', 'Books', '#f8ece0', go('chg:Development:d:books:' + ref)]]
         .map(([k, t, bg, on]) => `<button onclick="${on}"><span style="background:${bg}">${svg(k)}</span><b>${F(t)}</b></button>`).join('') + '</div>';

@@ -357,3 +357,30 @@
 #main .dvst .dvst-credit{font-size:13px;color:#6b6378}
 #main .dvst .card .after{margin-top:10px}
 #main .dvx .rows .ic.c3{background:#e4f1ea}
+
+/* Dec 22: Play ideas, Toys, Books, All milestones (js/dev-library.js) */
+#main .dvx .dvl-picks{row-gap:16px;align-items:start}
+#main .dvx .dvl-picks button.t{display:block;text-align:left}
+#main .dvx .dvl-picks button.t img{aspect-ratio:1/1;object-position:50% 50%}
+#main .dvx .dvl-picks:not(.three) button.t img{aspect-ratio:4/3;object-position:50% 40%}
+#main .dvx .dvl-lone{width:100%}
+#main .dvx .dvl-lone div{flex:1}
+#main .dvx .dvl-lone .chev{flex:none;margin:0;font-size:22px;color:#584684}
+#main .dvx .dvl-steps{list-style:none;margin:12px 0 0;padding:0}
+#main .dvx .dvl-steps li{display:flex;align-items:center;gap:14px;padding:12px 0;font-size:16px;line-height:1.4;color:#33373f}
+#main .dvx .dvl-steps li+li{border-top:1px solid #eceae4}
+#main .dvx .dvl-steps li:last-child{padding-bottom:2px}
+#main .dvx .dvl-steps i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:750 16px/1 inherit;font-style:normal;font-weight:750;color:#584684;background:#ebe6f8}
+#main .dvx .dvl-steps i.c1{background:#fbeae0}
+#main .dvx .dvl-steps i.c2{background:#e3e9f8}
+#main .dvx .dvl-square{aspect-ratio:4/3}
+#main .dvx .dvl-ms .dev-skill{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#main .dvx .dvl-ms .dev-skill .t{flex:1;min-width:0}
+#main .dvx .dvl-ms .dv2-thumb{flex:none;width:60px;height:60px;border-radius:14px;overflow:hidden;position:relative;background:#ebe6f8;padding:0;margin:0}
+#main .dvx .dvl-ms .dv2-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dvx .dvl-ms .dev-media{flex:0 0 100%}
+#main .dvst .dvc .dvc-card>.card:last-child{margin-bottom:0}
+#main .dvx .dvl-toy{aspect-ratio:1/1}
+#main .dvst .dvc .dvc-all span{margin-left:6px}
+#main .dvst .dvc{overflow:hidden}
+#main .dvst .dvc .dvc-card{padding:0;min-width:0}

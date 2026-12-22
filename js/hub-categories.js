@@ -120,7 +120,7 @@
     const ideaImg = A ? (PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`) : '';
     // Dec 1, night (Yarden): today's idea stays one big card (it's content); the ways in to more (play ideas, toys,
     // books, signs) are one set of equal small tiles, like the inspiration's, in the design guide's icon squares.
-    const toysGo = `openPage('chg:Development:d:more:${ref}');setTimeout(function(){var t=document.querySelector('#main .dev-toys');if(t)t.scrollIntoView({block:'start'})},80)`;
+    const toysGo = `openPage('chg:Development:d:toys:${ref}')`;
     const ways = [['toy', 'Toys', 'What fits now', toysGo], ['book', 'Books', 'What to read', `openPage('chg:Development:d:books:${ref}')`]]
       .concat(ref >= 6 ? [['signs', 'Baby signs', 'First signs', `openPage('chg:Development:d:signs')`]] : []);
     const WTINT = ['#e6f5ec', '#e7effc', '#fff3dc', '#fdeee6'];

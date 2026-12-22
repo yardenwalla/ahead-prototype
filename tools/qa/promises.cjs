@@ -222,10 +222,11 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 // 18. Dec 21 (Development): Play ideas and Toys opened the NEXT stage's ideas (a 6-month-old got cruising toys), and
 //     "How sitting develops" opened a page about four other things. A link on a stage page opens that stage, and that topic.
 {
+  const LABEL = { 2: 'NEWBORN', 4: '2–3 MONTHS', 6: '4–5 MONTHS', 9: '6–8 MONTHS', 12: '9–11 MONTHS' };
   for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
     const a = family(age), main = open(a, 'topic:Development');
     const more = (main.match(/chg:Development:d:more:\d+/) || [])[0];
-    check(more && text(open(a, more)).toLowerCase().includes(`by ${ref} months`), `Play ideas at ${age} months are the ones for by ${ref} months`);
+    check(more && text(open(a, more)).includes(`PLAY IDEAS · ${LABEL[ref]}`), `Play ideas at ${age} months are the ones for ${LABEL[ref]}`);
     for (const [, r, label] of main.matchAll(/openPage\('(chg:Development:d:(?:sitting|moving)[^']*)'\)"><span class="fit">([^<]+)</g))
       check(open(a, r).toLowerCase().includes(label.toLowerCase()), `“${label}” opens a page about that (${age} months)`);
   }
@@ -252,6 +253,23 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     if (ref !== 2) check(new Set(names).size === names.length, `Development at ${age} months: every row opens its own story (${names.join(', ')})`);
     for (const r of rows) check(!/\{[^}]*\}|undefined/.test(text(open(a, r))), `${r} has no unfilled words`);
     for (const d of ['Social', 'Talking', 'Thinking', 'Movement']) check(/data-dev-story=/.test(open(a, `development-domain:${ref}:${d}`)), `The old ${d} page by ${ref} months opens a story`);
+  }
+}
+
+// 20. Dec 22 (Development libraries): Toys opened Play ideas and scrolled down. Each of the three tiles opens its own page,
+//     every idea and toy is in view and opens itself, every milestone is on the list, and nothing shows an unfilled word.
+{
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age), main = open(a, 'topic:Development');
+    for (const k of ['more', 'toys', 'books']) check(main.includes(`chg:Development:d:${k}:${ref}'`), `Development at ${age} months links to its own ${k} page`);
+    for (const [k, kid, n] of [['more', 'idea', 10], ['toys', 'toy', 6]]) {
+      const pg = open(a, `chg:Development:d:${k}:${ref}`), l = [...new Set([...pg.matchAll(new RegExp(`chg:Development:d:${kid}:${ref}:[a-z-]+`, 'g'))].map(m => m[0]))];
+      check(l.length >= n, `${k} at ${age} months shows all of them (${l.length})`);
+      for (const r of l) { const h = open(a, r); check(!/\{[^}]*\}|undefined|<h1><\/h1>/.test(h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '')) && h.includes(`data-dev-story="${kid}"`), `${r} opens its own finished page`); }
+    }
+    for (const k of ['books', 'all', 'toys', 'more']) check(!/\{[^}]*\}|undefined/.test(text(open(a, `chg:Development:d:${k}:${ref}`))), `${k} at ${age} months has no unfilled words`);
+    const seenIt = (open(a, `chg:Development:d:all:${ref}`).match(/onclick="hubSeen\(/g) || []).length;
+    check(seenIt === { 2: 11, 4: 13, 6: 12, 9: 13, 12: 10 }[ref], `All milestones by ${ref} months keeps every "Seen it" (${seenIt})`);
   }
 }
 

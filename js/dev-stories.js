@@ -272,4 +272,5 @@
     }
     return base.apply(this, arguments);
   };
+  window.DVST = { page, hero, sec, say, media, tiles, rows, big, heads, after, PIN }; // shared with js/dev-library.js (Dec 22)
 })();
