@@ -318,6 +318,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
     const h = open(family(age), `chg:Development:d:all:${ref}`), pics = [...h.matchAll(/dv2-thumb[^>]*>\s*<img src="([^"?]+)/g)].map(m => m[1]), n = { 2: 11, 4: 13, 6: 12, 9: 13, 12: 10 }[ref];
     check(pics.length === n && pics.every(x => fs.existsSync(path.join(root, x))), `All milestones by ${ref} months: ${pics.length} of ${n} have our own photo`);
+    check(!/dv2Open|Tap a picture/.test(h), `All milestones by ${ref} months: photos are just photos`);
     check(!/dv2-play|ytimg|youtube|cdc\.gov/i.test(h), `All milestones by ${ref} months has no videos`);
   }
 }
