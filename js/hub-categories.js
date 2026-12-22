@@ -630,7 +630,7 @@
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {
     const [, cat, screen, a, b] = p.split(':');
-    if (cat === 'Development' && screen === 'd' && a === 'signs') return detailFrame('Development', 'Development & play', 'Try a few baby signs', 'A few simple signs let Maya tell you what {s} {want|wants} before {s} can say it. Tap one to watch it.',
+    if (cat === 'Development' && screen === 'd' && a === 'signs') return detailFrame('Development', 'Development & play', 'Try a few baby signs', 'A few simple signs let Maya tell you what {s} {want|wants} before {s} can say it. Tap one to see how.',
       // "When" is a question, so it's an answer card first; the tips aren't an order, so they're tiles.
       H().qa([['When will {s} sign back?', 'Around 8–12 months', earlyBday() ? 'Babies born early often sign back a bit later. Signing won’t slow down {p} talking.' : 'Signing won’t slow down {p} talking.']])
       + (window.hubSigns ? hubSigns() : '')

@@ -11,38 +11,38 @@
   const ic = (name, cat, i = 0) => `<span class="dz-ic" style="background:${TINTS[i % TINTS.length]}" aria-hidden="true">${hubArt(name, cat)}</span>`;
 
   /* ---------------- Baby signs ---------------- */
-  // ASL signs, each with an everyday picture of the word and a real person signing it (Sign 'n Grow, an ASL interpreter's
+  // ASL signs. Photos are Ahead's own (POSE in js/dev-library.js). How-to lines were first checked against Sign 'n Grow (an ASL interpreter's
   // baby-sign channel). Signing back usually comes around 8-12 months; starting earlier is fine (AAP/HealthyChildren).
   const SIGNS = {
-    milk: { w: 'Milk', g: 'meal', img: 'sign-milk', means: 'When {s} {want|wants} a feed.', how: 'Open and close one hand, like a gentle squeeze.', yt: 'U8Tw05j7X1M',
+    milk: { w: 'Milk', g: 'meal', img: 'sign-milk', means: 'When {s} {want|wants} a feed.', how: 'Open and close one hand, like a gentle squeeze.',
       today: [['sign-milk', 'Before a feed', 'Sign and say “milk” as you get ready.'], ['toy-books', 'In a book', 'Point to milk in a picture, then sign it.']] },
-    more: { w: 'More', g: 'meal', img: 'sign-more', means: 'When {s} {want|wants} another bite or another turn.', how: 'Tap the fingertips of both hands together.', yt: '34CBy8zipZQ',
+    more: { w: 'More', g: 'meal', img: 'sign-more', means: 'When {s} {want|wants} another bite or another turn.', how: 'Tap the fingertips of both hands together.',
       today: [['sign-more', 'At meals', 'Ask “More?” before offering another bite.'], ['play-knock-stack', 'At playtime', 'Pause a favorite game, then sign and say “More?”']] },
-    done: { w: 'All done', g: 'meal', img: 'sign-done', means: 'When {s’s} finished, with food or anything else.', how: 'Hold your hands up, palms in, and twist them out, back and forth.', yt: 'YEFNwQZo7Wg',
+    done: { w: 'All done', g: 'meal', img: 'sign-done', means: 'When {s’s} finished, with food or anything else.', how: 'Hold your hands up, palms in, and twist them out, back and forth.',
       today: [['sign-done', 'End of a meal', 'Sign “all done” as you wipe {p} hands.'], ['sign-bath', 'End of the bath', 'Sign it as you lift {o} out.']] },
-    eat: { w: 'Eat', g: 'meal', img: 'sign-eat', means: 'When {s’s} hungry for food.', how: 'Bring your fingertips to your lips, a few times.', yt: '04FuU1RxG3E',
+    eat: { w: 'Eat', g: 'meal', img: 'sign-eat', means: 'When {s’s} hungry for food.', how: 'Bring your fingertips to your lips, a few times.',
       today: [['sign-eat', 'Before meals', 'Sign “eat” as you sit {o} in the high chair.'], ['sign-more', 'At your meals', 'Sign it when you sit down to eat, too.']] },
-    water: { w: 'Water', g: 'meal', img: 'sign-water', means: 'When {s} {want|wants} a sip.', how: 'Make a “W” with three fingers and tap your chin.', yt: 'lJIEmUvzG2M', from: 6,
+    water: { w: 'Water', g: 'meal', img: 'sign-water', means: 'When {s} {want|wants} a sip.', how: 'Make a “W” with three fingers and tap your chin.', from: 6,
       today: [['sign-water', 'With meals', 'Sign it as you offer sips from an open cup.'], ['sign-bath', 'In the bath', 'Sign it as you pour water over {p} toes.']] },
-    sleep: { w: 'Sleep', g: 'day', img: 'sign-sleep', means: 'When it’s time for a nap or bed.', how: 'Draw an open hand down over your face, closing it at your chin.', yt: 'vjmcZ-m1R04',
+    sleep: { w: 'Sleep', g: 'day', img: 'sign-sleep', means: 'When it’s time for a nap or bed.', how: 'Draw an open hand down over your face, closing it at your chin.',
       today: [['sign-sleep', 'Naps and bedtime', 'Sign it as you start your bedtime steps.'], ['books-hero', 'In a story', 'Sign it when someone in a book goes to sleep.']] },
-    bath: { w: 'Bath', g: 'day', img: 'sign-bath', means: 'When it’s bath time.', how: 'Rub both fists up and down on your chest, like scrubbing.', yt: 'ucST0tij5VU',
+    bath: { w: 'Bath', g: 'day', img: 'sign-bath', means: 'When it’s bath time.', how: 'Rub both fists up and down on your chest, like scrubbing.',
       today: [['sign-bath', 'Before the bath', 'Sign it as you run the water.'], ['sign-done', 'After the bath', 'Sign “all done” as you wrap {o} up.']] },
-    diaper: { w: 'Diaper', g: 'day', img: 'sign-diaper', means: 'When it’s time for a change.', how: 'At your hips, tap your first two fingers against your thumbs.', yt: 'qYSSRB0QR5s',
+    diaper: { w: 'Diaper', g: 'day', img: 'sign-diaper', means: 'When it’s time for a change.', how: 'At your hips, tap your first two fingers against your thumbs.',
       today: [['sign-diaper', 'Changing time', 'Sign it as you lay {o} down.'], ['sign-diaper', 'Checking', 'Sign “diaper?” when you check if {s’s} wet.']] },
-    help: { w: 'Help', g: 'day', img: 'sign-help', means: 'When {s’s} stuck and {need|needs} you.', how: 'Rest a thumbs-up fist on your flat palm, and lift both together.', yt: 'XM1nr6IkcBE',
+    help: { w: 'Help', g: 'day', img: 'sign-help', means: 'When {s’s} stuck and {need|needs} you.', how: 'Rest a thumbs-up fist on your flat palm, and lift both together.',
       today: [['sign-help', 'Tricky lids', 'Sign “help?” before you open it together.'], ['play-toy-reach', 'Out of reach', 'Sign it as you bring a toy a little closer.']] },
-    mom: { w: 'Mommy', g: 'people', img: 'sign-mom', means: 'For Mom, or to ask for her.', how: 'Open hand, and tap your thumb on your chin.', yt: 'n8Koe2GrmTU',
+    mom: { w: 'Mommy', g: 'people', img: 'sign-mom', means: 'For Mom, or to ask for her.', how: 'Open hand, and tap your thumb on your chin.',
       today: [['sign-mom', 'Hello again', 'Sign it when Mom walks in.'], ['books-hero', 'In photos', 'Point to Mom in a photo, then sign it.']] },
-    dad: { w: 'Daddy', g: 'people', img: 'sign-dad', means: 'For Dad, or to ask for him.', how: 'Open hand, and tap your thumb on your forehead.', yt: 'w0RFaCnsaxU',
+    dad: { w: 'Daddy', g: 'people', img: 'sign-dad', means: 'For Dad, or to ask for him.', how: 'Open hand, and tap your thumb on your forehead.',
       today: [['sign-dad', 'Hello again', 'Sign it when Dad walks in.'], ['books-hero', 'In photos', 'Point to Dad in a photo, then sign it.']] },
-    book: { w: 'Book', g: 'play', img: 'toy-books', means: 'When {s} {want|wants} a story.', how: 'Palms together, then open them like a book.', yt: 'C0GlHQrp9LA',
+    book: { w: 'Book', g: 'play', img: 'toy-books', means: 'When {s} {want|wants} a story.', how: 'Palms together, then open them like a book.',
       today: [['books-hero', 'Story time', 'Sign it before you open a book together.'], ['toy-books', 'Picking one', 'Hold up two books, and sign as {s} {choose|chooses}.']] },
-    ball: { w: 'Ball', g: 'play', img: 'toy-ball', means: 'For a ball, or to play with one.', how: 'Curve both hands, and tap the fingertips together like holding a ball.', yt: 'hzDbSf_5J7Q',
+    ball: { w: 'Ball', g: 'play', img: 'toy-ball', means: 'For a ball, or to play with one.', how: 'Curve both hands, and tap the fingertips together like holding a ball.',
       today: [['play-roll-ball', 'Rolling', 'Sign it, then roll the ball to {o}.'], ['toy-ball', 'Tidying up', 'Sign it as you put the ball away.']] },
-    play: { w: 'Play', g: 'play', img: 'toy-cups', means: 'When {s} {want|wants} to play.', how: 'Make a “Y” with both hands (thumb and pinky out) and shake them gently.', yt: 'i97PA_UGApo',
+    play: { w: 'Play', g: 'play', img: 'toy-cups', means: 'When {s} {want|wants} to play.', how: 'Make a “Y” with both hands (thumb and pinky out) and shake them gently.',
       today: [['toy-cups', 'Before a game', 'Sign “play?” as you bring out a toy.'], ['play-knock-stack', 'Mid-game', 'Pause, sign it, and wait for {o} to ask for more.']] },
-    dog: { w: 'Dog', g: 'play', img: 'sign-dog', means: 'When {s} {spot|spots} a dog.', how: 'Pat your thigh, then snap your fingers.', yt: 'bPJ5odCM20g',
+    dog: { w: 'Dog', g: 'play', img: 'sign-dog', means: 'When {s} {spot|spots} a dog.', how: 'Pat your thigh, then snap your fingers.',
       today: [['sign-dog', 'Out and about', 'Sign it when a dog walks by.'], ['toy-flap', 'In a book', 'Sign it when you find a dog in a book.']] }
   };
   const GROUPS = [['all', 'All'], ['meal', 'Mealtime'], ['day', 'Every day'], ['people', 'People'], ['play', 'Play']];
@@ -57,7 +57,7 @@
   const START = ['milk', 'more', 'done'];
   const signTile = (k, inGrid) => { const s = SIGNS[k]; return `<button class="dz-sign"${inGrid && START.includes(k) ? ' data-start="1" hidden' : ''} data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}:'+(${inGrid ? "(this.closest('.dz-signs')||{dataset:{}}).dataset.g||'all'" : "'start'"}))"><span class="dz-sign-pic"><img src="${IMG(s.img)}" alt=""></span><b>${F(s.w)}</b></button>`; };
   function signsPage() {
-        const inner = `<section class="dz-start"><h2>${F('Start with three')}</h2><p>${F('Use them every day. Tap one to watch the sign.')}</p><div class="dz-start-row">${START.map(k => signTile(k)).join('')}</div></section>`
+        const inner = `<section class="dz-start"><h2>${F('Start with three')}</h2><p>${F('Use them every day. Tap one to see how.')}</p><div class="dz-start-row">${START.map(k => signTile(k)).join('')}</div></section>`
       + `<section class="dz-signs" data-g="all"><h2 class="hub-h2">${F('More signs')}</h2><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
       + `<div class="dz-chips" role="group" aria-label="${F('Sign groups')}">${GROUPS.map(([g, l]) => `<button data-g="${g}" aria-pressed="${g === 'all'}" onclick="dzSignFilter(this,'${g}')">${F(l)}</button>`).join('')}</div>`
       + `<div class="dz-grid">${Object.keys(SIGNS).map(k => signTile(k, true)).join('')}</div><p class="dz-none" hidden>${F('No sign with that name yet.')}</p></section>`
@@ -70,7 +70,6 @@
   // the parent tapped from (the three starters, a group like Mealtime, or all of them), like play ideas.
   const signCard = k => { const s = SIGNS[k];
     return `<article class="dvc-card" aria-label="${F(s.w)}"><div class="hub-detail-head dev-area-head ss-head" style="--area:${pal('Development').pale};--area-ink:${pal('Development').ink}"><span class="dev-area-head-art sf-head-art" aria-hidden="true">${hubArt('signs', 'Development')}</span><p class="hub-context">${F('Baby signs')}</p><h1>${F(s.w)}</h1><p class="hub-lead">${F(s.means)}</p></div>`
-      + hubEmbed(s.yt, 'The sign for ' + s.w.toLowerCase(), 'Sign ’n Grow')
       + H().list('', [H().row({ icon: 'hand', cat: 'Development', title: 'How to sign it', sub: s.how })])
       + `<h2 class="hub-h2">${F('Try it today')}</h2><div class="dz-today">${s.today.map(([img, t, sub]) => `<div class="dz-today-row"><span class="dz-today-pic"><img src="${IMG(img)}" alt=""></span><span><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div></article>`; };
   const signSet = set => { const keys = Object.keys(SIGNS); if (set === 'start') return START.slice();

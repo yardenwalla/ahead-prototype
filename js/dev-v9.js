@@ -239,7 +239,7 @@
 
     const sg = st.signs;
     const signs = sg ? `<section class="x-c5"><div class="x-hd5"><div><b>${T(sg[0])}</b><small>${T(sg[1])}</small></div></div>`
-      + `<div class="dv-signs">${sg[2].map(([k, n, how]) => `<figure><img src="${D}gen/photo-sign-${k}.png" alt="${F('A hand making the sign for ' + n.toLowerCase())}"><b>${F(n)}</b><span>${F(how)}</span></figure>`).join('')}</div>`
+      + `<div class="dv-signs">${sg[2].map(([k, n, how]) => `<figure><img src="${D}gen/sign-${k}.jpg" alt="${F('A hand making the sign for ' + n.toLowerCase())}"><b>${F(n)}</b><span>${F(how)}</span></figure>`).join('')}</div>`
       + `<p class="dv-signtip">${T(sg[3])}</p><button class="dv-reset dv-lk" onclick="${go('chg:Development:d:signs')}"><span>${F(sg[4])}</span>${chev}</button></section>` : '';
 
     const toysGo = `openPage('chg:Development:d:toys:${ref}')`;

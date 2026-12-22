@@ -269,7 +269,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     }
     check(/Montessori/.test(text(open(a, `chg:Development:d:toys:${ref}`))), `Toys at ${age} months has its Montessori section`);
     if (ref >= 9) { const h = open(a, 'chg:Development:d:signs'), pics = [...h.matchAll(/<img src="([^"]*sign-[^"]*)"/g)].map(m => m[1]);
-      check(pics.length >= 18 && pics.every(x => /gen\/photo-sign-/.test(x) && require('node:fs').existsSync(require('node:path').join(__dirname, '../..', x))), 'Baby signs: every sign shows its arm photo, like the main page');
+      check(pics.length >= 18 && pics.every(x => /gen\/sign-/.test(x) && require('node:fs').existsSync(require('node:path').join(__dirname, '../..', x))), 'Baby signs: every sign shows its arm photo, like the main page');
       check(/data-dev-story="sign"/.test(open(a, 'chg:Development:d:sign:sleep:day')), 'A sign opens its own page'); }
     for (const k of ['books', 'all', 'toys', 'toylist', 'more']) check(!/\{[^}]*\}|undefined/.test(text(open(a, `chg:Development:d:${k}:${ref}`))), `${k} at ${age} months has no unfilled words`);
     const seenIt = (open(a, `chg:Development:d:all:${ref}`).match(/onclick="hubSeen\(/g) || []).length;
@@ -321,6 +321,15 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     check(!/dv2Open|Tap a picture/.test(h), `All milestones by ${ref} months: photos are just photos`);
     check(!/dv2-play|ytimg|youtube|cdc\.gov/i.test(h), `All milestones by ${ref} months has no videos`);
   }
+}
+
+// 24. Dec 22 (Yarden: photos instead of videos on Baby signs): every sign has our own photo, or a start and a finish, and no video.
+{
+  const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '../..'), h = open(family(8), 'chg:Development:d:sign:milk:all'), cards = h.split('class="dvc-card"').slice(1);
+  check(cards.length === 15, `All 15 signs open (${cards.length})`);
+  for (const c of cards) { const w = (c.match(/<h1>([^<]+)/) || [])[1], pics = [...c.matchAll(/<img[^>]*src="([^"?]*gen\/sign-[^"?]+)/g)].map(m => m[1]);
+    check(pics.length >= 1 && pics.every(x => fs.existsSync(path.join(root, x))) && !/youtube|ytimg|hub-embed|Sign ’n Grow/i.test(c) && /version look like/.test(c), `The sign for ${w}: ${pics.length} photo(s), no video`); }
+  check(!/to watch it/.test(open(family(8), 'chg:Development:d:signs')), 'Baby signs never says to watch');
 }
 
 console.log(`Promise checks: ${checks} passed`);

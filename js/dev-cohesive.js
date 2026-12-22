@@ -240,7 +240,7 @@
       + link([`All milestones · by ${ref} months`, 'chg:Development:d:all:' + ref]) + `</section>`;
 
     const sg = st.signs;
-    const signs = sg ? card({ h: sg[0], p: sg[1], tiles: sg[2].map(([k, n]) => [`${D}gen/photo-sign-${k}.png`, n, '']), links: [[sg[3], 'chg:Development:d:signs']] }).replace('class="tiles three"', 'class="tiles three signs"') : '';
+    const signs = sg ? card({ h: sg[0], p: sg[1], tiles: sg[2].map(([k, n]) => [`${D}gen/sign-${k}.jpg`, n, '']), links: [[sg[3], 'chg:Development:d:signs']] }).replace('class="tiles three"', 'class="tiles three signs"') : '';
 
     const toysGo = `openPage('chg:Development:d:toys:${ref}')`;
     const ways = `<section class="card"><h2>${F('{S’s} awake. Now what?')}</h2><div class="ways">`

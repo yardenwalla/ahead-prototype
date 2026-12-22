@@ -384,12 +384,31 @@
   /* ---------- Baby signs ----------
      Teaching from 6–7 months, signing back a couple of months later, talking while signing: HealthyChildren.org
      ("These Hands Were Made for Talking"). The arm photos match the main page's (Yarden, Dec 22). Data: js/dec1.js. */
-  const SG = () => window.DEV_SIGNS, signPic = k => `${D}gen/photo-sign-${k}.png`;
+  const SG = () => window.DEV_SIGNS, signPic = k => `${D}gen/sign-${k}.jpg`;
+  // Dec 22 (Yarden): our own photos instead of videos. A sign that moves shows where it starts and where it goes, in that order;
+  // a sign that's one tap shows one photo. [photo, what to do, one line]; "-2" is the second position. v = what a baby's version may look like.
+  const POSE = {
+    milk: { p: [['milk-2', 'Open hand', 'Like holding a cup'], ['milk', 'Squeeze', 'Then open again']], v: 'It may look like a little wave, or one fist opening and closing.' },
+    more: { p: [['more-2', 'Hands apart', 'Fingertips pinched'], ['more', 'Tap together', 'Two or three times']], v: 'Often it’s a clap, or two fists bumping.' },
+    done: { p: [['done', 'Palms facing you', 'Both hands up'], ['done-2', 'Twist them out', 'Back and forth']], v: 'Often both arms just go up and wave around.' },
+    eat: { p: [['eat']], v: 'A hand in {p} mouth, most likely. Look at the clock, too.' },
+    water: { p: [['water']], v: 'One finger poking near {p} mouth may be all you get.' },
+    sleep: { p: [['sleep-2', 'Open hand', 'Up by your eyes'], ['sleep', 'Close it', 'Down at your chin']], v: 'It may look a lot like rubbing {p} face. Sleepy either way.' },
+    bath: { p: [['bath', 'Fists up', 'On your chest'], ['bath-2', 'Rub down', 'Then up again']], v: 'Watch for {o} patting or rubbing {p} tummy.' },
+    diaper: { p: [['diaper-2', 'Open at your hips', 'Two fingers, one thumb'], ['diaper', 'Tap them closed', 'A couple of times']], v: 'Patting {p} hips or the diaper itself gets the point across.' },
+    help: { p: [['help-2', 'Fist on palm', 'With your thumb up'], ['help', 'Lift them', 'Both together']], v: 'It may be one hand banging on the other.' },
+    mom: { p: [['mom']], v: 'It could be a finger on {p} chin, or {p} whole hand on {p} face.' },
+    dad: { p: [['dad']], v: 'It may land on {p} ear or the top of {p} head.' },
+    book: { p: [['book-2', 'Palms together', 'A closed book'], ['book', 'Open them', 'Pinkies touching']], v: 'It can look like a clap that stops halfway.' },
+    ball: { p: [['ball-2', 'Curved hands', 'A little apart'], ['ball', 'Tap fingertips', 'Like holding a ball']], v: 'It can look a lot like “more.” Check what {s’s} looking at.' },
+    play: { p: [['play', 'Thumb and pinky', 'Other fingers down'], ['play-2', 'Twist', 'Back and forth']], v: 'Two wiggly hands count. The finger shape comes much later.' },
+    dog: { p: [['dog', 'Pat your leg', 'Once or twice'], ['dog-2', 'Snap', 'Like calling a dog']], v: 'You’ll see the pat. The snap can wait a few years.' }
+  };
   const signTile = (k, set) => { const s = SG().SIGNS[k], start = set === 'start';
     return `<button class="t dz-sign2${start ? '' : ' dz-sign'}"${!start && SG().START.includes(k) ? ' data-start="1" hidden' : ''} data-g="${s.g}" data-w="${s.w.toLowerCase()}" onclick="openPage('chg:Development:d:sign:${k}:'+(${start ? "'start'" : "(this.closest('.dz-signs')||{dataset:{}}).dataset.g||'all'"}))"><img src="${signPic(k)}" alt="" loading="lazy"><b>${F(s.w)}</b></button>`; };
   const signs = () => { const early = typeof earlyBday === 'function' && earlyBday();
     return S().page('signs', S().hero('Baby signs', 'Give little hands a way to talk', 'Simple signs let {o} tell you what {s} {want|wants}, before the words come.', S().big('play-signs', 'A dad signing “more” to a baby in a high chair', '50% 30%'))
-      + S().sec('Start with three.', 'They’re the ones {s’ll} want most. Tap one to watch it.', `<div class="tiles three signs dvl-picks">${SG().START.map(k => signTile(k, 'start')).join('')}</div>`)
+      + S().sec('Start with three.', 'They’re the ones {s’ll} want most. Tap one to see how.', `<div class="tiles three signs dvl-picks">${SG().START.map(k => signTile(k, 'start')).join('')}</div>`)
       + S().sec('So how do you teach it?', 'Do it when it’s happening, not as a lesson.', S().round([['chat', 'Say it, too', '“More?”'], ['cup', 'Every time', 'At each meal'], ['arms', 'Everyone', 'Same sign']]))
       + good(K().A.clock(), 'When will {s} sign back?', early ? 'Start at 6 or 7 months, and give it a couple of months. Born early? Often a little later.' : 'Start at 6 or 7 months, and you may see one by 8 or 9.')
       + S().media('Wait, was that a sign?', '', 'tile-12-social', 'It won’t look like yours.', 'If a messy clap gets {o} more banana, it’s working.')
@@ -397,9 +416,10 @@
       + `<section class="card dz-signs" data-g="all"><h2>${F('Ready for a few more?')}</h2><p>${F('Pick what {s} {love|loves} or {ask|asks} for all day.')}</p><label class="dz-find"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><input type="search" placeholder="${F('Find a sign')}" aria-label="${F('Find a sign')}" oninput="dzSignFilter(this)"></label>`
       + `<div class="dz-chips" role="group" aria-label="${F('Sign groups')}">${SG().GROUPS.map(([g, l]) => `<button data-g="${g}" aria-pressed="${g === 'all'}" onclick="dzSignFilter(this,'${g}')">${F(l)}</button>`).join('')}</div>`
       + `<div class="tiles three signs dvl-picks">${Object.keys(SG().SIGNS).map(k => signTile(k)).join('')}</div><p class="dz-none" hidden>${F('No sign with that name yet.')}</p></section>`); };
-  const signCard = k => { const s = SG().SIGNS[k];
-    return `<article class="dvc-card" aria-label="${F(s.w)}">${S().hero('Baby signs', s.w, s.means, hubEmbed(s.yt, 'The sign for ' + s.w.toLowerCase(), 'Sign ’n Grow'))}`
-      + `<section class="card"><h2>${F('Now you try.')}</h2><div class="media"><img src="${signPic(k)}" alt=""><div><span>${F(s.how)}</span></div></div></section>`
+  const signCard = k => { const s = SG().SIGNS[k], q = POSE[k];
+    const pics = q.p.length > 1 ? `<div class="tiles dvl-pose">${q.p.map(([f, b, t], n) => `<div class="t"><img src="${signPic(f)}" alt="${F(b)}"><b>${n + 1}. ${F(b)}</b><small>${F(t)}</small></div>`).join('')}</div>` : `<img class="heroimage dvl-pose1" src="${signPic(q.p[0][0])}" alt="${F(s.w)}">`;
+    return `<article class="dvc-card" aria-label="${F(s.w)}">${S().hero('Baby signs', s.w, s.means, pics)}`
+      + (q.p.length > 1 ? '' : S().say('Now you try.', s.how)) + S().say('What will {p} version look like?', q.v)
       + `<section class="card"><h2>${F('When do you use it?')}</h2><div class="rows dvl-when">${s.today.map(([, t, sub]) => `<div class="r still"><span class="t"><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div></section></article>`; };
   const deck = (kind, word, list, i, all, card) => { const W = word[0].toUpperCase() + word.slice(1);
     setTimeout(() => { const t = document.querySelector('#main .dvc-track'); if (t) { t.scrollLeft = i * t.children[0].offsetWidth; dvcSync(t); } }, 0);
@@ -514,5 +534,5 @@
     return base.apply(this, arguments);
   };
   Object.keys(TOYS).forEach(k => { TOYS[k].ids = [...new Set(TOYS[k].g.flatMap(g => g[2]).concat(MONT[k][1], TOYS[k].best[2].map(b => b[0])))]; });
-  window.DEV_LIB = { PLAY, IDEA, TOYS, TOY, TIP, BOOKS, LINE, MONT, MS };
+  window.DEV_LIB = { POSE, PLAY, IDEA, TOYS, TOY, TIP, BOOKS, LINE, MONT, MS };
 })();

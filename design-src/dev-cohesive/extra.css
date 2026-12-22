@@ -145,3 +145,5 @@
 #main .dvx .dvl-blur .t img{filter:blur(4px) saturate(.35) contrast(.9);clip-path:inset(0 round 14px)}
 #main .dvx .dvl-toyw{aspect-ratio:3/2}
 #main .dvst .media + .link{min-height:44px}
+#main .dvx .dvl-pose .t img{aspect-ratio:1/1;object-position:50% 50%}
+#main .dvx .dvl-pose1{aspect-ratio:1/1}
