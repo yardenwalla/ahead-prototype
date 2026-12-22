@@ -222,10 +222,11 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 // 18. Dec 21 (Development): Play ideas and Toys opened the NEXT stage's ideas (a 6-month-old got cruising toys), and
 //     "How sitting develops" opened a page about four other things. A link on a stage page opens that stage, and that topic.
 {
+  const LABEL = { 2: 'NEWBORN', 4: '2–3 MONTHS', 6: '4–5 MONTHS', 9: '6–8 MONTHS', 12: '9–11 MONTHS' };
   for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
     const a = family(age), main = open(a, 'topic:Development');
     const more = (main.match(/chg:Development:d:more:\d+/) || [])[0];
-    check(more && text(open(a, more)).toLowerCase().includes(`by ${ref} months`), `Play ideas at ${age} months are the ones for by ${ref} months`);
+    check(more && text(open(a, more)).includes(`PLAY IDEAS · ${LABEL[ref]}`), `Play ideas at ${age} months are the ones for ${LABEL[ref]}`);
     for (const [, r, label] of main.matchAll(/openPage\('(chg:Development:d:(?:sitting|moving)[^']*)'\)"><span class="fit">([^<]+)</g))
       check(open(a, r).toLowerCase().includes(label.toLowerCase()), `“${label}” opens a page about that (${age} months)`);
   }
@@ -253,6 +254,82 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     for (const r of rows) check(!/\{[^}]*\}|undefined/.test(text(open(a, r))), `${r} has no unfilled words`);
     for (const d of ['Social', 'Talking', 'Thinking', 'Movement']) check(/data-dev-story=/.test(open(a, `development-domain:${ref}:${d}`)), `The old ${d} page by ${ref} months opens a story`);
   }
+}
+
+// 20. Dec 22 (Development libraries): Toys opened Play ideas and scrolled down. Each of the three tiles opens its own page,
+//     every idea and toy is in view and opens itself, every milestone is on the list, and nothing shows an unfilled word.
+{
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age), main = open(a, 'topic:Development');
+    for (const k of ['more', 'toys', 'books']) check(main.includes(`chg:Development:d:${k}:${ref}'`), `Development at ${age} months links to its own ${k} page`);
+    for (const [k, kid, n] of [['more', 'idea', 10], ['toys', 'toy', 6]]) {
+      const pg = open(a, `chg:Development:d:${k === 'toys' ? 'toylist' : k}:${ref}`), l = [...new Set([...pg.matchAll(new RegExp(`chg:Development:d:${kid}:${ref}:[a-z-]+`, 'g'))].map(m => m[0]))];
+      check(l.length >= n, `${k} at ${age} months shows all of them (${l.length})`);
+      for (const r of l) { const h = open(a, r); check(!/\{[^}]*\}|undefined|<h1><\/h1>/.test(h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '')) && h.includes(`data-dev-story="${kid}"`), `${r} opens its own finished page`); }
+    }
+    check(/Montessori/.test(text(open(a, `chg:Development:d:toys:${ref}`))), `Toys at ${age} months has its Montessori section`);
+    if (ref >= 9) { const h = open(a, 'chg:Development:d:signs'), pics = [...h.matchAll(/<img src="([^"]*sign-[^"]*)"/g)].map(m => m[1]);
+      check(pics.length >= 18 && pics.every(x => /gen\/sign-/.test(x) && require('node:fs').existsSync(require('node:path').join(__dirname, '../..', x))), 'Baby signs: every sign shows its arm photo, like the main page');
+      check(/data-dev-story="sign"/.test(open(a, 'chg:Development:d:sign:sleep:day')), 'A sign opens its own page'); }
+    for (const k of ['books', 'all', 'toys', 'toylist', 'more']) check(!/\{[^}]*\}|undefined/.test(text(open(a, `chg:Development:d:${k}:${ref}`))), `${k} at ${age} months has no unfilled words`);
+    const seenIt = (open(a, `chg:Development:d:all:${ref}`).match(/onclick="hubSeen\(/g) || []).length;
+    check(seenIt === { 2: 11, 4: 13, 6: 12, 9: 13, 12: 10 }[ref], `All milestones by ${ref} months keeps every "Seen it" (${seenIt})`);
+  }
+}
+
+// 21. Dec 22 (Yarden: "we repeat a few toys are plenty on every stage"): the Good to know and heads-up cards on Play ideas, Toys
+//     and Books say something new at every age. Play ideas shows four ideas for each of three moods, and Montessori is answered.
+{
+  const said = { more: [], toys: [], books: [] };
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age);
+    for (const k of Object.keys(said)) for (const m of open(a, `chg:Development:d:${k}:${ref}`).matchAll(/class="card (?:mint|peach) feature"[\s\S]*?<h2>([^<]+)</g)) said[k].push(m[1]);
+    const play = open(a, `chg:Development:d:more:${ref}`);
+    check((play.match(/onclick="dvlMood\(/g) || []).length === 3 && (play.match(/chg:Development:d:idea:/g) || []).length === 12, `Play ideas at ${age} months: three moods, four ideas each`);
+    check(open(a, `chg:Development:d:toys:${ref}`).includes(`chg:Development:d:montessori:${ref}`), `Toys at ${age} months links to Montessori, explained`);
+    const m = text(open(a, `chg:Development:d:montessori:${ref}`)); check(/is it better for/.test(m) && /no proof of that for babies/.test(m) && !/\{[^}]*\}|undefined/.test(m), `Montessori at ${age} months says what it is and whether it helps`);
+  }
+  for (const k of Object.keys(said)) check(new Set(said[k]).size === said[k].length, `${k}: no tip repeats from age to age (${said[k].join(' · ')})`);
+}
+
+// 22. Dec 22 (Yarden: "cohesive, and the same quality bar"): Toys was a catalog and every toy page had the same two headings. Toys
+//     shows three picks and links to the rest; Play ideas, Toys and All milestones open with a different line at each age; each toy
+//     page has its own headings; and no Development page says to wait for a checkup when a milestone is late.
+{
+  const lead = { more: [], toys: [], all: [] }, how = [], look = [], dv = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/dev-stories.js'), 'utf8');
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const a = family(age), toys = open(a, `chg:Development:d:toys:${ref}`);
+    check((toys.match(/dvl-best"/g) || []).length === 3 && toys.includes(`chg:Development:d:toylist:${ref}`), `Toys at ${age} months: three picks, then all of them a tap away`);
+    for (const k of Object.keys(lead)) lead[k].push(...((open(a, `chg:Development:d:${k}:${ref}`).match(/class="herocopy">[\s\S]*?<p>([^<]+)</) || [])[1] || '').split(/(?<=[.?!]) /).filter(x => !/usually up for|Most babies do these|suits the moment/.test(x)));
+    for (const m of new Set(open(a, `chg:Development:d:toylist:${ref}`).match(/toy:\d+:toy-[a-z-]+/g))) { const h = [...open(a, 'chg:Development:d:' + m).matchAll(/<h2>([^<]+)</g)].map(x => x[1]); how.push(h[0]); look.push(h[2]); check(h.length === 3, `${m} has its how, its trick and what to check`); }
+  }
+  for (const k of Object.keys(lead)) check(lead[k].length >= 5 && new Set(lead[k]).size === lead[k].length, `${k}: opens with a new line at every age (${lead[k].join(' · ')})`);
+  check(new Set(how).size === how.length && new Set(look).size === look.length, 'Every toy page has its own headings');
+  { const h = require('node:fs'), src = h.readdirSync(require('node:path').join(__dirname, '../../js')).includes('they-grammar.js'); check(src, 'they/them grammar file is there');
+    const c = { window: {}, document: undefined }; require('node:vm').runInNewContext(h.readFileSync(require('node:path').join(__dirname, '../../js/they-grammar.js'), 'utf8').replace('render = function', 'function'), c);
+    check(c.window.theyGrammar('Once they’re had it. They’re been busy. They’re done.') === 'Once they’ve had it. They’ve been busy. They’re done.', 'they/them: “they’ve had”, never “they’re had”'); }
+  check(!/Bring it up at/.test(dv), 'A late milestone never waits for the next checkup');
+}
+
+// 23. Dec 22 (Yarden: "keep them as images for now... more on brand"): every milestone has Ahead's own photo, and none plays or
+//     links to a CDC or YouTube video.
+{
+  const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '../..');
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const h = open(family(age), `chg:Development:d:all:${ref}`), pics = [...h.matchAll(/dv2-thumb[^>]*>\s*<img src="([^"?]+)/g)].map(m => m[1]), n = { 2: 11, 4: 13, 6: 12, 9: 13, 12: 10 }[ref];
+    check(pics.length === n && pics.every(x => fs.existsSync(path.join(root, x))), `All milestones by ${ref} months: ${pics.length} of ${n} have our own photo`);
+    check(!/dv2Open|Tap a picture/.test(h), `All milestones by ${ref} months: photos are just photos`);
+    check(!/dv2-play|ytimg|youtube|cdc\.gov/i.test(h), `All milestones by ${ref} months has no videos`);
+  }
+}
+
+// 24. Dec 22 (Yarden: photos instead of videos on Baby signs): every sign has two of our own photos, start and finish, and no video.
+{
+  const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '../..'), h = open(family(8), 'chg:Development:d:sign:milk:all'), cards = h.split('class="dvc-card"').slice(1);
+  check(cards.length === 15, `All 15 signs open (${cards.length})`);
+  for (const c of cards) { const w = (c.match(/<h1>([^<]+)/) || [])[1], pics = [...c.matchAll(/<img[^>]*src="([^"?]*gen\/sign-[^"?]+)/g)].map(m => m[1]);
+    check(pics.length === 2 && pics.every(x => fs.existsSync(path.join(root, x))) && !/youtube|ytimg|hub-embed|Sign ’n Grow/i.test(c) && /version look like/.test(c), `The sign for ${w}: ${pics.length} photo(s), no video`); }
+  check(!/to watch it/.test(open(family(8), 'chg:Development:d:signs')), 'Baby signs never says to watch');
 }
 
 console.log(`Promise checks: ${checks} passed`);

@@ -18,6 +18,8 @@
     .replace(/\b([Tt]hey)(\s+)(?:(also|still|usually|often|just|now|really|only|already|never|even)\s+)?([A-Za-z’']+)\b/g, (all, t, sp, adv, w) => {
       const v = verb(w); return v ? t + sp + (adv ? adv + ' ' : '') + keepCase(w, v) : all; })
     .replace(/\bthey’s\b/g, 'they’re').replace(/\bThey’s\b/g, 'They’re')
+    // Dec 22: “he’s had / been / got / outgrown” is “he has”, so it’s “they’ve had”, never “they’re had”.
+    .replace(/\b([Tt]hey)’re (had|been|got|outgrown)\b/g, '$1’ve $2')
     .replace(/\b(Is|Was|Has|Does) they\b/g, (all, a) => ({ Is: 'Are', Was: 'Were', Has: 'Have', Does: 'Do' })[a] + ' they')
     .replace(/\b(is|was|has|does) they\b/g, (all, a) => ({ is: 'are', was: 'were', has: 'have', does: 'do' })[a] + ' they')
     .replace(/([.!?]\s+)they\b/g, (all, pre) => pre + 'They');

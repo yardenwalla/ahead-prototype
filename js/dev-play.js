@@ -224,6 +224,9 @@
     return frame(t[0], `Toys that fit now · by ${ref} months`, t[1], `<figure class="dev-idea-hero is-photo fb-toy-hero"><img src="assets/dev/${id}.jpg?v=4" alt=""></figure>`
       + `<h2 class="hub-h2">${F('How to play')}</h2>` + h.steps(t[2]) + h.tip('What to look for', t[3]));
   }
+  // Dec 22: shared with js/dev-library.js, which draws these pages now.
+  window.DEV_PLAY = { ahead, file: id => `${PHOTO[id]}.jpg?v=9`, title: id => { const a = find(id); return a ? B(a.title) : ''; },
+    awake: ref => { const live = typeof isCurrent !== 'function' || isCurrent(), m = live ? developmentMonth(actualMonth()) : ref; return live && devRef(m) === ref ? WAKE(m) : ''; } };
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {
     const [, cat, screen, a, b, c] = p.split(':');

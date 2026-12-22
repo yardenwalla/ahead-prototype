@@ -120,7 +120,7 @@
     const ideaImg = A ? (PLAY_PHOTO[A.id] ? `assets/dev/${PLAY_PHOTO[A.id]}.jpg?v=3` : `assets/dev/play-${A.id}.jpg`) : '';
     // Dec 1, night (Yarden): today's idea stays one big card (it's content); the ways in to more (play ideas, toys,
     // books, signs) are one set of equal small tiles, like the inspiration's, in the design guide's icon squares.
-    const toysGo = `openPage('chg:Development:d:more:${ref}');setTimeout(function(){var t=document.querySelector('#main .dev-toys');if(t)t.scrollIntoView({block:'start'})},80)`;
+    const toysGo = `openPage('chg:Development:d:toys:${ref}')`;
     const ways = [['toy', 'Toys', 'What fits now', toysGo], ['book', 'Books', 'What to read', `openPage('chg:Development:d:books:${ref}')`]]
       .concat(ref >= 6 ? [['signs', 'Baby signs', 'First signs', `openPage('chg:Development:d:signs')`]] : []);
     const WTINT = ['#e6f5ec', '#e7effc', '#fff3dc', '#fdeee6'];
@@ -502,7 +502,7 @@
     const tryCard = TRY ? `<section class="hub-card dev-try"><span class="hub-card-head"><b>${F('Try this together')}</b></span><button class="dev-try-row" onclick="openPage('${TRY[0]}')"><span class="dev-idea-art"><img class="dev-idea-photo" src="assets/dev/${TRY[1]}.jpg?v=1" alt=""></span><span class="hub-row-copy"><b>${F(TRY[2])}</b><small>${F(TRY[3])}</small></span><span class="hub-chev" aria-hidden="true">›</span></button></section>`
       : `<section class="hub-card dev-try"><span class="hub-card-head"><b>${F('Try this together')}</b></span><button class="dev-try-row" onclick="openPage('chg:Development:d:signs')"><span class="dev-idea-art dev-signs-art"><img class="dev-idea-photo" src="assets/dev/play-signs.jpg?v=1" alt=""></span><span class="hub-row-copy"><b>${F('Teach a few simple signs')}</b><small>${F('More, eat, milk and all done, so Maya can tell you before {s} can say it')}</small></span><span class="hub-chev" aria-hidden="true">›</span></button></section>`;
     const call = `<p class="dev-call">${F(earlyBday() ? 'Maya was born early, so it’s normal to reach these closer to {p} adjusted age. Call sooner if Maya loses a skill {s} had.' : `Not all of these by ${ref >= 12 ? 'the first birthday' : ref + ' months'}? Mention it at {p} next checkup. Call sooner if Maya loses a skill {s} had.`)}</p>`;
-    const credit = rows.includes('dev-see') ? `<p class="dev-credit">${F('Photos and videos: Source CDC, free at cdc.gov. The CDC doesn’t endorse Ahead.')}</p>` : '';
+    const credit = '';
     return `<div class="quiet-category hub-page hub-detail dev-area-page is-${domain}" data-overview="Development" style="${yearTheme('Development')}${tc ? `;--area:${tc[0]};--area-ink:${tc[1]}` : ''}">${detailPageTop('Development')}<div class="dev-area-head${areaPhoto(ref, domain) ? ' has-photo' : ''}">${window.devTileArt ? `<span class="dev-area-head-art">${devTileArt(domain, ref)}</span>` : ''}${devAreaHead(ref, domain, meta, age)}${areaPhoto(ref, domain)}</div><p class="dev-sub">${F(`Working on now, by ${age}`)}</p><div class="hub-ticks">${rows}</div>${big}${tryCard}${call}${credit}</div>`;
   }
   window.developmentDomainPage = developmentDomainPage = function (ref, domain) {
@@ -537,7 +537,7 @@
     if (domain === 'Talking' && ref >= 6) return developmentDomainPageSigns(ref, domain, rows, big, tc, meta, age, h);
     const tryCard = move || act ? `<section class="hub-card dev-try"><span class="hub-card-head"><b>${F('Try this together')}</b></span><button class="dev-try-row" onclick="openPage('${move ? `chg:Development:d:move:${ref}` : `chg:Development:d:idea:${ref}:${act.id}`}')">${pic ? `<span class="dev-idea-art">${pic}</span>` : ''}<span class="hub-row-copy"><b>${F(move ? move.title : act.title)}</b><small>${move ? F(move.why) : playLine(act)}</small></span><span class="hub-chev" aria-hidden="true">›</span></button></section>` : '';
     const call = `<p class="dev-call">${F(earlyBday() ? 'Maya was born early, so it’s normal to reach these closer to {p} adjusted age. Call sooner if Maya loses a skill {s} had.' : `Not all of these by ${ref >= 12 ? 'the first birthday' : ref + ' months'}? Mention it at {p} next checkup. Call sooner if Maya loses a skill {s} had.`)}</p>`;
-    const credit = rows.includes('dev-see') ? `<p class="dev-credit">${F('Photos and videos: Source CDC, free at cdc.gov. The CDC doesn’t endorse Ahead.')}</p>` : '';
+    const credit = '';
     return `<div class="quiet-category hub-page hub-detail dev-area-page is-${domain}" data-overview="Development" style="${yearTheme('Development')}${tc ? `;--area:${tc[0]};--area-ink:${tc[1]}` : ''}">${detailPageTop('Development')}<div class="dev-area-head${areaPhoto(ref, domain) ? ' has-photo' : ''}">${window.devTileArt ? `<span class="dev-area-head-art">${devTileArt(domain, ref)}</span>` : ''}${devAreaHead(ref, domain, meta, age)}${areaPhoto(ref, domain)}</div><p class="dev-sub">${F(`Working on now, by ${age}`)}</p><div class="hub-ticks">${rows}</div>${big}${tryCard}${call}${credit}</div>`;
   };
 
@@ -630,7 +630,7 @@
   const baseRoute = window.changesRoute;
   window.changesRoute = function (p) {
     const [, cat, screen, a, b] = p.split(':');
-    if (cat === 'Development' && screen === 'd' && a === 'signs') return detailFrame('Development', 'Development & play', 'Try a few baby signs', 'A few simple signs let Maya tell you what {s} {want|wants} before {s} can say it. Tap one to watch it.',
+    if (cat === 'Development' && screen === 'd' && a === 'signs') return detailFrame('Development', 'Development & play', 'Try a few baby signs', 'A few simple signs let Maya tell you what {s} {want|wants} before {s} can say it. Tap one to see how.',
       // "When" is a question, so it's an answer card first; the tips aren't an order, so they're tiles.
       H().qa([['When will {s} sign back?', 'Around 8–12 months', earlyBday() ? 'Babies born early often sign back a bit later. Signing won’t slow down {p} talking.' : 'Signing won’t slow down {p} talking.']])
       + (window.hubSigns ? hubSigns() : '')
