@@ -651,6 +651,67 @@
       + one3('Pack the first night’s things on top: sleep sack, pajamas, a feed and diapers.')))
       .replace(/<header class="oa3-head">[\s\S]*?<\/header>/, head);
   }
+
+  /* Dec 21 (Yarden's gear and trip mock, built in the Outings page system): the diaper bag and the trip list keep the
+     logic above (items for how Maya is fed and her age, ticks kept on this phone, nights, flying, abroad, pool or beach,
+     counts, Undo) and draw with the same cards as the rest of Outings. Top and closing cards come from
+     js/outings-gear-trips-data.js (window.OAX_DATA, edited in design-src/outings-gear-trips). */
+  const OI = k => (window.OAX_ICONS || {})[k] || '';
+  const OT = ['#fde3d3', '#e9ecf6', '#f6ebe4'];
+  const OX = k => (window.oaxText ? window.oaxText((window.OAX_DATA || {})[k] || '') : '');
+  const ckRow = (icon, title, sub, on, tap, i) => `<button class="ck${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" onclick="${tap}">`
+    + (icon ? `<span class="ic" style="background:${OT[i % 3]}">${OI(icon)}</span>` : '')
+    + `<span class="t"><b>${F(title)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</span><i aria-hidden="true"></i></button>`;
+  const dot = t => (t && !/[.?!]$/.test(t) ? t + '.' : t);
+  const BAG_ICON = { diapers: 'diaper', wipes: 'wipes', clothes: 'shirt', sanitizer: 'hand', burp: 'cloth', pump: 'pump', pumped: 'bottle', cover: 'scarf',
+    formula: 'tin', bottles: 'bottle2', snacks: 'bowl', cup: 'cup', pacifier: 'paci', hat: 'sun', layer: 'wind' };
+  const BAG_SUB = { burp: 'Feeds out can get a little messy', snacks: 'Only foods {s} already {eat|eats}', cup: 'A few sips with {p} snacks' };
+  window.oaBagHtml = function () {
+    const items = bagItems(ageNow()), have = bagGet(), on = items.filter(i => have.includes(i[1])).length;
+    const G = [['Lives in the bag', ['diapers', 'wipes', 'clothes', 'sanitizer']], ['Add as you leave', ['burp', 'pump', 'pumped', 'cover', 'formula', 'bottles', 'snacks', 'cup']], ['Extras', ['pacifier', 'hat', 'layer']]];
+    const fed = feed() === 'Formula' ? 'formula' : feed() === 'Both' ? (pumps() ? 'pumped milk and formula' : 'nursing and formula') : pumps() ? 'pumped milk' : 'nursing';
+    const pct = items.length ? Math.round(100 * on / items.length) : 0;
+    const list = G.map(([label, keys]) => [label, items.filter(i => keys.includes(i[1]))]).filter(([, g]) => g.length)
+      .map(([label, g]) => `<div class="gt-ckh">${F(label)}</div><div class="gt-ck">` + g.map(([, k, t, sub], i) => ckRow(BAG_ICON[k], t, dot(BAG_SUB[k] || sub), have.includes(k), `oaBagToggle('${k}')`, i)).join('') + '</div>').join('');
+    return OX('bag-top')
+      + `<section class="card"><h2>${F('What to pack')}</h2><div class="gt-prog"><span>${F(`Packed for ${fed}${eats() ? ' and solids' : ''}`)}</span><b>${on} of ${items.length} packed</b></div>`
+      + `<div class="gt-bar"><i style="width:${pct}%"></i></div>${on ? `<button class="gt-clear" onclick="oaBagReset()">${F('Clear checks')}</button>` : ''}${list}</section>`
+      + OX('bag-end') + `<button class="explore" onclick="openPage('chg:${CAT}:s:0')">${F('Explore other outings')} ›</button>`;
+  };
+  // Opening the list from a trip page sets it up for that trip.
+  window.oaTripOpenFor = what => { try { if (what === 'fly') localStorage.setItem('ahead-oa-tripmode', 'fly'); if (what === 'abroad') localStorage.setItem('ahead-oa-tripabroad', '1'); if (what === 'water') localStorage.setItem('ahead-oa-tripbeach', '1'); } catch (e) {} openPage('chg:' + CAT + ':d:tripbag'); };
+  const TRIP_ICON = { Sleep: 'moon', Feeding: 'bottle', 'Diapers and bath': 'diaper', Clothes: 'shirt', Health: 'therm', 'Travel documents': 'passport', 'Flight essentials': 'plane',
+    'Driving essentials': 'car', 'Pool or beach': 'waves', 'Out and about': 'stroller', Extras: 'heart' };
+  window.oaTripHtml = function () {
+    const nn = tripNights(), mode = tripMode(), ab = tripAbroad(), beach = tripBeach(), made = tripMade(), asking = !made || tripEditing;
+    if (asking) {
+      const opt = (on, tap, label) => `<button class="gt-opt${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="${tap}">${F(label)}</button>`;
+      return OX('tripbag-top')
+        + `<section class="card gt-q"><h2>${F('Tell us about the trip.')}</h2>`
+        + `<b class="gt-ql">${F('How many nights?')}</b><div class="gt-nights">${[1, 2, 3, 4, 5, 6, 7].map(n => opt(n === nn, `oaTripNights(${n})`, n === 7 ? '7+' : String(n))).join('')}</div>`
+        + `<b class="gt-ql">${F('How are you getting there?')}</b><div class="gt-two">${opt(mode === 'drive', "oaTripSet('ahead-oa-tripmode','drive')", 'Driving')}${opt(mode === 'fly', "oaTripSet('ahead-oa-tripmode','fly')", 'Flying')}</div>`
+        + `<b class="gt-ql">${F('Anything else?')}</b><div class="gt-ck">${ckRow('passport', 'Going abroad', '', ab, `oaTripSet('ahead-oa-tripabroad','${ab ? 0 : 1}')`, 0)}${ckRow('waves', 'Pool or beach', '', beach, `oaTripSet('ahead-oa-tripbeach','${beach ? 0 : 1}')`, 1)}</div>`
+        + `<button class="gt-done" onclick="oaTripMake()">${F(made ? 'Update my list' : 'Make my list')}</button></section>`
+        + OX('tripbag-end') + `<button class="explore" onclick="openPage('chg:${CAT}:s:0')">${F('Explore other outings')} ›</button>`;
+    }
+    const gs = tripGroups2(), all = gs.flatMap(([, g]) => g), on = tripOn().filter(k => all.some(x => x[1] === k)), cnt = tripCount();
+    const pct = all.length ? Math.round(100 * on.length / all.length) : 0;
+    const m = typeof actualMonth === 'function' ? actualMonth() : 6, per = m < 1 ? 11 : m < 6 ? 9 : 7, long = nn >= 7;
+    const chips = [nn === 7 ? '7+ nights' : nn + (nn === 1 ? ' night' : ' nights'), mode === 'fly' ? 'Flying' : 'Driving', ab && 'Abroad', beach && 'Pool or beach'].filter(Boolean);
+    const big = (n, t) => `<div class="gt-big"><b>${n}</b><small>${F(t)}</small></div>`;
+    const nums = long ? big(per * 3, 'Diapers for 3 days') + big(7, 'Outfits, plus a laundry day') : big(per * (nn + 2), 'Diapers, roughly') + big(nn + 3, 'Outfits');
+    const cap = long ? 'Buy more diapers there, and plan a laundry day.' : `That’s ${nn + 1} days, plus spares. Doing laundry there? Pack fewer outfits.`;
+    const groups = gs.map(([label, g], i) => { const n = g.filter(x => on.includes(x[1])).length, open = !!tripFold[label];
+      return `<details class="grp"${open ? ' open' : ''} ontoggle="oaTripFold('${label}', this.open)"><summary class="gh"><span class="ic" style="background:${OT[i % 3]}">${OI(TRIP_ICON[label] || 'heart')}</span><b>${F(label)}</b><span class="chip">${n === g.length ? F('All packed') : `${n} of ${g.length}`}</span><span class="car" aria-hidden="true"></span></summary>`
+        + g.map(([, k, t]) => ckRow('', cnt[k] || TRIP_SHORT[k] || t, '', on.includes(k), `oaTripTick('${k}')`, 0)).join('') + '</details>'; }).join('');
+    return OX('tripbag-top')
+      + `<section class="card gt-pack"><div class="gt-ph"><h2>${F('Maya’s packing list')}</h2><button class="gt-edit" onclick="oaTripEdit()">${F('Edit')}</button></div>`
+      + `<div class="gt-chips">${chips.map(c => `<span>${F(c)}</span>`).join('')}</div><div class="gt-nums">${nums}</div><p class="more">${F(cap)}</p>`
+      + `<div class="gt-prog"><span>${F('What’s in the bag?')}</span><b>${on.length} of ${all.length} packed</b></div><div class="gt-bar"><i style="width:${pct}%"></i></div>`
+      + (on.length ? `<button class="gt-clear" onclick="oaTripReset()">${F('Uncheck all')}</button>` : '') + `</section>`
+      + `<section class="card gt-groups">${groups}</section>`
+      + OX('tripbag-end') + `<button class="explore" onclick="openPage('chg:${CAT}:s:0')">${F('Explore other outings')} ›</button>`;
+  };
   const tripRow = () => `<div class="hub-list" style="margin-top:12px">${H().row({ icon: 'bag', cat: CAT, title: 'Full trip packing list', sub: 'Sleep, feeding, clothes and health, ready to tick off', onclick: open('tripbag') })}</div>`;
   function detail3(id) {
     const m = ageNow(), bf = nursing(), fm = formula();
