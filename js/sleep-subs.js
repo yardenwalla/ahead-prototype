@@ -89,7 +89,7 @@
   const hs = (k, pos) => `<button class="lab hs${k === 'back' ? ' active' : ''}" style="${pos}" onclick="slsSet('spot','${k}')" data-k="${k}">${F(SPOTS[k][0])}</button>`;
   const safe = () => page('safe',
     hero('Safe sleep', '{S} {do|does}n’t need much in there.', 'That little bed is safest when it’s simple.',
-      `<div class="viz" data-sw="spot"><p class="vh">${F('Tap each spot to see why.')}</p><div class="photo bedph"><img src="${SP}back.jpg" alt="">${hs('back', 'right:10px;top:34%')}${hs('empty', 'left:10px;top:8%')}${hs('flat', 'right:10px;bottom:10%')}</div><p class="why" data-out="spot">${spotWhy('back')}</p></div>`,
+      `<div class="viz" data-sw="spot"><p class="vh">${F('Tap each spot to see why.')}</p><div class="photo bedph"><img src="${SP}back.jpg" alt="">${hs('back', 'right:10px;top:34%')}${hs('empty', 'left:10px;bottom:24%')}${hs('flat', 'right:10px;bottom:6%')}</div><p class="why" data-out="spot">${spotWhy('back')}</p></div>`,
       '')
     + sec('What about a little blanket?', 'Leave it out for now. Anything soft or loose could block {p} breathing.',
       `<div class="xchips">${['Blankets', 'Pillows', 'Bumpers', 'Toys', 'Nests'].map(t => `<span>${F(t)}</span>`).join('')}</div>`)
