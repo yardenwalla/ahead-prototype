@@ -305,6 +305,8 @@
     + corner('Was {s} choking?', 'If {s’s} awake but can’t cough, cry or breathe, the steps are different.', 'bottle2', [['Infant choking first aid', "openPage('chg:Feeding:safe')"]])
     + gtk('Practice before you need it.', 'A short class lets you feel how hard to push. Many hospitals offer them, often for free.', 'hand'));
 
+  // The card kit, shared with Health's checkup subpages (js/health-checkup-pages.js).
+  window.HSK_KIT = { F, A, g, INK, mo, days, milk, H, lab, pins, photo, heroArt, hero, link, sec, corner, rows, tiles, trio, shots, media, bubbles, after, gtk, headsup, urg, crow, band, calls, video, foot, page };
   const PAGES = { 'sick-fever': fever, 'sick-temp': fever, 'sick-care': fever, 'sick-rectal': rectal, cold, 'sick-tummy': tummy, fall, medicine, cpr, 'ph-ask': ask, 'ph-drink': drink, 'ph-skin': skin, 'ph-fussy': fussy, 'ph-urgent': urgent, 'ph-kit': kit };
   const base = window.changesRoute;
   window.changesRoute = function (p, ...rest) {

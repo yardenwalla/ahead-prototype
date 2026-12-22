@@ -1,0 +1,87 @@
+/* Ahead · The pages behind Health's checkups (Dec 22). Sits on health-cohesive.css and health-sick-pages.css; only what those don't have. */
+#main .hsk .hckart{display:block;width:100%;height:auto;overflow:visible}
+#main .hsk .hckcap{font-size:14px!important;margin-top:8px!important;color:#3c4540}
+/* A dip, in pounds and ounces */
+#main .hsk .hckpair{display:grid;grid-template-columns:1fr 22px 1fr;gap:6px;align-items:center;margin-top:14px;text-align:center}
+#main .hsk .hckpair>div{background:#e5f2e9;border-radius:14px;padding:12px 8px}
+#main .hsk .hckpair>div:last-child{background:#fbebdf}
+#main .hsk .hckpair b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.15;color:#191c20}
+#main .hsk .hckpair small{display:block;font-size:14px;color:#45574b;margin-top:2px}
+#main .hsk .hckpair>i{font-style:normal;font-size:20px;color:#4c6e5a}
+/* Wet diapers by day */
+#main .hsk .hckdays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+#main .hsk .hckdays>div{background:#f1f6f2;border-radius:14px;padding:11px 6px;text-align:center}
+#main .hsk .hckdays b{font-size:28px;font-weight:800;letter-spacing:-.6px;line-height:1;color:#205b42}
+#main .hsk .hckdays small{font-size:14px;color:#3c4540;margin-left:4px}
+#main .hsk .hckdays span{display:block;font-size:14px;font-weight:700;color:#191c20;margin-top:5px}
+/* 100 babies */
+#main .hsk .hck100{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin-top:14px}
+#main .hsk .hck100 i,#main .hsk .hckey i{display:block;aspect-ratio:1;border-radius:50%;background:#e4e8e2}
+#main .hsk .hck100 i.on,#main .hsk .hckey i.on{background:#9cc6ab}
+#main .hsk .hck100 i.me,#main .hsk .hckey i.me{background:#205b42}
+#main .hsk .hck100 i.me{transform:scale(1.45);box-shadow:0 0 0 2px #fff}
+#main .hsk .hckey{display:flex;gap:18px;margin-top:12px;font-size:14px;color:#3c4540}
+#main .hsk .hckey span{display:flex;align-items:center;gap:6px}
+#main .hsk .hckey i{width:12px;height:12px;flex:none}
+/* Two things side by side, with a line each */
+#main .hsk .hck2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+#main .hsk .hck2 .qicon{width:52px;height:46px;transform:none;margin-bottom:7px}
+#main .hsk .hck2 .qicon svg{width:34px;height:30px;stroke-width:4;transform:none}
+#main .hsk .hck2 b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
+#main .hsk .hck2 small{display:block;font-size:14px;line-height:1.38;color:#55605a;margin-top:3px}
+/* What each vaccine protects, on the baby */
+#main .hsk .hckbody{position:relative;margin:0}
+#main .hsk .hckbody img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
+#main .hsk .hckbody i,#main .hsk .hckjobs li>i{width:26px;height:26px;border-radius:50%;background:#205b42;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center;font-style:normal;flex:none}
+#main .hsk .hckbody i{position:absolute;margin:-13px;box-shadow:0 0 0 2.5px #fff,0 2px 6px #0004}
+#main .hsk .hckjobs{padding:12px 14px 2px;background:#fff;border-radius:14px}
+#main .hsk .hckjobs>p{font-size:14px!important;font-weight:700;color:#205b42!important}
+#main .hsk .hckjobs ol{list-style:none;margin:0;padding:0}
+#main .hsk .hckjobs li{display:flex;gap:12px;align-items:center;padding:11px 0}
+#main .hsk .hckjobs li+li{border-top:1px solid var(--rule)}
+#main .hsk .hckjobs b{font-size:16px;font-weight:750;color:#191c20;display:block;line-height:1.25}
+#main .hsk .hckjobs em{display:block;font-style:normal;font-size:14px;font-weight:650;color:#205b42;margin-top:1px}
+#main .hsk .hckjobs small{display:block;font-size:14px;line-height:1.35;color:#55605a;margin-top:1px}
+/* How long it lasts: one square a day */
+#main .hsk .hckbars>div+div{margin-top:12px}
+#main .hsk .hckbars p{display:flex;justify-content:space-between;font-size:14px!important;margin:0 0 5px!important}
+#main .hsk .hckbars p b{font-size:16px;font-weight:750;color:#191c20}
+#main .hsk .hckbars p span{color:#3c4540}
+#main .hsk .hckbars i{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#main .hsk .hckbars u{height:12px;border-radius:4px;background:#eef1ec}
+#main .hsk .hckbars u.on{background:#7fb394}#main .hsk .hckbars u.may{background:#cfe6d7}
+/* Questions: a list inside one card */
+#main .hsk .hqlist{margin-top:8px}
+#main .hsk .hq{border-top:1px solid var(--rule);background:none;border-radius:0}
+#main .hsk .hq:first-child{border-top:0}
+#main .hsk .hq summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 0;box-sizing:border-box;list-style:none;cursor:pointer}
+#main .hsk .hq summary::-webkit-details-marker,#main .hsk .hq-add summary::-webkit-details-marker{display:none}
+#main .hsk .hq summary>span{flex:1;font-size:16px;font-weight:650;line-height:1.3;color:#191c20}
+#main .hsk .hq-tick{width:28px;height:28px;border-radius:50%;border:1.8px solid #9db5a5;background:#fff;color:transparent;padding:0;display:grid;place-items:center;flex:none;position:relative;cursor:pointer;min-height:0;box-shadow:none}
+#main .hsk .hq-tick::after{content:'';position:absolute;inset:-9px}
+#main .hsk .hq-tick svg{width:22px;height:22px}
+#main .hsk .hq.is-on .hq-tick{background:#24684d;border-color:#24684d;color:#fff}
+#main .hsk .hq.is-on summary>span{color:#55605a}
+#main .hsk .hq .chev{transition:transform .15s}
+#main .hsk .hq[open] .chev{transform:rotate(90deg)}
+#main .hsk .h2-q-body{padding:0 0 14px 40px;border:0;background:none}
+#main .hsk .hq-add{border-top:1px solid var(--rule)}
+#main .hsk .hq-add summary{display:flex;align-items:center;gap:12px;min-height:50px;list-style:none;cursor:pointer;font-size:16px;font-weight:700;color:#226347}
+#main .hsk .hq-add summary i{width:28px;text-align:center;font-style:normal;font-size:22px;font-weight:500;line-height:1}
+#main .hsk .hq-add form{padding:0 0 12px;margin:0}
+#main .hsk .hqn{font-size:14px!important;border-top:1px solid var(--rule);padding-top:10px!important;margin-top:2px!important}
+#main .hsk .hqnotes form{margin-top:12px}
+#main .hsk textarea,#main .hsk .hub-q-add input{width:100%;font:400 16px/1.4 Inter,sans-serif;color:#191c20;background:#f8faf7;border:1.5px solid #d5e0d8;border-radius:14px;padding:12px 14px;resize:vertical;box-shadow:none}
+#main .hsk textarea::placeholder,#main .hsk .hub-q-add input::placeholder{color:#66716a}
+#main .hsk .h2-save{min-height:44px;border-radius:22px;padding:0 20px;margin-top:10px;background:#24684d;color:#fff;border:0;font-size:16px;font-weight:700;cursor:pointer}
+/* The last line on "How are you doing?": there when it's needed, on the soft red band */
+#main .hsk .hckurg{background:#fbe9e3;margin:12px -16px 0;padding:14px 16px}
+#main .hsk .hckurg>b{display:block;font-size:16px;font-weight:750;line-height:1.3;color:#8a3a27}
+#main .hsk .hckurg>p{margin-top:2px}
+#main .hsk .hckurg a.link{color:#8a3a27;border-top-color:#efcfc3}
+#main .hsk .hckurg .link b{color:#8a3a27}
+#main .hsk .card>.fzones{margin-top:14px}
+#main .hsk #hck-talk .link{margin-top:12px}
+#main .hsk .hcalls .hckurg a.link{margin-top:12px}
+#main .hsk button.link,#main .hsk a.link{box-sizing:border-box;min-height:44px;padding:11px 0 6px;margin-bottom:-6px}
+#main .hsk .feature button.link{padding-top:6px;margin-top:4px}
