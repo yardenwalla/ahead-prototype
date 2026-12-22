@@ -247,3 +247,11 @@
 /* Mark-as-done button (Dec 21) */
 #main .slx.sls .slsdone { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #cbd7ec; background: #fff; color: #34507a; font: 650 15px Inter, sans-serif; text-align: center; }
 #main .slx.sls .slsdone.on { background: #e8f1e6; border-color: #b9d3b3; color: #2f5a2a; }
+
+/* Awake / nap key under lane charts (Dec 21) */
+#main .slx.sls .lanekey { display: flex; gap: 16px; justify-content: center; margin-top: 10px; font: 600 13px Inter, sans-serif; color: #5b6478; }
+#main .slx.sls .lanekey span { display: inline-flex; align-items: center; gap: 6px; }
+#main .slx.sls .lanekey i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+#main .slx.sls .lanekey i.up { background: #f7e3c9; }
+#main .slx.sls .lanekey i.sl { background: #3d5a86; }
+#main .slx.sls .hero .dzwrap { padding: 4px 12px 12px; }
