@@ -242,7 +242,7 @@
     + sec('Do I still need to call?', 'Yes, for anything more than a light bump, or if you’re not sure. They’ll ask you:', bubbles([['bed', 'How far did {s} fall?'], ['floor', 'What did {s} land on?'], ['face', 'How’s {s} acting now?']]))
     + corner('Can I let {o} sleep?', 'Yes, it’s okay to sleep. Ask {p} pediatrician if you should check on {o}, and how often.', 'moon')
     + sec('Then watch {o} for a day or two.', '{S} should still seem like {r}.', `<div class="symptoms">${[['bottle', 'Feeding'], ['eye', 'Waking up'], ['face', 'Playing']].map(([k, t]) => `<div><span class="hsym">${A[k]}</span><strong>${F(t)}</strong></div>`).join('')}</div>`)
-    + `<section class="card hurg"><h2>${F('Call right away if you notice')}</h2>${grid([['tummy', 'Vomiting'], ['moon', 'Unusual sleepiness'], ['sad', 'Crying you can’t calm'], ['head2', 'A bulging soft spot'], ['blood', 'Blood or fluid from {p} nose or ears'], ['arms', 'An arm or leg {s} won’t move']])}<p class="htop">${F('Call 911 if {s’s} knocked out, hard to wake, having a seizure, struggling to breathe or bleeding and it won’t stop.')}</p></section>`);
+    + `<section class="card hurg"><h2>${F('Go to the ER if you notice')}</h2>${grid([['tummy', 'Vomiting'], ['moon', 'Unusual sleepiness'], ['sad', 'Crying you can’t calm'], ['head2', 'A bulging soft spot'], ['blood', 'Blood or fluid from {p} nose or ears'], ['arms', 'An arm or leg {s} won’t move']])}<p class="htop">${F('Call 911 if {s’s} knocked out, hard to wake, having a seizure, struggling to breathe or bleeding and it won’t stop.')}</p></section>`);
 
   /* ---------- Giving medicine ---------- */
   const medicine = () => {
