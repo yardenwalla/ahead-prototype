@@ -204,7 +204,7 @@
     const D = DAY[v], P = planFor(v), items = [], cap = 20.25;
     const evLabel = i => i === 0 ? 'Woke up' : v === 2 ? D.naps[i - 1][0] : ['Morning nap', 'Afternoon nap'][i - 1];
     const isCat = P.ev > 0 && D.naps[P.ev - 1][0] === 'Catnap';
-    items.push(['done', one(P.t), P.ev === 0 ? 'Up for the day' : `${D.naps[P.ev - 1][0]} ended`, isCat ? (P.long ? 'A longer one, so bedtime may shift a little later' : '') : P.ev && P.short ? 'A short one, so the next nap may come sooner' : '']);
+    items.push(['done', one(P.t), P.ev === 0 ? 'Up for the day' : `${D.naps[P.ev - 1][0]} ended`, isCat ? (P.long ? 'A longer one, so bedtime may shift a little later' : '') : P.ev && P.short && P.ev < D.naps.length ? 'A short one, so the next nap may come sooner' : '']);
     let t = P.t, late = false;
     for (let i = P.ev; i < D.naps.length; i++) {
       let [lo, hi] = D.wins[i];

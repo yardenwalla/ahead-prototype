@@ -418,7 +418,7 @@
       `<div class="viz">${tiles([[SP + 'chair-1.jpg', 'Stay close', 'Often less crying, but slower', '40% 40%'], [SP + 'nightwake.jpg', 'Step out', 'Often more crying, but faster', '50% 40%']])}</div>`)
     + sec('First, is {s} ready?', stage() >= 3 ? 'At this age, it can work any time.' : 'Many families start around 4–6 months.', icons([
       ['face', 'Healthy', 'Not sick this week'], ['heart', 'Doctor’s okay', 'Ask about feeds, too'], ['moon', 'You’re ready', 'A calm couple of weeks']]))
-    + sec('So, which way feels right?', 'The first keeps you closest. The last has you step out.', rows([
+    + sec('So, which way feels right?', 'They can all work. These go from the least crying to the most.', rows([
       ['clock', 'Bedtime fading', 'Start later, when {s’s} sleepy.', 'Sleep:d:method:4'],
       ['arms', 'Pick up, put down', 'Cuddle {o} calm, then back down.', 'Sleep:d:method:2'],
       ['crib', 'Chair method', 'Sit nearby, then move farther away.', 'Sleep:d:method:1'],
