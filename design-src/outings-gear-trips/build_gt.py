@@ -152,7 +152,7 @@ P['carry'] = (
        pins('carry-in.jpg', [('Face in view', 57, 31, 'r'), ('Knees up', 66, 82, 'r')], '50% 0%'))
  + card('A quick check, every time.', '', igrid([('eye', 'Face in view', 'Nose clear'), ('face', 'Chin up', 'Off his chest'), ('hand', 'Up high', 'Snug, no slump')])
         + cnote('steth', 'Born early or has breathing concerns? Ask his pediatrician first.'))
- + card('Which way can he face?', 'Each position needs a carrier that allows it. Check its manual for the age and size limits.',
+ + card('Which way can he face?', 'Each position needs a carrier that allows it. Check its manual for limits.',
         ptiles([('carry-0.jpg', '62% 30%', 'Facing you', 'From birth, if it fits his size', ''),
                 ('carry-out.jpg', '50% 30%', 'Facing out', 'Once his head is steady', ''),
                 ('carry-back.jpg', '40% 35%', 'On your back', 'Once he sits steadily', '')], three=True))
