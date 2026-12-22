@@ -132,6 +132,7 @@ P['car'] = (
              ('mid', 'MORE ROOM TO GROW', 'seat-convertible.jpg', 'Convertible seat', 'Faces back for years')]))
  + card('Ready to install it?', '', bignum('1', ' inch', 'The most it should move when you wiggle it at the belt.')
         + cnote('shield', 'Skip extras like head pillows. They weren’t crash-tested.')
+        + cnote('snow', 'Puffy coat off before you buckle. It squashes in a crash, leaving the straps loose.')
         + link('Install it and check his fit', "openPage('chg:Safety:d:step:seat')") + link('Find a free car seat check', WEB('https://www.nhtsa.gov/car-seats-and-booster-seats')))
  + card('When does he move up?', 'His seat’s height, weight and headroom limits tell you, not his age. He’ll face back well past 2.',
         cnote('car', 'Legs touching the seat back? That’s fine. His knees just bend.'))
@@ -163,7 +164,7 @@ P['stroller'] = (
                                                        ('upright', 'Once he’s ready', 'Sitting up, once his head is steady and the stroller allows it.')]))
  + card('Going a little farther?', '', rows([('seat', 'His car seat on the frame', 'Listen for the click, then tug to check.'),
                                             ('bus', 'On a bus or train', 'Brakes on, and a hand on it the whole ride.')]))
- + gk('Where does the bag go?', 'In the basket underneath. Hung on the handles, it can tip the stroller backward.', 'bag')
+ + gk('Stopping for a minute?', 'Brakes on, and the bag in the basket. Hung on the handles, it can tip the stroller.', 'bag')
  + card('What if the walk turns into a nap?', 'As soon as you can, move him onto his back in a firm, flat sleep space.', '', 'moon')
  + EXPLORE)
 
@@ -202,10 +203,9 @@ P['fx-airport'] = (tabs(FK, FL, 1)
  + nxt('You’re on board', 'fx-board') + EXPLORE)
 P['fx-board'] = (tabs(FK, FL, 2)
  + vhero('ON BOARD', 'Those little ears might need a hand.', 'Swallowing helps his ears pop. Offer a feed or pacifier going up and down.', curve())
- + card('Asleep at takeoff?', 'No need to wake him. Sleeping babies swallow, too.', '', 'moon')
- + card('Can he stay in the carrier?', 'On your lap, take him out of the carrier for taxi, takeoff and landing.', '', 'plane')
- + card('And the rest of the flight?', '', rows([('moon', 'He’s fallen asleep', 'Keep him buckled in, or held on your lap.'),
-                                               ('diaper', 'He needs a fresh diaper', 'Ask which bathroom has a changing table.')]))
+ + card('During takeoff and landing.', '', rows([('moon', 'Already asleep?', 'No need to wake him. Sleeping babies swallow, too.'),
+                                                ('plane', 'In the carrier?', 'On your lap, take him out for taxi, takeoff and landing.')]))
+ + card('And the rest of the flight?', '', igrid([('moon', 'Napping', 'Stay buckled'), ('diaper', 'Diaper time', 'Ask the crew'), ('heart', 'Restless', 'A little walk')]))
  + gk('He’s allowed to be on that plane, too.', 'If he cries, comfort him however works. Most people get it.', 'heart')
  + nxt('You’ve landed', 'fx-arrive') + EXPLORE)
 P['fx-arrive'] = (tabs(FK, FL, 3)
@@ -249,7 +249,6 @@ P['ax-there'] = (tabs(AK, AL, 2)
          igrid([('drop', 'Safe water', 'Bottled or boiled'), ('ice', 'No ice', 'It’s made from tap water'), ('fruit', 'Hot food', 'Or fruit you peel')])
          + para(agc((0, 6, 'These are for your meals for now.'), (6, 99, 'For him too, in textures he can manage.'))))
  + card('And if he gets a tummy bug?', agc((0, 6, 'Keep offering his usual milk, since babies dry out fast. A doctor may suggest a rehydration drink.'), (6, 99, 'Keep offering his milk, and familiar foods if he wants them. A doctor may suggest a rehydration drink.')), '', 'bottle')
- + gk('One thing can stay the same.', 'His usual feeds and bedtime can make a new place feel like home.', 'moon')
  + card('When to call a doctor.', '', rows([('phone', 'Call soon', 'Fewer wet diapers, a dry mouth, or diarrhea or vomiting that won’t stop.'),
                                           ('therm', 'Get care now', ag((0, 3, '100.4°F or higher, blood in his poop, or a fever after a malaria-risk area.'), (3, 99, 'Blood in his poop, or any fever after a malaria-risk area.')))])
         + link('Advice for where you’re going', WEB('https://wwwnc.cdc.gov/travel/')))
