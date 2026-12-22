@@ -357,3 +357,68 @@
 #main .dvst .dvst-credit{font-size:13px;color:#6b6378}
 #main .dvst .card .after{margin-top:10px}
 #main .dvx .rows .ic.c3{background:#e4f1ea}
+
+/* Dec 22: Play ideas, Toys, Books, All milestones (js/dev-library.js) */
+#main .dvx .dvl-picks{row-gap:16px;align-items:start}
+#main .dvx .dvl-picks button.t{display:block;text-align:left}
+#main .dvx .dvl-picks button.t img{aspect-ratio:1/1;object-position:50% 50%}
+#main .dvx .dvl-picks:not(.three) button.t img{aspect-ratio:4/3;object-position:50% 40%}
+#main .dvx .dvl-lone{width:100%}
+#main .dvx .dvl-lone div{flex:1}
+#main .dvx .dvl-lone .chev{flex:none;margin:0;font-size:22px;color:#584684}
+#main .dvx .dvl-steps{list-style:none;margin:12px 0 0;padding:0}
+#main .dvx .dvl-steps li{display:flex;align-items:center;gap:14px;padding:12px 0;font-size:16px;line-height:1.4;color:#33373f}
+#main .dvx .dvl-steps li+li{border-top:1px solid #eceae4}
+#main .dvx .dvl-steps li:last-child{padding-bottom:2px}
+#main .dvx .dvl-steps i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:750 16px/1 inherit;font-style:normal;font-weight:750;color:#584684;background:#ebe6f8}
+#main .dvx .dvl-steps i.c1{background:#fbeae0}
+#main .dvx .dvl-steps i.c2{background:#e3e9f8}
+#main .dvx .dvl-square{aspect-ratio:4/3}
+#main .dvx .dvl-ms .dev-skill{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#main .dvx .dvl-ms .dev-skill .t{flex:1;min-width:0}
+#main .dvx .dvl-ms .dv2-thumb{flex:none;width:60px;height:60px;border-radius:14px;overflow:hidden;position:relative;background:#ebe6f8;padding:0;margin:0}
+#main .dvx .dvl-ms .dv2-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#main .dvx .dvl-ms .dev-media{flex:0 0 100%}
+#main .dvst .dvc .dvc-card>.card:last-child{margin-bottom:0}
+#main .dvx .dvl-toy{aspect-ratio:1/1}
+#main .dvst .dvc .dvc-all span{margin-left:6px}
+#main .dvst .dvc{overflow:hidden}
+#main .dvst .dvc .dvc-card{padding:0;min-width:0}
+
+#main .dvst .dz-signs .dz-sign{all:revert;cursor:pointer;display:block;font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;overflow:visible;text-align:center}
+#main .dvst .dz-signs .dz-sign[hidden]{display:none}
+#main .dvst .dz-signs .dz-sign b{padding:0;font-size:16px}
+#main .dvst .dz-signs .tiles{margin-top:4px}
+#main .dvst .dz-find{margin-top:12px;background:#fff}
+#main .dvst .dz-chips{margin:0 -2px 12px;padding:0 2px}
+#main .dvst .dz-chips button{background:#f3effb;color:#4b4552;padding:9px 14px;border-radius:999px}
+#main .dvst .dz-chips button[aria-pressed="true"]{background:#584684;color:#fff}
+#main .dvst .dvc .hub-embed{margin:4px 0 0}
+#main .dvst .dz-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px}
+#main .dvst .dz-chips button{flex:none;min-height:40px;padding:0 15px;font-size:15px;display:inline-flex;align-items:center}
+
+#main .dvx .dvl-ask{margin:4px 0 0;font-size:16px;font-weight:700;color:#2c2838}
+#main .dvx .dvl-moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:0}
+#main .dvx .dvl-moods button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;border-radius:14px;background:#fff;color:#4b3f6e;font-size:15px;font-weight:700;text-align:center;line-height:1.2}
+#main .dvx .dvl-moods button svg{width:26px;height:26px}
+#main .dvx .dvl-moods button[aria-pressed="true"]{background:#584684;color:#fff}
+#main .dvx .dvl-moods button[aria-pressed="true"] svg{stroke:#fff}
+#main .dvx .dvl-top{display:flex;flex-wrap:wrap;align-items:center;width:100%;background:#fff;border-radius:16px;overflow:hidden}
+#main .dvx .dvl-top[hidden],#main .dvx [data-mood][hidden]{display:none}
+#main .dvx .dvl-top img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+#main .dvx .dvl-top .t{flex:1;min-width:0;padding:12px 0 13px 14px}
+#main .dvx .dvl-top b{display:block;font-size:17px;font-weight:750;color:#191c20;line-height:1.25}
+#main .dvx .dvl-top small{display:block;font-size:14px;color:#55605f;margin-top:2px}
+#main .dvx .dvl-top .chev{flex:none;margin:0 14px 0 8px;font-size:22px;color:#584684}
+
+/* Dec 22: Toys as a story (three picks as photo rows), and a newborn's-eye view of two toys. */
+#main .dvx .dvl-bests{margin-top:6px}
+#main .dvx .dvl-best{padding:10px 0;margin:0;border-radius:0}
+#main .dvx .dvl-best+.dvl-best{border-top:1px solid #e8eae5}
+#main .dvx .dvl-best:last-child{padding-bottom:2px}
+#main .dvx .dvl-best img{width:72px;height:72px}
+#main .dvx .dvl-blur .t img{filter:blur(4px) saturate(.35) contrast(.9);clip-path:inset(0 round 14px)}
+#main .dvx .dvl-toyw{aspect-ratio:3/2}
+#main .dvst .media + .link{min-height:44px}
+#main .dvx .dvl-pose .t img{aspect-ratio:1/1;object-position:50% 50%}
+#main .dvx .dvl-pose1{aspect-ratio:1/1}
