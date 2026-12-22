@@ -125,13 +125,35 @@ html body #main .donebtn,html body #main button.complete{min-height:44px!importa
    They're drawn at the very edge of each drawing's box, so let them draw outside it instead of being cut off. */
 #main svg:has(> path[d^="M80 9l4-7"]),#main svg:has(> path[d^="M5 12 8 3"]),#main svg:has(> g > path[d^="M80 9l4-7"]){overflow:visible}
 
-/* The mark beside the question bubbles was two dashes; it's now the same three-dash mark as everywhere else,
-   mirrored to fan out to the top left (Yarden, Dec 21: "is it only supposed to be two dashes?"). */
-#main .prompts:before{width:20px!important;height:20px!important;top:0!important;left:-4px!important;transform:none!important;border-radius:0!important;background:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27translate%2830%200%29%20scale%28-1%201%29%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012%208%203M13%2015l8-7m-3%2016%209-2%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cg%20transform%3D%27translate%2830%200%29%20scale%28-1%201%29%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012%208%203M13%2015l8-7m-3%2016%209-2%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:1!important}
-#main .ecx .prompts:before{background-color:#17697a!important}
-#main .ccx .prompts:before{background-color:#6b561c!important}
-#main .dvx .prompts:before{background-color:#584684!important}
-#main .hc .prompts:before{background-color:#205b42!important}
-#main .fdx .prompts:before{background-color:#883b5e!important}
-#main .oax .prompts:before{background-color:#8a4a2c!important}
-#main .slx .prompts:before{background-color:#3d5a86!important}
+/* Sparkle dashes once per page (Yarden, Dec 21: "i definitely dont want it to look ai-made").
+   The dashes stay only in the top card: its corner mark, or the + marks around its drawing.
+   Everywhere else they go: small card drawings, feature-card drawings, question-bubble icons and the bubble group. */
+#main svg path:is([d^="M80 9l4-7"],[d^="M76 8l4-7"],[d^="M60 8l3-5"],[d^="M78 6l3-5"],[d^="M76 12l4-7"]){display:none}
+#main :is(section.hero,.hub-detail-head,.dev-area-head) svg path:is([d^="M80 9l4-7"],[d^="M76 8l4-7"],[d^="M60 8l3-5"],[d^="M78 6l3-5"],[d^="M76 12l4-7"]){display:inline}
+#main .spot::before,#main .spot:before,#main .prompts::before,#main .prompts:before,#main .cspark{display:none!important}
+/* No lone last word on titles: pretty on titles only. Not on body text: on paragraphs Chrome's pretty moves several words
+   and the line breaks early, which Yarden doesn't want either. A lone word in body text is fixed with the copy, with her OK. */
+#main :is(h1,h2,h3,h4){text-wrap:pretty}
+
+/* ---------- Dec 21: older detail headers (Development, Health, Sleep subpages) to the top-card spec ---------- */
+/* Page width: 16px side margins like every other guide page (cards 358 at 390). */
+#main .hub-page.hub-detail:not(.care-v2){margin-left:-4px;margin-right:-4px}
+/* Every older detail header: 16px padding, 20px corners, the spec's label, title and lead. */
+#main .hub-page:not(.care-v2) .dev-area-head{padding:16px!important;border-radius:20px!important;margin:0 0 12px!important}
+#main .hub-page:not(.care-v2) .dev-area-head>.hub-context{font:700 12.5px/18.75px Figtree,sans-serif!important;letter-spacing:.625px!important;text-transform:uppercase;margin:0 0 4px!important}
+#main .hub-page:not(.care-v2) .dev-area-head>h1{font:800 24px/26.4px Figtree,sans-serif!important;letter-spacing:-.5px!important;color:#191c20!important;margin:0 0 5px!important;text-wrap:pretty!important}
+#main .hub-page:not(.care-v2) .dev-area-head>.hub-lead{font:400 15px/20.7px Figtree,sans-serif!important;color:#3c4540!important;margin:0!important;max-width:none!important;text-wrap:wrap!important}
+/* Drawing version: text column on the left, a 112px drawing on the right, centered on the whole text block (never a small icon in a box). */
+#main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo){display:grid!important;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-content:center}
+#main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo)>*{grid-column:1}
+#main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo)>.dev-area-head-art{grid-column:2;grid-row:1/span 6;align-self:center;justify-self:end;position:relative;width:112px!important;height:112px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(circle at 50% 54%,color-mix(in srgb,var(--ah-ink,#584684) 20%,transparent) 0 30%,color-mix(in srgb,var(--ah-ink,#584684) 8%,transparent) 48%,transparent 68%)!important;display:grid!important;place-items:center;color:var(--ah-ink,#584684)}
+#main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo)>.dev-area-head-art svg{width:68px!important;height:68px!important;overflow:visible}
+#main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo)>.dev-area-head-art svg *{vector-effect:non-scaling-stroke;stroke-width:3.2px}
+/* The top card's one decoration: three + marks around the drawing. */
+#main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo)>.dev-area-head-art::after{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112'%3E%3Cg stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M14 26v10M9 31h10M96 78v8M92 82h8M88 14v7M84.5 17.5h7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112'%3E%3Cg stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M14 26v10M9 31h10M96 78v8M92 82h8M88 14v7M84.5 17.5h7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+/* Photo version: label, title, lead, then the photo; no small icon above the label. */
+#main .hub-page:not(.care-v2) .dev-area-head.has-photo>.dev-area-head-art{display:none!important}
+/* Section titles on these pages: the card title size, 20/23, 800 (they were 18px, 650). */
+#main .hub-page h2.hub-h2,#main .hub-page h2.hub-h2.fd-gl-h{font:800 20px/23px Figtree,sans-serif!important;letter-spacing:-.42px!important;color:#191c20!important}
+/* Feeding's pages were 8px wider than every other guide (366 vs 358). Same 16px side margins now. */
+html body #main div.fdx.fdx{margin:0!important}

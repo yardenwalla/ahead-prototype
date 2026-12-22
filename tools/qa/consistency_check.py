@@ -83,7 +83,7 @@ if (h1) {
       if (fam(l) !== S.lead.family) bad.push('lead font ' + fam(l));
       if (!near(l.color, S.lead.color)) bad.push('lead color ' + l.color); }
     // the top card's picture is a 112px drawing (or a full-width photo), never a small icon in a box
-    const art = [...card.querySelectorAll('svg, img')].filter(e => vis(e) && !e.closest('button, .eyebrow, .care-verdict, .hub-context')).map(e => e.getBoundingClientRect()).filter(b => b.width >= 16).sort((a, b) => b.width - a.width)[0];
+    const art = [...card.querySelectorAll('svg, img')].filter(e => vis(e) && !e.closest('button, .eyebrow, .care-verdict, .hub-context, .spark, .ah-mark') && !e.matches('.spark')).map(e => (e.parentElement.matches('.dev-area-head-art') && e.parentElement.getBoundingClientRect().width >= 100 ? e.parentElement : e).getBoundingClientRect()).filter(b => b.width >= 16).sort((a, b) => b.width - a.width)[0];
     if (art && art.width < r.width * 0.8 && Math.abs(art.width - S.art) > 8) bad.push(art.width < 70 ? 'small icon instead of a drawing (' + Math.round(art.width) + 'px)' : 'drawing ' + Math.round(art.width) + 'px');
     if (bad.length) out.push({ rule: 'TOPCARD', el: name(card), text: txt(h1), detail: bad.join('; ') });
     blocks.push('topcard');
@@ -227,7 +227,7 @@ for (const e of main.querySelectorAll('h1, h2, h3, p, li, small, figcaption, b, 
     const fits = a.right + space + b2.width <= right - 1, gap = right - a.right;
     // moving one or two words down so the last line isn't a lone word is the orphan rule doing its job, not an early break
     const after = words.slice(i + 1), lastTop = words[words.length - 1].top;
-    if (after.every(w => w.top >= b2.top - 1) && Math.abs(b2.top - lastTop) < lh * 0.5 && after.length <= 2) continue;
+    if (after.every(w => w.top >= b2.top - 1) && Math.abs(b2.top - lastTop) < lh * 0.5 && after.length <= (/^H[1-4]$/.test(e.tagName) ? 3 : 2)) continue;  // titles may move up to three short words
     if (fits && gap > (right - er.left) * 0.18) { out.push({ rule: 'WRAP', el: name(e), text: txt(e), detail: `breaks after "${(e.innerText || '').slice(0, 0)}" with ${Math.round(gap)}px free; max-width ${c.maxWidth}; text-wrap ${c.textWrap || c.textWrapStyle || ''}` }); break; }
   }
 }

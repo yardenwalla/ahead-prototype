@@ -18,6 +18,8 @@
   function fit(n) { var over = n.scrollWidth > n.clientWidth + 2; n.classList.toggle('is-scroll', over); if (!over) return; var on = n.querySelector('.active, [aria-current]'); if (on && !n.getAttribute('data-fit')) { var right = on.offsetLeft + on.offsetWidth + 24 - n.clientWidth; n.scrollLeft = right > 0 ? right : 0; n.setAttribute('data-fit', '1'); n.addEventListener('scroll', function () { n.classList.toggle('is-left', n.scrollLeft > 4); }, { passive: true }); } n.classList.toggle('is-left', n.scrollLeft > 4); }
   function apply() {
     var main = document.getElementById('main'); if (!main) return;
+    // Older detail headers: their drawing takes the guide's ink from the header's own label.
+    [].slice.call(main.querySelectorAll('.dev-area-head')).forEach(function (h) { var lab = h.querySelector('.hub-context'); if (lab) h.style.setProperty('--ah-ink', getComputedStyle(lab).color); });
     var hero = main.querySelector('section.hero'); if (!hero) return;
     var navs = [].slice.call(main.querySelectorAll('nav.tabs')).filter(function (n) {
       return n.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING;
