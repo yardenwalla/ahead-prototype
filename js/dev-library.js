@@ -409,11 +409,18 @@
   const sign = (k, set) => { const l = SG().signSet(set).slice(); if (!l.includes(k)) l.unshift(k); return deck('sign', 'sign', l, l.indexOf(k), 'chg:Development:d:signs', signCard); };
 
   /* ---------- All milestones ----------
-     The one full checklist. Ahead's own photo where one shows the skill; the CDC photo or video still opens on tap. */
+     The one full checklist. Dec 22 (Yarden): photos only, all Ahead's own; tapping one makes it bigger. No CDC videos or stills. */
   const PIC = { 'Laughs': 'tile-6-social', 'Takes turns making sounds with you': 'area-6-talking', 'Blows raspberries': 'tile-2-talking', 'Squeals': 'tile-6-talking', 'Rolls tummy to back': 'roll-tummy-back',
     'Shows different facial expressions': 'play-mirror-faces', 'Looks when you call their name': 'tile-9-social', 'Enjoys peekaboo': 'play-peekaboo', 'Makes repeated babbles': 'tile-9-talking', 'Bangs objects together': 'play-bang-two', 'Looks for a dropped object': 'tile-12-thinking', 'Passes objects between hands': 'tile-9-movement', 'Sits without support': 'sit-own',
     'Joins games like pat-a-cake': 'tile-12-social', 'Waves goodbye': 'tile-12-talking', 'Uses a name for a parent': 'play-song-pause', 'Puts an object in a container': 'play-put-in', 'Looks for something you hide': 'play-hidden-toy', 'Pulls up to stand': 'walk-pull', 'Steps while holding furniture': 'walk-cruise', 'Picks up small things with thumb and finger': '../feeding_new/le-pincer',
     'May be shy or clingy with strangers': 'gen/ms-shy', 'Reacts when you leave': 'gen/ms-leaves', 'Raises arms to be picked up': 'gen/ms-arms-up', 'Gets into sitting': 'gen/ms-gets-up', 'Rakes food with fingers': 'gen/ms-rakes', 'Pauses or stops at “no”': 'gen/ms-no', 'Drinks from an open cup you hold': 'gen/ms-open-cup' };
+  // Every milestone picture in the app comes from here, on every page: Ahead's own photo, never a video.
+  const baseThumb = window.devThumb; let PIC_BY_KEY = null;
+  window.devThumb = key => { if (!PIC_BY_KEY && typeof journeySkillKey === 'function') { PIC_BY_KEY = {}; Object.keys(PIC).forEach(l => { PIC_BY_KEY[journeySkillKey(l)] = PIC[l]; }); }
+    const pic = PIC_BY_KEY && PIC_BY_KEY[key], own = !pic && window.devOwnThumb && devOwnThumb(key);
+    if (pic || own) return { src: pic ? `${D}${pic}.jpg` : `${D}ms/${own}.jpg?v=2`, video: false };
+    const t = baseThumb && baseThumb(key); return t && /^assets\//.test(t.src) ? t : null; };
+  window.devMediaHTML = (key, title) => { const t = devThumb(key); return t ? `<figure class="dev-photo is-own"><img src="${t.src}" alt="${title || ''}" loading="lazy"></figure>` : ''; };
   window.devLibPic = l => PIC[l] ? `${D}${PIC[l]}.jpg` : null;
   const AREA = [['Social', 'How {s} {connect|connects} with you.'], ['Talking', 'How {s} {talk|talks} and {listen|listens}.'], ['Thinking', 'What {s’s} figuring out.'], ['Movement', 'How {s} {move|moves}.']];
   const HERO = { 2: ['{S’s} only just getting started.', 'hero-2'], 4: ['Look at everything {s’s} up to.', 'hero-4'], 6: ['There’s a lot going on in there.', 'area-6-thinking'], 9: ['{S’s} been busy.', 'hero-9'], 12: ['What a year it’s been.', 'hero-12'] };
@@ -485,8 +492,7 @@
       return `<div class="dev-skill r still">${window.devMsThumb(k, t, devLibPic(l))}<span class="t"><b>${F(m[0])}</b>${m[1] ? `<small>${F(m[1])}</small>` : ''}</span>${seen(l) ? `<span class="hub-chip is-done">${F('Seen')} ✓</span>` : `<button class="hub-seen" aria-label="${F('Seen it')}: ${t}" onclick="hubSeen('${k}')">${F('Seen it')}</button>`}<div class="dev-media" hidden></div></div>`; }).join('')}</div></section>`;
     return S().page('all', S().hero('All milestones · by ' + by, HERO[ref][0], `${LEAD[ref]} Most babies do these by ${by}, in no set order.`, S().big(HERO[ref][1], '', '50% 40%'))
       + AREA.map(card).join('')
-      + `<section class="card"><h2>${F('What if something’s missing?')}</h2><p>${F(`Not doing one of these by ${by}? Ask {p} pediatrician. No need to wait for a checkup.`)}</p><p class="after">${F('Lost a skill {s} used to have? Call {p} pediatrician.')}</p></section>`
-      + `<p class="foot">${F('Some photos and videos: CDC, free at cdc.gov. The CDC doesn’t endorse Ahead.')}</p>`); };
+      + `<section class="card"><h2>${F('What if something’s missing?')}</h2><p>${F(`Not doing one of these by ${by}? Ask {p} pediatrician. No need to wait for a checkup.`)}</p><p class="after">${F('Lost a skill {s} used to have? Call {p} pediatrician.')}</p></section>`); };
 
   /* ---------- Routes ---------- */
   const base = window.changesRoute;

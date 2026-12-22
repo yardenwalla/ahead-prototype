@@ -1,7 +1,7 @@
 /* Ahead · Development story pages, Dec 21 (approved by Yarden): one page per promise on the stage page.
    d:sitting:<6|9> "How sitting develops" · d:moving "How babies get moving".
    Built from the stage page's own cards (window.DVX_KIT, js/dev-cohesive.js). Styles: design-src/dev-cohesive/extra.css.
-   Every milestone keeps its "Seen it" and its CDC photo or video. Copy uses {s}/{o}/{p} pronoun tokens. */
+   Every milestone keeps its "Seen it". Photos are Ahead's own. Copy uses {s}/{o}/{p} pronoun tokens. */
 (function () {
   const K = () => window.DVX_KIT;
   const F = s => K().F(s);
@@ -55,15 +55,6 @@
   const tiles = l => `<div class="tiles${l.length === 3 ? ' three' : ''}">${l.map(([src, b, s, alt]) => `<div class="t"><img src="${D + src}${/\.png$/.test(src) ? '' : '.jpg'}" alt="${F(alt || '')}"><b>${F(b)}</b><small>${F(s)}</small></div>`).join('')}</div>`;
   const seeBtn = (l, name) => seen(l) ? `<span class="hub-chip is-done">${F('Seen')} ✓</span>` : `<button class="hub-seen" aria-label="${F('Seen it: ' + name)}" onclick="hubSeen('${key(l)}')">${F('Seen it')}</button>`;
   const rows = l => `<div class="rows">${l.map(([k, b, s, skill], i) => `<div class="r still"><span class="ic c${i}">${ic(I[k])}</span><span class="t"><b>${F(b)}</b><small>${F(s)}</small></span>${seeBtn(skill, b)}</div>`).join('')}</div>`;
-
-  /* A milestone as a tile: its CDC photo, or its CDC video, which opens under the tiles. */
-  const demos = l => `<div class="tiles">${l.map(([b, s, skill]) => { const k = key(skill), t = window.devThumb && devThumb(k), img = t ? `<img src="${t.src}" alt="${F(b)}" onerror="this.remove()">` : '';
-    const pic = t && t.video ? `<button class="dvst-pic" aria-label="${F('Play the video: ' + b)}" onclick="dvstPlay(this,'${k}')">${img}<i aria-hidden="true"></i></button>` : `<div class="dvst-pic">${img}</div>`;
-    return `<div class="t">${pic}<b>${F(b)}</b><small>${F(s)}</small>${seeBtn(skill, b)}</div>`; }).join('')}</div><div class="dvst-media" hidden></div>`;
-  window.dvstPlay = (btn, k) => { const box = btn.closest('.card').querySelector('.dvst-media'); if (!box) return;
-    if (!box.innerHTML && window.devMediaHTML) box.innerHTML = devMediaHTML(k, '');
-    box.querySelectorAll('figcaption small').forEach(x => { x.textContent = 'Video · CDC'; });
-    box.hidden = !box.hidden; if (!box.hidden) box.scrollIntoView({ block: 'nearest' }); };
 
   /* ---------- How sitting develops ---------- */
   const pin = (t, y, dx, dy) => `<i class="dvst-dot" style="left:${dx}%;top:${dy}%"></i><span class="dvst-lab" style="top:${y}%">${F(t)}</span>`;

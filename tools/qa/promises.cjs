@@ -311,4 +311,15 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   check(!/Bring it up at/.test(dv), 'A late milestone never waits for the next checkup');
 }
 
+// 23. Dec 22 (Yarden: "keep them as images for now... more on brand"): every milestone has Ahead's own photo, and none plays or
+//     links to a CDC or YouTube video.
+{
+  const fs = require('node:fs'), path = require('node:path'), root = path.join(__dirname, '../..');
+  for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
+    const h = open(family(age), `chg:Development:d:all:${ref}`), pics = [...h.matchAll(/dv2-thumb[^>]*>\s*<img src="([^"?]+)/g)].map(m => m[1]), n = { 2: 11, 4: 13, 6: 12, 9: 13, 12: 10 }[ref];
+    check(pics.length === n && pics.every(x => fs.existsSync(path.join(root, x))), `All milestones by ${ref} months: ${pics.length} of ${n} have our own photo`);
+    check(!/dv2-play|ytimg|youtube|cdc\.gov/i.test(h), `All milestones by ${ref} months has no videos`);
+  }
+}
+
 console.log(`Promise checks: ${checks} passed`);
