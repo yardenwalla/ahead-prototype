@@ -13,8 +13,8 @@
 #main .hsk .hr{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--rule);background:none;border-radius:0;box-shadow:none;text-align:left;font:inherit;color:inherit;min-height:0}
 #main .hsk .hr:first-child{border-top:0}
 #main .hsk button.hr{cursor:pointer}
-#main .hsk .hic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
-#main .hsk .hic svg{width:32px;height:28px;display:block}
+#main .hsk .hic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+#main .hsk .hic svg{width:29px;height:26px;display:block}
 #main .hsk .ht{flex:1;min-width:0}
 #main .hsk .ht b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
 #main .hsk .ht small{display:block;font-size:14px;line-height:1.38;color:#55605a;margin-top:2px}
@@ -94,3 +94,6 @@
 #main .hsk .hero.hurg .eyebrow,#main .hsk .hero.hurg h1{color:#8a3a27}
 #main .hsk .hurg .hgrid .hic{background:#fff}
 #main .hsk .htop{margin-top:14px!important;padding-top:12px;border-top:1px solid #efcfc3}
+/* Dashes live in the top card only (brand guide, section 13) */
+#main .hsk .prompts:before{display:none}
+#main .hsk .prompts{padding-left:0}
