@@ -229,3 +229,13 @@
 #main .slx.sls .bedbars .bar i{display:block;height:100%;border-radius:7px;background:#f3e2c6}
 #main .slx.sls .bedbars .bar i.ok{background:#a9bad6}
 #main .slx.sls .bedbars .o{font-size:13px;color:#4a5360;line-height:1.2}
+
+/* Sleep training scale (Dec 21) */
+.slx .trainscale { padding: 14px 14px 12px; }
+.slx .trainscale .sc { height: 12px; border-radius: 999px; background: linear-gradient(90deg, #cfe0f5, #f3c9b5); position: relative; }
+.slx .trainscale .sc i { position: absolute; inset: 0; border-radius: inherit; }
+.slx .trainscale .ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.slx .trainscale .ends span { display: flex; flex-direction: column; max-width: 48%; }
+.slx .trainscale .ends span:last-child { text-align: right; }
+.slx .trainscale .ends b { font-size: 15px; color: #1f2a44; }
+.slx .trainscale .ends small { font-size: 13px; color: #5b6478; line-height: 1.35; }
