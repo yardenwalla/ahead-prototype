@@ -149,3 +149,5 @@
 #main .ccs .ccs-ex{background:#fbf5e1;border-radius:14px;margin-top:12px;padding:11px 10px 0}
 #main .ccs .ccs-ex .eyebrow{text-align:center;color:#7a6526}
 #main .ccs .ccs-ex .ccs-heads{margin-top:0;background:none;padding:6px 0 12px}
+/* a longer third label keeps to two lines */
+#main .ccs .ccs-trio.wide3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);gap:4px}
