@@ -198,7 +198,7 @@
   const toInput = h => `${pad(Math.floor(h))}:${pad(Math.round((h % 1) * 60))}`;
   // One timeline component for both tabs: time on the left, a dot in the chart's colors, then the line.
   // kind: done | awake | nap | cat | night
-  const tl = items => `<ol class="dz-tl">${items.map(([k, time, title, sub]) => `<li class="dz-k-${k}"><span class="dz-tl-time">${time.replace(/^(\d+) (am|pm)$/, '$1:00 $2')}</span><i aria-hidden="true">${k === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>' : ''}</i><span class="dz-tl-copy"><b>${F(title)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
+  const tl = items => `<ol class="dz-tl">${items.map(([k, time, title, sub, range]) => `<li class="dz-k-${k}"><span class="dz-tl-time">${range || time.replace(/^(\d+) (am|pm)$/, '$1:00 $2')}</span><i aria-hidden="true">${k === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>' : ''}</i><span class="dz-tl-copy"><b>${F(title)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
   const napKind = n => n[0] === 'Catnap' ? 'cat' : 'nap';
   function planBody(v) {
     const D = DAY[v], P = planFor(v), items = [], cap = 20.25;
@@ -211,7 +211,7 @@
       if (i === P.ev && P.ev > 0 && P.short && !isCat) { hi = lo; lo = Math.max(lo - 0.5, 1.5); }
       const s0 = q(t + lo), s1 = q(t + hi), n = D.naps[i];
       if (n[0] === 'Catnap' && s0 > 17.25) { items.push(['cat', '—', 'Skip the catnap', 'It’s running late, so bedtime moves a little earlier instead']); late = true; break; }
-      items.push([napKind(n), one(s0), i === P.ev ? (n[0] === 'Catnap' ? 'Catnap' : 'Next nap') : n[0], `Between ${rng(s0, s1)}` + (n[0] === 'Catnap' ? ', for 30–45 minutes' : `, about ${D.len[i] === 1.25 ? '1–1½ hours' : '45 minutes'}`)]);
+      items.push([napKind(n), one(s0), i === P.ev ? (n[0] === 'Catnap' ? 'Catnap' : 'Next nap') : n[0], n[0] === 'Catnap' ? '30–45 minutes' : `About ${D.len[i] === 1.25 ? '1–1½ hours' : '45 minutes'}`, rng(s0, s1)]);
       t = (s0 + s1) / 2 + D.len[i];
     }
     const last = D.wins[D.wins.length - 1];
@@ -219,13 +219,12 @@
     if (late) { b0 = 18.5; b1 = 19; }
     b0 = Math.min(b0, cap - 0.5); b1 = Math.min(Math.max(b1, b0), cap);
     const early = b0 < D.bed - 0.2;
-    items.push(['night', one(b0), 'Bedtime', `Between ${rng(b0, b1)}` + (early && !(isCat && P.long) ? '. An earlier night is fine after short naps' : '')]);
+    items.push(['night', one(b0), 'Bedtime', late || (early && P.short) ? 'Earlier is fine tonight' : 'Wind down before', rng(b0, b1)]);
     const chips = [0, ...D.naps.map((_, i) => i + 1)].map(i => `<button aria-pressed="${i === P.ev}" onclick="dzPlan(${v},'ev',${i})">${F(evLabel(i))}</button>`).join('');
     return `<section class="dz-pin"><h2 class="hub-h2">${F('What just ended?')}</h2><div class="dz-sseg is-${D.naps.length + 1}">${chips}</div>`
       + `<h2 class="hub-h2">${F('At what time?')}</h2><label class="dz-when">${ic('clock', 'Sleep', 0)}<span class="dz-when-v">${one(P.t)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="time" value="${toInput(P.t)}" aria-label="${F('At what time?')}" onchange="dzPlan(${v},'t',this.value)"></label>`
       + (P.ev > 0 ? `<h2 class="hub-h2">${F('How long was it?')}</h2><div class="dz-sseg">${(isCat ? [['About 30–45 minutes', false, 'long'], ['Longer than that', true, 'long']] : [['Under 45 minutes', true, 'short'], ['About usual', false, 'short']]).map(([l, on, k]) => `<button aria-pressed="${!!P[k] === on}" onclick="dzPlan(${v},'${k}',${on})">${F(l)}</button>`).join('')}</div>` : '')
-      + `</section><h2 class="hub-h2">${F('The rest of today')}</h2><section class="dz-tlcard">${tl(items)}</section>`
-      + `<div class="sv2-note"><i>${hubArt('eye', 'Sleep')}</i><p><b>${F('Watch {o}, not the clock.')}</b> ${F('Yawning, rubbing eyes or looking away means it’s time, even a little early.')}</p></div>`;
+      + `</section><h2 class="hub-h2">${F('The rest of today')}</h2><section class="dz-tlcard">${tl(items)}</section>`;
   }
   window.dzPlan = (v, k, val) => { const P = planFor(v);
     if (k === 'ev') { P.ev = +val; P.t = P.ev === 0 ? 7 : DAY[v].naps[P.ev - 1][2]; P.short = false; P.long = false; }

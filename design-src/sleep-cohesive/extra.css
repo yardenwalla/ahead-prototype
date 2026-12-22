@@ -265,3 +265,46 @@
 #main .slx.sls .anno .pin { position: absolute; transform: translateY(-50%); background: #fff; color: #1f2a44; border-radius: 999px; padding: 5px 11px; font: 700 13px Inter, sans-serif; white-space: nowrap; box-shadow: 0 2px 8px rgba(20, 30, 50, .18); }
 #main .slx.sls .anno .pin.r { transform: translate(-100%, -50%); }
 #main .slx.sls .card .trainscale { margin: 14px 0 6px; padding: 0; }
+
+/* Dec 22: Sleep subpages brought up to Development's level */
+#main .slx.sls .ringed img{aspect-ratio:1/.86;object-fit:cover;width:100%;display:block}
+#main .slx.sls .waits .wt{display:grid;grid-template-columns:64px repeat(3,1fr);gap:6px;align-items:center;margin-top:8px}
+#main .slx.sls .waits .wt b{font-size:14px;font-weight:600;color:#4a5360;text-align:center}
+#main .slx.sls .waits .wt b.n{text-align:left;font-weight:700;color:#191c20}
+#main .slx.sls .waits .wt i{font-style:normal;font-weight:700;font-size:17px;height:38px;border-radius:10px;display:grid;place-items:center}
+#main .slx.sls .fade .bar i.up{color:#6d4a18;font-weight:700}
+#main .slx.sls .findit{display:flex;align-items:stretch;gap:6px;margin-top:14px}
+#main .slx.sls .findit>div{flex:1;text-align:center;background:#f0f4fb;border-radius:14px;padding:12px 4px}
+#main .slx.sls .findit>div.on{background:#3d5a86}
+#main .slx.sls .findit>span{align-self:center;color:#4e668d;font-size:20px}
+#main .slx.sls .findit small{display:block;font-size:14px;color:#4a5360;line-height:1.3}
+#main .slx.sls .findit b{display:block;font-size:20px;color:#191c20;margin-top:2px}
+#main .slx.sls .findit .on small,#main .slx.sls .findit .on b{color:#fff}
+#main .slx.sls .naprows .nr{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px;margin-top:8px}
+#main .slx.sls .naprows .nr b{font-size:14px;color:#191c20}
+#main .slx.sls .naprows .tr{position:relative;height:28px;border-radius:9px;background:#f7e3c9}
+#main .slx.sls .naprows .tr i{position:absolute;top:0;bottom:0;border-radius:8px;background:#3d5a86}
+#main .slx.sls .naprows .nx{position:relative;height:20px;margin:6px 0 0 48px;font-size:13px;color:#4a5360}
+#main .slx.sls .naprows .nx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#main .slx.sls .cryc{display:block;width:100%;height:auto;margin-top:6px}
+#main .slx.sls .hero .dzwrap{padding:14px}
+#main .slx.sls .dzwrap .dz-pin{margin:0;padding:0;background:none;border:0;box-shadow:none}
+#main .slx.sls .dzwrap .hub-h2{font-size:16px;font-weight:700;margin:16px 0 8px;color:#191c20}
+#main .slx.sls .dzwrap .dz-pin>.hub-h2:first-child{margin-top:0}
+#main .slx.sls .dzwrap .dz-sseg{background:#e7eefa;border-radius:999px;padding:0;gap:0;margin:0}
+#main .slx.sls .dzwrap .dz-sseg button{border-radius:999px;font-weight:700;color:#3d5a86}
+#main .slx.sls .dzwrap .dz-sseg button[aria-pressed="true"]{background:#3d5a86;color:#fff}
+#main .slx.sls .dzwrap .dz-when{border:0;background:#f0f4fb;border-radius:14px;padding:10px 14px;margin:0;min-height:48px}
+#main .slx.sls .dzwrap .dz-when>*:first-child{display:none}
+#main .slx.sls .dzwrap .dz-when-chev{color:#3d5a86}
+#main .slx.sls .dzwrap .dz-tlcard{border:0;border-top:1px solid #dfe7f4;border-radius:0;background:none;padding:12px 0 0;margin:0}
+#main .slx.sls .dzwrap>.hub-h2,#main .slx.sls .dzwrap [id^=dz-plan]>.hub-h2{margin-bottom:10px}
+#main .slx.sls .dzwrap .dz-tl li{grid-template-columns:104px 22px 1fr;padding:6px 0 10px}
+#main .slx.sls .dzwrap .dz-tl li:not(:last-child)::after{left:122px;top:26px;background:#d6e1f4}
+#main .slx.sls .dzwrap .dz-tl-time{white-space:normal;line-height:1.3;color:#4a5360}
+#main .slx.sls .dzwrap .dz-tl b{font-size:16px;font-weight:700}
+#main .slx.sls .dzwrap .dz-tl small{font-size:14px;color:#4a5360;margin-top:0}
+#main .slx.sls .dzwrap .dz-tl i{box-shadow:0 0 0 3px #fff}
+#main .slx.sls .dzwrap .dz-tl .dz-k-nap i{background:#7f97bf}
+#main .slx.sls .dzwrap .dz-tl .dz-k-cat i{background:#a9bad6}
+#main .slx.sls .dzwrap .dz-tl .dz-k-night i,#main .slx.sls .dzwrap .dz-tl .dz-k-done i{background:#3d5a86}

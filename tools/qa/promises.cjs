@@ -332,4 +332,17 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   check(!/to watch it/.test(open(family(8), 'chg:Development:d:signs')), 'Baby signs never says to watch');
 }
 
+// 25. Dec 22: every Sleep page opens in the one design at every age, old addresses land on the page that answers them,
+// and the Crying page Home points to keeps its safety lines and the fever rule for the baby's age.
+{
+  const SL = ['settle', 'safe', ...[0, 1, 2, 3, 4].map(i => `d:method:${i}`), ...'steps0 yoursleep transfer swaddle safegrow daynight stretch routine swaddleoff regress naps bedtime wakes nightfeeds arms goodbye predictable day:2 catnap day:3 where mattress challenges away crying after rough crib lovey earlybed napsearly rolling hiccups nightwake props settle4 shortnap'.split(' ').map(x => 'd:' + x)];
+  for (const age of [0.5, 2.5, 5, 7, 10]) { const a = family(age);
+    for (const r of SL) { const h = open(a, `chg:Sleep:${r}`), plain = h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '');
+      check(/class="slx sls/.test(h) && !/\{[^}]*\}|undefined|NaN/.test(plain), `Sleep ${r} at ${age} months opens in the Sleep design with no unfilled words`);
+      for (const [, to] of h.matchAll(/openPage\('(chg:Sleep:[^']+)'/g)) if (/:d:|settle|safe/.test(to)) check(/class="slx sls/.test(open(a, to)), `Sleep ${r}: its link ${to} opens a finished page`); } }
+  for (const [age, f] of [[1, '100.4°F'], [4, '101°F'], [8, '103°F']]) { const t = text(open(family(age), 'chg:Sleep:d:crying'));
+    check(t.includes(f) && /Never shake a baby/.test(t) && /Call 911/.test(t) && /on (his|her|their) back/.test(t), `Crying at ${age} months: fever rule ${f}, never shake, on the back, 911`); }
+  check(/chg:Sleep:d:after/.test(open(family(10), 'chg:Sleep:s:4')), 'Two naps: "One big nap" opens its own page');
+}
+
 console.log(`Promise checks: ${checks} passed`);
