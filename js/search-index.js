@@ -147,7 +147,7 @@ window.SEARCH_DEEP = [["topic:Development","Development & play","What to look fo
 ["chg:Sleep:d:crying","","Crying a lot","Hard to settle in the evening",7,1],
 ["chg:Sleep:d:daynight","","Days and nights mixed","Awake when you’re not",7,1],
 ["chg:Sleep:d:yoursleep","","Getting more sleep yourself","Shifts, safe night feeds, and you",8191,1],
-["chg:Health:d:sick-rectal","","Take a rectal temperature","Four quick steps",8191,1],
+["chg:Health:d:sick-rectal","","Take a rectal temperature","How to do it, and what it means",8191,1],
 ["chg:Health:d:medicine","","Giving medicine","The right tool, and the right dose",8191,1],
 ["chg:Safety:d:step:swaddle","","Stop swaddling at the first try to roll","Some babies try at 2 months",8191,1],
 ["chg:Safety:d:step:bassinet","","Move to the crib","Once {s} {try|tries} to roll or push up, or at its weight limit",8191,1],
