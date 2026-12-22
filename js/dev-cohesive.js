@@ -36,7 +36,8 @@
     sprout: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M44 62V40m0 4c-9 0-13-5-13-12 9 0 13 4 13 12Zm0-6c0-7 5-11 13-11 0 7-5 11-13 11Z"/>`, false),
     hand: f => art(`<circle cx="44" cy="42" r="28" fill="${f || BLUE}"/><path d="M36 46V30a3 3 0 0 1 6 0v12m0-14a3 3 0 0 1 6 0v14m0-11a3 3 0 0 1 6 0v17a12 12 0 0 1-12 12c-6 0-9-3-12-8l-4-7a3 3 0 0 1 5-3l3 4"/>`, false),
     foot: f => art(`<circle cx="44" cy="42" r="28" fill="${f || BLUE}"/><path d="M41 64c-6 0-9-5-8-12 1-6 3-11 8-11s7 5 7 11c0 4 1 6 1 8 0 3-3 4-8 4Z"/><circle cx="36" cy="32" r="2.2"/><circle cx="42" cy="29" r="2.4"/><circle cx="48" cy="31" r="2.2"/><circle cx="53" cy="35" r="1.9"/>`, false),
-    pinch: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M30 56q2-14 12-18l8-8a3 3 0 0 1 4 4l-6 7 8-2a3 3 0 0 1 2 5l-10 4"/><circle cx="58" cy="28" r="3" fill="${INK}"/>`, false)
+    pinch: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M30 56q2-14 12-18l8-8a3 3 0 0 1 4 4l-6 7 8-2a3 3 0 0 1 2 5l-10 4"/><circle cx="58" cy="28" r="3" fill="${INK}"/>`, false),
+    mouth: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M35 34v2M53 34v2"/><circle cx="44" cy="53" r="8" fill="#fff"/><circle cx="44" cy="53" r="3"/>`)
   };
   /* Drawings from the shared Health / Childcare / Everyday care set (design-src/care-cohesive/icon-library.md), in Development ink */
   const LIB = {
@@ -106,7 +107,8 @@
           links: [['How sitting develops', 'chg:Development:d:sitting:6']] }],
       firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null, 'feet'],
         ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i, 'sounds:6'],
-        ['smile', 'Laughing out loud', 'Try peekaboo or silly sounds.', 'Social', /laugh/i, 'smiles:6']]],
+        ['smile', 'Laughing out loud', 'Try peekaboo or silly sounds.', 'Social', /laugh/i, 'smiles:6'],
+        ['mouth', 'Tasting everything', 'That’s how {s} {learn|learns} what it is.', 'Thinking', null, 'mouthing']]],
       next: ['6–8 months', 'A whole new way to play.', 'Soon, both hands are free to explore.']
     },
     9: {
@@ -137,7 +139,8 @@
         { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is the tricky bit.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
       firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i, 'hands:12'],
         ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i, 'sounds:12'],
-        ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i, 'waving']]],
+        ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i, 'waving'],
+        ['eye', 'Copying you', 'From clapping to answering the phone.', 'Social', null, 'copying']]],
       signs: ['And {s} has more to say.', 'Add a few new signs to the ones {s} {know|knows}.', [['eat', 'Eat'], ['water', 'Water'], ['help', 'Help']], 'More baby signs'],
       next: ['from 12 months', 'Those first wobbly steps.', 'Walking, climbing and getting into everything.', true]
     }

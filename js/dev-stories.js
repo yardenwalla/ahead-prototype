@@ -227,7 +227,7 @@
   const goodbyes = () => page('goodbyes', hero('When goodbyes get hard', 'Suddenly, only you will do.', '{S} {know|knows} you’re still out there somewhere, and {s} {want|wants} you back.', big('m6-familiar-people', 'A dad holding a laughing baby', '50% 20%'))
     + sec('So how do you leave?', 'Quickly, and out loud. Slipping out can make {o} watch you more closely.', round([['heart', 'A hug', 'One good one'], ['chat', 'A line', '“Back soon!”'], ['door', 'Then go', 'Even if {s} {cry|cries}']]))
     + sec('Peekaboo is goodbye practice.', 'You disappear, then come right back.', tiles([['play-peekaboo', 'Behind your hands', 'Gone… and back', 'A mom playing peekaboo'], ['play-peek-corner', 'Around the sofa', 'Gone a little longer', 'A mom peeking around a sofa']]))
-    + good('clock', 'It comes and goes.', 'Often around 8 to 10 months. Bedtime can feel it, too.', ['Easier bedtime goodbyes', 'chg:Sleep:d:goodbye'])
+    + good('clock', 'It does get easier.', 'It often starts around 9 months, and fades by about age 2. Bedtime can feel it, too.', ['Easier bedtime goodbyes', 'chg:Sleep:d:goodbye'])
     + firstsBy(9, 'Signs {s} {miss|misses} you.', [['heart', 'Reacts when you go', 'Looks, reaches or cries.', 'Reacts when you leave'], ['face', 'Loves peekaboo', 'Waits for your face.', 'Enjoys peekaboo']]));
 
   const waving = () => page('waving', hero('Waving bye-bye', 'Bye-bye! Bye-bye! Bye-bye!', 'Once {s} {get|gets} the hang of it, everybody gets a wave. Even the fridge.', big('tile-12-talking', 'A baby waving', '50% 30%'))
