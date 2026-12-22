@@ -130,11 +130,12 @@ P['car'] = (
        'Facing back, the seat catches his head, neck and back in a sudden stop.',
        pair([('mid', 'FROM BIRTH', 'seat-infant.jpg', 'Infant seat', 'Clicks in and out'),
              ('mid', 'MORE ROOM TO GROW', 'seat-convertible.jpg', 'Convertible seat', 'Faces back for years')]))
- + card('Ready to install it?', '', bignum('1', ' inch', 'The most it should move when you wiggle it at the belt.')
+ + card('Ready to install it?', 'Once it’s in, grip it where the seat belt goes through and tug. It should move less than 1 inch.',
+        pins('seat-wiggle.svg', [('Hold here', 45.75, 55, 't'), ('Less than 1 inch', 55.5, 89, 'r')], '50% 50%')
         + cnote('shield', 'Skip extras like head pillows. They weren’t crash-tested.')
         + cnote('snow', 'Puffy coat off before you buckle. It squashes in a crash, leaving the straps loose.')
         + link('Install it and check his fit', "openPage('chg:Safety:d:step:seat')") + link('Find a free car seat check', WEB('https://www.nhtsa.gov/car-seats-and-booster-seats')))
- + card('When does he move up?', 'His seat’s height, weight and headroom limits tell you, not his age. He’ll face back well past 2.',
+ + card('When does he move up?', 'His seat’s height, weight and headroom limits tell you, not his age. Many toddlers face back well past 2.',
         cnote('car', 'Legs touching the seat back? That’s fine. His knees just bend.'))
  + card('Riding in someone else’s car?', '', rows([('car', 'A taxi or a friend’s car', 'Bring his seat. Some work without the base. Check yours.'),
                                                    ('shield', 'Borrowing a seat?', 'Never crashed, not expired or recalled, and no missing parts.')]))
@@ -162,7 +163,7 @@ P['stroller'] = (
  + card('Use the canopy, not a blanket.', 'The canopy shades him and lets air move. A blanket over the top traps heat underneath.', '', 'sun')
  + card('He won’t always be lying down.', '', kits([('flat', 'At first', 'Lying back flat, or his infant seat clicked on.'),
                                                        ('upright', 'Once he’s ready', 'Sitting up, once his head is steady and the stroller allows it.')]))
- + card('Going a little farther?', '', rows([('seat', 'His car seat on the frame', 'Listen for the click, then tug to check.'),
+ + card('From the car, or onto a bus?', '', rows([('seat', 'His car seat on the frame', 'Listen for the click, then tug to check.'),
                                             ('bus', 'On a bus or train', 'Brakes on, and a hand on it the whole ride.')]))
  + gk('Stopping for a minute?', 'Brakes on, and the bag in the basket. Hung on the handles, it can tip the stroller.', 'bag')
  + card('What if the walk turns into a nap?', 'As soon as you can, move him onto his back in a firm, flat sleep space.', '', 'moon')
@@ -204,8 +205,9 @@ P['fx-airport'] = (tabs(FK, FL, 1)
 P['fx-board'] = (tabs(FK, FL, 2)
  + vhero('ON BOARD', 'Those little ears might need a hand.', 'Swallowing helps his ears pop. Offer a feed or pacifier going up and down.', curve())
  + card('During takeoff and landing.', '', rows([('moon', 'Already asleep?', 'No need to wake him. Sleeping babies swallow, too.'),
-                                                ('plane', 'In the carrier?', 'On your lap, take him out for taxi, takeoff and landing.')]))
- + card('And the rest of the flight?', '', igrid([('moon', 'Napping', 'Stay buckled'), ('diaper', 'Diaper time', 'Ask the crew'), ('heart', 'Restless', 'A little walk')]))
+                                                ('plane', 'In the carrier?', 'Take him out while the plane moves on the ground, takes off and lands.')]))
+ + card('And the rest of the flight?', '', rows([('moon', 'He’s fallen asleep', 'In his own seat, keep him buckled in his car seat. On your lap, keep holding him.'),
+                                               ('diaper', 'He needs a fresh diaper', 'Ask which bathroom has a changing table.')]))
  + gk('He’s allowed to be on that plane, too.', 'If he cries, comfort him however works. Most people get it.', 'heart')
  + nxt('You’ve landed', 'fx-arrive') + EXPLORE)
 P['fx-arrive'] = (tabs(FK, FL, 3)
@@ -245,7 +247,7 @@ P['ax-arrive'] = (tabs(AK, AL, 1)
  + gk('Keep day one simple.', 'A feed, a nap and a little walk might be plenty.', 'heart')
  + nxt('While you’re there', 'ax-there') + EXPLORE)
 P['ax-there'] = (tabs(AK, AL, 2)
- + vhero('WHILE YOU’RE THERE', 'A few small swaps at mealtimes.', 'Tummy bugs abroad mostly come from tap water and food that wasn’t cooked.',
+ + vhero('WHILE YOU’RE THERE', 'A few small swaps at mealtimes.', 'Where tap water isn’t safe, these swaps help prevent most tummy bugs.',
          igrid([('drop', 'Safe water', 'Bottled or boiled'), ('ice', 'No ice', 'It’s made from tap water'), ('fruit', 'Hot food', 'Or fruit you peel')])
          + para(agc((0, 6, 'These are for your meals for now.'), (6, 99, 'For him too, in textures he can manage.'))))
  + card('And if he gets a tummy bug?', agc((0, 6, 'Keep offering his usual milk, since babies dry out fast. A doctor may suggest a rehydration drink.'), (6, 99, 'Keep offering his milk, and familiar foods if he wants them. A doctor may suggest a rehydration drink.')), '', 'bottle')
