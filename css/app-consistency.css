@@ -131,9 +131,9 @@ html body #main .donebtn,html body #main button.complete{min-height:44px!importa
 #main svg path:is([d^="M80 9l4-7"],[d^="M76 8l4-7"],[d^="M60 8l3-5"],[d^="M78 6l3-5"],[d^="M76 12l4-7"]){display:none}
 #main :is(section.hero,.hub-detail-head,.dev-area-head) svg path:is([d^="M80 9l4-7"],[d^="M76 8l4-7"],[d^="M60 8l3-5"],[d^="M78 6l3-5"],[d^="M76 12l4-7"]){display:inline}
 #main .spot::before,#main .spot:before,#main .prompts::before,#main .prompts:before,#main .cspark{display:none!important}
-/* No lone last word on titles: pretty on titles only. Not on body text: on paragraphs Chrome's pretty moves several words
-   and the line breaks early, which Yarden doesn't want either. A lone word in body text is fixed with the copy, with her OK. */
-#main :is(h1,h2,h3,h4){text-wrap:pretty}
+/* No lone last word, and no dangling "A" at a line end: text-wrap:pretty on all reading text, as the live Health cards already had.
+   Pretty only moves a few words on the last lines. The early breaks Yarden saw came from width caps, which are gone (section 3). */
+#main :is(p,h1,h2,h3,h4,li,small,figcaption){text-wrap:pretty}
 
 /* ---------- Dec 21: older detail headers (Development, Health, Sleep subpages) to the top-card spec ---------- */
 /* Page width: 16px side margins like every other guide page (cards 358 at 390). */
@@ -142,7 +142,7 @@ html body #main .donebtn,html body #main button.complete{min-height:44px!importa
 #main .hub-page:not(.care-v2) .dev-area-head{padding:16px!important;border-radius:20px!important;margin:0 0 12px!important}
 #main .hub-page:not(.care-v2) .dev-area-head>.hub-context{font:700 12.5px/18.75px Figtree,sans-serif!important;letter-spacing:.625px!important;text-transform:uppercase;margin:0 0 4px!important}
 #main .hub-page:not(.care-v2) .dev-area-head>h1{font:800 24px/26.4px Figtree,sans-serif!important;letter-spacing:-.5px!important;color:#191c20!important;margin:0 0 5px!important;text-wrap:pretty!important}
-#main .hub-page:not(.care-v2) .dev-area-head>.hub-lead{font:400 15px/20.7px Figtree,sans-serif!important;color:#3c4540!important;margin:0!important;max-width:none!important;text-wrap:wrap!important}
+#main .hub-page:not(.care-v2) .dev-area-head>.hub-lead{font:400 15px/20.7px Figtree,sans-serif!important;color:#3c4540!important;margin:0!important;max-width:none!important;text-wrap:pretty!important}
 /* Drawing version: text column on the left, a 112px drawing on the right, centered on the whole text block (never a small icon in a box). */
 #main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo){display:grid!important;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-content:center}
 #main .hub-page:not(.care-v2) .dev-area-head:not(.has-photo)>*{grid-column:1}

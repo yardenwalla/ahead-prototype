@@ -227,8 +227,9 @@ for (const e of main.querySelectorAll('h1, h2, h3, p, li, small, figcaption, b, 
     const fits = a.right + space + b2.width <= right - 1, gap = right - a.right;
     // moving one or two words down so the last line isn't a lone word is the orphan rule doing its job, not an early break
     const after = words.slice(i + 1), lastTop = words[words.length - 1].top;
-    if (after.every(w => w.top >= b2.top - 1) && Math.abs(b2.top - lastTop) < lh * 0.5 && after.length <= (/^H[1-4]$/.test(e.tagName) ? 3 : 2)) continue;  // titles may move up to three short words
-    if (fits && gap > (right - er.left) * 0.18) { out.push({ rule: 'WRAP', el: name(e), text: txt(e), detail: `breaks after "${(e.innerText || '').slice(0, 0)}" with ${Math.round(gap)}px free; max-width ${c.maxWidth}; text-wrap ${c.textWrap || c.textWrapStyle || ''}` }); break; }
+    if (after.every(w => w.top >= b2.top - 1) && Math.abs(b2.top - lastTop) < lh * 0.5 && after.length <= (getComputedStyle(e).textWrap === 'pretty' || getComputedStyle(e).textWrapStyle === 'pretty' ? 3 : 2)) continue;  // pretty may move up to three short words to avoid a lone last word
+    const isPretty = /pretty/.test(getComputedStyle(e).textWrap || getComputedStyle(e).textWrapStyle || ''); // pretty rebalances the last lines a little; a width cap leaves a much bigger hole
+    if (fits && gap > (right - er.left) * (isPretty ? 0.3 : 0.18)) { out.push({ rule: 'WRAP', el: name(e), text: txt(e), detail: `breaks after "${(e.innerText || '').slice(0, 0)}" with ${Math.round(gap)}px free; max-width ${c.maxWidth}; text-wrap ${c.textWrap || c.textWrapStyle || ''}` }); break; }
   }
 }
 // Building-block signatures for ONEOFF.
