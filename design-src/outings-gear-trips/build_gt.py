@@ -134,10 +134,10 @@ P['car'] = (
  + card('When is it time for a bigger seat?', '', igrid([('growth', 'Height', 'Too tall'), ('scale', 'Weight', 'Too heavy'), ('face', 'Headroom', 'Near the top')])
         + para('Whichever comes first. The bigger seat still faces back.')
         + cnote('car', 'Feet touching the seat back? That’s fine. His knees just bend.'))
- + card('Give it a little wiggle.', '', bignum('1', ' inch', 'The most it should move, held at the belt.')
+ + card('Is his seat in tight enough?', '', bignum('1', ' inch', 'Grip the seat where the belt goes through and tug. It shouldn’t move more than this.')
         + link('Install it and check his fit', "openPage('chg:Safety:d:step:seat')") + link('Find a free car seat check', WEB('https://www.nhtsa.gov/car-seats-and-booster-seats')))
- + card('Before you buckle him in.', '', kits([('snow', 'Coat off', 'Tuck a blanket over the straps instead.'),
-                                              ('shield', 'No extras', 'Only what came with the seat.')]))
+ + card('Before you buckle him in.', '', kits([('snow', 'Coat off', 'Puffy coats squash in a crash, leaving the straps loose.'),
+                                              ('shield', 'No extras', 'Pillows and inserts weren’t crash tested with it.')]))
  + card('Riding in someone else’s car?', '', rows([('car', 'A taxi or a friend’s car', 'Bring his seat. Some work without the base. Check yours.'),
                                                    ('shield', 'Borrowing a seat?', 'Never crashed, not expired or recalled, and no missing parts.')]))
  + gk('One last look before you walk away.', 'Never leave him in the car, even for a minute. It heats up fast.', 'eye')
