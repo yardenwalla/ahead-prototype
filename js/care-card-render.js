@@ -31,12 +31,14 @@ window.aheadCareCard = function (d, inApp) {
   if ((d.calm || []).length) know.push(row('heart', 'feed', `If ${esc(they)}${they === 'they' ? '’re' : '’s'} upset, try`, esc(d.calm.map(cap).join(', '))));
   if (d.allergy) know.push(row('shield', 'peach', 'Allergies and medicines', esc(d.allergy)));
   if (d.other) know.push(row('note', 'nap', 'Also', esc(d.other)));
-  if (know.length) h += `<h2 class="acc-h2">Good to know</h2><div class="list">${know.join('')}</div>`;
+  // Always on the card, whatever the family has filled in.
+  know.push(row('shield', 'peach', 'If the crying won’t stop', `Lay ${n} in the crib and take a minute. Never shake a baby.`));
+  h += `<h2 class="acc-h2">Good to know</h2><div class="list">${know.join('')}</div>`;
   // Who to call: each one taps to call.
   const calls = d.par && (d.par[0] || d.par[1]) ? [row('phone', 'green', `Parent${d.par[1] ? ' · ' + esc(d.par[1]) : ''}`, esc(d.par[0] || 'Parent'), d.par[1] ? '<span class="call-btn">Call</span>' : '', d.par[1] ? 'tel:' + tel(d.par[1]) : '')] : [];
   calls.push(...(d.c || []).filter(c => c[0] || c[1]).map(([nm, ph]) => row('phone', 'green', `Backup${ph ? ' · ' + esc(ph) : ''}`, esc(nm || 'Backup'), ph ? '<span class="call-btn">Call</span>' : '', ph ? 'tel:' + tel(ph) : '')));
   if (d.doc && (d.doc[0] || d.doc[1])) calls.push(row('steth', 'blue', `Pediatrician${d.doc[1] ? ' · ' + esc(d.doc[1]) : ''}`, esc(d.doc[0] || 'Pediatrician'), d.doc[1] ? '<span class="call-btn">Call</span>' : '', d.doc[1] ? 'tel:' + tel(d.doc[1]) : ''));
-  if (calls.length) h += `<h2 class="acc-h2">Who to call</h2><div class="list">${calls.join('')}</div><p class="note">In an emergency, call 911 first.</p>`;
+  h += `<h2 class="acc-h2">Who to call</h2>${calls.length ? `<div class="list">${calls.join('')}</div>` : ''}<p class="note">In an emergency, call 911 first.</p>`;
   // Safe sleep, always included, in the calm night color.
   h += `<section class="night"><span class="night-art"><svg viewBox="0 0 80 30" aria-hidden="true"><path d="M14 3a12 12 0 1 0 10 18A10 10 0 0 1 14 3Z" fill="#8e9ad0"/><rect x="32" y="12" width="40" height="8" rx="4" fill="#c9cff0"/></svg></span><small>Every sleep, every time</small><p>${esc(d.a || '')}</p><span>No blankets, pillows or bumpers. Car seats, swings and couches aren’t for sleep.</span></section>`;
   if (!inApp) h += `<p class="thanks">Thank you for helping. ${n} is lucky to have you.</p>`;

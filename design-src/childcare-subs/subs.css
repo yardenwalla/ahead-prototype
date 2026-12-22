@@ -127,3 +127,27 @@
 /* links are at least 40px tall to tap */
 #main .ccs .link{min-height:40px;padding-top:9px;padding-bottom:0;margin-bottom:-4px}
 #main .ccs .feature .link{min-height:36px;margin-top:4px;margin-bottom:-8px;padding-top:0}
+/* three short things across */
+#main .ccs .ccs-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
+#main .ccs .ccs-trio .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 7px}
+#main .ccs .ccs-trio .ic svg{width:36px;height:32px;display:block}
+#main .ccs .ccs-trio b{display:block;font:700 16px/1.25 Inter,sans-serif}
+#main .ccs .ccs-trio small{display:block;font-size:14px;line-height:1.35;color:#5d5a50;margin-top:2px}
+/* a count you can see */
+#main .ccs .ccs-heads{display:flex;align-items:center;justify-content:center;gap:10px;background:#fbf5e1;border-radius:14px;padding:14px 10px;margin-top:12px}
+#main .ccs .ccs-heads svg{width:52px;height:46px;flex:none}
+#main .ccs .ccs-heads>svg:first-child{width:68px;height:60px}
+#main .ccs .ccs-heads i{width:1.5px;height:44px;background:#dccf9d}
+#main .ccs .ccs-bottles>svg:first-child{width:52px;height:46px}
+#main .ccs .ccs-bottles em{font:700 22px/1 Inter,sans-serif;font-style:normal;color:#6b561c}
+#main .ccs .ccs-bottles .plus{border:1.5px dashed #a8935a;border-radius:14px;padding:6px 4px;background:#fff;display:grid}
+/* a labeled photo in the top card sits where the plain photo does */
+#main .ccs .hero .photo{margin-top:0}
+/* tour pages: a shorter photo, so the steps and the first card come up sooner */
+#main .ccs .hero.ccs-low .photo img{aspect-ratio:326/174}
+/* an amount that's only an example says so */
+#main .ccs .ccs-ex{background:#fbf5e1;border-radius:14px;margin-top:12px;padding:11px 10px 0}
+#main .ccs .ccs-ex .eyebrow{text-align:center;color:#7a6526}
+#main .ccs .ccs-ex .ccs-heads{margin-top:0;background:none;padding:6px 0 12px}
+/* a longer third label keeps to two lines */
+#main .ccs .ccs-trio.wide3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);gap:4px}
