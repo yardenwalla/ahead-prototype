@@ -186,8 +186,8 @@ P['fx-book'] = (tabs(FK, FL, 0)
  + vhero('BOOK THE FLIGHT', 'Does he need his own seat?', 'Laps are allowed, but in strong turbulence arms can’t hold on. A car seat can.',
          pair([('ok', 'SAFEST CHOICE', 'seat-own.jpg', 'His own seat', 'In a plane-approved car seat'),
                ('mid', 'ANOTHER OPTION', 'seat-lap.jpg', 'On your lap', 'Often free under 2, less safe')]))
- + card('Flying with him on your lap?', 'Lap seats are only for babies under 2, so add him to your booking and bring proof.', kits([('idcard', 'Proof of age', 'His birth certificate or passport.'),
-                                                  ('crib', 'A plane bassinet', 'A small bed that clips to the wall in front of you. Ask when you book.')]))
+ + card('Flying with him on your lap?', 'Two things to sort out when you book.', kits([('idcard', 'Add him to the booking', 'Lap seats are for under 2, so bring proof of his age.'),
+                                                  ('crib', 'Ask for a bassinet', 'Some planes have a small bed that clips to the wall in front of you.')]))
  + ag((0, 2, gk('Flying in the first weeks?', 'Ideally wait until 2 to 3 months. Flying sooner? Ask his pediatrician first.', 'steth')))
  + card('Can his car seat come too?', 'Look for this line on its sticker, usually on the side or back.', label('This restraint is certified for use in motor vehicles and aircraft.') + link('Car seats on planes', FAA))
  + card('Pack for a delay, not just the flight.', '', igrid([('kit', 'Extra feeds', 'Diapers and clothes'), ('therm', 'Thermometer', 'And fever medicine'), ('shirt', 'A top for you', 'Spit-up happens')])
