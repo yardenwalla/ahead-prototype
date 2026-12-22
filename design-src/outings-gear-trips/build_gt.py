@@ -59,6 +59,9 @@ def tabs(keys, labels, on):
     return '<nav class="tabs" aria-label="Choose one">' + ''.join(
         f'<a role="button" tabindex="0" class="{"active" if i == on else ""}" onclick="{GO(k)}"{" aria-current=\"page\"" if i == on else ""}>{t}</a>'
         for i, (k, t) in enumerate(zip(keys, labels))) + '</nav>'
+def vhero(k, h, p, vis):
+    # Like Development's story pages: the page's teaching visual sits inside the top card, under the headline.
+    return f'<section class="hero cc gt-top gt-vis"><div class="eyebrow">{k}</div><h1>{h}</h1><p class="lead">{p}</p>{vis}</section>'
 def opening(k, h, p, art):
     return g['opening'](k, h, p, art)
 def link(t, on): return f'<button class="link" onclick="{on}"><span>{t}</span><b>›</b></button>'
@@ -75,6 +78,9 @@ def ptiles(items, three=False):
     return f'<div class="ptiles{" three" if three else ""}">' + ''.join(
         f'<{"button" if on else "div"} class="pt"{f" onclick=\"{on}\"" if on else ""}><img src="assets/outings/{im}" alt="" style="object-position:{pos}"><b>{t}</b><small>{s}</small></{"button" if on else "div"}>'
         for im, pos, t, s, on in items) + '</div>'
+def calls(items):
+    # the app's normal-vs-call boxes: two side by side, the right one more urgent
+    return '<div class="kits gt-calls">' + ''.join(f'<div><span class="ic">{ART[a]}</span><b>{t}</b><small>{d}</small></div>' for a, t, d in items) + '</div>'
 def igrid(items):
     T = ['#fde3d3', '#e9ecf6', '#f6ebe4']
     return '<div class="gt-ig">' + ''.join(f'<div><span class="ic" style="background:{T[i % 3]}">{ART[a]}</span><b>{t}</b><small>{s}</small></div>' for i, (a, t, s) in enumerate(items)) + '</div>'
@@ -122,16 +128,19 @@ P['gear'] = (
  + EXPLORE)
 
 # ---------------- Car seat ----------------
+# Story: choosing the next seat -> knowing when to switch -> installing it -> buckling him in -> other cars.
 P['car'] = (
- opening('CAR SEAT', ag((0, 6, 'Rear-facing from the first ride.'), (6, 99, 'His next seat still faces back.')),
-         ag((0, 6, 'In the back seat, every ride.'), (6, 99, 'Facing back protects his head and neck best.')), 'seat')
- + card(ag((0, 6, 'Infant seat or convertible?'), (6, 99, 'Outgrowing his infant seat?')), '', pair([('mid', 'FROM BIRTH', 'seat-infant.jpg', 'Infant seat', 'Carries in and out'),
-                                                    ('mid', 'MORE ROOM TO GROW', 'seat-convertible.jpg', 'Convertible seat', 'Stays in the car')])
-        + para('His seat’s height, weight and headroom limits tell you when to move up.'))
- + card('Ready to install it?', '', bignum('1', ' inch', 'The most it should move when you wiggle it at the belt.')
-        + cnote('shield', 'Skip extras like head pillows. They weren’t crash-tested.')
+ vhero('CAR SEAT', ag((0, 6, 'Rear-facing from the first ride.'), (6, 99, 'His next seat still faces back.')),
+       'Facing back, the seat catches his head, neck and back in a sudden stop.',
+       pair([('mid', 'PORTABLE', 'seat-infant.jpg', 'Infant seat', 'Clicks in and out'),
+             ('mid', 'STAYS IN THE CAR', 'seat-convertible.jpg', 'Convertible seat', 'Faces back for years')]))
+ + card('When is it time for a bigger seat?', '', igrid([('growth', 'Height', 'Too tall'), ('scale', 'Weight', 'Too heavy'), ('face', 'Headroom', 'Near the top')])
+        + para('Whichever comes first. The bigger seat still faces back.')
+        + cnote('car', 'Feet touching the seat back? That’s fine. His knees just bend.'))
+ + card('Is his seat in tight enough?', '', bignum('1', ' inch', 'Grip the seat where the belt goes through and tug. It shouldn’t move more than this.')
         + link('Install it and check his fit', "openPage('chg:Safety:d:step:seat')") + link('Find a free car seat check', WEB('https://www.nhtsa.gov/car-seats-and-booster-seats')))
- + card('When can he face forward?', 'Usually well past age 2, when he outgrows its rear-facing limits. Bent legs are fine.', '', 'car')
+ + card('Before you buckle him in.', '', kits([('snow', 'Coat off', 'Puffy coats squash in a crash, leaving the straps loose.'),
+                                              ('shield', 'No extras', 'Pillows and inserts weren’t crash tested with it.')]))
  + card('Riding in someone else’s car?', '', rows([('car', 'A taxi or a friend’s car', 'Bring his seat. Some work without the base. Check yours.'),
                                                    ('shield', 'Borrowing a seat?', 'Never crashed, not expired or recalled, and no missing parts.')]))
  + gk('One last look before you walk away.', 'Never leave him in the car, even for a minute. It heats up fast.', 'eye')
@@ -139,11 +148,11 @@ P['car'] = (
 
 # ---------------- Carrier ----------------
 P['carry'] = (
- opening('CARRIER', 'Close enough to kiss?', ag((0, 3, 'High, snug and upright, head supported.'), (3, 99, 'Wear him high, snug and upright.')), 'carrier')
- + card('Can you see his face?', 'Keep his nose and mouth clear and his chin up, so he can breathe. Glance down often.',
-        pins('carry-in.jpg', [('Face in view', 57, 31, 'r'), ('Knees up', 66, 82, 'r')], '50% 0%')
+ vhero('CARRIER', 'Close enough to kiss?', 'That’s the right height: you can see his face and watch him breathe.',
+       pins('carry-in.jpg', [('Face in view', 57, 31, 'r'), ('Knees up', 66, 82, 'r')], '50% 0%'))
+ + card('A quick check, every time.', '', igrid([('eye', 'Face in view', 'Nose clear'), ('face', 'Chin up', 'Off his chest'), ('hand', 'Up high', 'Snug, no slump')])
         + cnote('steth', 'Born early or has breathing concerns? Ask his pediatrician first.'))
- + card('When he wants to see everything.', 'Each position needs a carrier that allows it. Check its manual for the age and size limits.',
+ + card('Which way can he face?', 'Each position needs a carrier that allows it. Check its manual for limits.',
         ptiles([('carry-0.jpg', '62% 30%', 'Facing you', 'From birth, if it fits his size', ''),
                 ('carry-out.jpg', '50% 30%', 'Facing out', 'Once his head is steady', ''),
                 ('carry-back.jpg', '40% 35%', 'On your back', 'Once he sits steadily', '')], three=True))
@@ -153,14 +162,13 @@ P['carry'] = (
 
 # ---------------- Stroller ----------------
 P['stroller'] = (
- opening('STROLLER', 'All buckled in? Let’s go.', 'Buckle him in every ride, even a quick one.', 'stroller')
- + card('Use the canopy, not a blanket.', 'The canopy shades him and lets air move. A blanket over the top traps heat underneath.',
-        pins('stroller.jpg', [('Canopy for shade', 38, 12, 'r'), ('Harness buckled', 56, 66, 'r')], '50% 45%'))
- + card('He won’t always be lying down.', '', kits([('flat', 'At first', 'Lying back flat, or his infant seat clicked on.'),
+ vhero('STROLLER', 'All buckled in? Let’s go.', 'Buckle him in, even for a quick ride. Most stroller injuries are falls.',
+       pins('stroller.jpg', [('Canopy for shade', 38, 12, 'r'), ('Harness buckled', 56, 66, 'r')], '50% 45%'))
+ + card('Use the canopy, not a blanket.', 'The canopy shades him and lets air move. A blanket over the top traps heat underneath.', '', 'sun')
+ + card('He won’t always be lying down.', '', kits([('flat', 'At first', 'Lying back flat, or his infant seat clicked on. Tug it to check.'),
                                                        ('upright', 'Once he’s ready', 'Sitting up, once his head is steady and the stroller allows it.')]))
- + card('Going a little farther?', '', rows([('seat', 'His car seat on the frame', 'Listen for the click, then tug to check.'),
-                                            ('bus', 'On a bus or train', 'Brakes on, and a hand on it the whole ride.')]))
- + gk('Stopping for coffee?', 'Put the brakes on and the bag in the basket. Hung on the handles, it can tip.', 'cupx')
+ + card('Taking the bus or train?', 'Put the brakes on, and keep a hand on the stroller the whole ride.', '', 'bus')
+ + gk('Stopping for a minute?', 'Brakes on, and the bag in the basket. Hung on the handles, it can tip the stroller.', 'bag')
  + card('What if the walk turns into a nap?', 'As soon as you can, move him onto his back in a firm, flat sleep space.', '', 'moon')
  + EXPLORE)
 
@@ -175,17 +183,15 @@ P['tripbag-end'] = gk('Imagine arriving at bedtime.', 'Pack his sleep sack, paja
 FK, FL = ['fx-book', 'fx-airport', 'fx-board', 'fx-arrive'], ['Book', 'Airport', 'On board', 'Arrive']
 FAA = WEB('https://www.faa.gov/travelers/fly_children/about-child-restraint-systems')
 P['fx-book'] = (tabs(FK, FL, 0)
- + opening('BOOK THE FLIGHT', 'Does he need his own seat?', 'He can fly on your lap, but his own seat is safer.', 'fly')
- + card('Either way, add him to the booking.', '', pair([('ok', 'SAFEST CHOICE', 'seat-own.jpg', 'His own seat', 'In a plane-approved car seat'),
-                                                                          ('mid', 'ANOTHER OPTION', 'seat-lap.jpg', 'On your lap', 'Often free under 2, less safe')]))
- + card('Flying with him on your lap?', '', rows([('idcard', 'Bring proof of his age', 'His birth certificate or passport.'),
-                                                  ('crib', 'Ask about a bassinet', 'Some planes have one. Ask its weight limit and when it’s allowed.')]))
+ + vhero('BOOK THE FLIGHT', 'Does he need his own seat?', 'Laps are allowed, but in strong turbulence arms can’t hold on. A car seat can.',
+         pair([('ok', 'SAFEST CHOICE', 'seat-own.jpg', 'His own seat', 'In a plane-approved car seat'),
+               ('mid', 'ANOTHER OPTION', 'seat-lap.jpg', 'On your lap', 'Often free under 2, less safe')]))
+ + card('Flying with him on your lap?', 'Two things to sort out when you book.', kits([('idcard', 'Add his name', 'Lap seats are for under 2, so bring proof of his age.'),
+                                                  ('crib', 'Book a bassinet', 'Some planes have a small bed that clips to the wall in front of you.')]))
  + ag((0, 2, gk('Flying in the first weeks?', 'Ideally wait until 2 to 3 months. Flying sooner? Ask his pediatrician first.', 'steth')))
  + card('Can his car seat come too?', 'Look for this line on its sticker, usually on the side or back.', label('This restraint is certified for use in motor vehicles and aircraft.') + link('Car seats on planes', FAA))
- + card('Pack for a delay, not just the flight.', '', rows([('kit', 'In your carry-on', 'Feeds, diapers and spare clothes for him.'),
-                                                           ('therm', 'A thermometer and fever medicine', 'One his pediatrician okayed, plus its syringe.')])
+ + card('What goes in your carry-on?', 'Pack for a delay, not just the flight.', igrid([('kit', 'Extra feeds', 'Diapers and clothes'), ('therm', 'Thermometer', 'And fever medicine'), ('shirt', 'A top for you', 'Spit-up happens')])
         + link('Full trip packing list', "oaTripOpenFor('fly')"))
- + gk('An outfit for you, too.', 'If his clothes need changing mid-flight, yours might as well.', 'shirt')
  + nxt('Getting through the airport', 'fx-airport') + EXPLORE)
 SEC = F(n='Pumped milk and ice packs can go over the liquid limit. Just tell security.', p='His milk and ice packs can go over the liquid limit. Just tell security.', f='His formula, water and ice packs can go over the liquid limit. Just tell security.')
 P['fx-airport'] = (tabs(FK, FL, 1)
@@ -198,10 +204,10 @@ P['fx-airport'] = (tabs(FK, FL, 1)
  + card('Time to buckle in.', 'His car seat usually goes by the window. Follow its instructions, and ask the crew if you’re unsure.', link('Car seats on planes', FAA))
  + nxt('You’re on board', 'fx-board') + EXPLORE)
 P['fx-board'] = (tabs(FK, FL, 2)
- + opening('ON BOARD', 'Those little ears might need a hand.', 'Takeoff and landing change the pressure in his ears.', 'fly')
- + card('Swallowing helps his ears pop.', 'Offer a feed or a pacifier as you take off and land. Asleep? No need to wake him.', curve())
- + card('Can he stay in the carrier?', 'On your lap, take him out of the carrier for taxi, takeoff and landing.', '', 'plane')
- + card('And the rest of the flight?', '', rows([('moon', 'He’s fallen asleep', 'Keep him buckled in, or held on your lap.'),
+ + vhero('ON BOARD', 'Those little ears might need a hand.', 'Swallowing helps his ears pop. Offer a feed or pacifier going up and down.', curve())
+ + card('During takeoff and landing.', '', kits([('moon', 'Already asleep?', 'Let him sleep. Sleeping babies swallow, too.'),
+                                                ('plane', 'In the carrier?', 'Take him out for takeoff and landing.')]))
+ + card('And the rest of the flight?', '', rows([('moon', 'He’s fallen asleep', 'In his own seat, keep him buckled in his car seat. On your lap, keep holding him.'),
                                                ('diaper', 'He needs a fresh diaper', 'Ask which bathroom has a changing table.')]))
  + gk('He’s allowed to be on that plane, too.', 'If he cries, comfort him however works. Most people get it.', 'heart')
  + nxt('You’ve landed', 'fx-arrive') + EXPLORE)
@@ -242,12 +248,11 @@ P['ax-arrive'] = (tabs(AK, AL, 1)
  + gk('Keep day one simple.', 'A feed, a nap and a little walk might be plenty.', 'heart')
  + nxt('While you’re there', 'ax-there') + EXPLORE)
 P['ax-there'] = (tabs(AK, AL, 2)
- + opening('WHILE YOU’RE THERE', 'A few small swaps at mealtimes.', 'Tummy bugs abroad mostly come from water and food.', 'abroad')
- + card('Where tap water isn’t safe.', '', igrid([('drop', 'Safe water', 'Bottled or boiled'), ('ice', 'No ice', 'It’s made from tap water'), ('fruit', 'Cook or peel', 'Hot food, or fruit you peel')])
-        + para(agc((0, 6, 'These are for your meals for now.'), (6, 99, 'For him too, in textures he can manage.'))))
- + gk('One thing can stay the same.', 'His usual feeds and bedtime can make a new place feel like home.', 'moon')
+ + vhero('WHILE YOU’RE THERE', 'A few small swaps at mealtimes.', 'Where tap water isn’t safe, these swaps help prevent most tummy bugs.',
+         igrid([('drop', 'Safe water', 'Bottled or boiled'), ('ice', 'No ice', 'It’s made from tap water'), ('fruit', 'Hot food', 'Or fruit you peel')])
+         + para(agc((0, 6, 'These are for your meals for now.'), (6, 99, 'For him too, in textures he can manage.'))))
  + card('And if he gets a tummy bug?', agc((0, 6, 'Keep offering his usual milk, since babies dry out fast. A doctor may suggest a rehydration drink.'), (6, 99, 'Keep offering his milk, and familiar foods if he wants them. A doctor may suggest a rehydration drink.')), '', 'bottle')
- + card('When to call a doctor.', '', rows([('phone', 'Call soon', 'Fewer wet diapers, a dry mouth, or diarrhea or vomiting that won’t stop.'),
+ + card('When to call a doctor.', '', calls([('phone', 'Call soon', 'Fewer wet diapers, a dry mouth, or diarrhea or vomiting that won’t stop.'),
                                           ('therm', 'Get care now', ag((0, 3, '100.4°F or higher, blood in his poop, or a fever after a malaria-risk area.'), (3, 99, 'Blood in his poop, or any fever after a malaria-risk area.')))])
         + link('Advice for where you’re going', WEB('https://wwwnc.cdc.gov/travel/')))
  + act('Get help right away.', 'Hard to wake, struggling to breathe, blue or gray lips, or very few wet diapers? Call the local emergency number.')
@@ -256,29 +261,26 @@ P['ax-there'] = (tabs(AK, AL, 2)
 # ---------------- Pool or beach (2 tabs) ----------------
 WK, WL = ['wx-pool', 'wx-beach'], ['Pool', 'Beach']
 URGENT = act('Get help right away.', 'Blue or gray lips, trouble breathing or not responding? Call 911. Went under, even briefly? Get him checked.')
-ENOUGH = lambda h: card(h, '', rows([('snow', 'Shivering or chilly?', 'Get out, dry him and warm him up.'),
-                                     ('sun', 'Flushed and fussy?', 'Move somewhere cool and offer his usual milk.'),
-                                     ('heart', 'Not enjoying it?', 'Dry off and call it a day.')]))
+ENOUGH = lambda h, p: card(h, p, igrid([('snow', 'Chilly?', 'Warm him up'), ('sun', 'Flushed?', 'Shade and milk'), ('heart', 'Over it?', 'Call it a day')]))
 P['wx-pool'] = (tabs(WK, WL, 0)
- + opening('POOL DAY', 'His first dip is with you.', 'Hold him in the water, and stay within reach near it.', 'water')
- + card('What does he need for the pool?', '', rows([('diaper', 'Swim diapers, and a regular one', 'Most pools need them in the water.'),
-                                                  ('towel', 'A hooded towel', 'Wrap him up as soon as he’s out.')]) + link('Full pool packing list', "oaTripOpenFor('water')"))
- + card('Floaties don’t replace your arms.', 'Arm bands and rings can slip or tip, so keep a hand on him the whole time.', pins('pool.jpg', [], '50% 40%'))
+ + vhero('POOL DAY', 'His first dip is with you.', 'Floaties can slip, and a baby can go under silently. Keep a hand on him.',
+         pins('pool.jpg', [], '50% 40%'))
+ + card('What does he need for the pool?', '', igrid([('diaper', 'Swim diapers', 'And regular ones'), ('towel', 'A towel', 'Hooded is cozy'), ('bottle', 'His next feed', 'He’ll be hungry')])
+        + link('Full pool packing list', "oaTripOpenFor('water')"))
  + hu('“I’ve got him.”', 'Take turns watching him. Say out loud who’s taking over before you step away.', 'heartchat')
- + ENOUGH('A few minutes might be plenty.')
+ + ENOUGH('A few minutes might be plenty.', 'Babies tire and chill quickly in water. Head out at the first of these.')
  + URGENT
  + EXPLORE)
 P['wx-beach'] = (tabs(WK, WL, 1)
- + opening('BEACH DAY', 'The sea isn’t a bigger pool.', 'Go early, before the strongest sun, and home by nap time.', 'water')
- + card('What goes in the beach bag?', '', rows([('towel', 'A hooded towel and a dry outfit', 'Sand gets everywhere, so pack a spare.'),
-                                                 ('diaper', 'Swim and regular diapers', 'Both, if he’ll go in the water.'),
-                                                 ('bottle', 'His next feed and a hat', 'Sun and water make him hungry.')]) + link('Full beach packing list', "oaTripOpenFor('water')"))
+ + vhero('BEACH DAY', 'The sea isn’t a bigger pool.', 'Waves, hot sand and sun bouncing off the water. Go early, and home by nap time.',
+         pins('beach-setup.jpg', [('Shade', 46, 10, 'r'), ('Sun hat', 35, 44, 'r'), ('In your arms', 26, 78, 'r')], '50% 50%'))
+ + card('What goes in the beach bag?', '', igrid([('towel', 'A dry outfit', 'Sand gets in'), ('diaper', 'Both diapers', 'Swim and regular'), ('sun', 'A sun hat', 'Plus his feed')])
+        + link('Full beach packing list', "oaTripOpenFor('water')"))
  + card('Make a little base in the shade.', ag((0, 6, 'Under 6 months, shade, a hat and light clothes come first. Sunscreen only if there’s no shade.'),
-                                               (6, 99, 'Shade and clothes come first. Then SPF 30 or higher, again every 2 hours.')),
-        pins('beach-setup.jpg', [('Shade', 46, 10, 'r'), ('Sun hat', 35, 44, 'r'), ('In your arms', 26, 78, 'r')], '50% 50%'))
+                                               (6, 99, 'Shade and clothes come first. Then SPF 30 or higher, again every 2 hours.')), '', 'sun')
  + gk('That sand gets surprisingly hot.', 'Feel it before you set him down, and keep his feet on a towel or blanket.', 'sun')
  + card('Ready for a little dip?', 'Hold him the whole time, in calm, shallow water.', cnote('waves', 'Near a lake or the ocean, he needs a Coast Guard–approved life jacket for his weight.'))
- + ENOUGH('When he’s had enough.')
+ + ENOUGH('When he’s had enough.', '')
  + URGENT
  + nx2('Going out in the sun?', 'Hot days call for a little care.', 'weather')
  + EXPLORE)
