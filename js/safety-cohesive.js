@@ -350,11 +350,10 @@
       + storyC('And when {s} {start|starts} reaching up?', '{S’ll} pull up on anything. Anchor furniture and TVs.', icon('dresser'), ['anchor'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Give {o} room to explore.', 'Gate the fireplace and heaters. Move sharp tables aside.'),
       next: ['Next · Stairs & doors', 'And when {s} {leave|leaves} the rug?', 'Probably straight for the stairs.', 'stairs'] },
-    stairs: { h1: 'You can skip a few rooms.', lead: 'A few gates and closed doors do a lot of the work.', cards: () =>
-      story('Start with the stairs.', 'Put a gate at the top and the bottom. The top one screws into the wall.',
+    stairs: { h1: 'The stairs come first.', lead: 'Gates and closed doors do a lot of the work.', cards: () =>
+      story('One at the top, one at the bottom.', 'The top one screws into the wall. The bottom one can press in.',
         pair([[PH('gate-screwed'), 'A wooden gate screwed into the wall and banister at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gate-pressure-mesh'), 'A mesh pressure gate held between the walls by pads at the bottom of the stairs', 'Pressure-fit', 'Bottom only', 'ok']], true), ['gates'])
-      + storyC('Check the railings, too.', 'Babies fit through gaps over 4 inches. Cover them.', A.eyes(), null)
-      + storyC('Some rooms can just stay shut.', 'Keep the laundry and garage closed, with a knob cover.', icon('lock'), null)
+      + story('Two more quick checks.', '', `<div class="mk">${irow(A.eyes(), '', 'Railings and landings', 'Babies fit through gaps over 4 inches. Cover them.')}${irow(icon('lock'), 'pk', 'Laundry room and garage', 'Keep them shut, with a knob cover.')}</div>`, null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Gates only work when they’re closed.', 'Visitors and older kids forget. A little reminder goes a long way.'),
       next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
     kitchen: { h1: 'Who needs toys?', lead: '{S’ll} love opening doors and banging pots.', cards: () =>
@@ -597,13 +596,12 @@
       heroCap: 'Add childproof latches wherever {s} can reach.',
       cards: () =>
       story('Try the latch yourself.', '', checks([['Tug each cupboard and drawer.', 'It should open a crack, then catch, every time.']]), null)
-      + story('Some things still belong up high.', 'Latches can fail, so keep medicines and cleaners up there.', '', null)
-      + story('Some rooms can stay off-limits.', 'Latch the bathroom, laundry room and garage doors, or gate them off.', '', null)
+      + story('Latches aren’t everything.', '', `<div class="mk"><div class="paired">${tile2('butter', D.lock(), 'Some things go up high', 'Medicines and cleaners, in case a latch fails.')}${tile2('lavender', D.door(SAND), 'Some rooms stay shut', 'The bathroom, laundry room and garage.')}</div></div>`, null)
       + feature('peach', '', 'IF YOU’RE WORRIED', 'Think {s} got into something?', 'Call Poison Help right now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: null },
     outlets: { stage: 'Crawling', h1: 'Right at {p} eye level.', lead: 'Outlets and dangling cords are just where {s’ll} be exploring.', na: true,
       heroVis: () => PP('outlets-before2', 'A low wall outlet with a charger plugged in and its cord hanging down', 'Within reach', '', 'outlets-after2', 'The same outlet with a sliding cover and no cord', 'Protected', ''),
       cards: () =>
-      story('Which outlet covers work?', '', `<div class="mk">${irow(D.outlet(SAND), '', 'Sliding covers', 'They shut when you unplug, with no cap to choke on.')}${irow(D.shield(PEACH), 'pk', 'Tamper-resistant outlets', 'Replacing outlets? Ask your electrician for these. Shutters come built in.')}</div>`, null)
+      story('Which outlet covers work?', '', `<div class="mk"><div class="paired">${tile2('sage', D.outlet(SAND), 'Sliding covers', 'They shut when you unplug, with no cap to choke on.')}${tile2('blush', D.shield(PEACH), 'Built-in shutters', 'Replacing outlets? Ask your electrician for these.')}</div></div>`, null)
       + story('Have a look from the floor.', '', checks([['Try to pull off each cover.', 'It should stay firmly in place.'], ['Look around lamps and chargers.', 'Tuck cords away so {s} can’t pull or chew on them.']]), null), next: null },
     pool: { stage: 'Crawling', h1: 'It doesn’t take a bathtub.', lead: 'Drowning can happen quickly and quietly, in places you might not expect.', na: true,
       heroVis: () => PP('pool-before', 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', '', 'pool-after', 'The same bathroom with the toilet lid locked and no bucket', 'Locked, no bucket', ''),
