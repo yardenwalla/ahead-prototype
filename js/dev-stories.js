@@ -98,7 +98,7 @@
   const wide = (src, alt, pos) => `<img class="dvst-wide" src="${D + src}.jpg" alt="${F(alt)}"${pos ? ` style="object-position:${pos}"` : ''}>`;
   const big = (src, alt, pos) => `<img class="heroimage" src="${D + src}.jpg" alt="${F(alt)}" style="object-position:${pos || '50% 50%'}">`;
   const say = (h, p) => `<section class="card"><h2>${F(h)}</h2><p>${F(p)}</p></section>`;
-  const media = (h, p, src, b, t, link) => `<section class="card"><h2>${F(h)}</h2>${p ? `<p>${F(p)}</p>` : ''}<div class="media"><img src="${D + src}.jpg" alt=""><div><b>${F(b)}</b><span>${F(t)}</span></div></div>${link ? K().link(link) : ''}</section>`;
+  const media = (h, p, src, b, t, link) => `<section class="card"><h2>${F(h)}</h2>${p ? `<p>${F(p)}</p>` : ''}<div class="media"><img src="${D + src}${/\.png$/.test(src) ? '' : '.jpg'}" alt=""><div><b>${F(b)}</b><span>${F(t)}</span></div></div>${link ? K().link(link) : ''}</section>`;
   const good = (spot, h, p, link) => `<section class="card mint feature"><div class="spot">${K().A[spot]()}</div><div class="copy"><div class="eyebrow">GOOD TO KNOW</div><h2>${F(h)}</h2><p>${F(p)}</p>${link ? K().link(link) : ''}</div></section>`;
   const firstsBy = (n, h, l, note) => sec(h, `Most babies do ${l.length === 2 ? 'both' : 'these'} by ${n} months.`, rows(l) + (note ? after(note) : ''));
   const one = (n, h, what, row, note) => sec(h, `Most babies ${what} by ${n} months.`, rows([row]) + (note ? after(note) : ''));
@@ -106,18 +106,18 @@
   const PIN = `<svg viewBox="0 0 96 82" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="40" r="26" fill="#fff"/><path d="m61 59 18 16"/><circle cx="36" cy="38" r="4" fill="#fdeee6"/><circle cx="49" cy="45" r="3" fill="#fdeee6"/></svg>`;
   const TV = `<svg viewBox="0 0 96 82" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fff" d="M18 26h56v44H18Z"/><path d="M18 40h56M18 55h56M42 33h8M42 47.5h8M42 62.5h8M24 70v6M68 70v6M32 26V14M60 26V14M24 14h44"/></svg>`;
 
-  const head = ref => page('head', hero('How head control develops', ref < 4 ? 'First a wobble. Then a look around.' : 'Look who’s keeping an eye on things.', ref < 4 ? 'Every little try on {p} tummy builds up {p} neck and shoulders.' : '{P} neck is stronger now, so {s} can keep up with whatever’s going on.',
+  const head = ref => page('head', hero('How head control develops', ref < 4 ? 'First a wobble. Then a look around.' : 'Look who’s keeping an eye on things.', ref < 4 ? '{P} neck does the work at first. Then {p} shoulders and arms join in.' : '{P} neck is stronger now, so {s} can keep up with whatever’s going on.',
       tiles([['ms/m2-head', 'A quick peek', 'By 2 months', 'A newborn lifting the head on a blanket'], ['m4-elbows', 'Up on elbows', 'By 4 months', 'A baby propped on both elbows'], ['m6-straight-arms', 'Straight arms', 'By 6 months', 'A baby pushing up on straight arms']]))
     + (ref < 4 ? sec('Until then, you’re the neck support.', '{P} head is heavy and {p} neck tires fast, so keep a hand behind it.', tiles([['play-close-face', 'Held close', 'Hand behind {p} head', 'A parent’s hand behind a newborn’s head'], ['play-lap-sway', 'In your arms', '{P} head on your arm', 'A baby’s head resting on a parent’s arm']]))
       : media('Can you stop holding {p} head?', '', 'ms/m4-head-steady', 'Try it upright.', 'No wobbling or flopping? Then {s’s} got it.'))
     + sec('Give {o} something worth looking up for.', ref < 4 ? 'You’re the best view in the room. Get right down there.' : 'The floor gives {o} more room to push up than a seat or swing.', tiles([['play-floor-company', 'Your face', 'Down at {p} level', 'A dad lying on the floor, face to face with a baby'], ref < 4 ? ['play-tummy-picture', 'A bold picture', 'Propped in front', 'A baby on the tummy looking at a zebra picture'] : ['reaching-6w', 'A favorite toy', 'Just in front', 'A baby on the tummy reaching for a ball']]) + after('Falling asleep down there? Move {o} onto {p} back in {p} own sleep space.'))
-    + (ref < 4 ? one(2, 'There it is!', 'lift {p} head on {p} tummy', ['head', 'Lifts {p} head', 'Just for a moment.', 'Lifts head during tummy time'])
+    + (ref < 4 ? one(2, 'There it is!', 'lift their head during tummy time', ['head', 'Lifts {p} head', 'Just for a moment.', 'Lifts head during tummy time'])
       : firstsBy(4, 'You’ll see it when…', [['head', '{P} head stays steady', 'With no hand behind it.', 'Keeps head steady while held'], ['belly', 'Up on {p} elbows', 'During tummy time.', 'Pushes onto elbows during tummy time']])));
 
   const rolling = () => page('rolling', hero('How rolling develops', 'There’s a lot of rocking before that first flip.', '{S’s} working out how to get {p} whole body to follow {p} head.',
       tiles([['roll-rock', 'Rocking', 'Onto one side', 'A baby on the back, rocking to one side'], ['roll-tummy-back', 'Tummy to back', 'Often first', 'A baby partway through a roll'], ['roll-back-tummy', 'Back to tummy', 'Often later', 'A baby who has rolled onto the tummy']]))
+    + sec('Make some room to practice.', 'A blanket on the floor beats a seat or swing for this one.', tiles([['play-floor-company', 'You, to one side', '{S’ll} turn to find you', 'A dad lying on the floor beside a baby'], ['play-barefoot-kicks', 'Free feet', 'Kicking helps {o} turn', 'A baby kicking bare feet']]))
     + say('But {s} went the other way first!', 'That happens, too. Most start between 4 and 6 months, in whatever order works.')
-    + sec('Make some room to practice.', 'A blanket on the floor beats a seat or swing for this one.', tiles([['play-tummy-picture', 'A picture', 'Off to one side', 'A baby on the tummy looking at a picture'], ['play-barefoot-kicks', 'Free feet', 'Kicking helps {o} turn', 'A baby kicking bare feet']]))
     + say('Stuck on {p} tummy, and not happy about it?', 'Getting back is a separate trick. Turn {o} over, and {s’ll} be ready to try again.')
     + heads(BED, 'What if {s} {roll|rolls} in {p} sleep?', 'Always start {o} on {p} back. Once {s} can roll both ways, {s} can stay how {s} {land|lands}.', ['Safe sleep as {s} {grow|grows}', 'chg:Sleep:d:safegrow'])
     + one(6, 'And there {s} {go|goes}!', 'roll from tummy to back', ['roll', 'Rolls over', 'Tummy to back.', 'Rolls tummy to back']));
@@ -125,53 +125,53 @@
   /* One page, one job (Yarden, Dec 21): every card answers the exact thing the parent tapped. Anything else gets its own page or stays in its own guide. */
   const small = ['What’s too small?', 'chg:Safety:d:step:small'];
   const hands = {
-    4: () => page('hands', hero('How grasping develops', 'Wait… these hands do things?', 'First {s} {stare|stares} at them. Then {s} {find|finds} out what they’re for.',
+    4: () => page('hands', hero('How grasping develops', 'That was no accident.', 'First {s} {stare|stares} at {p} hands. Then {s} {find|finds} out what they can do.',
         tiles([['ms/m4-hands', 'Studying', 'Look, fingers!', 'A baby studying a hand'], ['ms/m4-swipes', 'Swiping', 'So close', 'A baby swiping at a hanging toy'], ['ms/m4-holds-toy', 'Holding', 'For a moment', 'A baby holding a rattle']]))
       + say('Why does {s} keep missing?', '{P} eyes and hands are still learning to team up. Every miss helps.')
       + sec('Set {o} up for a win.', 'Pick something light, and hold it where {p} hand already is.', tiles([['play-easy-grip', 'A light rattle', 'Touch it to {p} palm', 'A parent offering a ring rattle'], ['play-crinkle-book', 'A crinkly page', 'Squeeze, crinkle', 'A baby touching a crinkle book']]))
-      + say('And then {s} {drop|drops} it.', 'Letting go comes later. For now, toys just fall out. Hand it back and let {o} try again.')
+      + good('hand', 'And then {s} {drop|drops} it.', 'Letting go comes later. For now, toys just fall out. Hand it back and let {o} try again.')
       + firstsBy(4, 'Look at those hands go.', [['eye', 'Studies {p} hands', 'Like {s} just found them.', 'Studies their hands'], ['hand', 'Swipes at toys', 'Hits count. So do misses.', 'Swipes at toys'], ['ball', 'Holds a toy', 'When you hand it over.', 'Holds a toy placed in their hand']])),
     9: () => page('hands', hero('What those hands do next', 'Look, both hands!', 'They’re done holding {o} up, so now they get to work together.', tiles([['tile-9-movement', 'Passing', 'Hand to hand', 'A baby holding a small wooden toy in both hands'], ['play-bang-two', 'Banging', 'For the noise', 'A baby tapping two blocks together'], ['play-empty-basket', 'Emptying', 'Out it all comes', 'A baby taking toys out of a basket']]))
-      + say('Offer a second toy. Then watch.', '{P} hand’s already full, so now what? Swap? Drop? Bang them together?')
       + sec('It doesn’t have to be a toy.', 'One hand holds, the other one plays. The kitchen is full of good stuff.', tiles([['play-spoon-bowl', 'Spoon and bowl', 'Tap, tap, tap', 'A baby tapping a wooden bowl with a spoon'], ['play-floor-drum', 'Upside-down tub', 'A two-handed drum', 'A baby patting an upside-down tub']]))
+      + good('hand', 'Offer a second toy. Then watch.', '{P} hand’s already full, so now what? Swap? Drop? Bang them together?')
       + firstsBy(9, 'Good teamwork, hands.', [['hand', 'Passes a toy across', 'From one hand to the other.', 'Passes objects between hands'], ['ball', 'Bangs things together', 'You’ll hear it.', 'Bangs objects together']])),
-    12: () => page('hands', hero('The pincer grasp', 'One tiny piece at a time.', '{S} used to sweep things up with {p} whole hand. Now it’s just a thumb and a finger.', `<img class="heroimage" src="assets/feeding_new/le-pincer.jpg" alt="${F('A baby picking up a small piece of food with thumb and finger')}" style="object-position:50% 35%">`)
+    12: () => page('hands', hero('The pincer grasp', 'One tiny piece at a time.', 'No more scooping with {p} whole hand. {S} can be picky now.', `<img class="heroimage" src="assets/feeding_new/le-pincer.jpg" alt="${F('A baby picking up a small piece of food with thumb and finger')}" style="object-position:50% 35%">`)
       + heads(PIN, 'So yes, {s} found that crumb.', 'And the coin, and the button. If {s} can see it, {s} can pick it up.', small)
       + sec('Mealtime is the best practice.', 'Small, soft pieces give those fingers a reason to work.', tiles([['../feeding_new/ml-pinch', 'A few at a time', 'Soft enough to squash', 'A baby’s fingers picking up a small piece of food'], ['play-lift-flap', 'Not hungry?', 'Flaps are fun to pinch', 'A baby with a lift-the-flap book']]))
-      + sec('From a sweep to a pinch.', 'You’ll see one, and then the other.', rows([['hand', 'Rakes it in', 'Often by 9 months.', 'Rakes food with fingers'], ['pinch', 'Picks up tiny things', 'Often by 12 months.', 'Picks up small things with thumb and finger']])))
+      + sec('So, how {are|is} {s} picking things up?', 'The whole-hand sweep usually comes first.', rows([['hand', 'Rakes it in', 'Often by 9 months.', 'Rakes food with fingers'], ['pinch', 'Picks up tiny things', 'Often by 12 months.', 'Picks up small things with thumb and finger']])))
   };
 
   const feet = () => page('feet', hero('Finding {p} feet', 'Hello, toes!', 'They’ve been there all along. {S} just figured out how to reach them.', big('play-feet-discovery', 'A baby on the back holding both feet', '50% 60%'))
-    + say('It’s a little workout, too.', 'Holding {p} feet up works {p} tummy muscles, and {s’ll} use those to roll and sit.')
     + sec('Give those toes some air.', 'Bare feet are easier to grab, and there’s more to feel.', tiles([['play-barefoot-kicks', 'Socks off', 'When it’s warm enough', 'A baby kicking bare feet'], ['play-touch-rhyme', 'A toe rhyme', 'One little toe at a time', 'A dad playing with his baby’s feet']]))
+    + good('foot', 'It’s a little workout, too.', 'It works the tummy muscles {s’ll} need to roll and sit.')
     + say('Catch it at diaper time.', 'It often starts around 4 to 6 months, when {s’s} on {p} back with nothing on {p} feet.'));
 
   const mouthing = () => page('mouthing', hero('Exploring with {p} mouth', 'Everything gets a taste test.', 'It’s not always hunger or teething. {P} mouth is how {s} {learn|learns} what things are like.', big('m6-mouthing', 'A baby chewing a teething ring', '50% 25%'))
     + sec('So give {o} good things to chew.', 'Clean, too big to swallow, and nothing that can come loose.', round([['ball', 'A teether', 'Firm, in one piece'], ['cup', 'A small cup', 'Light, no lid'], ['spoon', 'A baby spoon', 'Soft tip']]))
     + heads(PIN, 'Now, what’s on the floor?', 'If it can fit in {p} mouth, it will end up there. Clear small things before {s} {play|plays}.', small)
-    + one(6, 'Tried a bite of anything?', 'explore this way', ['face', 'Explores with {p} mouth', 'Toys, fingers, your chin.', 'Puts things in mouth to explore']));
+    + one(6, 'What {have|has} {s} tried so far?', 'explore this way', ['face', 'Explores with {p} mouth', 'Toys, fingers, your chin.', 'Puts things in mouth to explore']));
 
   const smiles = {
     2: () => page('smiles', hero('Faces and first smiles', 'Is that smile for you?', 'The sleepy ones just happen. The real ones come when {s} {see|sees} your face.',
         tiles([['ms/m2-face', 'Staring', 'From the start', 'A newborn looking up at a parent'], ['ms/m2-smiles', 'Smiling back', '6–8 weeks', 'A baby smiling at a parent'], ['ms/m4-smiles-first', 'Smiling first', 'By 4 months', 'A baby starting a smile']]))
       + sec('Get close. Closer than that.', '{S} {see|sees} best about 8 to 12 inches away. That’s your face when you’re holding {o}.', wide('play-close-face', 'A parent holding a newborn close, face to face', '50% 40%'))
-      + sec('Now smile, and wait for it.', '{S} {need|needs} a moment to answer. A long stare can mean {s’s} working on it.', tiles([['play-smile-pause', 'Smile, then pause', 'Count to five', 'A mom smiling down at her baby'], ['play-expression', 'Try a new face', 'One at a time', 'A mom making a surprised face']]))
+      + sec('No smile back yet?', '{S} may just need a moment. A long stare can mean {s’s} working on it.', tiles([['play-smile-pause', 'Smile, then pause', 'Count to five', 'A mom smiling down at her baby'], ['play-expression', 'Try a new face', 'One at a time', 'A mom making a surprised face']]))
       + firstsBy(2, '{S} already {know|knows} that face.', [['eye', 'Looks at your face', 'While you hold {o} or talk.', 'Looks at your face'], ['arms', 'Lights up', 'When you come close.', 'Seems glad to see you'], ['face', 'Smiles back', 'You smile, then {s} {do|does}.', 'Smiles back at you']])),
     4: () => page('smiles', hero('The first chuckle', 'Was that a laugh?', 'Almost! Chuckles are the warm-up. The big belly laughs come next.',
         tiles([['ms/m2-smiles', 'A smile', 'By 2 months', 'A baby smiling at a parent'], ['ms/m4-chuckles', 'A chuckle', 'By 4 months', 'A baby chuckling'], ['tile-6-social', 'A real laugh', 'By 6 months', 'A baby laughing']]))
       + sec('What’s so funny? You are.', 'Small and silly works best. Too big or too loud can startle {o}.', tiles([['play-sock-puppet', 'A silly voice', 'Sock puppets welcome', 'A dad playing with a sock puppet'], ['play-mirror-company', 'A funny face', 'In the mirror, too', 'A mom and baby looking in a mirror']]))
-      + say('Tough crowd today?', 'Try again when {s’s} fed, rested and wide awake. Tired babies don’t laugh at much.')
-      + one(4, 'Got one?', 'chuckle', ['laugh', 'Chuckles', 'Shorter than a full laugh.', 'Chuckles during play'])),
+      + good('smile', 'Tough crowd today?', 'Try again when {s’s} fed, rested and wide awake. Tired babies don’t laugh at much.')
+      + one(4, 'Did you hear it?', 'chuckle', ['laugh', 'Chuckles', 'Shorter than a full laugh.', 'Chuckles during play'])),
     6: () => page('smiles', hero('Laughing out loud', 'Best sound in the house.', 'You’ll do some very silly things to hear it again.', big('area-6-social', 'A mom laughing with her baby'))
       + sec('Do it again. And again.', '{S} {know|knows} what’s coming now, and waiting for it is half the fun.', tiles([['play-peekaboo', 'Peekaboo', 'Gone… and back!', 'A mom playing peekaboo'], ['play-body-song', 'Songs with moves', 'Here comes the tickle', 'A dad and baby playing an action song']]))
       + say('Too much of a good thing?', 'If {s} {turn|turns} away or {start|starts} to fuss, take a break. Even a good joke gets tiring.')
-      + say('Not a big laugher?', 'Some babies giggle at everything, and some make you work for it. Squeals and grins count as fun, too.')
+      + good('smile', 'Not a big laugher?', 'Some babies giggle at everything. Others make you work for it.')
       + one(6, 'Heard it yet?', 'laugh out loud', ['laugh', 'Laughs out loud', 'At a game or a funny face.', 'Laughs']))
   };
 
   const firstSounds = ref => page('sounds', hero('First little sounds', 'That little “aah” was a hello.', '{S’s} finding out {s} {have|has} a voice, and that you answer it.',
       tiles([['ms/m2-sounds', 'Little sounds', '“Ah,” “eh”', 'A baby making a small sound'], ['ms/m4-coos', 'Coos', '“Ooo,” “aah”', 'A baby cooing'], ['ms/m4-sounds-back', 'Answering', 'You, then {o}', 'A mom and baby talking face to face']]))
-    + sec('What do you even talk about?', 'The diaper, the laundry, dinner. Hearing you talk is how {s} {learn|learns} to.', tiles([['play-change-chat', 'Diaper chat', 'Say what you’re doing', 'A dad talking to his baby at the changing table'], ['play-book-voices', 'A picture book', 'It’s not too early', 'A mom reading to her baby']]))
+    + sec('What do you even talk about?', 'Whatever you’re doing right now. Hearing you talk is how {s} {learn|learns} to talk.', tiles([['play-change-chat', 'Diaper chat', 'Say what you’re doing', 'A dad talking to his baby at the changing table'], ['play-book-voices', 'A picture book', 'It’s not too early', 'A mom reading to her baby']]))
     + media('Then leave a little gap.', '', 'play-song-listen', 'Sing a line, then stop.', 'A sound, a look or a kick can all be {p} turn.')
     + (ref < 4 ? one(2, 'What did {s} say?', 'make sounds besides crying', ['chat', 'Makes little sounds', 'Not just crying.', 'Makes sounds beyond crying'])
       : firstsBy(4, 'Now you’re having a chat.', [['chat', 'Coos', 'Soft and sing-songy.', 'Coos'], ['note', 'Answers you', 'You talk, then {s} {do|does}.', 'Makes sounds back to you'], ['arms', 'Calls you back', 'With a sound or a wiggle.', 'Uses sounds or movement to keep your attention']])));
@@ -190,27 +190,27 @@
     12: () => page('sounds', hero('First words', 'This time, “mama” means you.', 'So does “dada,” or whatever {s} {call|calls} you. If {s} {mean|means} it, it counts.', big('play-song-pause', 'A dad and baby talking on the floor', '50% 35%'))
       + sec('Name what {s’s} looking at.', 'Follow {p} eyes or {p} pointing finger. It sticks better when it’s {p} idea.', tiles([['play-leaf-watch', 'Out and about', '“A leaf! A green leaf.”', 'A mom and baby looking up at leaves'], ['play-action-book', 'In a book', 'Whatever {s} {pat|pats}', 'A dad and baby with a picture book']]))
       + say('{S’ll} learn it from you, not a screen.', 'Words come from people talking with {o}. Video calls with family are the exception.')
-      + say('Only a word or two? That’s okay.', 'Many babies have just a couple around their first birthday. Close enough counts, like “ba” for ball.')
+      + good('chat', 'Only a word or two?', 'That’s plenty at this age. Close enough counts, too, like “ba” for ball.')
       + one(12, 'Listen for this one.', 'have a name for a parent', ['chat', 'A name for you', 'Whatever yours is.', 'Uses a name for a parent']))
   };
 
-  const named = () => page('name', hero('Looking when you call {p} name', 'Wait, that’s me!', 'Out of everything you say all day, {s’s} starting to pick out {p} name.', big('play-sound-side', 'A baby turning to look', '50% 30%'))
-    + say('Say it once. Then wait.', 'Call {o} from nearby when the room is quiet, and give {o} a few seconds to turn.')
+  const named = () => page('name', hero('Looking when you call {p} name', 'Did somebody call me?', 'Out of everything you say all day, {s’s} starting to pick out {p} name.', big('tile-9-social', 'A baby turning toward someone calling', '50% 30%'))
+    + say('Say it once. Then wait.', 'Pick a quiet moment, and give {o} a few seconds to turn.')
     + sec('Make it worth turning for.', 'If {p} name means something good is coming, {s’ll} look more often.', tiles([['play-peek-corner', 'A game', '“Maya… peekaboo!”', 'A mom peeking around a sofa'], ['play-ball-turns', 'A turn', '“Maya, ready?”', 'A dad and baby rolling a ball']]))
-    + say('Did {s} just ignore you?', 'A good toy can win. Try again when {s’s} not so busy.')
+    + good('eye', 'Did {s} just ignore you?', 'A good toy can win. Try again when {s’s} not so busy.')
     + one(9, 'Try it today.', 'look when you call their name', ['ear', 'Looks at {p} name', 'When you call it.', 'Looks when you call their name'], 'Rarely turns by 9 months? Bring it up at {p} checkup.'));
 
   const understands = () => page('understands', hero('What {s} already {understand|understands}', '{S’s} been listening.', '{S} {know|knows} far more words than {s} can say.', big('play-follow-point', 'A mom and baby looking where she points', '50% 30%'))
     + sec('Want to see it?', 'Ask, then wait. {P} eyes may answer before {p} hands do.', tiles([['play-roll-ball', '“Where’s the ball?”', 'Watch where {s} {look|looks}', 'A baby with a ball'], ['play-hello-wave', '“Say bye-bye!”', 'You might get a wave', 'A mom and baby waving']]))
     + say('And “no”?', '{S} may stop for a second. Save it for what matters, and distract {o} for the rest.')
-    + one(12, 'Got a pause?', 'stop at “no,” even briefly,', ['stop', 'Pauses at “no”', 'For a moment, at least.', 'Pauses or stops at “no”']));
+    + one(12, 'Did {s} pause?', 'stop at “no,” even briefly,', ['stop', 'Pauses at “no”', 'For a moment, at least.', 'Pauses or stops at “no”']));
 
   const figuring = {
     2: () => page('figuring', hero('What {s} can see', '{P} eyes do the exploring for now.', '{S} can’t reach for things yet, so you bring the world to {o}.', big('play-bold-picture', 'A newborn looking at a striped card', '50% 35%'))
-      + sec('Bold beats cute.', 'Strong black-and-white shapes are the easiest thing for {o} to see right now.', tiles([['play-tummy-picture', 'A bold picture', 'Hold it still', 'A baby looking at a zebra picture'], ['play-follow-toy', 'One toy', 'Move it slowly', 'A baby’s eyes on a soft toy']]))
-      + media('Give {o} the grand tour.', '', 'play-outside-pause', 'Window. Lamp. Door.', 'Carry {o} from room to room and stop for a look.')
+      + sec('Bold beats cute.', 'Strong black-and-white shapes are the easiest thing for {o} to see right now.', tiles([['play-chest-chat', 'Your face', 'Still {p} favorite', 'A dad and baby face to face'], ['play-follow-toy', 'One toy', 'Move it slowly', 'A baby’s eyes on a soft toy']]))
+      + media('Give {o} the grand tour.', '', 'play-outside-pause', 'Stop at the window.', 'And the lamp, and the front door. Give {o} time to look at each one.')
       + firstsBy(2, 'What are you looking at, little one?', [['eye', 'Watches you', 'As you move around.', 'Watches you move'], ['ball', 'Looks at a toy', 'For a few seconds.', 'Looks at a toy for a few seconds']])),
-    9: () => page('figuring', hero('Looking for a dropped toy', 'Where did it go?', 'Not long ago, a toy {s} couldn’t see was gone. Now {s’s} learning it’s still there.', big('play-hidden-toy', 'A baby lifting a cloth off a toy', '50% 55%'))
+    9: () => page('figuring', hero('Looking for a dropped toy', 'Where did it go?', 'Not long ago, {s} would have moved on. Now {s} {go|goes} looking for it.', big('play-hidden-toy', 'A baby lifting a cloth off a toy', '50% 55%'))
       + say('So that’s why {s} {keep|keeps} dropping things.', 'Down it goes, then {s} {look|looks}. {S’s} checking what happens. Every. Single. Time.')
       + sec('Hide it, but not too well.', 'Let a little bit show at first, so {s} can work it out.', tiles([['play-lift-flap', 'Under a flap', 'Lift and look', 'A baby with a lift-the-flap book'], ['play-peek-corner', 'Behind the sofa', 'It was you!', 'A mom peeking around a sofa']]))
       + say('Then cover it all the way.', 'By about 12 months, {s} may find a toy with nothing showing, if {s} {see|sees} you hide it.')
@@ -232,17 +232,17 @@
 
   const waving = () => page('waving', hero('Waving bye-bye', 'Bye-bye! Bye-bye! Bye-bye!', 'Once {s} {get|gets} the hang of it, everybody gets a wave. Even the fridge.', big('tile-12-talking', 'A baby waving', '50% 30%'))
     + sec('Show {o} how it’s done.', '{S} {learn|learns} it by watching you do it, again and again.', tiles([['play-hello-wave', 'Wave together', 'At every goodbye', 'A mom and baby waving'], ['play-mirror-faces', 'In the mirror', 'Two babies to wave at', 'A mom and baby at a mirror']]))
-    + say('Did you miss it?', 'First waves often come late, once everyone’s out the door. {S’s} catching on.')
+    + good('clock', 'Did you miss it?', 'First waves often come late, once everyone’s out the door. {S’s} catching on.')
     + say('Wave at everything.', 'The dog, the bus, the bathwater going down. More goodbyes, more practice.')
     + one(12, 'Was that a wave?', 'wave goodbye', ['hand', 'Waves goodbye', 'On time or not.', 'Waves goodbye']));
 
   const steps = () => page('steps', hero('Standing and first steps', 'One hand on the sofa. Then none.', '{S’ll} spend weeks practicing for those few seconds.',
-      tiles([['walk-pull', 'Pulling up', 'To stand', 'A baby pulling up at a sofa'], ['walk-cruise', 'Cruising', 'Along the sofa', 'A baby stepping along a sofa'], ['walk-steps', 'First steps', 'All alone', 'A baby taking first steps']]))
+      big('walk-steps', 'A baby taking first steps', '50% 50%;aspect-ratio:1/1'))
     + say('Should {s} be walking by now?', 'Most babies aren’t yet. First steps often come between 12 and 15 months.')
-    + sec('Give {o} a reason to let go.', 'Put something good a step or two past the end of the sofa.', tiles([['play-cruise-toy', 'A favorite toy', 'Just out of reach', 'A baby stepping along a sofa'], ['gen/cruise-to-you.png', 'You', 'Down low, arms open', 'A baby at a sofa turning to a parent with open arms']]))
+    + media('Give {o} a reason to let go.', '', 'gen/cruise-to-you.png', 'You, down low, arms open.', 'Or a favorite toy, a step past the end of the sofa.')
     + heads(TV, 'Now {s} can reach the good stuff.', 'Strap dressers and TVs to the wall before {s} {pull|pulls} up on one.', ['Secure the furniture', 'chg:Safety:d:step:anchor'])
     + `<section class="card"><h2>What about shoes?</h2><div class="corner">${K().A.foot()}</div><p>${F('Bare feet are best inside. {S} can feel the floor and grip it. Save shoes for outside.')}</p></section>`
-    + good('shield', 'You can skip the baby walker.', 'The kind {s} {sit|sits} in can roll down stairs, and it won’t help {o} walk sooner.')
+    + good('shield', 'And a baby walker? Skip it.', 'The kind {s} {sit|sits} in can roll down stairs, and it won’t help {o} walk sooner.')
     + firstsBy(12, 'Cameras ready.', [['stand', 'Pulls up to stand', 'Holding something steady.', 'Pulls up to stand'], ['walk', 'Steps along the sofa', 'One hand, then the other.', 'Steps while holding furniture']]));
 
   /* The old area pages' routes open the story that took their place (Home, Timeline and search still use them). */
