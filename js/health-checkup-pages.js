@@ -46,7 +46,7 @@
   const weight = () => page('weight',
     hero('First-week weight', '{S} packed a little extra water.', 'It comes off first, so the scale dips. Then milk brings {p} weight back up.', dipChart())
     + sec('So, how much is a normal dip?', 'Often up to 7–10% of {p} birth weight. For an 8-pound baby, that looks like this:', `<div class="hckpair"><div><b>8 lb</b><small>At birth</small></div><i>→</i><div><b>7 lb 3 oz</b><small>At a 10% dip</small></div></div>`)
-    + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', 'Weight gain starts by day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
+    + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', '{S’ll} gain from day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
     + sec('No scale? Check the diapers.', 'What goes in comes out. Look for at least:', `<div class="hckdays">${[[1, 'Day 1'], [3, 'Day 3'], [5, 'Day 5']].map(([n, d]) => `<div><b>${n}+</b><small>wet</small><span>${d}</span></div>`).join('')}</div>`, [['Is {s} getting enough milk?', "openPage('chg:Feeding:milk')"]])
     + gtk('Still under {p} birth weight?', 'Some babies take closer to 3 weeks. They may just weigh {o} again.', 'scale')
     + corner('Dress {o} for a quick change.', '{S’ll} be weighed with nothing on, so pick clothes that come off fast.', 'shirt')
