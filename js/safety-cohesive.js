@@ -522,7 +522,7 @@
       storyD('But won’t {s} get cold?', 'A sleep sack keeps {o} warm. Skip weighted ones.', D.sack())
       + story('On {p} back, every sleep.', 'It lowers SIDS risk, even if {s} {spit|spits} up. Skip loungers and inclined sleepers.', '', null), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: '{S’ll} reach for cords sooner than you think, and one could wrap around {p} neck.', na: true,
-      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Crib away from the window', 26, Y(40), 'b'], ['Monitor 3 feet away', 90, Y(38), 'l']]),
+      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Crib away from the window', 24, Y(52), 'b'], ['Monitor 3 feet away', 90, Y(38), 'l']]),
       cards: () =>
       feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can still form a loop. Go cordless.')
       + story('And that baby monitor?', '', cribDiagram(), null, `<p class="why">${F('Keep it and its cord at least 3 feet from {p} crib, even if it’s on the wall.')}</p>`), next: 'changing' },

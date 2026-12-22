@@ -166,3 +166,22 @@ html body #main div.fdx.fdx{margin:0!important}
 #main .sfx section.hero.hasvis>p,#main .sfx section.hero>p{line-height:20.7px!important}
 #main :is(section.card,section) h2{color:#191c20}
 #main .hub-page:not(.care-v2) .dev-area-head>.hub-context{color:var(--ah-label,currentColor)!important}
+
+/* ---- Dec 22 brand pass: Outings, Safety, Health, Childcare ---- */
+/* Tile subtitles were inline, so each line took the card's 25px line height ("Pour into a clean / / bottle."). */
+#main .ftiles>div>span,#main .clock>div>small{display:block}
+/* Health > Sick days opened on a bare title. It's now the standard drawing top card, like every other page. */
+#main .hc .sd-hero{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-items:center;background:#e5f2e9;border-radius:20px;padding:16px;margin:0 0 12px}
+#main .hc .sd-hero>div::before{content:"Sick days";display:block;font:700 12.5px/18.75px Figtree,sans-serif;letter-spacing:.625px;text-transform:uppercase;color:#205b42;margin:0 0 4px}
+#main .hc .sd-hero h1{font:800 24px/26.4px Figtree,sans-serif;letter-spacing:-.5px;color:#191c20;margin:0 0 5px;text-wrap:pretty}
+#main .hc .sd-hero p{font:400 15px/20.7px Figtree,sans-serif;color:#3c4540;margin:0;text-wrap:pretty}
+#main .hc .sd-hero .sd-art{width:112px;height:112px;margin:0;justify-self:end}
+/* Outings: a risk and its fix use the app's before/after pair (✕ and ✓ under each photo), as in Safety.
+   Choices between two good options (own seat or lap, infant or convertible seat) keep their option labels. */
+#main .oax .pair:has(>figure.no):has(>figure.ok) figure{text-align:center}
+#main .oax .pair:has(>figure.no):has(>figure.ok) .tag{display:none}
+#main .oax .pair:has(>figure.no):has(>figure.ok) img{aspect-ratio:1/.85;object-fit:cover;border-radius:12px}
+#main .oax .pair:has(>figure.no):has(>figure.ok) figure>b{display:block;font:750 16px/1.2 Figtree,sans-serif;color:#191c20;margin-top:6px}
+#main .oax .pair:has(>figure.no):has(>figure.ok) figure>b::before{content:"✕";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;margin:0 auto 3px;font:800 13px/1 Figtree,sans-serif;background:#fbe3dc;color:#a2402c}
+#main .oax .pair:has(>figure.no):has(>figure.ok) figure.ok>b::before{content:"✓";background:#e2efe6;color:#2f6a52}
+#main .oax .pair:has(>figure.no):has(>figure.ok) figure>small{display:block;font-size:14px;line-height:1.35;color:#5d5a50;margin-top:1px}
