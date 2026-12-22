@@ -37,7 +37,7 @@
     hand: f => art(`<circle cx="44" cy="42" r="28" fill="${f || BLUE}"/><path d="M36 46V30a3 3 0 0 1 6 0v12m0-14a3 3 0 0 1 6 0v14m0-11a3 3 0 0 1 6 0v17a12 12 0 0 1-12 12c-6 0-9-3-12-8l-4-7a3 3 0 0 1 5-3l3 4"/>`, false),
     foot: f => art(`<circle cx="44" cy="42" r="28" fill="${f || BLUE}"/><path d="M41 64c-6 0-9-5-8-12 1-6 3-11 8-11s7 5 7 11c0 4 1 6 1 8 0 3-3 4-8 4Z"/><circle cx="36" cy="32" r="2.2"/><circle cx="42" cy="29" r="2.4"/><circle cx="48" cy="31" r="2.2"/><circle cx="53" cy="35" r="1.9"/>`, false),
     pinch: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M30 56q2-14 12-18l8-8a3 3 0 0 1 4 4l-6 7 8-2a3 3 0 0 1 2 5l-10 4"/><circle cx="58" cy="28" r="3" fill="${INK}"/>`, false),
-    mouth: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M35 34v2M53 34v2"/><circle cx="44" cy="53" r="8" fill="#fff"/><circle cx="44" cy="53" r="3"/>`)
+    mouth: f => art(`<circle cx="44" cy="42" r="28" fill="${f || TINT}"/><path d="M35 34v2M53 34v2"/><circle cx="44" cy="53" r="8" fill="#fff"/><circle cx="44" cy="53" r="3"/>`, false)
   };
   /* Drawings from the shared Health / Childcare / Everyday care set (design-src/care-cohesive/icon-library.md), in Development ink */
   const LIB = {
@@ -140,7 +140,7 @@
       firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i, 'hands:12'],
         ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i, 'sounds:12'],
         ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i, 'waving'],
-        ['eye', 'Copying you', 'From clapping to answering the phone.', 'Social', null, 'copying']]],
+        ['eye', 'Copying you', 'Yes, even the phone.', 'Social', null, 'copying']]],
       signs: ['And {s} has more to say.', 'Add a few new signs to the ones {s} {know|knows}.', [['eat', 'Eat'], ['water', 'Water'], ['help', 'Help']], 'More baby signs'],
       next: ['from 12 months', 'Those first wobbly steps.', 'Walking, climbing and getting into everything.', true]
     }

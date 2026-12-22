@@ -27,6 +27,8 @@ window.SEARCH_DEEP = [["chg:Development:d:head:2","","How head control develops"
 ["chg:Development:d:copying","","Learning by copying","Pretend play and pat-a-cake",7936,1],
 ["chg:Development:d:goodbyes","","When goodbyes get hard","Separation anxiety and crying when you leave",8160,1],
 ["chg:Development:d:waving","","Waving bye-bye","Learning to wave",8064,1],
+["chg:Development:d:head:2","","Tummy time","Building a strong neck",15,1],
+["chg:Development:d:sounds:2","","Cooing","{P} first little sounds",15,1],
 ["topic:Development","Development & play","A few minutes add up.","",1,0],
 ["topic:Development","Development & play","When do you fit it in?","",1,0],
 ["topic:Development","Development & play","Then one day, that little head comes up!","",1,0],
