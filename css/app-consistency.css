@@ -185,3 +185,15 @@ html body #main div.fdx.fdx{margin:0!important}
 #main .oax .pair:has(>figure.no):has(>figure.ok) figure>b::before{content:"✕";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;margin:0 auto 3px;font:800 13px/1 Figtree,sans-serif;background:#fbe3dc;color:#a2402c}
 #main .oax .pair:has(>figure.no):has(>figure.ok) figure.ok>b::before{content:"✓";background:#e2efe6;color:#2f6a52}
 #main .oax .pair:has(>figure.no):has(>figure.ok) figure>small{display:block;font-size:14px;line-height:1.35;color:#5d5a50;margin-top:1px}
+/* Every guide's text avoids a lone last word, including tile captions, bubbles and small print (inherited). */
+#main{text-wrap:pretty}
+/* One toggle style everywhere: a white track 46px tall with the chosen option as an inset pill, 40px so it's still a full tap.
+   Health's toggles were 38-40px with a full-height pill; Childcare's Call/Tour/Sign pill was 36px, under the tap size. */
+#main :is(.hc,.ccx) .seg,#main .ccs .ccs-seg{height:46px!important;padding:3px!important;box-sizing:border-box}
+#main :is(.hc,.ccx) .seg .active,#main .ccs .ccs-seg button.active{border-radius:20px!important}
+/* Buttons are exactly 44px everywhere (Mark as done was 45.7, Preview his care card 46). */
+html body #main .donebtn,html body #main button.complete,#main .ccs .ccs-save{height:44px!important;min-height:44px!important;padding-top:0!important;padding-bottom:0!important;display:flex!important;align-items:center;justify-content:center}
+/* Safety's photo tags and Outings' drawing labels match the photo pin tag: 13/18, 3px 9px, so 26px tall like everywhere else. */
+#main .sfx .pin>span,#main .oax .scene .lab{line-height:18px!important;padding-top:3px!important;padding-bottom:3px!important}
+#main :is(span,b,strong,em,label){text-wrap:pretty}
+#main :is(.hc,.ccx) .seg>*,#main .ccs .ccs-seg>button{height:40px!important;min-height:40px!important;align-self:center}

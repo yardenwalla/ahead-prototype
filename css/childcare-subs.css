@@ -131,7 +131,7 @@
 #main .ccs .ccs-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
 #main .ccs .ccs-trio .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 7px}
 #main .ccs .ccs-trio .ic svg{width:36px;height:32px;display:block}
-#main .ccs .ccs-trio b{display:block;font:700 16px/1.25 Inter,sans-serif}
+#main .ccs .ccs-trio b{display:block;font:700 16px/1.25 Figtree,sans-serif}
 #main .ccs .ccs-trio small{display:block;font-size:14px;line-height:1.35;color:#5d5a50;margin-top:2px}
 /* a count you can see */
 #main .ccs .ccs-heads{display:flex;align-items:center;justify-content:center;gap:10px;background:#fbf5e1;border-radius:14px;padding:14px 10px;margin-top:12px}
@@ -139,7 +139,7 @@
 #main .ccs .ccs-heads>svg:first-child{width:68px;height:60px}
 #main .ccs .ccs-heads i{width:1.5px;height:44px;background:#dccf9d}
 #main .ccs .ccs-bottles>svg:first-child{width:52px;height:46px}
-#main .ccs .ccs-bottles em{font:700 22px/1 Inter,sans-serif;font-style:normal;color:#6b561c}
+#main .ccs .ccs-bottles em{font:700 22px/1 Figtree,sans-serif;font-style:normal;color:#6b561c}
 #main .ccs .ccs-bottles .plus{border:1.5px dashed #a8935a;border-radius:14px;padding:6px 4px;background:#fff;display:grid}
 /* a labeled photo in the top card sits where the plain photo does */
 #main .ccs .hero .photo{margin-top:0}

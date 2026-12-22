@@ -241,7 +241,7 @@
 #main .sfx .mk .tile b{font-size:13px;line-height:1.16;font-weight:800}
 #main .sfx .mk .tile small{font-size:11.5px;color:#59554d;line-height:1.2}
 #main .sfx .mk .measure{background:#faf0d9;border-radius:12px;padding:11px 10px;display:grid;grid-template-columns:98px 1fr;gap:11px;align-items:center}
-#main .sfx .mk .measure strong{font-size:25px;line-height:1;font-weight:800;color:#6a532c;letter-spacing:-.85px;display:block;margin-bottom:4px}
+#main .sfx .mk .measure strong{font-size:24px;line-height:1;font-weight:800;color:#6a532c;letter-spacing:-.85px;display:block;margin-bottom:4px}
 #main .sfx .mk .measure p{font-size:12px;line-height:1.25}
 #main .sfx .mk .wiggle{display:flex;align-items:center;justify-content:center;gap:3px;color:#8f7541}
 #main .sfx .mk .wArrow{font-size:22px;font-weight:700}
@@ -349,4 +349,4 @@
 #main .sfx .mk.ck .item{grid-template-columns:28px 1fr;align-items:start}
 #main .sfx .mk.ck .cki{width:24px;height:24px;border-radius:50%;border:1.6px solid var(--brown);color:var(--brown);display:grid;place-items:center;font:700 13px/1 Inter,sans-serif;margin-top:1px}
 #main .sfx .mk.ck .item+.item{border-top:1px solid var(--rule);padding-top:10px}
-#main .sfx .mk .diag.bigd b{font:800 28px/1 'Inter Display',Inter,sans-serif;color:var(--brown);letter-spacing:-.6px;margin-bottom:4px}
+#main .sfx .mk .diag.bigd b{font:800 28px/1 Figtree,sans-serif;color:var(--brown);letter-spacing:-.6px;margin-bottom:4px}
