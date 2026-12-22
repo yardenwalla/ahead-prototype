@@ -139,7 +139,7 @@ html body #main .donebtn,html body #main button.complete{min-height:44px!importa
 
 /* ---------- Dec 21: older detail headers (Development, Health, Sleep subpages) to the top-card spec ---------- */
 /* Page width: 16px side margins like every other guide page (cards 358 at 390). */
-#main .hub-page.hub-detail:not(.care-v2){margin-left:-4px;margin-right:-4px}
+#main .hub-page.hub-detail:not(.care-v2):has(.dev-area-head):not(:has(:is(.sfx,.slx,.fdx,.dvx,.ecx,.ccx))){margin-left:-4px;margin-right:-4px}
 /* Every older detail header: 16px padding, 20px corners, the spec's label, title and lead. */
 #main .hub-page:not(.care-v2) .dev-area-head{padding:16px!important;border-radius:20px!important;margin:0 0 12px!important}
 #main .hub-page:not(.care-v2) .dev-area-head>.hub-context{font:700 12.5px/18.75px Figtree,sans-serif!important;letter-spacing:.625px!important;text-transform:uppercase;margin:0 0 4px!important}
