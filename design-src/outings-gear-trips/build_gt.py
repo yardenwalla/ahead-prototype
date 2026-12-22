@@ -152,7 +152,7 @@ P['carry'] = (
        pins('carry-in.jpg', [('Face in view', 57, 31, 'r'), ('Knees up', 66, 82, 'r')], '50% 0%'))
  + card('A quick check, every time.', '', igrid([('eye', 'Face in view', 'Nose clear'), ('face', 'Chin up', 'Off his chest'), ('hand', 'Up high', 'Snug, no slump')])
         + cnote('steth', 'Born early or has breathing concerns? Ask his pediatrician first.'))
- + card('When he wants to see everything.', 'Each position needs a carrier that allows it. Check its manual for the age and size limits.',
+ + card('Which way can he face?', 'Each position needs a carrier that allows it. Check its manual for the age and size limits.',
         ptiles([('carry-0.jpg', '62% 30%', 'Facing you', 'From birth, if it fits his size', ''),
                 ('carry-out.jpg', '50% 30%', 'Facing out', 'Once his head is steady', ''),
                 ('carry-back.jpg', '40% 35%', 'On your back', 'Once he sits steadily', '')], three=True))
@@ -190,7 +190,7 @@ P['fx-book'] = (tabs(FK, FL, 0)
                                                   ('crib', 'Book a bassinet', 'Some planes have a small bed that clips to the wall in front of you.')]))
  + ag((0, 2, gk('Flying in the first weeks?', 'Ideally wait until 2 to 3 months. Flying sooner? Ask his pediatrician first.', 'steth')))
  + card('Can his car seat come too?', 'Look for this line on its sticker, usually on the side or back.', label('This restraint is certified for use in motor vehicles and aircraft.') + link('Car seats on planes', FAA))
- + card('Pack for a delay, not just the flight.', '', igrid([('kit', 'Extra feeds', 'Diapers and clothes'), ('therm', 'Thermometer', 'And fever medicine'), ('shirt', 'A top for you', 'Spit-up happens')])
+ + card('What goes in your carry-on?', 'Pack for a delay, not just the flight.', igrid([('kit', 'Extra feeds', 'Diapers and clothes'), ('therm', 'Thermometer', 'And fever medicine'), ('shirt', 'A top for you', 'Spit-up happens')])
         + link('Full trip packing list', "oaTripOpenFor('fly')"))
  + nxt('Getting through the airport', 'fx-airport') + EXPLORE)
 SEC = F(n='Pumped milk and ice packs can go over the liquid limit. Just tell security.', p='His milk and ice packs can go over the liquid limit. Just tell security.', f='His formula, water and ice packs can go over the liquid limit. Just tell security.')
@@ -268,7 +268,7 @@ P['wx-pool'] = (tabs(WK, WL, 0)
  + card('What does he need for the pool?', '', igrid([('diaper', 'Swim diapers', 'And regular ones'), ('towel', 'A towel', 'Hooded is cozy'), ('bottle', 'His next feed', 'He’ll be hungry')])
         + link('Full pool packing list', "oaTripOpenFor('water')"))
  + hu('“I’ve got him.”', 'Take turns watching him. Say out loud who’s taking over before you step away.', 'heartchat')
- + ENOUGH('A few minutes might be plenty.', 'Babies lose heat fast in water, even when it feels warm to you.')
+ + ENOUGH('A few minutes might be plenty.', 'Babies tire and chill quickly in water. Head out at the first of these.')
  + URGENT
  + EXPLORE)
 P['wx-beach'] = (tabs(WK, WL, 1)
