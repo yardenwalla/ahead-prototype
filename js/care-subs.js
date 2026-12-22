@@ -70,7 +70,7 @@
       boy && c !== 'Yes' ? corner('Not circumcised?', 'Wash the outside only, and never pull back the foreskin. It loosens by itself, over years.', 'cloth') : '',
       boy && c !== 'No' ? sec('Just circumcised?', 'It heals in 7–10 days. A red tip and a soft yellow film are normal.', rows([['cream', 'Dab petroleum jelly on the tip.', 'At every change, so the diaper doesn’t stick.'], ['drop', 'Use warm water, not wipes.', 'It’s gentler until it heals.']])) : '',
       help({ ped: girl && !boy ? ['bleeding that lasts more than 3–4 days', 'bleeding that starts after the first week'] : girl ? ['a girl’s bleeding that lasts more than 3–4 days or starts after the first week', 'a circumcision ring still on after 10 days'] : ['a plastic ring still on after 10 days'],
-        now: boy ? ['bleeding bigger than a quarter', 'pus or swelling', 'no pee within 8 hours of it'] : [], fever: boy })); };
+        now: boy ? ['a blood spot bigger than a quarter', 'pus or swelling', 'no pee within 8 hours of being circumcised'] : [], fever: boy })); };
   const wriggler = () => page('wriggler',
     top('Diapers', 'When {s} won’t hold still.', 'Once {s} {roll|rolls}, keep {p} hands busy and one of yours on {p} tummy.', 'diaper'),
     steps('How do I keep {o} there?', '', [[S('wg-1'), 'Open everything first.', 'Set out the clean diaper and wipes before you lay {o} down.'],
