@@ -52,14 +52,36 @@
 #main .hsk.ckc .hq.is-on .hq-tick{background:#17697a;border-color:#17697a}
 #main .hsk.ckc .hq-add summary{color:#17697a}
 #main .hsk.ckc .h2-save{background:#17697a}
-/* How-to steps: one big photo each, so you can follow along with a hand on the baby (Yarden, Dec 22: how-tos need to be larger, and not in the top card) */
-#main .ckst{list-style:none;margin:12px 0 0;padding:0}
-#main .ckst li+li{margin-top:18px}
-#main .ckst figure{position:relative;margin:0 0 9px}
-#main .ckst img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
-#main .ckst figure>i{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#17697a;color:#fff;font:750 16px/30px Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2.5px #fff}
-#main .ckst b{display:block;font-size:17px;font-weight:750;line-height:1.25;color:#191c20}
-#main .ckst small{display:block;font-size:16px;line-height:1.4;color:#3c4540;margin-top:2px}
+/* Moves in order: the hard one gets the big photo, the rest sit beside medium ones, so the whole how-to stays in view */
+#main .ckflow,#main .ckorder,#main .ckeve{list-style:none;margin:12px 0 0;padding:0}
+#main .ckflow li{display:grid;grid-template-columns:124px 1fr;gap:12px;align-items:center}
+#main .ckflow li+li{margin-top:14px}
+#main .ckflow li.big{display:block}#main .ckflow li.big>div{margin-top:9px}
+#main .ckflow figure{position:relative;margin:0}
+#main .ckflow img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+#main .ckflow .big img{aspect-ratio:3/2;border-radius:14px}
+#main .ckflow figure>i{position:absolute;left:7px;top:7px;width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
+#main .ckflow b,#main .ckeve b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
+#main .ckflow small,#main .ckeve small{display:block;font-size:15px;line-height:1.38;color:#3c4540;margin-top:2px}
+/* Which part first */
+#main .ckorder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+#main .ckorder li{position:relative}
+#main .ckorder li+li:before{content:'›';position:absolute;left:-5px;top:11px;font:700 20px/1 Inter,sans-serif;color:#6fb3c1}
+#main .ckorder .hic{margin:0 auto 6px}
+#main .ckorder b{display:block;font-size:14px;font-weight:700;line-height:1.25;color:#191c20}
+/* An evening, top to bottom */
+#main .ckeve li{position:relative;display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center;padding-bottom:16px}
+#main .ckeve li:last-child{padding-bottom:0}
+#main .ckeve li:not(:last-child):before{content:'';position:absolute;left:33px;top:34px;bottom:-34px;width:2.5px;background:#c9e4ea}
+#main .ckeve img{position:relative;width:68px;height:68px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff}
+/* You, plus one layer */
+#main .ckadd{display:grid;grid-template-columns:1fr 20px 1.25fr;align-items:center;gap:6px;margin-top:12px;padding:14px 10px;border-radius:14px;background:#f3f8f9;text-align:center}
+#main .ckadd>i{font:700 20px/1 Inter,sans-serif;color:#17697a}
+#main .ckadd .hic{margin:0 auto;background:#fff}
+#main .ckadd2{display:flex;justify-content:center;align-items:center;gap:6px}#main .ckadd2 .hic{margin:0}#main .ckadd2 em{font:700 18px/1 Inter,sans-serif;color:#17697a}
+#main .ckadd b{display:block;font-size:16px;font-weight:750;margin-top:7px;color:#191c20}#main .ckadd small{display:block;font-size:14px;line-height:1.3;color:#55605a}
+#main .ckc .ah-pin{--pin-ink:#17505d;--pin-ring:#17697a;--pin-bg:#fff;--pin-edge:#c9e4ea}
+#main .ckc .hph+.hpair{margin-top:12px}
 /* The top card's drawing, as on the care stage pages */
 #main .ckc .ckart{width:112px;height:112px;flex:none}#main .ckc .ckart svg{width:112px;height:112px;display:block;overflow:visible}
 /* Poop colors */
