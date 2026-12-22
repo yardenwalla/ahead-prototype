@@ -80,3 +80,9 @@
 #main .oax .gt-q .ck.is-on b{color:#191c20}
 /* Only two tabs (Hot days/Cold days, Pool/Beach): keep them together on the left instead of at each edge. Same rule as app-consistency on the brand-guide branch. */
 html body #main nav.tabs:not(.is-scroll):has(>:nth-child(2):last-child){justify-content:flex-start!important;gap:18px!important}
+/* Dec 21: teaching visual inside the top card, like Development's story pages */
+#main .oax .gt-vis>.photo,#main .oax .gt-vis>.pair,#main .oax .gt-vis>.gt-curve,#main .oax .gt-vis>.gt-ig{margin-top:14px}
+#main .oax .gt-vis>.gt-curve,#main .oax .gt-vis>.gt-ig{background:#fff;border-radius:14px;padding:12px}
+#main .oax .gt-vis>.pair figure{background:transparent}
+#main .oax .gt-vis>p:not(.lead){margin:10px 2px 0}
+#main .oax .gt-calls>div:last-child{background:#fdecea}#main .oax .gt-calls>div:last-child b{color:#b3261e}
