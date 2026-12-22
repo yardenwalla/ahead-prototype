@@ -238,6 +238,9 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 // 19. Dec 21 (Development, "one page, one job"): every row on a stage page opens a story of its own, no two rows on a page
 //     share one, no story shows an unfilled word, and the old area routes (Home, Timeline, search) open a story too.
 {
+  const ya = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/year-ahead.js'), 'utf8');
+  check(/Reaching while sitting builds balance', "openPage\('chg:Development:d:sitting:6'\)/.test(ya), 'Timeline: the sitting tip opens the sitting story');
+  check(/A toy just out of reach helps', "openPage\('chg:Development:d:moving'\)/.test(ya), 'Timeline: the crawling tip opens How babies get moving');
   const eyebrow = h => ((h.match(/data-dev-story="[\s\S]*?<div class="eyebrow">([^<]+)</) || [])[1] || '');
   for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
     const a = family(age), main = open(a, 'topic:Development');
