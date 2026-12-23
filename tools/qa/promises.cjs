@@ -377,6 +377,19 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   check(/ribs pull in/.test(text(open(family(0.5), 'chg:Sleep:d:wakes'))), 'Noisy sleeper: says which breathing needs 911');
   check(/fades/.test(text(open(family(4.6), 'chg:Sleep:d:pause'))) && !/Grunting/.test(text(open(family(4.6), 'chg:Sleep:d:pause'))), 'Give a moment is its own page');
   check(/Brush/.test(text(open(family(8.5), 'chg:Sleep:d:routine'))) && !/Brush/.test(text(open(family(2.2), 'chg:Sleep:d:routine'))), 'Bedtime routine: teeth join from 6 months, not before');
+  // Dec 23: looking ahead (or back) works: a page opened from a stage tab speaks for that stage, keeps doing so one page deeper, and
+  // goes back to the baby's own stage from anywhere else. Fever lines always follow the baby's real age.
+  for (const [age, st, route, want, not] of [
+    [7.2, 2, 'd:regress', /4-month sleep regression/i, /Night waking/i], [2.5, 4, 'd:shortnap', /That was the nap/, /Not every short nap/], [9.5, 3, 'd:shortnap', /Not every short nap/, /That was the nap/],
+    [2.5, 4, 'd:mattress', /all the way/, null], [9.5, 0, 'd:wakes', /farmyard/, null], [7.2, 1, 'd:routine', /starting to feel like bedtime/, /Brush/], [2.5, 4, 'd:routine', /Brush/, /fussy evenings/]]) {
+    const a = family(age); open(a, `chg:Sleep:s:${st}`); const t = text(open(a, `chg:Sleep:${route}`));
+    check(want.test(t) && !(not && not.test(t)), `At ${age} months, ${route} opened from stage ${st} speaks for that stage`);
+    check(/Looking (ahead|back) ·/.test(t), `At ${age} months, ${route} opened from stage ${st} says it's another stage`); }
+  { const a = family(7.2); open(a, 'chg:Sleep:s:2'); open(a, 'chg:Sleep:d:pause'); const t = text(open(a, 'chg:Sleep:d:nightfeeds'));
+    check(/Looking back · 4 months/.test(t), 'The stage carries one page deeper');
+    a.run("navigate('home')"); check(!/Looking back/.test(text(open(a, 'chg:Sleep:d:regress'))), "From Home, Sleep goes back to the baby's own stage"); }
+  { const a = family(7.2); open(a, 'health-visit:4'); check(/4-month sleep regression/i.test(text(open(a, 'chg:Sleep:d:regress'))), 'The 4-month checkup opens the 4-month regression, at any age'); }
+  { const a = family(2.5); open(a, 'chg:Sleep:s:4'); check(/Fever of 100.4/.test(text(open(a, 'chg:Sleep:d:challenges'))), 'Looking ahead never changes the fever line'); }
   // Dec 22 (Yarden): up before 6, the first answer is to leave the baby there and see.
   { const e = text(open(family(8.5), 'chg:Sleep:d:hiccup:early'));
     check(/Before 6, it helps/.test(e) && /nothing to fix/.test(e) && e.indexOf('doze off again') < e.indexOf('blackout') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
