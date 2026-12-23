@@ -661,7 +661,7 @@ const exday=()=>page(
   'An example, not a schedule. Follow {p} cues.')
  +sec(`<h2>So how much should you make?</h2><p class="lead">What {s} hands back will tell you.</p>
   <div class="tex2 b2"><figure>${btl(0)}<b>Still hungry</b><small>Offer a little more.</small></figure><figure>${btl(.4)}<b>Often some left</b><small>Make a little less.</small></figure></div>${lnk('How much milk at {p} age?','amount')}`)
- +sec(`<h2>Some left? The clock’s already ticking.</h2>${side(F+'pace-level.jpg','{P} mouth adds germs to the milk. Toss what’s left an hour after {s} started.')}${lnk('Can I still use this bottle?','bottlekeep')}`)
+ +sec(`<h2>Some left? The clock’s ticking.</h2>${side(F+'pace-level.jpg','{P} mouth adds germs to the milk. Toss what’s left an hour after {s} started.')}${lnk('Can I still use this bottle?','bottlekeep')}`)
  +sec(`<h2>{S} hasn’t seen your schedule.</h2>${rows([['redo','Hungry sooner than expected?','Feed {o}. The clock is only a guess.'],['moon','Dozing off mid-bottle?','{S} may not be full. Try a burp or a diaper change.']])}`)
  +yellow('Be kind to 3am you.','Set up before bed, so night bottles are easier.',tiles3([['spot','One spot','Everything within reach.'],['sun','No warmer','Room temp works.'],['bag','No mixing','Use ready-to-feed.']]))
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Hand over the next one.',p:'You get some rest, and {s} {get|gets} a cuddle with someone else who loves {o}.'}));
@@ -1096,7 +1096,7 @@ const portion=()=>page(
  +sec(`<h2>Take {p} out before the salt.</h2>${side(N+'ml-{p}-dinner.jpg','Too much is hard on {p} kidneys. Set {p} aside, then season yours.')}${lnk('Gagging or choking? Know the difference','rfsgag')}`));
 
 const gag=()=>page(
- hero('GAGGING OR CHOKING?','Loud is usually okay. Silent isn’t.','Gagging helps protect {p} airway. Choking blocks it.',
+ hero('GAGGING OR CHOKING?','Can you hear {o}?','Gagging is noisy, and it protects {p} airway. Choking is often quiet, and blocks it.',
   `<div class="cmp2"><figure><img src="${F}gag.jpg" alt=""><b class="ok">Gagging</b><small>Noisy. Tongue pushes out. {S} can still breathe.</small></figure><figure><img src="${N}rs-choke.jpg" alt=""><b class="no">Choking</b><small>Weak or silent cough. Can’t cry or breathe.</small></figure></div>`)
  +sec(`<h2>If {s’s} choking, act right away.</h2>${`<div class="prows big">${[[F+'choke-call.jpg','Call 911 on speaker.','Or have someone call while you start.'],[F+'choke-back.jpg','Give 5 back blows.','Face down, head low and supported. Firm blows between {p} shoulders.'],[N+'rs-chest.jpg','Give 5 chest thrusts.','Face up, head low. Heel of one hand, just below {p} nipples.']].map((x,i)=>`<div><img src="${x[0]}" alt=""><div><b>${num(i+1)}${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`}
   <div class="urgent3"><p>Repeat 5 and 5 until it’s out. If {s} {stop|stops} responding, start CPR on a flat surface. 911 will guide you.</p></div>`)
@@ -1139,7 +1139,7 @@ const amt=()=>{const d=days(),on=d>=240?2:d>=205?1:0, m=nurse(),f=fm();return pa
 
 const slot=l=>`<div class="slots">${[...l].map(x=>`<i class="${x}">${x==='f'?I.bowl:nurse()?I.drop:I.bottle}</i>`).join('')}</div>`;
 const day=()=>{const d=days(),n=d>=240?2:d>=205?1:0;return page(
- hero('A DAY WITH SOLIDS','When does one meal become two?','When {s’s} swallowing well and still wants more. There’s no set date.',
+ hero('A DAY WITH SOLIDS','{Are|Is} {s} ready for meal two?','Yes, if {s’s} swallowing well and still wants more. There’s no set date.',
   `${[['First tastes','one meal','mfmmmmm'],['As {s} {learn|learns}','two meals','mfmmfmm'],['By 8 months','two or three','mfmfmfm']].map((x,i)=>`<div class="slotrow${i===n?' on':''}"><p><b>${x[0]}</b><span>${x[1]}</span></p>${slot(x[2])}</div>`).join('')}<p class="ends"><span>Morning</span><span>Evening</span></p>`,
   'An example. Night feeds stay the same.')
  +sec(`<h2>So where does the new one go?</h2>${side(F+'first-foods.jpg','In a gap between two milk feeds. Keep {p} milk as it is.')}`)
@@ -1192,7 +1192,7 @@ const fingers=()=>{const t=(a,b,c)=>`<div class="tl3 g3"><div><small>First foods
   tabsOn(0,[['Fingers',wide(N+'le-pincer.jpg','50% 40%')+t(['Whole hand','Rakes it in'],['Pinch','Picks up peas'],['Tiny bits','Even crumbs'])+say('Thumb, meet finger.','Offer soft, pea-size pieces to pick up.')],['Spoon',wide(F+'fl-textures.jpg','40% 30%')+t(['You load it','{S} {steer|steers}'],['{S} {dip|dips} it','With your help'],['{S} {scoop|scoops}','All by {r}'])+say('You load, {s} {steer|steers}.','Hand {o} a loaded spoon. Keep a spare for you.')],['Cup',wide(F+'g-cups.jpg','30% 50%')+t(['You hold it','{S} {sip|sips}'],['Together','{S} {tip|tips} it'],['{S} holds it','Spills and all'])+say('Hands on, hands near.','Let {o} tip it {r}, with your hand close by.')+lnk('Which cup do I buy?','rfscups')]]))
  +sec(`<h2>Bring two spoons.</h2>${side(N+'ml-scoop.jpg','{S} practices with one while you sneak in bites with the other.')}`)
  +sec(`<h2>Expect it to end up in {p} hair.</h2><p class="lead">Squishing food is how {s} {get|gets} to know it. Wipe up at the end.</p><div class="wide"><img src="${N}ml-alldone.jpg" alt="" style="object-position:50% 30%"></div>`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'{S} may eat less for a while.',p:'Feeding {r} is hard work. If {s} {get|gets} frustrated, help with a few spoonfuls.'}))};
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'{S} may eat a little less.',p:'Feeding {r} is hard work. If {s} {get|gets} frustrated, help with a few spoonfuls.'}))};
 
 /* ================= Family meals ================= */
 const mlday=()=>{const M=nurse(),m=(s)=>['m',M?'Nurse':'Milk',s];const row=([c,b,s])=>`<div class="dr ${c}"><i>${c==='m'?I[mk()]:c==='s'?I.apple:I.bowl}</i><b>${b}</b><span>${s}</span></div>`;

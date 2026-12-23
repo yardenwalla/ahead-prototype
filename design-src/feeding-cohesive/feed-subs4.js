@@ -59,7 +59,7 @@ const exday=()=>page(
   'An example, not a schedule. Follow his cues.')
  +sec(`<h2>So how much should you make?</h2><p class="lead">What he hands back will tell you.</p>
   <div class="tex2 b2"><figure>${btl(0)}<b>Still hungry</b><small>Offer a little more.</small></figure><figure>${btl(.4)}<b>Often some left</b><small>Make a little less.</small></figure></div>${lnk('How much milk at his age?','amount')}`)
- +sec(`<h2>Some left? The clock’s already ticking.</h2>${side(F+'pace-level.jpg','His mouth adds germs to the milk. Toss what’s left an hour after he started.')}${lnk('Can I still use this bottle?','bottlekeep')}`)
+ +sec(`<h2>Some left? The clock’s ticking.</h2>${side(F+'pace-level.jpg','His mouth adds germs to the milk. Toss what’s left an hour after he started.')}${lnk('Can I still use this bottle?','bottlekeep')}`)
  +sec(`<h2>He hasn’t seen your schedule.</h2>${rows([['redo','Hungry sooner than expected?','Feed him. The clock is only a guess.'],['moon','Dozing off mid-bottle?','He may not be full. Try a burp or a diaper change.']])}`)
  +yellow('Be kind to 3am you.','Set up before bed, so night bottles are easier.',tiles3([['spot','One spot','Everything within reach.'],['sun','No warmer','Room temp works.'],['bag','No mixing','Use ready-to-feed.']]))
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Hand over the next one.',p:'You get some rest, and he gets a cuddle with someone else who loves him.'}));

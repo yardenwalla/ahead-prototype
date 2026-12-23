@@ -66,7 +66,7 @@ const portion=()=>page(
  +sec(`<h2>Take his out before the salt.</h2>${side(N+'ml-his-dinner.jpg','Too much is hard on his kidneys. Set his aside, then season yours.')}${lnk('Gagging or choking? Know the difference','rfsgag')}`));
 
 const gag=()=>page(
- hero('GAGGING OR CHOKING?','Loud is usually okay. Silent isn’t.','Gagging helps protect his airway. Choking blocks it.',
+ hero('GAGGING OR CHOKING?','Can you hear him?','Gagging is noisy, and it protects his airway. Choking is often quiet, and blocks it.',
   `<div class="cmp2"><figure><img src="${F}gag.jpg" alt=""><b class="ok">Gagging</b><small>Noisy. Tongue pushes out. He can still breathe.</small></figure><figure><img src="${N}rs-choke.jpg" alt=""><b class="no">Choking</b><small>Weak or silent cough. Can’t cry or breathe.</small></figure></div>`)
  +sec(`<h2>If he’s choking, act right away.</h2>${`<div class="prows big">${[[F+'choke-call.jpg','Call 911 on speaker.','Or have someone call while you start.'],[F+'choke-back.jpg','Give 5 back blows.','Face down, head low and supported. Firm blows between his shoulders.'],[N+'rs-chest.jpg','Give 5 chest thrusts.','Face up, head low. Heel of one hand, just below his nipples.']].map((x,i)=>`<div><img src="${x[0]}" alt=""><div><b>${num(i+1)}${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`}
   <div class="urgent3"><p>Repeat 5 and 5 until it’s out. If he stops responding, start CPR on a flat surface. 911 will guide you.</p></div>`)
@@ -109,7 +109,7 @@ const amt=()=>{const d=days(),on=d>=240?2:d>=205?1:0, m=nurse(),f=fm();return pa
 
 const slot=l=>`<div class="slots">${[...l].map(x=>`<i class="${x}">${x==='f'?I.bowl:nurse()?I.drop:I.bottle}</i>`).join('')}</div>`;
 const day=()=>{const d=days(),n=d>=240?2:d>=205?1:0;return page(
- hero('A DAY WITH SOLIDS','When does one meal become two?','When he’s swallowing well and still wants more. There’s no set date.',
+ hero('A DAY WITH SOLIDS','Is he ready for meal two?','Yes, if he’s swallowing well and still wants more. There’s no set date.',
   `${[['First tastes','one meal','mfmmmmm'],['As he learns','two meals','mfmmfmm'],['By 8 months','two or three','mfmfmfm']].map((x,i)=>`<div class="slotrow${i===n?' on':''}"><p><b>${x[0]}</b><span>${x[1]}</span></p>${slot(x[2])}</div>`).join('')}<p class="ends"><span>Morning</span><span>Evening</span></p>`,
   'An example. Night feeds stay the same.')
  +sec(`<h2>So where does the new one go?</h2>${side(F+'first-foods.jpg','In a gap between two milk feeds. Keep his milk as it is.')}`)
@@ -162,7 +162,7 @@ const fingers=()=>{const t=(a,b,c)=>`<div class="tl3 g3"><div><small>First foods
   tabsOn(0,[['Fingers',wide(N+'le-pincer.jpg','50% 40%')+t(['Whole hand','Rakes it in'],['Pinch','Picks up peas'],['Tiny bits','Even crumbs'])+say('Thumb, meet finger.','Offer soft, pea-size pieces to pick up.')],['Spoon',wide(F+'fl-textures.jpg','40% 30%')+t(['You load it','He {steer|steers}'],['He {dip|dips} it','With your help'],['He {scoop|scoops}','All by himself'])+say('You load, he {steer|steers}.','Hand him a loaded spoon. Keep a spare for you.')],['Cup',wide(F+'g-cups.jpg','30% 50%')+t(['You hold it','He {sip|sips}'],['Together','He {tip|tips} it'],['He holds it','Spills and all'])+say('Hands on, hands near.','Let him tip it himself, with your hand close by.')+lnk('Which cup do I buy?','rfscups')]]))
  +sec(`<h2>Bring two spoons.</h2>${side(N+'ml-scoop.jpg','He practices with one while you sneak in bites with the other.')}`)
  +sec(`<h2>Expect it to end up in his hair.</h2><p class="lead">Squishing food is how he gets to know it. Wipe up at the end.</p><div class="wide"><img src="${N}ml-alldone.jpg" alt="" style="object-position:50% 30%"></div>`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'He may eat less for a while.',p:'Feeding himself is hard work. If he gets frustrated, help with a few spoonfuls.'}))};
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'He may eat a little less.',p:'Feeding himself is hard work. If he gets frustrated, help with a few spoonfuls.'}))};
 
 /* ================= Family meals ================= */
 const mlday=()=>{const M=nurse(),m=(s)=>['m',M?'Nurse':'Milk',s];const row=([c,b,s])=>`<div class="dr ${c}"><i>${c==='m'?I[mk()]:c==='s'?I.apple:I.bowl}</i><b>${b}</b><span>${s}</span></div>`;
