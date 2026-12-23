@@ -373,28 +373,23 @@
     return html; };
 
   /* ---------- Up before 6 (Dec 22) ----------
-     Yarden: "can't you just leave them there and see if they fall back asleep?" The approach follows Taking Cara Babies
-     (before 6 is still night: dark, quiet, brief; hold the first nap; check the light with your hand), at her request.
-     Waiting a few minutes because babies often resettle, and dim lights if you go in: AAP HealthyChildren. A nap too early
-     in the morning is really the end of night sleep: Boston Children's Sleep Center. */
+     Follows Taking Cara Babies, at Yarden's request: from 4 to 6 babies are in their lightest sleep, so small things wake
+     them; before 6 is still night (dark, quiet, brief); once it's 6, the day can start; don't rush the first nap; then find
+     what's waking them (light, bedtime, day sleep, needing help to fall asleep), one change for a week.
+     Waiting a few minutes because babies often resettle: AAP HealthyChildren. Early nap = end of the night: Boston Children's. */
   const early = () => page('early',
-    hero('Up early', '5 am. Really?', 'If {s’s} not crying, leave {o} there and see. {S} may drift back off.',
-      `<div class="viz">${tiles([[SP + 'nightwake.jpg', 'Before 6', 'Still nighttime', '50% 25%'], [S + 'tw-early.jpg', 'From 6', 'Good morning!', '50% 25%']])}</div>`, 'Is your day a 6:30 start? Use that instead.')
-    + sec('But {s’s} wide awake!', 'That’s okay. Awake doesn’t have to mean up. Listen first.', rows([
-      ['music', 'Chatting to {r}?', 'Stay put. {S’s} fine in there.'],
-      ['clock', 'Fussing on and off?', 'Wait a few minutes. {S} may settle again.'],
-      ['face', 'Really crying?', 'Go in. Keep it dark, quiet and quick.']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Why is 5 am harder than 2 am?', p: '{S’s} had most of {p} sleep by now, so drifting off again can take longer.' })
-    + `<section class="card"><h2>${F('What if {s’s} hungry?')}</h2><div class="corner">${K().A.bottle()}</div><p>${F('Feed {o} in the dark, then back to bed. It’s often the last night feed to go.')}</p>${K().link(['More on night feeds', 'Sleep:d:nightfeeds'])}</section>`
-    + sec('And if {s} never goes back to sleep?', 'It happens. At 6, make morning feel different.', steps([
-      ['sun', 'Lights on', 'Curtains open'], ['heart', 'Say hello', 'Big and cheery'], ['clock', 'Wait to nap', 'Count from 6']])
-      + after('Too early, and it’s just the end of {p} night. Melting down? Let {o} nap.'))
-    + sec('Every single morning?', 'Try one change, and give it about a week.', rows([
-      ['sun', 'Hold up your hand at 5 am', 'If you can see it, try blackout curtains.'],
-      ['moon', 'Bring bedtime forward', 'Up too long before bed? Try 15–30 minutes earlier.'],
-      ['clock', 'Trim the last nap', 'Too much daytime sleep can shorten the night.']]), [['Finding the right bedtime', 'Sleep:d:bedtime']])
+    hero('Up early', 'Is it morning yet?', 'Not before 6. If {s} {wake|wakes} at 5, treat it like the middle of the night.',
+      `<div class="viz">${tiles([[SP + 'nightwake.jpg', '5 am', 'Keep it dark and quiet', '50% 25%'], [S + 'tw-early.jpg', '6 am', 'Say good morning!', '50% 25%']])}</div>`)
+    + sec('Do you have to go in?', 'Not if {s’s} happy. {S} might babble for a bit, then doze off again.', pair([
+      ['music', 'Babbling or fussing', 'Give {o} a few minutes.'], ['heart', 'Crying for you', 'Comfort or feed {o}, lights low.']]))
+    + `<section class="card"><h2>${F('So close to morning. Why now?')}</h2><div class="corner">${K().A.sun()}</div><p>${F('Sleep gets lighter toward morning. A sunbeam or a garbage truck is all it takes.')}</p></section>`
+    + sec('How do you get that last hour back?', 'Pick one of these, and give it a week.', rows([
+      ['sun', 'Make it darker', 'Can you see your hand at 5 am? Add blackout curtains.'],
+      ['moon', 'Try an earlier bedtime', 'Overtired babies often wake earlier, not later.'],
+      ['clock', 'Shorten the last nap', 'Extra sleep by day can come out of the night.']]), [['Getting bedtime right', 'Sleep:d:bedtime']])
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Tempted by a 7 am nap?', p: 'It can become the end of {p} night. Hold out a little longer if you can.' })
     + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Waking comes with a fever, pain or poor feeding? Call {p} pediatrician. Trouble breathing or hard to wake? Call 911.')}</p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`
-    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
+    + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
   /* ---------- Night noises and wakings (Dec 21): replaces the older d:wakes ----------
      Sources: babies are noisy sleepers and spend much of their sleep in active sleep, with grunts, twitches and brief

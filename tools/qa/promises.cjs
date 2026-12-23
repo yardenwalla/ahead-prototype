@@ -356,15 +356,15 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   // Dec 22 (Yarden: every page picks up where the main page left off): a page several cards share opens on the question of the card tapped.
   for (const [age, main, route, head] of [
     [5.5, 3, 'd:naphelp:skip', /No catnap today/], [5.5, 3, 'd:shortnap', /Not every short nap/], [5.5, 3, 'd:napwake', /Do you dare wake/], [5.5, 3, 'd:naphelp:fight', /not having it/], [5.5, 3, 'd:naps', /so what now/],
-    [8.5, 4, 'd:shortnap', /That was the nap/], [8.5, 4, 'd:naphelp:skip', /long way to bedtime/], [8.5, 4, 'd:naps', /so what now/], [8.5, 4, 'd:hiccup:early', /5 am/],
+    [8.5, 4, 'd:shortnap', /That was the nap/], [8.5, 4, 'd:naphelp:skip', /long way to bedtime/], [8.5, 4, 'd:naps', /so what now/], [8.5, 4, 'd:hiccup:early', /Is it morning yet/],
     [4.6, 2, 'd:pause', /Can it wait a minute/], [4.6, 2, 'd:rolling', /Rolled onto (his|her|their) tummy/], [0.5, 0, 'd:fussy:young', /Same time every evening/]]) {
     const a = family(age), h1 = ((open(a, `chg:Sleep:${route}`).match(/class="slx sls[\s\S]*?<h1>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/&nbsp;|\u00a0/g, ' ');
     check(head.test(h1), `Sleep ${route} at ${age} months opens on its card's question ("${h1}")`);
     check([0, 1, 2, 3, 4].some(i => open(a, `chg:Sleep:s:${i}`).includes(`chg:Sleep:${route}`)), `A Sleep stage links to ${route}`); }
   // Dec 22 (Yarden): up before 6, the first answer is to leave the baby there and see.
   { const e = text(open(family(8.5), 'chg:Sleep:d:hiccup:early'));
-    check(/leave (him|her|them) there and see/.test(e) && e.indexOf('leave') < e.indexOf('blackout'), 'Up before 6: leaving the baby be comes before any fixes');
-    check(/Really crying\?/.test(e) && /Go in/.test(e) && /Call 911/.test(e), 'Up before 6: says when to go in, and when to get help');
+    check(/Not before 6/.test(e) && e.indexOf('Give') < e.indexOf('Make it darker') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
+    check(/Crying for you/.test(e) && /Comfort or feed/.test(e) && /Call 911/.test(e), 'Up before 6: says when to go in, and when to get help');
     check(/Bedtime turned into a battle/.test(text(open(family(8.5), 'chg:Sleep:d:bedtime'))), 'Bedtime trouble keeps its own opening'); }
   check(!/4-month sleep regression/.test(text(open(family(8.5), 'chg:Sleep:d:nightwake'))), 'Night waking at 8 months is not called the 4-month regression');
   check(/chg:Sleep:d:after/.test(open(family(10), 'chg:Sleep:s:4')), 'Two naps: "One big nap" opens its own page');
