@@ -1814,4 +1814,7 @@ window.SEARCH_DEEP = [["chg:Development:d:head:2","","How head control develops"
 ["chg:Development:d:tummy","","Making tummy time easier","Not a fan? A rolled towel can help {o} look up.",15,1],
 ["chg:Health:d:sick-diarrhea","Health","Is that diarrhea, or just baby poop?","",8191,0],
 ["chg:Health:d:sick-diarrhea","Health","How long will this last?","",8191,0],
-["chg:Health:d:sick-tummy","Health","Still coming back up?","",8191,0]];
+["chg:Health:d:sick-tummy","Health","Still coming back up?","",8191,0],
+["chg:Out and about:d:road","Outings and travel","A four-hour drive might look like this.","",8191,0],
+["chg:Out and about:d:away","Outings and travel","First, where will {s} sleep?","",8191,0],
+["chg:Out and about:d:hot","Outings and travel","A little shade makes a big difference.","",8191,0]];

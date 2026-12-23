@@ -128,8 +128,8 @@
     return page('fever',
       hero('Fever', u3 ? 'Warm, or a fever?' : 'Is that a fever, or {is} {s} just warm?', 'Your hand can’t always tell. A thermometer can.',
         (u3 ? photo('health/thermometer', 'A digital thermometer on a folded towel') : photo('health/temp-forehead', 'A parent holding a thermometer to a baby’s forehead', [], '50% 30%')) + scale())
-      + (u3 ? feature('hpeach', 'A little heads up', 'This early, every fever counts.', 'Call right away, even if {s} {seem|seems} fine. A serious infection can hide behind it.', 'thermo') : '')
       + media('Can I trust that number?', u3 ? 'health/temp-position' : 'health/thermometer', '', 'Rectal is most accurate.', u3 ? 'Got a high reading another way? Double-check it here.' : m < 6 ? 'Forehead works well, too, and it’s a lot less wriggly.' : 'Forehead or ear works well, too, and both are less wriggly.', [['Take a rectal temperature', H('sick-rectal')]], u3 ? '70% 50%' : '50% 60%')
+      + (u3 ? feature('hpeach', 'A little heads up', 'This early, every fever counts.', 'Call right away, even if {s} {seem|seems} fine. A serious infection can hide behind it.', 'thermo') : '')
       + sec(u3 ? 'While you wait for a call back' : 'Do I need to bring it down?', u3 ? 'A fever uses up fluids, so keep the milk coming.' : 'Not if {s’s} comfy and feeding. A fever helps {o} fight the bug.',
         wide('health/fever-comfort', 'A mom feeding her baby, who’s dressed in one light layer', [['Extra milk', 45, 49, 'l'], ['One light layer', 63, 68, 'b']], '50% 30%')
         + after(u3 ? 'No medicine until {p} pediatrician says so. It could hide the fever.' : m < 6 ? 'Miserable? Acetaminophen can help. Ask {p} pediatrician for the dose.' : 'Miserable? Acetaminophen or ibuprofen can help. Ask for the dose.'), u3 ? [] : [['Giving {o} medicine', H('medicine')]])

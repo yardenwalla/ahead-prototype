@@ -151,12 +151,12 @@
     headsup('And keep a hand on {o} in the water.', 'Never leave {o} alone, not even to grab a towel.', 'tub'));
   const bigtub = () => page('bigtub',
     top('Big tub', 'Is {s} ready for the big tub?', 'If {s} {sit|sits} steadily without your help, {s} {are|is}. Bring the duck.', 'bigtub'),
-    sec('If {s} {are|is}, add a mat and a little water.', 'A non-slip mat goes down first. Then a few inches of water, tested on your wrist.', tag('care/show-bigtub', 'A hand on a non-slip mat under a few inches of water', [['A few inches of water', 40, 58, 't'], ['Non-slip mat', 60, 78, 'b']])),
+    sec('If {s} {are|is}, add a mat and a little water.', 'A non-slip mat goes down first. Then a few inches of water, tested on your wrist.', tag('care/show-bigtub', 'A hand on a non-slip mat under a few inches of water', [['A few inches of water', 40, 58, 't'], ['Non-slip mat', 60, 78, 'b']]) + after('Leave {p} towel within reach, too.')),
+    corner('And skip the bath seat.', 'It looks easier, but bath seats can tip over, and babies can slip out.', 'seat'),
     headsup('Then stay close enough to touch {o}.', 'Babies can slip under without a sound. Forgot the towel? Take {o} with you.', 'hand'),
     corner('Face {o} away from the faucet.', 'It’s shiny, so {s’ll} want it. This way, {s} can’t turn on the hot water. Keep a hand on {p} back.', 'thermo'),
     corner('If {s} {stand|stands} up, sit {o} back down.', 'Every single time. Wet tubs are slippery, even with a mat.', 'foot'),
-    corner('Straight from the tub to a towel.', 'Have it ready before {s} {get|gets} in, so you can wrap {o} up as soon as {s’s} out.', 'towel'),
-    corner('And skip the bath seat.', 'It looks easier, but bath seats can tip over, and babies can slip out.', 'seat'));
+    corner('Straight from the tub to a towel.', 'Wrap {o} up as soon as {s’s} out, since wet babies get cold fast. Then dry {p} little folds.', 'towel'));
   const skin = v => page('skin',
     top('Skin care', 'Less is more for {p} skin.', 'All those cute little bottles? {S} {don’t|doesn’t} need most of them.', 'cream'),
     sec('So this is {p} whole routine.', 'Too many baths or products can dry {p} skin out.', trio([['tub', 'Short baths', 'In plain, warm water'], ['towel', 'Gentle drying', 'Pat, don’t rub'], ['cream', 'Thick cream', 'On dry patches']]) + after('Pick a fragrance-free cream. That lovely baby scent can irritate {p} skin.')),

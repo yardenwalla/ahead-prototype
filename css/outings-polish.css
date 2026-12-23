@@ -99,7 +99,5 @@
 #main .oax .ah-qa .q>div{flex:1;min-width:0}
 #main .oax .ah-qa .bubble{display:inline-block}
 #main .oax .ah-qa p{margin:5px 0 0 14px;font-size:14px;line-height:1.4;color:#57524a}
-/* the visual that teaches sits in the top card */
-#main .oax .gt-vis>.drive{background:#fff;margin-top:14px}
-#main .oax .gt-vis .pair .ok .tag{background:#fff}
+/* the tag names the baby, so it's typed in sentence case */
 #main .oax .pair .tag{text-transform:uppercase}
