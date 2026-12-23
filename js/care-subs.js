@@ -138,7 +138,7 @@
     corner('Check the water heater, too.', 'Hot water can burn {o} in seconds. Set the heater to 120°F or lower.', 'thermo'),
     headsup('Keep a hand on {o} the whole time.', 'Forgot something? Lift {o} out and take {o} with you.', 'hand'),
     sec('Ease {o} in, feet first.', 'Then lay a warm, wet cloth on {p} tummy. It’s like a little blanket.', tag(S('tb-hold'), 'A baby’s head resting on a parent’s arm in the tub, with a wet cloth over {p} tummy', [['Your arm under {p} neck', 34, 42, 't'], ['Warm, wet cloth', 34, 84, 'b']])),
-    sec('Face first, hair last.', 'A wet head gets cold fast.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['head', 'Hair']])),
+    sec('Face first, hair last.', 'A wet head gets cold fast. Rinse {o} with your cupped hand.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['head', 'Hair']])),
     sec('Now for a warm cuddle.', 'Have {p} towel open and within reach before the bath starts.', rows([['towel', 'Wrap {o} up right away.', 'Hold {o} securely. {S’s} still slippery.'], ['drop', 'Don’t forget those little folds.', 'Pat {o} dry under {p} chin, under {p} arms and in {p} leg creases.']])),
     corner('Not a fan of the bath yet?', 'It happens. Go back to sponge baths for a week or two, then try again.', 'sad'),
     sec('{Do|Does} {s} need one every day?', 'No. Two or three a week is plenty, and more can dry {p} skin.', week([0, 3, 6])),
@@ -210,7 +210,7 @@
   const brush = () => page('brush',
     top('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', 'brush'),
     sec('Use just a tiny smear of toothpaste.', 'Pick one with fluoride, and use about the size of a grain of rice.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
-    sec('Then brush twice a day.', '', rows([['brush', 'Gently brush all sides of {p} tooth.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', '{S} {don’t|doesn’t} need to rinse.'], ['moon', 'Make it the last thing at night.', 'Brush after the bedtime feed, so milk doesn’t sit on {p} teeth.']])),
+    sec('Then brush twice a day.', '', rows([['brush', 'Gently brush all sides of {p} tooth.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.'], ['moon', 'Make it the last thing at night.', 'Brush after the bedtime feed, so milk doesn’t sit on {p} teeth.']])),
     headsup('After that, no bottle in bed.', 'Milk that sits on {p} teeth overnight causes cavities.', 'bottle'),
     corner('And book {p} first dentist visit.', 'Go after the first tooth comes in, and by {p} first birthday.', 'cal'));
   const sunHelp = () => help({ ped: ['any sunburn before age 1'], em: '{S’s} hot, floppy or hard to wake. While you wait, move {o} to shade and cool {p} skin with water.' });
@@ -251,9 +251,9 @@
     hero('Yellow skin', 'Does {p} skin look yellow?', 'It’s called jaundice, and it’s common. Let {p} pediatrician know if you see it.', `<div class="hviz">${shots([[S('yl-skin'), 'Yellow skin', 'It shows on {p} face first', 'A newborn with a yellow tint to {p} nose and cheeks'], [S('yl-dark'), 'Yellow eyes', 'Easier to see on darker skin', 'A newborn with yellow in the whites of {p} eyes']])}</div>`),
     sec('Not sure? Take {o} to a window.', 'Yellow is easier to spot in natural light.', rows([['face', 'Press {p} nose, then let go.', 'See if the skin looks yellow before the color comes back.'], ['eye', 'Look at {p} eyes and gums, too.', 'On darker skin, that’s where yellow is easiest to see.']])),
     help({ h: 'If you do see yellow, here’s when to call.', ped: ['yellow eyes', 'yellow spreading to {p} belly, arms or legs', 'still yellow after 2 weeks'], now: ['any yellow in the first 24 hours', 'yellow and very sleepy or not feeding', 'pale, chalky poop'] }),
-    corner('Why is {s} yellow in the first place?', '{P} liver is still learning to clear bilirubin, a yellow substance in the blood.', 'drop'),
+    corner('Why {are|is} {s} yellow in the first place?', '{P} liver is still learning to clear bilirubin, a yellow substance in the blood.', 'drop'),
     corner('Feeding {o} often helps clear it.', 'More milk means more poop, and poop carries the yellow out.', 'bottle'),
-    corner('Even if it fades, go to {p} checkup.', 'You can spot jaundice by looking, but only a test can tell how serious it is.', 'cal'));
+    corner('Even if it fades, go to {p} checkup.', 'Jaundice often peaks around days 3–5. Only a test can tell how serious it is.', 'cal'));
   const breaths = () => { const up = (x, w, h) => `q${w / 2} ${-h} ${w} 0`; let d = 'M10 62'; for (let i = 0; i < 3; i++) d += up(0, 28, 60); d += 'h72'; for (let i = 0; i < 6; i++) d += up(0, 16, 52);
     return `<div class="hviz"><svg class="hckart" viewBox="0 0 302 104" role="img" aria-label="Regular breaths, a short pause, then quick breaths"><path d="${d}" fill="none" stroke="#17697a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><g font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#17697a" text-anchor="middle"><text x="52" y="90">Breaths</text><text x="130" y="90">A pause</text><text x="222" y="90">Quick breaths</text></g></svg></div>`; };
   const breathing = () => page('breathing',
@@ -267,7 +267,7 @@
     top('Hiccups and sneezes', 'Bless {o}. Again.', 'Hiccups, sneezes and sudden jolts are normal in the first months.', 'sniff'),
     sec('Sneezes, hiccups and jolts are all normal.', 'Most are just {p} body getting used to the world.', rows([['sniff', 'Sneezes clear {p} nose.', 'It’s not always a cold.'], ['bottle', 'Hiccups come after feeds.', 'They pass on their own.'], ['arms', 'Jolts are a startle.', '{P} arms fling out, often after a loud noise.']])),
     corner('If the jolts wake {o}, try a swaddle.', 'It keeps {p} arms from flinging out. Stop as soon as {s} {try|tries} to roll.', 'moon'),
-    corner('Not sure it’s a jolt? Jolts are quick.', 'It’s a single jump. Jerking that repeats in a rhythm is different.', 'hand'),
+    corner('Not sure it’s a jolt? Jolts are quick.', 'It’s a single jump. Jerking that keeps going when you hold {p} arm still is different.', 'hand'),
     help({ ped: ['sneezing with a cough', 'trouble feeding'], fever: 1, em: 'It could be a seizure: jerking that repeats in a rhythm, a stiff body, or {s} {don’t|doesn’t} respond to you.' }));
   const swelling = () => page('swelling',
     top('Swelling', 'A little swelling on {p} chest?', 'It’s from pregnancy hormones, in boys and girls. It fades in a few weeks.', 'heart'),
@@ -323,7 +323,7 @@
         : corner('Skipping a few days can be normal, too.', 'Breast milk leaves little waste, so some babies go a week. It should still be soft.', 'cal');
     return corner('Solids change more than the color.', '{P} poop gets thicker and smellier, too. You may even spot bits of dinner.', 'bowl'); };
   const poop = v => page('poop',
-    hero('Poop', 'Is {p} poop a normal color?', 'Color mostly comes from what {s} {eat|eats}, and how fast it moves through.', `<div class="hviz"><div class="ckcol${v ? '' : ' n6'}"><p class="ckcap">These are normal</p>${[...(v ? [] : [['#2b2522', 'Black', 'First few days']]), ['#e3b23c', 'Yellow', ''], ['#7d8b3f', 'Green', ''], ['#c9a36b', 'Tan', ''], ['#7a5230', 'Brown', ''], ['#d98232', 'Orange', '']].map(dot).join('')}</div>${v ? '' : after('Black, sticky first poops turn yellow, green or tan by day 5.')}<div class="ckcol n3"><p class="ckcap act">These need a call</p>${[['#ece7dc', 'White or gray', 'Right away'], ['#2b2522', 'Black', v ? 'Any time' : 'After day 5'], ['#a8382c', 'Red', 'Or streaks']].map(dot).join('')}</div></div>`),
+    hero('Poop', 'Is {p} poop a normal color?', 'Color mostly comes from what {s} {eat|eats}, and how fast it moves through.', `<div class="hviz"><div class="ckcol${v ? '' : ' n6'}"><p class="ckcap">These are normal</p>${[...(v ? [] : [['#2b2522', 'Black', 'First few days']]), ['#e3b23c', 'Yellow', milk() === 'formula' ? '' : 'Or seedy'], ['#7d8b3f', 'Green', ''], ['#c9a36b', 'Tan', ''], ['#7a5230', 'Brown', ''], ['#d98232', 'Orange', '']].map(dot).join('')}</div>${v ? '' : after('Black, sticky first poops turn yellow, green or tan by day 5.')}<div class="ckcol n3"><p class="ckcap act">These need a call</p>${[['#ece7dc', 'White or gray', 'Right away'], ['#2b2522', 'Black', v ? 'Any time' : 'After day 5'], ['#a8382c', 'Red', 'Or streaks']].map(dot).join('')}</div></div>`),
     often(v),
     sec('And {s} may grunt a lot to get it out.', 'That’s normal. Constipation is about hard poop, not hard pushing.', pair(['Soft poop', 'It’s fine, even with a red face and straining.'], ['Hard, dry pebbles', 'That’s constipation. Call {p} pediatrician.'])),
     sec('If it’s hard, you can help things along.', '', rows([['arms', 'Pedal {p} legs like a bike.', 'It helps move gas along.'], v < 3 ? ['bottle', 'Keep feeding as usual.', 'Milk keeps {p} poop soft.'] : ['bowl', 'Offer pears, prunes or peaches.', 'They help soften hard poop.']])),
