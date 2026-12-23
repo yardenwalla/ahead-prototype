@@ -363,7 +363,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     check([0, 1, 2, 3, 4].some(i => open(a, `chg:Sleep:s:${i}`).includes(`chg:Sleep:${route}`)), `A Sleep stage links to ${route}`); }
   // Dec 22 (Yarden): up before 6, the first answer is to leave the baby there and see.
   { const e = text(open(family(8.5), 'chg:Sleep:d:hiccup:early'));
-    check(/Not before 6/.test(e) && e.indexOf('Give ') < e.indexOf('Make it darker') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
+    check(/Before 6, it helps/.test(e) && /nothing to fix/.test(e) && e.indexOf('Give ') < e.indexOf('Make it darker') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
     check(/crying for you/.test(e) && /Comfort (him|her|them)/.test(e) && /Cry it out/.test(e) && /due a feed or seems? sick/.test(e) && /Call 911/.test(e), 'Up before 6: says when to go in, and when to get help');
     check(/Bedtime turned into a battle/.test(text(open(family(8.5), 'chg:Sleep:d:bedtime'))), 'Bedtime trouble keeps its own opening'); }
   check(!/4-month sleep regression/.test(text(open(family(8.5), 'chg:Sleep:d:nightwake'))), 'Night waking at 8 months is not called the 4-month regression');

@@ -378,18 +378,18 @@
      what's waking them (light, bedtime, day sleep, needing help to fall asleep), one change for a week.
      Waiting a few minutes because babies often resettle: AAP HealthyChildren. Early nap = end of the night: Boston Children's. */
   const early = () => page('early',
-    hero('Up early', 'Is it morning yet?', 'Not before 6. If {s} {wake|wakes} at 5, treat it like the middle of the night.',
+    hero('Up early', 'Is it morning yet?', 'Not quite. Before 6, it helps to treat it like the middle of the night.',
       `<div class="viz">${tiles([[SP + 'nightwake.jpg', '5 am', 'Keep it dark and quiet', '50% 25%'], [S + 'tw-early.jpg', '6 am', 'Say good morning!', '50% 25%']])}</div>`)
     + `<section class="card"><h2>${F('Do you have to go in?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Not if {s’s} babbling or fussing. Give {o} a few minutes. {S} might doze off again.')}</p></section>`
     // Yarden, Dec 22: cry it out is an equal option here, not only comforting. Sleep training starts at 4 months, so younger babies see comfort only.
-    + (stage() >= 2 ? sec('And if {s’s} crying for you?', 'Do whatever you do at bedtime, so {s} {know|knows} what to expect.', pair([
+    + (stage() >= 2 ? sec('And if {s’s} crying for you?', 'Both are okay. What you do at bedtime can work here too, so {s} {know|knows} what to expect.', pair([
       ['heart', 'Comfort {o}', 'Go in, lights low. Feed {o} if {s’s} hungry.'], ['moon', 'Cry it out', 'Stay out until 6, unless {s’s} due a feed or seems sick.']]), [['How cry it out works', 'Sleep:d:method:3']])
       : sec('And if {s’s} crying for you?', 'Go in with the lights low. Feed {o} if {s’s} hungry, then back to bed.'))
     + `<section class="card"><h2>${F('So close to morning. Why now?')}</h2><div class="corner">${K().A.sun()}</div><p>${F('Sleep gets lighter toward morning. A sunbeam or a garbage truck is all it takes.')}</p></section>`
-    + sec('How do you get that last hour back?', 'Pick one of these, and give it a week.', rows([
+    + sec('How do you get that last hour back?', 'If it keeps happening, try one of these for a week.', rows([
       ['sun', 'Make it darker', 'Can you see your hand at 5 am? Add blackout curtains.'],
       ['moon', 'Try an earlier bedtime', 'Overtired babies often wake earlier, not later.'],
-      ['clock', 'Shorten the last nap', 'Extra sleep by day can come out of the night.']]), [['Getting bedtime right', 'Sleep:d:bedtime']])
+      ['clock', 'Shorten the last nap', 'Extra sleep by day can come out of the night.']]) + after('If early mornings work for you, there’s nothing to fix.'), [['Getting bedtime right', 'Sleep:d:bedtime']])
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Tempted by a 7 am nap?', p: 'It can become the end of {p} night. Hold out a little longer if you can.' })
     + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Waking comes with a fever, pain or poor feeding? Call {p} pediatrician. Trouble breathing or hard to wake? Call 911.')}</p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
