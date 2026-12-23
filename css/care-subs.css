@@ -65,8 +65,6 @@
 #main .ckflow small,#main .ckeve small{display:block;font-size:15px;line-height:1.38;color:#3c4540;margin-top:2px}
 #main .ckflow li.txt{grid-template-columns:26px 1fr;align-items:start}
 #main .ckflow li.txt>i{width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center}
-#main .ckflow li.txt>.hshots{grid-column:1/-1;margin-top:0}
-#main .ckflow .ckruf svg{border-radius:12px;background:#f3f8f9;padding:8px 0;box-sizing:border-box}
 /* Which part first */
 #main .ckorder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
 #main .ckorder li{position:relative}
@@ -110,3 +108,6 @@
 #main .cktiles img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
 #main .cktiles b{display:block;font:700 15px/1.25 Inter,sans-serif;color:#191c20;margin:7px 2px 0}
 #main .ckdp svg{display:block;width:100%;height:auto}
+
+/* Two heads from above: square, so the whole outline shows */
+#main .ckheads .hshots img{aspect-ratio:1;height:auto}
