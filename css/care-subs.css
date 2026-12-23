@@ -126,3 +126,5 @@
 #main .ckweek svg{width:62%;height:auto}
 #main .ckweek b{display:block;margin-top:6px;font-size:14px;font-weight:700;color:#55605a}
 #main .ckweek .on b{color:#17697a}
+/* A second thing in the same card, under a hairline */
+#main .ckand{border-top:1px solid #e8eae5;margin-top:14px;padding-top:2px}
