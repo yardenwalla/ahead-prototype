@@ -53,7 +53,6 @@
   const bar = l => `<div class="fzones">${l.map(([z, a, b]) => `<div class="z${z}"><i></i><b>${F(a)}</b><small>${F(b)}</small></div>`).join('')}</div>`;
   const S = n => 'care/steps/' + n;
   // Signposts: when a guide moves to a new part (choosing an outfit, then putting it on), a heading between the cards says so (Yarden, Dec 22).
-  const part = t => `<h2 class="ckpart">${F(t)}</h2>`;
   const wear = l => `<ul class="ckwear">${l.map(([src, b, d, alt]) => `<li><img src="assets/${src}.jpg?v=1" alt="${F(alt)}" loading="lazy"><div><b>${F(b)}</b><small>${F(d)}</small></div></li>`).join('')}</ul>`;
   const need = l => `<div class="hgrid">${l.map(([k, t], i) => `<div><span class="hic c${i % 3}">${A[k]}</span><b>${F(t)}</b></div>`).join('')}</div>`;
   const pair = (a, b) => `<div class="hpair">${[a, b].map(([t, d], i) => `<div class="${i ? 'act' : 'ok'}"><b>${F(t)}</b><p>${F(d)}</p></div>`).join('')}</div>`;
@@ -76,7 +75,7 @@
      Headings (Yarden, Dec 22): read alone, top to bottom, they're one conversation. Each says the point itself, not a teaser, and picks up from the
      one before with First, Then, Once, If, But, So. Check with a headings-only list before showing a page.
      Read as a first-time parent (Dec 22): the guide's question is answered first and in full, then cards follow the order you'd do them in.
-     Pages with more than one part use part() signposts. Leads are 2 lines at most.
+     No signpost labels between cards (Yarden, Dec 22): put each card at the moment a parent would need it, and let its heading carry the story. Leads are 2 lines at most.
      Photos only when they show something words can't: a hand position, where to look, what to recognize, or a side-by-side. Photos, not
      diagrams, for anything on a baby's body.
      Tricks checked against: AAP HealthyChildren (Changing Diapers; Dressing Your Newborn; Bathing Your Newborn), KidsHealth (Diapering),
@@ -86,20 +85,17 @@
   const watch = (id, src, t) => sec('Want to see it done?', '', video(id, src, t, 'Nemours KidsHealth'));
   const diaper = v => page('diaper',
     top('Diapers', 'Soon, you’ll do this half asleep.', v ? 'You’ve got the basics. These are the tricks that save you a second outfit.' : 'You’ll change 8–12 a day, so you’ll be a pro by next week.', 'diaper'),
-    part('Before you lay {o} down'),
-    sec('Get everything within reach.', 'Once {s’s} down, one of your hands is staying on {o}.', trio([['diaper', 'Clean diaper', 'Open it now'], ['wipes', 'Wipes', 'Fragrance-free'], ['pad', 'Changing pad', 'Or a towel']])),
+    sec('Until then, get everything within reach.', 'Once {s’s} down, one of your hands is staying on {o}.', trio([['diaper', 'Clean diaper', 'Open it now'], ['wipes', 'Wipes', 'Fragrance-free'], ['pad', 'Changing pad', 'Or a towel']])),
     headsup('Forgot something? Take {o} with you.', '{S} can fall off a table or bed in a second, at any age.', 'wipes'),
-    part('Now you’re ready to change {o}'),
-    sec('First, tuck a clean diaper under {o}.', 'Lift {p} legs by the ankles and slide it under the dirty one.', pic(S('dn-legs'), 'A baby lying on {p} back while a parent lifts {p} ankles and slides a clean diaper underneath', '50% 60%')),
+    sec('Got it all? Tuck a clean diaper under {o}.', 'Lift {p} legs by the ankles and slide it under the dirty one.', pic(S('dn-legs'), 'A baby lying on {p} back while a parent lifts {p} ankles and slides a clean diaper underneath', '50% 60%')),
     corner('Then open the dirty one, slowly.', 'Cool air can make {o} pee. Keep it over {o} until you’re ready to wipe.', 'drop'),
-    corner('Wipe front to back, and pull it away.', 'Big poop? Swipe most of it off with the clean front of the old diaper first.', 'wipes'),
-    anat() === 'boy' ? corner('For a boy, point his penis down.', 'Do it before you close the diaper, or pee can escape out the top.', 'diaper') : '',
-    media('Once {p} skin’s dry, close the clean one.', S('dn-fasten'), 'Two hands fastening the tabs of a diaper', 'Snug, not tight.', v ? 'You should fit two fingers at {p} waist.' : 'You should fit two fingers. Fold the top down below {p} cord stump.'),
-    sec('Last, pull out the little leg ruffles.', 'Run a finger around each leg so they stick out. Tucked in, they let leaks through.', tag(S('dn-ruffle'), 'A finger pulling out the ruffle around the leg of a diaper', [['Ruffle out', 32, 70, 'l']])),
-    part('If you notice something new'),
-    corner('Is {p} bottom a little red?', 'It could be irritation or yeast. Each one needs a different cream.', 'spots', [['See which one it is', D('rash:diaper')]]),
+    corner('Once the coast is clear, wipe front to back.', 'Big poop? Swipe most of it off with the front of the old diaper, then slide it away.', 'wipes'),
     anat() === 'girl' ? (v ? '' : GIRLBLOOD())
-      : corner(anat() === 'boy' ? 'Not sure how to clean {p} penis?' : 'Not sure how to clean down there?', anat() === 'boy' ? 'It’s simple, but it depends on whether {s’s} circumcised.' : 'Wipe girls front to back. For boys, it depends on circumcision.', 'cloth', [['Cleaning and circumcision care', D('p:downthere')]]));
+      : corner(anat() === 'boy' ? 'Not sure how to clean {p} penis?' : 'Not sure how to clean down there?', anat() === 'boy' ? 'It’s simple, but it depends on whether {s’s} circumcised.' : 'Wipe girls front to back. For boys, it depends on circumcision.', 'cloth', [['Cleaning and circumcision care', D('p:downthere')]]),
+    corner('If {p} bottom’s red, find out why.', 'It could be irritation or yeast. Each one needs a different cream.', 'spots', [['See which one it is', D('rash:diaper')]]),
+    anat() === 'boy' ? corner('Before you close it, point {p} penis down.', 'If you don’t, pee can escape out the top.', 'diaper') : '',
+    media('Once {p} skin’s dry, close the clean one.', S('dn-fasten'), 'Two hands fastening the tabs of a diaper', 'Snug, not tight.', v ? 'You should fit two fingers at {p} waist.' : 'You should fit two fingers. Fold the top down below {p} cord stump.'),
+    sec('Last, pull out the little leg ruffles.', 'Run a finger around each leg so they stick out. Tucked in, they let leaks through.', tag(S('dn-ruffle'), 'A finger pulling out the ruffle around the leg of a diaper', [['Ruffle out', 32, 70, 'l']])));
   const downthere = () => { const a = anat(), girl = a !== 'boy', boy = a !== 'girl', c = (window.answers || {}).circumcised, both = girl && boy;
     return page('downthere',
       top('Diapers', 'Not sure how to clean down there?', a === 'boy' ? 'What to do depends on whether {s’s} circumcised.' : a === 'girl' ? 'Wipe front to back. It keeps poop away from where {s} {pee|pees}.' : 'It’s a little different for girls and boys.', 'diaper'),
@@ -130,24 +126,20 @@
     headsup('Once you start, stay with {o}.', 'Forgot the clean diaper? Take {o} with you. Never leave {o} alone on a table or bed.', 'towel'),
     sec('Keep {o} wrapped up in the towel.', 'Think burrito. Only the part you’re washing gets to come out.', tag(S('sp-3b'), 'A dad washing one arm while the baby stays wrapped in a towel')),
     sec('Wash one little bit at a time.', 'Do an arm, pat it dry, tuck it back in. Then move on, in this order.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['head', 'Hair'], ['diaper', 'Diaper area']]) + after('Faces only need plain water. Use a clean corner of the cloth for each eye.')),
-    watch('uYQ_KNlcQwE', 'care/show-sponge', 'How to give your newborn a sponge bath'),
-    part('If it doesn’t go to plan'),
     corner('If {s} {cry|cries}, you’re not doing it wrong.', 'Lots of newborns hate being undressed. Talk to {o}, and keep the rest of {o} covered.', 'heart'),
-    corner('If the cord stump gets wet, pat it dry.', 'It’s fine. You don’t need alcohol or wipes.', 'drop', [['When {s} can have a tub bath', D('p:tub')]]));
+    corner('And if the cord stump gets wet, pat it dry.', 'It’s fine. You don’t need alcohol or wipes.', 'drop', [['When {s} can have a tub bath', D('p:tub')]]),
+    watch('uYQ_KNlcQwE', 'care/show-sponge', 'How to give your newborn a sponge bath'));
   const tub = () => page('tub',
     top('Tub bath', 'Time for {p} first tub bath?', anat() === 'girl' ? 'Yes, once the cord stump has fallen off and the skin has healed.' : 'Yes, once the cord stump is gone and any circumcision has healed.', 'tub'),
-    part('Before {s} {get|gets} in'),
-    sec('Put everything beside the tub.', 'Once {s’s} wet and slippery, you’ll only have one hand.', need([['tub', 'A baby tub'], ['towel', 'A towel'], ['cloth', 'Two cloths'], ['soap', 'Mild soap']])),
+    sec('If it is, put everything beside the tub.', 'Once {s’s} wet and slippery, you’ll only have one hand.', need([['tub', 'A baby tub'], ['towel', 'A towel'], ['cloth', 'Two cloths'], ['soap', 'Mild soap']])),
     corner('Add two inches of warm water.', 'It’ll look like nothing, but it’s plenty. Test it on your wrist. It should feel warm, not hot.', 'drop'),
-    corner('Make sure the tap can’t burn {o}.', 'Hot water can burn in seconds. Set your water heater to 120°F or lower.', 'thermo'),
-    part('Now {s} can get in'),
-    headsup('Keep a hand on {o} the whole time.', 'Forgot something? Lift {o} out and take {o} with you.', 'hand'),
+    corner('And make sure the tap can’t burn {o}.', 'Hot water can burn in seconds. Set your water heater to 120°F or lower.', 'thermo'),
+    headsup('From here on, keep a hand on {o}.', 'Forgot something? Lift {o} out and take {o} with you.', 'hand'),
     sec('Ease {o} in, feet first.', 'Then lay a warm, wet cloth on {p} tummy. It’s like a little blanket.', tag(S('tb-hold'), 'A baby’s head resting on a parent’s arm in the tub, with a wet cloth over {p} tummy', [['Your arm under {p} neck', 34, 42, 't'], ['Warm, wet cloth', 34, 84, 'b']])),
     sec('Wash {p} face first, and {p} hair last.', 'A wet head gets cold fast.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['head', 'Hair'], ['towel', 'Dry off']]) + after('Pat inside all those little creases, too. That’s where water hides.')),
-    watch('VsUla1M7eHQ', S('tb-2'), 'Giving a tub bath'),
-    part('After the first bath'),
-    corner('If {s} hated it, take a break.', 'It happens. Go back to sponge baths for a week or two, then try again.', 'sad'),
-    corner('If {s} loved it, {s} still {don’t|doesn’t} need it daily.', 'Two or three baths a week is plenty. More can dry {p} skin.', 'cal'));
+    corner('If {s} {hate|hates} it, take a break.', 'It happens. Go back to sponge baths for a week or two, then try again.', 'sad'),
+    corner('If {s} {love|loves} it, {s} still {don’t|doesn’t} need it daily.', 'Two or three baths a week is plenty. More can dry {p} skin.', 'cal'),
+    watch('VsUla1M7eHQ', S('tb-2'), 'Giving a tub bath'));
   const bedbath = () => page('bedbath',
     top('Bedtime bath', 'Turn bath time into bedtime.', '{S} can’t tell time, but {s} can learn what comes next.', 'tub'),
     sec('Do the same things in the same order.', 'That’s what tells {o} sleep is coming. Here’s one way it can go.', eve([['tub', 'A short, warm bath', 'Skip it some nights. Two or three a week is enough.'], [milk() === 'nurse' ? 'drop' : 'bottle', 'A quiet feed', 'Turn the lights down and keep your voice soft.'],
@@ -178,15 +170,12 @@
   // Sleepwear and coats have their own pages, so they're one tap away, not repeated here.
   const clothes = () => page('clothes',
     top('Clothes', 'What should {s} wear today?', 'Start with what you’re wearing, then add one more layer.', 'onesie'),
-    part('First, pick an outfit'),
-    sec('It depends how warm it is.', 'A bodysuit goes on first. Build from there.', wear([[S('wr-hot'), 'Hot, over 75°F', 'Just the bodysuit. One thin layer is enough.', 'A short-sleeve baby bodysuit'], [S('wr-mild'), 'A comfortable room', 'A bodysuit under footed pajamas, or a top and pants.', 'A baby bodysuit and footed pajamas'], [S('wr-cool'), 'Chilly', 'Add a sweater. Going outside? Add a hat, too.', 'A baby bodysuit, footed pajamas, a sweater and a hat']])),
-    corner('Then choose ones with snaps or zips.', 'They’re quicker for diaper changes. Skip ties near {p} neck, since they can catch.', 'shirt'),
-    sec('Not sure {s’s} warm enough? Feel {p} neck.', 'Go by the back of it. Cold hands don’t always mean {s’s} cold.', tag(S('step-neck'), 'A hand feeling the back of a baby’s neck', [['Feel here', 43, 65, 'l']]) + both([['Sweaty neck', 'Take a layer off.'], ['Cool neck', 'Add a layer.']])),
-    part('Now, get it on {o}'),
-    sec('Start with {p} head.', 'Scrunch the shirt up like a crown, stretch the neck wide and pop it on.', pic(S('cl-crown'), 'A scrunched-up shirt sitting around the top of a baby’s head like a crown', '50% 35%')),
+    sec('That depends on how warm it is.', 'A bodysuit goes on first. Build from there.', wear([[S('wr-hot'), 'Hot, over 75°F', 'Just the bodysuit. One thin layer is enough.', 'A short-sleeve baby bodysuit'], [S('wr-mild'), 'A comfortable room', 'A bodysuit under footed pajamas, or a top and pants.', 'A baby bodysuit and footed pajamas'], [S('wr-cool'), 'Chilly', 'Add a sweater. Going outside? Add a hat, too.', 'A baby bodysuit, footed pajamas, a sweater and a hat']])),
+    corner('Whatever you pick, look for snaps or zips.', 'They’re quicker for diaper changes. Skip ties near {p} neck, since they can catch.', 'shirt'),
+    sec('If it goes over {p} head, make a crown.', 'Scrunch the shirt all the way up, stretch the neck wide and pop it on.', pic(S('cl-crown'), 'A scrunched-up shirt sitting around the top of a baby’s head like a crown', '50% 35%')),
     media('Then reach in for {p} hand.', S('cl-sleeve'), 'A parent’s fingers guiding a baby’s hand out of a sleeve', 'Don’t push {p} arm.', 'Go in through the cuff, hold {p} hand, and slide the sleeve over it.'),
-    part('Later, get it off again'),
-    sec('Slide it down, not over {p} head.', 'That’s what the shoulder folds are for. Stretch them wide after a blowout.', tag(S('cl-fold'), 'Two hands stretching the shoulder folds of a baby bodysuit', [['These folds', 36, 17, 'b']])),
+    sec('Once {s’s} dressed, feel {p} neck.', 'It tells you if {s’s} warm enough. Hands can be cold when {s’s} not.', tag(S('step-neck'), 'A hand feeling the back of a baby’s neck', [['Feel here', 43, 65, 'l']]) + both([['Sweaty neck', 'Take a layer off.'], ['Cool neck', 'Add a layer.']])),
+    sec('And after a blowout, slide it down.', 'The shoulder folds stretch wide, so the mess doesn’t go over {p} head.', tag(S('cl-fold'), 'Two hands stretching the shoulder folds of a baby bodysuit', [['These folds', 36, 17, 'b']])),
     sec('Dressing {o} for bed or a cold day?', '', rows([['moon', 'For sleep', 'What to wear in a cool, mild or warm room.', `openPage('chg:Sleep:safe');setTimeout(()=>{const c=document.querySelector('[data-sw=warm]');c&&c.scrollIntoView({block:'center'})},150)`],
       ['snow', 'For a cold day out', 'And why puffy coats come off in the car.', `openPage('chg:Out and about:d:cold')`]])));
   const nails = () => page('nails',
@@ -205,15 +194,13 @@
   const teething = () => page('teething',
     top('Teething', 'Is a tooth on the way?', 'If everything’s going straight in {p} mouth, it might be.', 'teether'),
     sec('A soggy shirt is one clue.', 'You may see more of all this for a few days around each new tooth.', trio([['drop', 'Drool', 'Lots of it'], ['ring', 'Chewing', 'On everything'], ['bottle', 'Fussy feeds', 'Shorter, too']])),
-    part('If it is, here’s what helps'),
-    sec('Something cool feels good on sore gums.', 'Stay with {o} while {s} {chew|chews}.', trio([['cloth', 'Cold washcloth', 'Damp, from the fridge'], ['ring', 'Two teethers', 'Swap as one warms'], mo() >= 6 ? ['bowl', 'Cool sips', 'Water, from {p} cup'] : ['hand', 'Your finger', 'Clean, with a gentle rub']]) + after('Chill them, don’t freeze them. Pick solid teethers, not ones filled with liquid.')),
-    corner('Before a feed, rub {p} gums.', 'Sore gums can make {o} fussy at feeds. Use a clean, cool finger, and press gently.', 'bottle'),
-    corner('Keep {p} chin dry, too.', 'Pat away the drool, and swap out damp bibs through the day.', 'drop', [['How to prevent drool rash', D('rash:drool')]]),
+    sec('If {p} gums are sore, try something cool.', 'Stay with {o} while {s} {chew|chews}.', trio([['cloth', 'Cold washcloth', 'Damp, from the fridge'], ['ring', 'Two teethers', 'Swap as one warms'], mo() >= 6 ? ['bowl', 'Cool sips', 'Water, from {p} cup'] : ['hand', 'Your finger', 'Clean, with a gentle rub']]) + after('Chill them, don’t freeze them. Pick solid teethers, not ones filled with liquid.')),
+    corner('You can rub them before a feed, too.', 'Sore gums can make {o} fussy at feeds. Use a clean, cool finger, and press gently.', 'bottle'),
+    corner('And keep {p} chin dry.', 'Pat away the drool, and swap out damp bibs through the day.', 'drop', [['How to prevent drool rash', D('rash:drool')]]),
     corner('On a rough night, ask about pain relief.', '{P} pediatrician can say what’s safe at {p} age. Not every hard night is teething.', 'moon'),
     headsup('But skip teething gels and teething necklaces.', 'You’ll see them everywhere. But numbing gels can harm babies, and necklaces can choke them.', 'string'),
-    part('Then, watch for these'),
-    corner('A fever isn’t from teething.', 'Teething only makes gums sore. If {s’s} hot, something else is going on.', 'thermo', [['Is it a fever?', H('sick-fever')]]),
-    corner('A tiny white edge means it’s here!', 'Take a photo, then find {o} a toothbrush. Even one tooth can get a cavity.', 'tooth', [['How to brush {p} first tooth', D('p:brush')]]),
+    corner('If {s} {have|has} a fever, it isn’t teething.', 'Teething only makes gums sore. If {s’s} hot, something else is going on.', 'thermo', [['Is it a fever?', H('sick-fever')]]),
+    corner('Then one day, you’ll see a tiny white edge!', 'Take a photo, then find {o} a toothbrush. Even one tooth can get a cavity.', 'tooth', [['How to brush {p} first tooth', D('p:brush')]]),
     help({ ped: ['diarrhea', 'very fussy or not feeding'], fever: 1 }));
   const brush = () => page('brush',
     top('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', 'brush'),
