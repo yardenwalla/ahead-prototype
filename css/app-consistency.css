@@ -197,3 +197,6 @@ html body #main .donebtn,html body #main button.complete,#main .ccs .ccs-save{he
 #main .sfx .pin>span,#main .oax .scene .lab{line-height:18px!important;padding-top:3px!important;padding-bottom:3px!important}
 #main :is(span,b,strong,em,label){text-wrap:pretty}
 #main :is(.hc,.ccx) .seg>*,#main .ccs .ccs-seg>button{height:40px!important;min-height:40px!important;align-self:center}
+/* Development > Sitting: its numbered photo tags (1 · Neck) match the app's photo tag, 13/18 with Dev's tag colors (were 14px, 30px tall, with a shadow). */
+#main .dvx .dvst-lab{font:750 13px/18px Figtree,sans-serif!important;padding:3px 9px!important;background:#fcfbfe!important;border:1px solid #d2c9e5;box-shadow:none!important;color:#191c20!important;white-space:nowrap}
+#main .dvx .dvst-dot{margin:-7.5px!important;width:10px!important;height:10px!important;background:#fff!important;border:2.5px solid #6b58a0!important;box-sizing:content-box;box-shadow:0 0 0 1px #0000000d}

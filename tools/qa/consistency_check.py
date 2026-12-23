@@ -84,7 +84,7 @@ if (h1) {
       if (!near(l.color, S.lead.color)) bad.push('lead color ' + l.color); }
     // the top card's picture is a 112px drawing (or a full-width photo or row of photos), never a small icon in a box
     // a full-width row of photos (a side-by-side pair, Development's three-step tiles) counts as a full-width photo
-    const row = card.querySelector(':scope > .pair, :scope > .tiles, :scope > .ptiles');
+    const row = card.querySelector(':scope > .pair, :scope > .tiles, :scope > .ptiles') || [...card.children].find(c => c.querySelectorAll('img').length >= 2);
     const art = row && row.getBoundingClientRect().width >= r.width * 0.8 ? row.getBoundingClientRect()
       : [...card.querySelectorAll('svg, img')].filter(e => vis(e) && !e.closest('button, .eyebrow, .care-verdict, .hub-context, .spark, .ah-mark') && !e.matches('.spark')).map(e => (e.parentElement.matches('.dev-area-head-art') && e.parentElement.getBoundingClientRect().width >= 100 ? e.parentElement : e).getBoundingClientRect()).filter(b => b.width >= 16).sort((a, b) => b.width - a.width)[0];
     if (art && art.width < r.width * 0.8 && Math.abs(art.width - S.art) > 8) bad.push(art.width < 70 ? 'small icon instead of a drawing (' + Math.round(art.width) + 'px)' : 'drawing ' + Math.round(art.width) + 'px');
