@@ -361,6 +361,10 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     const a = family(age), h1 = ((open(a, `chg:Sleep:${route}`).match(/class="slx sls[\s\S]*?<h1>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/&nbsp;|\u00a0/g, ' ');
     check(head.test(h1), `Sleep ${route} at ${age} months opens on its card's question ("${h1}")`);
     check([0, 1, 2, 3, 4].some(i => open(a, `chg:Sleep:s:${i}`).includes(`chg:Sleep:${route}`)), `A Sleep stage links to ${route}`); }
+  // Dec 22 (Yarden): insider tips, and pages that fit the baby's age.
+  for (const [age, route, tip] of [[0.5, 'd:transfer', /flops back down/], [2.2, 'd:daynight', /cold wipe/], [1.5, 'd:crying', /hair can wrap/], [7, 'd:crying', /hair can wrap[\s\S]*call (his|her|their) pediatrician right away/], [8.5, 'd:away', /pants hanger/], [0.5, 'd:fussy:young', /Eat dinner early/]])
+    check(tip.test(text(open(family(age), `chg:Sleep:${route}`))), `Sleep ${route} at ${age} months has its insider tip`);
+  { const g = text(open(family(8.5), 'chg:Sleep:d:safegrow')); check(!/ditch the swaddle|Soon (he|she|they)/.test(g) && /Which notch/.test(g), 'Safe sleep as the baby grows: past 7 months it leads with sitting and standing'); }
   // Dec 22 (Yarden): up before 6, the first answer is to leave the baby there and see.
   { const e = text(open(family(8.5), 'chg:Sleep:d:hiccup:early'));
     check(/Before 6, it helps/.test(e) && /nothing to fix/.test(e) && e.indexOf('Give ') < e.indexOf('Make it darker') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');

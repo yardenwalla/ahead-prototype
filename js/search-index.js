@@ -362,7 +362,7 @@ window.SEARCH_DEEP = [["chg:Development:d:head:2","","How head control develops"
 ["chg:Sleep:settle","Sleep","First, is {s} ready?","",8191,0],
 ["chg:Sleep:settle","Sleep","So, which way feels right?","",8191,0],
 ["chg:Sleep:settle","Sleep","Will the crying hurt {o}?","",8191,0],
-["chg:Sleep:settle","Sleep","Picked one? Stick with it.","",8191,0],
+["chg:Sleep:settle","Sleep","Picked one? Give it a little time.","",8191,0],
 ["chg:Sleep:safe","Sleep","{S} {do|does}n’t need much in there.","",8191,0],
 ["chg:Sleep:safe","Sleep","What about a little blanket?","",8191,0],
 ["chg:Sleep:safe","Sleep","But won’t {s} get cold?","",8191,0],
