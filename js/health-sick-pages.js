@@ -186,7 +186,7 @@
     const watery = ['health/poop-watery', 'Diarrhea', 'Thin and watery', 'A diaper soaked with watery poop'];
     return page('tummy',
       hero('Vomiting and diarrhea', 'Is it vomiting, or just spit-up?', 'Watch how it comes out.', shots([['feeding/spit-up', 'Spit-up', 'Flows out, and {s’s} fine', 'A smiling baby with a little milk on a burp cloth'], ['health/vomit', 'Vomiting', 'Comes up with force', 'A dad wiping the chin of an upset baby']]),
-        u3 ? 'Vomiting under 3 months? Call the same day.' : '')
+        u3 ? 'Vomiting under 3 months? Call the same day. Green or bloody? Go to the ER.' : 'Green or bloody vomit? Go to the ER.')
       + sec('And is that diarrhea?', 'Three or more watery poops, when that’s not {p} usual.', own({
         breast: shots([['health/poop-seedy', 'Normal', 'Soft, runny, seedy', 'A diaper with soft, seedy yellow poop'], watery]),
         formula: shots([['health/poop-thick', 'Normal', 'Like peanut butter', 'A diaper with thick tan poop'], watery]) }))
