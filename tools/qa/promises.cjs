@@ -335,13 +335,25 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 // 25. Dec 22: every Sleep page opens in the one design at every age, old addresses land on the page that answers them,
 // and the Crying page Home points to keeps its safety lines and the fever rule for the baby's age.
 {
-  const SL = ['settle', 'safe', ...[0, 1, 2, 3, 4].map(i => `d:method:${i}`), ...'steps0 yoursleep transfer swaddle safegrow daynight stretch routine swaddleoff regress naps bedtime wakes nightfeeds arms goodbye predictable day:2 catnap day:3 where mattress challenges away crying after rough crib lovey earlybed napsearly rolling hiccups nightwake props settle4 shortnap method cues day hiccup naphelp frequent skills wakefeed'.split(' ').map(x => 'd:' + x)];
+  const SL = ['settle', 'safe', ...[0, 1, 2, 3, 4].map(i => `d:method:${i}`), ...'steps0 yoursleep transfer swaddle safegrow daynight stretch routine swaddleoff regress naps bedtime wakes nightfeeds arms goodbye predictable day:2 catnap day:3 where mattress challenges away crying after rough crib lovey earlybed napsearly rolling hiccups nightwake props settle4 shortnap method cues day hiccup naphelp frequent skills wakefeed regular moves'.split(' ').map(x => 'd:' + x)];
   for (const age of [0.5, 2.5, 5, 7, 10]) { const a = family(age);
     for (const r of SL) { const h = open(a, `chg:Sleep:${r}`), plain = h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '');
       check(/class="slx sls/.test(h) && !/\{[^}]*\}|undefined|NaN/.test(plain), `Sleep ${r} at ${age} months opens in the Sleep design with no unfilled words`);
       for (const [, to] of h.matchAll(/openPage\('(chg:Sleep:[^']+)'/g)) if (/:d:|settle|safe/.test(to)) check(/class="slx sls/.test(open(a, to)), `Sleep ${r}: its link ${to} opens a finished page`); } }
   for (const [age, f] of [[1, '100.4°F'], [4, '101°F'], [8, '103°F']]) { const t = text(open(family(age), 'chg:Sleep:d:crying'));
     check(t.includes(f) && /Never shake a baby/.test(t) && /Call 911/.test(t) && /on (his|her|their) back/.test(t), `Crying at ${age} months: fever rule ${f}, never shake, on the back, 911`); }
+  // Dec 22 (Yarden): each main-page link opens a page that talks about what that card says.
+  for (const [age, main, route, must, mustNot] of [
+    [5.5, 3, 'd:predictable', /each one depends on when (he|she|they) last woke up/, /line up/],
+    [8.5, 4, 'd:regular', /regular times help (his|her|their) body expect sleep/, null],
+    [8.5, 4, 'd:moves', /learn to stand before they learn to sit back down/, /4-month/],
+    [5.5, 3, 'd:naphelp:skip', /Fighting that last nap/, null], [8.5, 4, 'd:naphelp:skip', /No afternoon nap/, null],
+    [4.6, 2, 'd:props', /Not hungry/, null], [4.6, 2, 'd:settle4', /drift off in the crib/, null],
+    [0.5, 0, 'd:transfer', /about 5 minutes. Then sit together for 5–8 more/, null]]) {
+    const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
+    check(open(a, `chg:Sleep:s:${main}`).includes(`chg:Sleep:${route}`), `Sleep stage ${main} still links to ${route}`);
+    check(must.test(t) && !(mustNot && mustNot.test(t)), `Sleep ${route} at ${age} months talks about what its link promised`); }
+  check(!/4-month sleep regression/.test(text(open(family(8.5), 'chg:Sleep:d:nightwake'))), 'Night waking at 8 months is not called the 4-month regression');
   check(/chg:Sleep:d:after/.test(open(family(10), 'chg:Sleep:s:4')), 'Two naps: "One big nap" opens its own page');
 }
 

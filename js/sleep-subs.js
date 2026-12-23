@@ -90,7 +90,7 @@
     hero('Settling to sleep', 'Wait, how did {s} know?', 'Asleep in your arms. Wide awake in the bassinet.',
       `<div class="viz"><p class="vh">${F('{S} might not be quite settled yet.')}</p>${tiles([[S + 'sl-close.jpg', 'Active sleep', 'Fluttering eyes, twitches', '40% 30%'], [S + 'tr-deep.jpg', 'Quiet sleep', 'Still, steady breathing', '50% 35%']])}</div>`,
       '{S’s} easier to disturb in active sleep. Try waiting until {s’s} more settled before putting {o} down.')
-    + sec('Okay, let’s try the transfer.', '', tiles([[S + 'sl-bottom.jpg', 'Bottom first', 'Then {p} head, slowly.', '40% 50%', 1], [SP + 'down.jpg', 'A hand on {p} chest', 'Then lift it away.', '50% 40%', 2]]))
+    + sec('Okay, let’s try the transfer.', 'Walk with {o} for about 5 minutes. Then sit together for 5–8 more.', tiles([[S + 'sl-bottom.jpg', 'Bottom first', 'Then {p} head, slowly.', '40% 50%', 1], [SP + 'down.jpg', 'A hand on {p} chest', 'Then lift it away.', '50% 40%', 2]]))
     + sec('Wait. Is {s} waking up?', '', rows([['sound', 'A little wiggle or grunt?', 'Pause. {S} may still be asleep.'], ['face', 'Getting upset?', 'Soothe {o} there first. Crying? Pick {o} up.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Not every nap will make it to the bassinet.', p: 'Sleeping on you is normal right now. Settling alone can wait.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Getting sleepy yourself?', p: 'Skip the wait. Lay {o} on {p} back in {p} own sleep space.' }));
@@ -218,10 +218,13 @@
      new skills, separation anxiety around 8–10 months, teething or illness (AAP HealthyChildren); babies can grunt, whimper
      or cry briefly between cycles without fully waking (AAP HealthyChildren). Night-feed questions live on d:nightfeeds. */
   const wakeLane = n => { const l = []; for (let i = 0; i < n; i++) { if (i) l.push(['up', 0.32, '']); l.push(['sl', 1, '']); } return l; };
-  const regress = () => page('regress',
-    hero('Sleep regression', 'Up every couple of hours again?', 'It has a name, and it’s a phase: the 4-month sleep regression.',
-      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)]])}</div>`,
+  const regress = () => { const later = months() >= 6; return page('regress',
+    (later ? hero('Night waking', 'Up at night again?', 'This happens to lots of babies. Something new is usually behind it.',
+      `<div class="viz">${tiles([[SP + 'standing.jpg', 'New skills', 'Like standing', '50% 25%'], [SP + 'pickup.jpg', 'Separation anxiety', 'Missing you', '50% 35%'], [S + 'sl-night.jpg', 'Discomfort', 'Teeth or a cold', '50% 40%']], true)}</div>`,
       'It often gets easier over the next few weeks.')
+    : hero('Sleep regression', 'Up every couple of hours again?', 'It has a name, and it’s a phase: the 4-month sleep regression.',
+      `<div class="viz"><p class="vh">${F('Wake-ups in one night · example')}</p>${K().lanes([['Before', wakeLane(2)], ['Now', wakeLane(6)]])}</div>`,
+      'It often gets easier over the next few weeks.'))
     + sec('Wait. {S} can cry in {p} sleep?', 'Yep! A short cry between sleep cycles doesn’t always mean {s’s} awake.',
       pair([['moon', 'Cry fades', '{S} may still be asleep.'], ['face', 'Cry builds', '{S} probably {need|needs} you.']]))
     + sec('So, do you go straight in?', 'Not if {s’s} settling. Give {o} a moment first.', rows([
@@ -229,13 +232,13 @@
       ['moon', 'Keep it dark and boring', 'Low light, few words.'],
       ['bottle', 'Feed or comfort as needed', 'The way you always do.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'No need to start sleep training.', p: 'Keep doing what works. This passes.' })
-    + sec('And if it comes back later?', 'New skills, separation anxiety or discomfort can interrupt sleep again.', tiles([
+    + (later ? sec('What if {s’s} standing? Or missing you?', 'Those two have their own little tricks.', rows([['arms', 'Practicing new moves', 'Help {o} learn to get back down.', 'Sleep:d:moves'], ['heart', 'Crying when you leave', 'A short goodnight, the same way every time.', 'Sleep:d:goodbye']])) : sec('And if it comes back later?', 'New skills, separation anxiety or discomfort can interrupt sleep again.', tiles([
       [SP + 'standing.jpg', 'New skills', 'Like standing', '50% 25%'],
       [SP + 'pickup.jpg', 'Separation anxiety', 'Missing you', '50% 35%'],
       [S + 'sl-night.jpg', 'Discomfort', 'Teeth or a cold', '50% 40%']], true)
-      + after('Keep {p} routine familiar, and offer extra comfort when {s} {need|needs} it.'))
+      + after('Keep {p} routine familiar, and offer extra comfort when {s} {need|needs} it.')))
     + `<section class="card"><h2>${F('And what about your sleep?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Take turns at night if you can.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
-    + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
+    + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`); };
 
   /* ---------- Naps off plan (Dec 21): one home for d:shortnap, d:napwake, d:naphelp:skip, :late and :fight ----------
      Sources: short naps (30–45 min) are common before 5–6 months; move the next sleep earlier; an earlier bedtime after a
@@ -386,13 +389,30 @@
      Sources: holding, rocking or feeding to sleep is fine if it works for the family; a gradual step-back (sometimes
      called the chair or camping-out method) is one gentle way to help a baby fall asleep in the crib; lay babies down on
      their back; never fall asleep with a baby on a sofa or armchair (AAP HealthyChildren; AAP safe sleep). */
+  // The 4 months page links here twice, with two different questions: practicing at bedtime, and getting back to sleep at 2 am.
+  let armsFrom = '';
   const arms = () => page('arms',
-    hero('Falling asleep', 'Only falls asleep in your arms?', 'That’s common, and fine if it works for you. Here’s one gentle way to step back.',
+    (armsFrom === 'd:props' ? hero('Back to sleep', 'Not hungry. Just needs you?', 'Keep it dark and quiet. Start small, and do more if {s} {need|needs} it.',
+      `<div class="viz">${tiles([[SP + 'down.jpg', 'Hand on chest', 'And a quiet shush', '50% 40%', 1], [SP + 'pickup.jpg', 'Pick {o} up', 'If crying builds', '60% 40%', 2], [SP + 'goodbye.jpg', 'Back down', 'Once {s’s} calm', '50% 40%', 3]], true)}</div>`,
+      'Some nights {s’ll} need all three. That’s okay.')
+    : hero('Falling asleep', armsFrom === 'd:settle4' ? 'Could {s} drift off in the crib?' : 'Only falls asleep in your arms?', armsFrom === 'd:settle4' ? 'Try it at bedtime, after the usual routine. Do a little less each time.' : 'That’s common, and fine if it works for you. Here’s one gentle way to step back.',
       `<div class="viz">${tiles([[SP + 'sleepy.jpg', 'Hold', 'Until sleepy', '50% 40%'], [SP + 'down.jpg', 'Into the crib', 'Hand on chest', '50% 40%'], [SP + 'chair-1.jpg', 'Sit nearby', 'Then by the door', '50% 40%']], true)}</div>`,
-      'If {s} {get|gets} upset, comfort {o} and try again. You can take this as slowly as you both need.')
+      'If {s} {get|gets} upset, comfort {o} and try again. You can take this as slowly as you both need.'))
     + `<section class="card"><h2>${F('Already fast asleep?')}</h2><div class="corner">${K().A.arms()}</div><p>${F('Gently lay {o} on {p} back in the crib.')}</p></section>`
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Feeling sleepy while holding {o}?', p: 'Put {o} in {p} crib, on {p} back. Never doze off together on a sofa or armchair.' })
     + `<section class="card"><h2>${F('Want a more structured plan?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Only if you’d like one. It’s an option from around 4–6 months.')}</p>${K().link(['Thinking about sleep training?', 'Sleep:settle'])}</section>`
+    + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
+
+  /* ---------- New moves at bedtime (Dec 22): "The crib is now a gym" on Two naps, and Home's "Standing in the crib" ----------
+     Sources: babies pull up before they can get back down; bend their knees to teach it, which saves trips at night
+     (BayCare; AAP "Movement: 8 to 12 months"); 9-month-olds practice standing in the crib (CHOC). */
+  const moves = () => page('moves',
+    hero('New moves', 'Up {s} {pop|pops}. Again.', '{S’s} not fighting sleep. A new trick is just hard to put down.',
+      `<div class="photo"><img src="${SP}standing.jpg" alt="" style="object-position:50% 20%"></div>`)
+    + sec('Is {s} stuck up there?', 'Babies often learn to stand before they learn to sit back down.', pair([['moon', 'Happy up there', 'Give {o} a moment. {S} may get tired and sit.'], ['face', 'Upset or stuck', 'Help {o} down, then lay {o} on {p} back.']]))
+    + sec('Teach the way down, too.', 'A little practice by day can save you trips at night.', steps([['arms', 'Up', 'Holding the sofa'], ['heart', 'Bend', 'Gently, at {p} knees'], ['face', 'Down', 'Onto {p} bottom']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'It gets old. Really.', p: 'Usually in a few weeks, once standing isn’t news.' })
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Mattress all the way down?', p: 'It should be at its lowest once {s} {pull|pulls} up.', flinks: [['Lowering the crib mattress', 'Sleep:d:mattress']] })
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
   /* ---------- Goodnights (Dec 21): replaces the older d:goodbye ----------
@@ -500,17 +520,36 @@
      "Plan today" tool are the same ones as before (js/dec1.js). */
   const dayParts = () => window.dzDayParts || { example: () => '', plan: () => '' };
   const dayLane = l => l.map(([k, w]) => [k, w, '']);
+  // A day drawn from real clock times (7 = 7 am), 6 am to 8 pm.
+  const napRow = (label, naps, up) => `<div class="nr"><b>${F(label)}</b><div class="tr">${up ? `<u style="width:${((up - 6) / 14 * 100).toFixed(1)}%"></u>` : ''}${naps.map(([a, b]) => `<i style="left:${((a - 6) / 14 * 100).toFixed(1)}%;width:${((b - a) / 14 * 100).toFixed(1)}%"></i>`).join('')}</div></div>`;
+  /* Three naps ("Can we put naps on the calendar yet?"). Yarden, Dec 22: with three naps the times move, because each nap
+     follows from when the baby last woke. St. Luke's sleep medicine, "Naps: Children's Schedules & Transitions": nap 1 is
+     timed from the morning wake-up and is the most predictable; naps 2 and 3 are timed from when the last nap ended. */
   const predictable = () => page('predictable',
-    hero('Nap times', 'In pencil, not in pen.', '{P} body clock is settling, so naps start landing around the same times.',
-      `<div class="viz naprows"><p class="vh">${F('Three days in a row · example')}</p>${[['Mon', 9, 12.6, 16.4], ['Tue', 9.4, 12.9, 16.6], ['Wed', 8.8, 12.4, 16.3]].map(([d, a, b, c]) => `<div class="nr"><b>${F(d)}</b><div class="tr">${[[a, 1.3], [b, 1.3], [c, .6]].map(([x, w]) => `<i style="left:${((x - 7) / 12 * 100).toFixed(1)}%;width:${(w / 12 * 100).toFixed(1)}%"></i>`).join('')}</div></div>`).join('')}<div class="nx"><span style="left:23%">${F('Morning')}</span><span style="left:53%">${F('Midday')}</span><span style="left:82%">${F('Late day')}</span></div></div>`,
-      'See how they line up?')
-    + sec('{S’ll} show you {p} times.', 'You just have to keep an eye out for a few days.', steps([['face', 'Watch', 'When {s} {get|gets} sleepy'], ['clock', 'Compare', 'After 3 or 4 days'], ['moon', 'Get ahead', 'Wind down just before']]))
+    hero('Nap times', 'Not by the clock. Not yet.', 'With three naps, each one depends on when {s} last woke up. So the times move.',
+      `<div class="viz naprows two"><p class="vh">${F('Two mornings, two different days · example')}</p>${napRow('Up at 6:30', [[8.5, 10], [12.25, 13.75], [16, 16.5]], 6.5)}${napRow('Up at 7:30', [[9.5, 11], [13.25, 14.75], [17, 17.5]], 7.5)}<div class="lanekey"><span><i class="up"></i>${F('Awake')}</span><span><i class="sl"></i>${F('Nap')}</span></div></div>`,
+      'Up an hour later? The whole day slides.')
+    + sec('Go by when {s} woke up.', 'And start again after every nap, even a short one.', steps([['sun', '{S} {wake|wakes}', 'Note the time'], ['clock', '2–3 hours', 'Awake and playing'], ['moon', 'Next nap', 'Once {s’s} sleepy']]))
     + sec('Sleepy looks different now.', '{S} may play right through the early signs.', tiles([[SP + 'older-yawn.jpg', 'Yawning', 'Big ones', '50% 35%'], [S + 'tn-tired.jpg', 'Eye rubs', 'Or ear pulls', '50% 30%'], [S + 'sm-up.jpg', 'Zoning out', 'Not so chatty', '45% 35%']], true))
-    + `<section class="card"><h2>${F('And if {s} won’t settle?')}</h2><div class="corner">${K().A.crib()}</div><p>${F('{S} may not be tired yet. Get {o} up and try a little later.')}</p></section>`
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Off by half an hour?', p: 'That still counts as on time.', flinks: [['Plan the rest of today', 'Sleep:d:day:2']] })
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'sun', h: 'Need to plan something?', p: 'The first nap is usually the steadiest, so plan around that one.', flinks: [['Plan the rest of today', 'Sleep:d:day:2']] })
+    + `<section class="card"><h2>${F('So when does the clock help?')}</h2><div class="corner">${K().A.clock()}</div><p>${F('Often once {s’s} on two naps, around 6–9 months.')}</p>${K().link(['A day you can plan around', 'Sleep:s:4'])}</section>`
     + `<p class="foot">${F('Times are examples. Every baby moves at {p} own pace.')}</p>`);
+  /* Two naps ("How to set his regular nap times"). Regular times help a baby's body expect sleep (HealthyChildren; Mayo
+     Clinic, "Baby naps"). Nap 1 about 2–2½ hours after waking, nap 2 about 2½–3 hours after nap 1 ends (St. Luke's). */
+  const regular = () => page('regular',
+    hero('Regular nap times', 'Now you can pick a time.', 'With two naps, regular times help {p} body expect sleep. And you can make plans.',
+      `<div class="viz naprows"><p class="vh">${F('Three days in a row · example')}</p>${[['Mon', 9.25, 13.75], ['Tue', 9.5, 14], ['Wed', 9.25, 13.6]].map(([d, a, b]) => napRow(d, [[a, a + 1.5], [b, b + 1.5]], 7)).join('')}<div class="nx"><span style="left:29%">${F('About 9:30')}</span><span style="left:61%">${F('About 2')}</span></div></div>`,
+      'See how they line up?')
+    + sec('Start with one wake-up time.', 'Everything else follows from it.', steps([['sun', 'Wake up', 'Same time, most days'], ['clock', 'First nap', '2–2½ hours later'], ['moon', 'Second nap', 'About 3 hours after that']]))
+    + sec('How strict do you need to be?', 'Not very. Close enough is good enough.', rows([
+      ['sun', 'Slept in?', 'Slide both naps a little later.'],
+      ['clock', 'Short morning nap?', 'Offer the afternoon one a little earlier.'],
+      ['face', 'Sleepy already?', 'Go early. {S} still {get|gets} the last word.']]), [['When a day goes off script', 'Sleep:d:day:3']])
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Making lunch plans?', p: 'Aim for between naps, while {s’s} rested.' })
+    + `<section class="card"><h2>${F('Still all over the place?')}</h2><div class="corner">${K().A.clock()}</div><p>${F('Some babies take longer. Keep going by when {s} last woke up.')}</p></section>`
+    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
   const day2 = () => page('day2',
-    hero('Three naps', 'What could the rest of today look like?', 'Tell us what just ended. We’ll sketch out the rest of {p} day.', `<div class="viz dzwrap">${dayParts().plan(2)}</div>`)
+    hero('Three naps', 'So, what could today look like?', 'Each nap starts from when {s} last woke up. Change the times to match {p} day.', `<div class="viz dzwrap">${dayParts().plan(2)}</div>`)
     + sec('Yawning before then?', 'Go with {o}, not the plan. Sleepy signs beat the clock.', rows([
       ['clock', 'Keep the catnap short', 'Wake {o} by 45 minutes, so bedtime still works.'],
       ['moon', 'Rough nap day?', 'An earlier bedtime can make up for it.']]), [['When naps don’t go to plan', 'Sleep:d:naps']])
@@ -521,13 +560,13 @@
       'The catnap’s spot becomes awake time.')
     + sec('Give each stretch a little more time.', 'With one less nap, the others need to spread out.', rows([
       ['sun', 'Keep wake-up steady', 'It helps both naps land at regular times.'],
-      ['clock', 'Push the first nap later', 'Often 2½–3 hours after waking.'],
-      ['moon', 'Bedtime a bit earlier', 'About 30 minutes, on two-nap days.']]))
+      ['clock', 'Push the first nap later', 'Often about 2½ hours after waking.'],
+      ['moon', 'Bedtime a bit earlier', 'Especially on two-nap days.']]))
     + sec('Then comes 4 pm.', 'The catnap used to cover this part of the day, so {s} may get cranky.', wide(S + 'tw-missed.jpg', '50% 35%') + after('Try a stroller walk or an early bath, then an early bedtime.'))
     + `<section class="card"><h2>${F('A bumpy week or two, then it clicks.')}</h2><div class="corner">${K().A.clock()}</div><p>${F('Still a mess after that? {S} may need the catnap a little longer.')}</p>${K().link(['What a two-nap day can look like', 'Sleep:d:day:3'])}</section>`
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
   const day3 = () => page('day3',
-    hero('Two naps', 'So, when’s the next nap?', 'Tell us what just ended. We’ll sketch out the rest of {p} day.', `<div class="viz dzwrap">${dayParts().plan(3)}</div>`)
+    hero('Two naps', 'What’s the plan today?', 'Woke up early? Short nap? Change the times, and the rest of {p} day moves too.', `<div class="viz dzwrap">${dayParts().plan(3)}</div>`)
     + `<section class="card"><h2>${F('That last stretch is long on purpose.')}</h2><div class="corner">${K().A.moon()}</div><p>${F('It builds up enough sleepiness for a full night.')}</p></section>`
     + sec('Some days will still wobble.', 'Two naps won’t always be enough yet.', rows([
       ['clock', 'Fading by mid-afternoon?', 'A short extra nap is okay sometimes.'],
@@ -621,14 +660,14 @@
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'One nap today, two tomorrow?', p: 'That’s normal. On a tired day, let {o} have both.' })
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
-  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3, 'd:where': where, 'd:mattress': mattress, 'd:challenges': challenges, 'd:away': away, 'd:crying': crying, 'd:after': after1 };
+  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3, 'd:where': where, 'd:mattress': mattress, 'd:challenges': challenges, 'd:away': away, 'd:crying': crying, 'd:after': after1, 'd:regular': regular, 'd:moves': moves };
   // Older pages that now share one home.
   const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress', 'd:shortnap': 'd:naps', 'd:napwake': 'd:naps', 'd:naphelp:skip': 'd:naps', 'd:naphelp:late': 'd:naps', 'd:naphelp:fight': 'd:naps',
     'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:hiccup:early': 'd:bedtime', 'd:props': 'd:arms', 'd:settle4': 'd:arms', 'd:rolling': 'd:safegrow', 'd:hiccups': 'd:challenges', 'd:crib': 'd:safegrow', 'd:lovey': 'd:safegrow', 'd:earlybed': 'd:routine', 'd:napsearly': 'd:rough',
     // Short addresses search and older links use.
     'd:method': 'settle', 'd:cues': 'd:steps0', 'd:hiccup': 'd:challenges', 'd:naphelp': 'd:naps', 'd:frequent': 'd:regress', 'd:skills': 'd:regress', 'd:wakefeed': 'd:nightfeeds', 'e:0': 'd:regress' };
   const BT_TAB = { 'd:hiccup:bedtime': ['fight'], 'd:hiccup:soon': ['soon'], 'd:hiccup:split': ['split'], 'd:hiccup:early': ['early'] };
-  const NAP_TAB = { 'd:shortnap': ['short'], 'd:napwake': ['long'], 'd:naphelp:late': ['long', 'cat', 'pm'], 'd:naphelp:skip': ['none'], 'd:naphelp:fight': ['none'] };
+  const NAP_TAB = { 'd:shortnap': ['short'], 'd:napwake': ['long'], 'd:naphelp:late': ['long', 'cat', 'pm'], 'd:naphelp:skip': ['none', 'cat', 'pm'], 'd:naphelp:fight': ['none'] };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
     let m = String(r).match(/^chg:Sleep:(.+)$/), young = false;
@@ -641,6 +680,7 @@
     if (key === 'd:rough' && stage() > 1 && !young && m[1] !== 'd:napsearly') key = 'd:challenges';
     if (m && NAP_TAB[m[1]]) { const t = NAP_TAB[m[1]]; napI = t[0]; napSub = t.length > 1 ? (stage() >= 4 ? t[2] : t[1]) : null; }
     if (m && BT_TAB[m[1]]) { btI = BT_TAB[m[1]][0]; btGo = BT_TAB[m[1]][1] || null; }
+    if (m) armsFrom = m[1];
     if (key && PAGES[key] && window.SLX_KIT && !window.__slxOld) {
       try { return PAGES[key](); } catch (e) { console.error('sleep-subs', key, e); }
     }

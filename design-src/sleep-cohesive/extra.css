@@ -308,3 +308,7 @@
 #main .slx.sls .dzwrap .dz-tl .dz-k-nap i{background:#7f97bf}
 #main .slx.sls .dzwrap .dz-tl .dz-k-cat i{background:#a9bad6}
 #main .slx.sls .dzwrap .dz-tl .dz-k-night i,#main .slx.sls .dzwrap .dz-tl .dz-k-done i{background:#3d5a86}
+
+#main .slx.sls .naprows.two .nr{grid-template-columns:78px 1fr}
+#main .slx.sls .naprows .tr{overflow:hidden}
+#main .slx.sls .naprows .tr u{position:absolute;left:0;top:0;bottom:0;background:#eef3fb;text-decoration:none}
