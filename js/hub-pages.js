@@ -603,23 +603,25 @@
     const docs = () => {
       const curated = IDX.filter(e => !(e[3] === 'chg:Sleep:d:method' && actualMonth() < 4)).map(e => ({ cat: e[0], icon: e[1], title: e[2], route: e[3], t: words_(e[2]), k: words_(e[4]), bonus: 0.5 }));
       const deep = (window.SEARCH_DEEP || []).filter(r => r[4] & ageBit()).map(r => {
-        const cat = r[0].startsWith('safety') ? 'Safety' : (r[0].match(/^(?:chg|topic|stages):([^:]+)/) || [])[1] || 'Safety';
+        const cat = r[0].startsWith('safety') ? 'Safety' : r[0].startsWith('health') ? 'Health' : (r[0].match(/^(?:chg|topic|stages):([^:]+)/) || [])[1] || 'Safety';
         return { cat, icon: CAT_ICON[cat] || (cat === 'Childcare' ? 'home' : 'book'), title: r[2], page: r[1], sub: r[3], route: r[0], section: r[5] ? '' : r[2], deep: 1, t: words_(r[2]), k: words_(r[3] + ' ' + r[1]), bonus: 0 };
       });
       return curated.concat(deep);
     };
     const run = term => {
-      const words = phr(clean(term)).split(/\s+/).filter(w => w && !STOP.has(w)).map(stem).filter(w => w.length > 1);
+      const typed = phr(clean(term)).split(/\s+/).filter(w => w && !STOP.has(w)), words = typed.map(stem).filter(w => w.length > 1), whole = (typed[typed.length - 1] || '').length > 4 && (words[words.length - 1] || '').length < 4;
       if (!words.length) return { words, list: [] };
       const out = docs().map(d => {
         let matched = 0, score = d.bonus, inTitle = false;
         words.forEach((w, i) => {
           const last = i === words.length - 1, opts = expand(w);
           // The word itself counts more than a partner word, and a title more than a description.
-          const tI = opts.findIndex((o, j) => hit(d.t, o, j > 0 || !last)), kI = tI >= 0 ? -1 : opts.findIndex((o, j) => hit(d.k, o, j > 0 || !last));
-          if (tI >= 0) { matched++; inTitle = true; score += tI === 0 ? 3 : 2; } else if (kI >= 0) { matched++; score += kI === 0 ? 1 : 0.5; }
+          const tI = opts.findIndex((o, j) => hit(d.t, o, j > 0 || !last || whole)), kI = tI >= 0 ? -1 : opts.findIndex((o, j) => hit(d.k, o, j > 0 || !last || whole));
+          if (tI >= 0) { matched++; inTitle = true; score += tI === 0 ? 3 : 2; } else if (kI >= 0) { matched++; score += kI > 0 ? 0.5 : d.deep ? 1 : 3; /* a guide's own page lists the words parents use, so they count like its title */ }
         });
-        return { d, matched, score: score + 2 * matched, inTitle };
+        // A short title that's mostly the word typed ("Swaddling") beats a long heading that mentions it in passing.
+        const close = inTitle && !d.section ? 1.5 * Math.min(1, words.filter(w => d.t.includes(w)).length / Math.max(1, d.t.filter(w => !STOP.has(w)).length)) : 0;
+        return { d, matched, score: score + 2 * matched + close, inTitle };
       }).filter(x => x.matched && x.matched >= Math.ceil(words.length / 2))
         .sort((a, b) => b.score - a.score || b.matched - a.matched);
       // Plenty of title matches? Then a passing mention in a description isn't worth a row.
