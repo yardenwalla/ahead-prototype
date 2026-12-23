@@ -135,5 +135,6 @@ const toomuch=()=>page(
  +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Your supply is still finding its rhythm.',p:'Fullness is common early on. If it keeps up, a lactation consultant can help you bring it down gradually.'})
  +help('A painful breast with fever or flu-like symptoms? Get medical advice today.'));
 
-return {poop, allergy, pullaway, bottlerefuse, weight, topup, clog, toomuch};
+return {poop, allergy, pullaway, bottlerefuse, weight, topup, clog, toomuch,
+ _k:{vh,tip,callout,yellow,help,helpH,steps,side,pair2,pairn,fig2,strip3,prows,tabs,sw,growth:H.growth,sucks:H.sucks,tummies:window.FDX_SUBS2._tummies}};
 })();

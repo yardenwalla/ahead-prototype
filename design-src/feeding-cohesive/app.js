@@ -33,6 +33,9 @@
     if (cur == null) cur = cur6();
     window.__fdxFM = feed() === 'Formula';
     let s = window.FDX_STAGES[v] || window.FDX_STAGES[0]; if (v === 0) s = newborn(s);
+    // 'His first bottle' is only for nursing families; everyone else gets the page that fits how they feed.
+    if (v === 1) { const f = feed(), nu = !window.FV3 || !window.FV3.nurse || window.FV3.nurse(), first = f === 'Formula' ? null : f === 'Both' ? ['Topping up with formula', 'bottles'] : nu ? 0 : ['Pumping & bottles', 'bottles'];
+      if (first !== 0) s = Object.assign({}, s, { cards: s.cards.map(c => c.flinks ? Object.assign({}, c, { flinks: (first ? [first] : []).concat([c.flinks[1]]) }) : c) }); }
     const L = live();
     // Not started yet, but past the usual start: point to the checkup instead of "around 6 months".
     if (v === 2 && L && cur === 2 && window.FV3 && window.FV3.days && window.FV3.days() >= 213) s = Object.assign({}, s, { cap: 'Most start around 6 months. Bring your feeding questions to the checkup.' });
@@ -61,9 +64,25 @@
       c.querySelector('[data-dw]').textContent = D.wet; c.querySelector('[data-dp]').textContent = D.poop;
       c.querySelector('[data-dc]').innerHTML = `<i style="background:${D.c[0]}"></i>${D.c[1]}`; return; }
     const tb = e.target.closest && e.target.closest('#main .fdx [data-tab]');
-    if (tb) { const c = tb.closest('section') || tb.parentNode.parentNode, i = tb.dataset.tab;
-      c.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === tb));
+    if (tb) { let c = tb.closest('section') || tb.parentNode.parentNode; const i = tb.dataset.tab;
+      c = c.closest('[data-tracker]') || c;
+      c.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === i));
       c.querySelectorAll('[data-pn]').forEach(x => { x.hidden = x.dataset.pn !== i; }); return; }
+    const near = s => e.target.closest && e.target.closest('#main .fdx ' + s);
+    // A choice that switches bigger parts of the page (kind of formula, how he started).
+    const pt = near('[data-pt]');
+    if (pt) { const w = pt.closest('.fdx'); w.querySelectorAll('[data-pt]').forEach(x => x.classList.toggle('on', x === pt)); w.querySelectorAll('[data-pp]').forEach(x => { x.hidden = x.dataset.pp !== pt.dataset.pt; }); return; }
+    // Flange size: start about 2 mm bigger than the nipple.
+    const mm = near('[data-mm]');
+    if (mm) { const w = mm.closest('.mmr'), b = w.querySelector('[data-mmv]'), n = Math.max(12, Math.min(26, parseInt(b.textContent) + (+mm.dataset.mm))); b.textContent = n + ' mm'; w.querySelector('[data-mmf]').textContent = (n + 2) + ' mm'; return; }
+    // Packing formula: a bottle for each feed while you're out (rounded up), plus one spare.
+    const pk = near('[data-out],[data-ev]');
+    if (pk) { const w = pk.closest('[data-pkf]'); [...pk.parentNode.children].forEach(x => x.classList.toggle('on', x === pk));
+      const n = Math.max(1, Math.ceil(+w.querySelector('[data-out].on').dataset.out / +w.querySelector('[data-ev].on').dataset.ev)), b = window.FDX_SUBS4._k.btl(.7);
+      w.querySelector('[data-nb]').textContent = (n + 1) + ' bottles'; w.querySelector('[data-nbs]').textContent = n + ' for the outing + 1 spare'; w.querySelector('[data-bts]').innerHTML = b.repeat(n) + '<i>+</i>' + b; return; }
+    const tr = near('[data-try]'), un = near('[data-untry]');
+    if (tr) return window.__fdxTried(tr.dataset.try, true); if (un) return window.__fdxTried(un.dataset.untry, false);
+    const sh = near('[data-cshare]'); if (sh) return shareCheat(sh);
     const a = e.target.closest && e.target.closest('#main .fdx .todtabs a');
     if (a) { const w = a.closest('.tod'); w.dataset.tod = a.dataset.t; w.querySelectorAll('.todtabs a').forEach(x => x.classList.toggle('on', x === a)); return; }
     const p = e.target.closest && e.target.closest('#main .fdx .picks .t');
@@ -71,7 +90,50 @@
       w.querySelectorAll('.picks .t').forEach(x => { x.classList.toggle('on', x === p); x.setAttribute('aria-pressed', x === p); });
       b.style.setProperty('--x', X[i]); b.querySelector('b').textContent = window.FDX_PICKS[i][0]; b.querySelector('span').textContent = window.FDX_PICKS[i][1]; }
   });
+  // Taps on the choices work from a keyboard, too.
+  document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('#main .fdx [role="button"]'); if (b && b === e.target && !b.hasAttribute('onkeydown')) { e.preventDefault(); b.click(); } });
+  // "He's tried it": saved per baby, with Undo in the toast (an accidental tap shouldn't stick).
+  window.__fdxTried = (k, on, quiet) => { const A = window.FDX_SUBS5._al, t = A.tried().filter(x => x !== k); if (on) t.push(k); A.save(t); A.open(k);
+    document.querySelectorAll('.hub-toast').forEach(x => x.remove());
+    const w = document.querySelector('#main [data-tracker]'); if (w) w.outerHTML = babyName(window.FDX_SUBS5.tracker());
+    if (on && !quiet && typeof hubToast === 'function') hubToast(T(A.names[k] + (k === 'treenuts' ? ' are' : ' is') + ' on {p} menu'), `${t.length} of 9 tried.`, ['Undo', `__fdxTried('${k}',false)`]); };
+  // Caregiver cheat sheet: remember the choices, and share the page as text in the order a caregiver uses it.
+  document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('#main [data-cg]'); if (!s) return;
+    const w = s.closest('.fdx'), v = {}; w.querySelectorAll('[data-cg]').forEach(x => { v[x.dataset.cg] = +x.value; });
+    try { localStorage.setItem(window.FDX_SUBS4._k.CGK, JSON.stringify(v)); } catch (err) {}
+    const warm = w.querySelector('[data-warm]'); if (warm) warm.hidden = v.tp !== 0; });
+  const shareCheat = b => { const w = b.closest('.fdx'), g = k => { const s = w.querySelector(`[data-cg="${k}"]`); return s.options[s.selectedIndex].text; };
+    const nm = typeof name === 'function' ? name() : 'the baby', lines = [T(`How ${nm} likes to eat`), T(`Usually ${g('oz')} every ${g('ev')}. {S} {like|likes} it ${g('tp')}.`)];
+    w.querySelectorAll('[data-share-rows] .ir2').forEach(r => { if (r.closest('[hidden]')) return; lines.push('• ' + [r.querySelector('b'), r.querySelector('div > span')].filter(Boolean).map(x => x.textContent.trim()).join(' ')); });
+    const text = lines.join('\n');
+    if (navigator.share) navigator.share({ title: 'Feeding instructions', text }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { const o = b.textContent; b.textContent = 'Copied. Paste it in a message.'; setTimeout(() => { b.textContent = o; }, 2000); }, () => {}); };
   addEventListener('resize', () => { if (document.querySelector('#main .fdx') && window.fdxFit) fdxFit(); });
+
+  // The food guide and recipes keep their own search, filters and tabs; their openings become the same top card.
+  // "Which formula?" and the older allergens page open the new pages.
+  const babyName = s => T(s).replace(/Maya/g, typeof name === 'function' ? name() : 'your baby');
+  const library = (r, h) => {
+    const m = r.match(/^chg:Feeding:mock:(nb_mix|z_allergens|serve(?:-[a-z]+)?|recipes|recipe-[a-z]+)$/); if (!m) return '';
+    const t = document.createElement('template'); t.innerHTML = h; const root = t.content.firstElementChild; if (!root) return '';
+    const top = root.querySelector('.guide-detail-top'), q = s => root.querySelector(s), k = m[1];
+    if (k === 'nb_mix' || k === 'z_allergens') {
+      if (!top) return ''; const page = top.closest('.hub-page') || root; [...page.children].forEach(c => { if (c !== top && !c.contains(top)) c.remove(); });
+      page.insertAdjacentHTML('beforeend', babyName(k === 'nb_mix' ? window.FDX_SUBS4.which() : window.FDX_SUBS5.tracker())); return t.innerHTML; }
+    const H = (eb, h1, lead, pic) => `<section class="hero"><div class="herocopy"><div class="eyebrow">${eb.toUpperCase()}</div><h1>${h1}</h1><p>${lead}</p></div>${pic || ''}${window.FDX_SPARK}</section>`;
+    root.classList.add('fdx-lib');
+    if (/^serve/.test(k)) { const hd = q('header.fb-plain'); if (!hd) return '';
+      const w = document.createElement('div'); w.className = 'fdx fw libtop'; w.innerHTML = H(hd.querySelector('.fb-eb') ? hd.querySelector('.fb-eb').innerHTML : 'How to serve', hd.querySelector('h1').innerHTML, hd.querySelector('h1 + p') ? hd.querySelector('h1 + p').innerHTML : '');
+      hd.replaceWith(w);
+      // The first bite, step by step, under the 6-month choices; and a way in for anyone who doesn't know where to start.
+      const six = q('[data-tab="6"] .fb-ways'), fb = k !== 'serve' && window.FDX_SUBS5.firstBite ? window.FDX_SUBS5.firstBite(k.slice(6)) : '';
+      if (six && fb) six.insertAdjacentHTML('afterend', babyName(fb));
+      const srch = k === 'serve' && q('.fb-search'); if (srch) srch.insertAdjacentHTML('beforebegin', `<div class="fdx fw fbite"><section class="card fwc"><h2>Not sure where to start?</h2>${window.FDX_link(['Popular first foods', 'firsts'])}</section></div>`);
+    } else { const f = q('.fv3'), kk = q('.x-k'), h1 = q('.fv3 h1'), ld = q('.fv3 .x-lead'), mt = q('.fv3 > .x-mt'), im = q('.fv3 > img.x-hero'); if (!f || !h1) return '';
+      const w = document.createElement('div'); w.className = 'fdx fw libtop';
+      w.innerHTML = H(kk ? kk.innerHTML : 'Recipes', h1.innerHTML, ld ? ld.innerHTML : '', (im ? `<div class="heroimg">${im.outerHTML}</div>` : '') + (mt ? `<div class="libmeta">${mt.innerHTML}</div>` : ''));
+      [kk, h1, ld, mt, im].forEach(e => e && e.remove()); f.before(w); }
+    return t.innerHTML; };
 
   // Hook: the Feeding page keeps the app's header and preview card; the stage body is the new page.
   const install = () => {
@@ -80,15 +142,31 @@
       let h = base.call(this, r, ...a);
       // Newborn subpages rebuilt in the card kit (Dec 18). Each replaces one template, only where that template is shown.
       if (/^chg:Feeding:mock:v3:/.test(String(r)) && !window.__fdxOld && typeof h === 'string') {
-        const SUBS = [['walk_nurse', () => window.FDX_feedWalk && window.FDX_feedWalk()], ['dayn_0', () => window.FDX_SUBS.dayn()],
-          ['cluster"', () => window.FDX_SUBS.cluster()], ['wake"', () => window.FDX_SUBS.wake()],
-          ['enough3_n', () => window.FDX_SUBS.enough()], ['vd3_n', () => window.FDX_SUBS.vitd()],
-          ['spitup"', () => window.FDX_SUBS2.spitup()], ['tq2"', () => window.FDX_SUBS2.hurts()], ['gas_n', () => window.FDX_SUBS2.gas()],
-          ['hub3_nb', () => window.FDX_SUBS2.challenges()], ['bhub5_pump', () => window.FDX_SUBS2.bottles()],
+        const S1 = window.FDX_SUBS, S2 = window.FDX_SUBS2, S3 = window.FDX_SUBS3, S4 = window.FDX_SUBS4, S5 = window.FDX_SUBS5;
+        const SUBS = [['walk_nurse', () => window.FDX_feedWalk && window.FDX_feedWalk()], ['dayn_', () => S1.dayn()],
+          ['cluster"', () => S1.cluster()], ['wake"', () => S1.wake()],
+          ['enough3_n', () => S1.enough()], ['vd3_n', () => S1.vitd()], ['vd3_p', () => S1.vitd()],
+          ['spitup"', () => S2.spitup()], ['tq2"', () => S2.hurts()], ['gas_n', () => S2.gas()],
+          ['hub3', () => S2.challenges() || S4.challengesB()], ['bhub5_pump', () => S2.bottles()],
           ['deck_pump"', () => window.FDX_pumpWalk(false)], ['deck_pumpe"', () => window.FDX_pumpWalk(true)],
-          ['poop_n"', () => window.FDX_SUBS3.poop()], ['tq5"', () => window.FDX_SUBS3.allergy()], ['pa_', () => window.FDX_SUBS3.pullaway()],
-          ['tq3"', () => window.FDX_SUBS3.bottlerefuse()], ['wt_', () => window.FDX_SUBS3.weight()], ['topup"', () => window.FDX_SUBS3.topup()],
-          ['clog"', () => window.FDX_SUBS3.clog()], ['tq6"', () => window.FDX_SUBS3.toomuch()], ['tq7"', () => window.FDX_SUBS3.toomuch()]];
+          ['poop_n"', () => S3.poop()], ['tq5"', () => S3.allergy()], ['pa_', () => S3.pullaway()],
+          ['tq3"', () => S3.bottlerefuse()], ['wt_', () => S3.weight()], ['topup"', () => S3.topup()],
+          ['clog"', () => S3.clog()], ['tq6"', () => S3.toomuch()], ['tq7"', () => S3.toomuch()],
+          // Dec 22: bottle and pumping versions, Milk feeds
+          ['exday_', () => S4.exday()], ['dayp_', () => S4.exdayPump()], ['walk_bottle', () => S4.bottleWalk()], ['deck_bottle', () => S4.bottleWalk()],
+          ['bhub5_formula', () => S4.bottlesF()], ['cluster_b', () => S4.clusterB()], ['enough3_', () => S4.enoughB()], ['gas_b', () => S4.gasB()],
+          ['poop_f', () => S4.poopF()], ['vd3_f', () => S4.vitdF()], ['vdi3_', () => S4.vitdIron()], ['tq8"', () => S4.hurtsP()],
+          ['store"', () => S4.store()], ['store_f"', () => S4.storeF()], ['deck_formula', () => S4.formula()], ['clean"', () => S4.clean()],
+          ['nip"', () => S4.nipples()], ['fl_bottle"', () => S4.flbottle()], ['ready2"', () => S4.readyMilk()], ['size"', () => S4.size()],
+          ['deck_latch"', () => S4.latch()], ['nholds"', () => S4.holds()], ['fl_nurse"', () => S4.flnurse()],
+          ['amount_', () => S4.amount()], ['exmf_', () => S4.mfday()], ['nt"', () => S4.nights()], ['ntp"', () => S4.nightsP()], ['tq1_mf', () => S4.pullMf()],
+          ['ryb"', () => S4.ryb()], ['fb"', () => S4.firstBottle()], ['pk"', () => S4.packM()], ['pkf"', () => S4.packF()], ['cg_', () => S4.cheat()],
+          ['wean_nurse', () => S4.wean()], ['wean_pump', () => S4.weanP()],
+          // Dec 22: Ready for solids, First foods, Learning to eat, Family meals
+          ['rd_', () => S5.ready()], ['rfsmilk_', () => S5.milkSolids()], ['al_', () => S5.allergens()], ['waiton"', () => /v3:portion$/.test(String(r)) ? S5.portion() : /v3:firsts$/.test(String(r)) ? S5.firsts() : S5.wait()], ['gag"', () => S5.gag()],
+          ['ways_', () => S5.ways()], ['rfs_cups"', () => S5.cups()], ['ff_face"', () => S5.face()], ['ff_amount', () => S5.amt()], ['ff_day"', () => S5.day()],
+          ['ff_hub', () => S5.combine()], ['ffal_', () => S5.tracker()], ['mlal_', () => S5.tracker()], ['ff_milk', () => S5.lessMilk()], ['ff_lumps_', () => S5.textures()], ['ml_fingers_', () => S5.fingers()],
+          ['ml_day', () => S5.mlday()], ['ml_amount', () => S5.mlamt()], ['ml_milk', () => S5.allMilk()], ['ml_ideas"', () => S5.ideas()], ['ml_one"', () => S5.one()]];
         for (const [tpl, fn] of SUBS) {
           const st = h.indexOf('<div class="fv3 fv3-' + tpl), en = h.lastIndexOf('</div>');
           if (st < 0 || en <= st || !window.FDX_SUBS) continue;
@@ -98,6 +176,7 @@
           return h.slice(0, st) + T(out).replace(/Maya/g, nm) + h.slice(en);
         }
       }
+      if (!window.__fdxOld && typeof h === 'string' && window.FDX_SUBS5) { const x = library(String(r), h); if (x) return x; }
       const m = String(r).match(/^chg:Feeding:mock:dirD(?::(\d))?$/);
       if (!m || window.__fdxOld || typeof h !== 'string' || !window.FDX_STAGES) return h;
       const cur = cur6(), g = m[1] == null ? null : +m[1];
