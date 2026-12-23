@@ -347,7 +347,7 @@
     ['fight', 'Fighting bedtime', ['Chatty, or fussy?', 'Chatty can mean not tired yet. Fussy and rubbing eyes can mean overtired.', 'Turning into a battle?', 'Take a short, calm break, then try again. Keeps happening? Check {p} awake time before bed.']],
     ['soon', 'Up soon after bed', ['Up 30–60 minutes after bed?','Sometimes {s’s} overtired. Other times, {s} {weren’t|wasn’t} quite ready for bed.','So, what helps?','Long day? Try bedtime 15–30 minutes earlier. Not sleepy? Try a little later.']],
     ['split', 'Up for an hour at night', ['Wide awake at 2 am?','Keeps happening? {S} may be getting more daytime sleep than {s} {need|needs}.','So, what helps?','Not crying? Leave {o} be, in the dark. Becoming a pattern? Try a slightly shorter last nap.']],
-    ['early', 'Up before 6', ['Up before 6 am?','Not crying? Leave {o} be. {S} may drift back off.','Really crying?','Go in, but keep it dark and quiet, like the middle of the night.']]];
+    ['early', 'Up before 6', ['Up before 6 am?','Not crying? Leave {o} be. {S} may drift back off.','Crying for you?','Comfort {o} with the lights low, or stick with cry it out if that’s your plan.']]];
   let btI = null, btGo = null;
   const btAns = () => { const a = BT.find(x => x[0] === btI)[2];
     return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>${btI === 'early' ? K().link(['Up before 6? What to do', 'Sleep:d:hiccup:early']) : ''}`; };
@@ -380,8 +380,11 @@
   const early = () => page('early',
     hero('Up early', 'Is it morning yet?', 'Not before 6. If {s} {wake|wakes} at 5, treat it like the middle of the night.',
       `<div class="viz">${tiles([[SP + 'nightwake.jpg', '5 am', 'Keep it dark and quiet', '50% 25%'], [S + 'tw-early.jpg', '6 am', 'Say good morning!', '50% 25%']])}</div>`)
-    + sec('Do you have to go in?', 'Not if {s’s} happy. {S} might babble for a bit, then doze off again.', pair([
-      ['music', 'Babbling or fussing', 'Give {o} a few minutes.'], ['heart', 'Crying for you', 'Comfort or feed {o}, lights low.']]))
+    + `<section class="card"><h2>${F('Do you have to go in?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Not if {s’s} babbling or fussing. Give {o} a few minutes. {S} might doze off again.')}</p></section>`
+    // Yarden, Dec 22: cry it out is an equal option here, not only comforting. Sleep training starts at 4 months, so younger babies see comfort only.
+    + (stage() >= 2 ? sec('And if {s’s} crying for you?', 'Do whatever you do at bedtime, so {s} {know|knows} what to expect.', pair([
+      ['heart', 'Comfort {o}', 'Go in, lights low. Feed {o} if {s’s} hungry.'], ['moon', 'Cry it out', 'Stay out until 6, unless {s’s} due a feed or seems sick.']]), [['How cry it out works', 'Sleep:d:method:3']])
+      : sec('And if {s’s} crying for you?', 'Go in with the lights low. Feed {o} if {s’s} hungry, then back to bed.'))
     + `<section class="card"><h2>${F('So close to morning. Why now?')}</h2><div class="corner">${K().A.sun()}</div><p>${F('Sleep gets lighter toward morning. A sunbeam or a garbage truck is all it takes.')}</p></section>`
     + sec('How do you get that last hour back?', 'Pick one of these, and give it a week.', rows([
       ['sun', 'Make it darker', 'Can you see your hand at 5 am? Add blackout curtains.'],

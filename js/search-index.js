@@ -345,6 +345,7 @@ window.SEARCH_DEEP = [["chg:Development:d:head:2","","How head control develops"
 ["chg:Sleep:d:hiccup:early","","Waking up too early","What helps before 6 am",8176,1],
 ["chg:Sleep:d:hiccup:early","Sleep","Is it morning yet?","",8176,0],
 ["chg:Sleep:d:hiccup:early","Sleep","Do you have to go in?","",8176,0],
+["chg:Sleep:d:hiccup:early","Sleep","And if {s’s} crying for you?","",8176,0],
 ["chg:Sleep:d:hiccup:early","Sleep","So close to morning. Why now?","",8176,0],
 ["chg:Sleep:d:hiccup:early","Sleep","Tempted by a 7 am nap?","",8176,0],
 ["chg:Sleep:d:hiccup:early","Sleep","How do you get that last hour back?","",8176,0],
