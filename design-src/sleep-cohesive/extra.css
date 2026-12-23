@@ -321,3 +321,10 @@
 #main .slx.sls .rows .ic.c3{background:#fbe9e0}
 #main .slx.sls .rows .ic.c4{background:#e2eaf8}
 #main .slx.sls .rows .ic.c5{background:#e6e8f7}
+
+#main .slx.sls .hlp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+#main .slx.sls .hlp>div{background:rgba(255,255,255,.72);border-radius:14px;padding:11px 12px}
+#main .slx.sls .hlp b{display:block;font-size:15px;color:#8a3a27;margin-bottom:3px}
+#main .slx.sls .hlp span{display:block;font-size:14px;line-height:1.35;padding:4px 0;color:#3c4540}
+#main .slx.sls .urg.slim{padding-top:4px;padding-bottom:4px}
+#main .slx.sls .urg.slim .link{border-top:0;margin:0;padding:9px 0}

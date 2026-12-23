@@ -349,7 +349,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     [8.5, 4, 'd:moves', /learn to stand before they learn to sit back down/, /4-month/],
     [5.5, 3, 'd:naphelp:skip', /Fighting that last nap/, null], [8.5, 4, 'd:naphelp:skip', /No afternoon nap/, null],
     [4.6, 2, 'd:props', /Not hungry/, null], [4.6, 2, 'd:settle4', /drift off in the crib/, null],
-    [0.5, 0, 'd:transfer', /about 5 minutes. Then sit together for 5–8 more/, null]]) {
+    [0.5, 0, 'd:transfer', /about 5 minutes, then sit for 5–\u2060?8 more/, null]]) {
     const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
     check(open(a, `chg:Sleep:s:${main}`).includes(`chg:Sleep:${route}`), `Sleep stage ${main} still links to ${route}`);
     check(must.test(t) && !(mustNot && mustNot.test(t)), `Sleep ${route} at ${age} months talks about what its link promised`); }
@@ -362,13 +362,18 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     check(head.test(h1), `Sleep ${route} at ${age} months opens on its card's question ("${h1}")`);
     check([0, 1, 2, 3, 4].some(i => open(a, `chg:Sleep:s:${i}`).includes(`chg:Sleep:${route}`)), `A Sleep stage links to ${route}`); }
   // Dec 22 (Yarden): insider tips, and pages that fit the baby's age.
-  for (const [age, route, tip] of [[0.5, 'd:transfer', /flops back down/], [2.2, 'd:daynight', /cold wipe/], [1.5, 'd:crying', /hair can wrap/], [7, 'd:crying', /hair can wrap[\s\S]*call (his|her|their) pediatrician right away/], [8.5, 'd:away', /pants hanger/], [0.5, 'd:fussy:young', /Eat dinner early/]])
+  for (const [age, route, tip] of [[0.5, 'd:transfer', /flops back down/], [2.2, 'd:daynight', /cold wipe[\s\S]*No need to tiptoe/], [1.5, 'd:crying', /hair can wrap/], [7, 'd:crying', /hair can wrap[\s\S]*Call right away/], [8.5, 'd:away', /pants hanger/], [0.5, 'd:fussy:young', /Eat dinner early/]])
     check(tip.test(text(open(family(age), `chg:Sleep:${route}`))), `Sleep ${route} at ${age} months has its insider tip`);
   { const g = text(open(family(8.5), 'chg:Sleep:d:safegrow')); check(!/ditch the swaddle|Soon (he|she|they)/.test(g) && /Which notch/.test(g), 'Safe sleep as the baby grows: past 7 months it leads with sitting and standing'); }
+  // Dec 23 (Yarden: "too text dense like when to get help"): two short lists, never a paragraph; fussy evenings is its own page.
+  for (const [age, route, f] of [[0.5, 'd:fussy:young', '100.4°F'], [1.5, 'd:crying', '100.4°F'], [4.5, 'd:crying', '101°F'], [8.5, 'd:challenges', '103°F']]) {
+    const h = (open(family(age), `chg:Sleep:${route}`).split('card urg')[1] || '').split('</section>')[0], t = text(h);
+    check(t.includes(f) && /Call 911/.test(t) && /Trouble breathing/.test(t) && /Blue lips/.test(t) && !/<p>/.test(h), `Sleep ${route} at ${age} months: short help card with ${f} and 911`); }
+  check(!/struggling to stay asleep/.test(text(open(family(0.5), 'chg:Sleep:d:fussy:young'))), 'Fussy evenings is its own page, not Sleep challenges');
   // Dec 22 (Yarden): up before 6, the first answer is to leave the baby there and see.
   { const e = text(open(family(8.5), 'chg:Sleep:d:hiccup:early'));
-    check(/Before 6, it helps/.test(e) && /nothing to fix/.test(e) && e.indexOf('Give ') < e.indexOf('Make it darker') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
-    check(/crying for you/.test(e) && /Comfort (him|her|them)/.test(e) && /Cry it out/.test(e) && /due a feed or seems? sick/.test(e) && /Call 911/.test(e), 'Up before 6: says when to go in, and when to get help');
+    check(/Before 6, it helps/.test(e) && /nothing to fix/.test(e) && e.indexOf('doze off again') < e.indexOf('blackout') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
+    check(/crying for you/.test(e) && /Comfort (him|her|them)/.test(e) && /Cry it out/.test(e) && /Still go in for a feed, or if (he|she|they) seems? sick/.test(e) && /When to call/.test(e), 'Up before 6: says when to go in, and when to get help');
     check(/Bedtime turned into a battle/.test(text(open(family(8.5), 'chg:Sleep:d:bedtime'))), 'Bedtime trouble keeps its own opening'); }
   check(!/4-month sleep regression/.test(text(open(family(8.5), 'chg:Sleep:d:nightwake'))), 'Night waking at 8 months is not called the 4-month regression');
   check(/chg:Sleep:d:after/.test(open(family(10), 'chg:Sleep:s:4')), 'Two naps: "One big nap" opens its own page');
