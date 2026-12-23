@@ -67,7 +67,7 @@
   function sitting(ref) {
     const early = ref < 9;
     return page('sitting', hero('How sitting develops', 'This started back at tummy time.', 'Balance grows from the top down: {p} neck first, then {p} back, then {p} hips.',
-      `<div class="dvst-photo"><img class="heroimage" src="${D}sit-own.jpg" alt="${F('A baby sitting on a rug, seen from the side')}">${pin('1 · Neck', 30, 33, 37)}${pin('2 · Back', 53, 30, 54)}${pin('3 · Hips', 77, 27, 78)}</div>`)
+      `<div class="dvst-photo"><img class="heroimage" src="${D}sit-side.jpg" alt="${F('A baby sitting on a rug, seen from the side')}">${pin('1 · Neck', 36, 49, 37)}${pin('2 · Back', 55, 49, 56)}${pin('3 · Hips', 76, 46, 77)}</div>`)
       + sec('So why {do|does} {s} still topple?', '{P} hips are the last to steady. Just turning to look at you can tip {o} over.', round([['behind', 'Sit behind', 'Ready to catch'], ['rug', 'On the floor', 'Rug or mat'], ['sofa', 'Skip the sofa', 'Too far to fall']]))
       + sec('Make wobbling a game.', 'Every time {s} {lean|leans} and {come|comes} back up, {p} balance gets some practice.',
         tiles([['play-toy-beside-knee', 'Toy by {p} knee', 'Lean, then back up', 'A baby leaning toward a toy, a parent’s hands at the waist'], early ? ['sit-support', 'Your hands there', 'Hold {p} hips steady', 'A parent’s hands holding a baby’s hips'] : ['play-empty-basket', 'Basket in front', 'Both hands get busy', 'A baby taking toys out of a basket']]), ['More ways to play', 'chg:Development:d:more:' + ref])
