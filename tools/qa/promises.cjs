@@ -349,7 +349,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     [8.5, 4, 'd:moves', /learn to stand before they learn to sit back down/, /4-month/],
     [5.5, 3, 'd:naphelp:skip', /Fighting that last nap/, null], [8.5, 4, 'd:naphelp:skip', /No afternoon nap/, null],
     [4.6, 2, 'd:props', /Not hungry/, null], [4.6, 2, 'd:settle4', /drift off in the crib/, null],
-    [0.5, 0, 'd:transfer', /about 5 minutes, then sit for 5–\u2060?8 more/, null]]) {
+    [0.5, 0, 'd:transfer', /Walk About 5 min[\s\S]*Sit 5–\u2060?8 min/, null]]) {
     const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
     check(open(a, `chg:Sleep:s:${main}`).includes(`chg:Sleep:${route}`), `Sleep stage ${main} still links to ${route}`);
     check(must.test(t) && !(mustNot && mustNot.test(t)), `Sleep ${route} at ${age} months talks about what its link promised`); }
@@ -370,6 +370,13 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     const h = (open(family(age), `chg:Sleep:${route}`).split('card urg')[1] || '').split('</section>')[0], t = text(h);
     check(t.includes(f) && /Call 911/.test(t) && /Trouble breathing/.test(t) && /Blue lips/.test(t) && !/<p>/.test(h), `Sleep ${route} at ${age} months: short help card with ${f} and 911`); }
   check(!/struggling to stay asleep/.test(text(open(family(0.5), 'chg:Sleep:d:fussy:young'))), 'Fussy evenings is its own page, not Sleep challenges');
+  // Dec 23: hard to wake is always a 911 sign, never an ordinary call; noisy breathing says when not to wait; each page keeps its own job.
+  for (const age of [0.5, 2.5, 4.6]) for (const route of ['d:wakes', 'd:pause', 'd:crying']) {
+    const h = (open(family(age), `chg:Sleep:${route}`).split('card urg')[1] || '').split('</section>')[0], [ped, now] = h.split('Call 911');
+    check(!/wake/i.test(ped) && /Hard to wake/.test(now), `Sleep ${route} at ${age} months: hard to wake sits under 911`); }
+  check(/ribs pull in/.test(text(open(family(0.5), 'chg:Sleep:d:wakes'))), 'Noisy sleeper: says which breathing needs 911');
+  check(/fades/.test(text(open(family(4.6), 'chg:Sleep:d:pause'))) && !/Grunting/.test(text(open(family(4.6), 'chg:Sleep:d:pause'))), 'Give a moment is its own page');
+  check(/Brush/.test(text(open(family(8.5), 'chg:Sleep:d:routine'))) && !/Brush/.test(text(open(family(2.2), 'chg:Sleep:d:routine'))), 'Bedtime routine: teeth join from 6 months, not before');
   // Dec 22 (Yarden): up before 6, the first answer is to leave the baby there and see.
   { const e = text(open(family(8.5), 'chg:Sleep:d:hiccup:early'));
     check(/Before 6, it helps/.test(e) && /nothing to fix/.test(e) && e.indexOf('doze off again') < e.indexOf('blackout') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
