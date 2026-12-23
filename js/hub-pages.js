@@ -606,7 +606,7 @@
       const curated = IDX.filter(e => !(e[3] === 'chg:Sleep:d:method' && actualMonth() < 4)).map(e => ({ cat: e[0], icon: e[1], title: e[2], route: e[3], t: words_(e[2]), k: words_(e[4]), bonus: 0.5 }));
       const deep = (window.SEARCH_DEEP || []).filter(r => r[4] & ageBit()).map(r => {
         const cat = r[0].startsWith('safety') ? 'Safety' : r[0].startsWith('health') ? 'Health' : (r[0].match(/^(?:chg|topic|stages):([^:]+)/) || [])[1] || 'Safety';
-        return { cat, icon: CAT_ICON[cat] || (cat === 'Childcare' ? 'home' : 'book'), title: r[2], page: r[1], sub: r[3], route: r[0], section: r[5] ? '' : r[2], deep: 1, t: words_(r[2]), k: words_(r[3] + ' ' + r[1]), bonus: 0 };
+        return { cat, icon: CAT_ICON[cat] || (cat === 'Childcare' ? 'home' : 'book'), title: r[2], page: r[1], sub: r[3], route: r[0], section: r[5] ? '' : r[2], at: r[6] || r[2], deep: 1, t: words_(r[2]), k: words_(r[3] + ' ' + r[1]), bonus: 0 };
       });
       return curated.concat(deep);
     };
@@ -664,7 +664,7 @@
       const sickRoute = 'chg:Health:d:sick';
       const js = v => String(v).replace(/\\/g, '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
       const where = d => { const pg = d.page ? plain(d.page) : ''; return pg && clean(pg) !== clean(d.title) && clean(pg) !== clean(displayTopic(d.cat)) ? `${displayTopic(d.cat)} · ${pg}` : displayTopic(d.cat); };
-      const rowFor = d => plainRow(d.icon, d.cat, d.deep ? plain(d.title) : d.title, d.section ? where(d) : displayTopic(d.cat), d.section ? `searchOpen('${js(d.route)}','${js(d.section)}')` : `openPage('${d.route}')`);
+      const rowFor = d => plainRow(d.icon, d.cat, d.deep ? plain(d.title) : d.title, d.section ? where(d) : displayTopic(d.cat), d.section ? `searchOpen('${js(d.route)}','${js(d.at || d.section)}')` : `openPage('${d.route}')`);
       const health = HEALTHY.test(term);
       // A health worry: the age-right "when to call" sits first, whatever else matches.
       const feverQ = /fever|temp/.test(term), callRow = health ? plainRow('steth', 'Health', feverQ ? 'Fever and sick days: when to call' : 'When to call your pediatrician', feverQ && typeof feverRule === 'function' ? feverRule(actualMonth()) : 'Fever, breathing, feeding and other signs to act on', `openPage('${sickRoute}')`) : '';

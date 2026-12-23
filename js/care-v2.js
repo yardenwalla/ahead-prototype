@@ -132,6 +132,10 @@
       + `<g stroke="#17697a" stroke-width="2.6" stroke-linecap="round"><path d="M36 54v12M30 60h12"/><path d="M168 132v10M163 137h10"/><path d="M156 36v8M152 40h8"/></g></svg>`;
   }
 
+  // The topic drawings, by name, for the rebuilt subpages (js/care-subs.js).
+  window.CARE_DRAW = k => { const keep = CV_PICK.slice(); CV_PICK.unshift([/./, k]); const r = cvDraw('', 'x'); CV_PICK.length = 0; keep.forEach(x => CV_PICK.push(x)); return r; };
+  window.CARE_ANATOMY = () => anatomy();
+  window.CARE_STAGE = () => stageNow();
   const head = (k, ctx, title, lead, verdict) => { const c = COL[k];
     // Nov 22: one icon style. Page headers use the same line icon in a white square as Feeding, not a flat drawing;
     // every "Is this normal?" page gets the eye, like Feeding's.
