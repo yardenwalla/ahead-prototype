@@ -658,50 +658,49 @@ const exday=()=>page(
   tabsOn(days()>=28?1:0,[['These first weeks',`${day24([['',[1,3,5.4,8,10.4,12.6,15,18,21]]])}${nums([['2–3 hrs','Between bottles, 8–12 a day'],['1–2 oz','A bottle in the first days']])}`],
    ['As {s} {grow|grows}',`${day24([['',[1,4.4,8,11.4,14.6,18.4,22]]])}${nums([['3–4 hrs','Between bottles'],['3–4 oz','A bottle, by 1 month']])}`]]),
   'An example, not a schedule. Follow {p} cues.')
- +sec(`<h2>The empties will tell you a lot.</h2><p class="lead">Not sure you’re making enough? Look at what {s} hands back.</p>
-  <div class="tex2 b2"><figure>${btl(0)}<b>Drained, still hungry</b><small>Offer a little more, and make bigger bottles if it keeps up.</small></figure><figure>${btl(.4)}<b>Often some left</b><small>Make a little less. You can always add more.</small></figure></div>${lnk('How much milk at {p} age?','amount')}`)
- +mini('One sip starts the clock.','{P} mouth adds germs to the milk as {s} {drink|drinks}. Toss what’s left an hour after {s} started.','clock',lnk('Can I still use this bottle?','bottlekeep'))
- +sec(`<h2>{S} hasn’t seen your schedule.</h2>${rows([['redo','Hungry sooner than expected?','Feed {o}. The clock is only a guess.'],['moon','Dozing off mid-bottle?','Sleepy isn’t always full. Try a burp or a diaper change, then offer again.']])}`)
- +yellow('Be kind to 3am you.','A few minutes before bed makes the night bottles easier.',tiles3([['spot','One spot','Everything within reach.'],['sun','No warmer','Room temp works.'],['bag','Ready-to-feed','No mixing half asleep.']]))
- +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Hand over the next one.',p:'Someone else can feed {o} while you rest. {S} gets a cuddle with someone else who loves {o}.'}));
+ +sec(`<h2>Look at what {s} hands back.</h2><p class="lead">It tells you how much to make next time.</p>
+  <div class="tex2 b2"><figure>${btl(0)}<b>Still hungry</b><small>Offer a little more.</small></figure><figure>${btl(.4)}<b>Often some left</b><small>Make a little less.</small></figure></div>${lnk('How much milk at {p} age?','amount')}`)
+ +mini('One sip starts the clock.','{P} mouth adds germs to the milk. Toss what’s left an hour after {s} started.','clock',lnk('Can I still use this bottle?','bottlekeep'))
+ +sec(`<h2>{S} hasn’t seen your schedule.</h2>${rows([['redo','Hungry sooner than expected?','Feed {o}. The clock is only a guess.'],['moon','Dozing off mid-bottle?','{S} may not be full. Try a burp or a diaper change.']])}`)
+ +yellow('Be kind to 3am you.','Set up before bed, so night bottles are easier.',tiles3([['spot','One spot','Everything within reach.'],['sun','No warmer','Room temp works.'],['bag','No mixing','Use ready-to-feed.']]))
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Hand over the next one.',p:'You get some rest, and {s} {get|gets} a cuddle with someone else who loves {o}.'}));
 
 // Feed. Pump. Wash. Repeat. (pumping day)
 const exdayPump=()=>page(
  hero('A DAY OF PUMPING','Feed. Pump. Wash. Repeat.','No wonder feeding feels like a full-time job.',
-  tabsOn(days()>=42?1:0,[['These first weeks',`${key([['#883b5e','{S} eats'],['#b98aa0','You pump']])}${day24([['',[.8,3,5.2,7.6,9.4,11,12.6,15.6,18.6,21.4]],['',[1.6,4,6.2,8.6,11.4,13.4,16.4,20]]])}<div class="bigline"><strong>8–12 pumps a day</strong><span>About as often as {s} {drink|drinks}, even if the times don’t match.</span></div>`],
+  tabsOn(days()>=42?1:0,[['These first weeks',`${key([['#883b5e','{S} eats'],['#b98aa0','You pump']])}${day24([['',[.8,3,5.2,7.6,9.4,11,12.6,15.6,18.6,21.4]],['',[1.6,4,6.2,8.6,11.4,13.4,16.4,20]]])}<div class="bigline"><strong>8–12 pumps a day</strong><span>About as often as {s} eats.</span></div>`],
    ['As {s} {grow|grows}',`${key([['#883b5e','{S} eats'],['#b98aa0','You pump']])}${day24([['',[1,4.2,7.6,11,13.6,19.4,22.6]],['',[1.8,4.8,7,9.6,12,14.6,17.6,21]]])}<div class="bigline"><strong>Fewer, bigger bottles</strong><span>{S} may go longer between feeds, even if you pump just as often.</span></div>`]]),
   'An example, not a schedule.')
- +sec(`<h2>Him first. Then you.</h2><p class="lead">On your own? Once {s’s} fed and settled, you’ve got time to pump.</p>${strip3([[G+'bottle-paced.jpg','Feed {o}','{S} eats first.'],['assets/sleep/bassinetnap.jpg','Settle {o}','Awake or asleep.'],[F+'pump-3.jpg','Pump','Then wash up.']])}`)
- +sec(`<h2>And then {s} wakes up mid-pump.</h2>${rows([['play','Nearly done?','Talk or sing to {o}. Once {s’s} bigger, {s} can play on a mat beside you.'],['pause','Really upset?','Pause, settle {o}, then finish. The milk will still be there.'],['clock','Running behind now?','Pump late rather than skip it, then space today’s others a little closer.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'Count pumps, not minutes.',p:'Your body goes by how often milk leaves over the whole day, so the times can shift.'})
- +sec(`<h2>Pour less than you think.</h2>${side(F+'bm-bottle2.jpg','You worked hard for that milk. Start small, then top up if {s’s} still hungry.')}${lnk('How much to put in {p} bottle','amount')}`)
+ +sec(`<h2>Feed {o} first, then pump.</h2><p class="lead">Once {s’s} full and settled, you’ve got some time.</p>${strip3([[G+'bottle-paced.jpg','Feed {o}','Until {s’s} full.'],['assets/sleep/bassinetnap.jpg','Settle {o}','Awake or asleep.'],[F+'pump-3.jpg','Pump','Then wash up.']])}`)
+ +sec(`<h2>Then {s} wakes up mid-pump.</h2>${rows([['play','Nearly done?','Talk or sing to {o} while you finish.'],['pause','Really upset?','Pause and settle {o}. You can finish after.'],['clock','Running behind now?','A late pump is better than a skipped one.']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'Exact times don’t matter.',p:'Your supply depends on how often you pump over the whole day.'})
+ +sec(`<h2>Pour less than you think.</h2>${side(F+'bm-bottle2.jpg','Start small and top up, so less of your hard work goes to waste.')}${lnk('How much to put in {p} bottle','amount')}`)
  +yellow('Win back a few minutes.','',tiles3([['parts','Spare parts','One set to wash, one to use.'],['sofa','A pump spot','Water, snacks, charger.'],['people','Split it','They feed, you pump.']])));
 
 // A bottle feed, start to finish (one page for every way it's opened)
 const bottleWalk=()=>page(
  hero('A BOTTLE FEED, START TO FINISH','{S’s} hungry. Now what?','Let’s go through a feed together.',photo(F+'pace-photo.jpg','50% 30%'))
- +sec(`<h2>${num(1)}Catch {o} before the cry.</h2><p class="lead">{S}’ll give you little clues before {s} {start|starts} crying.</p>
+ +sec(`<h2>${num(1)}Catch {o} before the cry.</h2><p class="lead">{S}’ll give you little clues.</p>
   ${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking hands'],[G+'cue-lips.jpg?v=2','Smacking lips']],'three')}
-  ${tip('Already crying? Hold {o} close first. Feeding is easier once {s’s} settled.')}`)
+  ${tip('If {s’s} already crying, cuddle {o} calm first.')}`)
  +sec(`<h2>${num(2)}Now, get yourselves comfy.</h2><p class="lead">Hold {o} close and slightly upright.</p>
   <div class="wide"><img src="${G}bottle-paced.jpg" alt="">${pin('Body slightly upright',49,84,'l')}${pin('Head supported',79,49,'t')}</div>
   ${tip('Always hold {o} and {p} bottle for the whole feed. Never prop it.')}`)
  +sec(`<h2>${num(3)}Let {o} take the lead.</h2><p class="lead">Going at {p} own pace helps {o} notice when {s’s} full.</p>
   ${strip3([[G+'real-offer.jpg','Offer','Brush {p} top lip.'],[G+'real-wait.jpg','Wait','Let {o} open wide.'],[G+'bottle-tilt2.jpg?v=2','Tilt','Nearly flat.']])}
-  <p class="sooner">A little tilt is all you need.</p>
   <div class="cmp2"><figure><img src="${G}flow-right.jpg" alt=""><b class="ok">Nice and level</b><small>{S} drinks at {p} own pace.</small></figure><figure><img src="${G}flow-steep2.jpg" alt=""><b class="no">Too steep</b><small>Milk rushes in.</small></figure></div>`)
  +sec(`<h2>${num(4)}Sip, pause, repeat.</h2><p class="lead">Give {o} time to suck, swallow and breathe.</p>
   <div class="dur"><div><small>No rush</small><strong>15–20 min</strong></div><p>A bottle with little breaks often takes this long.</p></div>
-  ${rows([['drop','Gulping or spilling milk?','Lower the bottle to pause the flow. {S} may need a slower nipple.'],['nipple','Working hard, barely drinking?','Check for a blocked nipple. {S} may need a faster flow.']])}
+  ${rows([['drop','Gulping or spilling milk?','Lower the bottle. {S} may need a slower nipple.'],['nipple','Working hard, barely drinking?','The nipple may be blocked or too slow.']])}
   ${lnk('How long should a bottle take?','flbottle')}`)
  +sec(`<h2>Time for a little burp?</h2><p class="lead">Try one when {s} {take|takes} a break or starts squirming.</p>
   ${strip([[G+'nb-burp.jpg','On your shoulder'],[G+'burp-sitting.jpg','Sitting up'],[G+'burp-tummy.jpg','Across your lap']],'three')}
   ${tip('Support {p} head and neck, then pat gently.')}<p class="tip2">No burp after a few minutes? That’s okay.</p>`,'yellow')
  +sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2>
   <div class="wide"><img src="${G}full-relax2.jpg?v=2" alt="" style="object-position:50% 35%"><span class="pin" style="left:5%;bottom:32%">Relaxed body</span><span class="pin" style="right:5%;bottom:10%">Open hands</span></div>
-  <p class="lead2">When {s’s} full, {s} may let go, turn away or close {p} mouth. No need to coax {o} to finish.</p>
-  ${rows([['moon','Dozing off before {s’s} finished?','Sleepy doesn’t always mean full. Try a burp or a diaper change.']])}${lnk('{Are|Is} {s} getting enough?','enough')}`)
- +callout('clock','A little milk left over?',fm()?'Toss leftover formula an hour after {s} started. Don’t save it for the next feed.':feed()==='Both'?'Use leftover breast milk within 2 hours after {s} finishes. Toss formula an hour after {s} started.':'You can use leftover breast milk within 2 hours after {s} finishes. Then toss it.')
+  <p class="lead2">{S} may let go or turn away. {S} {don’t|doesn’t} have to finish.</p>
+  ${rows([['moon','Dozing off before {s’s} finished?','{S} may still be hungry. Try a burp or a diaper change.']])}${lnk('{Are|Is} {s} getting enough?','enough')}`)
+ +callout('clock','A little milk left over?',fm()?'Toss formula an hour after {s} started.':feed()==='Both'?'Use leftover breast milk within 2 hours after {s} finishes. Toss formula an hour after {s} started.':'Use leftover breast milk within 2 hours after {s} finishes.')
  +sec(`<h2>Feeding not going smoothly?</h2><p class="lead">Gulping, fussing or taking forever to finish?</p>${lnk('Here’s what helps','challenges')}<p class="urgent2"><span>Too sleepy to feed or unusually hard to wake? Get urgent medical care.</span><span>Can’t wake {o}? Call 911.</span></p>`));
 
 // Bottles & formula (the hub)
@@ -726,7 +725,7 @@ const clusterB=()=>page(
   'That’s cluster feeding. It’s common in the early months, especially in the evening.')
  +sec(`<h2>But {are|is} {s} getting enough?</h2><p class="lead">Frequent feeds don’t mean something’s wrong. These tell you {s’s} doing well.</p>${tiles3([['drop','Swallowing milk',''],['diaper','Wet diapers',''],['up','Steady growth','']])}${lnk('How to tell {s’s} getting enough','enough')}`)
  +sec(`<h2>So, I just keep feeding {o}?</h2><p class="lead">Yes. Offer milk when {s’s} hungry and let {o} stop when {s’s} full.</p>${rows([['bottle','It doesn’t have to be a full bottle.','Sometimes {s} only wants a little more to tide {o} over.'],['heart','Give yourself little breaks.','Hand {o} over for a cuddle or a diaper change.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Will every evening be like this?',p:'Usually not. These stretches come and go, often around growth spurts.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Is every evening like this?',p:'Usually not. These stretches come and go, often around growth spurts.'})
  +help('Feeding nonstop all day, fewer wet diapers or poor weight gain?','Call {p} pediatrician.'));
 
 // Getting enough, by bottle
@@ -743,7 +742,7 @@ const enoughB=()=>{const D=window.FDX_DD=DF(),d=days(),i=d<=1?0:d<=3?1:d<=5?2:3,
  +sec(`<h2>${num(2)}Between feeds, check {p} diapers.</h2><div class="ddays" data-ddays>${D.map((x,j)=>`<a role="button" tabindex="0" data-dd="${j}" class="${j===i?'on':''}">${x.l}</a>`).join('')}</div>
   <div class="dnums"><div><strong data-dw>${D[i].wet}</strong><span>Wet diapers a day</span></div><div><strong data-dp>${D[i].poop}</strong><span>Poops a day</span><small data-dc><i style="background:${D[i].c[0]}"></i>${D[i].c[1]}</small></div></div>${tip('Not sure what a wet diaper feels like? Pour a little water into a clean one.')}`)
  +sec(`<h2>${num(3)}Over time, {p} weight tells the bigger story.</h2>${K.growth}<p class="lead2">A little dip, then up we go. Most full-term babies are back to birth weight by two weeks.</p>`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Sleepy doesn’t always mean full.',p:'Babies who tire easily, like those born early, may stop before they’ve had enough. Follow {p} feeding plan.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Sleepy isn’t always full.',p:'Babies born early can tire before they’ve had enough. Follow {p} feeding plan.'})
  +helpH('Something not adding up?','Fewer wet diapers or weight worries? Call {p} pediatrician.','Can’t wake {o}? Call 911.'))};
 
 const gasB=()=>page(
@@ -761,55 +760,55 @@ const poopF=()=>page(
   ${rows([['tummy','Hard little pellets?','Could be constipation. Call {p} pediatrician before trying water, juice or laxatives.'],['drop','Suddenly much more watery?','Going more often, too? It could be diarrhea. Call {p} pediatrician.']])}`)
  +sec(`<h2>And how often should {s} be pooping?</h2>${nums([['1+ a day','In the first weeks'],['Every few days','Can be fine after 6 weeks']])}
   ${tip('Some babies slow down and some don’t. Soft is what counts.')}${rows([['clock','Not much poop early on?','{S} may need more milk. Call {p} pediatrician.']])}${lnk('{Are|Is} {s} getting enough milk?','enough')}`)
- +sec(`<h2>All that grunting doesn’t mean {s’s} constipated.</h2>${side(F+'poop-strain.jpg','{S’s} still learning to push and relax at the same time. If {p} poop is soft, it’s working.')}`)
+ +sec(`<h2>All that grunting doesn’t mean {s’s} constipated.</h2>${side(F+'poop-strain.jpg','{S’s} still learning to push and relax together. Soft poop means it’s working.')}`)
  +sec(`<h2>A few colors worth a call.</h2>${K.sw([['#e5e0ce','White or pale',''],['#a43c3c','Red or bloody',''],['#292929','Black after the first days','']])}
   <p class="urgent2"><span>A photo of the diaper can help. Call {p} pediatrician promptly.</span><span>Diarrhea with fewer wet diapers? Get medical care now.</span></p>`));
 
 const vitdF=()=>page(
- hero('VITAMIN D','Tiny drops, big job.','Formula has some vitamin D, but not enough until {s’s} drinking more of it.',
+ hero('VITAMIN D','Tiny drops, big job.','Formula has some vitamin D, but {s’s} not drinking enough of it yet.',
   `<div class="vd"><div><small class="for">For Maya</small><strong>400 IU</strong><b>Every day, for now.</b></div><img src="${N}vd-hero.jpg" alt=""></div><p class="vh2">How much is 400 IU?</p><div class="vmini"><div><b>1 drop</b><span>Some brands</span></div><div><b>½ or 1 mL</b><span>Other brands</span></div></div><p class="vnote">Check your bottle for the exact dose.</p>`)
- +sec(`<h2>One tiny squeeze, two easy ways.</h2><p class="lead">Follow your bottle’s instructions and pick a method that works for you.</p>${strip([[N+'vd-cheek.jpg','Inside {p} cheek, slowly'],[N+'vd-milk.jpg','In a little formula']],'two')}${tip('In formula? Use about 1 oz in its own bottle before {p} feed, so {s} {get|gets} the full dose.')}`)
- +yellow('One less thing to remember.','Pair {p} drops with something you already do every day.',tiles3([['spot','Same spot','Where you feed {o}'],['sun','Same time','{P} first morning feed'],['redo','Forgot one?','Next dose as usual']]))
- +callout('clock','How long do we keep going?','Until {s’s} regularly drinking about 32 oz of formula a day. Then {p} formula has it covered.'));
+ +sec(`<h2>One tiny squeeze, two easy ways.</h2><p class="lead">Pick whichever {s} {take|takes} best.</p>${strip([[N+'vd-cheek.jpg','Inside {p} cheek, slowly'],[N+'vd-milk.jpg','In a little formula']],'two')}${tip('If you mix it in, use about 1 oz of formula, so {s} {get|gets} the full dose.')}`)
+ +yellow('One less thing to remember.','Pair {p} drops with something you do every day.',tiles3([['spot','Same spot','Where you feed {o}'],['sun','Same time','{P} first morning feed'],['redo','Forgot one?','Next dose as usual']]))
+ +callout('clock','How long do we keep going?','Until {s} {drink|drinks} about 32 oz of formula a day. Then that’s enough.'));
 
 // Vitamin D & iron (from about 3½ months)
 const vitdIron=()=>{const f=fm(),both=feed()==='Both';return page(
  hero('VITAMIN D & IRON','A little extra as {s} {grow|grows}.',f?'{P} formula already covers iron. Vitamin D drops fill the one gap.':'Around 4 months, it’s time to ask about a little iron, too.',
   `<div class="pairn vi"><div><small>Vitamin D</small><b>400 IU a day</b><span>For strong bones. ${f||both?'Until {s} {drink|drinks} about 32 oz of formula a day.':'Through {p} first birthday.'}</span></div><div><small>Iron</small><b>${f?'Covered':'Ask about drops'}</b><span>For {p} growing brain. ${f?'Iron-fortified formula has plenty.':both?'If most feeds are breast milk.':'{P} dose depends on {p} weight.'}</span></div></div>`)
- +(f?'':sec(`<h2>{P} built-in supply is running low.</h2><p class="lead">{S} {were|was} born with a little iron saved up, and all that growing is using it up.</p><div class="bt3 plain">${[['At birth',.95],['2 months',.55],['4–6 months',.15]].map(([t,v])=>`<div><svg viewBox="0 0 34 54" class="batt" aria-hidden="true"><rect x="12" y="1" width="10" height="5" rx="2" fill="#e3bccb"/><rect x="3" y="6" width="28" height="46" rx="7" fill="#fff" stroke="#883b5e" stroke-width="1.8"/><rect x="7" y="${48-38*v}" width="20" height="${38*v}" rx="3.5" fill="#c98ba7"/></svg><b>${t}</b></div>`).join('')}</div>
-  ${rows([['scoop','Eventually, food takes over.','Once {s’s} eating enough iron-rich foods, ask {p} pediatrician when to stop.']])}`))
- +sec(`<h2>Now, to get it past {p} lips.</h2><p class="lead">Pick whichever {s} {take|takes} best.</p>${strip([[N+'vd-cheek.jpg','Inside {p} cheek, slowly'],[N+'vd-milk.jpg',f?'In a little formula':'In a little milk']],'two')}${tip((f?'In formula?':'In milk?')+' Use about 1 oz in its own bottle before {p} feed, so {s} {get|gets} the full dose.')}${f?'':rows([['sparkle','Iron can be a tougher sell.','Milk can block some of it, so try between feeds. If {s} {refuse|refuses}, a little milk is fine.']])}`)
- +yellow('Make it part of your day.','Pair the drops with something you already do.',tiles3([['sun','Vitamin D','With {p} first morning feed.'],f?['spot','Same spot','Where you feed {o}.']:['cal','Iron too?','Between feeds works best.'],['redo','Forgot one?','Next dose as usual.']]))
- +(f?'':mini('Darker poop? That’s the iron.','It looks alarming the first time. It can make things a little firmer, too.','diaper'))
+ +(f?'':sec(`<h2>{S} needs more iron now.</h2><p class="lead">The iron {s} was born with gets used up as {s} {grow|grows}.</p><div class="bt3 plain">${[['At birth',.95],['2 months',.55],['4–6 months',.15]].map(([t,v])=>`<div><svg viewBox="0 0 34 54" class="batt" aria-hidden="true"><rect x="12" y="1" width="10" height="5" rx="2" fill="#e3bccb"/><rect x="3" y="6" width="28" height="46" rx="7" fill="#fff" stroke="#883b5e" stroke-width="1.8"/><rect x="7" y="${48-38*v}" width="20" height="${38*v}" rx="3.5" fill="#c98ba7"/></svg><b>${t}</b></div>`).join('')}</div>
+  ${rows([['scoop','Eventually, food takes over.','Once {s} eats plenty of iron-rich food, ask when to stop.']])}`))
+ +sec(`<h2>Now, to get it past {p} lips.</h2><p class="lead">Pick whichever {s} {take|takes} best.</p>${strip([[N+'vd-cheek.jpg','Inside {p} cheek, slowly'],[N+'vd-milk.jpg',f?'In a little formula':'In a little milk']],'two')}${tip('If you mix it in, use about 1 oz of milk, so {s} {get|gets} the full dose.')}${f?'':rows([['sparkle','Give iron between feeds.','Milk can block some of it, but a little is fine if it helps.']])}`)
+ +yellow('Make it part of your day.','Pair the drops with something you already do.',tiles3([['sun','Vitamin D','With {p} first morning feed.'],f?['spot','Same spot','Where you feed {o}.']:['cal','Iron','Same time every day.'],['redo','Forgot one?','Next dose as usual.']]))
+ +(f?'':mini('Iron can make {p} poop darker.','That’s expected. It may be a little firmer, too.','diaper'))
  +`<p class="foot fl">${f?'':'Born early? Follow {p} care team’s iron plan. '}Keep all supplements out of reach.</p>`)};
 
 const hurtsP=()=>page(
- hero('PUMPING HURTS','Pumping shouldn’t pinch.','You don’t have to tough it out. It’s often the fit or the settings.',
+ hero('PUMPING HURTS','Pumping shouldn’t pinch.','It’s often the fit or the settings, and both can be fixed.',
   pair2(['A gentle pull','Rhythmic and comfy.'],['Pinching or rubbing','Worth fixing.']))
- +sec(`<h2>Start with the size.</h2><p class="lead">Too snug rubs, too roomy pulls. Nipples swell as you pump, so check the fit partway through.</p><div class="wide"><img src="${N}fl-sizes.png" alt=""></div>${lnk('Find your flange size','size')}`)
- +mini('Stronger isn’t better.','Turn the suction down until it’s only a gentle pull. Comfortable is the setting you want.','heart')
- +yellow('It’s the first minute that stings.','Before milk flows, the flange can drag. A dab of nipple-safe oil inside helps it glide.')
- +sec(`<h2>You don’t have to guess.</h2>${rows([['people','Get a second pair of eyes.','A lactation consultant can check your fit while you pump.']])}<p class="urgent2"><span>Pain that won’t ease, or a hot, painful breast with fever?</span><span>Get medical advice today.</span></p>`));
+ +sec(`<h2>Start with the size.</h2><p class="lead">Too small rubs, and too big pulls. Check while you pump.</p><div class="wide"><img src="${N}fl-sizes.png" alt=""></div>${lnk('Find your flange size','size')}`)
+ +mini('Stronger isn’t better.','Turn the suction down until it feels like a gentle pull.','heart')
+ +yellow('Help it glide.','Put a dab of nipple-safe oil inside the flange, so it doesn’t rub.')
+ +sec(`<h2>Still sore? Get some help.</h2>${rows([['people','See a lactation consultant.','They can check your fit while you pump.']])}<p class="urgent2"><span>Pain that won’t ease, or a hot, painful breast with fever?</span><span>Get medical advice today.</span></p>`));
 
 /* ================= Bottle know-how ================= */
 const ans=(l)=>`<div class="keep">${l.map(([k,w,a,s])=>`<div><span class="sq">${I[k]}</span><div><small>${w}</small><b>${a}</b><span>${s}</span></div></div>`).join('')}</div>`;
 const store=()=>page(
- hero('STORING BREAST MILK','Can I still use this milk?','You worked hard for those ounces. Let’s see how long they’ll keep.',
+ hero('STORING BREAST MILK','Can I still use this milk?','You worked hard for every ounce.',
   tabsOn(0,[['Fresh',ans([['counter','On the counter','Up to 4 hours','At 77°F or cooler.'],['fridge','In the fridge','Up to 4 days','At the back, not the door.'],['snow','In the freezer','6 months is best','Up to 12 is okay.']])],
    ['Thawed',ans([['fridge','In the fridge','Up to 1 day','From when it’s fully thawed.'],['counter','On the counter','1–2 hours','Once it’s at room temperature.'],['snow','Back in the freezer?','Don’t refreeze it','Even if it’s still cold.']])],
    ['Warmed',ans([['sun','Warmed up','2 hours','From when you warmed it.'],['bottle','Left from a feed','2 hours','From when {s} finished.']])]]),
   'Born early or in the NICU? Follow your care team’s storage plan.')
- +sec(`<h2>Trust the clock, not your nose.</h2>${side(F+'bm-swirl2.jpg','Old milk can smell fine, and fresh milk can look odd. That creamy layer is only fat rising to the top.')}${lnk('Getting milk ready for a feed','ready')}`)
- +sec(`<h2>Future you will want labels.</h2><p class="lead">Every bag looks the same by next week.</p>${fig2([[F+'bm-oldest.jpg','Date every one','Use the oldest first.'],[F+'pump-4.jpg','Freeze them small','2–4 oz each, so you never thaw too much.']])}`));
+ +sec(`<h2>Trust the clock, not your nose.</h2>${side(F+'bm-swirl2.jpg','Old milk can still smell fine. And a creamy layer on top is only fat.')}${lnk('Getting milk ready for a feed','ready')}`)
+ +sec(`<h2>Label it for future you.</h2><p class="lead">Every bag looks the same by next week.</p>${fig2([[F+'bm-oldest.jpg','Date every one','Use the oldest first.'],[F+'pump-4.jpg','Freeze a little','2–4 oz means less waste.']])}`));
 
 const storeF=()=>page(
- hero('STORING FORMULA','Can I still use this bottle?','Mixed formula doesn’t keep for long. Here’s how long you’ve got.',
+ hero('STORING FORMULA','Can I still use this bottle?','Mixed formula doesn’t keep for long.',
   tabsOn(0,[['Freshly mixed',ans([['counter','On the counter','2 hours','From when you mixed it.'],['fridge','In the fridge','24 hours','At the back, not the door.']])],
    ['Left from a feed',ans([['bottle','Once {s’s} had a sip','1 hour','From when {s} started. Then toss it.']])]]),
   'Born early or in the NICU? Follow your care team’s storage plan.')
- +sec(`<h2>One sip changes everything.</h2>${side(F+'pace-level.jpg','As {s} {drink|drinks}, germs from {p} mouth get into the milk and start to grow. Chilling it again won’t undo that.')}`)
- +sec(`<h2>It hurts to pour it out.</h2><p class="lead">A couple of habits save the most.</p>${rows([['sum','Start with a smaller bottle.','{S} can always have more, but leftovers can’t be saved.'],['fridge','Not feeding {o} yet?','Put it in the fridge as soon as it’s mixed.']])}${lnk('Mix a bottle safely','formuladeck')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'The tin has a clock, too.',p:'Most powder is good for a month once it’s open. Write the date on the lid.'}));
+ +sec(`<h2>One sip changes everything.</h2>${side(F+'pace-level.jpg','Germs from {p} mouth get into the milk. Chilling it won’t undo that.')}`)
+ +sec(`<h2>Pour less down the drain.</h2>${rows([['sum','Start with a smaller bottle.','You can always make {o} more.'],['fridge','Not feeding {o} yet?','Put it in the fridge as soon as it’s mixed.']])}${lnk('Mix a bottle safely','formuladeck')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'The tin has a clock, too.',p:'Most powder lasts a month once it’s open. Write the date on the lid.'}));
 
 // Making formula: the kind of formula switches the steps under it.
 const fsteps=(l)=>`<div class="prows">${l.map(([src,b,s],i)=>`<div><img src="${src}" alt=""><div><b>${num(i+1)}${b}</b><span>${s}</span></div></div>`).join('')}</div>`;
@@ -817,9 +816,9 @@ const wash=[F+'formula-1.jpg','Get set up.','Wash your hands, wipe the counter a
 const formula=()=>{const yg=days()<61, never=rows([['drop','Never stretch it with extra water.','Running low? {P} pediatrician can help you find resources.']]);
  const save=w=>sec(`<h2>Saving the rest?</h2>${rows([['fridge',`Cover the opened ${w}.`,'Pop it in the fridge and follow the label.']])}`);
  const PW=sec(`<h2>Water first. Scoops second.</h2>${fsteps([wash,yg?[F+'formula-2.jpg','Boil the water.','Let it sit for 5 minutes, tops. It should still be hot when you mix.']:[F+'formula-2.jpg','Use safe water.','Tap water is fine if it’s safe to drink. Not sure? Boil it for 1 minute, then let it cool.'],[F+'formula-water.jpg','Pour the water.','Check the label for how much, with the line at eye level.'],[F+'formula-scoop.jpg','Add level scoops.','Use the scoop that came with your formula.'],[F+'formula-4.jpg','Mix, cool and test.','Cool the closed bottle under cold water, then try a drop on your wrist.']])}`)
-  +(yg?card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Why the hot water?',p:'Powdered formula isn’t sterile. Hot water helps kill harmful bacteria, which matters most in these first 2 months.'}):card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Born early?',p:'Keep boiling the water first, even after 2 months. Let it sit for 5 minutes, then mix. The same goes if {s} has a weakened immune system.'}))
+  +(yg?card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Why the hot water?',p:'Powder isn’t sterile. Hot water helps kill germs, which matters most in the first 2 months.'}):card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Born early?',p:'Keep boiling the water, even after 2 months. Let it sit for 5 minutes, then mix. Do the same if {s} has a weakened immune system.'}))
   +sec(`<h2>This isn’t a recipe to eyeball.</h2><div class="cmp2"><figure><img src="${N}fm-level.png" alt=""><b class="ok">Level</b><small>Scraped flat across the top.</small></figure><figure><img src="${N}fm-heap.png" alt=""><b class="no">Heaped</b><small>Too much powder for the water.</small></figure></div>
-   ${tip('A little more in the bottle than you measured? That’s the powder. Don’t add or take away water.')}${never}`);
+   ${tip('The line rises once the powder goes in. Leave the water as it is.')}${never}`);
  const CO=sec(`<h2>Half and half.</h2><div class="sumrow"><div><b>2 oz</b><span>concentrate</span></div><i>+</i><div><b>2 oz</b><span>water</span></div><i>=</i><div class="on"><b>4 oz</b><span>formula</span></div></div>${tip('An example. The label has the exact amounts for yours.')}${fsteps([wash,[F+'conc-swirl.jpg','Shake, wipe, open.','Wiping the top keeps germs out of {p} milk.'],[F+'formula-conc.jpg','Measure both, every time.','Use safe water, and the amounts on the label.'],[F+'formula-4.jpg','Warm or cold? {P} call.','Skip the microwave, it makes hot spots. Test a drop on your wrist.']])}${never}`)+save('can');
  const RT=sec(`<h2>Open, pour, done.</h2><p class="lead">No mixing and no measuring. Never add water.</p>${fsteps([wash,[F+'rtf-shake.jpg','Shake, wipe, open.','Wiping the top keeps germs out of {p} milk.'],[F+'formula-rtf.jpg','Pour one feed’s worth.','Only what {s}’ll drink now, so nothing goes to waste.'],[F+'formula-4.jpg','Warm or cold? {P} call.','Skip the microwave, it makes hot spots. Test a drop on your wrist.']])}`)+save('container');
  return page(
@@ -829,52 +828,52 @@ const formula=()=>{const yg=days()<61, never=rows([['drop','Never stretch it wit
  +sec(`<h2>One last thing about that can.</h2>${rows([['note','Which formula should I buy?','For most babies, standard iron-fortified is a good start.','whichformula'],['clock','Can I still use this bottle?','The clock changes once {s} {have|has} had a sip.','bottlekeep']])}`))};
 
 const which=()=>page(
- hero('CHOOSING A FORMULA','So many cans. Which one?','For most babies, any standard, iron-fortified one is a good start. The real choice is the form.',
+ hero('CHOOSING A FORMULA','So many cans. Which one?','Most babies do well on any standard one with iron.',
   strip3([[F+'ft-powder.jpg','Powder','Costs the least.'],[F+'ft-concentrate.jpg','Concentrate','Mix with water.'],[F+'ft-ready.jpg','Ready-to-feed','Costs the most.']]))
- +mini('They’re more alike than the labels let on.','Every standard formula sold in the US has to meet the same nutrition rules. That’s why most babies can switch standard brands without trouble.','bottle')
- +sec(`<h2>When the form does matter.</h2>${rows([['shield2','Under 2 months or born early?','Liquid formula is sterile until you open it. Powder isn’t, so ask {p} pediatrician which to use.'],['drop','Not sure about your tap water?','Ask if it’s safe to mix with, and whether to boil it first.']])}${lnk('Mix it safely','formuladeck')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'It’s probably not the formula.',p:'Gas, fussing and spit-up happen on any of them. Check with {p} pediatrician before buying a special one.'})
+ +mini('They’re more alike than the labels let on.','Standard formulas in the US follow the same nutrition rules, so you can usually switch.','bottle')
+ +sec(`<h2>Two times to ask first.</h2>${rows([['shield2','Under 2 months or born early?','Ask {p} pediatrician about ready-to-feed. It’s sterile, and powder isn’t.'],['drop','Not sure about your tap water?','Ask if it’s safe, and whether to boil it.']])}${lnk('Mix it safely','formuladeck')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'It’s probably not the formula.',p:'Gas and spit-up happen on all of them. Ask before buying a special one.'})
  +help('Blood in {p} poop, a rash, vomiting after most feeds or slow weight gain?','Call {p} pediatrician.'));
 
 const clean=()=>page(
- hero('CLEANING','So tiny. So many dishes.','The good news? You don’t need to sanitize everything after every feed.',
+ hero('CLEANING','So tiny. So many dishes.','At least you don’t have to sanitize after every feed.',
   strip3([[F+'clean-wash.jpg','Wash','After every use.'],[F+'clean-sanitize.jpg','Sanitize','Once a day, for now.'],[F+'clean-dry.jpg','Air-dry','No dish towels.']]))
- +sec(`<h2>First, a proper wash.</h2>${side(F+'clean-apart.jpg','Take it all apart, even the teeny-tiny pieces. Then wash every part in warm, soapy water.')}`)
- +yellow('{P} dishes get their own little bathtub.','Keep a separate basin and brush for {p} things. The sink is germier than you’d think.')
- +sec(`<h2>And when do I sanitize?</h2><p class="lead">Once a day while {s’s} under 2 months, was born early or gets sick easily.</p>${rows([['basin','On the stove','Boil the clean parts for 5 minutes.'],['wave','In a steamer','Follow the instructions that came with it.']])}`)
- +sec(`<h2>Can the dishwasher do it?</h2>${side(N+'cl-dw.png','Yes, if the parts are dishwasher-safe. A hot cycle with heated dry washes and sanitizes.')}`));
+ +sec(`<h2>First, a proper wash.</h2>${side(F+'clean-apart.jpg','Take it apart, even the teeny-tiny pieces. Use warm, soapy water.')}`)
+ +yellow('{P} dishes get their own little bathtub.','Keep a basin and brush just for {p} things. Sinks are full of germs.')
+ +sec(`<h2>When do I sanitize?</h2><p class="lead">Once a day while {s’s} under 2 months, was born early or gets sick easily.</p>${rows([['basin','On the stove','Boil the clean parts for 5 minutes.'],['wave','In a steamer','Follow the instructions that came with it.']])}`)
+ +sec(`<h2>Can the dishwasher do it?</h2>${side(N+'cl-dw.png','Yes, if they’re dishwasher-safe. Hot water and a heated dry sanitize, too.')}`));
 
 const nipples=()=>page(
- hero('NIPPLES & BOTTLES','Which bottle? Which nipple?','You don’t need a fancy one. Just a flow {s} can keep up with.',
+ hero('NIPPLES & BOTTLES','It’s all about the flow.','You want a nipple {s} can comfortably keep up with.',
   tiles3([['clock','Too slow','Sucks hard, gets frustrated.'],['heart','Just right','Calm, steady sips.'],['fast','Too fast','Gulps, coughs or spills.']]),
-  'Watch how {s} {drink|drinks}. The age on the box is only a guess.')
- +sec(`<h2>One size up, or one size down.</h2><p class="lead">Drinking happily? Leave it alone, even if {s’s} older than the box says.</p>${rows([['up','Too slow? Go up a size.','More milk for less work.'],['pause','Too fast? Go down a size.','{S} gets time to breathe between sips.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'A level 1 isn’t always a level 1.',p:'Every brand numbers its own way, so watch {o} closely after any switch.'})
- +sec(`<h2>Still fussing? Notice when it starts.</h2>${tiles3([['mouth','Before milk','Try a new nipple shape or hold.'],['drop','Once it flows','Too fast or too slow.'],['refuse','Won’t take it','{S} may need practice.']])}${lnk('Help {o} get used to a bottle','bottlerefuse')}`)
- +mini('The best bottle is the one you can wash.',fm()?'Wide or narrow, either works. Pick one {s} {take|takes} well and you can get right inside to clean.':'Wide or narrow, either works. If {s} nurses too, start with a slow flow, so the bottle isn’t the easier option.','bottle')
+  'Go by how {s} {drink|drinks}, not the age on the box.')
+ +sec(`<h2>Change one size at a time.</h2><p class="lead">If {s’s} drinking happily, stick with the one you have.</p>${rows([['up','Too slow? Go up a size.','{S} won’t have to work so hard.'],['pause','Too fast? Go down a size.','{S}’ll have time to breathe between sips.']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Sizes vary by brand.',p:'One brand’s level 1 can be faster than another’s, so watch {o} after a switch.'})
+ +sec(`<h2>Still fussy? Notice when it starts.</h2>${tiles3([['mouth','Right away','Try another nipple shape.'],['drop','Mid-feed','Check the flow.'],['refuse','Won’t take it','{S} may need practice.']])}${lnk('Help {o} get used to a bottle','bottlerefuse')}`)
+ +mini('Pick a bottle that’s easy to wash.',fm()?'Wide or narrow both work, as long as you can reach inside.':'Wide or narrow both work. If {s} nurses too, start with a slow flow.','bottle')
  +help('Often coughing, choking or struggling to drink?','Call {p} pediatrician.'));
 
 const flbottle=()=>page(
- hero('HOW LONG A BOTTLE TAKES','Fast isn’t always finished.','It takes a little time for {p} tummy to notice it’s full.',
+ hero('HOW LONG A BOTTLE TAKES','Fast isn’t always finished.','{P} tummy needs time to notice it’s full.',
   trio(1,[['Under','10 min','',say('A little too fast.','{S} may cough, dribble or spit up more. Try a slower nipple.')],['About','15–20 min','',say('Right where {s} should be.','Slow enough to notice {s’s} full, quick enough not to tire {o} out.')],['Over','30 min','',say('A little too slow.','Long bottles can wear {o} out. Start by checking the nipple.')]]))
- +sec(`<h2>If {s} {drink|drinks} like it’s a race.</h2>${side(G+'real-offer.jpg','Every few sips, tip the bottle down. Milk stops, {s} breathes, and then you carry on.')}`)
- +mini('If it takes forever, turn it upside down.','Milk should drip about a drop a second. Much slower, and {s’s} working too hard for it.','drop',lnk('Find the right nipple flow','nipples'))
- +sec(`<h2>Flow looks fine?</h2>${rows([['tummy','It might be {p} tummy.','Gas or reflux can make {o} stop and squirm.','gas']])}`)
+ +sec(`<h2>Drinking like it’s a race?</h2>${side(G+'real-offer.jpg','Tip the bottle down every few sips, so {s} can catch {p} breath.')}`)
+ +mini('If it takes forever, check the flow.','Turn the bottle over. It should drip about a drop a second.','drop',lnk('Find the right nipple flow','nipples'))
+ +sec(`<h2>If the flow looks fine, it may be gas.</h2>${rows([['tummy','Help {p} tummy settle.','Gas or reflux can make {o} stop and squirm.','gas']])}`)
  +help('Often over 30 minutes, or tiring out before {s’s} full?','Call {p} pediatrician.'));
 
 const readyMilk=()=>page(
- hero('GETTING PUMPED MILK READY','From the fridge to {p} little tummy.','Good news: it can be pretty simple.',
-  strip3([[N+'rd-thaw.png','Thaw','If it’s frozen.'],[N+'rd-warm.png','Warm','If {s} {like|likes} it warm.'],[N+'rd-swirl.png','Swirl','Before you serve.']]))
- +mini('Tomorrow’s bottle starts tonight.','Move a bag to the fridge before bed and use it within a day. Forgot? Sit it, sealed, in lukewarm water.','moon')
- +sec(`<h2>Warm is a preference, not a rule.</h2><p class="lead">Plenty of babies drink it cold. If yours has opinions, a bowl of warm water does the job.</p><div class="wide"><img src="${F}bm-warm.jpg" alt="" style="object-position:50% 70%"></div>${tip('Skip the microwave. It leaves hot spots that can burn {p} mouth.')}`)
- +sec(`<h2>It separated. That’s fine.</h2>${side(F+'bm-swirl.jpg','The fat floats to the top as it sits. A gentle swirl mixes it back in.')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Smells a little like soap?',p:'Fats in the milk can change as it’s stored. It doesn’t necessarily mean it’s spoiled.'})
+ hero('GETTING PUMPED MILK READY','From the fridge to {p} little tummy.','It’s simpler than it sounds.',
+  strip3([[N+'rd-thaw.png','Thaw','If it’s frozen.'],[N+'rd-warm.png','Warm','If {s} {like|likes} it.'],[N+'rd-swirl.png','Swirl','To mix it.']]))
+ +mini('Tomorrow’s bottle starts tonight.','Thaw a bag in the fridge and use it within a day. In a rush? Use lukewarm water.','moon')
+ +sec(`<h2>{S} might like it cold.</h2><p class="lead">If {s} {want|wants} it warm, sit the bottle in a bowl of warm water.</p><div class="wide"><img src="${F}bm-warm.jpg" alt="" style="object-position:50% 70%"></div>${tip('Skip the microwave. Hot spots can burn {p} mouth.')}`)
+ +sec(`<h2>It’s normal for milk to separate.</h2>${side(F+'bm-swirl.jpg','Fat floats to the top. A gentle swirl mixes it back in.')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Smells a little like soap?',p:'Milk can change as it’s stored. It doesn’t always mean it’s spoiled.'})
  +sec(`<h2>Once it’s warm, the clock’s on.</h2>${rows([['clock','Use it within 2 hours.','Don’t put it back in the fridge or freezer.','store']])}`));
 
 const size=()=>page(
  hero('FLANGE SIZE','Let’s find your fit.','A few millimeters can make a surprisingly big difference.',
   `${vh('Measure across the base of each nipple, before pumping.')}<div class="mmr"><button type="button" data-mm="-1" aria-label="Smaller">–</button><div><small>My nipple</small><strong data-mmv>17 mm</strong></div><button type="button" data-mm="1" aria-label="Bigger">+</button><i>›</i><div class="on"><small>Try a flange of</small><strong data-mmf>19 mm</strong></div></div>`,
-  'A starting point. Each side can differ, and so can brands, so check your pump’s guide.')
+  'A starting point. Each side can differ, so check your pump’s guide.')
  +sec(`<h2>The real test? How it feels.</h2><p class="lead">Peek into the tunnel while you pump.</p>${tiles3([['pad','Too snug','Your nipple rubs the sides.'],['heart','Just right','It moves freely.'],['lump','Too roomy','Darker skin gets pulled in.']])}${tip('No pain, just a gentle pull, and milk flowing well? That’s your size.')}`)
  +sec(`<h2>Right size, but something’s off?</h2><p class="lead">Try one change at a time, and check it fits your pump.</p>${rows([['balm','Rubbing or sore?','Try a softer flange.'],['pad','Rim pressing in?','Try a wider one.'],['gap','Between sizes?','Try an insert.']])}`)
  +helpH('Still not comfy?','A lactation consultant can help you find your fit.'));
@@ -891,10 +890,10 @@ const latch=()=>page(
  +sec(`<h2>Still pinching or not latching?</h2><p class="lead">A lactation consultant can watch a feed and may suggest a nipple shield.</p>${lnk('When feeding hurts','hurts')}`));
 
 const holds=()=>page(
- hero('NURSING POSITIONS','Find the hold that fits.','There’s no right one. If {s’s} close and nothing hurts, it’s working.',
-  fig2([[F+'hold-cradle2.jpg','Cradle','{P} head rests in the bend of your arm.'],[F+'hold-crosscradle.jpg','Cross-cradle','Your other hand guides {p} head. Handy while learning.'],[F+'hold-laidback2.jpg','Laid-back','Lean back and let {o} lie tummy-down on you.'],[F+'hold-sidelying.jpg','Side-lying','Lie on your sides, facing each other.']]))
- +sec(`<h2>What they all have in common.</h2><p class="lead">Try drinking with your head turned sideways. That’s why {s} {need|needs} to face you.</p>${tiles3([['tummy','Tummy to you','No twisting.'],['gap','One line','Head and body.'],['up','Held up','Behind {p} shoulders.']])}${lnk('See what a good latch looks like','latchdeck')}`)
- +card({tint:'peach',eyebrow:'A little heads up',spot:'moon',h:'Lying down makes you both sleepy.',p:'Clear away pillows and blankets before you start, then move {o} to {p} own bed after.'}));
+ hero('NURSING POSITIONS','Find the hold that fits.','If {s’s} close and nothing hurts, it’s working.',
+  fig2([[F+'hold-cradle2.jpg','Cradle','{P} head rests in the bend of your arm.'],[F+'hold-crosscradle.jpg','Cross-cradle','Your other hand guides {p} head.'],[F+'hold-laidback2.jpg','Laid-back','Lean back and let {o} lie tummy-down on you.'],[F+'hold-sidelying.jpg','Side-lying','Lie on your sides, facing each other.']]))
+ +sec(`<h2>What they all have in common.</h2><p class="lead">It’s hard to swallow with your head turned, so {s} {need|needs} to face you.</p>${tiles3([['tummy','Facing you','Tummy to tummy.'],['gap','Straight','Head in line with {p} body.'],['up','Supported','Behind {p} shoulders.']])}${lnk('See what a good latch looks like','latchdeck')}`)
+ +card({tint:'peach',eyebrow:'A little heads up',spot:'moon',h:'It’s easy to doze off.',p:'Clear away pillows and blankets first. Move {o} to {p} own bed after.'}));
 
 const flnurse=()=>{const d=days(),on=d<42?0:d<112?1:2;return page(
  hero('HOW LONG FEEDS TAKE','Will this feed ever end?','Feeds get quicker as {s} {get|gets} better at nursing.',
@@ -906,79 +905,79 @@ const flnurse=()=>{const d=days(),on=d<42?0:d<112?1:2;return page(
 /* ================= Milk feeds ================= */
 const amount=()=>{const f=fm(),d=days(),b=d<=4?0:d<30?1:d<183?2:3;
  const big=f?['1–2 oz','2–3 oz','About 4 oz','6–8 oz'][b]:['1–2 oz','2–3 oz','3–5 oz','3–5 oz'][b];
- const ln=f?['Every 2–3 hours. Tiny tummy, tiny amounts.','Every 2–3 hours. That tummy is growing fast.','Every 3–4 hours or so.','About 4–5 times a day.'][b]:['Every 2–3 hours. Tiny tummy, tiny amounts.','Every 2–3 hours. That tummy is growing fast.','Most take about the same for months.','Most take about the same for months.'][b];
+ const ln=f?['Every 2–3 hours. Tiny tummy, tiny amounts.','Every 2–3 hours. That tummy is growing fast.','Every 3–4 hours or so.','About 4–5 times a day.'][b]:['Every 2–3 hours. Tiny tummy, tiny amounts.','Every 2–3 hours. That tummy is growing fast.','',''][b];
  return page(
- hero('HOW MUCH MILK','How much goes in the bottle?',f?'A little more each month, then it levels off.':'Here’s the surprise: after the first month, it barely changes.',
-  `<div class="amt"><strong>${big}</strong><span>a feed. ${ln}</span></div>${bars(f?[['First days','1–2',1.5],['First weeks','2–3',2.5],['1 month','4',4],['6 months','6–8',7]]:[['First days','1–2',1.5],['First weeks','2–3',2.5],['1 month','3–5',4],['6 months','3–5',4]],b)}`,
-  f?'Ounces a feed, as {s} {grow|grows}.':'Ounces a feed. Breast milk changes as {s} {grow|grows}, so the amount doesn’t have to.')
- +sec(`<h2>{S} knows better than the bottle does.</h2><p class="lead">The lines can’t tell you when {s’s} full. {S} can, even with milk left.</p>${strip([[G+'real-turn.jpg','Turns away'],[G+'full-relax2.jpg?v=2','Relaxes {p} hands','50% 40%']],'two')}`)
- +sec(`<h2>All gone, and {s’s} still looking at you.</h2>${rows(f?[['plus','Offer a little more.','Most babies add about an ounce a month.'],['sum','Then check the daily total.','After the first month, most take 24–32 oz a day. More is rarely needed.']]:[['plus','Offer another small bottle.','Breastfed babies often drink a little less at a time, more often.'],['sum','Then check the daily total.','From 1 to 6 months, most take 19–30 oz a day. About 25 is average.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'diaper',h:'Below average can be plenty.',p:'Lots of wet diapers and steady gains at checkups mean {s’s} getting enough.'})
+ hero('HOW MUCH MILK','How much goes in the bottle?',f?'A little more each month, then it levels off.':'After the first month, it barely changes.',
+  `<div class="amt"><strong>${big}</strong><span>a feed${ln?'. '+ln:'.'}</span></div>${bars(f?[['First days','1–2',1.5],['First weeks','2–3',2.5],['1 month','4',4],['6 months','6–8',7]]:[['First days','1–2',1.5],['First weeks','2–3',2.5],['1 month','3–5',4],['6 months','3–5',4]],b)}`,
+  f?'Ounces a feed, as {s} {grow|grows}.':'Ounces a feed, as {s} {grow|grows}.')
+ +sec(`<h2>{S}’ll show you when {s’s} full.</h2><p class="lead">Watch {o}, not the lines on the bottle.</p>${strip([[G+'real-turn.jpg','Turns away'],[G+'full-relax2.jpg?v=2','Relaxes {p} hands','50% 40%']],'two')}`)
+ +sec(`<h2>All gone, and {s’s} still looking at you.</h2>${rows(f?[['plus','Offer a little more.','Most babies add about an ounce a month.'],['sum','Then check the daily total.','After the first month, most take 24–32 oz.']]:[['plus','Offer another small bottle.','Small, frequent feeds are normal.'],['sum','Then check the daily total.','Most take 19–30 oz from 1 to 6 months.']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'diaper',h:'Less can be plenty.',p:'Wet diapers and steady growth tell you {s’s} getting enough.'})
  +help('Fewer wet diapers, or refusing most feeds?','Call {p} pediatrician.'))};
 
 const mfday=()=>page(
- hero('A DAY OF FEEDS','A day with a little shape.','Feeds are spreading out, and you can almost see a pattern.',
-  day24([['',[1,3.6,5.6,8.4,10.8,13,15.6,21]]],{top:8,long:[15.6,21],longT:'A longer stretch'}),'An example, not a schedule. Some days will look nothing like this.')
- +sec(`<h2>Wake, feed, play. Then do it all again.</h2><p class="lead">That little loop is what fills the gaps. One morning might go:</p>${chain([['sun','Wake','7:00'],['drop','Feed','7:05'],['play','Play','7:30'],['moon','Sleep','8:15']])}${tip('At night, skip the play. Feed {o}, then straight back to bed.')}`)
- +sec(`<h2>Why milk comes before playtime.</h2>${side(F+'gas-tummy.jpg','{S} drinks best when {s’s} wide awake, and {s} plays best with a full tummy.')}<p class="lead2">There’s a bonus, too. {S} gets to practice falling asleep without a feed.</p>`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'{S} fell asleep drinking. Again.',p:'That’s okay. And if {s’s} hungry before a nap, feed {o}. It’s a rhythm, not a rule.'}));
+ hero('A DAY OF FEEDS','You can almost see a pattern.','{P} feeds are starting to spread out.',
+  day24([['',[1,3.6,5.6,8.4,10.8,13,15.6,21]]],{top:8,long:[15.6,21],longT:'A longer stretch'}),'An example, not a schedule.')
+ +sec(`<h2>Wake, feed, play. Then do it all again.</h2><p class="lead">One morning might look like this:</p>${chain([['sun','Wake','7:00'],['drop','Feed','7:05'],['play','Play','7:30'],['moon','Sleep','8:15']])}${tip('At night, skip the play and go straight back to bed.')}`)
+ +sec(`<h2>Why milk comes before playtime.</h2>${side(F+'gas-tummy.jpg','{S} drinks best wide awake, and plays best with a full tummy.')}<p class="lead2">It also helps {o} practice falling asleep without a feed.</p>`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'{S} fell asleep drinking. Again.',p:'That’s okay. If {s’s} hungry before a nap, feed {o}.'}));
 
 const nlane=(t,n,xs,long)=>`<div class="nl"><p><b>${t}</b><span>${n}</span></p><svg viewBox="0 0 300 24" aria-hidden="true"><rect x="0" y="2" width="300" height="20" rx="10" fill="#ece6f5"/>${long?`<rect x="${long[0]}" y="4" width="${long[1]-long[0]}" height="16" rx="8" fill="#f8e6bd"/><text x="${(long[0]+long[1])/2}" y="16.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="650" fill="#6b4a1f">${long[2]}</text>`:''}${xs.map(x=>`<circle cx="${x}" cy="12" r="5" fill="#883b5e"/>`).join('')}</svg></div>`;
 const ends=(a,b)=>`<p class="ends"><span>${a}</span><span>${b}</span></p>`;
 const nights=()=>page(
  hero('FEEDING AT NIGHT','Still on the night shift?',nurse()?'Some babies sleep longer now. Others are still regulars at the midnight milk bar.':'Some babies sleep longer now. Others still want a midnight snack.',
   `${nlane('One night','3 feeds',[36,150,262])}${nlane('Another night','2 feeds',[36,268],[52,252,'Longer stretch'])}${ends('Bedtime','Morning')}`,
-  'Longer stretches come and go. Night feeds are still normal.')
- +sec(`<h2>{S’s} asleep. You’re staring at the monitor.</h2><p class="lead">Do you wake {o}? It depends on how {s’s} growing.</p>${rows([['moon','Growing well?','With {p} pediatrician’s okay, let {o} sleep until {s} wakes hungry.'],['scale2','Gaining slowly or born early?','Ask how long {s} can go between night feeds.']])}`)
- +yellow('Be the most boring person {s} {know|knows}.','Low lights, a soft voice, a diaper only if {s} {need|needs} it. Nights stay for sleeping, and the fun stuff waits for morning.')
- +sec(`<h2>And if {s} nods off mid-feed?</h2>${side('assets/sleep/down.jpg','No need to wake {o} to finish. Lay {o} on {p} back in {p} own bed, then get back to yours.')}${lnk('See how {p} sleep is changing','sleep')}`)
+  'Both are normal.')
+ +sec(`<h2>Should you wake {o} to eat?</h2>${rows([['moon','Growing well?','With {p} pediatrician’s okay, let {o} sleep.'],['scale2','Gaining slowly or born early?','Ask how long {s} can go between night feeds.']])}`)
+ +yellow('Be the most boring person {s} {know|knows}.','Low lights and a soft voice help {o} learn that night is for sleeping.')
+ +sec(`<h2>If {s} nods off mid-feed, let {o}.</h2>${side('assets/sleep/down.jpg','No need to wake {o} to finish. Lay {o} on {p} back in {p} own bed.')}${lnk('See how {p} sleep is changing','sleep')}`)
  +help('Very sleepy and feeding poorly? Get urgent medical care.','Can’t wake {o}? Call 911.'));
 
 const nightsP=()=>page(
- hero('FEEDING AT NIGHT','{S’s} asleep. So why aren’t you?','{S’s} stretching out {p} nights, but your supply may not be ready to.',
+ hero('FEEDING AT NIGHT','{S’s} asleep. So why aren’t you?','{S’s} sleeping longer, but your supply may still need a night pump.',
   `${nlane('Maya','Asleep',[150],[8,136,'5 hours']).replace('</svg>','<rect x="164" y="4" width="128" height="16" rx="8" fill="#f8e6bd"/></svg>')}${nlane('You','2 pumps',[80,226])}${ends('8 pm','6 am')}`,
   'An example, not a schedule.')
- +sec(`<h2>You will get that sleep back.</h2><p class="lead">Usually around 3–4 months, once your daily total holds steady. Then drop the night pump slowly.</p>${steps([['Stretch it little by little.','Move or shorten that pump every few days.'],['Too full? Pump for comfort.','Only enough to take the edge off.'],['Supply dipping? Add one back.','You can always try again later.']])}`)
- +yellow('Until then, pump right before bed.','You’ll get more out of {p} first long stretch. Spare parts and a cooler by the bed save you a trip.')
- +mini('Let {o} keep sleeping.','If {s’s} growing well and {p} pediatrician agrees, {s} can sleep until {s} wakes hungry. Gaining slowly or born early? Ask how long {s} can go.','moon')
+ +sec(`<h2>You will get that sleep back.</h2><p class="lead">Once your supply is steady, often by 3–4 months, you can drop the night pump.</p>${steps([['Go slowly.','Move or shorten that pump every few days.'],['Too full? Pump a little.','Stop once you feel better.'],['Making less? Add it back.','You can try again later.']])}`)
+ +yellow('Until then, pump right before bed.','You’ll get a longer stretch of sleep. Keep spare parts and a cooler nearby.')
+ +mini('Let {o} keep sleeping.','If {s’s} growing well, ask {p} pediatrician if {s} can sleep until {s’s} hungry.','moon')
  +help('Very sleepy and feeding poorly? Get urgent medical care.','Can’t wake {o}? Call 911.'));
 
 const pullMf=()=>page(
- hero('PULLING AWAY','Hungry, but pulling away?','It doesn’t mean {s’s} done with your milk. Something’s usually getting in the way.',photo(nurse()?F+'distracted.jpg':F+'distracted-bottle.jpg','50% 25%'))
- +sec(`<h2>Rewind a few seconds.</h2><p class="lead">What happened right before {s} pulled off?</p>${rows([['eye','{S} heard something.','Everything’s interesting now. Feed {o} somewhere quiet and dim.'],['drop','{S} gulped or coughed.',nurse()?'Milk may be coming too fast. Lean back, and let {o} take breaks.':'Milk may be coming too fast. Lower the bottle and let {o} take breaks.'],['nose','{S} couldn’t breathe through {p} nose.','Try saline drops and gentle suction before {p} feed.']])}`)
- +sec(`<h2>Then wait for the second face.</h2><p class="lead">Upset babies can’t settle in to drink. Cuddle first, and never force it.</p><div class="cmp2"><figure><img src="${F}pa-upset.jpg" alt=""><b class="no">Not yet</b><small>Turning, tense or crying.</small></figure><figure><img src="${F}pa-calm.jpg" alt=""><b class="ok">Now try</b><small>Calm and loose.</small></figure></div>${lnk('Read {p} little signals','ryb')}`)
+ hero('PULLING AWAY','Hungry, but pulling away?','{S} still wants {p} milk. Something’s getting in the way.',photo(nurse()?F+'distracted.jpg':F+'distracted-bottle.jpg','50% 25%'))
+ +sec(`<h2>Rewind a few seconds.</h2><p class="lead">What happened right before {s} pulled off?</p>${rows([['eye','{S} heard something.','Try feeding {o} somewhere quiet and dim.'],['drop','{S} gulped or coughed.',nurse()?'Milk may be too fast. Lean back and give {o} breaks.':'Milk may be too fast. Lower the bottle and give {o} breaks.'],['nose','{P} nose sounded stuffy.','Try saline drops and gentle suction first.']])}`)
+ +sec(`<h2>Calm {o} first, then try again.</h2><p class="lead">It’s hard to drink while {s’s} upset, so never force it.</p><div class="cmp2"><figure><img src="${F}pa-upset.jpg" alt=""><b class="no">Not yet</b><small>Turning, tense or crying.</small></figure><figure><img src="${F}pa-calm.jpg" alt=""><b class="ok">Now try</b><small>Calm and loose.</small></figure></div>${lnk('Read {p} little signals','ryb')}`)
  +help('Suddenly feeding poorly, or fewer wet diapers?','Get medical care now.'));
 
 const ryb=()=>{const n=nurse(),im=k=>`<div class="wide tight"><img src="${N}ryb-${k}${n?'-n.jpg':'.png'}" alt=""></div>`;return page(
  hero('READ YOUR BABY','Apparently, everything is now fascinating.','The door, the dog, your voice. What have you noticed?',
-  tabsOn(days()>=91?0:1,[['Looks away',im('away')+say('Wait, what was that noise?','{S} might be distracted, not done. Try a quiet spot, then offer again.')],['Speeds up',im('fast')+say('{S’s} getting good at this.','Shorter feeds are normal now. Diapers and growth tell you more than the clock.')],['Slows down',im('slow')+say('Taking a little breather?','Give {o} a moment. If {s} still seems hungry, offer more.')]]))
- +sec(`<h2>Distracted looks a lot like done.</h2><p class="lead">When {s’s} really finished, it’s {p} whole body, not only {p} eyes.</p>${tiles3([['refuse','Turns away','And stays there.'],['hand','Hands relax','No more fists.'],['mouth','Mouth closes','Even if you offer.']])}${tip(n?'Then let {o} be done. {S} {don’t|doesn’t} have to take the other side.':'Then let {o} be done. No need to finish the bottle.')}`)
- +yellow('Save the chat for after the feed.','A quiet, dim spot gives {o} less to look at. Your voice is the most interesting thing in the room.')
+  tabsOn(days()>=91?0:1,[['Looks away',im('away')+say('Wait, what was that noise?','{S} might be distracted, not done. Try a quiet spot, then offer again.')],['Speeds up',im('fast')+say('{S’s} getting good at this.','Shorter feeds are normal if {s’s} growing and has plenty of wet diapers.')],['Slows down',im('slow')+say('Taking a little breather?','Give {o} a moment. If {s} still seems hungry, offer more.')]]))
+ +sec(`<h2>Distracted looks a lot like done.</h2><p class="lead">When {s’s} full, it shows in {p} whole body.</p>${tiles3([['refuse','Turns away','And stays there.'],['hand','Hands relax','No more fists.'],['mouth','Mouth closes','Even if you offer.']])}${tip(n?'Then {s’s} done, even if it’s only one side.':'Then {s’s} done, even with milk left.')}`)
+ +yellow('Save the chat for after the feed.','Your voice is the most interesting thing in the room.')
  +sec(`<h2>Fussing is a different story.</h2>${rows([['refuse','{S} keeps pulling away.','The clue is what happens right before.','pullaway']])}<p class="urgent2"><span>Most feeds a struggle, or feeding much less?</span><span>Call {p} pediatrician.</span></p>`))};
 
 const firstBottle=()=>page(
- hero('HIS FIRST BOTTLE','Someone else’s turn.','Around 3–4 weeks is a good time to start, once nursing feels settled. Past that? Today’s fine, too.',photo(F+'nobottle-other.jpg','50% 30%'))
- +sec(`<h2>Set them up for a win.</h2><p class="lead">Too hungry, and {s}’ll have no patience for something new.</p>${strip3([[G+'cue-hands.jpg?v=2','A little hungry','Not crying yet.'],[N+'br-open.jpg','Wide open','Let {o} take it.'],[G+'bottle-tilt2.jpg?v=2','Nearly flat','So milk is slow.']])}${lnk('A bottle feed, start to finish','bottledeck')}`)
- +yellow('Now, go hide.','{S} knows when you’re close, and {s}’d rather have you. Step out of sight while they try.')
- +mini('Three sucks and a funny face?','That counts. Lots of babies need a few tries, so stop while {s’s} happy and offer again another day.','face',lnk('If {s} won’t take it','bottlerefuse'))
- +sec(`<h2>Your body won’t know you got the day off.</h2>${rows([['pump','Pump around {p} bottle time.','It keeps your supply in step with {o}.','pumpdeck']])}`));
+ hero('HIS FIRST BOTTLE','Someone else’s turn.','Start around 3–4 weeks, once nursing is going well. Later is fine, too.',photo(F+'nobottle-other.jpg','50% 30%'))
+ +sec(`<h2>Start before {s’s} too hungry.</h2><p class="lead">{S}’ll have more patience for something new.</p>${strip3([[G+'cue-hands.jpg?v=2','A little hungry','Not crying yet.'],[N+'br-open.jpg','Wide open','Let {o} take it.'],[G+'bottle-tilt2.jpg?v=2','Nearly flat','Slows the milk.']])}${lnk('A bottle feed, start to finish','bottledeck')}`)
+ +yellow('Now, go hide.','If {s} {know|knows} you’re close, {s} may hold out for you.')
+ +mini('Three sucks and a funny face?','That counts. It can take a few tries, so stop while {s’s} happy.','face',lnk('If {s} won’t take it','bottlerefuse'))
+ +sec(`<h2>Your body still expects a feed.</h2>${rows([['pump','Pump around {p} bottle time.','It helps keep up your supply.','pumpdeck']])}`));
 
 const hrs=l=>tabsOn(1,l);
 const packM=()=>page(
- hero('TIME APART','No big stash needed.','How long are you heading out for?',
+ hero('TIME APART','No big stash needed.','How long will you be out?',
   hrs([2,4,6,8].map(h=>[`${h} hrs`,`<div class="amt row"><div><strong>${h}–${h*1.5} oz</strong><span>of breast milk to leave {o}.</span></div><div class="bts">${btl(.45).repeat(h/2)}</div></div>`])),
-  'About 1–1½ oz for each hour apart, plus a little extra just in case.')
- +sec(`<h2>Milk travels better than you’d think.</h2><p class="lead">Up to 24 hours in a cooler, as long as the ice packs are frozen.</p><div class="wide"><img src="${N}pk-cooler.png" alt="">${pin('Small portions',61,48,'r')}${pin('Name + date',47,64,'b')}${pin('Ice packs',32,45,'l')}</div>${lnk('How long milk keeps','store')}`)
- +card({tint:'peach',eyebrow:'A little heads up',spot:'bra',h:'Your body’s still on {p} schedule.',p:'Bring your pump and use it around {p} usual feeds. Back at work? You have a right to breaks and a private space that isn’t a bathroom.'})
+  'About 1–1½ oz for each hour, plus a little extra.')
+ +sec(`<h2>Milk travels better than you’d think.</h2><p class="lead">It keeps for 24 hours in a cooler with frozen ice packs.</p><div class="wide"><img src="${N}pk-cooler.png" alt="">${pin('Small portions',61,48,'r')}${pin('Name + date',47,64,'b')}${pin('Ice packs',32,45,'l')}</div>${lnk('How long milk keeps','store')}`)
+ +card({tint:'peach',eyebrow:'A little heads up',spot:'bra',h:'Pack your pump, too.',p:'Pump around {p} usual feeds. Most jobs have to give you time and a private space.'})
  +sec(`<h2>Save yourself twelve texts.</h2>${rows([['note','Leave a cheat sheet.','How much, how often and how {s} {like|likes} it.','cheat']])}`));
 
 const packF=()=>page(
- hero('TIME APART','Formula to go.','Let’s work out how many bottles to bring.',
+ hero('TIME APART','Formula to go.','How many bottles should you bring?',
   `<div data-pkf><p class="qlab">I’ll be out for</p><div class="ddays">${[2,4,6,8].map(h=>`<a role="button" tabindex="0" data-out="${h}" class="${h===4?'on':''}">${h} hrs</a>`).join('')}</div><p class="qlab">and {s} usually drinks every</p><div class="ddays">${[2,3,4].map(h=>`<a role="button" tabindex="0" data-ev="${h}" class="${h===3?'on':''}">${h} hrs</a>`).join('')}</div><div class="amt row"><div><strong data-nb>3 bottles</strong><span data-nbs>2 for the outing + 1 spare</span></div><div class="bts" data-bts>${btl(.7).repeat(2)}<i>+</i>${btl(.7)}</div></div></div>`,
-  '{P} usual amount in each. The spare is for a hungry day or a spill.')
- +sec(`<h2>Mix it there, or mix it now?</h2><p class="lead">Powder and water don’t need a cooler until they meet.</p>${strip3([[F+'ft-powder.jpg','Mix it there','No cooler needed.'],[F+'g-cooler.jpg','Mix it now','Keep it cold.'],[F+'ft-ready.jpg','Ready-to-feed','Open and pour.']])}
-  ${rows([['scoop','Mixing it there?','Measure the powder and safe water at home. Pack them separately.'],['snow','Mixing it now?','Chill it right away, then pack with frozen ice packs. Use within 24 hours.']])}${lnk('Making formula safely','formuladeck')}`)
- +callout('clock','The clock starts at {p} first sip.','Use that bottle within an hour, then toss what’s left.')
+  'The spare is for a hungry day or a spill.')
+ +sec(`<h2>Mix it there, or mix it now?</h2><p class="lead">Until you mix it, there’s nothing to keep cold.</p>${strip3([[F+'ft-powder.jpg','Mix it there','Pack water and powder.'],[F+'g-cooler.jpg','Mix it now','Pack ice packs.'],[F+'ft-ready.jpg','Ready-to-feed','Open and pour.']])}
+  ${tip('Mixed it already? Keep it cold, and use it within 24 hours.')}${lnk('Making formula safely','formuladeck')}`)
+ +callout('clock','The clock starts at {p} first sip.','Toss what’s left after an hour.')
  +sec(`<h2>Save yourself twelve texts.</h2>${rows([['note','Leave a cheat sheet.','How much, how often and how {s} {like|likes} it.','cheat']])}`));
 
 // Caregiver cheat sheet: the parent sets it, then shares it as text. Same saved choices as before.
@@ -997,20 +996,20 @@ const cheat=()=>{const f=fm();let sv={};try{sv=JSON.parse(localStorage.getItem(C
 const wk=(l)=>`<div class="wgrid"><span></span><small>Morning</small><small>Midday</small><small>Afternoon</small><small>Bedtime</small>${l.map(([t,...c])=>`<b>${t}</b>${c.map(x=>`<i class="${x}">${x==='b'?I.bottle:x==='h'?'<u></u>':''}</i>`).join('')}`).join('')}</div><p class="key"><span><i style="background:#f3d3e0"></i>Nursing</span><span><i style="background:#883b5e"></i>Bottle</span></p>`;
 const wean=()=>page(
  hero('WEANING FROM NURSING','Ready to stop nursing?','Take it one feed at a time. You’ll both adjust.',
-  tabsOn(0,[['Replace a feed',`${wk([['Week 1','n','n','n','n'],['Week 2','n','b','n','n'],['Week 3','n','b','b','n']])}${say('Swap one feed for a bottle.','Start with the daytime feeds, about a week apart. Wake-up and bedtime usually go last.')}`],
-   ['Shorten a feed',`${wk([['Week 1','n','n','n','n'],['Week 2','n','h','n','n'],['Week 3','n','b','n','n']])}${say('Ease in with a shorter feed.','Nurse less, then top up with a bottle. Gradually let the bottle take over.')}`]]))
- +sec(`<h2>{P} milk, from somewhere new.</h2>${fig2([[F+'milk-bottle.jpg','Under 1','Formula or your stored breast milk.'],[N+'cup-open.jpg','After 1','Whole milk, in a cup.']])}${tip('{S} may take it more easily from someone who isn’t you.')}`)
- +sec(`<h2>Your body is a few days behind.</h2>${side(N+'cold-pack.jpg','It’s still making milk for a feed that isn’t coming. Express only enough to feel better, then try a cold pack.')}<p class="lead2">Emptying all the way tells it to make more.</p>`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'The cuddles can stay.',p:'When to stop is up to you. {S}’ll still be well fed, and still want to snuggle at bedtime.'})
+  tabsOn(0,[['Replace a feed',`${wk([['Week 1','n','n','n','n'],['Week 2','n','b','n','n'],['Week 3','n','b','b','n']])}${say('Swap one feed for a bottle.','Start in the daytime, and swap one more about every week.')}`],
+   ['Shorten a feed',`${wk([['Week 1','n','n','n','n'],['Week 2','n','h','n','n'],['Week 3','n','b','n','n']])}${say('Ease in with a shorter feed.','Nurse for less time, then top up with a bottle.')}`]]))
+ +sec(`<h2>What {s}’ll drink instead.</h2>${fig2([[F+'milk-bottle.jpg','Under 1','Formula or stored breast milk.'],[N+'cup-open.jpg','After 1','Whole milk, in a cup.']])}${tip('{S} may take it better from someone else.')}`)
+ +sec(`<h2>Your body needs time to catch up.</h2>${side(N+'cold-pack.jpg','If you feel full, express just enough to feel better. Then try a cold pack.')}<p class="lead2">Emptying all the way tells your body to make more.</p>`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'The cuddles can stay.',p:'Stop whenever it feels right to you. {S}’ll still want to snuggle.'})
  +help('Fever, a painful red breast, or mood changes?','Call your doctor.'));
 
 const wchain=(l)=>chain([['',l[0],'Now'],['',l[1],'In 3–4 days'],['',l[2],'Then']]);
 const weanP=()=>page(
- hero('WEANING FROM THE PUMP','Ready to stop pumping?','Go slowly, and your body gets the message without the ouch.',
-  tabsOn(0,[['Fewer pumps',`${wchain(['5 pumps','4 pumps','3 pumps'])}${say('Want more time back?','Drop your smallest pump first, then one every 3–4 days. Too full? Halve it first.')}`],['Shorter',`${wchain(['20 min','15 min','10 min'])}${say('Prefer to keep your routine?','Trim a few minutes every 3–4 days. Once a pump is down to about 5 minutes, drop it.')}`],['Longer gaps',`${wchain(['3 hrs','4 hrs','5 hrs'])}${say('Want a more flexible day?','Stretch the time between pumps every 3–4 days.')}`]]))
- +sec(`<h2>Relief, not empty.</h2>${side(N+'cold-pack.jpg','Too full? Pump only until you feel better. A cold pack can ease the swelling.')}<p class="lead2">Emptying all the way tells your body to make more.</p>`)
- +mini('{S} won’t run out of milk.','Under 1, use your stored breast milk or formula. After 1, {s} can have whole milk in a cup.','bottle')
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'It’s weeks, not days.',p:'Go by how you feel, not the calendar. You can pause at any step.'})
+ hero('WEANING FROM THE PUMP','Ready to stop pumping?','Go slowly, so it’s more comfortable.',
+  tabsOn(0,[['Fewer pumps',`${wchain(['5 pumps','4 pumps','3 pumps'])}${say('Want more time back?','Drop your smallest pump first, then another every 3–4 days.')}`],['Shorter',`${wchain(['20 min','15 min','10 min'])}${say('Prefer to keep your routine?','Trim a few minutes every 3–4 days. At about 5 minutes, drop it.')}`],['Longer gaps',`${wchain(['3 hrs','4 hrs','5 hrs'])}${say('Want a more flexible day?','Stretch the time between pumps every 3–4 days.')}`]]))
+ +sec(`<h2>Feeling too full? Pump a little.</h2>${side(N+'cold-pack.jpg','Stop once you feel better. A cold pack can ease the swelling.')}<p class="lead2">Emptying all the way tells your body to make more.</p>`)
+ +mini('{S} won’t run out of milk.','Under 1, use stored milk or formula. After 1, {s} can have whole milk.','bottle')
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'This can take a few weeks.',p:'Go by how you feel, not the calendar. You can pause at any step.'})
  +help('Fever, a painful red breast, or mood changes?','Call your doctor.'));
 
 I.shield2=`<svg ${S}><path d="M12 3.5 19 6v5c0 4.6-3 7.8-7 9.5-4-1.7-7-4.9-7-9.5V6Z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg>`;
@@ -1045,36 +1044,36 @@ const mini=window.FDX_SUBS4._k.mini;
 const ready=()=>page(
  hero('READINESS SIGNS','How do I know {s’s} ready?','Look for all three together, around 6 months.',
   tabsOn(0,[['Steady head',wide(F+'sign-head.jpg?v=4','50% 25%')+say('Nice and steady.','{S} {hold|holds} {p} head up on {p} own and {turn|turns} it without wobbling.')],['Sits upright',wide(F+'sign-sits.jpg?v=4','50% 30%')+say('Sitting tall.','{S} {sit|sits} up with a little support, without slumping to the side.')],['Reaches out',wide(F+'sign-interest.jpg?v=4','50% 25%')+say('Hands on everything.','{S} {reach|reaches} for food and toys and {bring|brings} them to {p} mouth.')]]))
- +mini('{S} watches every bite you take.','Staring at your dinner is a great start. On its own, though, it isn’t a sign {s’s} ready.','face')
- +sec(`<h2>You’ll see the last sign on the spoon.</h2>${side(N+'rs-swallow.jpg','Once {s} shows all three, offer a tiny taste. If {s} {swallow|swallows} it, {s’s} ready.')}<p class="lead2">Pushed it all back out? That’s a reflex that fades with time. Try again in a week or two.</p>${lnk('Spoon or fingers? See both ways','rfsways')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'There’s no prize for going first.',p:'Solids wait until at least 4 months, and most babies are ready around 6. Born early? Count from {p} due date and ask {p} pediatrician.'}));
+ +mini('{S} watches every bite you take.','It’s a great start, but staring alone doesn’t mean {s’s} ready.','face')
+ +sec(`<h2>Now, one last sign on the spoon.</h2>${side(N+'rs-swallow.jpg','Once {s} shows all three, offer a tiny taste. Swallowing it is the last sign.')}<p class="lead2">If {s} pushes it back out, try again in a week or two.</p>${lnk('Spoon or fingers? See both ways','rfsways')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'There’s no rush.',p:'Most babies are ready around 6 months, and never before 4. Born early? Ask {p} pediatrician.'}));
 
 const milkSolids=()=>page(
- hero('MILK & SOLIDS','Milk isn’t going anywhere yet.','Food starts as a tiny side dish, then slowly takes up more of the day.',
+ hero('MILK & SOLIDS','Milk isn’t going anywhere yet.','For now, food is only a tiny side dish.',
   `${vh('How {p} menu will grow.')}${strip3([[N+'menu-6.jpg','6 months','A few tastes.'],[N+'menu-9.jpg','9 months','Small meals.'],[N+'menu-12.jpg','12 months','Family meals.']])}`,
-  '{P} milk stays alongside all year.')
- +sec(`<h2>Catch {o} between hungry and full.</h2>${side(F+'ready-hero.jpg','A very hungry baby wants milk, not a spoon. Offer some first, then a teaspoon or two of food while {s’s} happy.')}`)
- +sec(`<h2>Make those tiny bites count.</h2><p class="lead">{S} was born with iron saved up, and it starts running low after 4 months. So give iron-rich foods an early turn.</p>${strip([[F+'iron-meat.jpg','Meat'],[F+'iron-beans.jpg','Beans'],[F+'iron-oats.jpg','Baby cereal']],'three')}${tip('Look for “iron-fortified” on the cereal box.')}${lnk('Find something to try','foodlist')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'Water gets a seat at the table.',p:'From 6 months, offer sips with meals. Up to 8 oz a day is plenty, so it doesn’t crowd out {p} milk.',flinks:[['Which cup do I buy?','rfscups']]}));
+  '{S} keeps having milk all year.')
+ +sec(`<h2>Catch {o} between hungry and full.</h2>${side(F+'ready-hero.jpg','Offer some milk first, then a teaspoon or two of food while {s’s} happy.')}`)
+ +sec(`<h2>Make those tiny bites count.</h2><p class="lead">The iron {s} was born with is running low, so offer iron-rich foods early.</p>${strip([[F+'iron-meat.jpg','Meat'],[F+'iron-beans.jpg','Beans'],[F+'iron-oats.jpg','Baby cereal']],'three')}${tip('Look for “iron-fortified” on the cereal box.')}${lnk('Find something to try','foodlist')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'{S} can have a little water, too.',p:'From 6 months, offer sips with meals. Keep it to 8 oz a day, so {s} has room for milk.',flinks:[['Which cup do I buy?','rfscups']]}));
 
 const AL=[['peanut','Peanut','Peanut butter, not peanuts.','Whole nuts are a choking risk, so babies try it as smooth peanut butter.','srvnutbutter'],['egg','Egg','The whole egg counts.','Egg allergy is common in babies, and most outgrow it.','srvegg'],['dairy','Dairy','Yogurt can come before milk.','Cow’s milk as a drink waits until {p} first birthday.','srvyogurt'],['wheat','Wheat','It’s not just bread.','Wheat cereal and soft pasta count, too.','srvpasta'],['soy','Soy','Tofu makes an easy first taste.','It’s soft, mild and simple to mash.','srvtofu'],['fish','Fish','Fish is on the menu, too.','Low-mercury fish like salmon are the ones to choose.','srvsalmon'],['shellfish','Shellfish','No need to save it for later.','Shrimp is a common one to start with.','srvshrimp'],['sesame','Sesame','Meet tahini.','It’s sesame seed paste, and it’s in hummus, too.','srvhummus'],['treenuts','Tree nuts','Each nut is a little different.','Almond doesn’t count as cashew. Each gets its own first taste.','srvnutbutter']];
 const grid=(on,done)=>`<div class="alg">${AL.map((a,j)=>`<a role="button" tabindex="0" data-tab="${j}" class="${j===on?'on':''}${done.includes(a[0])?' dn':''}"><span><img src="${F}al-${a[0]}.jpg" alt=""></span><b>${a[1]}</b></a>`).join('')}</div>`;
 const allergens=()=>page(
- hero('ALLERGENS','Wait, peanut already?','Yes! Offering common allergens early may help prevent food allergies.',
+ hero('ALLERGENS','Wait, peanut already?','Yes! Starting early may help prevent food allergies.',
   `${vh('The 9 to try')}${grid(0,[])}${AL.map((a,j)=>`<div class="tpanel" data-pn="${j}"${j?' hidden':''}>${say(a[2],a[3])}</div>`).join('')}`)
- +sec(`<h2>Not on day one, though.</h2>${rows([['spoon','Let a few first foods go well.','Usually within {p} first weeks of solids.'],['clock','Then, one new allergen at a time.','At home, when {s’s} well and you can watch {o} for 2 hours.'],['loop','Once it goes well, don’t stop.','A few times a week helps {p} body stay used to it.']])}${lnk('See {p} first taste of each','ffallergens')}`)
- +card({tint:'peach',eyebrow:'A little heads up',spot:'nut',h:'Severe eczema or an egg allergy?',p:'Ask {p} pediatrician before {s} tries peanut. {S} may need a quick test first, and {s} stands to gain the most from an early start.'})
- +sec(`<h2>What you’d be watching for.</h2>${side(F+'rash-hives.jpg','Hives are raised, itchy bumps. If {s} reacts, it usually shows up within 2 hours.')}<p class="urgent2"><span>A few hives, but otherwise fine? Stop that food and call {p} pediatrician.</span><span>Hives all over, vomiting, a swollen face or lips, or trouble breathing? Call 911.</span></p>`));
+ +sec(`<h2>Not on day one, though.</h2>${rows([['spoon','Let a few first foods go well.','Usually in {p} first weeks of solids.'],['clock','Then, one new allergen at a time.','At home when {s’s} well, so you can watch {o} for 2 hours.'],['loop','Once it goes well, don’t stop.','A few times a week helps {p} body stay used to it.']])}${lnk('See {p} first taste of each','ffallergens')}`)
+ +card({tint:'peach',eyebrow:'A little heads up',spot:'nut',h:'Ask before {p} first peanut.',p:'Talk to {p} pediatrician if {s} has severe eczema or an egg allergy. {S} may need a test.'})
+ +sec(`<h2>What would a reaction look like?</h2>${side(F+'rash-hives.jpg','Look for hives. They’re raised, itchy bumps, usually within 2 hours.')}<p class="urgent2"><span>A few hives, but otherwise fine? Stop that food and call {p} pediatrician.</span><span>Hives all over, vomiting, a swollen face or lips, or trouble breathing? Call 911.</span></p>`));
 
 const wait=()=>page(
  hero('FOODS TO WAIT ON','Not ready for {p} plate.','A few foods wait until {s} {turn|turns} one. Most just need a little prep.',
   strip3([[F+'no-honey.jpg','Honey','Unsafe, even baked in.'],[F+'no-milk.jpg','Cow’s milk','Fine in cooking, not as a drink.'],[F+'no-juice.jpg','Juice','Whole fruit is the better pick.']]))
- +sec(`<h2>Grapes can stay. Just not whole.</h2><p class="lead">Round, hard or sticky foods can block {p} airway. How you serve them makes the difference.</p>
+ +sec(`<h2>Grapes can stay. Just not whole.</h2><p class="lead">Round, hard or sticky foods can block {p} airway, so change how you serve them.</p>
   <div class="swap"><div class="swh"><b class="no">Not like this</b><i></i><b class="ok">Try this</b></div>${[[F+'no-grapes.jpg','Whole grapes',F+'sv-grape-quarter.jpg','Quartered lengthwise'],[F+'ing-carrot.jpg','Raw carrot',F+'carrot.jpg','Cooked until squishy'],[F+'sv-al-pb-spoon.jpg','Thick nut butter',N+'al-pb-thin.jpg','Thinned nut butter']].map(x=>`<div><figure><img src="${x[0]}" alt=""><span>${x[1]}</span></figure><i>›</i><figure><img src="${x[2]}" alt=""><span>${x[3]}</span></figure></div>`).join('')}</div>
   ${lnk('See how to serve other foods','foodlist')}`)
- +sec(`<h2>A few that no knife can fix.</h2><p class="lead">Keep these off {p} plate for now, however you cut them.</p>${strip([[F+'no-nuts.jpg','Whole nuts'],[F+'no-popcorn.jpg','Popcorn'],[F+'no-hotdog.jpg','Round hot dog slices']],'three')}${tip('Hard candy, too.')}`)
+ +sec(`<h2>Skip these, even cut up.</h2><p class="lead">They’re still a choking risk.</p>${strip([[F+'no-nuts.jpg','Whole nuts'],[F+'no-popcorn.jpg','Popcorn'],[F+'no-hotdog.jpg','Round hot dog slices']],'three')}${tip('Hard candy, too.')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'bowl',h:'Dairy isn’t off the menu.',p:'Pasteurized plain yogurt and soft cheese are fine.'})
- +sec(`<h2>Season yours last.</h2>${rows([['salt','Skip added salt and sugar.','Salt is hard on {p} kidneys. Take out {p} portion, then season yours.']])}`));
+ +sec(`<h2>Season yours last.</h2>${rows([['salt','Skip added salt and sugar.','Take out {p} portion first. Salt is hard on {p} kidneys.']])}`));
 
 const gag=()=>page(
  hero('GAGGING OR CHOKING?','Loud is usually okay. Silent isn’t.','Gagging helps protect {p} airway. Choking blocks it.',
@@ -1082,48 +1081,48 @@ const gag=()=>page(
  +sec(`<h2>If {s’s} choking, act right away.</h2>${`<div class="prows big">${[[F+'choke-call.jpg','Call 911 on speaker.','Or have someone call while you start.'],[F+'choke-back.jpg','Give 5 back blows.','Face down, head low and supported. Firm blows between {p} shoulders.'],[N+'rs-chest.jpg','Give 5 chest thrusts.','Face up, head low. Heel of one hand, just below {p} nipples.']].map((x,i)=>`<div><img src="${x[0]}" alt=""><div><b>${num(i+1)}${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`}
   <div class="urgent3"><p>Repeat 5 and 5 until it’s out. If {s} {stop|stops} responding, start CPR on a flat surface. 911 will guide you.</p></div>`)
  +sec(`<h2>Two things not to do.</h2>${rows([['mouth','Don’t sweep {p} mouth.','Only take out food you can see and reach.'],['tummy','No Heimlich on babies.','Tummy thrusts can hurt {o} under 1. Use chest thrusts.']])}`)
- +sec(`<h2>Only gagging? Let {o} work it out.</h2><p class="lead">Stay close, stay calm and let {o} clear it. It happens a lot while {s} {learn|learns}, and it gets less common with practice.</p>`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Take an infant CPR class.',p:'It’s much easier to learn these moves before you need them.'}));
+ +sec(`<h2>Only gagging? Let {o} work it out.</h2><p class="lead">Stay close and calm. It gets less common with practice.</p>`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Take an infant CPR class.',p:'It’s easier to learn these moves before you need them.'}));
 
 const W=[['Banana',N+'rs-ban-spoon.jpg','Mash it up and wait for {o} to open {p} mouth.',N+'rs-ban-hand.jpg','Long enough to poke out of {p} fist.'],['Beef',N+'rs-beef-puree.jpg','Blend cooked beef with a little liquid until smooth.',N+'rs-beef-log.jpg','Soft ground beef, shaped into a finger-length log.'],['Egg',F+'al-egg.jpg','Scrambled all the way through, then mashed.',F+'opt-egg.jpg','A thin omelet, cooked through, cut into strips.'],['Avocado',F+'tx-avo-2.jpg','Ripe avocado, mashed with a fork.',F+'opt-avocado.jpg','Thick wedges that stick out of {p} fist.']];
 const ways=()=>page(
- hero('WAYS TO SERVE','Same food, two ways.','Spoon, fingers or both. No need to pick a team.',
+ hero('WAYS TO SERVE','Same food, two ways.','Spoon, fingers or both. You don’t have to choose.',
   tabsOn(0,W.map(w=>[w[0],fig2([[w[1],'On a spoon',w[2]],[w[3],'In {p} hands',w[4]]])])))
- +sec(`<h2>Give it a squish first.</h2>${side(F+'squish2.jpg','No teeth? No problem. If it squashes easily between your thumb and finger, {p} gums can handle it.')}`)
- +sec(`<h2>Now it’s {p} show.</h2><p class="lead">You choose what’s on the tray. {S} decides how much of it to eat.</p>${strip3([[N+'rs-seated.jpg','Sit {o} up','Feet supported.'],[N+'rs-spoon-use.jpg','Offer, then wait','Let {o} lean in.'],[N+'ff-nottoday.jpg','Let {o} stop','Even after one bite.']])}`)
- +mini('Banana’s only the beginning.','{S} can have more than you’d think. See how to serve each food at {p} age.','carrot',lnk('See all 59 foods','foodlist')));
+ +sec(`<h2>Give it a squish first.</h2>${side(F+'squish2.jpg','If it squashes easily between your fingers, {p} gums can handle it.')}`)
+ +sec(`<h2>Now it’s {p} show.</h2><p class="lead">You choose the food. {S} decides how much to eat.</p>${strip3([[N+'rs-seated.jpg','Sit {o} up','Feet supported.'],[N+'rs-spoon-use.jpg','Offer, then wait','Let {o} lean in.'],[N+'ff-nottoday.jpg','Let {o} stop','Even after one bite.']])}`)
+ +mini('There’s so much more to try.','See how to serve each food at {p} age.','carrot',lnk('See all 59 foods','foodlist')));
 
 const cups=()=>page(
- hero('HIS FIRST CUP','Water, and something to put it in.','A few sips with food is all {s} {need|needs}. One small cup will do.',
+ hero('HIS FIRST CUP','It’s time for {p} first cup.','A few sips of water with meals is all {s} {need|needs}.',
   strip3([[N+'cup-open.jpg','Open cup','With your help.'],[N+'cup-straw-sq.jpg','Straw cup','Easy on the go.'],[N+'cup-sippy.jpg','Sippy cup','You can skip it.']]),
-  '{S} can start on an open or straw cup from around 6 months.')
- +mini('Why skip the sippy?','{S} drinks from it much like a bottle. Open and straw cups teach {p} mouth something new.','cup')
- +sec(`<h2>Expect to wear some of it.</h2><p class="lead">Swallowing from a cup takes practice, so start with less to spill.</p>${steps([['Pour just a splash.','Tiny sips give {o} time to swallow.'],['Bring it to {p} lips.','Tilt it a little and let {o} go at {p} pace.'],['Keep it at the table.','A few sips with each meal.']])}`)
+  'Start around 6 months.')
+ +mini('Why skip the sippy?','It’s a lot like a bottle. Open and straw cups teach {o} something new.','cup')
+ +sec(`<h2>Expect to wear some of it.</h2><p class="lead">Drinking from a cup takes practice.</p>${steps([['Pour just a splash.','Tiny sips give {o} time to swallow.'],['Bring it to {p} lips.','Tilt it a little and go slowly.'],['Keep it at the table.','A few sips with each meal.']])}`)
  +sec(`<h2>Keep it to water and milk.</h2>${nums([['4–8 oz','Water a day is plenty'],['No juice','Until after {p} first birthday']])}${tip('Breast milk or formula can go in there, too.')}`));
 
 /* ================= First foods ================= */
 const face=()=>page(
- hero('READING HIS CUES','Well, that’s a new face.','{S} can’t say “more” or “all done” yet. {P} face and hands can.',
+ hero('READING HIS CUES','Well, that’s a new face.','{S} can’t tell you yet, but {p} face and hands can.',
   strip3([[N+'rs-spoon-use.jpg','More, please','Leans in, mouth open.'],[F+'ready.jpg','My turn','Reaches for the food.'],[F+'refuse-turn.jpg','All done','Turns away, lips closed.']]))
- +sec(`<h2>{S’s} talking. Here’s how to answer.</h2>${rows([['mouth','Leaning in?','Offer a bite, then wait for {o} to swallow.'],['hand','Reaching out?','Hand {o} a loaded spoon or a soft, safe piece.'],['refuse','Turning away?','Stop there. When you listen, {s} {learn|learns} to trust {p} tummy.']])}`)
- +sec(`<h2>That scrunch is mostly surprise.</h2>${side(N+'ff-scrunch.jpg','It often means “new,” not “yuck.” Give {o} a second. {S} may open up for more.')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'face',h:'“No” today can be “yes” next week.',p:'A new food can take 10 tries or more. Bring it back another day, no pressure.'.replace('10 tries','10 tastes')})
- +sec(`<h2>You’re the best part of the meal.</h2><p class="lead">{S} learns to eat by watching you, so pull up a chair and have some, too.</p><div class="wide"><img src="${F}fl-ready.jpg" alt="" style="object-position:50% 40%"></div>${tip('Keep it short. When {s} loses interest, you’re both done.')}`));
+ +sec(`<h2>{S’s} talking. Here’s how to answer.</h2>${rows([['mouth','Leaning in?','Offer a bite, then wait.'],['hand','Reaching out?','Give {o} a spoon or a soft piece.'],['refuse','Turning away?','Stop there, so {s} {learn|learns} to trust {p} tummy.']])}`)
+ +sec(`<h2>That scrunch is mostly surprise.</h2>${side(N+'ff-scrunch.jpg','It often means “new,” not “yuck.” Wait and see if {s} {want|wants} more.')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'face',h:'Don’t give up on it yet.',p:'A new food can take 10 tries or more. Bring it back another day.'})
+ +sec(`<h2>You’re the best part of the meal.</h2><p class="lead">{S} learns by watching you, so eat together.</p><div class="wide"><img src="${F}fl-ready.jpg" alt="" style="object-position:50% 40%"></div>${tip('When {s} loses interest, you’re both done.')}`));
 
 const amt=()=>{const d=days(),on=d>=240?2:d>=205?1:0, m=nurse(),f=fm();return page(
- hero('HOW MUCH FOOD','Wait, that’s all {s} ate?','You mashed, you served, {s} had two bites. That’s a good meal.',
-  trio(on,[['First tastes','1–2 tsp','once a day',say('That’s really all it takes.','Right now {s’s} learning how food works, not filling up on it.')],['As {s} {learn|learns}','1–2 tbsp','twice a day',say('A little more, a little more often.','You offer. {S} {decide|decides} how much.')],['By 8 months','3–4 tbsp','2–3 meals',say('Now it looks like a meal.','Some days {s}’ll finish it. Some days {s} won’t.')]]))
- +sec(`<h2>Milk is still doing the heavy lifting.</h2><p class="lead">Most of what {s} {need|needs} comes from ${f?'formula':feed()==='Both'?'breast milk and formula':'breast milk'}, so these tell you more than an empty bowl.</p>${tiles3([[m?'drop':'bottle',m?'Nursing':'Bottles',f?'About 24–32 oz a day.':'About as often as before.'],['diaper','Wet diapers','As many as usual.'],['up','Growth','Steady at checkups.']])}${lnk('How milk and meals fit together','ffday')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bowl',h:'Two bites today, the whole bowl tomorrow.',p:'{P} appetite jumps around. One meal doesn’t tell the whole story.'}))};
+ hero('HOW MUCH FOOD','Wait, that’s all {s} ate?','A few bites can be a good meal.',
+  trio(on,[['First tastes','1–2 tsp','once a day',say('That’s really all it takes.','{S’s} learning how to eat, not filling up.')],['As {s} {learn|learns}','1–2 tbsp','twice a day',say('A little more, a little more often.','You offer. {S} {decide|decides} how much.')],['By 8 months','3–4 tbsp','2–3 meals',say('Now it looks like a meal.','Some days {s}’ll finish it. Some days {s} won’t.')]]))
+ +sec(`<h2>Milk is still doing the heavy lifting.</h2><p class="lead">These show {s’s} getting enough.</p>${tiles3([[m?'drop':'bottle',m?'Nursing':'Bottles',f?'About 24–32 oz a day.':'About as often as before.'],['diaper','Wet diapers','As many as usual.'],['up','Growth','Steady at checkups.']])}${lnk('How milk and meals fit together','ffday')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bowl',h:'Every day is different.',p:'{S} might have two bites today and the whole bowl tomorrow.'}))};
 
 const slot=l=>`<div class="slots">${[...l].map(x=>`<i class="${x}">${x==='f'?I.bowl:nurse()?I.drop:I.bottle}</i>`).join('')}</div>`;
 const day=()=>{const d=days(),n=d>=240?2:d>=205?1:0;return page(
- hero('A DAY WITH SOLIDS','So, where do meals fit?','In the gaps {s} already has. Little meals slot in between {p} milk.',
+ hero('A DAY WITH SOLIDS','So, where do meals fit?','Little meals fit in between {p} milk feeds.',
   `${[['First tastes','one meal','mfmmmmm'],['As {s} {learn|learns}','two meals','mfmmfmm'],['By 8 months','two or three','mfmfmfm']].map((x,i)=>`<div class="slotrow${i===n?' on':''}"><p><b>${x[0]}</b><span>${x[1]}</span></p>${slot(x[2])}</div>`).join('')}<p class="ends"><span>Morning</span><span>Evening</span></p>`,
-  'Night feeds stay as they are, and every day will look a little different.')
- +sec(`<h2>{S}’ll tell you when to add another.</h2>${side(F+'first-foods.jpg','Swallowing well and still leaning in for more? Try a second little meal. There’s no date to hit.')}`)
- +sec(`<h2>The trick is {p} mood, not the time.</h2><p class="lead">Somewhere between hungry and full is when {s}’ll explore.</p>${rows([['bottle','Too hungry?','Offer some milk first, so {s’s} not frustrated.'],['clock','Just had a big feed?','Give {p} tummy a little time.'],['play','Happy and curious?','Perfect. Pull up {p} high chair.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'sun',h:'Breakfast person or dinner person?',p:'Start with whichever meal is calmest at your house. Aim for 2–3 little ones by around 8 months.'}))};
+  'An example. Night feeds stay the same.')
+ +sec(`<h2>{S}’ll tell you when to add another.</h2>${side(F+'first-foods.jpg','If {s’s} swallowing well and wants more, try a second little meal.')}`)
+ +sec(`<h2>Go by {p} mood, not the clock.</h2>${rows([['bottle','Too hungry?','Offer some milk first.'],['clock','Just had a big feed?','Wait a little while.'],['play','Happy and curious?','Perfect. Pull up {p} high chair.']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'sun',h:'Which meal comes first?',p:'Whichever one is calmest at your house.'}))};
 
 // The allergen tracker: which of the 9 {s}'s tried, saved per baby (same place as before).
 const KEY='ahead-fv3-allergens', dob=()=>{try{return (typeof profile!=='undefined'&&profile&&profile.dob)||''}catch(e){return ''}};
@@ -1135,71 +1134,71 @@ const MORE={peanut:['A little peanut goes a long way.',N+'al-pb-oats.jpg','In {p
 let alOpen=null;
 const tracker=()=>{const t=tried(),first=AL.findIndex(a=>!t.includes(a[0])),on=alOpen!=null?alOpen:Math.max(0,first);alOpen=null;
  return `<div data-tracker>${page(
- `<section class="hero"><div class="herocopy"><div class="eyebrow">ALLERGENS</div><h1>Let’s add them to {p} menu.</h1><p>Try one at a time. Once one goes well, keep it coming each week.</p></div><div class="viz"><div class="alst"><b>What’s {s} tried?</b><span>${t.length} of 9</span></div><div class="albar"><i style="width:${t.length/9*100}%"></i></div>${grid(on,t)}</div>${window.FDX_SPARK}</section>`
+ `<section class="hero"><div class="herocopy"><div class="eyebrow">ALLERGENS</div><h1>Let’s add them to {p} menu.</h1><p>Try one at a time, then keep it on the menu.</p></div><div class="viz"><div class="alst"><b>What’s {s} tried?</b><span>${t.length} of 9</span></div><div class="albar"><i style="width:${t.length/9*100}%"></i></div>${grid(on,t)}</div>${window.FDX_SPARK}</section>`
  +AL.map((a,j)=>{const k=a[0],x=FT[k],m=MORE[k];return `<div data-pn="${j}"${j===on?'':' hidden'}>${t.includes(k)
    ?sec(`<h2>${m[0]}</h2>${fig2([[m[1],m[2],m[3]],[m[4],m[5],m[6]]])}${tip('How often? '+(m[7]||'A few times a week.'))}${lnk('More ways to serve '+m[8],a[4])}<button type="button" class="undo" data-untry="${k}">Not yet? Take it off the list</button>`)
    :sec(`<h2>{P} first taste of ${a[1].toLowerCase()}.</h2><div class="prows">${[[x[0],x[1],x[2]],[x[3],TASTE[1],TASTE[2]]].map((r,i)=>`<div><img src="${r[0]}" alt=""><div><b>${num(i+1)}${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>${x[4]?tip(x[4]):''}<button type="button" class="fbtn" data-try="${k}">{S’s} tried it</button>`)}</div>`}).join('')
- +sec(`<h2>Pick a boring morning.</h2>${rows([['sun','Go early in the day.','When {s’s} well, so you can watch {o} for 2 hours.'],['bowl','Mix it into something familiar.','Small amounts count. It doesn’t need to be a meal of its own.'],['loop','Missed a few days?','Just offer it again.']])}`)
+ +sec(`<h2>Pick a boring morning.</h2>${rows([['sun','Go early in the day.','When {s’s} well, so you can watch {o} for 2 hours.'],['bowl','Mix it into something familiar.','Small amounts count.'],['loop','Missed a few days?','Just offer it again.']])}`)
  +sec(`<h2>What would a reaction look like?</h2><p class="urgent2"><span>A few hives, but otherwise fine? Stop that food and call {p} pediatrician.</span><span>Hives all over, vomiting, a swollen face or lips, or trouble breathing? Call 911.</span></p>`))}</div>`};
 
 const order=(a,b,w)=>`<div class="ord ${w?'yes':''}"><div>${I[a[0]]}<b>${a[1]}</b><span>${a[2]}</span></div><i>›</i><div>${I[b[0]]}<b>${b[1]}</b><span>${b[2]}</span></div></div>`;
 const mk=()=>nurse()?'drop':'bottle';
 const lessMilk=()=>page(
- hero('MILK & MEALS','Less interested in milk?','Food is new and exciting. Milk has been on the menu every day of {p} life.',
+ hero('MILK & MEALS','Less interested in milk?','Food is new and exciting. Milk is the same old menu.',
   `<p class="qlab">If the meal comes first</p>${order(['bowl','Meal','Full tummy'],[mk(),'Milk','Less interested'])}<p class="qlab">Try milk first</p>${order([mk(),'Milk','Hungry and ready'],['bowl','Meal','A little later'],1)}`,
-  '{S} still needs plenty of milk, and can explore food a little later.')
- +sec(`<h2>Or maybe it’s the dog.</h2>${rows([['eye','Everything’s more interesting now.','A calm, dim room helps {o} focus.'],['nose','A stuffy nose or sore gums?','Both can make drinking uncomfortable for a few days.']])}`)
- +mini('Or meals got big, fast.','A few tastes are enough to start. Build up slowly and let {p} appetite guide you.','bowl',lnk('How much food is enough?','ffamount'))
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'A little less can be normal.',p:nurse()?'Shorter feeds don’t always mean less milk. Look at {p} wet diapers and growth.':'{S} may drink a little less as meals grow. Keep offering {p} usual feeds and follow {p} cues.'})
+  '{S} still needs plenty of milk.')
+ +sec(`<h2>Other things can get in the way.</h2>${rows([['eye','Everything’s more interesting now.','A calm, dim room helps.'],['nose','A stuffy nose or sore gums?','Drinking can be uncomfortable for a few days.']])}`)
+ +mini('{P} meals may be too big.','Build up slowly, so {s} still has room for milk.','bowl',lnk('How much food is enough?','ffamount'))
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'A little less can be normal.',p:nurse()?'Shorter feeds can still be full feeds. Check {p} wet diapers and growth.':'Keep offering {p} usual feeds, and let {o} stop when {s’s} full.'})
  +help('Drinking much less, fewer wet diapers or very sleepy?','Call {p} pediatrician now.'));
 
 /* ================= Learning to eat ================= */
 const fingerFirst=()=>{try{return !!(window.__chg&&window.__chg.local&&window.__chg.local.approach==='finger')}catch(e){return false}};
 const tx=(l,h,p,m)=>`${strip(l,'three')}${say(h,p)}<p class="mv">${m}</p>`;
-const textures=()=>{const on=days()>=213?1:0,b=fingerFirst();const P=tabsOn(on,[['Smooth',tx([[N+'ff-avo.jpg','Avocado'],[N+'ff-oat.jpg','Oatmeal'],[N+'ff-lentil.jpg','Lentils']],'Silky and a little runny.','Blend it, then thin it with {p} usual milk.','Ready for more when {s} {swallow|swallows} easily, without pushing it out.')],['Mashed',tx([[N+'ff-sweet.jpg','Sweet potato'],[N+'ff-banana.jpg','Banana'],[N+'ff-eggbits.jpg','Egg']],'A few little lumps.','Swap the blender for a fork.','Ready for more when {s} {handle|handles} them without much fuss.')],['Pieces',tx([[N+'ff-avospear.jpg','Avocado'],[N+'ff-broc.jpg','Broccoli'],[N+'ff-sp-dice.jpg','Sweet potato']],'Soft pieces to feed {r}.','Start with finger-length strips {s} can hold.','Go pea-size once {s} {pick|picks} things up with {p} thumb and finger.')]]);
- const B=tabsOn(on,[['Strips',tx([[N+'ff-avospear.jpg','Avocado'],[N+'rs-ban-hand.jpg','Banana'],[N+'ff-broc.jpg','Broccoli']],'Something to get {p} hands on.','Soft and finger-length, so a little sticks out of {p} fist.','Ready for more when {s} {pick|picks} things up with {p} thumb and finger.')],['Pieces',tx([[N+'ff-ban-dice.jpg','Banana'],[N+'ff-egg-dice.jpg','Egg'],[N+'ff-sp-dice.jpg','Sweet potato']],'Look at that little pinch!','Soft and pea-size, so {s} can pick them up.','Ready for more when {s} {chew|chews} soft pieces easily.')],['More to chew',tx([[F+'plate-chicken.jpg','Chicken'],[N+'ff-toast.jpg','Toast'],[F+'rc-shrimprice.jpg','Rice']],'A little more like your plate.','Shredded meat, toast and soft-cooked rice.','Up next: family meals, cut {p} size.')]]);
+const textures=()=>{const on=days()>=213?1:0,b=fingerFirst();const P=tabsOn(on,[['Smooth',tx([[N+'ff-avo.jpg','Avocado'],[N+'ff-oat.jpg','Oatmeal'],[N+'ff-lentil.jpg','Lentils']],'Silky and a little runny.','Blend it, then thin it with {p} usual milk.','Move on when {s} {swallow|swallows} it easily.')],['Mashed',tx([[N+'ff-sweet.jpg','Sweet potato'],[N+'ff-banana.jpg','Banana'],[N+'ff-eggbits.jpg','Egg']],'A few little lumps.','Swap the blender for a fork.','Move on when {s} {eat|eats} them easily.')],['Pieces',tx([[N+'ff-avospear.jpg','Avocado'],[N+'ff-broc.jpg','Broccoli'],[N+'ff-sp-dice.jpg','Sweet potato']],'Soft pieces to feed {r}.','Start with finger-length strips {s} can hold.','Go pea-size once {s} can pinch them.')]]);
+ const B=tabsOn(on,[['Strips',tx([[N+'ff-avospear.jpg','Avocado'],[N+'rs-ban-hand.jpg','Banana'],[N+'ff-broc.jpg','Broccoli']],'Something to get {p} hands on.','Soft and finger-length, so a little sticks out of {p} fist.','Move on when {s} can pinch with {p} thumb and finger.')],['Pieces',tx([[N+'ff-ban-dice.jpg','Banana'],[N+'ff-egg-dice.jpg','Egg'],[N+'ff-sp-dice.jpg','Sweet potato']],'Look at that little pinch!','Soft and pea-size, so {s} can pick them up.','Move on when {s} {chew|chews} soft pieces easily.')],['More to chew',tx([[F+'plate-chicken.jpg','Chicken'],[N+'ff-toast.jpg','Toast'],[F+'rc-shrimprice.jpg','Rice']],'A little more like your plate.','Shredded meat, toast and soft-cooked rice.','Up next: family meals, cut {p} size.')]]);
  return page(
  hero('BITE BY BITE','What’s next on {p} tray?','A little more to chew, one step at a time.',
   `<div class="path"><span>{S} started with</span><a role="button" tabindex="0" data-pt="0" class="${b?'':'on'}">Purées</a><a role="button" tabindex="0" data-pt="1" class="${b?'on':''}">Finger foods</a></div><div data-pp="0"${b?' hidden':''}>${P}</div><div data-pp="1"${b?'':' hidden'}>${B}</div>`)
- +sec(`<h2>But {s} hardly has any teeth.</h2>${side(F+'squish2.jpg','{P} gums can mash it. If it squashes easily between your fingers, it’s ready for {o}.')}`)
- +mini('A gag isn’t a step backward.','It’s a reflex that protects {o} while {s} {learn|learns}. Expect a little, and stay close and calm.','shield',lnk('Gagging or choking? Know the difference','rfsgag'))
+ +sec(`<h2>But {s} hardly has any teeth.</h2>${side(F+'squish2.jpg','{P} gums can mash anything your fingers can easily squash.')}`)
+ +mini('A gag isn’t a step backward.','Gagging protects {o} while {s} {learn|learns}. Stay close and calm.','shield',lnk('Gagging or choking? Know the difference','rfsgag'))
  +card({tint:'gtk',eyebrow:'Good to know',spot:'carrot',h:'Earlier is easier.',p:'New textures before 9 months can help {o} take to more foods later.'})
- +sec(`<h2>Change the lumps, not the food.</h2><p class="lead">Not a fan? Take a favorite and leave it a little chunkier each time.</p><div class="wide"><img src="${F}textures.jpg" alt=""></div>`))};
+ +sec(`<h2>Change the lumps, not the food.</h2><p class="lead">If {s’s} not a fan, make a favorite a little chunkier each time.</p><div class="wide"><img src="${F}textures.jpg" alt=""></div>`))};
 
 const fingers=()=>{const t=(a,b,c)=>`<div class="tl3 g3"><div><small>First foods</small><b>${a[0]}</b><span>${a[1]}</span></div><div class="on"><small>Learning</small><b>${b[0]}</b><span>${b[1]}</span></div><div><small>Toddler</small><b>${c[0]}</b><span>${c[1]}</span></div></div>`;return page(
- hero('FEEDING HIMSELF','{S} {want|wants} to do it {r}.','It’s slower, messier and exactly how {s} {learn|learns}.',
+ hero('FEEDING HIMSELF','{S} {want|wants} to do it {r}.','It’s slow and messy, and it’s how {s} {learn|learns}.',
   tabsOn(0,[['Fingers',wide(N+'le-pincer.jpg','50% 40%')+t(['Whole hand','Rakes it in'],['Pinch','Picks up peas'],['Tiny bits','Even crumbs'])+say('Thumb, meet finger.','Offer soft, pea-size pieces to pick up.')],['Spoon',wide(F+'fl-textures.jpg','40% 30%')+t(['You load it','{S} {steer|steers}'],['{S} {dip|dips} it','With your help'],['{S} {scoop|scoops}','All by {r}'])+say('You load, {s} {steer|steers}.','Hand {o} a loaded spoon. Keep a spare for you.')],['Cup',wide(F+'g-cups.jpg','30% 50%')+t(['You hold it','{S} {sip|sips}'],['Together','{S} {tip|tips} it'],['{S} holds it','Spills and all'])+say('Hands on, hands near.','Let {o} tip it {r}, with your hand close by.')+lnk('Which cup do I buy?','rfscups')]]))
- +mini('Two spoons. One each.','When {s} grabs yours, let {o} keep it. {S} practices with {p} while you sneak in a few bites with the other.','bowl')
- +sec(`<h2>And now it’s in {p} hair.</h2>${side(N+'ml-alldone.jpg','Squishing it is how {s} {get|gets} to know it. Wipe up at the end, not after every bite.')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'More work, fewer bites.',p:'{S} may eat a little less while {s’s} learning. Getting frustrated? Help with a few spoonfuls, then let {o} try again.'}))};
+ +mini('Bring two spoons.','{S} can practice with one while you feed {o} with the other.','bowl')
+ +sec(`<h2>Expect it to end up in {p} hair.</h2>${side(N+'ml-alldone.jpg','Squishing food helps {o} get to know it. Wipe up at the end.')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'{S} may eat less for a while.',p:'Feeding {r} is hard work. If {s} {get|gets} frustrated, help with a few spoonfuls.'}))};
 
 /* ================= Family meals ================= */
 const mlday=()=>{const M=nurse(),m=(s)=>['m',M?'Nurse':'Milk',s];const row=([c,b,s])=>`<div class="dr ${c}"><i>${c==='m'?I[mk()]:c==='s'?I.apple:I.bowl}</i><b>${b}</b><span>${s}</span></div>`;
  return page(
- hero('A DAY OF MEALS','Three meals? When?!','Let {p} naps do the scheduling. Food goes in the gaps.',
+ hero('A DAY OF MEALS','How do we fit in three meals?','Plan them around {p} naps.',
   `<div class="dayl"><p>Morning</p>${row(m('When {s} wakes'))}${row(['f','Breakfast','Oatmeal and mashed berries'])}<p>After {p} morning nap</p>${row(m('When {s} wakes'))}${row(['f','Lunch','Lentils and sweet potato'])}<p>After {p} afternoon nap</p>${row(['s','A little snack','Yogurt or soft fruit'])}${row(['f','Dinner','What you’re having, {p} way'])}${row(m('Before bed, then brush {p} teeth'))}</div>`,
   M?'Just an example. Nurse whenever {s} {need|needs} it.':'Just an example. Offer milk whenever {s} {need|needs} it.')
- +sec(`<h2>Then the nap runs late.</h2>${rows([['moon','Too tired to eat?','Move the meal, not the nap.'],['bowl','Not hungry at mealtime?',M?'Space out nursing and snacks a bit more.':'Space out milk and snacks a bit more.'],['apple','Hungry between meals?','That’s what a snack is for.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bowl',h:'A snack is just a mini meal.',p:'No need for the special snack aisle. Give {o} the same good food, only less of it, at the table.'})
+ +sec(`<h2>When the day goes off script.</h2>${rows([['moon','Too tired to eat?','Move the meal, not the nap.'],['bowl','Not hungry at mealtime?',M?'Space out nursing and snacks.':'Space out milk and snacks.'],['apple','Hungry between meals?','That’s what a snack is for.']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bowl',h:'A snack is just a mini meal.',p:'Give {o} the same food you’d serve at lunch, only less of it.'})
  +sec(`<h2>One dinner. Two plates.</h2>${fig2([[N+'ml-your-dinner.jpg','Yours','Salt it last.'],[N+'ml-{p}-dinner.jpg','{P}','Taken out first, soft and small.']])}${lnk('Family meal ideas','mlideas')}`))};
 
 const mlamt=()=>{const M=nurse(),d=days(),on=d>=365?2:1;const B=M?[['6–8 months','4–6','feeds a day'],['9–12 months','3–4','feeds a day'],['After 1','It varies','feeds a day']]:[['6–8 months','32 oz','milk a day, at most'],['9–12 months','About 24','oz of milk a day'],['After 1','16–24','oz of milk a day']];
  return page(
- hero('BALANCING MILK & MEALS','{S} barely touched {p} dinner.','One meal looks like a disaster. The whole week usually looks fine.',
+ hero('BALANCING MILK & MEALS','{S} barely touched {p} dinner.','Look at the whole week, not one meal.',
   `${vh('One week of dinners.')}<div class="bars wkb">${[['Mon',.75],['Tue',.2],['Wed',1],['Thu',.5],['Fri',.12],['Sat',.85],['Sun',.6]].map(([t,v])=>`<div><i style="height:${Math.round(v*58)+4}px"></i><span>${t}</span></div>`).join('')}</div>`,
-  'An example. Big days and small days are how babies eat.')
- +sec(`<h2>Start smaller than you’d like.</h2><p class="lead">A spoonful or two of each food is plenty. You can always add more.</p>${rows([['refuse','Watch for “all done.”','Turning away, closing {p} mouth or playing with food.'],['heart','Skip the “one more bite.”','You pick what. {S} {pick|picks} how much.']])}`)
- +sec(`<h2>As meals grow, milk shrinks.</h2><p class="lead">It happens on its own. If {s’s} still drinking like {s} did at 6 months, there may be no room for dinner.</p><div class="g3 tl3">${B.map((x,i)=>`<div class="${i===on?'on':''}"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>${tip('Alongside 3 meals, 1–2 snacks and 4–8 oz of water a day.')}`)
- +sec(`<h2>What tells you more than {p} plate.</h2>${tiles3([['up','Growing steadily','At checkups'],['diaper','Wet diapers','As usual'],['play','Alert & active','When awake']])}`)
+  'An example. Big days and small days are normal.')
+ +sec(`<h2>Start smaller than you’d like.</h2><p class="lead">A spoonful or two of each food is plenty.</p>${rows([['refuse','Watch for “all done.”','{S} turns away, closes {p} mouth or plays.'],['heart','Skip the “one more bite.”','You pick what. {S} {pick|picks} how much.']])}`)
+ +sec(`<h2>As meals grow, milk shrinks.</h2><p class="lead">Too much milk can leave no room for dinner.</p><div class="g3 tl3">${B.map((x,i)=>`<div class="${i===on?'on':''}"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>${tip('Plus 3 meals, 1–2 snacks and 4–8 oz of water a day.')}`)
+ +sec(`<h2>How to tell {s’s} eating enough.</h2>${tiles3([['up','Growing steadily','At checkups'],['diaper','Wet diapers','As usual'],['play','Alert & active','When awake']])}`)
  +help('Eating much less, fewer wet diapers, or worried about {p} growth?','Call {p} pediatrician.'))};
 
 const allMilk=()=>page(
- hero('MILK & MEALS','All milk, no meals?','Milk is easy and familiar. Food takes work, so {s}’ll skip it if {s’s} already full.',
+ hero('MILK & MEALS','All milk, no meals?','{S}’ll skip food if {s’s} already full of milk.',
   `<p class="qlab">${nurse()?'If {s’s} just nursed':'If {s’s} just had a big milk feed'}</p>${order([mk(),'Milk','Full tummy'],['bowl','Meal','Less interested'])}<p class="qlab">Try switching things around</p>${order(['bowl','Meal','Ready to explore'],[mk(),'Milk','Afterward'],1)}`,
-  '{S} still gets the milk {s} {need|needs}, only a little later.')
- +mini('{S} may be drinking {p} dinner.',nurse()?'About 3–4 feeds a day is plenty now. More than that can leave no room for food.':'About 24 oz a day is plenty now. More than that can leave no room for food.',nurse()?'drop':'bottle',lnk('Balancing {p} milk & meals','mlamount'))
- +sec(`<h2>Give food a fighting chance.</h2>${rows([['clock','Catch {o} at the right moment.','Not too full, not too hungry, not too tired.'],['heart','Start with something {s} loves.','A favorite gets {o} to the table. The new food sits next to it.'],['people','Eat it with {o}.','It’s hard to resist what’s on your plate.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Milk still matters.',p:nurse()?'It’s a big part of what {s} eats until {s} {turn|turns} one. {S}’ll nurse a little less as {s} eats more.':'It’s a big part of what {s} eats until {s} {turn|turns} one. {S}’ll drink a little less as {s} eats more.'})
+  '{S} still gets {p} milk, only later.')
+ +mini('{S} may be drinking {p} dinner.',nurse()?'About 3–4 feeds a day is plenty now. More can leave no room for food.':'About 24 oz a day is plenty now. More can leave no room for food.',nurse()?'drop':'bottle',lnk('Balancing {p} milk & meals','mlamount'))
+ +sec(`<h2>Give food a fighting chance.</h2>${rows([['clock','Catch {o} at the right moment.','When {s’s} not too full, hungry or tired.'],['heart','Start with something {s} loves.','Put the new food right next to it.'],['people','Eat it with {o}.','It’s hard to resist what’s on your plate.']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'Milk still matters.',p:nurse()?'{S} still needs it until {s} {turn|turns} one, only a little less.':'{S} still needs it until {s} {turn|turns} one, only a little less.'})
  +help('Not gaining weight, or refusing most foods for weeks?','Call {p} pediatrician.'));
 
 const IDEAS=[['Breakfast',['pancakes','omelet','eggybread','tofuscramble']],['Lunch',['lentil','pasta','fritters','shrimprice']],['Dinner',['chili','salmon','meatballs','cottagepie']],['Snacks',['yogurt','eggbites','muffins','tahinibites']]];
@@ -1207,25 +1206,25 @@ const ideas=()=>{const R=(window.__fb&&window.__fb.RECIPES)||[],h=new Date().get
  hero('FAMILY MEAL IDEAS','What’s cooking?','Easy meals the whole family can eat.',
   tabsOn(on,IDEAS.map(([t,ids])=>[t,`<div class="cmp2 rc">${ids.map(id=>R.find(r=>r.id===id)).filter(Boolean).map(r=>`<figure role="button" tabindex="0" onclick="openPage('chg:Feeding:mock:recipe-${r.id}')"><img src="${F+r.pic}.jpg" alt=""><b>${r.n}</b><small>${r.time}</small></figure>`).join('')}</div>`]))+lnk('See all 20 recipes','recipes'))
  +sec(`<h2>No recipe? No problem.</h2><p class="lead">Put a little of each on {p} plate.</p><div class="wide"><img src="${N}ml-plate.jpg" alt=""></div>${chain([['bowl','Iron-rich','Meat or beans'],['leaf','Fruit or veg','Soft and ripe'],['rice','Grains','Pasta or toast']]).replace(/<i>›<\/i>/g,'<i>+</i>')}`)
- +sec(`<h2>Now, make it {p}.</h2>${rows([['salt','Take {p} out first.','Then add salt to yours.'],['squish','Do the squish test.','It should mash easily between your thumb and finger.'],['hand','Make it easy to grab.','Strips or pea-size, depending on {p} grab.'],['heart','Add something {s} loves.','A familiar favorite next to the new stuff.']])}${lnk('How to make {p} portion safe','rfswaiton')}`)
+ +sec(`<h2>Now, make it {p}.</h2>${rows([['salt','Take {p} out first.','Then add salt to yours.'],['squish','Do the squish test.','It should mash easily between your fingers.'],['hand','Make it easy to grab.','Strips or pea-size, depending on {p} grab.'],['heart','Add something {s} loves.','Put it next to the new food.']])}${lnk('How to make {p} portion safe','rfswaiton')}`)
  +card({tint:'peach',eyebrow:'A little heads up',spot:'bowl',h:'Honey-glazed? Not for {o}.',p:'No honey before {p} first birthday, even cooked.'}))};
 
 const one=()=>{const b=nurse()||feed()!=='Formula';return page(
- hero('TURNING ONE','Already?!','Remember those tiny feeds? Look at {o} now.',
+ hero('TURNING ONE','Already?!','Remember those tiny feeds?',
   strip3([[N+'ml-sip.jpg','Now','Sips from a cup.'],[F+'no-milk.jpg','At 12 months','Whole milk.'],[F+'bottle-cup.jpg','By 18 months','Bye-bye, bottles.']]))
- +sec(`<h2>What’s {s} drinking at one?</h2><div class="stopt"><span class="sq">${I.cup}</span><div><strong>16–24 oz</strong><small>Whole milk a day, from a cup. Formula can stop.</small></div></div>${tip('Until then, keep practicing with water, breast milk or formula in an open or straw cup.')}`)
- +sec(`<h2>Say goodbye one bottle at a time.</h2>${steps([['Start with the morning bottle.','Offer that milk in a cup at breakfast instead.'],['Swap the after-nap one next.','About a week later. One at a time is easier.'],['Save bedtime for last.','It’s {p} comfort bottle. Extra cuddles help.']])}`)
+ +sec(`<h2>What’s {s} drinking at one?</h2><div class="stopt"><span class="sq">${I.cup}</span><div><strong>16–24 oz</strong><small>Whole milk a day, from a cup. Formula can stop.</small></div></div>${tip('Until then, practice with water or {p} usual milk.')}`)
+ +sec(`<h2>Say goodbye one bottle at a time.</h2>${steps([['Start with the morning bottle.','Offer milk in a cup with breakfast instead.'],['Swap the after-nap one next.','Try it about a week later.'],['Save bedtime for last.','It’s {p} comfort bottle, so add extra cuddles.']])}`)
  +card({tint:'peach',eyebrow:'A little heads up',spot:'moon',h:'No bottles in bed.',p:'Milk sitting on new teeth can cause cavities. Brush after {p} last drink.'})
- +(b?mini('Still nursing or pumping?','Keep going for as long as you both want, or stop when you’re ready. Both are fine.','heart',lnk('Ready to stop? Here’s how','wean')):''))};
+ +(b?mini('Still nursing or pumping?','Keep going or stop whenever you’re ready.','heart',lnk('Ready to stop? Here’s how','wean')):''))};
 
 const combine=()=>page(
- hero('INTRODUCING & COMBINING FOODS','Yesterday’s oats. Today’s pear.','Start with something {s} {know|knows}, then add one thing that’s new.',
-  fig2([[N+'ff-oat.jpg','Yesterday','Oats. {S} knows these.'],['assets/feeding/sv-pear-puree.jpg','Today','Pear. This one’s new.']]).replace('</figure><figure>','</figure><i class="plus">+</i><figure>'),
+ hero('INTRODUCING & COMBINING FOODS','Add one new food at a time.','Pair it with something {s} already knows.',
+  fig2([[N+'ff-oat.jpg','Yesterday','{S} knows oats.'],['assets/feeding/sv-pear-puree.jpg','Today','Pear is new.']]).replace('</figure><figure>','</figure><i class="plus">+</i><figure>'),
   'Serve them side by side, or stir them together.')
- +mini('Why only one new thing?','If something doesn’t agree with {o}, you’ll know what it was. Foods {s} already knows can all share a bowl.','bowl')
- +sec(`<h2>{S} spat it out. Serve it again.</h2>${side(N+'ff-nottoday.jpg','Liking a food can take 10 tries or more. A tiny taste next to a favorite is enough, and {s} never has to finish it.')}`)
- +sec(`<h2>No perfect order. Just a good mix.</h2><p class="lead">Over a week, try for a little of each.</p>${tiles3([['bowl','Iron-rich','Meat, beans, oats.'],['leaf','Fruit & veg','Every color.'],['egg','Allergens','One at a time.']])}${lnk('Find something to try','foodlist')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'carrot',h:'Veggies don’t have to go first.',p:'Starting with fruit won’t give {o} a sweet tooth. There’s no proof the order changes what {s}’ll like.'}));
+ +mini('Why only one?','If something doesn’t agree with {o}, you’ll know what it was.','bowl')
+ +sec(`<h2>If {s} {spit|spits} it out, serve it again.</h2>${side(N+'ff-nottoday.jpg','It can take 10 tries or more. A tiny taste next to a favorite is enough.')}`)
+ +sec(`<h2>Then keep the variety coming.</h2><p class="lead">Over a week, try for a little of each.</p>${tiles3([['bowl','Iron-rich','Meat, beans, oats.'],['leaf','Fruit & veg','Every color.'],['egg','Allergens','One at a time.']])}${lnk('Find something to try','foodlist')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'carrot',h:'Veggies don’t have to go first.',p:'There’s no proof that starting with fruit gives babies a sweet tooth.'}));
 
 return {ready,milkSolids,allergens,wait,gag,ways,cups,face,amt,day,tracker,lessMilk,textures,fingers,mlday,mlamt,allMilk,ideas,one,combine,
  _al:{tried,save,names:Object.fromEntries(AL.map(a=>[a[0],a[1]])),open:k=>{alOpen=AL.findIndex(a=>a[0]===k)}}};
