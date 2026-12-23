@@ -187,30 +187,31 @@
   // 9:45-11, 2:15-3:30, bed 7:15). Awake times: about 2-2½ hours with three naps; 2½-4 with two, longest before bed.
   const DAY = {
     2: { naps: [['Nap 1', 9, 10.25], ['Nap 2', 12.5, 13.75], ['Catnap', 16.25, 16.75]], bed: 19.25, wins: [[2, 2.5], [2, 2.5], [2, 2.5], [2, 2.5]], len: [1.25, 1.25, 0.5] },
-    3: { naps: [['Morning nap', 9.75, 11], ['Afternoon nap', 14.25, 15.5]], bed: 19.25, wins: [[2.5, 3], [3, 3.5], [3.5, 4]], len: [1.25, 1.25] } };
+    3: { naps: [['Morning nap', 9.75, 11], ['Afternoon nap', 14.25, 15.5]], bed: 19.25, wins: [[2, 2.5], [3, 3.5], [3.75, 4.25]], len: [1.25, 1.25] } };
   const hm = h => { h = ((h % 24) + 24) % 24; let H = Math.floor(h), M = Math.round((h - H) * 60); if (M === 60) { H++; M = 0; } const ap = H >= 12 && H < 24 ? 'pm' : 'am', h12 = H % 12 || 12; return { t: `${h12}${M ? ':' + pad(M) : ''}`, ap, full: `${h12}:${pad(M)} ${ap}` }; };
   const one = h => { const x = hm(h); return `${x.t} ${x.ap}`; };
   const rng = (a, b) => { const x = hm(a), y = hm(b); return x.ap === y.ap ? `${x.t}–${y.t} ${y.ap}` : `${x.t} ${x.ap}–${y.t} ${y.ap}`; };
   const q = h => Math.round(h * 4) / 4;
   const PLAN = {};
-  const planFor = v => { if (!PLAN[v]) { const D = DAY[v], now = new Date(), h = now.getHours() + now.getMinutes() / 60; let ev = 0, t = 7;
-      D.naps.forEach((n, i) => { if (h >= n[2]) { ev = i + 1; t = n[2]; } }); PLAN[v] = { ev, t, short: false }; } return PLAN[v]; };
+  // Opens on a whole day from a 7 am wake-up, so the page shows what a day looks like before anyone taps.
+  const planFor = v => PLAN[v] || (PLAN[v] = { ev: 0, t: 7, short: false });
   const toInput = h => `${pad(Math.floor(h))}:${pad(Math.round((h % 1) * 60))}`;
   // One timeline component for both tabs: time on the left, a dot in the chart's colors, then the line.
   // kind: done | awake | nap | cat | night
-  const tl = items => `<ol class="dz-tl">${items.map(([k, time, title, sub]) => `<li class="dz-k-${k}"><span class="dz-tl-time">${time.replace(/^(\d+) (am|pm)$/, '$1:00 $2')}</span><i aria-hidden="true">${k === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>' : ''}</i><span class="dz-tl-copy"><b>${F(title)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
+  const tl = items => `<ol class="dz-tl">${items.map(([k, time, title, sub, range]) => `<li class="dz-k-${k}"><span class="dz-tl-time">${range || time.replace(/^(\d+) (am|pm)$/, '$1:00 $2')}</span><i aria-hidden="true">${k === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>' : ''}</i><span class="dz-tl-copy"><b>${F(title)}</b>${sub ? `<small>${F(sub)}</small>` : ''}</span></li>`).join('')}</ol>`;
   const napKind = n => n[0] === 'Catnap' ? 'cat' : 'nap';
   function planBody(v) {
     const D = DAY[v], P = planFor(v), items = [], cap = 20.25;
     const evLabel = i => i === 0 ? 'Woke up' : v === 2 ? D.naps[i - 1][0] : ['Morning nap', 'Afternoon nap'][i - 1];
-    items.push(['done', one(P.t), P.ev === 0 ? 'Up for the day' : `${D.naps[P.ev - 1][0]} ended`, P.ev && P.short ? 'A short one, so the next nap may come sooner' : '']);
+    const isCat = P.ev > 0 && D.naps[P.ev - 1][0] === 'Catnap';
+    items.push(['done', one(P.t), P.ev === 0 ? 'Up for the day' : `${D.naps[P.ev - 1][0]} ended`, isCat ? (P.long ? 'A longer one, so bedtime may shift a little later' : '') : P.ev && P.short && P.ev < D.naps.length ? 'A short one, so the next nap may come sooner' : '']);
     let t = P.t, late = false;
     for (let i = P.ev; i < D.naps.length; i++) {
       let [lo, hi] = D.wins[i];
-      if (i === P.ev && P.ev > 0 && P.short) { hi = lo; lo = Math.max(lo - 0.5, 1.5); }
+      if (i === P.ev && P.ev > 0 && P.short && !isCat) { hi = lo; lo = Math.max(lo - 0.5, 1.5); }
       const s0 = q(t + lo), s1 = q(t + hi), n = D.naps[i];
       if (n[0] === 'Catnap' && s0 > 17.25) { items.push(['cat', '—', 'Skip the catnap', 'It’s running late, so bedtime moves a little earlier instead']); late = true; break; }
-      items.push([napKind(n), one(s0), i === P.ev ? (n[0] === 'Catnap' ? 'Catnap' : 'Next nap') : n[0], `Between ${rng(s0, s1)}` + (n[0] === 'Catnap' ? ', for 30–45 minutes' : `, about ${D.len[i] === 1.25 ? '1–1½ hours' : '45 minutes'}`)]);
+      items.push([napKind(n), one(s0), i === P.ev && P.ev > 0 ? (n[0] === 'Catnap' ? 'Catnap' : 'Next nap') : n[0], n[0] === 'Catnap' ? '30–45 minutes' : `About ${D.len[i] === 1.25 ? '1–1½ hours' : '45 minutes'}`, rng(s0, s1)]);
       t = (s0 + s1) / 2 + D.len[i];
     }
     const last = D.wins[D.wins.length - 1];
@@ -218,16 +219,15 @@
     if (late) { b0 = 18.5; b1 = 19; }
     b0 = Math.min(b0, cap - 0.5); b1 = Math.min(Math.max(b1, b0), cap);
     const early = b0 < D.bed - 0.2;
-    items.push(['night', one(b0), 'Bedtime', `Between ${rng(b0, b1)}` + (early ? '. An earlier night is fine after short naps' : '')]);
+    items.push(['night', one(b0), 'Bedtime', late || (early && P.short) ? 'Earlier is fine tonight' : 'Wind down before', rng(b0, b1)]);
     const chips = [0, ...D.naps.map((_, i) => i + 1)].map(i => `<button aria-pressed="${i === P.ev}" onclick="dzPlan(${v},'ev',${i})">${F(evLabel(i))}</button>`).join('');
     return `<section class="dz-pin"><h2 class="hub-h2">${F('What just ended?')}</h2><div class="dz-sseg is-${D.naps.length + 1}">${chips}</div>`
       + `<h2 class="hub-h2">${F('At what time?')}</h2><label class="dz-when">${ic('clock', 'Sleep', 0)}<span class="dz-when-v">${one(P.t)}</span><span class="dz-when-chev" aria-hidden="true">›</span><input type="time" value="${toInput(P.t)}" aria-label="${F('At what time?')}" onchange="dzPlan(${v},'t',this.value)"></label>`
-      + (P.ev > 0 ? `<h2 class="hub-h2">${F('How long was it?')}</h2><div class="dz-sseg">${[['Under 45 minutes', true], ['About usual', false]].map(([l, on]) => `<button aria-pressed="${P.short === on}" onclick="dzPlan(${v},'short',${on})">${F(l)}</button>`).join('')}</div>` : '')
-      + `</section><h2 class="hub-h2">${F('The rest of today')}</h2><section class="dz-tlcard">${tl(items)}</section>`
-      + `<div class="sv2-note"><i>${hubArt('eye', 'Sleep')}</i><p><b>${F('Watch {o}, not the clock.')}</b> ${F('Yawning, rubbing eyes or looking away means it’s time, even a little early.')}</p></div>`;
+      + (P.ev > 0 ? `<h2 class="hub-h2">${F('How long was it?')}</h2><div class="dz-sseg">${(isCat ? [['About 30–45 minutes', false, 'long'], ['Longer than that', true, 'long']] : [['Under 45 minutes', true, 'short'], ['About usual', false, 'short']]).map(([l, on, k]) => `<button aria-pressed="${!!P[k] === on}" onclick="dzPlan(${v},'${k}',${on})">${F(l)}</button>`).join('')}</div>` : '')
+      + `</section><h2 class="hub-h2">${F('The rest of today')}</h2><section class="dz-tlcard">${tl(items)}</section>`;
   }
   window.dzPlan = (v, k, val) => { const P = planFor(v);
-    if (k === 'ev') { P.ev = +val; P.t = P.ev === 0 ? 7 : DAY[v].naps[P.ev - 1][2]; P.short = false; }
+    if (k === 'ev') { P.ev = +val; P.t = P.ev === 0 ? 7 : DAY[v].naps[P.ev - 1][2]; P.short = false; P.long = false; }
     else if (k === 't') { const [a, b] = String(val).split(':').map(Number); if (!isNaN(a)) P.t = a + (b || 0) / 60; }
     else P[k] = val;
     const box = document.getElementById('dz-plan-' + v); if (box) box.innerHTML = planBody(v); };
@@ -247,6 +247,7 @@
       + `<div class="dz-ex-key"><span><i class="is-awake"></i>${F('Awake')}</span><span><i class="is-nap"></i>${F('Nap')}</span><span><i class="is-night"></i>${F('Night')}</span></div>`
       + tl(items) + `</section>`;
   }
+  window.dzDayParts = { example: v => exampleCard(v), plan: v => `<div id="dz-plan-${v}">${planBody(v)}</div>` };
   const SEGIC = { ex: '<path d="M4 7h16M4 12h10M4 17h13"/>', plan: '<path d="M4 20l4-1 10-10-3-3L5 16l-1 4zM13 8l3 3"/>' };
   function dayTabs(v, html) {
     const i = html.indexOf('<div class="sv2">'); if (i < 0) return html;
