@@ -114,9 +114,9 @@
     const m = typeof actualMonth === 'function' ? actualMonth() : 0;
     const b = topHead('If something goes wrong', 'Here’s who to call.', 'Keep these handy. You’ll probably never need them.', 'phone')
       + `<section class="card urgent"><h2>${F('Call 911 now.')}</h2><p>${F('If {s} can’t breathe, turns blue, won’t wake up or has a seizure.')}</p></section>`
+      + `<section class="card"><h2>${F('Choking?')}</h2><p>${F(m >= 12 ? 'Can’t cough, cry or breathe? Have someone call 911. Give 5 back blows, then 5 belly thrusts. Repeat until it’s out.' : 'Can’t cough, cry or breathe? Have someone call 911. Give 5 back blows, then 5 chest thrusts. Repeat until it’s out.')}</p>${link(m >= 12 ? 'Choking first aid for a child' : 'Infant choking first aid, step by step', "openPage('chg:Feeding:safe')")}</section>`
       + `<section class="card urgent"><h2>${F('Go to the ER now.')}</h2><p>${F('If {s} might have swallowed a button battery or magnet, even if {s} {seem|seems} fine.')}</p></section>`
-      + `<section class="card"><h2>${F('Swallowed something else?')}</h2><p>${F('Medicine, a cleaner, a plant? Call Poison Help, any time, day or night.')}</p><a class="link" href="tel:18002221222"><span>${F('Call 1‑800‑222‑1222')}</span><b>›</b></a></section>`
-      + `<section class="card"><h2>${F('Choking?')}</h2><p>${F('Back blows and chest thrusts work differently on a baby, so learn them now.')}</p>${link(m >= 12 ? 'Choking first aid for a child' : 'Infant choking first aid, step by step', "openPage('chg:Feeding:safe')")}</section>`;
+      + `<section class="card"><h2>${F('Swallowed something else?')}</h2><p>${F('Medicine, a cleaner, a plant? Call Poison Help, any time, day or night.')}</p><a class="link" href="tel:18002221222"><span>${F('Call 1‑800‑222‑1222')}</span><b>›</b></a></section>`;
     return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
   }
   const whatif = (q, a) => `<p class="whatif"><b>${F(q)}</b> ${F(a)}</p>`;
@@ -156,7 +156,7 @@
       + story('Time to lower {p} little bed.', 'Before {s} {start|starts} pulling up, move the mattress all the way down.',
         pair([[PH('crib-step1'), 'A crib with the mattress one step down', 'One step down', 'Before sitting', ''], [PH('crib-lowest'), 'The same crib with the mattress on its lowest setting', 'All the way down', 'Before pulling up', '']]), ['mattress2'])
       + storyC('Remember that tour of your home?', 'Look a little higher. Hot drinks, cords and tablecloths are in reach now.', A.eyes(), ['windows', 'kitchen'],
-        ilink('cup', 'Move hot drinks and cords up high', "openPage('chg:Safety:d:room:kitchen')") + ilink('dresser', 'Recheck the furniture straps', "openPage('chg:Safety:d:room:living')"))
+        ilink('cup', 'Move hot drinks and cords up high', "openPage('chg:Safety:d:room:kitchen');openAt('It’s not just')") + ilink('dresser', 'Recheck the furniture straps', "openPage('chg:Safety:d:step:anchor')"))
       + feature('gtk', A.house(), 'GOOD TO KNOW', 'A screen keeps bugs out.', 'It won’t stop a fall. That’s what window stops are for.')
   };
   const NEXT = {

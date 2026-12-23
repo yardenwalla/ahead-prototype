@@ -109,6 +109,8 @@ def photo(im, labs, pos='50% 50%'):
     return f'<div class="photo"><img src="img/{im}.jpg" style="object-position:{pos}" alt="">' + ''.join(f'<span class="lab" style="left:{x}%;top:{y}%">{t}</span>' for t, x, y in labs) + '</div>'
 def qa(items):
     return '<div class="qa">' + ''.join(f'<div class="q"><span class="bubble">{q}</span><div class="lf"><i>LISTEN FOR</i><span>{a}</span></div></div>' for q, a in items) + '</div>'
+def qas(items):  # Dec 23: a question to ask, with what to agree on right under it
+    return '<div class="ah-qa">' + ''.join(f'<div class="q"><span class="qicon c{i % 3}">{ART[a]}</span><div><span class="bubble">{q}</span><p>{x}</p></div></div>' for i, (a, q, x) in enumerate(items)) + '</div>'
 def cnote(icon, t): return f'<div class="cnote">{ART[icon]}<span>{t}</span></div>'
 def nxt(when, h, p): return f'<a class="next"><small>Next · {when}</small><strong>{h}</strong><p>{p}</p><b>›</b></a>'
 def head(title='Childcare', seg=None):
@@ -210,7 +212,8 @@ def gart(inner, uid):
 DRAW = {
  'center': gart('<path d="M52 92l48-34 48 34" fill="#fffaf6"/><rect x="60" y="90" width="80" height="58" rx="4" fill="#fffaf6"/><path d="M90 148v-24a10 10 0 0 1 20 0v24"/><rect x="68" y="100" width="16" height="14" rx="2"/><rect x="116" y="100" width="16" height="14" rx="2"/><circle cx="100" cy="78" r="6" fill="#f2c3b4" stroke="none"/><rect x="40" y="132" width="16" height="16" rx="2" fill="#f6e7b6"/><rect x="146" y="132" width="16" height="16" rx="2" fill="#f8d8cc"/>', 1),
  'home': gart('<path d="M50 98l50-38 50 38" fill="#fffaf6"/><rect x="60" y="96" width="80" height="54" rx="4" fill="#fffaf6"/><path d="M128 74V58h10v24"/><path d="M100 134c-10-7-16-12-16-19a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 7-6 12-16 19z" fill="#f8d8cc"/>', 2),
- 'nanny': gart('<circle cx="100" cy="86" r="26" fill="#fffaf6"/><circle cx="80" cy="64" r="10" fill="#fffaf6"/><circle cx="120" cy="64" r="10" fill="#fffaf6"/><path d="M92 82h.5M108 82h.5"/><path d="M94 94c4 4 8 4 12 0"/><path d="M74 150c0-24 12-36 26-36s26 12 26 36z" fill="#fffaf6"/><path d="M100 140c-7-5-11-9-11-13a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 4-4 8-11 13z" fill="#f8d8cc"/>', 3),
+ # Dec 23: two people, the same drawing the nanny pages use (it used to read as an animal)
+ 'nanny': gart('<g transform="translate(100 104) scale(1.5) translate(-%g -%g)" stroke-width="2.1">' % (48.0, 41.0) + '<circle cx="34" cy="32" r="10" fill="#fff"/><path d="M16 66c1-14 34-14 36 0z" fill="#fff"/><circle cx="60" cy="40" r="8" fill="#f6ebc4"/><path d="M48 68c1-11 24-11 26 0z" fill="#f6ebc4"/>' + '</g>', 3),
  'family': gart('<rect x="56" y="56" width="88" height="88" rx="8" fill="#fffaf6"/><rect x="66" y="66" width="68" height="68" rx="4"/><circle cx="88" cy="92" r="9"/><circle cx="114" cy="98" r="6"/><path d="M74 128c2-14 26-14 28 0M104 128c1-9 18-9 20 0"/><path d="M100 50l-6-8M100 50l6-8"/>', 4),
  'sitter': gart('<path d="M118 54a40 40 0 1 0 28 56 32 32 0 0 1-28-56z" fill="#fffaf6"/><path d="M58 150h84"/><path d="M76 150v-24h20v24M86 126v-8" /><path d="M72 112h28l-4 6H76z" fill="#f6e7b6"/><path d="M150 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fffaf6"/>', 5),
  'share': gart('<rect x="40" y="96" width="52" height="44" rx="6" fill="#fffaf6"/><rect x="108" y="96" width="52" height="44" rx="6" fill="#fffaf6"/><path d="M40 112h52M108 112h52M48 96v44M84 96v44M116 96v44M152 96v44"/><circle cx="100" cy="66" r="16" fill="#fffaf6"/><path d="M76 92c4-10 44-10 48 0"/><path d="M66 140v8M146 140v8"/>', 6),
@@ -267,7 +270,7 @@ P['family-care'] = (head()
         ('Feeds &amp; crying', 'Follow his cues. Take a safe break. Never shake.'), ('Emergencies', 'Infant CPR, allergies and who to call.')]) + link('Talk through safety and routines'))
  + f'<section class="card peach feature"><div class="spot">{ART["heartchat"]}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>“But that’s how we did it with you!”</h2><p>You might hear this one. A lot has changed since we were babies.</p></div>'
    + say('“I know! It’s amazing how much the advice has changed. Let me show you what we’re doing with him now.”') + '</section>'
- + card('It can feel awkward to bring up…', 'A few gentle ways to start the conversation.', ask([('moon', 'Can I show you our nap routine?'), ('heart', 'What would make this easier?'), ('calendar', 'How should we handle sick days?')]) + link('Ways to talk it through'))
+ + card('It can feel awkward to bring up…', 'Start with a question, not a rule.', qas([('moon', 'Can I show you our nap routine?', 'Do one nap together, so nobody has to guess.'), ('heart', 'What would make this easier?', 'They may want shorter days, or a crib at their place.'), ('calendar', 'How should we handle sick days?', 'Plan for his sick days and your caregiver’s. Agree who you’d both call.')]))
  + gtk('Try a little time together first.', 'A practice visit helps everyone get comfortable.')
  + card('Before the first day…', 'A few things to have in place.', elist(['His care card, with feeds and naps', 'Infant CPR', 'A car seat that fits their car']) + link('Make his care card'))
  + EXPLORE)

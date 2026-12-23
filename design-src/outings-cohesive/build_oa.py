@@ -102,6 +102,10 @@ def gk(h, p, art='heart'): return f'<section class="card gtk feature"><div class
 def mint(h, p, art='heart', label=''):
     eb = f'<div class="eyebrow">{label}</div>' if label else ''
     return f'<section class="card gtk feature"><div class="spot">{ART[art]}</div><div class="copy">{eb}<h2>{h}</h2><p>{p}</p></div></section>'
+def vopening(k, h, p, vis):  # Dec 23: the visual that teaches sits in the top card (css: gt-top gt-vis)
+    return f'<section class="hero cc gt-top gt-vis"><div class="eyebrow">{k}</div><h1>{h}</h1><p class="lead">{p}</p>{vis}</section>'
+def qas(items):  # Dec 23: a parent's question with its answer right under it
+    return '<div class="ah-qa">' + ''.join(f'<div class="q"><span class="qicon c{i % 3}">{ART[a]}</span><div><span class="bubble">{q}</span><p>{x}</p></div></div>' for i, (a, q, x) in enumerate(items)) + '</div>'
 def pair(items): return '<div class="pair">' + ''.join(f'<figure class="{c}"><span class="tag">{tag}</span><img src="img/{im}.jpg" alt=""><b>{t}</b><small>{s}</small></figure>' for c, tag, im, t, s in items) + '</div>'
 def drive(items):
     return '<div class="drive">' + ''.join(f'<div class="d"><span class="ic">{ART[a]}</span><span class="t"><b>{t}</b><small>{s}</small></span><i>{tm}</i></div>' for a, t, s, tm in items) + '</div>'
@@ -149,8 +153,7 @@ P['town'] = (head()
         + para('Add his next feed on the way out.') + link('His everyday diaper bag'))
  + card('And if he gets hungry?', 'You don’t have to race home for every feed.', link('Feeding away from home'), 'bottle')
  + card('What about when you get there?', '', rows([('cart', 'At the store', agc((0, 6, 'Carrier or stroller. Never a car seat on a cart.'), (6, 99, 'Sitting steadily? The cart’s own seat, buckled. Never a car seat on top.'))), ('cupx', 'At a café', 'Hot drinks and food to the middle of the table.'), ('sun', 'On a walk', 'Stroller or carrier, with shade.')]).replace('<b class="chev">›</b>', ''))
- + card('But babies have their own plans.', '', ask([('car', 'Crying in the car?'), ('heart', 'Crying in the café?'), ('moon', 'Getting sleepy?')])
-        + SAFE('In the car, pull over before you comfort him. Asleep? Move him somewhere flat.'))
+ + card('But babies have their own plans.', '', qas([('car', 'Crying in the car?', 'Pull over first. Then you can both take a minute.'), ('heart', 'Crying in the café?', 'Try a lap outside. Your coffee will still be there.'), ('moon', 'Getting sleepy?', 'Let him nap, then move him somewhere flat as soon as you can.')]))
  + mint('Half a coffee is still a coffee.', 'You got out. It doesn’t have to go perfectly to count.')
  + EXPLORE)
 
@@ -170,8 +173,7 @@ P['feed-pumping'] = (head(1, FSEG)
  + card('Suppose your next pump is at noon.', 'An example of a morning out.', path([('kit', '10:30 am', 'Head out', 'His milk is packed and chilled.'), ('bottle', '11:30 am', 'He’s hungry', 'Give him his bottle when he needs it.'),
         ('pump', '12 pm', 'Your usual pump', 'A private spot or a nursing room.'), ('house', 'After', 'Back to your plans', 'Milk into the cooler, parts put away.')])
         + para('With frozen ice packs, milk keeps up to 24 hours. Then refrigerate, freeze or use it.'))
- + card('Okay, but what if…', '', ask([('house', 'There’s nowhere to pump?'), ('heart', 'He needs me mid-pump?'), ('drop', 'I can’t wash the parts?')])
-        + para('A nursing room or a safely parked car works. Bring a clean set for each pump.'))
+ + card('Okay, but what if…', '', qas([('house', 'There’s nowhere to pump?', 'A nursing room works. So does your car, safely parked.'), ('heart', 'He needs me mid-pump?', 'Turn it off and pick him up. You can finish after.'), ('drop', 'I can’t wash the parts?', 'Bring a clean set for each pump.')]))
  + gk('No bottle warmer? No problem.', 'Cold milk is fine if he likes it. Toss what’s left 2 hours after a feed.', 'bottle')
  + EXPLORE)
 P['feed-formula'] = (head(2, FSEG)
@@ -209,7 +211,7 @@ P['fly'] = (head()
 
 P['away'] = (head()
  + opening('STAYING AWAY', 'Same baby, different room.', 'Staying over somewhere? A little bit of home helps.', 'away')
- + card('First, where will he sleep?', 'Ask before you go, or bring a travel crib.', pair([('no', 'NOT FOR SLEEP', 'hotel-before', 'An adult bed or couch', 'Not even for a quick nap.'), ('ok', 'HIS OWN SPACE', 'hotel-after', 'A bare travel crib', 'Only its own mattress and sheet.')]))
+ + card('First, where will he sleep?', 'Ask before you go, or bring a travel crib.', pair([('no', 'NOT FOR SLEEP', 'hotel-before', 'An adult bed or couch', 'Not even for a quick nap.'), ('ok', 'His own space', 'hotel-after', 'A bare travel crib', 'Only its own mattress and sheet.')]))
  + card('Pack a little bit of home.', 'His usual sleep sack, bedtime book and feeding supplies.', link('Trip packing list'), 'kit')
  + card('When you get there, look around.', '', photo('away-room', [('Bare play yard', 34, 64), ('Bags up high', 60, 6)])
         + elist(['Cords and medicines out of reach', 'Crib away from blinds and heaters', 'Small things off the floor', 'Stairs blocked, if he’s moving']) + para('Keep pets supervised, and share food rules kindly.'))

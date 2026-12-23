@@ -206,7 +206,7 @@ P['fx-airport'] = (tabs(FK, FL, 1)
 P['fx-board'] = (tabs(FK, FL, 2)
  + vhero('ON BOARD', 'Those little ears might need a hand.', 'Swallowing helps his ears pop. Offer a feed or pacifier going up and down.', curve())
  + card('During takeoff and landing.', '', kits([('moon', 'Already asleep?', 'Let him sleep. Sleeping babies swallow, too.'),
-                                                ('plane', 'In the carrier?', 'Take him out for takeoff and landing.')]))
+                                                ('plane', 'In the carrier?', 'Take him out for taxiing, takeoff and landing.')]))
  + card('And the rest of the flight?', '', rows([('moon', 'He’s fallen asleep', 'In his own seat, keep him buckled in his car seat. On your lap, keep holding him.'),
                                                ('diaper', 'He needs a fresh diaper', 'Ask which bathroom has a changing table.')]))
  + gk('He’s allowed to be on that plane, too.', 'If he cries, comfort him however works. Most people get it.', 'heart')

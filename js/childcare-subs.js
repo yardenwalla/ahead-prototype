@@ -69,20 +69,22 @@
         + next('Next · side by side', 'What would a Tuesday look like?', 'Compare how each kind of care works.', d('compare'))
         : note(`${n} of 4 answered. Your matches show up here once you’ve answered all four.`));
   }
-  function compare() {
-    const T = [
-      ['clock', 'Hours', ['Set hours', 'Set, often flexible', 'Your schedule', 'Agreed together']],
-      ['people', 'How much individual attention?', ['How many babies per teacher?', 'How many kids, and what ages?', 'Just {o}, or a share?', 'Anyone else to look after?']],
-      ['coin', 'What you pay', ['Tuition', 'Tuition, often similar', 'Salary and taxes', 'What you agree']],
-      ['thermo', 'When {s’s} sick', ['Stays home', 'Stays home', 'Usually still on', 'Usually still on']],
-      ['shield', 'When they’re off', ['Usually covered', 'May close', 'Find backup', 'Find backup']]];
-    return hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
-      + card('Start with {p} day.', '', rows([['blocks', 'Daycare center', 'Little friends, several teachers, a group routine.', d('center')], ['house', 'Home daycare', 'A smaller group, mixed ages, a familiar caregiver.', d('home')], ['face', 'Nanny', '{P} own space, {p} own rhythm, one familiar grown-up.', d('nanny')], ['heart', 'Family care', 'Familiar faces and little routines of their own.', d('family')]]))
-      + card('Now, what about your day?', 'Every arrangement is different, but here’s what to ask about.', `<div class="ccs-cmp"><div class="hd"><b>Center</b><b>Home</b><b>Nanny</b><b>Family</b></div>${T.map(([n, t, c, x]) => `<div class="rw"><div class="lb">${svg(n)}<b>${t}</b></div><div class="cl">${c.map(v => `<span>${v}</span>`).join('')}</div>${x ? `<small>${x}</small>` : ''}</div>`).join('')}</div>`)
-      + gtk('coin', 'The weekly rate isn’t the whole story.', 'Factor in commuting, closures, deposits and backup care.')
-      + plain('Still between two?', 'Visit both and see how the everyday details feel.', 'chats', link('When to start looking', d('plan')))
-      + next('Next · before you decide', 'What will it really cost?', 'Look beyond the weekly rate.', d('pay'));
-  }
+  // One question at a time (Dec 23, Yarden: four columns were cramped on a phone). Tap a question, read four full-width answers.
+  const CMP = [
+    ['Hours', ['Set hours. Ask what happens if you’re late.', 'Set hours, but often more flexible.', 'Your schedule, once you’ve agreed on it.', 'Whatever you work out together.']],
+    ['Attention', ['Shared. Ask how many babies per teacher.', 'Shared. Ask how many kids, and what ages.', 'Just {o}, unless it’s a share.', 'Just {o}, unless they’re watching others.']],
+    ['Cost', ['Tuition.', 'Tuition, often similar to a center’s.', 'Their pay, plus employer taxes.', 'Whatever you agree on.']],
+    ['Sick days', ['{S} {stay|stays} home.', '{S} {stay|stays} home.', 'They can usually still come.', 'They can usually still help.']],
+    ['Days off', ['Usually covered by someone else.', 'They may close, so have a backup.', 'You’ll need a backup.', 'You’ll need a backup.']]];
+  window.ccsCmp = (b, i) => { const c = b.closest('.card'); c.querySelectorAll('[data-q]').forEach(x => { x.hidden = +x.dataset.q !== i; }); c.querySelectorAll('.ccs-cq button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', j === i); }); };
+  const cmpCard = h => card(h, 'Tap what matters most to you.', `<div class="ccs-cq" role="group" aria-label="What to compare">${CMP.map(([t], i) => `<button class="${i ? '' : 'on'}" aria-pressed="${!i}" onclick="ccsCmp(this,${i})">${t}</button>`).join('')}</div>`
+    + CMP.map(([, a], i) => `<div data-q="${i}"${i ? ' hidden' : ''}>${rows([['blocks', 'Daycare center', a[0]], ['house', 'Home daycare', a[1]], ['face', 'Nanny', a[2]], ['heart', 'Family care', a[3]]])}</div>`).join(''));
+  const compare = () => hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
+    + cmpCard('Here’s how they compare.')
+    + card('And what about {p} day?', '', rows([['blocks', 'Daycare center', 'Little friends, several teachers, a group routine.', d('center')], ['house', 'Home daycare', 'A smaller group, mixed ages, a familiar caregiver.', d('home')], ['face', 'Nanny', '{P} own space, {p} own rhythm, one familiar grown-up.', d('nanny')], ['heart', 'Family care', 'Familiar faces and little routines of their own.', d('family')]]))
+    + gtk('coin', 'The weekly rate isn’t the whole story.', 'Factor in commuting, closures, deposits and backup care.')
+    + plain('Still between two?', 'Visit both and see how the everyday details feel.', 'chats', link('When to start looking', d('plan')))
+    + next('Next · before you decide', 'What will it really cost?', 'Look beyond the weekly rate.', d('pay'));
   const plan = () => hero('YOUR SEARCH', 'Is it too late to start?', 'Not necessarily. Spots can fill months ahead, so start asking now.', 'cal')
     + card('You only need two things to start.', '', tiles([['flag', 'Your start date', 'Even a rough month helps.'], ['wallet', 'Your budget', 'A range is fine.']]))
     + card('Work backward from {p} first day.', 'A rough timeline, not a deadline.', when([['Now', 'Ask about infant spots, waitlists and fees.'], ['Around 3 months before', 'Tour daycares or start meeting nannies.'], ['6–8 weeks before', 'Check references and confirm your choice.'], ['2 weeks before', 'Sort paperwork and arrange a practice visit.']]))
@@ -100,10 +102,10 @@
     + gtk('people', 'Love the nanny idea, not the price?', 'A nanny share may lower the cost, if both families can agree on the arrangement.', link('How a nanny share works', d('share')))
     + next('Next · your search', 'Is it too late to start?', 'When to call, tour and decide.', d('plan'));
   const help = () => hero('EXTRA HELP', 'What would make this week easier?', 'You don’t have to be going back to work to need another pair of hands.', 'heart')
-    + card('What would you love a little help with?', '', `<div class="tiles">${[['help-doula', 'Postpartum doula', 'Newborn help while you recover.'], ['help-night', 'Night nanny', 'Help with overnight baby care.'], ['help-family', 'Family or friends', 'A familiar face for a few hours.'], ['help-sitter', 'Babysitter', 'Time for an evening out.']].map(([i, t, s]) => `<div class="t"><img src="assets/childcare/${i}.jpg" alt="" loading="lazy"><b>${t}</b><small>${s}</small></div>`).join('')}</div>`)
+    + card('What would you love a little help with?', '', `<div class="tiles">${[['help-doula', 'Postpartum doula', 'Helps you heal, feed and settle in.'], ['help-night', 'Night nanny', 'Covers the night, so you can sleep.'], ['help-family', 'Family or friends', 'Holds {o} while you shower.'], ['help-sitter', 'Babysitter', 'Time for an evening out.']].map(([i, t, s]) => `<div class="t"><img src="assets/childcare/${i}.jpg" alt="" loading="lazy"><b>${t}</b><small>${s}</small></div>`).join('')}</div>` + link('Find a babysitter', d('hire-sitter')))
+    + card('Is someone staying the night?', 'Talk these through before you go to bed.', trio([['moon', 'Sleep', 'On {p} back, in an empty crib'], ['bottle', 'Feeds', 'A bottle, or wake you?'], ['shield', 'Training', 'Infant CPR, and references']]))
     + plain('Where do you find someone good?', 'Ask other parents, your hospital or pediatrician, or a reputable local agency.', 'chats')
-    + gtk('cal', 'Check before you book.', 'Some employers and insurance plans help cover postpartum support. Popular providers may book weeks ahead.')
-    + next('Next · just a few hours', 'A familiar face for nights out.', 'Find a sitter. Start with a quick message.', d('hire-sitter'));
+    + gtk('cal', 'Check before you book.', 'Some employers and insurance plans help cover postpartum support. Popular providers may book weeks ahead.');
 
   /* ---------- finding and hiring ---------- */
   const HIRE = {
@@ -260,8 +262,8 @@
       + card('And little by little, look for these signs.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'One rough day is just one day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
       + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['sun', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]) + more('If you’re still worried, talk about what could change.'))
-      + card('And then come the inevitable sick days.', '', `<div class="ccs-vs"><div class="ok"><b>Often okay</b><small>A mild runny nose, if {s’s} otherwise well.</small></div><div class="no"><b>Keep {o} home</b><small>${m < 3 ? 'A fever of 100.4°F or higher' : m < 4 ? 'A fever over 101°F' : 'A fever over 101°F with other symptoms'}, vomiting or diarrhea.</small></div></div>` + more('Every place has its own sick-day policy, so ask for it.'))
-      + up('steth', 'When to call {p} pediatrician.', `If {s’s} drinking much less, {have|has} fewer wet diapers, {seem|seems} unusually sleepy or {have|has} a fever of ${m < 3 ? '100.4°F' : m < 6 ? '101°F' : '103°F'} or higher.${m < 3 ? ' At this age, don’t wait.' : ''}`)
+      + card('And then come the inevitable sick days.', '', `<div class="ccs-vs"><div class="ok"><b>Often okay</b><small>A mild runny nose, if {s’s} otherwise well.</small></div><div class="no"><b>Keep {o} home</b><small>${m < 3 ? 'A fever of 100.4°F or higher' : m < 6 ? 'A fever of 101°F or higher' : 'A fever over 101°F with other symptoms'}, vomiting or diarrhea.</small></div></div>` + more('Every place has its own sick-day policy, so ask for it.'))
+      + up('steth', 'When to call {p} pediatrician.', m >= 3 && m < 6 ? `At {p} age, 101°F means a call, too. So does drinking much less, fewer wet diapers or being unusually sleepy.` : `If {s’s} drinking much less, {have|has} fewer wet diapers, {seem|seems} unusually sleepy or {have|has} a fever of ${m < 3 ? '100.4°F' : m < 6 ? '101°F' : '103°F'} or higher.${m < 3 ? ' At this age, don’t wait.' : ''}`)
       + (m >= 9 ? note('Around 12–18 months, many centers move babies up a room. Ask for a few short visits first.') : '')
       + plain('And if something feels seriously wrong?', 'You don’t have to wait for a check-in.', 'flag', link('When to act right away', d('act')))
       + next('Next · when plans change', 'Well, there go today’s plans.', 'Have a plan for the days {s} {need|needs} to stay home.', d('backup')); };

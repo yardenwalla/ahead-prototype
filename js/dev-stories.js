@@ -39,6 +39,7 @@
     arms: '<circle cx="12" cy="10" r="3"/><path d="M12 13v7M12 15 6 9V5M12 15l6-6V5"/>',
     stand: '<circle cx="9" cy="5.5" r="2.5"/><path d="M9 8v7l-1 5M9 15l2.5 5M9 10.5l6-.5M15 9h6v11h-6Z"/>',
     walk: '<circle cx="11" cy="5" r="2.5"/><path d="M11 7.5 10 14l-3 6M10 14l4 2 1 4M10.5 9.5 7 12M11 9.5l4 2"/><path d="M18 8h3m-1.5-1.5L21 8l-1.5 1.5"/>',
+    towel: '<circle cx="8" cy="12" r="5"/><circle cx="8" cy="12" r="2"/><path d="M8 7h9a5 5 0 0 1 0 10H8"/>',
     stop: '<path d="M8.5 4h7L20 8.5v7L15.5 20h-7L4 15.5v-7Z"/><path d="M8.5 12h7"/>',
     clap: '<path d="M7 19 4 12l2-1 2 3 1-8h2l1 6M17 19l3-7-2-1-2 3-1-8h-2l-1 6M12 2v1.5"/>',
     roll: '<circle cx="12" cy="13" r="4.5"/><path d="M4 11a8.5 8.5 0 0 1 15-3.5M20 4v4h-4"/><path d="M4 21h16"/>'
@@ -160,10 +161,20 @@
       + one(6, 'Heard it yet?', 'laugh out loud', ['laugh', 'Laughs out loud', 'At a game or a funny face.', 'Laughs']))
   };
 
+  /* ---------- Making tummy time easier (Dec 23): why is it hard? → give a boost → still no? → sleepy? → play ---------- */
+  const pins = (src, alt, l, pos) => `<div class="photo"><img src="${D + src}.jpg" alt="${F(alt)}" style="object-position:${pos || '50% 50%'}">${l.map(([t, x, y, side]) => `<span class="ah-pin is-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(t)}</span></span>`).join('')}</div>`;
+  const tummy = () => page('tummy', hero('Making tummy time easier', 'Not a fan? Fair enough.', 'There’s not much to see face down. A little boost helps {o} look up.',
+      pins('tummy-newborn', 'A newborn on a floor mat with a rolled towel under the chest and both arms in front', [['Rolled towel', 42.5, 70, 'b'], ['Arms in front', 76, 72, 'b']]))
+    + sec('So, give {o} a boost.', 'Only when {s’s} awake and you’re right beside {o}. When looking up is easier, {s’ll} try for longer.', round([['towel', 'Roll it', 'A small towel'], ['belly', 'Tuck it', 'Under {p} chest'], ['face', 'Join {o}', 'Down at {p} level']]))
+    + media('Still not having it?', '', 'tummy-side', 'Try {p} side for a bit.', 'Put the towel behind {p} back, and stay right there.')
+    + `<section class="card peach feature"><div class="spot">${BED}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>${F('Eyes getting heavy?')}</h2><p>${F('Move {o} onto {p} back in {p} own sleep space. Tummy time is only for when {s’s} awake.')}</p></div></section>`
+    + sec('Ready to play down there?', 'A bold picture or a slow song gives {o} something to look up for.', '', ['Tummy time games', 'chg:Development:d:more:2']));
+
   const firstSounds = ref => page('sounds', hero('First little sounds', 'That little “aah” was a hello.', '{S’s} finding out {s} {have|has} a voice, and that you answer it.',
       tiles([['ms/m2-sounds', 'Little sounds', '“Ah,” “eh”', 'A baby making a small sound'], ['ms/m4-coos', 'Coos', '“Ooo,” “aah”', 'A baby cooing'], ['ms/m4-sounds-back', 'Answering', 'You, then {o}', 'A mom and baby talking face to face']]))
-    + sec('What do you even talk about?', 'Whatever you’re doing right now. Hearing you talk is how {s} {learn|learns} to talk.', tiles([['play-change-chat', 'Diaper chat', 'Say what you’re doing', 'A dad talking to his baby at the changing table'], ['play-book-voices', 'A picture book', 'It’s not too early', 'A mom reading to her baby']]))
-    + media('Then leave a little gap.', '', 'play-song-listen', 'Sing a line, then stop.', 'A sound, a look or a kick can all be {p} turn.')
+    + sec('What do you even talk about?', 'Whatever you’re doing right now. Hearing you talk is how {s} {learn|learns} to talk.', tiles([['play-change-chat', 'Diaper chat', 'Say what you’re doing', 'A dad talking to his baby at the changing table'], ['play-book-voices', 'A picture book', 'It’s not too early', 'A mom reading to her baby']]), ['More play ideas', 'chg:Development:d:more:' + ref])
+    + media('Then leave a little gap.', '', 'play-song-listen', 'Say a line, then count to five.', 'A sound, a look or a kick can all be {p} turn.')
+    + good('eye', 'Looking away is fine, too.', '{S’s} taking a little break. Wait, and {s’ll} be back.')
     + (ref < 4 ? one(2, 'What did {s} say?', 'make sounds besides crying', ['chat', 'Makes little sounds', 'Not just crying.', 'Makes sounds beyond crying'])
       : firstsBy(4, 'Now you’re having a chat.', [['chat', 'Coos', 'Soft and sing-songy.', 'Coos'], ['note', 'Answers you', 'You talk, then {s} {do|does}.', 'Makes sounds back to you'], ['arms', 'Calls you back', 'With a sound or a wiggle.', 'Uses sounds or movement to keep your attention']])));
   const sounds = {
@@ -221,15 +232,14 @@
     + good('clock', 'It does get easier.', 'It often starts around 9 months, and fades by about age 2. Bedtime can feel it, too.', ['Easier bedtime goodbyes', 'chg:Sleep:d:goodbye'])
     + firstsBy(9, 'Signs {s} {miss|misses} you.', [['heart', 'Reacts when you go', 'Looks, reaches or cries.', 'Reacts when you leave'], ['face', 'Loves peekaboo', 'Waits for your face.', 'Enjoys peekaboo']]));
 
-  const waving = () => page('waving', hero('Waving bye-bye', 'Bye-bye! Bye-bye! Bye-bye!', 'Once {s} {get|gets} the hang of it, everybody gets a wave. Even the fridge.', big('tile-12-talking', 'A baby waving', '50% 30%'))
-    + sec('Show {o} how it’s done.', '{S} {learn|learns} it by watching you do it, again and again.', tiles([['play-hello-wave', 'Wave together', 'At every goodbye', 'A mom and baby waving'], ['play-mirror-faces', 'In the mirror', 'Two babies to wave at', 'A mom and baby at a mirror']]))
-    + good('clock', 'Did you miss it?', 'First waves often come late, once everyone’s out the door. {S’s} catching on.')
-    + say('Wave at everything.', 'The dog, the bus, the bathwater going down. More goodbyes, more practice.')
+  const waving = () => page('waving', hero('Waving bye-bye', 'Everyone’s gone. Now {s} {wave|waves}.', 'First waves often show up late, once the door’s already closed. {S’s} catching on.', big('tile-12-talking', 'A baby waving', '50% 30%'))
+    + sec('Give {o} lots of little goodbyes.', 'The dog, the bus, the bathwater going down. {S} {learn|learns} it by watching you.', tiles([['play-hello-wave', 'Wave together', 'At every goodbye', 'A mom and baby waving'], ['play-mirror-faces', 'In the mirror', 'Two babies to wave at', 'A mom and baby at a mirror']]))
     + one(12, 'Was that a wave?', 'wave goodbye', ['hand', 'Waves goodbye', 'On time or not.', 'Waves goodbye']));
 
   const steps = () => page('steps', hero('Standing and first steps', 'One hand on the sofa. Then none.', '{S’ll} spend weeks practicing for those few seconds.',
-      big('walk-steps', 'A baby taking first steps', '50% 50%;aspect-ratio:1/1'))
+      tiles([['walk-pull', 'Pulling up', 'Both hands on', 'A baby pulling up to stand at a sofa'], ['walk-cruise', 'Cruising', 'Along the sofa', 'The same baby stepping sideways along the sofa'], ['walk-steps', 'Letting go', 'Just a step or two', 'The same baby taking a step without holding on']]))
     + say('Should {s} be walking by now?', 'Most babies aren’t yet. First steps often come between 12 and 15 months.')
+    + K().card({ tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting up is easier than getting down.', p: '{S} may stand in {p} crib and cry because {s’s} stuck. Gently bend {p} knees and help {o} sit, and {s’ll} get it.' })
     + media('Give {o} a reason to let go.', '', 'gen/cruise-to-you.png', 'You, down low, arms open.', 'Or a favorite toy, a step past the end of the sofa.')
     + heads(TV, 'Now {s} can reach the good stuff.', 'Strap dressers and TVs to the wall before {s} {pull|pulls} up on one.', ['Secure the furniture', 'chg:Safety:d:step:anchor'])
     + `<section class="card"><h2>What about shoes?</h2><div class="corner">${K().A.foot()}</div><p>${F('Bare feet are best inside. {S} can feel the floor and grip it. Save shoes for outside.')}</p></section>`
@@ -256,7 +266,7 @@
       if (a === 'rolling') return rolling();
       if (a === 'steps') return steps();
       if (a === 'head') return head(Number(b) === 4 ? 4 : 2);
-      const solo = { feet, mouthing, name: named, understands, copying, goodbyes, waving }[a];
+      const solo = { tummy, feet, mouthing, name: named, understands, copying, goodbyes, waving }[a];
       if (solo) return solo();
       const set = { hands, smiles, sounds, figuring }[a];
       if (set) return near(set, b)();

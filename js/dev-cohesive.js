@@ -68,8 +68,8 @@
           stats: [['To start', '3–5 min', '2–3 times a day'], ['By 7 weeks', '15–30 min', 'Over the whole day']],
           sub: 'When do you fit it in?', round: [['heart', 'Your chest', 'Face to face'], ['mat', 'After a change', 'On the mat'], ['lap', 'On your lap', 'Belly down']],
           after: 'Not {p} favorite thing? Try your chest, or take a break if {s} {get|gets} upset.',
-          links: [['Making tummy time easier', 'chg:Development:d:idea:2:tummy-picture']] },
-        { h: 'Then one day, that little head comes up!', corner: 'head', p: 'Just for a moment at first. By 2 months, look for {o} lifting {p} head on {p} tummy.',
+          links: [['Making tummy time easier', 'chg:Development:d:tummy']] },
+        { h: 'Then one day, that little head comes up!', cornerPhoto: D + 'ms/m2-head.jpg', p: 'Just for a moment at first. By 2 months, look for {o} lifting {p} head on {p} tummy.',
           links: [['How head control develops', 'chg:Development:d:head:2']] }],
       firsts: ['{P} favorite thing to look at? You.', [['eye', 'Watching your face', 'Get close and talk to {o}.', 'Social', /face/i, 'smiles:2'],
         ['heart', '{P} first real smile', 'Smile, then give {o} a moment.', 'Social', /smile/i, 'smiles:2'],
@@ -83,7 +83,7 @@
       cards: [
         { h: 'Your first little conversations.', p: 'Say something, then give {o} a chance to answer.',
           chat: [['smile', '“Hi, Maya!”', 'You'], ['clock', 'Give {o} a beat.', 'You pause'], ['chat', '“Aah!”', '{P} turn']],
-          after: 'A smile or a wiggle counts as an answer.', links: [['More ways to chat with {o}', 'chg:Development:d:idea:4:sound-answer']] },
+          after: 'A smile or a wiggle counts as an answer.', links: [['More ways to chat with {o}', 'chg:Development:d:sounds:4']] },
         { h: 'Wait, did {s} just swipe at that?', p: 'First a swipe, then a toy {s} can hold. Give {o} something easy to reach.',
           tiles: [[D + 'toy-gym.jpg', 'Toy overhead', 'Look and swipe'], [D + 'toy-rattle.jpg', 'Light rattle', 'Hold and shake'], [D + 'toy-mirror.jpg', 'Baby mirror', 'A face to study']],
           links: [['How grasping develops', 'chg:Development:d:hands:4']] },
@@ -194,13 +194,13 @@
   // Pictures that arrive after the first fit change nothing here (fixed aspect), but fonts can.
 
   /* ---------- Pieces ---------- */
-  const link = ([t, to], cls = '') => `<a class="link${cls}" role="button" tabindex="0" onclick="${go(to)}"><span class="fit">${F(t)}</span><b>›</b></a>`;
+  const link = ([t, to, at], cls = '') => `<a class="link${cls}" role="button" tabindex="0" onclick="${go(to)}${at ? `;openAt('${at}')` : ''}"><span class="fit">${F(t)}</span><b>›</b></a>`;
   function card(c) {
     if (c.tint) {
       const fl = (c.flinks || (c.flink ? [c.flink] : [])).map(x => link(x)).join(''); // Dec 17: divided rows, like Sleep and Childcare
       return `<section class="card ${c.tint} feature"><div class="spot">${A[c.spot](c.tint === 'peach' ? PEACH : null)}</div><div class="copy"><div class="eyebrow">${F(c.eyebrow).toUpperCase()}</div><h2>${F(c.h)}</h2><p>${F(c.p)}</p>${fl}</div></section>`;
     }
-    let inner = `<h2>${F(c.h)}</h2>` + (c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;
+    let inner = `<h2>${F(c.h)}</h2>` + (c.cornerPhoto ? `<img class="cornerph" src="${c.cornerPhoto}" alt="">` : c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;
     if (c.stats) inner += `<div class="stats">${c.stats.map((s, i) => `<div class="stat c${i}"><small>${F(s[0])}</small><strong>${F(s[1])}</strong><span>${F(s[2])}</span></div>`).join('')}</div>`;
     if (c.sub) inner += `<h3 class="sub">${F(c.sub)}</h3>`;
     if (c.round) inner += `<div class="symptoms">${c.round.map((r, i) => `<div><span class="qicon c${i}">${nomarks(A[r[0]]())}</span><strong>${F(r[1])}</strong><small>${F(r[2])}</small></div>`).join('')}</div>`;
