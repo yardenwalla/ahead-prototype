@@ -115,7 +115,7 @@
           links: [['Building {p} bedtime routine', 'Sleep:d:routine:young']] },
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
-          flinks: [['Fussy evenings and bedtimes', 'Sleep:d:rough:young']] },
+          flinks: [['Fussy evenings and bedtimes', 'Sleep:d:fussy:young']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, the swaddle comes off.',
           p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
           flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }],
@@ -128,7 +128,7 @@
       link: ['What’s changing and how to help', 'Sleep:d:regress'],
       cards: [
         { h: 'So what do you do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
-          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:wakes'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:props']] },
+          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:pause'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:props']] },
         { h: 'Could {s} learn to fall back asleep?', p: 'Bedtime is a good place to start practicing.',
           tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
           after: 'Still needs you? That’s okay. Try another night.',
@@ -151,7 +151,7 @@
         { h: 'But naps don’t always go to plan.', corner: 'clock', p: 'One short or missed nap can throw off the rest of the day.',
           bubbles: [['clock', 'Up already?', 'Sleep:d:shortnap'], ['moon', 'Still asleep?', 'Sleep:d:napwake'], ['heart', 'Won’t nap at all?', 'Sleep:d:naphelp:fight']],
           after: 'Up early and calm? Give {o} a moment. {S} may not be done yet.',
-          links: [['What to do when a nap goes off plan', 'Sleep:d:naphelp:fight']] },
+          links: [['What to do when a nap goes off plan', 'Sleep:d:naps']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Ready for {p} own room?',
           p: 'Share a room, not a bed, for at least 6 months.',
           flinks: [['Moving {o} to {p} own room', 'Sleep:d:where']] }],
@@ -169,18 +169,18 @@
           links: [['Making the switch to two naps', 'Sleep:d:catnap']] },
         { h: 'So when can you make plans?', p: 'A regular wake-up time gives the day its rhythm.',
           pick: 'wake',
-          links: [['How to set {p} regular nap times', 'Sleep:d:day:3']] },
+          links: [['How to set {p} regular nap times', 'Sleep:d:regular']] },
         { h: 'Well, so much for the schedule.', corner: 'clock', p: 'Some days won’t go quite to plan.',
           bubbles: [['sun', 'Awake way too early?', 'Sleep:d:hiccup:early'], ['clock', 'A very short nap?', 'Sleep:d:shortnap'], ['moon', 'Missed the second nap?', 'Sleep:d:naphelp:skip']],
           after: 'Missed one? Try again, or make bedtime earlier.',
-          links: [['When naps go off plan', 'Sleep:d:naphelp:fight']] },
+          links: [['When naps go off plan', 'Sleep:d:naps']] },
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Sometimes it’s not the schedule at all.',
           p: 'The crib is now a gym. Or {s} just {do|does}n’t want you to go.',
-          flinks: [['New moves at bedtime', 'Sleep:d:nightwake'], ['When goodbye gets a little harder', 'Sleep:d:goodbye']] },
+          flinks: [['New moves at bedtime', 'Sleep:d:moves'], ['When goodbye gets a little harder', 'Sleep:d:goodbye']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Now, lower that mattress.',
           p: 'Lower it before {s} sits, and all the way before {s} stands.',
           flinks: [['Lowering {p} crib mattress', 'Sleep:d:mattress']] }],
-      next: ['usually 12–18 months', 'One big nap, right in the middle.', 'Your mornings are about to open up.', null]
+      next: ['usually 12–18 months', 'One big nap, right in the middle.', 'Your mornings are about to open up.', 'Sleep:d:after']
     }
   ];
   window.SLEEP_COHESIVE = STAGES;

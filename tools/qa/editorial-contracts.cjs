@@ -96,12 +96,16 @@ for(const age of [0,1,2,3]) {
 // The sample must contain the nap count displayed above it, with ordered times.
 for(let age=5;age<=12;age++)for(const answer of ['Stay','Yes']) {   // Nov 12: Longer nights runs to 5 months, so the nap example day starts at 5
   const b=family(age,{twoNaps:answer,swaddleStopped:'Yes',mattressLowest:'Yes'});
-  b.run("openPage('chg:Sleep:d:day')");const html=b.html();
-  const count=Number(html.match(/Example day · (\d+) naps/)[1]);
-  check((html.match(/data-sample-nap=/g)||[]).length===count,'Sample day matches the displayed nap count');
-  const times=[...html.matchAll(/<time datetime="(\d\d):(\d\d)"/g)].map(m=>Number(m[1])*60+Number(m[2]));
-  check(times.length>=6 && times.every((v,i)=>i===0||v>times[i-1]),'Example day has actual, increasing clock times');
-  check(times.at(-1)>=19*60 && times.at(-1)<=20*60,'Example bedtime fits the displayed bedtime range');
+  // Dec 22: "Nap schedule" opens the planner for the baby's stage. From a 7 am wake-up it must plan that stage's naps, in order.
+  b.run("openPage('chg:Sleep:d:day')");const two=/data-?.*dz-plan-3|id="dz-plan-3"/.test(b.html()),v=two?3:2;
+  check(new RegExp(`id="dz-plan-${v}"`).test(b.html()),'Nap schedule opens a day planner');
+  b.run(`dzPlan(${v},'ev',0);openPage('chg:Sleep:d:day')`);const html=b.html();
+  check((html.match(/dz-k-(nap|cat)"/g)||[]).length===(two?2:3),'The planned day has the nap count of its stage');
+  if(answer==='Yes') check(two,'Two naps reported opens the two-nap day');
+  const at=t=>{const m=t.match(/^(\d+)(?::(\d\d))?/),pm=/pm/.test(t)&&!/am/.test(t),h=+m[1]%12+(pm?12:0);return h*60+(+m[2]||0)};
+  const times=[...html.matchAll(/dz-tl-time">([^<]+)</g)].map(m=>at(m[1]));
+  check(times.length===(two?4:5) && times.every((x,i)=>i===0||x>times[i-1]),`The planned day runs in order (${times})`);
+  check(times.at(-1)>=18*60+30 && times.at(-1)<=20*60,'The planned bedtime is a reasonable one');
 }
 for(const age of [0,1,2,3]) {
   const b=family(age);b.run("openPage('chg:Sleep:d:day')");
