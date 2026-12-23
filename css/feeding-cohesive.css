@@ -979,3 +979,8 @@
 #main .fdx.fw .grow .m i{background:#883b5e}
 #main .fdx.fw .grow span{font-size:14px;font-weight:650;display:block;margin-top:4px}
 #main .fdx.fw .hero h1,#main .fdx.fw .hero .herocopy>p,#main .fdx.fw .card h2,#main .fdx.fw .card p,#main .fdx.fw .card .copy h2,#main .fdx.fw .card .copy p,#main .fdx.fw .hero p{text-wrap:wrap!important}
+
+#main .fdx.fw .kinds.two{grid-template-columns:repeat(2,1fr)}
+#main .fdx.fw .kinds.two img{aspect-ratio:4/3}
+#main .fdx.fw.fbite{padding:0!important;margin:14px 0!important;width:auto;max-width:none}
+#main .fdx.fw.fbite .card{margin:0!important}

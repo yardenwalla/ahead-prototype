@@ -137,7 +137,7 @@ window.FDX_STAGES=[
  next:['around 6 months','So, what’s {p} first food going to be?','Let’s find something in the kitchen.']},
 {eyebrow:'First foods · around 6 months',title:'So, what’s {p} first food going to be?',lead:'Chances are, it’s in your kitchen. Start with iron, since {p} stores run low around now.',
  viz:`<div class="viz"><p class="vh">No perfect first food. Just easy picks.</p><div class="tiles three picks"><div class="t pk on" data-i="0"><img src="assets/feeding_new/ff-oat.jpg" alt=""><b>Fortified oats</b></div><div class="t pk" data-i="1"><img src="assets/feeding_new/ff-lentil.jpg" alt=""><b>Lentils</b></div><div class="t pk" data-i="2"><img src="assets/feeding_new/ff-avo.jpg" alt=""><b>Avocado</b></div></div><div class="fbub" style="--x:16.6%"><b>Iron in every spoonful.</b><span>Stir iron-fortified baby oatmeal into his usual milk until smooth.</span></div></div>`,
- link:'Find something to try',linkGo:'foodlist',
+ link:'Find something to try',linkGo:'firsts',
  cards:[
   {h:'Picked one? Let’s try it.',p:'After {p} milk, when {s’s} awake and happy.',steps:[['bottle','Usual milk','Keep it going'],['bowl','Little taste','Soft & safe',1],['sun','Back to play','At {p} pace']],after:'Start with one little offering a day.',links:[['From kitchen to high chair','rfsways'],['Gagging or choking?','rfsgag']]},
   {h:'And {p} first little sips.',corner:'cup',p:'Offer a few sips of water with {p} food. Milk is still {p} main drink.',links:[['Water & {p} first cup','rfscups']]},
@@ -1063,7 +1063,7 @@ const milkSolids=()=>page(
  hero('FITTING FOOD INTO HIS DAY','One little taste a day.','That’s the only change. {P} milk stays the same.',
   `<div class="slotrow on"><p><b>{P} day with food</b><span>example</span></p>${slot('mfmmmmm')}</div><p class="ends"><span>Morning</span><span>Evening</span></p>`)
  +sec(`<h2>So when do you offer it?</h2>${side(F+'ready-hero.jpg','Between hungry and full. Give {o} a little milk first, then a teaspoon or two of food.')}${tip('Too hungry, and {s}’ll only want {p} milk.')}`)
- +sec(`<h2>If milk does it all, why start?</h2><p class="lead">${fm()?'{S’s} learning a whole new way to eat. Foods rich in iron are a great place to begin.':'{S’s} learning to eat, and the iron {s} was born with is running low. These help.'}</p>${strip([[F+'iron-meat.jpg','Meat'],[F+'iron-beans.jpg','Beans'],[F+'iron-oats.jpg','Baby cereal']],'three')}${tip('Look for “iron-fortified” on the cereal box.')}${lnk('Find something to try','foodlist')}`)
+ +sec(`<h2>If milk does it all, why start?</h2><p class="lead">${fm()?'{S’s} learning a whole new way to eat. Foods rich in iron are a great place to begin.':'{S’s} learning to eat, and the iron {s} was born with is running low. These help.'}</p>${strip([[F+'iron-meat.jpg','Meat'],[F+'iron-beans.jpg','Beans'],[F+'iron-oats.jpg','Baby cereal']],'three')}${tip('Look for “iron-fortified” on the cereal box.')}${lnk('Popular first foods','firsts')}`)
  +sec(`<h2>Then {p} menu grows with {o}.</h2>${strip3([[N+'menu-6.jpg','6 months','A few tastes'],[N+'menu-9.jpg','9 months','Small meals'],[N+'menu-12.jpg','12 months','Family meals']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'{S} can have a little water, too.',p:'From 6 months, offer sips with meals. Keep it to 8 oz a day, so {s} has room for milk.',flinks:[['Which cup do I buy?','rfscups']]}));
 
@@ -1086,6 +1086,68 @@ const wait=()=>page(
  +card({tint:'gtk',eyebrow:'Good to know',spot:'bowl',h:'Dairy isn’t off the menu.',p:'Pasteurized plain yogurt and soft cheese are fine.'})
  +sec(`<h2>Season yours last.</h2>${rows([['salt','Skip added salt and sugar.','Take out {p} portion first. Salt is hard on {p} kidneys.']])}`));
 
+// That first bite, food by food (6–8 months): what to use, how it should look, a flavor that goes with it.
+const BITE={avocado:["Fork", "Ripe avocado turns creamy in seconds.", "Smooth, with no firm bits. If it won’t mash, it isn’t ripe yet.", "A squeeze of lime, or a pinch of cumin"],
+banana:["Fork", "Ripe banana mashes almost to a purée.", "Thick and a little sticky, so stir in some of {p} milk to loosen it.", "A little fresh ginger, finely grated"],
+sweetpotato:["Fork or blender", "Mash it while it’s hot. If you see strings, blend it.", "Like smooth mashed potato. Thin it with {p} milk or water.", "Mild paprika or cumin"],
+strawberry:["Blender", "A fork leaves slippery chunks.", "Smooth and loose. Too runny? Stir it into oatmeal or yogurt.", "Finely chopped mint or basil"],
+apple:["Blender", "Even soft-cooked apple stays grainy with a fork.", "Like smooth applesauce.", "A little fresh ginger, finely grated"],
+pear:["Blender", "Pear has tiny grains that a fork leaves behind.", "Smooth and loose. Too runny? Stir in baby oatmeal.", "A little fresh ginger, finely grated"],
+peach:["Fork or blender", "Very ripe peach mashes easily. Blend it if it’s stringy.", "Soft and juicy, with no skin.", "Finely chopped mint or basil"],
+mango:["Blender", "Mango has strings that a fork can’t break up.", "Silky, with no strings.", "A squeeze of lime"],
+blueberry:["Fork or blender", "Cook them first. If the skins stay whole, blend.", "Thick and jammy, with no round berries left.", "A squeeze of lemon"],
+raspberry:["Fork", "They fall apart as soon as you press.", "Flat, with no firm berries. Easy to stir into yogurt.", "Finely chopped mint"],
+melon:["Just a knife", "There’s nothing to cook or mash.", "It should squash easily between your fingers.", "A squeeze of lime"],
+watermelon:["Just a knife", "There’s nothing to cook or mash.", "Soft and juicy, with every seed out.", "Finely chopped mint"],
+kiwi:["Just a knife", "Ripe kiwi is already soft.", "It should give when you press it.", ""],
+orange:["Just a knife", "There’s nothing to cook or mash.", "Big and juicy, with the seeds out.", ""],
+grapes:["Just a knife", "Cut each one lengthwise into four.", "Long and thin, with nothing round left.", ""],
+cherry:["Just a knife", "Take out the pit, then quarter it.", "Small and flat, with nothing round left.", ""],
+pineapple:["Blender", "It’s stringy, so a fork isn’t enough.", "Tiny bits stirred into yogurt, with no strings.", "Finely chopped mint"],
+papaya:["Knife or fork", "Cut it for {p} hands, or mash it for a spoon.", "Soft enough to squash with no effort.", "A squeeze of lime"],
+broccoli:["Blender", "A fork leaves lots of tiny loose bits.", "Smooth. Too watery? Stir in some mashed potato.", "A pinch of garlic powder, or a squeeze of lemon"],
+carrot:["Blender", "Carrot stays grainy with a fork, even when it’s soft.", "Smooth. Add water a spoonful at a time.", "Fresh dill or a pinch of cumin"],
+peas:["Blender", "A fork leaves the skins behind.", "Smooth, with no loose skins. Strain it if you see some.", "Finely chopped mint"],
+greenbeans:["Steam it", "Cook them longer than you would for yourself.", "They should squash easily, with no crunch.", "A pinch of garlic powder"],
+zucchini:["Steam or roast", "It goes soft quickly.", "It should squash easily, but still hold together.", "Finely chopped basil or dill"],
+cauliflower:["Steam or roast", "Leave the florets big, so {s} can hold the stem.", "The top and the stem should both squash.", "Mild paprika or cumin"],
+cucumber:["Just a knife", "It stays raw, so its size is what keeps it safe.", "Longer than {p} fist, with the skin off.", "Finely chopped dill"],
+spinach:["Blender", "Leaves stay stringy with a fork.", "Very fine, and stirred into another mash.", "A pinch of garlic powder"],
+potato:["Fork", "Skip the blender. It turns potato gluey.", "Smooth and moist. Thin it with {p} milk.", "Finely chopped chives"],
+tomato:["Just a knife", "Ripe tomato is already soft.", "A big, juicy wedge {s} can suck on.", "Finely chopped basil"],
+corn:["Boil it", "Cook the cob until the kernels are tender.", "A piece short enough to hold with two hands.", "A squeeze of lime"],
+squash:["Roast it", "For a spoon, it mashes with a fork.", "It should squash easily, with no stringy bits.", "A pinch of thyme"],
+beets:["Roast it", "For a spoon, blend it. A fork leaves it grainy.", "A fork should slide in with no effort.", "Finely chopped dill"],
+pepper:["Roast it, then peel", "The skin is hard to chew, so it comes off.", "Soft, floppy strips.", "A pinch of cumin"],
+asparagus:["Steam it", "Cook it until it bends.", "It should squash all the way down the stem.", "A squeeze of lemon"],
+egg:["Fork", "Mash fully cooked egg with a little of {p} milk.", "Moist and crumbly, with no big rubbery pieces.", "Finely chopped chives"],
+salmon:["Fork", "It flakes apart, then mashes into something moist.", "Fine flakes, with no bones and no dry clumps.", "Finely chopped dill, or a squeeze of lemon"],
+chicken:["Blender", "A fork leaves dry strings.", "Smooth and moist. Loosen it with water or no-salt broth.", "A pinch of thyme or cumin"],
+beef:["Blender", "Ground beef stays pebbly with a fork.", "Smooth and moist. Loosen it with water or no-salt broth.", "A pinch of cumin or garlic powder"],
+beans:["Fork or blender", "If the skins stay whole, blend.", "Creamy, not pasty. Stir in water to loosen it.", "A pinch of cumin"],
+lentils:["Fork", "Red lentils fall apart as they cook.", "Like thick oatmeal. Stir in water to loosen it.", "A pinch of cumin, or finely grated ginger"],
+tofu:["Fork", "Soft tofu mashes right away.", "Creamy, with only tiny soft bits.", "A little fresh ginger, finely grated"],
+turkey:["Blender", "Ground turkey stays pebbly with a fork.", "Smooth and moist. Loosen it with water or no-salt broth.", "A pinch of thyme"],
+pork:["Blender", "Even tender pork leaves strings with a fork.", "Smooth and moist. Loosen it with its own cooking juices.", "A pinch of mild paprika"],
+whitefish:["Fork", "It flakes as soon as you press.", "Soft and moist, with every bone out.", "A squeeze of lemon, or finely chopped parsley"],
+tuna:["Fork", "Mash it into avocado or potato, since it’s dry on its own.", "Moist all the way through, with no dry clumps.", "A squeeze of lemon"],
+shrimp:["Blender", "It’s springy, so a fork won’t break it down.", "Tiny bits, stirred into something smooth.", "A pinch of garlic powder"],
+chickpeas:["Blender", "A fork leaves the skins and firm centers.", "Smooth, like hummus. Thin it with water.", "A pinch of cumin"],
+nutbutter:["Just stir", "Never straight from the jar. It’s too sticky to swallow safely.", "Thin enough to drip off the spoon.", ""],
+oatmeal:["Just stir", "Baby oatmeal is fine as it is. Blend regular oats before you cook them.", "Runny at first, so it slides off the spoon.", "Mashed pear or banana"],
+rice:["Blender", "Loose grains are tricky on a spoon at first.", "Soft and thick, like porridge.", "A little fresh ginger, finely grated"],
+quinoa:["Just stir", "Cook it soft, then stir it into something smooth.", "Spread all the way through, with no dry clumps.", "A pinch of cumin"],
+cheese:["A fine grater", "Thick shreds clump together in {p} mouth.", "Thin and soft, or melted into egg.", ""],
+cottage:["Fork", "A quick mash breaks up the curds.", "Small, soft and moist.", "Mashed peach"],
+yogurt:["Nothing", "It’s already smooth enough.", "It should slide off the spoon.", "Mashed berries"],
+pasta:["Boil it extra soft", "Cook it a few minutes past the package time.", "It should squash flat between your fingers.", "Finely chopped basil"],
+toast:["Toast it lightly", "Too soft turns gummy. Too crisp is scratchy.", "Firm enough to hold, but not hard.", ""],
+plum:["Just a knife", "Very ripe plum is already soft.", "It should squash easily, with the skin off.", ""],
+raisins:["A sharp knife", "Soak them first, then chop very fine.", "Tiny soft bits, stirred all the way in.", ""],
+hummus:["Nothing", "It’s already smooth enough.", "Stiff? Stir in water until it slides off the spoon.", "A squeeze of lemon"]};
+const firstBite=id=>{const b=BITE[id];if(!b)return '';
+ const f=/fork|blender/i.test(b[0]);
+ return `<div class="fdx fw fbite">${sec(`<h2>Making that first bite.</h2>${rows([[f?'spoon':'squish',f?(b[0]==='Fork'?'A fork is enough.':b[0]==='Blender'?'Use a blender.':b[0]==='Knife or fork'?'A knife or a fork.':'Fork or blender.'):b[0]==='Nothing'?'No prep needed.':b[0]+'.',b[1]],['eye','How it should look',b[2]]].concat(b[3]?[['leaf','A little flavor',b[3]+'.']]:[]))}${b[3]?tip('Try it plain first. Then a pinch is plenty, with no salt or sugar.'):''}${lnk('How smooth, how soft, how big?','rfsways')}`)}</div>`};
 const portion=()=>page(
  hero('HIS PORTION, MADE SAFE','Same grapes. Safer shape.','Whole, they can block {p} airway. Quartered the long way, {s} can handle them.',
   fig2([[F+'no-grapes.jpg','Yours','Whole and round'],[F+'sv-grape-quarter.jpg','{P}','Quartered lengthwise']]))
@@ -1096,31 +1158,52 @@ const portion=()=>page(
  +sec(`<h2>Take {p} out before the salt.</h2>${side(N+'ml-{p}-dinner.jpg','Too much is hard on {p} kidneys. Set {p} aside, then season yours.')}${lnk('Gagging or choking? Know the difference','rfsgag')}`));
 
 const gag=()=>page(
- hero('GAGGING OR CHOKING?','Can you hear {o}?','Gagging is noisy, and it protects {p} airway. Choking is often quiet, and blocks it.',
-  `<div class="cmp2"><figure><img src="${F}gag.jpg" alt=""><b class="ok">Gagging</b><small>Noisy. Tongue pushes out. {S} can still breathe.</small></figure><figure><img src="${N}rs-choke.jpg" alt=""><b class="no">Choking</b><small>Weak or silent cough. Can’t cry or breathe.</small></figure></div>`)
+ hero('GAGGING OR CHOKING?','Can {s} breathe and cough?','If yes, {s’s} gagging, and that protects {o}. If not, {s’s} choking.',
+  `<div class="cmp2"><figure><img src="${F}gag.jpg" alt=""><b class="ok">Gagging</b><small>Coughs hard, tongue out. {S} can still breathe.</small></figure><figure><img src="${N}rs-choke.jpg" alt=""><b class="no">Choking</b><small>Weak cough or none. High-pitched sounds, or can’t cry.</small></figure></div>`)
  +sec(`<h2>If {s’s} choking, act right away.</h2>${`<div class="prows big">${[[F+'choke-call.jpg','Call 911 on speaker.','Or have someone call while you start.'],[F+'choke-back.jpg','Give 5 back blows.','Face down, head low and supported. Firm blows between {p} shoulders.'],[N+'rs-chest.jpg','Give 5 chest thrusts.','Face up, head low. Heel of one hand, just below {p} nipples.']].map((x,i)=>`<div><img src="${x[0]}" alt=""><div><b>${num(i+1)}${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div>`}
-  <div class="urgent3"><p>Repeat 5 and 5 until it’s out. If {s} {stop|stops} responding, start CPR on a flat surface. 911 will guide you.</p></div>`)
+  <div class="urgent3"><p>Repeat 5 and 5 until it’s out. If {s} {stop|stops} responding, start CPR on a flat surface. 911 will guide you.</p></div>${tip('Skin turning blue or gray? Treat it as choking, even if you can hear {o}.')}`)
  +sec(`<h2>Two things not to do.</h2>${rows([['mouth','Don’t sweep {p} mouth.','Only take out food you can see and reach.'],['tummy','No Heimlich on babies.','Tummy thrusts can hurt {o} under 1. Use chest thrusts.']])}`)
  +sec(`<h2>Only gagging? Let {o} work it out.</h2><p class="lead">Stay close and calm. It gets less common with practice.</p>`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Take an infant CPR class.',p:'It’s easier to learn these moves before you need them.'}));
 
 const W=[['Banana',N+'rs-ban-spoon.jpg','Mash it up and wait for {o} to open {p} mouth.',N+'rs-ban-hand.jpg','Long enough to poke out of {p} fist.'],['Beef',N+'rs-beef-puree.jpg','Blend cooked beef with a little liquid until smooth.',N+'rs-beef-log.jpg','Soft ground beef, shaped into a finger-length log.'],['Egg',F+'al-egg.jpg','Scrambled all the way through, then mashed.',F+'opt-egg.jpg','A thin omelet, cooked through, cut into strips.'],['Avocado',F+'tx-avo-2.jpg','Ripe avocado, mashed with a fork.',F+'opt-avocado.jpg','Thick wedges that stick out of {p} fist.']];
 const ways=()=>page(
- hero('FROM KITCHEN TO HIGH CHAIR','Let’s make that first bite.','Mash it for a spoon, or cut it for {p} hands. Either way works.',
-  tabsOn(0,W.map(w=>[w[0],fig2([[w[1],'On a spoon',w[2]],[w[3],'In {p} hands',w[4]]])])))
- +sec(`<h2>${num(1)}Is it soft enough?</h2>${side(F+'squish2.jpg','Give it a squeeze. If it squashes easily between your fingers, {p} gums can handle it.')}`)
- +sec(`<h2>${num(2)}Now, sit {o} up.</h2>${side(N+'rs-seated.jpg','Buckled in, upright, feet supported. It helps {o} swallow safely.')}`)
- +sec(`<h2>${num(3)}Offer it, then wait.</h2><p class="lead">Let {o} come to the food. That’s how {s} {learn|learns} to be in charge.</p>${fig2([[N+'rs-spoon-use.jpg','With a spoon','Hold it near {p} mouth.'],[N+'rs-ban-hand.jpg','With {p} hands','Put a strip on {p} tray.']])}`)
- +sec(`<h2>${num(4)}One bite, and {s’s} done?</h2>${side(N+'ff-nottoday.jpg','That counts as a meal. When {s} {turn|turns} away, stop there and try again tomorrow.')}${lnk('How much food is enough?','ffamount')}`)
- +sec(`<h2>Banana’s only the beginning.</h2>${side(F+'tray.jpg','See how to serve each food at {p} age.')}${lnk('See all 59 foods','foodlist')}`));
+ hero('FROM KITCHEN TO HIGH CHAIR','Let’s make that first bite.','Tap how you’d like to serve it. You can always do both.',
+  `<div class="kinds two">${[[N+'rs-ban-spoon.jpg','On a spoon'],[N+'rs-ban-hand.jpg','In {p} hands']].map(([s,t],j)=>`<a role="button" tabindex="0" data-pt="${j}" class="${j?'':'on'}"><img src="${s}" alt=""><b>${t}</b></a>`).join('')}</div>`)
+ +`<div data-pp="0">`
+ +sec(`<h2>A fork is often enough.</h2><p class="lead">It depends on what’s left behind when you mash.</p>${fig2([[N+'ff-avo.jpg','Use a fork','Avocado, banana, soft tofu and egg turn creamy.'],[N+'rs-beef-puree.jpg','Use a blender','Meat, peas and carrots stay grainy or stringy.']])}${tip('No matter which, cook it until a fork slides right in first.')}`)
+ +sec(`<h2>Let the spoon tell you if it’s smooth.</h2><p class="lead">Scoop some up and tilt the spoon.</p>${fig2([[N+'tex-right.jpg','Just right','It slides off, with no lumps.'],[N+'tex-thick.jpg','Too thick','It sticks. Stir in {p} milk or water.']])}${tip('Add a teaspoon of liquid at a time. It thins faster than you’d think.')}`)
+ +`</div><div data-pp="1" hidden>`
+ +sec(`<h2>Give it a squish first.</h2>${side(F+'squish2.jpg','Squeeze a piece between your thumb and finger. If it squashes easily, {p} gums can do it, too.')}${tip('Still firm in the middle? Cook it a few more minutes.')}`)
+ +sec(`<h2>Cut it big enough to hold.</h2>${side(F+'opt-avocado.jpg','About as long and wide as your finger, so some sticks out of {p} fist.')}${tip('Too slippery? Roll it in crushed baby cereal.')}`)
+ +`</div>`
+ +sec(`<h2>It doesn’t have to be bland.</h2><p class="lead">Once {s’s} had a food on its own, add a pinch of flavor.</p>${tiles3([['leaf','Herbs','Dill, basil, mint'],['bowl','Mild spices','Cumin, paprika'],['drop','A squeeze','Lemon or lime']])}${tip('Skip salt, sugar and honey for now.')}`)
+ +sec(`<h2>Now, sit {o} up and wait.</h2>${side(N+'rs-seated.jpg','Buckle {o} in, feet supported. Hold the food where {s} can see it, and let {o} lean in.')}`)
+ +sec(`<h2>{S} might gag. That’s okay.</h2>${side(F+'gag.jpg','It’s how {s} {learn|learns} to move food around. If {s’s} coughing and breathing, stay close and let {o} clear it.')}${lnk('Gagging or choking? Know the difference','rfsgag')}`)
+ +sec(`<h2>One bite, and {s’s} done.</h2>${side(N+'ff-nottoday.jpg','That counts as a meal. When {s} {turn|turns} away, stop there and try again tomorrow.')}${lnk('See how to make each food','foodlist')}`));
+
+// Popular first foods: where to start, and an order for anyone who wants one
+const go=k=>`role="button" tabindex="0" onclick="openPage('chg:Feeding:mock:serve-${k}')"`;
+const picks=l=>`<div class="cmp2 rc">${l.map(([k,src,t,s])=>`<figure ${go(k)}><img src="${src}" alt=""><b>${t}</b><small>${s}</small></figure>`).join('')}</div>`;
+const firsts=()=>page(
+ hero('POPULAR FIRST FOODS','Not sure where to start?','Any of these is a good first food. Tap one to see how to make it.',
+  tabsOn(0,[['Easiest',picks([['avocado',N+'ff-avo.jpg','Avocado','Mash with a fork'],['banana',N+'ff-banana.jpg','Banana','Mash with a fork'],['sweetpotato',N+'ff-sweet.jpg','Sweet potato','Cook, then mash'],['pear',F+'sv-pear-puree.jpg','Pear','Cook, then blend']])],
+   ['Iron-rich',picks([['oatmeal',N+'ff-oat.jpg','Baby oatmeal','Stir in {p} milk'],['lentils',N+'ff-lentil.jpg','Red lentils','Simmer, then mash'],['beef',N+'rs-beef-puree.jpg','Beef','Cook, then blend'],['beans',F+'iron-beans.jpg','Beans','Rinse, then mash']])],
+   ['Allergens',picks([['nutbutter',N+'al-pb-thin.jpg','Peanut butter','Thin it with water'],['egg',F+'al-egg.jpg','Egg','Cook through, mash'],['yogurt',N+'al-yog-bowl.jpg','Yogurt','Ready as it is'],['salmon',F+'sv-salmon-mash.jpg','Salmon','Flake, then mash']])]]))
+ +sec(`<h2>There’s no perfect order.</h2><p class="lead">But if you’d like one to follow, here’s an easy way in.</p>${steps([['Begin with two or three easy ones.','Let {o} get used to a spoon and new tastes.'],['Add iron, then offer it every day.','The iron {s} was born with is running low.'],['Bring in peanut and egg.','Once a few foods have gone well. One at a time.'],['Then follow your own kitchen.','Make a soft version of what you’re eating.']])}${lnk('Introducing allergens safely','ffallergens')}`)
+ +sec(`<h2>Go as fast as you like.</h2><p class="lead">A new food every day or one a week, both are fine. Just space out the allergens.</p>${lnk('Find a pace that suits you','combine')}`)
+ +sec(`<h2>Now, to the kitchen.</h2>${side(N+'tex-right.jpg','See when a fork is enough, and how smooth it should be.')}${lnk('From kitchen to high chair','rfsways')}`)
+ +sec(`<h2>Something else in the fridge?</h2>${side(F+'tray.jpg','Look up how to serve it at {p} age.')}${lnk('See all 59 foods','foodlist')}`));
 
 const cups=()=>page(
  hero('HIS FIRST CUP','Which cup comes first?','Open or straw. Both teach {o} to sip, and {s} only needs a little water.',
-  strip3([[N+'cup-open.jpg','Open cup','With your help.'],[N+'cup-straw-sq.jpg','Straw cup','Easy on the go.'],[N+'cup-sippy.jpg','Sippy cup','You can skip it.']]),
+  strip3([[N+'cup-open.jpg','Open cup','With your help'],[N+'cup-straw-sq.jpg','Straw cup','Easy on the go'],[N+'cup-sippy.jpg','Sippy cup','You can skip it']]),
   'Start around 6 months.')
- +sec(`<h2>Why skip the sippy?</h2>${side(N+'cup-sippy.jpg','{S} drinks from it like a bottle. The other two teach {o} to sip.')}`)
- +sec(`<h2>Expect to wear some of it.</h2><p class="lead">Drinking from a cup takes practice.</p>${steps([['Pour just a splash.','Tiny sips give {o} time to swallow.'],['Bring it to {p} lips.','Tilt it a little and go slowly.'],['Keep it at the table.','A few sips with each meal.']])}`)
- +sec(`<h2>And what goes in it?</h2>${nums([['4–8 oz','Water a day is plenty'],['No juice','Until after {p} first birthday']])}${tip('Breast milk or formula can go in there, too.')}`));
+ +sec(`<h2>Hold the open cup for {o}.</h2><p class="lead">Expect to wear some.</p>${steps([['Pour just a splash.','There’s less to spill, and less to swallow.'],['Rest the rim on {p} bottom lip.','Wait for {o} to open {p} mouth.'],['Tilt until water touches {p} lips.','Then bring it back down so {s} can swallow.']])}`)
+ +sec(`<h2>{S} chews the straw. Now what?</h2><p class="lead">{S} {don’t|doesn’t} know there’s water in it yet. Show {o}.</p><div class="wide"><img src="${N}straw-trick.jpg" alt="" style="object-position:50% 40%"></div>${steps([['Trap a little water.','Dip the straw, then cover the top with your finger.'],['Bring it to {p} lips.','Lift your finger so a few drops fall in.'],['Wait for {o} to close and suck.','Then try it with the straw in the cup.']])}`)
+ +sec(`<h2>Let {o} look inside.</h2>${side(N+'cup-look.jpg','Take the lid off so {s} can see the water. Then sip from yours, and let {o} copy you.')}${tip('A straw can take weeks to click. A few tries at each meal is plenty.')}`)
+ +sec(`<h2>Fill it with plain water.</h2>${nums([['4–8 oz','Water a day is plenty'],['No juice','Until after {p} first birthday']])}${tip('Breast milk or formula can go in there, too.')}`)
+ +sec(`<h2>You can skip the sippy.</h2><p class="lead">{S} drinks from a spout much like a bottle, so {s} isn’t learning anything new.</p>`));
 
 /* ================= First foods ================= */
 const face=()=>page(
@@ -1139,12 +1222,15 @@ const amt=()=>{const d=days(),on=d>=240?2:d>=205?1:0, m=nurse(),f=fm();return pa
 
 const slot=l=>`<div class="slots">${[...l].map(x=>`<i class="${x}">${x==='f'?I.bowl:nurse()?I.drop:I.bottle}</i>`).join('')}</div>`;
 const day=()=>{const d=days(),n=d>=240?2:d>=205?1:0;return page(
- hero('A DAY WITH SOLIDS','{Are|Is} {s} ready for meal two?','Yes, if {s’s} swallowing well and still wants more. There’s no set date.',
-  `${[['First tastes','one meal','mfmmmmm'],['As {s} {learn|learns}','two meals','mfmmfmm'],['By 8 months','two or three','mfmfmfm']].map((x,i)=>`<div class="slotrow${i===n?' on':''}"><p><b>${x[0]}</b><span>${x[1]}</span></p>${slot(x[2])}</div>`).join('')}<p class="ends"><span>Morning</span><span>Evening</span></p>`,
-  'An example. Night feeds stay the same.')
- +sec(`<h2>So where does the new one go?</h2>${side(F+'first-foods.jpg','In a gap between two milk feeds. Keep {p} milk as it is.')}`)
- +sec(`<h2>Go by {p} mood, not the clock.</h2>${rows([['bottle','Too hungry?','Offer some milk first.'],['clock','Just had a big feed?','Wait a little while.'],['play','Happy and curious?','Perfect. Pull up {p} high chair.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'sun',h:'Which meal comes first?',p:'Whichever one is calmest at your house.'}))};
+ hero('BUILDING UP TO MORE MEALS','When do you add a meal?','Once the first one is going well. For most babies, it goes something like this.',
+  `${[['First few weeks','one meal','mfmmmmm'],['Around 7 months','two meals','mfmmfmm'],['By 8 or 9 months','two or three','mfmfmfm']].map((x,i)=>`<div class="slotrow${i===n?' on':''}"><p><b>${x[0]}</b><span>${x[1]}</span></p>${slot(x[2])}</div>`).join('')}<p class="ends"><span>Morning</span><span>Evening</span></p>`,
+  'A guide, not a deadline. Night feeds stay the same.')
+ +sec(`<h2>{S}’ll show you {s’s} ready.</h2><p class="lead">Look for these most days, not only once.</p>${rows([['mouth','{S} opens up for the spoon.','Or {s} reaches for the food {r}.'],['bowl','{S} finishes, and wants more.','A tablespoon or two goes down easily.'],[mk(),'{S’s} still drinking {p} usual milk.','Food adds to it. It doesn’t replace it yet.']])}`)
+ +sec(`<h2>Not there yet?</h2>${side(N+'ff-cue-away.jpg','Stay at one meal and keep it short. A week or two can make a big difference.')}`)
+ +sec(`<h2>Slip the second one into a gap.</h2>${side(F+'first-foods.jpg','Pick a time between two milk feeds that you can keep most days.')}`)
+ +sec(`<h2>Nothing new to cook.</h2><p class="lead">Start with foods {s} already knows, and make one of them rich in iron.</p>${fig2([[N+'ff-oat.jpg','Breakfast','Oats + mashed pear'],[N+'ff-lentil.jpg','Lunch','Lentils + sweet potato']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'sun',h:'Then comes dinner.',p:'When two meals feel easy, add a third. Many babies are there by around 9 months.'})
+ +foot('Still refusing most food after a month of trying? Bring it up with {p} pediatrician.'))};
 
 // The allergen tracker: which of the 9 {s}'s tried, saved per baby (same place as before).
 const KEY='ahead-fv3-allergens', dob=()=>{try{return (typeof profile!=='undefined'&&profile&&profile.dob)||''}catch(e){return ''}};
@@ -1169,7 +1255,7 @@ const lessMilk=()=>page(
  hero('MILK & MEALS','Less interested in milk?','Food is new and exciting. Milk is the same old menu.',
   `<p class="qlab">If the meal comes first</p>${order(['bowl','Meal','Full tummy'],[mk(),'Milk','Less interested'])}<p class="qlab">Try milk first</p>${order([mk(),'Milk','Hungry and ready'],['bowl','Meal','A little later'],1)}`,
   '{S} still needs plenty of milk.')
- +sec(`<h2>Did {p} meals get big, fast?</h2>${side(N+'ff-lentil.jpg','A full bowl leaves less room for milk. Build up slowly.')}${lnk('How much food is enough?','ffamount')}`)
+ +sec(`<h2>{P} meals may have grown fast.</h2>${side(N+'ff-lentil.jpg','A full bowl leaves less room for milk. Build up slowly.')}${lnk('How much food is enough?','ffamount')}`)
  +sec(`<h2>Or is something bugging {o}?</h2>${rows([['eye','Everything’s more interesting now.','A calm, dim room helps.'],['nose','A stuffy nose or sore gums?','Drinking can be uncomfortable for a few days.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'A little less can be normal.',p:nurse()?'Shorter feeds can still be full feeds. Check {p} wet diapers and growth.':'Keep offering {p} usual feeds, and let {o} stop when {s’s} full.'})
  +help('Drinking much less, fewer wet diapers or very sleepy?','Call {p} pediatrician now.'));
@@ -1180,16 +1266,18 @@ const tx=(l,h,p,m)=>`${strip(l,'three')}${say(h,p)}<p class="mv">${m}</p>`;
 const textures=()=>{const on=days()>=213?1:0,b=fingerFirst();const P=tabsOn(on,[['Smooth',tx([[N+'ff-avo.jpg','Avocado'],[N+'ff-oat.jpg','Oatmeal'],[N+'ff-lentil.jpg','Lentils']],'Silky and a little runny.','Blend it, then thin it with {p} usual milk.','Move on when {s} {swallow|swallows} it easily.')],['Mashed',tx([[N+'ff-sweet.jpg','Sweet potato'],[N+'ff-banana.jpg','Banana'],[N+'ff-eggbits.jpg','Egg']],'A few little lumps.','Swap the blender for a fork.','Move on when {s} {eat|eats} them easily.')],['Pieces',tx([[N+'ff-avospear.jpg','Avocado'],[N+'ff-broc.jpg','Broccoli'],[N+'ff-sp-dice.jpg','Sweet potato']],'Soft pieces to feed {r}.','Start with finger-length strips {s} can hold.','Go pea-size once {s} can pinch them.')]]);
  const B=tabsOn(on,[['Strips',tx([[N+'ff-avospear.jpg','Avocado'],[N+'rs-ban-hand.jpg','Banana'],[N+'ff-broc.jpg','Broccoli']],'Something to get {p} hands on.','Soft and finger-length, so a little sticks out of {p} fist.','Move on when {s} can pinch with {p} thumb and finger.')],['Pieces',tx([[N+'ff-ban-dice.jpg','Banana'],[N+'ff-egg-dice.jpg','Egg'],[N+'ff-sp-dice.jpg','Sweet potato']],'Look at that little pinch!','Soft and pea-size, so {s} can pick them up.','Move on when {s} {chew|chews} soft pieces easily.')],['More to chew',tx([[F+'plate-chicken.jpg','Chicken'],[N+'ff-toast.jpg','Toast'],[F+'rc-shrimprice.jpg','Rice']],'A little more like your plate.','Shredded meat, toast and soft-cooked rice.','Up next: family meals, cut {p} size.')]]);
  return page(
- hero('BITE BY BITE','What’s next on {p} tray?','A little more to chew, one step at a time.',
+ hero('BEYOND SMOOTH PURÉES','When can you go lumpier?','Sooner than you might think. Often a few weeks after {p} first bites.',
   `<div class="path"><span>{S} started with</span><a role="button" tabindex="0" data-pt="0" class="${b?'':'on'}">Purées</a><a role="button" tabindex="0" data-pt="1" class="${b?'on':''}">Finger foods</a></div><div data-pp="0"${b?' hidden':''}>${P}</div><div data-pp="1"${b?'':' hidden'}>${B}</div>`)
- +sec(`<h2>But {s} hardly has any teeth.</h2>${side(F+'squish2.jpg','{P} gums can mash anything your fingers can easily squash.')}`)
- +sec(`<h2>And if {s} gags?</h2><p class="lead">It’s a reflex that protects {o} while {s} {learn|learns}. Stay close and calm.</p>${lnk('Gagging or choking? Know the difference','rfsgag')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'carrot',h:'Earlier is easier.',p:'New textures before 9 months can help {o} take to more foods later.'})
- +sec(`<h2>Change the lumps, not the food.</h2><p class="lead">If {s’s} not a fan, make a favorite a little chunkier each time.</p><div class="wide"><img src="${F}textures.jpg" alt=""></div>`))};
+ +sec(`<h2>You don’t have to guess.</h2><p class="lead">{S’s} ready when you see these three.</p>${rows([['chair','{S} sits up steadily.','{P} head stays up for the whole meal.'],['hand','{S} brings food to {p} mouth.','Or {p} spoon, {p} toys, your sleeve.'],['bowl','Smooth food is easy now.','{S} swallows it without pushing it back out.']])}${tip('No teeth yet? {S} {don’t|doesn’t} need them. {P} gums do the mashing.')}`)
+ +sec(`<h2>Work up to lumps.</h2><p class="lead">Go one small step at a time, with a food {s} {like|likes}.</p><div class="wide"><img src="${F}textures.jpg" alt=""></div>${steps([['Make it thicker.','Still smooth, with less liquid.'],['Blend it less.','Leave a few small, soft lumps.'],['Switch to a fork.','Every lump should squash between your fingers.'],['Offer soft pieces.','Finger-length first, then pea-size once {s} can pinch.']])}`)
+ +sec(`<h2>Then watch what {s} does.</h2>${rows([['heart','{S} swallows it?','{S’s} got this. Offer it again tomorrow.'],['redo','{S} gags, then keeps going?','That’s part of learning. Stay calm and offer another bite.'],['refuse','{S} spits it out?','Try a smaller, softer lump, and keep offering.']])}${tip('It’s tempting to go back to all smooth. Staying there can make lumps harder later.')}${lnk('Gagging or choking? Know the difference','rfsgag')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'carrot',h:'Sooner is easier.',p:'Babies who first meet lumps after 9 months can be fussier about new foods.'})
+ +foot('Gagging or coughing at most meals? Ask {p} pediatrician.'))};
 
 const fingers=()=>{const t=(a,b,c)=>`<div class="tl3 g3"><div><small>First foods</small><b>${a[0]}</b><span>${a[1]}</span></div><div class="on"><small>Learning</small><b>${b[0]}</b><span>${b[1]}</span></div><div><small>Toddler</small><b>${c[0]}</b><span>${c[1]}</span></div></div>`;return page(
  hero('FEEDING HIMSELF','One skill at a time.','Fingers usually come first. The spoon and cup take longer.',
-  tabsOn(0,[['Fingers',wide(N+'le-pincer.jpg','50% 40%')+t(['Whole hand','Rakes it in'],['Pinch','Picks up peas'],['Tiny bits','Even crumbs'])+say('Thumb, meet finger.','Offer soft, pea-size pieces to pick up.')],['Spoon',wide(F+'fl-textures.jpg','40% 30%')+t(['You load it','{S} {steer|steers}'],['{S} {dip|dips} it','With your help'],['{S} {scoop|scoops}','All by {r}'])+say('You load, {s} {steer|steers}.','Hand {o} a loaded spoon. Keep a spare for you.')],['Cup',wide(F+'g-cups.jpg','30% 50%')+t(['You hold it','{S} {sip|sips}'],['Together','{S} {tip|tips} it'],['{S} holds it','Spills and all'])+say('Hands on, hands near.','Let {o} tip it {r}, with your hand close by.')+lnk('Which cup do I buy?','rfscups')]]))
+  tabsOn(0,[['Fingers',wide(N+'le-pincer.jpg','50% 40%')+t(['Whole hand','Rakes it in'],['Pinch','Picks up peas'],['Tiny bits','Even crumbs'])+say('First {s} rakes, then {s} pinches.','Offer finger-length strips until {s} can pinch. Then try pea-size pieces.')],['Spoon',wide(F+'fl-textures.jpg','40% 30%')+t(['You load it','{S} {steer|steers}'],['{S} {dip|dips} it','With your help'],['{S} {scoop|scoops}','All by {r}'])+say('You load, {s} {steer|steers}.','Hand {o} a loaded spoon. Keep a spare for you.')],['Cup',wide(F+'g-cups.jpg','30% 50%')+t(['You hold it','{S} {sip|sips}'],['Together','{S} {tip|tips} it'],['{S} holds it','Spills and all'])+say('Hands on, hands near.','Let {o} tip it {r}, with your hand close by.')+lnk('Which cup do I buy?','rfscups')]]))
+ +sec(`<h2>Wait for the pinch to go smaller.</h2>${side(N+'ml-pinch.jpg','Once {s} can pinch with {p} finger and thumb, often around 9 months. Until then, keep them finger-length.')}${tip('Too small, too soon, and {s} can’t pick them up yet.')}`)
  +sec(`<h2>Bring two spoons.</h2>${side(N+'ml-scoop.jpg','{S} practices with one while you sneak in bites with the other.')}`)
  +sec(`<h2>Expect it to end up in {p} hair.</h2><p class="lead">Squishing food is how {s} {get|gets} to know it. Wipe up at the end.</p><div class="wide"><img src="${N}ml-alldone.jpg" alt="" style="object-position:50% 30%"></div>`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'{S} may eat a little less.',p:'Feeding {r} is hard work. If {s} {get|gets} frustrated, help with a few spoonfuls.'}))};
@@ -1241,15 +1329,16 @@ const one=()=>{const b=nurse()||feed()!=='Formula';return page(
  +(b?sec(`<h2>Still nursing or pumping?</h2><p class="lead">Keep going or stop whenever you’re ready.</p>${lnk('Ready to stop? Here’s how','wean')}`):''))};
 
 const combine=()=>page(
- hero('INTRODUCING & COMBINING FOODS','Oats today. What’s next?','Add one new food every 3 to 5 days. The ones {s} {know|knows} can stay on the menu.',
-  strip3([[N+'ff-oat.jpg','Days 1–3','Oats'],['assets/feeding/sv-pear-puree.jpg','Days 4–6','Oats + pear'],[N+'ff-lentil.jpg','Days 7–9','+ lentils']]),
-  'An example. Pick foods your family eats.')
- +sec(`<h2>Why wait a few days?</h2><p class="lead">If something doesn’t agree with {o}, you’ll know which food it was. Once {s’s} fine with one, it can go in with the others.</p>`)
+ hero('INTRODUCING & COMBINING FOODS','How fast should you go?','That’s up to you. Some families try something new every day. Others take it slower.',
+  tabsOn(0,[['A new food daily',strip3([[N+'ff-oat.jpg','Monday','Oats'],[F+'sv-pear-puree.jpg','Tuesday','Pear'],[N+'ff-lentil.jpg','Wednesday','Lentils']])+say('More flavors, sooner.','{S} gets used to lots of tastes and textures early on.')],
+   ['Every few days',strip3([[N+'ff-oat.jpg','Days 1–3','Oats'],[F+'sv-pear-puree.jpg','Days 4–6','Add pear'],[N+'ff-lentil.jpg','Days 7–9','Add lentils']])+say('Easier to keep track.','If something upsets {p} tummy, you’ll have a good idea what it was.')]]))
+ +sec(`<h2>Allergens are the ones to space out.</h2>${side(N+'al-pb-thin.jpg','Try peanut, egg and the rest one at a time. If {s} reacts, you’ll know which it was.')}${tip('Severe eczema or a food allergy already? Ask {p} pediatrician what pace is right for {o}.')}${lnk('Introducing allergens safely','ffallergens')}`)
+ +sec(`<h2>Then start mixing.</h2><p class="lead">Once {s’s} had a food, it can go in with anything else.</p>${fig2([[N+'al-pb-oats.jpg','Stir it in','Peanut butter in {p} oats'],[F+'sv-yogurt-fruit.jpg','Swirl it','Mashed berries in yogurt']])}`)
  +sec(`<h2>{S} spat out the pear. Now what?</h2>${side(N+'ff-nottoday.jpg','Bring it back another day. Liking a food can take 10 tries or more.')}${tip('Put a tiny taste next to something {s} already likes.')}`)
- +sec(`<h2>Then keep the variety coming.</h2><p class="lead">Over a few weeks, try for some of each.</p>${tiles3([['bowl','Iron-rich','Meat, beans, oats'],['leaf','Fruit & veg','Every color'],['egg','Allergens','One at a time']])}${lnk('Find something to try','foodlist')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'carrot',h:'Veggies don’t have to go first.',p:'There’s no proof that starting with fruit gives babies a sweet tooth.'}));
+ +sec(`<h2>Don’t track every bite.</h2><p class="lead">Something rich in iron every day. Then a mix of the rest over the week.</p>${tiles3([['bowl','Iron-rich','Meat, beans, oats'],['leaf','Fruit & veg','Every color'],['egg','Allergens','A few times a week']])}${lnk('Popular first foods','firsts')}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'carrot',h:'Fruit first is fine.',p:'There’s no proof that starting with fruit gives babies a sweet tooth.'}));
 
-return {portion,ready,milkSolids,allergens,wait,gag,ways,cups,face,amt,day,tracker,lessMilk,textures,fingers,mlday,mlamt,allMilk,ideas,one,combine,
+return {firstBite,firsts,portion,ready,milkSolids,allergens,wait,gag,ways,cups,face,amt,day,tracker,lessMilk,textures,fingers,mlday,mlamt,allMilk,ideas,one,combine,
  _al:{tried,save,names:Object.fromEntries(AL.map(a=>[a[0],a[1]])),open:k=>{alOpen=AL.findIndex(a=>a[0]===k)}}};
 })();
 
@@ -1380,6 +1469,10 @@ return {portion,ready,milkSolids,allergens,wait,gag,ways,cups,face,amt,day,track
     if (/^serve/.test(k)) { const hd = q('header.fb-plain'); if (!hd) return '';
       const w = document.createElement('div'); w.className = 'fdx fw libtop'; w.innerHTML = H(hd.querySelector('.fb-eb') ? hd.querySelector('.fb-eb').innerHTML : 'How to serve', hd.querySelector('h1').innerHTML, hd.querySelector('h1 + p') ? hd.querySelector('h1 + p').innerHTML : '');
       hd.replaceWith(w);
+      // The first bite, step by step, under the 6-month choices; and a way in for anyone who doesn't know where to start.
+      const six = q('[data-tab="6"] .fb-ways'), fb = k !== 'serve' && window.FDX_SUBS5.firstBite ? window.FDX_SUBS5.firstBite(k.slice(6)) : '';
+      if (six && fb) six.insertAdjacentHTML('afterend', babyName(fb));
+      const srch = k === 'serve' && q('.fb-search'); if (srch) srch.insertAdjacentHTML('beforebegin', `<div class="fdx fw fbite"><section class="card fwc"><h2>Not sure where to start?</h2>${window.FDX_link(['Popular first foods', 'firsts'])}</section></div>`);
     } else { const f = q('.fv3'), kk = q('.x-k'), h1 = q('.fv3 h1'), ld = q('.fv3 .x-lead'), mt = q('.fv3 > .x-mt'), im = q('.fv3 > img.x-hero'); if (!f || !h1) return '';
       const w = document.createElement('div'); w.className = 'fdx fw libtop';
       w.innerHTML = H(kk ? kk.innerHTML : 'Recipes', h1.innerHTML, ld ? ld.innerHTML : '', (im ? `<div class="heroimg">${im.outerHTML}</div>` : '') + (mt ? `<div class="libmeta">${mt.innerHTML}</div>` : ''));
@@ -1414,7 +1507,7 @@ return {portion,ready,milkSolids,allergens,wait,gag,ways,cups,face,amt,day,track
           ['ryb"', () => S4.ryb()], ['fb"', () => S4.firstBottle()], ['pk"', () => S4.packM()], ['pkf"', () => S4.packF()], ['cg_', () => S4.cheat()],
           ['wean_nurse', () => S4.wean()], ['wean_pump', () => S4.weanP()],
           // Dec 22: Ready for solids, First foods, Learning to eat, Family meals
-          ['rd_', () => S5.ready()], ['rfsmilk_', () => S5.milkSolids()], ['al_', () => S5.allergens()], ['waiton"', () => /v3:portion$/.test(String(r)) ? S5.portion() : S5.wait()], ['gag"', () => S5.gag()],
+          ['rd_', () => S5.ready()], ['rfsmilk_', () => S5.milkSolids()], ['al_', () => S5.allergens()], ['waiton"', () => /v3:portion$/.test(String(r)) ? S5.portion() : /v3:firsts$/.test(String(r)) ? S5.firsts() : S5.wait()], ['gag"', () => S5.gag()],
           ['ways_', () => S5.ways()], ['rfs_cups"', () => S5.cups()], ['ff_face"', () => S5.face()], ['ff_amount', () => S5.amt()], ['ff_day"', () => S5.day()],
           ['ff_hub', () => S5.combine()], ['ffal_', () => S5.tracker()], ['mlal_', () => S5.tracker()], ['ff_milk', () => S5.lessMilk()], ['ff_lumps_', () => S5.textures()], ['ml_fingers_', () => S5.fingers()],
           ['ml_day', () => S5.mlday()], ['ml_amount', () => S5.mlamt()], ['ml_milk', () => S5.allMilk()], ['ml_ideas"', () => S5.ideas()], ['ml_one"', () => S5.one()]];

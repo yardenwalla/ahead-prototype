@@ -32,7 +32,7 @@ LINKS = {
     'How to tell he’s ready': 'rfsready', 'Fitting food into his day': 'rfsmilk', 'Peanut, egg & other allergens': 'rfsallergens',
     'Foods to wait on': 'rfswaiton', 'Gagging or choking?': 'rfsgag',
     # First foods
-    'Find something to try': 'foodlist', 'From kitchen to high chair': 'rfsways', 'Water & his first cup': 'rfscups',
+    'Find something to try': 'firsts', 'From kitchen to high chair': 'rfsways', 'Water & his first cup': 'rfscups',
     'How to read his cues': 'ffface', 'Wait, that’s all he ate?': 'ffamount', 'How to introduce & combine foods': 'combine',
     'Introducing allergens safely': 'ffallergens',
     # Learning to eat

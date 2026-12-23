@@ -125,6 +125,10 @@
     if (/^serve/.test(k)) { const hd = q('header.fb-plain'); if (!hd) return '';
       const w = document.createElement('div'); w.className = 'fdx fw libtop'; w.innerHTML = H(hd.querySelector('.fb-eb') ? hd.querySelector('.fb-eb').innerHTML : 'How to serve', hd.querySelector('h1').innerHTML, hd.querySelector('h1 + p') ? hd.querySelector('h1 + p').innerHTML : '');
       hd.replaceWith(w);
+      // The first bite, step by step, under the 6-month choices; and a way in for anyone who doesn't know where to start.
+      const six = q('[data-tab="6"] .fb-ways'), fb = k !== 'serve' && window.FDX_SUBS5.firstBite ? window.FDX_SUBS5.firstBite(k.slice(6)) : '';
+      if (six && fb) six.insertAdjacentHTML('afterend', babyName(fb));
+      const srch = k === 'serve' && q('.fb-search'); if (srch) srch.insertAdjacentHTML('beforebegin', `<div class="fdx fw fbite"><section class="card fwc"><h2>Not sure where to start?</h2>${window.FDX_link(['Popular first foods', 'firsts'])}</section></div>`);
     } else { const f = q('.fv3'), kk = q('.x-k'), h1 = q('.fv3 h1'), ld = q('.fv3 .x-lead'), mt = q('.fv3 > .x-mt'), im = q('.fv3 > img.x-hero'); if (!f || !h1) return '';
       const w = document.createElement('div'); w.className = 'fdx fw libtop';
       w.innerHTML = H(kk ? kk.innerHTML : 'Recipes', h1.innerHTML, ld ? ld.innerHTML : '', (im ? `<div class="heroimg">${im.outerHTML}</div>` : '') + (mt ? `<div class="libmeta">${mt.innerHTML}</div>` : ''));
@@ -159,7 +163,7 @@
           ['ryb"', () => S4.ryb()], ['fb"', () => S4.firstBottle()], ['pk"', () => S4.packM()], ['pkf"', () => S4.packF()], ['cg_', () => S4.cheat()],
           ['wean_nurse', () => S4.wean()], ['wean_pump', () => S4.weanP()],
           // Dec 22: Ready for solids, First foods, Learning to eat, Family meals
-          ['rd_', () => S5.ready()], ['rfsmilk_', () => S5.milkSolids()], ['al_', () => S5.allergens()], ['waiton"', () => /v3:portion$/.test(String(r)) ? S5.portion() : S5.wait()], ['gag"', () => S5.gag()],
+          ['rd_', () => S5.ready()], ['rfsmilk_', () => S5.milkSolids()], ['al_', () => S5.allergens()], ['waiton"', () => /v3:portion$/.test(String(r)) ? S5.portion() : /v3:firsts$/.test(String(r)) ? S5.firsts() : S5.wait()], ['gag"', () => S5.gag()],
           ['ways_', () => S5.ways()], ['rfs_cups"', () => S5.cups()], ['ff_face"', () => S5.face()], ['ff_amount', () => S5.amt()], ['ff_day"', () => S5.day()],
           ['ff_hub', () => S5.combine()], ['ffal_', () => S5.tracker()], ['mlal_', () => S5.tracker()], ['ff_milk', () => S5.lessMilk()], ['ff_lumps_', () => S5.textures()], ['ml_fingers_', () => S5.fingers()],
           ['ml_day', () => S5.mlday()], ['ml_amount', () => S5.mlamt()], ['ml_milk', () => S5.allMilk()], ['ml_ideas"', () => S5.ideas()], ['ml_one"', () => S5.one()]];

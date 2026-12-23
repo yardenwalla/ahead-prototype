@@ -32,7 +32,7 @@
     rfsready: 'v3:rfsready', rfssetup: 'v3:rfssetup', rfsways: 'v3:rfsways', rfsallergens: 'v3:rfsallergens', rfswaiton: 'v3:rfswaiton', rfsgag: 'v3:rfsgag',
     rfsmilk: 'v3:rfsmilk', vdi: 'v3:vdi', next3: 'dirD:3',
     // First foods (Dec 7 designs)
-    ffface: 'v3:ffface', ffamount: 'v3:ffamount', ffallergens: 'v3:ffallergens', fftextures: 'v3:fftextures', ffday: 'v3:ffday', combine: 'v3:combine', portion: 'v3:portion', ffhub: 'v3:ffhub',
+    ffface: 'v3:ffface', ffamount: 'v3:ffamount', ffallergens: 'v3:ffallergens', fftextures: 'v3:fftextures', ffday: 'v3:ffday', combine: 'v3:combine', portion: 'v3:portion', firsts: 'v3:firsts', ffhub: 'v3:ffhub',
     ffhub0: 'v3:ffrefuse', ffhub1: 'v3:ffteeth', ffhub2: 'v3:ffsick', ffhub3: 'v3:ffmilk', ffhub4: 'v3:ffpoopfirm', ffhub5: 'v3:ffpoopcolor', ffhub6: 'v3:ffrash', ffhub7: 'v3:rfsgag',
     ffrefuse: 'v3:ffrefuse', ffteeth: 'v3:ffteeth', ffsick: 'v3:ffsick', ffpoopfirm: 'v3:ffpoopfirm', ffpoopcolor: 'v3:ffpoopcolor', ffrash: 'v3:ffrash',
     recipes: '!chg:Feeding:mock:recipes', next4: 'dirD:4', carepoop: '!chg:Daily rhythm:d:poop',
@@ -143,7 +143,7 @@
     mfday: () => nurse() ? 'exmf_nurse' : 'exmf_bottle', nights: () => pumpOnly() ? 'ntp' : 'nt', ryb: 'ryb', hungry: () => nurse() ? 'hd_nurse' : 'hd_bottle',
     rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + Math.min(pick.ways || 0, 3),
     rfsallergens: () => 'al_' + ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'][pick.al || 0],
-    rfswaiton: 'waiton', portion: 'waiton', rfsgag: 'gag', rfsmilk: () => 'rfsmilk_' + Math.min(pick.menu || 0, 2),
+    rfswaiton: 'waiton', portion: 'waiton', firsts: 'waiton', rfsgag: 'gag', rfsmilk: () => 'rfsmilk_' + Math.min(pick.menu || 0, 2),
     ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', combine: 'ff_hub', ffhub: 'ff_hub',
     ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
     // Weaning: pumping-only families get the pump paces; everyone else the nursing page. Formula until 1, whole milk from 1 (CDC).
