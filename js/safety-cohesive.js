@@ -112,11 +112,11 @@
   const emergency = helpRow;
   function helpPage() {
     const m = typeof actualMonth === 'function' ? actualMonth() : 0;
-    const b = topHead('If something goes wrong', 'Here’s who to call.', 'Keep these handy. You’ll probably never need them.', 'phone')
+    const b = `<header class="shead"><div class="eyebrow">${F('If something goes wrong')}</div><h1>${F('Need help right now?')}</h1></header>`
       + `<section class="card urgent"><h2>${F('Call 911 now.')}</h2><p>${F('If {s} can’t breathe, turns blue, won’t wake up or has a seizure.')}</p></section>`
+      + `<section class="card"><h2>${F('Choking?')}</h2><p>${F('Can’t cough, cry or breathe? Start back blows while someone calls 911.')}</p>${link(m >= 12 ? 'Choking first aid for a child' : 'Infant choking first aid, step by step', "openPage('chg:Feeding:safe')")}</section>`
       + `<section class="card urgent"><h2>${F('Go to the ER now.')}</h2><p>${F('If {s} might have swallowed a button battery or magnet, even if {s} {seem|seems} fine.')}</p></section>`
-      + `<section class="card"><h2>${F('Swallowed something else?')}</h2><p>${F('Medicine, a cleaner, a plant? Call Poison Help, any time, day or night.')}</p><a class="link" href="tel:18002221222"><span>${F('Call 1‑800‑222‑1222')}</span><b>›</b></a></section>`
-      + `<section class="card"><h2>${F('Choking?')}</h2><p>${F('Back blows and chest thrusts work differently on a baby, so learn them now.')}</p>${link(m >= 12 ? 'Choking first aid for a child' : 'Infant choking first aid, step by step', "openPage('chg:Feeding:safe')")}</section>`;
+      + `<section class="card"><h2>${F('Swallowed something else?')}</h2><p>${F('Medicine, a cleaner, a plant? Call Poison Help, any time, day or night.')}</p><a class="link" href="tel:18002221222"><span>${F('Call 1‑800‑222‑1222')}</span><b>›</b></a></section>`;
     return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
   }
   const whatif = (q, a) => `<p class="whatif"><b>${F(q)}</b> ${F(a)}</p>`;
@@ -363,10 +363,10 @@
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and turn pot handles in.', A.cup(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'A swallowed magnet needs the ER. Move them up.'),
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
-    bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: 'Including your room and anywhere {s} {nap|naps}.', cards: () =>
-      story('Remember that bare crib?', 'It stays that way. Keep it clear of blind cords, with the monitor 3 feet back.', cribDiagram(), ['cribspot'])
-      + storyC('Now, what’s on your bedside table?', 'Lock away medicines. Move coins and batteries up.', icon('bag'), null)
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}. Anchor it to the wall.', ['Strap furniture to the wall', ST('anchor')]),
+    bedrooms: { h1: 'Not just the nursery.', lead: '{S’ll} crawl around your room, too, and anywhere else {s} {nap|naps}.', cards: () =>
+      storyC('What’s on your bedside table?', 'Lock away medicines. Move coins and batteries up.', icon('bag'), null)
+      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}. Anchor it to the wall.', ['Strap furniture to the wall', ST('anchor')])
+      + story('And wherever {s} {sleep|sleeps}?', 'Keep it bare. Blind cords stay out of reach, and the monitor stays 3 feet back.', cribDiagram(), ['cribspot']),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
     bathroom: { h1: 'The best fix is a shut door.', lead: 'Close it behind you, and it’s one less room.', cards: () =>
       story('Even when it’s not bath time.', 'Babies can drown in an inch or two. Lock the toilet lid and empty buckets.',
@@ -414,8 +414,8 @@
     const top = stand ? [r.standH, r.standP] : [r.h1, r.lead];
     let b = topHead(r.name, top[0], top[1], r.icon);
     if (stand) {
-      b += `<section class="card"><h2>${F('What’s new at this height.')}</h2>${r.standDevice ? r.standDevice() : ''}${roomRows(k, r.stand)}</section>`;
-      b += `<section class="card"><h2>${F('And a quick look back.')}</h2>${compactRows(k, rowsOf(k, 'crawl'))}</section>`;
+      b += `<section class="card"><h2>${F({ living: 'What could {s} grab from here?', stairs: 'Are they still holding?', kitchen: 'What could {s} turn or pull?', bedrooms: 'What could {s} climb or reach?', bathroom: 'What’s sitting by the sink?', outside: 'Could {s} open these now?' }[k])}</h2>${r.standDevice ? r.standDevice() : ''}${roomRows(k, r.stand)}</section>`;
+      b += `<section class="card"><h2>${F('Still in place from crawling?')}</h2>${compactRows(k, rowsOf(k, 'crawl'))}</section>`;
     } else r.cards.forEach(c => {
       if (c.gtk) { b += feature('gtk', A[c.gtk[0]](), 'GOOD TO KNOW', c.gtk[1], c.gtk[2]); return; }
       b += `<section class="card"><h2>${F(c.h)}</h2>${c.p ? `<p>${F(c.p)}</p>` : ''}${c.device ? c.device() : ''}${roomRows(k, c.rows)}</section>`;
@@ -508,11 +508,12 @@
   const mkTube = () => `<div class="mk"><div class="tubeD" role="img" aria-label="A small toy beside an empty toilet paper tube">${D.tube()}<span class="sceneCaption">${F('An empty toilet paper tube')}</span></div></div>`;
   const mkItems = () => `<div class="mk"><div class="item"><span class="iconTile">${D.remote(SAND)}</span><div><b>${F('Button batteries')}</b><p>${F('Keep remotes and key fobs away unless a screw locks the battery cover.')}</p></div></div><div class="item"><span class="iconTile pk">${D.magnet(PEACH)}</span><div><b>${F('Loose magnets')}</b><p>${F('Put them well out of reach.')}</p></div></div></div>`;
   const STEP_STORY = {
-    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true,
-      heroVis: () => photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]),
+    seat: { stage: 'First setup', h1: 'A snug seat, then a snug baby.', lead: 'It goes in the back seat, rear-facing, and never in front of an active airbag.', na: true,
+      heroVis: () => mkMeasure('1 inch max', 'Hold it where the belt goes through, and wiggle it.'),
+      heroCap: 'Moves more? Tighten the locked seat belt or lower anchors, then check the recline.',
       cards: () =>
-      story('Give {p} seat a little wiggle.', 'Use a locked seat belt or lower anchors, and check the recline indicator.', mkMeasure('1 inch max', 'Hold it where the belt goes through, and wiggle it.'), null)
-      + story('Now try the pinch test.', 'Pinch the harness at {p} shoulder.', mkPinch(), null, `<p class="why">${F('A snug harness keeps {o} safe and secure in a crash.')}</p>`)
+      story('Now, buckle {o} in.', '', photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]), null)
+      + story('Can you pinch the strap?', 'Try it at {p} shoulder.', mkPinch(), null, `<p class="why">${F('A snug harness keeps {o} safe and secure in a crash.')}</p>`)
       + storyD('And if it’s cold out?', 'Coats leave straps loose, so tuck a blanket over them.', D.coat())
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Want a second pair of eyes?', 'A certified tech can check it, often for free.', ['Find a technician near you', NHTSA[1]]), next: 'sleep' },
     sleep: { stage: 'First setup', h1: 'So, what goes in it?', lead: 'A firm, flat mattress and a fitted sheet. That’s the whole list.',
@@ -522,10 +523,10 @@
       storyD('But won’t {s} get cold?', 'A sleep sack keeps {o} warm. Skip weighted ones.', D.sack())
       + story('On {p} back, every sleep.', 'It lowers SIDS risk, even if {s} {spit|spits} up. Skip loungers and inclined sleepers.', '', null), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: '{S’ll} reach for cords sooner than you think, and one could wrap around {p} neck.', na: true,
-      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Crib away from the window', 26, Y(40), 'b'], ['Monitor 3 feet away', 90, Y(38), 'l']]),
+      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Crib away from the window', 31, Y(40), 'b'], ['Monitor 3 feet away', 90, Y(38), 'l']]),
+      heroCap: 'That goes for the monitor’s cord, too, even if it’s on the wall.',
       cards: () =>
-      feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can still form a loop. Go cordless.')
-      + story('And that baby monitor?', '', cribDiagram(), null, `<p class="why">${F('Keep it and its cord at least 3 feet from {p} crib, even if it’s on the wall.')}</p>`), next: 'changing' },
+      feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can still form a loop. Go cordless.'), next: 'changing' },
     changing: { stage: 'First setup', h1: 'Set up before you lay {o} down.', lead: 'Diaper, wipes, clothes. Within your reach, but not ' + mine() + '.', na: true,
       heroVis: () => photoAt(PH('changing-hero'), 'A parent changing a smiling baby, one hand on his tummy, with diapers, wipes and clothes laid out beside the pad', [['Supplies in reach', 12, 80, 'r'], ['One hand on {o}', 60, 66, 'r']]),
       cards: () =>

@@ -118,13 +118,12 @@ def curve():
 P = {}
 # ---------------- Your gear ----------------
 P['gear'] = (
- '<section class="hero cc gt-top"><div class="eyebrow">YOUR GEAR</div><h1>What are we taking today?</h1>'
- '<p class="lead">Each one has a few things worth knowing.</p>'
+ '<section class="hero cc gt-top"><div class="eyebrow">YOUR GEAR</div><h1>He’s growing faster than his gear.</h1>'
+ '<p class="lead">The height and weight limits on each label, not his age, tell you when to move up.</p>'
  + ptiles([('seat-infant.jpg', '50% 50%', 'Car seat', 'Which seat, and when to move up', GO('car')),
            ('gear-stroller.jpg', '50% 50%', 'Stroller', 'Harness, brakes and recline', GO('stroller')),
            ('carry-in.jpg', '50% 0%', 'Carrier', 'Fit, and which way he faces', GO('carry')),
            ('gear-bag2.jpg', '50% 50%', 'Diaper bag', 'What stays packed', GO('bag'))]) + '</section>'
- + gk('He’s growing faster than his gear.', 'The height and weight limits on each label, not his age, tell you when to move up.', 'eye')
  + EXPLORE)
 
 # ---------------- Car seat ----------------
@@ -205,10 +204,10 @@ P['fx-airport'] = (tabs(FK, FL, 1)
  + nxt('You’re on board', 'fx-board') + EXPLORE)
 P['fx-board'] = (tabs(FK, FL, 2)
  + vhero('ON BOARD', 'Those little ears might need a hand.', 'Swallowing helps his ears pop. Offer a feed or pacifier going up and down.', curve())
- + card('During takeoff and landing.', '', kits([('moon', 'Already asleep?', 'Let him sleep. Sleeping babies swallow, too.'),
-                                                ('plane', 'In the carrier?', 'Take him out for takeoff and landing.')]))
- + card('And the rest of the flight?', '', rows([('moon', 'He’s fallen asleep', 'In his own seat, keep him buckled in his car seat. On your lap, keep holding him.'),
-                                               ('diaper', 'He needs a fresh diaper', 'Ask which bathroom has a changing table.')]))
+ + card('First, make sure he’s secure.', '', kits([('car', 'In his own seat', 'Safest, buckled in his car seat. A pacifier works without unbuckling.'),
+                                                ('plane', 'On your lap', 'Take him out of the carrier for taxiing, takeoff and landing.')]))
+ + card('Already asleep? Let him sleep.', 'Sleeping babies swallow, too. On your lap? Stay awake, with his face in view.', '', 'moon')
+ + card('Need to change him up there?', 'Ask which bathroom has a changing table. Not all of them do.', '', 'diaper')
  + gk('He’s allowed to be on that plane, too.', 'If he cries, comfort him however works. Most people get it.', 'heart')
  + nxt('You’ve landed', 'fx-arrive') + EXPLORE)
 P['fx-arrive'] = (tabs(FK, FL, 3)
@@ -239,11 +238,13 @@ P['ax-before'] = (tabs(AK, AL, 0)
      f=card('Will you find his formula there?', 'Bring enough of his usual formula, or check it’s sold there.', link('Trip packing list', "oaTripOpenFor('abroad')")))
  + nxt('When you arrive', 'ax-arrive') + EXPLORE)
 P['ax-arrive'] = (tabs(AK, AL, 1)
- + opening('WHEN YOU ARRIVE', 'A new place, a familiar routine.', 'His ride, bed and milk first. Exploring can wait.', 'away')
- + card('First things first.', '', path([('', 'Getting there', 'His ride', 'His car seat, ready before the first ride.'),
+ + F(n=opening('WHEN YOU ARRIVE', 'A new place, a familiar routine.', 'His ride, bed and milk first. Exploring can wait.', 'away'),
+     p=opening('WHEN YOU ARRIVE', 'First, check the water.', 'If the tap isn’t safe, use sealed bottled water, or boil it for a minute.', 'feed'),
+     f=opening('WHEN YOU ARRIVE', 'First, check the water.', 'If the tap isn’t safe, use sealed bottled water, or boil it for a minute.', 'feed'))
+ + card(F(n='First things first.', p='Then, get him settled.', f='Then, get him settled.'), '', path([('', 'Getting there', 'His ride', 'His car seat, ready before the first ride.'),
                                          ('', 'At your stay', 'His bed', 'A firm, flat, empty crib or travel crib.'),
-                                         ('', 'Back to basics', 'His milk', F(n='A comfortable place to nurse.', p='Safe milk storage, and a place to wash parts.', f='His formula and safe water, ready to go.'))]))
- + card('Is the tap water safe?', 'If not, use sealed bottled water, or water boiled for a minute, ' + F(n='for anything he drinks.', p='for his bottles and pump parts.', f='for his formula and washing bottles.'), '', 'drop')
+                                         ('', 'Back to basics', 'His milk', F(n='A comfortable place to nurse.', p='Safe milk storage, and safe water for washing parts.', f='Formula mixed, and bottles washed, with safe water.'))]))
+ + F(n=card('Is the tap water safe?', 'If not, use sealed bottled water, or water boiled for a minute, for anything he drinks.', '', 'drop'), p='', f='')
  + card('Mosquitoes where you’re going?', 'Tuck netting over his crib and stroller so he can’t pull it loose.', '', 'net')
  + gk('Keep day one simple.', 'A feed, a nap and a little walk might be plenty.', 'heart')
  + nxt('While you’re there', 'ax-there') + EXPLORE)
