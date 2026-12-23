@@ -353,6 +353,14 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
     check(open(a, `chg:Sleep:s:${main}`).includes(`chg:Sleep:${route}`), `Sleep stage ${main} still links to ${route}`);
     check(must.test(t) && !(mustNot && mustNot.test(t)), `Sleep ${route} at ${age} months talks about what its link promised`); }
+  // Dec 22 (Yarden: every page picks up where the main page left off): a page several cards share opens on the question of the card tapped.
+  for (const [age, main, route, head] of [
+    [5.5, 3, 'd:naphelp:skip', /No catnap today/], [5.5, 3, 'd:shortnap', /Not every short nap/], [5.5, 3, 'd:napwake', /Do you dare wake/], [5.5, 3, 'd:naphelp:fight', /not having it/], [5.5, 3, 'd:naps', /so what now/],
+    [8.5, 4, 'd:shortnap', /That was the nap/], [8.5, 4, 'd:naphelp:skip', /long way to bedtime/], [8.5, 4, 'd:naps', /so what now/], [8.5, 4, 'd:hiccup:early', /5 am/],
+    [4.6, 2, 'd:pause', /Can it wait a minute/], [4.6, 2, 'd:rolling', /Rolled onto (his|her|their) tummy/], [0.5, 0, 'd:fussy:young', /Same time every evening/]]) {
+    const a = family(age), h1 = ((open(a, `chg:Sleep:${route}`).match(/class="slx sls[\s\S]*?<h1>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/&nbsp;|\u00a0/g, ' ');
+    check(head.test(h1), `Sleep ${route} at ${age} months opens on its card's question ("${h1}")`);
+    check([0, 1, 2, 3, 4].some(i => open(a, `chg:Sleep:s:${i}`).includes(`chg:Sleep:${route}`)), `A Sleep stage links to ${route}`); }
   check(!/4-month sleep regression/.test(text(open(family(8.5), 'chg:Sleep:d:nightwake'))), 'Night waking at 8 months is not called the 4-month regression');
   check(/chg:Sleep:d:after/.test(open(family(10), 'chg:Sleep:s:4')), 'Two naps: "One big nap" opens its own page');
 }

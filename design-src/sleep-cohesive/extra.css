@@ -312,3 +312,7 @@
 #main .slx.sls .naprows.two .nr{grid-template-columns:78px 1fr}
 #main .slx.sls .naprows .tr{overflow:hidden}
 #main .slx.sls .naprows .tr u{position:absolute;left:0;top:0;bottom:0;background:#eef3fb;text-decoration:none}
+
+#main .slx.sls .naprows .tr s{position:absolute;right:0;top:0;bottom:0;background:#c3d2ec;text-decoration:none}
+#main .slx.sls .lanekey i.nt{background:#c3d2ec}
+#main .slx.sls .hero > .photo{margin-top:12px}
