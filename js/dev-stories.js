@@ -164,7 +164,7 @@
   /* ---------- Making tummy time easier (Dec 23): why is it hard? → give a boost → still no? → sleepy? → play ---------- */
   const pins = (src, alt, l, pos) => `<div class="photo"><img src="${D + src}.jpg" alt="${F(alt)}" style="object-position:${pos || '50% 50%'}">${l.map(([t, x, y, side]) => `<span class="ah-pin is-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(t)}</span></span>`).join('')}</div>`;
   const tummy = () => page('tummy', hero('Making tummy time easier', 'Not a fan? Fair enough.', 'There’s not much to see face down. A little boost helps {o} look up.',
-      pins('tummy-newborn', 'A newborn on a floor mat with a rolled towel under the chest and both arms in front', [['Rolled towel', 44, 70, 'b'], ['Arms in front', 74, 71, 'b']]))
+      pins('tummy-newborn', 'A newborn on a floor mat with a rolled towel under the chest and both arms in front', [['Rolled towel', 42.5, 70, 'b'], ['Arms in front', 76, 72, 'b']]))
     + sec('So, give {o} a boost.', 'Only when {s’s} awake and you’re right beside {o}. When looking up is easier, {s’ll} try for longer.', round([['towel', 'Roll it', 'A small towel'], ['belly', 'Tuck it', 'Under {p} chest'], ['face', 'Join {o}', 'Down at {p} level']]))
     + media('Still not having it?', '', 'tummy-side', 'Try {p} side for a bit.', 'Put the towel behind {p} back, and stay right there.')
     + `<section class="card peach feature"><div class="spot">${BED}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>${F('Eyes getting heavy?')}</h2><p>${F('Move {o} onto {p} back in {p} own sleep space. Tummy time is only for when {s’s} awake.')}</p></div></section>`
