@@ -346,11 +346,11 @@
   const BT = [
     ['fight', 'Fighting bedtime', ['Chatty, or fussy?', 'Chatty can mean not tired yet. Fussy and rubbing eyes can mean overtired.', 'Turning into a battle?', 'Take a short, calm break, then try again. Keeps happening? Check {p} awake time before bed.']],
     ['soon', 'Up soon after bed', ['Up 30–60 minutes after bed?','Sometimes {s’s} overtired. Other times, {s} {weren’t|wasn’t} quite ready for bed.','So, what helps?','Long day? Try bedtime 15–30 minutes earlier. Not sleepy? Try a little later.']],
-    ['split', 'Up for an hour at night', ['Wide awake at 2 am?','Keeps happening? {S} may be getting more daytime sleep than {s} {need|needs}.','So, what helps?','Keep nights dark and boring. Becoming a pattern? Try a slightly shorter last nap.']],
-    ['early', 'Up before 6', ['Up before 6 am?','Early light, daytime sleep or bedtime timing can all play a part.','So, what helps?','Keep it dark and calm. Still happening? Start with blackout curtains.']]];
+    ['split', 'Up for an hour at night', ['Wide awake at 2 am?','Keeps happening? {S} may be getting more daytime sleep than {s} {need|needs}.','So, what helps?','Not crying? Leave {o} be, in the dark. Becoming a pattern? Try a slightly shorter last nap.']],
+    ['early', 'Up before 6', ['Up before 6 am?','Not crying? Leave {o} be. {S} may drift back off.','Really crying?','Go in, but keep it dark and quiet, like the middle of the night.']]];
   let btI = null, btGo = null;
   const btAns = () => { const a = BT.find(x => x[0] === btI)[2];
-    return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>`; };
+    return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>${btI === 'early' ? K().link(['Up before 6? What to do', 'Sleep:d:hiccup:early']) : ''}`; };
   window.slsBt = k => {
     const root = document.querySelector('#main .sls'); if (!root) return;
     btI = k;
@@ -363,16 +363,38 @@
     const chart = `<div class="viz bedbars"><p class="vh">${F('Awake time before bed')}</p>${rows.map(([t, w, o], i) => `<div class="r"><span class="t">${t}</span><span class="bar"><i class="${i === 1 ? 'ok' : ''}" style="width:${Math.round(w * 100)}%"></i></span><span class="o">${o}</span></div>`).join('')}<p class="vnote">${F(`For most babies now, about ${aw}.`)}</p></div>`;
     const pick = `<div class="napi" role="group" data-sw="bti">${BT.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === btI}" class="${k === btI ? 'active' : ''}" onclick="slsBt('${k}')">${F(t)}</button>`).join('')}</div><div data-out="btans">${btAns()}</div>`;
     const html = page('bedtime',
-      (cameFrom === 'd:hiccup:early' ? hero('Up early', '5 am. Really?', 'It can feel like morning to {o}. It doesn’t have to be the start of the day.', `<div class="photo"><img src="${S}tw-early.jpg" alt="" style="object-position:50% 30%"></div>`)
-      : hero('Bedtime trouble', cameFrom === 'd:hiccup:split' ? 'Wide awake at 2 am?' : cameFrom === 'd:hiccup:soon' ? 'Up again already?' : 'Bedtime turned into a battle?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart))
+      hero('Bedtime trouble', cameFrom === 'd:hiccup:split' ? 'Wide awake at 2 am?' : cameFrom === 'd:hiccup:soon' ? 'Up again already?' : 'Bedtime turned into a battle?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart)
       + `<section class="card"><h2>${F('So, what’s happening?')}</h2>${pick}</section>`
-      + (cameFrom === 'd:hiccup:early' ? sec('Could it be bedtime?', 'Too tired, or not tired enough, can both mean an early start.', chart) : '')
       + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One change at a time.', p: 'Give each change a few nights before trying another.' })
       + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Waking comes with a fever, pain or poor feeding? Call {p} pediatrician. Trouble breathing or hard to wake? Call 911.')}</p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`
       + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
     const go = btGo; btI = null; btGo = null;
     if (go) setTimeout(() => { const el = document.getElementById(go); if (el) el.scrollIntoView({ block: 'start' }); }, 60);
     return html; };
+
+  /* ---------- Up before 6 (Dec 22) ----------
+     Yarden: "can't you just leave them there and see if they fall back asleep?" The approach follows Taking Cara Babies
+     (before 6 is still night: dark, quiet, brief; hold the first nap; check the light with your hand), at her request.
+     Waiting a few minutes because babies often resettle, and dim lights if you go in: AAP HealthyChildren. A nap too early
+     in the morning is really the end of night sleep: Boston Children's Sleep Center. */
+  const early = () => page('early',
+    hero('Up early', '5 am. Really?', 'If {s’s} not crying, leave {o} there and see. {S} may drift back off.',
+      `<div class="viz">${tiles([[SP + 'nightwake.jpg', 'Before 6', 'Still nighttime', '50% 25%'], [S + 'tw-early.jpg', 'From 6', 'Good morning!', '50% 25%']])}</div>`, 'Is your day a 6:30 start? Use that instead.')
+    + sec('But {s’s} wide awake!', 'That’s okay. Awake doesn’t have to mean up. Listen first.', rows([
+      ['music', 'Chatting to {r}?', 'Stay put. {S’s} fine in there.'],
+      ['clock', 'Fussing on and off?', 'Wait a few minutes. {S} may settle again.'],
+      ['face', 'Really crying?', 'Go in. Keep it dark, quiet and quick.']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Why is 5 am harder than 2 am?', p: '{S’s} had most of {p} sleep by now, so drifting off again can take longer.' })
+    + `<section class="card"><h2>${F('What if {s’s} hungry?')}</h2><div class="corner">${K().A.bottle()}</div><p>${F('Feed {o} in the dark, then back to bed. It’s often the last night feed to go.')}</p>${K().link(['More on night feeds', 'Sleep:d:nightfeeds'])}</section>`
+    + sec('And if {s} never goes back to sleep?', 'It happens. At 6, make morning feel different.', steps([
+      ['sun', 'Lights on', 'Curtains open'], ['heart', 'Say hello', 'Big and cheery'], ['clock', 'Wait to nap', 'Count from 6']])
+      + after('Too early, and it’s just the end of {p} night. Melting down? Let {o} nap.'))
+    + sec('Every single morning?', 'Try one change, and give it about a week.', rows([
+      ['sun', 'Hold up your hand at 5 am', 'If you can see it, try blackout curtains.'],
+      ['moon', 'Bring bedtime forward', 'Up too long before bed? Try 15–30 minutes earlier.'],
+      ['clock', 'Trim the last nap', 'Too much daytime sleep can shorten the night.']]), [['Finding the right bedtime', 'Sleep:d:bedtime']])
+    + `<section class="card urg"><h2>${F('When to get help')}</h2><p>${F('Waking comes with a fever, pain or poor feeding? Call {p} pediatrician. Trouble breathing or hard to wake? Call 911.')}</p>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`
+    + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
 
   /* ---------- Night noises and wakings (Dec 21): replaces the older d:wakes ----------
      Sources: babies are noisy sleepers and spend much of their sleep in active sleep, with grunts, twitches and brief
@@ -682,14 +704,14 @@
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'One nap today, two tomorrow?', p: 'That’s normal. On a tired day, let {o} have both.' })
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
-  const PAGES = { 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3, 'd:where': where, 'd:mattress': mattress, 'd:challenges': challenges, 'd:away': away, 'd:crying': crying, 'd:after': after1, 'd:regular': regular, 'd:moves': moves };
+  const PAGES = { 'd:hiccup:early': early, 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': regress, 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3, 'd:where': where, 'd:mattress': mattress, 'd:challenges': challenges, 'd:away': away, 'd:crying': crying, 'd:after': after1, 'd:regular': regular, 'd:moves': moves };
   // Older pages that now share one home.
   const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress', 'd:shortnap': 'd:naps', 'd:napwake': 'd:naps', 'd:naphelp:skip': 'd:naps', 'd:naphelp:late': 'd:naps', 'd:naphelp:fight': 'd:naps',
-    'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:hiccup:early': 'd:bedtime', 'd:props': 'd:arms', 'd:settle4': 'd:arms', 'd:rolling': 'd:safegrow', 'd:hiccups': 'd:challenges', 'd:crib': 'd:safegrow', 'd:lovey': 'd:safegrow', 'd:earlybed': 'd:routine', 'd:napsearly': 'd:rough',
+    'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:props': 'd:arms', 'd:settle4': 'd:arms', 'd:rolling': 'd:safegrow', 'd:hiccups': 'd:challenges', 'd:crib': 'd:safegrow', 'd:lovey': 'd:safegrow', 'd:earlybed': 'd:routine', 'd:napsearly': 'd:rough',
     // Short addresses search and older links use.
     'd:pause': 'd:wakes', 'd:fussy': 'd:rough',
     'd:method': 'settle', 'd:cues': 'd:steps0', 'd:hiccup': 'd:challenges', 'd:naphelp': 'd:naps', 'd:frequent': 'd:regress', 'd:skills': 'd:regress', 'd:wakefeed': 'd:nightfeeds', 'e:0': 'd:regress' };
-  const BT_TAB = { 'd:hiccup:bedtime': ['fight'], 'd:hiccup:soon': ['soon'], 'd:hiccup:split': ['split'], 'd:hiccup:early': ['early'] };
+  const BT_TAB = { 'd:hiccup:bedtime': ['fight'], 'd:hiccup:soon': ['soon'], 'd:hiccup:split': ['split'] };
   const NAP_TAB = { 'd:shortnap': ['short'], 'd:napwake': ['long'], 'd:naphelp:late': ['long', 'cat', 'pm'], 'd:naphelp:skip': ['none', 'cat', 'pm'], 'd:naphelp:fight': ['none'] };
   const base = window.changesRoute;
   if (typeof base === 'function') window.changesRoute = function (r, ...a) {
