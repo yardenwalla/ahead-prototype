@@ -66,7 +66,7 @@
     return `<section class="card hcalls"><h2>${F(h)}</h2>${p.length ? crow('phone', 'Call {p} pediatrician', list(p)) : ''}${n.length ? crow('bolt', 'Call right away, day or night', list(n)) : ''}${links.map(link).join('')}${em ? band(em) : ''}</section>`; };
   // A lookalike, with its photo, one tap away.
   const notq = (h, src, b, d, r, t) => media(h, src, '', b, d, [[t, D(r)]]);
-  const dark = t => gtk('On darker skin, it can look different.', t, 'eye');
+  const dark = t => gtk('It can look different on darker skin.', t, 'eye');
 
   /* ---------- How-tos ---------- */
   /* Voice (Yarden, Dec 22): "a friend talking you through it, as opposed to a task guide." Modeled on How sitting develops and How babies get
@@ -90,7 +90,7 @@
     sec('Get everything within reach.', 'Once {s’s} down, one of your hands is staying on {o}.', trio([['diaper', 'Clean diaper', 'Open it now'], ['wipes', 'Wipes', 'Fragrance-free'], ['pad', 'Changing pad', 'Or a towel']])),
     headsup('Forgot something? Take {o} with you.', '{S} can fall off a table or bed in a second, at any age.', 'wipes'),
     part('Now you’re ready to change {o}'),
-    sec('First, slide a clean diaper underneath.', 'Lift {p} legs by the ankles and tuck it under the dirty one.', pic(S('dn-legs'), 'A baby lying on {p} back while a parent lifts {p} ankles and slides a clean diaper underneath', '50% 60%')),
+    sec('First, tuck a clean diaper under {o}.', 'Lift {p} legs by the ankles and slide it under the dirty one.', pic(S('dn-legs'), 'A baby lying on {p} back while a parent lifts {p} ankles and slides a clean diaper underneath', '50% 60%')),
     corner('Then open the dirty one, slowly.', 'Cool air can make {o} pee. Keep it over {o} until you’re ready to wipe.', 'drop'),
     corner('Wipe front to back, and pull it away.', 'Big poop? Swipe most of it off with the clean front of the old diaper first.', 'wipes'),
     anat() === 'boy' ? corner('For a boy, point his penis down.', 'Do it before you close the diaper, or pee can escape out the top.', 'diaper') : '',
@@ -210,7 +210,7 @@
     corner('Before a feed, rub {p} gums.', 'Sore gums can make {o} fussy at feeds. Use a clean, cool finger, and press gently.', 'bottle'),
     corner('Keep {p} chin dry, too.', 'Pat away the drool, and swap out damp bibs through the day.', 'drop', [['How to prevent drool rash', D('rash:drool')]]),
     corner('On a rough night, ask about pain relief.', '{P} pediatrician can say what’s safe at {p} age. Not every hard night is teething.', 'moon'),
-    headsup('But skip gels and necklaces.', 'You’ll see them everywhere. But numbing gels can harm babies, and necklaces can choke them.', 'string'),
+    headsup('But skip teething gels and teething necklaces.', 'You’ll see them everywhere. But numbing gels can harm babies, and necklaces can choke them.', 'string'),
     part('Then, watch for these'),
     corner('A fever isn’t from teething.', 'Teething only makes gums sore. If {s’s} hot, something else is going on.', 'thermo', [['Is it a fever?', H('sick-fever')]]),
     corner('A tiny white edge means it’s here!', 'Take a photo, then find {o} a toothbrush. Even one tooth can get a cavity.', 'tooth', [['How to brush {p} first tooth', D('p:brush')]]),
