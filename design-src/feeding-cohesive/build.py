@@ -39,7 +39,7 @@ LINKS = {
     'Getting beyond smooth purées': 'fftextures', 'Finger foods, spoons & cups': 'mlfingers', 'Gagging vs. choking': 'rfsgag',
     'Building up to more meals': 'ffday', 'Choking first aid': 'rfsgag',
     # Family meals
-    'Family meal ideas': 'mlideas', 'How to make his portion safe': 'rfswaiton', 'His day of meals & milk': 'mlday',
+    'Family meal ideas': 'mlideas', 'How to make his portion safe': 'portion', 'His day of meals & milk': 'mlday',
     'Balancing his milk & meals': 'mlamount', 'All milk, no meals?': 'mlmilk', 'Less interested in milk?': 'ffmilk',
     'Barely touched his dinner?': 'mlamount', 'Milk, cups & meals at one': 'mlone',
 }

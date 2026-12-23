@@ -71,7 +71,7 @@ window.FDX_ART=A;window.FDX_tiles=tiles;window.FDX_lanes=lanes;
     ['.steps3 b', '.steps3', 12], ['.steps3 small', '.steps3', 11.5], ['.stat span', '.stats', 11.5], ['.stat strong', '.stats', 17],
     ['.bubble', '.prompts', 12.5], ['.link span', null, 12.5], ['.rows .r b', '.rows', 13], ['.rows .r small', '.rows', 12], ['.ask .bubble', null, 12.5], ['.vstats span', '.vstats', 11.5], ['.next p', null, 12], ['.pairitem small', '.pair', 11.5]];
   window.fdxFit = function () {
-    const root = document.querySelector('#main .fdx'); if (!root) return;
+    const root = document.querySelector('#main .fdx'); if (!root || root.classList.contains('fw')) return; // subpages keep one size per kind of title; they wrap instead
     FIT.forEach(([sel, grp, min]) => {
       const groups = new Map();
       root.querySelectorAll(sel).forEach(el => {

@@ -33,6 +33,9 @@
     if (cur == null) cur = cur6();
     window.__fdxFM = feed() === 'Formula';
     let s = window.FDX_STAGES[v] || window.FDX_STAGES[0]; if (v === 0) s = newborn(s);
+    // 'His first bottle' is only for nursing families; everyone else gets the page that fits how they feed.
+    if (v === 1) { const f = feed(), nu = !window.FV3 || !window.FV3.nurse || window.FV3.nurse(), first = f === 'Formula' ? null : f === 'Both' ? ['Topping up with formula', 'bottles'] : nu ? 0 : ['Pumping & bottles', 'bottles'];
+      if (first !== 0) s = Object.assign({}, s, { cards: s.cards.map(c => c.flinks ? Object.assign({}, c, { flinks: (first ? [first] : []).concat([c.flinks[1]]) }) : c) }); }
     const L = live();
     // Not started yet, but past the usual start: point to the checkup instead of "around 6 months".
     if (v === 2 && L && cur === 2 && window.FV3 && window.FV3.days && window.FV3.days() >= 213) s = Object.assign({}, s, { cap: 'Most start around 6 months. Bring your feeding questions to the checkup.' });
@@ -156,7 +159,7 @@
           ['ryb"', () => S4.ryb()], ['fb"', () => S4.firstBottle()], ['pk"', () => S4.packM()], ['pkf"', () => S4.packF()], ['cg_', () => S4.cheat()],
           ['wean_nurse', () => S4.wean()], ['wean_pump', () => S4.weanP()],
           // Dec 22: Ready for solids, First foods, Learning to eat, Family meals
-          ['rd_', () => S5.ready()], ['rfsmilk_', () => S5.milkSolids()], ['al_', () => S5.allergens()], ['waiton"', () => S5.wait()], ['gag"', () => S5.gag()],
+          ['rd_', () => S5.ready()], ['rfsmilk_', () => S5.milkSolids()], ['al_', () => S5.allergens()], ['waiton"', () => /v3:portion$/.test(String(r)) ? S5.portion() : S5.wait()], ['gag"', () => S5.gag()],
           ['ways_', () => S5.ways()], ['rfs_cups"', () => S5.cups()], ['ff_face"', () => S5.face()], ['ff_amount', () => S5.amt()], ['ff_day"', () => S5.day()],
           ['ff_hub', () => S5.combine()], ['ffal_', () => S5.tracker()], ['mlal_', () => S5.tracker()], ['ff_milk', () => S5.lessMilk()], ['ff_lumps_', () => S5.textures()], ['ml_fingers_', () => S5.fingers()],
           ['ml_day', () => S5.mlday()], ['ml_amount', () => S5.mlamt()], ['ml_milk', () => S5.allMilk()], ['ml_ideas"', () => S5.ideas()], ['ml_one"', () => S5.one()]];

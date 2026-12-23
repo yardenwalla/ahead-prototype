@@ -951,3 +951,31 @@
 #main .fdx.fw .card .mk{display:none}
 #main .fdx.fw .cmp2:has(.plus){position:relative}
 #main .fdx.fw .cmp2 .plus{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);z-index:1;width:30px;height:30px;border-radius:50%;background:#fff;color:#883b5e;font:700 19px/30px Inter,sans-serif;text-align:center}
+
+/* Dec 22: same sizes and icon circles as Development's subpages; nothing is shrunk to fit */
+#main .fdx.fw .hero h1{font-size:24px;line-height:1.1}
+#main .fdx.fw .hero .herocopy>p{font-size:15px;line-height:1.38}
+#main .fdx.fw .hero .cap{font-size:14px;line-height:1.4}
+#main .fdx.fw .card>h2,#main .fdx.fw .card h2{font-size:20px;line-height:1.15}
+#main .fdx.fw .card.feature .copy p{font-size:16px;line-height:1.42}
+#main .fdx.fw .strip.three figcaption{font-size:15px;line-height:1.25;letter-spacing:-.2px}
+#main .fdx.fw .strip.three figcaption small{font-size:14px;letter-spacing:-.2px}
+#main .fdx.fw .itiles b{font-size:15px}#main .fdx.fw .itiles span{font-size:14px}
+#main .fdx.fw .itiles>div,#main .fdx.fw .card.yellow .itiles>div{background:none;padding:0 2px}
+#main .fdx.fw .itiles svg{width:50px;height:50px;padding:12px;border-radius:50%;background:#f9e6ee;margin-bottom:8px}
+#main .fdx.fw .itiles>div:nth-child(2) svg{background:#fdeee6}#main .fdx.fw .itiles>div:nth-child(3) svg{background:#e7effc}
+#main .fdx.fw .card.yellow .itiles svg{background:#fff}
+#main .fdx.fw .ir2 .sq,#main .fdx.fw .keep .sq,#main .fdx.fw .stopt .sq{border-radius:50%}
+#main .fdx.fw .cmp2 b{font-size:16px}#main .fdx.fw .cmp2 small{font-size:14px}
+#main .fdx.fw .foot.fl{margin:2px 10px 18px}
+#main .fdx.fw .mt{margin-top:12px}
+
+/* Text wraps the ordinary way on subpages: no balanced or early breaks */
+#main .fdx.fw :is(h1,h2,p,b,small,span,li,figcaption){text-wrap:wrap}
+#main .fdx.fw .grow{display:grid;grid-template-columns:auto repeat(3,1fr);gap:10px 8px;align-items:end;text-align:center}
+#main .fdx.fw .grow>b{font-size:14px;text-align:left;align-self:center}
+#main .fdx.fw .grow small{font-size:13px;color:#6b5f66}
+#main .fdx.fw .grow i{display:block;border-radius:8px;background:#f3d3e0}
+#main .fdx.fw .grow .m i{background:#883b5e}
+#main .fdx.fw .grow span{font-size:14px;font-weight:650;display:block;margin-top:4px}
+#main .fdx.fw .hero h1,#main .fdx.fw .hero .herocopy>p,#main .fdx.fw .card h2,#main .fdx.fw .card p,#main .fdx.fw .card .copy h2,#main .fdx.fw .card .copy p,#main .fdx.fw .hero p{text-wrap:wrap!important}
