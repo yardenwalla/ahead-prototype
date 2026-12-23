@@ -178,21 +178,25 @@
   // Breast milk or formula: opens on this family's milk, and either is one tap away.
   window.hskMilk = (btn, k) => { const c = btn.closest('.hsk'); c.querySelectorAll('[data-m]').forEach(x => { x.hidden = x.dataset.m !== k; }); c.querySelectorAll('.seg button').forEach(x => { const on = x.dataset.k === k; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); }); };
   const byMilk = (on, panes) => `<div class="seg hseg" role="group">${[['breast', 'Breast milk'], ['formula', 'Formula']].map(([k, n]) => `<button type="button" data-k="${k}" class="${k === on ? 'active' : ''}" aria-pressed="${k === on}" onclick="hskMilk(this,'${k}')">${n}</button>`).join('')}</div>${['breast', 'formula'].map(k => `<div data-m="${k}"${k === on ? '' : ' hidden'}>${panes[k]}</div>`).join('')}`;
+  /* Dec 23 (Yarden: too text-dense): one decision per card. Which is it? → is it a bad one? → what can {s} have? → still coming up? → how long? */
   const tummy = () => {
-    const m = mo(), u3 = m < 3, on = milk() === 'formula' ? 'formula' : 'breast';
+    const m = mo(), u3 = m < 3, k = milk(), on = k === 'formula' ? 'formula' : 'breast';
+    // The switch only shows for families who give both.
+    const own = panes => k === 'both' ? byMilk(on, panes) : panes[on];
+    const watery = ['health/poop-watery', 'Diarrhea', 'Thin and watery', 'A diaper soaked with watery poop'];
     return page('tummy',
-      hero('Vomiting and diarrhea', 'Is it vomiting, or just spit-up?', 'Watch how it comes out, and how {s} {feel|feels} about it.', shots([['feeding/spit-up', 'Spit-up', 'It flows out easily, often with a burp. {S’s} fine.', 'A smiling baby with a little milk on a burp cloth'], ['health/vomit', 'Vomiting', 'It comes up with force, and usually upsets {o}.', 'A dad wiping the chin of an upset baby']]),
-        u3 ? 'Vomiting under 3 months? Call the same day. Green or bloody? Go to the ER.' : 'Green or bloody vomit? Go to the ER.')
-      + sec('Is that diarrhea, or normal baby poop?', 'Look for a sudden change from what’s usual for {o}. Three or more watery poops is diarrhea.', byMilk(on, {
-        breast: shots([['health/poop-seedy', 'Normal', 'Soft, runny and seedy, even after every feed.', 'A diaper with soft, seedy yellow poop'], ['health/poop-watery', 'Diarrhea', 'Watery, and more often than usual.', 'A diaper soaked with watery poop']]),
-        formula: shots([['health/poop-thick', 'Normal', 'Tan or yellow, and thick like peanut butter.', 'A diaper with thick tan poop'], ['health/poop-watery', 'Diarrhea', 'Watery, and more often than usual.', 'A diaper soaked with watery poop']]) }))
-      + sec('What should I give {o} now?', 'Smaller feeds are easier to keep down. Only diarrhea? Keep up {p} usual feeds, and offer extra.', byMilk(on, {
-        breast: little('breast') + after('Nurse for less time or give less in each bottle, but more often. Still coming back up? Call and ask about an electrolyte drink.'),
-        formula: little('formula') + after('Mix it the usual way. If it keeps coming up, call before the next bottle. {S} may need an electrolyte drink for a few hours.') }))
-      + sec('Is {s} getting enough fluids?', 'Call right away if you notice any of these.', trio([['diaper', 'No wet diaper', 'In 6 hours'], ['lips2', 'Dry mouth', 'Sticky inside'], ['sad', u3 ? 'Low energy' : 'No tears', u3 ? 'Less alert' : 'When {s} {cry|cries}']]), [['More on wet diapers', H('ph-drink')]])
+      hero('Vomiting and diarrhea', 'Is it vomiting, or just spit-up?', 'Watch how it comes out.', shots([['feeding/spit-up', 'Spit-up', 'Flows out, and {s’s} fine', 'A smiling baby with a little milk on a burp cloth'], ['health/vomit', 'Vomiting', 'Comes up with force', 'A dad wiping the chin of an upset baby']]),
+        u3 ? 'Vomiting under 3 months? Call the same day.' : '')
+      + sec('And is that diarrhea?', 'Three or more watery poops, when that’s not {p} usual.', own({
+        breast: shots([['health/poop-seedy', 'Normal', 'Soft, runny, seedy', 'A diaper with soft, seedy yellow poop'], watery]),
+        formula: shots([['health/poop-thick', 'Normal', 'Like peanut butter', 'A diaper with thick tan poop'], watery]) }))
+      + sec('Is {s} drying out?', 'Call right away if you spot one of these.', trio([['diaper', 'No wet diaper', 'In 6 hours'], ['lips2', 'Dry mouth', 'Sticky inside'], ['sad', u3 ? 'Low energy' : 'No tears', u3 ? 'Less alert' : 'When {s} {cry|cries}']]), [['More on wet diapers', H('ph-drink')]])
+      + sec('So, what can {s} have?', 'Milk, a little at a time. It’s easier to keep down.', own({ breast: little('breast'), formula: little('formula') })
+        + pair(['Keep giving', k === 'formula' ? 'Formula, mixed the usual way.' : k === 'both' ? 'Breast milk, or formula mixed the usual way.' : 'Breast milk, as often as {s} {want|wants}.'], ['Skip for now', 'Water, juice and diarrhea medicine. They aren’t safe while {s’s} sick.'])
+        + after('Only diarrhea? Keep up {p} usual feeds, and offer extra.'))
+      + headsup('Still coming back up?', k === 'formula' || k === 'both' ? 'Call before the next bottle. {S} may need an electrolyte drink for a few hours.' : 'Call and ask if {s} {need|needs} an electrolyte drink.', 'bottle')
       + corner('When will {s} feel better?', 'Vomiting often stops in about a day. Diarrhea can take a week or two.', 'cal')
-      + calls({ ped: u3 ? 'Today for any vomiting or diarrhea. Right away if it shoots out after every feed, or for a fever of 100.4°F or higher.' : `A fever of ${feverTemp(m)} or higher, blood in {p} poop, feeds that won’t stay down, or diarrhea past 2 weeks.`, er: 'Green or bloody vomit.' })
-      + foot('Skip water, juice and diarrhea medicine. They aren’t safe for {o} while {s’s} sick.'));
+      + calls({ ped: u3 ? 'Today for any vomiting or diarrhea. Right away if it shoots out after every feed, or for a fever of 100.4°F or higher.' : `A fever of ${feverTemp(m)} or higher, blood in {p} poop, feeds that won’t stay down, or diarrhea past 2 weeks.`, er: 'Green or bloody vomit.' }));
   };
 
   /* ---------- Not drinking much: is it enough? → how do I get more in? → water? → when is it too little? ---------- */

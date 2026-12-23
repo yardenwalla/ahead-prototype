@@ -92,3 +92,14 @@
 #main .oax .oa-when .k{display:block;font-style:normal;font-size:13px;font-weight:700;color:#8a4a2c;line-height:1.3}
 #main .oax .oa-when b{display:block;font-size:16px;font-weight:700;line-height:1.3;margin-top:1px}
 #main .oax .oa-when small{display:block;font-size:14px;line-height:1.4;color:#5a5048;margin-top:2px}
+
+/* a question with its answer right under it (Dec 23) */
+#main .oax .ah-qa{margin-top:13px;display:flex;flex-direction:column;gap:12px}
+#main .oax .ah-qa .q{display:flex;gap:10px;align-items:flex-start}
+#main .oax .ah-qa .q>div{flex:1;min-width:0}
+#main .oax .ah-qa .bubble{display:inline-block}
+#main .oax .ah-qa p{margin:5px 0 0 14px;font-size:14px;line-height:1.4;color:#57524a}
+/* the visual that teaches sits in the top card */
+#main .oax .gt-vis>.drive{background:#fff;margin-top:14px}
+#main .oax .gt-vis .pair .ok .tag{background:#fff}
+#main .oax .pair .tag{text-transform:uppercase}

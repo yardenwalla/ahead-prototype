@@ -48,9 +48,9 @@
     + sec('So, how much is a normal dip?', 'Often up to 7–10% of {p} birth weight. For an 8-pound baby, that looks like this:', `<div class="hckpair"><div><b>8 lb</b><small>At birth</small></div><i>→</i><div><b>7 lb 3 oz</b><small>At a 10% dip</small></div></div>`)
     + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', '{S’ll} gain from day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
     + sec('No scale? Check the diapers.', 'What goes in comes out. Look for at least:', `<div class="hckdays">${[[1, 'Day 1'], [3, 'Day 3'], [5, 'Day 5']].map(([n, d]) => `<div><b>${n}+</b><small>wet</small><span>${d}</span></div>`).join('')}</div>`, [['Is {s} getting enough milk?', "openPage('chg:Feeding:milk')"]])
+    + `<section class="card hcalls"><h2>${F('When to call')}</h2>${crow('phone', 'Call {p} pediatrician today', 'Fewer wet diapers than this, or too sleepy to eat.')}</section>`
     + gtk('Still under {p} birth weight?', 'Some babies take closer to 3 weeks. They may just weigh {o} again.', 'scale')
-    + corner('Dress {o} for a quick change.', '{S’ll} be weighed with nothing on, so pick clothes that come off fast.', 'shirt')
-    + foot('Fewer wet diapers, or too sleepy to eat? Call today.'));
+    + corner('Dress {o} for a quick change.', '{S’ll} be weighed with nothing on, so pick clothes that come off fast.', 'shirt'));
 
   /* ---------- 1 month · How to read her growth chart: is a low number bad? → what's a percentile? → what are they measuring? → what if it moves? → what do I ask? ---------- */
   const growthChart = () => {
@@ -107,7 +107,6 @@
     if (age === 1) return page('vaccines',
       heroArt('Vaccines and screenings', 'Maybe one. Maybe none.', 'It’s about when {s} {get|gets} {p} next hepatitis B shot.', 'syringe')
       + corner('Now, or at 2 months?', 'Either is fine. Waiting just adds one more shot to a busy day.', 'clock')
-      + form('There’s often a short form about how you feel. Be honest. It’s how they know to help.')
       + winter(age) + foot(sure));
     if (age === 9) return page('vaccines',
       heroArt('Vaccines and screenings', 'Time to catch up, if you need to.', 'Up to date? There may be nothing due today.', 'syringe')

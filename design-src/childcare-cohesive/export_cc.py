@@ -9,7 +9,7 @@ PAGES = {'s0': 'find-care', 's1': 'get-ready', 's2': 'settle-in', 'center': 'day
 D = lambda a: f"openPage('chg:Childcare:d:{a}')"
 LINK = {
  # Find care
- 'Not sure which fits? Take the quick quiz': D('fit'), 'Compare your options': D('compare'), 'Ways to help pay for care': D('pay'),
+ 'Not sure which fits? Take the quick quiz': D('fit'), 'Compare your options': D('compare'), 'Ways to help pay for care': D('pay') + ";openAt('There may be')",
  'When to start looking': D('plan'), 'Your shortlist': D('ph-shortlist'),
  'Daycare center ›': D('center'), 'Home daycare ›': D('home'), 'Nanny ›': D('nanny'), 'Family care ›': D('family'),
  'Just need an extra pair of hands?': D('help'),

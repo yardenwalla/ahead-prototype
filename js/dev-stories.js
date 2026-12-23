@@ -39,6 +39,7 @@
     arms: '<circle cx="12" cy="10" r="3"/><path d="M12 13v7M12 15 6 9V5M12 15l6-6V5"/>',
     stand: '<circle cx="9" cy="5.5" r="2.5"/><path d="M9 8v7l-1 5M9 15l2.5 5M9 10.5l6-.5M15 9h6v11h-6Z"/>',
     walk: '<circle cx="11" cy="5" r="2.5"/><path d="M11 7.5 10 14l-3 6M10 14l4 2 1 4M10.5 9.5 7 12M11 9.5l4 2"/><path d="M18 8h3m-1.5-1.5L21 8l-1.5 1.5"/>',
+    towel: '<circle cx="8" cy="12" r="5"/><circle cx="8" cy="12" r="2"/><path d="M8 7h9a5 5 0 0 1 0 10H8"/>',
     stop: '<path d="M8.5 4h7L20 8.5v7L15.5 20h-7L4 15.5v-7Z"/><path d="M8.5 12h7"/>',
     clap: '<path d="M7 19 4 12l2-1 2 3 1-8h2l1 6M17 19l3-7-2-1-2 3-1-8h-2l-1 6M12 2v1.5"/>',
     roll: '<circle cx="12" cy="13" r="4.5"/><path d="M4 11a8.5 8.5 0 0 1 15-3.5M20 4v4h-4"/><path d="M4 21h16"/>'
@@ -160,9 +161,18 @@
       + one(6, 'Heard it yet?', 'laugh out loud', ['laugh', 'Laughs out loud', 'At a game or a funny face.', 'Laughs']))
   };
 
+  /* ---------- Making tummy time easier (Dec 23): why is it hard? → give a boost → still no? → sleepy? → play ---------- */
+  const pins = (src, alt, l, pos) => `<div class="photo"><img src="${D + src}.jpg" alt="${F(alt)}" style="object-position:${pos || '50% 50%'}">${l.map(([t, x, y, side]) => `<span class="ah-pin is-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(t)}</span></span>`).join('')}</div>`;
+  const tummy = () => page('tummy', hero('Making tummy time easier', 'Not a fan? Fair enough.', 'There’s not much to see face down. A little boost helps {o} look up.',
+      pins('tummy-towel', 'A newborn on a floor mat with a rolled towel under the chest and both arms in front', [['Rolled towel', 45, 70, 'b'], ['Arms in front', 78, 72, 'b']]))
+    + sec('So, give {o} a boost.', 'When looking up is easier, {s’ll} try for longer.', round([['towel', 'Roll it', 'A small towel'], ['belly', 'Tuck it', 'Under {p} chest'], ['face', 'Join {o}', 'Down at {p} level']]))
+    + media('Still not having it?', '', 'tummy-side', 'Try {p} side for a bit.', 'Put the towel behind {p} back, and stay right there.')
+    + `<section class="card peach feature"><div class="spot">${BED}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>${F('Eyes getting heavy?')}</h2><p>${F('Move {o} onto {p} back in {p} own sleep space. Tummy time is only for when {s’s} awake.')}</p></div></section>`
+    + sec('Ready to play down there?', 'A bold picture or a slow song gives {o} something to look up for.', '', ['Tummy time games', 'chg:Development:d:more:2']));
+
   const firstSounds = ref => page('sounds', hero('First little sounds', 'That little “aah” was a hello.', '{S’s} finding out {s} {have|has} a voice, and that you answer it.',
       tiles([['ms/m2-sounds', 'Little sounds', '“Ah,” “eh”', 'A baby making a small sound'], ['ms/m4-coos', 'Coos', '“Ooo,” “aah”', 'A baby cooing'], ['ms/m4-sounds-back', 'Answering', 'You, then {o}', 'A mom and baby talking face to face']]))
-    + sec('What do you even talk about?', 'Whatever you’re doing right now. Hearing you talk is how {s} {learn|learns} to talk.', tiles([['play-change-chat', 'Diaper chat', 'Say what you’re doing', 'A dad talking to his baby at the changing table'], ['play-book-voices', 'A picture book', 'It’s not too early', 'A mom reading to her baby']]))
+    + sec('What do you even talk about?', 'Whatever you’re doing right now. Hearing you talk is how {s} {learn|learns} to talk.', tiles([['play-change-chat', 'Diaper chat', 'Say what you’re doing', 'A dad talking to his baby at the changing table'], ['play-book-voices', 'A picture book', 'It’s not too early', 'A mom reading to her baby']]), ['More play ideas', 'chg:Development:d:more:' + ref])
     + media('Then leave a little gap.', '', 'play-song-listen', 'Sing a line, then stop.', 'A sound, a look or a kick can all be {p} turn.')
     + (ref < 4 ? one(2, 'What did {s} say?', 'make sounds besides crying', ['chat', 'Makes little sounds', 'Not just crying.', 'Makes sounds beyond crying'])
       : firstsBy(4, 'Now you’re having a chat.', [['chat', 'Coos', 'Soft and sing-songy.', 'Coos'], ['note', 'Answers you', 'You talk, then {s} {do|does}.', 'Makes sounds back to you'], ['arms', 'Calls you back', 'With a sound or a wiggle.', 'Uses sounds or movement to keep your attention']])));
@@ -256,7 +266,7 @@
       if (a === 'rolling') return rolling();
       if (a === 'steps') return steps();
       if (a === 'head') return head(Number(b) === 4 ? 4 : 2);
-      const solo = { feet, mouthing, name: named, understands, copying, goodbyes, waving }[a];
+      const solo = { tummy, feet, mouthing, name: named, understands, copying, goodbyes, waving }[a];
       if (solo) return solo();
       const set = { hands, smiles, sounds, figuring }[a];
       if (set) return near(set, b)();

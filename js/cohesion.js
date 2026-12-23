@@ -95,3 +95,9 @@
   }
   function esc2v(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 })();
+
+/* Dec 23: open a page at the card a link promised. openPage('…');openAt('Start of the card heading') */
+window.openAt = function (t) {
+  setTimeout(() => { const h = [...document.querySelectorAll('#main h2')].find(x => x.textContent.trim().startsWith(t)), c = h && (h.closest('.card') || h); if (!c) return;
+    c.style.scrollMarginTop = '72px'; c.scrollIntoView({ block: 'start' }); }, 60);
+};

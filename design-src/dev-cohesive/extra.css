@@ -147,3 +147,7 @@
 #main .dvst .media + .link{min-height:44px}
 #main .dvx .dvl-pose .t img{aspect-ratio:1/1;object-position:50% 50%}
 #main .dvx .dvl-pose1{aspect-ratio:1/1}
+
+/* a small real photo where a corner drawing would sit (Dec 23) */
+#main .dvx .cornerph{float:right;width:84px;height:84px;border-radius:14px;object-fit:cover;margin:0 0 4px 12px}
+#main .dvst .hero .photo{margin-top:0}

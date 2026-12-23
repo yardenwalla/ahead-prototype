@@ -143,7 +143,7 @@ PAGES = {
    body=[
     card('So, how are things going?', 'You’ll have the usual weigh-in and exam, plus plenty to talk about.',
          bubbles([('crawl', 'Should he be crawling by now?'), ('bowl', 'Is he eating enough actual food?'), ('moon', 'Why is he waking up again?')]) + NOTES, 'chat'),
-    feature('GOOD TO KNOW', 'He might not love the doctor this time.', 'He may have stronger opinions now, and want to stay in your arms.', 'bunny'),
+    feature('GOOD TO KNOW', 'He might not love the doctor this time.', 'He may have stronger opinions now, and want to stay in your arms.', 'heart'),
     card('And the good news?', 'If he’s up to date on his vaccines, you might get a break from shots this time.', link('Vaccines &amp; screenings', 'shield'), None, 'sparkc'),
     note('info', 'You may fill out a short questionnaire. Just answer from what you see at home.'),
    ], next=('at 12 months', 'A whole year of growing.', 'The next visit is a step into toddlerhood.', 'month-12.html')),

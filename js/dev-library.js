@@ -213,7 +213,7 @@
       ['Something to chase.', 'A toy that rolls away is worth going after.', ['ball', 'roller']],
       ['Push, open, bang.', 'One little move, and something happens.', ['popup', 'flap', 'busy', 'drum']]],
       tip: ['No batteries? Even better.', 'When the toy is quiet, you talk more. {S} {learn|learns} from that.'],
-      up: ['PIN', 'If it does have batteries…', 'The door should need a screwdriver. Swallowed one? Go to the ER.', ['Button batteries', 'chg:Safety:d:step:batteries']] },
+      up: ['PIN', 'If it does have batteries…', 'The door should need a screwdriver. Swallowed one? Go to the ER.', ['Button batteries', 'chg:Safety:d:step:small', 'Some things hide']] },
     12: { h: 'Busy hands, busy feet.', p: '{S’s} on the move, and {s} {want|wants} to do whatever you’re doing.',
       tiles: [['walk-cruise', 'Cruising', 'On the go', 'A baby stepping along a sofa'], ['play-put-in', 'Fitting', 'Does it go in?', 'A baby putting a block into a bin'], ['play-stir-bowl', 'Copying', 'Just like you', 'A dad and a baby stirring wooden bowls']],
       best: ['One for {p} feet, two for {p} hands.', 'Start with whichever {s’s} busiest with.', [['push', 'Steady to walk behind'], ['sorter', 'Turn it, try it, turn it again'], ['pretend', 'Dinner is served, Teddy']]],
@@ -522,6 +522,7 @@
       if (a === 'signs' && window.DEV_SIGNS) return signs();
       if (a === 'sign' && window.DEV_SIGNS && DEV_SIGNS.SIGNS[b]) return sign(b, c);
       if (a === 'more') return more(ref);
+      if (a === 'idea' && c === 'sound-answer') return window.changesRoute('chg:Development:d:sounds:4'); // Dec 23: the old one-idea page is now part of First little sounds
       if (a === 'idea') { const h = idea(ref, c); if (h) return h; }
       if (a === 'toys') return toys(ref);
       if (a === 'toylist') return toylist(ref);

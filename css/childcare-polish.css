@@ -59,3 +59,10 @@
 /* 9. Day one subpage: the care-card card in cream, like on Get ready (Yarden kept this; she preferred the icon steps and the original Find care order) */
 #main .ccx .ccs-plain.cream{background:#f6ecc6}
 #main .ccx .ccs-plain.cream .link{border-color:#e8d9a6}
+
+/* a question with its answer right under it (Dec 23) */
+#main .ccx .ah-qa{margin-top:13px;display:flex;flex-direction:column;gap:12px}
+#main .ccx .ah-qa .q{display:flex;gap:10px;align-items:flex-start}
+#main .ccx .ah-qa .q>div{flex:1;min-width:0}
+#main .ccx .ah-qa .bubble{display:inline-block}
+#main .ccx .ah-qa p{margin:5px 0 0 14px;font-size:14px;line-height:1.4;color:#57524a}

@@ -42,11 +42,11 @@
       tummy: {
         start: { tab: 'Start small', st: [['3–5 min', 'each time'], ['2–3 times', 'a day']], b: 'Little and often is the way to go.', bl: [4, 3, 4] },
         build: { tab: 'By 7 weeks', st: [['15–30 min', 'a day, in total'], ['3–5 min', 'still fine each time']], b: 'No need to do it all at once.', bl: [3, 4, 2, 5, 3, 4, 3], band: [15, 30] },
-        s: 'When {s’s} awake and you’re right there with {o}.', l: ['Making tummy time easier', 'chg:Development:d:idea:2:tummy-picture']
+        s: 'When {s’s} awake and you’re right there with {o}.', l: ['Making tummy time easier', 'chg:Development:d:tummy']
       },
       card: ['When do you fit it in?', 'Moments that are already part of your day.'],
       tiles: [['assets/feeding/hold-laidback2.jpg', 'On your chest', 'Face to face'], [D + 'play-change-chat.jpg', 'After a change', 'On the mat'], ['assets/feeding/burp-tummy.jpg', 'On your lap', 'Belly down']],
-      hard: ['heart', 'Not {p} favorite thing?', 'Even a few seconds counts.', 'chg:Development:d:idea:2:tummy-picture'],
+      hard: ['heart', 'Not {p} favorite thing?', 'Even a few seconds counts.', 'chg:Development:d:tummy'],
       moment: ['Then one day, {s’ll} lift that little head!', 'Just for a second at first. Then a little longer.', D + 'ms/m2-head.jpg', 'Most by 2 months', 'Chin off the floor.', 'Look for it in tummy time.', 'See how {p} head control develops', area(2, 'Movement')],
       rows: [['ear', 'Those first little coos', 'Coo back and see what {s} {do|does}.', 'Talking', /sounds beyond crying/i],
         ['heart', 'That first real smile', 'Smile, then give {o} time to smile back.', 'Social', /smiles back/i],

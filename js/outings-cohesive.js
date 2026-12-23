@@ -32,7 +32,7 @@
     if (they) h = h.replace(/\{(s|S)\} (needs|likes|knows|sits|cries|gets|has|is|does|faces|outgrows|wants|falls|uses|drinks)\b/g, (_, c, v) => `{${c}} ${({ needs: 'need', likes: 'like', knows: 'know', sits: 'sit', cries: 'cry', gets: 'get', has: 'have', is: 'are', does: 'do', faces: 'face', outgrows: 'outgrow', wants: 'want', falls: 'fall', uses: 'use', drinks: 'drink' })[v]}`)
       .replace(/\{(s|S)\} doesn’t/g, (_, c) => `{${c}} don’t`).replace(/\{s\}’ll/g, 'they’ll');
     // “he’s had” / “he’s been” → “they’ve had”, not “they’re had”.
-    h = h.replace(/\{(s|S)’s\} (had|been|got)\b/g, (_, c, v) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' ' + v);
+    h = h.replace(/\{(s|S)’s\} (had|been|got|fallen)\b/g, (_, c, v) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' ' + v);
     return h.replace(/\{s’s\}/g, ss()).replace(/\{S’s\}/g, cap(ss()))
       .replace(/\{(s|o|p|r)\}/g, (_, k) => pr[k]).replace(/\{S\}/g, cap(pr.s)).replace(/\{P\}/g, cap(pr.p))
       .replace(/Maya/g, esc(nm));
