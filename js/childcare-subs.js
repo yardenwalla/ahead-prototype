@@ -66,7 +66,7 @@
     return hero('FIND YOUR FIT', 'Let’s narrow it down.', 'Start with what your family needs, then picture {p} day.', 'search')
       + FIT.map(([q, h, o]) => card(h, '', `<div class="ccs-choices">${o.map(([t, v]) => `<button class="${f[q] === v ? 'on' : ''}" aria-pressed="${f[q] === v}" onclick="ccFit('${q}','${v}')">${t}</button>`).join('')}</div>`)).join('')
       + (all ? card('A few options worth exploring.', 'Availability, cost and safety matter more than a quiz result.', photoRows(res.map(k => [k, window.ccFitWhy[k]])), 'cream')
-        + next('Next · side by side', 'Will it fit around work?', 'Compare hours, cost and sick days side by side.', d('compare'))
+        + next('Next · side by side', 'Will it fit around your work?', 'Compare hours, cost and sick days side by side.', d('compare'))
         : note(`${n} of 4 answered. Your matches show up here once you’ve answered all four.`));
   }
   // One question at a time (Dec 23, Yarden: four columns were cramped on a phone). Tap a question, read four full-width answers.
@@ -79,7 +79,7 @@
   window.ccsCmp = (b, i) => { const c = b.closest('.card'); c.querySelectorAll('[data-q]').forEach(x => { x.hidden = +x.dataset.q !== i; }); c.querySelectorAll('.ccs-cq button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', j === i); }); };
   const cmpCard = h => card(h, 'Tap what matters most to you.', `<div class="ccs-cq" role="group" aria-label="What to compare">${CMP.map(([t], i) => `<button class="${i ? '' : 'on'}" aria-pressed="${!i}" onclick="ccsCmp(this,${i})">${t}</button>`).join('')}</div>`
     + CMP.map(([, a], i) => `<div data-q="${i}"${i ? ' hidden' : ''}>${rows([['blocks', 'Daycare center', a[0]], ['house', 'Home daycare', a[1]], ['face', 'Nanny', a[2]], ['heart', 'Family care', a[3]]])}</div>`).join(''));
-  const compare = () => hero('COMPARE CARE', 'Will it fit around work?', 'Daycares keep set hours. A nanny or family can often work around yours.', 'clock')
+  const compare = () => hero('COMPARE CARE', 'Will it fit around your work?', 'Daycares keep set hours. A nanny or family can often work around yours.', 'clock')
     + cmpCard('Here’s how they compare.')
     + card('And what about {p} day?', '', rows([['blocks', 'Daycare center', 'Little friends, several teachers, a group routine.', d('center')], ['house', 'Home daycare', 'A smaller group, mixed ages, a familiar caregiver.', d('home')], ['face', 'Nanny', '{P} own space, {p} own rhythm, one familiar grown-up.', d('nanny')], ['heart', 'Family care', 'Familiar faces and little routines of their own.', d('family')]]))
     + gtk('coin', 'The weekly rate isn’t the whole story.', 'Factor in commuting, closures, deposits and backup care.')

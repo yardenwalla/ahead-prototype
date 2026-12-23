@@ -363,7 +363,7 @@
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and turn pot handles in.', A.cup(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'A swallowed magnet needs the ER. Move them up.'),
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
-    bedrooms: { h1: 'Not just the nursery.', lead: '{S’ll} crawl around your room, too, and anywhere else {s} {nap|naps}.', cards: () =>
+    bedrooms: { h1: 'It’s not just the nursery.', lead: '{S’ll} crawl around your room, too, and anywhere else {s} {nap|naps}.', cards: () =>
       storyC('What’s on your bedside table?', 'Lock away medicines. Move coins and batteries up.', icon('bag'), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}. Anchor it to the wall.', ['Strap furniture to the wall', ST('anchor')])
       + story('And wherever {s} {sleep|sleeps}?', 'Keep it bare. Blind cords stay out of reach, and the monitor stays 3 feet back.', cribDiagram(), ['cribspot']),
