@@ -112,10 +112,17 @@
 /* Two heads from above: square, so the whole outline shows */
 #main .ckheads .hshots img{aspect-ratio:1;height:auto}
 
-/* Signposts between the parts of a guide */
 /* What to wear: the outfit beside its weather */
 #main .ckwear{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
 #main .ckwear li{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}
 #main .ckwear img{width:92px;height:92px;border-radius:14px;object-fit:cover;display:block}
 #main .ckwear b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
 #main .ckwear small{display:block;margin-top:2px;font-size:15px;line-height:1.38;color:#3c4540}
+
+/* A week at a glance: bath days */
+#main .ckweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center}
+#main .ckweek span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#f1f4f3}
+#main .ckweek .on span{background:#d9edf1}
+#main .ckweek svg{width:62%;height:auto}
+#main .ckweek b{display:block;margin-top:6px;font-size:14px;font-weight:700;color:#55605a}
+#main .ckweek .on b{color:#17697a}
