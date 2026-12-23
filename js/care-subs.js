@@ -139,7 +139,7 @@
     headsup('Keep a hand on {o} the whole time.', 'Forgot something? Lift {o} out and take {o} with you.', 'hand'),
     sec('Ease {o} in, feet first.', 'Then lay a warm, wet cloth on {p} tummy. It’s like a little blanket.', tag(S('tb-hold'), 'A baby’s head resting on a parent’s arm in the tub, with a wet cloth over {p} tummy', [['Your arm under {p} neck', 34, 42, 't'], ['Warm, wet cloth', 34, 84, 'b']])),
     sec('Face first, hair last.', 'A wet head gets cold fast.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['head', 'Hair']])),
-    sec('Then lift {o} straight into a towel.', 'Have it open and ready. {S’ll} cool off quickly once {s’s} out.', rows([['towel', 'Wrap {o} up, head and all.', 'Hold {o} close while you do it. {S’s} slippery.'], ['drop', 'Pat inside the little creases.', 'Water hides in {p} neck, armpits and legs.']])),
+    sec('Now for a warm cuddle.', 'Have {p} towel open and within reach before the bath starts.', rows([['towel', 'Wrap {o} up right away.', 'Hold {o} securely. {S’s} still slippery.'], ['drop', 'Don’t forget those little folds.', 'Pat {o} dry under {p} chin, under {p} arms and in {p} leg creases.']])),
     corner('Not a fan of the bath yet?', 'It happens. Go back to sponge baths for a week or two, then try again.', 'sad'),
     sec('{Do|Does} {s} need one every day?', 'No. Two or three a week is plenty, and more can dry {p} skin.', week([0, 3, 6])),
     watch('VsUla1M7eHQ', S('tb-2'), 'Giving a tub bath'));
@@ -154,7 +154,7 @@
     headsup('Then stay close enough to touch {o}.', 'Babies can slip under without a sound. Forgot the towel? Take {o} with you.', 'hand'),
     corner('Face {o} away from the faucet.', 'It’s shiny, so {s’ll} want it. This way, {s} can’t turn on the hot water. Keep a hand on {p} back.', 'thermo'),
     corner('If {s} {stand|stands} up, sit {o} back down.', 'Every single time. Wet tubs are slippery, even with a mat.', 'foot'),
-    corner('When you’re done, have a towel ready.', 'Wet babies get cold fast, so wrap {o} up right away.', 'towel'),
+    corner('Straight from the tub to a towel.', 'Have it ready before {s} {get|gets} in, so you can wrap {o} up as soon as {s’s} out.', 'towel'),
     corner('And skip the bath seat.', 'It looks easier, but bath seats can tip over, and babies can slip out.', 'seat'));
   const skin = v => page('skin',
     top('Skin care', 'Less is more for {p} skin.', 'All those cute little bottles? {S} {don’t|doesn’t} need most of them.', 'cream'),
@@ -178,7 +178,7 @@
     corner('Snaps and zips are your friends.', 'They’re quicker for diaper changes. Skip ties near {p} neck, since they can catch.', 'shirt'),
     sec('Getting it over {p} head is the tricky part.', 'Scrunch the shirt up like a crown, stretch the neck wide and pop it on.', pic(S('cl-crown'), 'A scrunched-up shirt sitting around the top of a baby’s head like a crown', '50% 35%')),
     media('Then reach in for {p} hand.', S('cl-sleeve'), 'A parent’s fingers guiding a baby’s hand out of a sleeve', 'Don’t push {p} arm.', 'Go in through the cuff, hold {p} hand, and slide the sleeve over it.'),
-    corner('Legs are the easy part.', 'Reach up through each leg and guide {p} foot down. Do up the snaps or zip last.', 'foot'),
+    corner('Same trick for {p} feet.', 'Bunch up each pant leg and gently guide {p} foot through. Then snap or zip {o} up.', 'foot'),
     sec('So, {are|is} {s} warm enough?', 'Feel the back of {p} neck. {P} hands can be cold when {s’s} not.', tag(S('step-neck'), 'A hand feeling the back of a baby’s neck', [['Feel here', 43, 65, 'l']]) + both([['Sweaty neck', 'Take a layer off.'], ['Cool neck', 'Add a layer.']])),
     sec('Here’s a trick for those inevitable blowouts.', 'Pull it down, not over {p} head. The shoulder folds stretch wide.', tag(S('cl-fold'), 'Two hands stretching the shoulder folds of a baby bodysuit', [['These folds', 36, 17, 'b']])),
     sec('What about bedtime or going outside?', '', rows([['moon', 'For sleep', 'What to wear in a cool, mild or warm room.', `openPage('chg:Sleep:safe');setTimeout(()=>{const c=document.querySelector('[data-sw=warm]');c&&c.scrollIntoView({block:'center'})},150)`],
