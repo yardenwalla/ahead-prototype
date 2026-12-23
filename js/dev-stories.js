@@ -154,8 +154,8 @@
       + sec('What’s so funny? You are.', 'Small and silly works best. Too big or too loud can startle {o}.', tiles([['play-sock-puppet', 'A silly voice', 'Sock puppets welcome', 'A dad playing with a sock puppet'], ['play-mirror-company', 'A funny face', 'In the mirror, too', 'A mom and baby looking in a mirror']]))
       + good('smile', 'Tough crowd today?', 'Try again when {s’s} fed, rested and wide awake. Tired babies don’t laugh at much.')
       + one(4, 'Did you hear it?', 'chuckle', ['laugh', 'Chuckles', 'Shorter than a full laugh.', 'Chuckles during play'])),
-    6: () => page('smiles', hero('Laughing out loud', 'Half the fun is knowing what’s coming.', '{S} {remember|remembers} the game now. Stop just before the funny bit, and watch {o} wait for it.', tiles([['play-peekaboo', 'Peekaboo', 'Gone… and back!', 'A mom playing peekaboo'], ['play-body-song', 'Songs with moves', 'Here comes the tickle', 'A dad and baby playing an action song']]))
-      + media('Do it again. And again.', '', 'area-6-social', 'Same face, same silly voice.', 'Once {s} {know|knows} it by heart, make {o} wait a little longer.')
+    6: () => page('smiles', hero('Laughing out loud', 'Best sound in the house.', 'You’ll do some very silly things to hear it again.', big('area-6-social', 'A mom laughing with her baby'))
+      + sec('Do it again. And again.', '{S} {know|knows} what’s coming now, and waiting for it is half the fun.', tiles([['play-peekaboo', 'Peekaboo', 'Gone… and back!', 'A mom playing peekaboo'], ['play-body-song', 'Songs with moves', 'Here comes the tickle', 'A dad and baby playing an action song']]))
       + say('Too much of a good thing?', 'If {s} {turn|turns} away or {start|starts} to fuss, take a break. Even a good joke gets tiring.')
       + good('smile', 'Not a big laugher?', 'Some babies giggle at everything. Others make you work for it.')
       + one(6, 'Heard it yet?', 'laugh out loud', ['laugh', 'Laughs out loud', 'At a game or a funny face.', 'Laughs']))
@@ -200,11 +200,11 @@
     + say('Say it once. Then wait.', 'Pick a quiet moment, and give {o} a few seconds to turn.')
     + sec('Make it worth turning for.', 'If {p} name means something good is coming, {s’ll} look more often.', tiles([['play-peek-corner', 'A game', '“Maya… peekaboo!”', 'A mom peeking around a sofa'], ['play-ball-turns', 'A turn', '“Maya, ready?”', 'A dad and baby rolling a ball']]))
     + good('eye', 'Did {s} just ignore you?', 'A good toy can win. Try again when {s’s} not so busy.')
-    + one(9, 'Try it today.', 'look when you call their name', ['ear', 'Turns to {p} name', 'Even just for a second.', 'Looks when you call their name'], 'Rarely turns by 9 months? Ask {p} pediatrician. No need to wait for a checkup.'));
+    + one(9, 'Try it today.', 'look when you call their name', ['ear', 'Looks at {p} name', 'When you call it.', 'Looks when you call their name'], 'Rarely turns by 9 months? Ask {p} pediatrician. No need to wait for a checkup.'));
 
-  const understands = () => page('understands', hero('What {s} already {understand|understands}', '{S} {understand|understands} more than {s} can say.', 'Want to see it? Ask {o} something, then wait.', tiles([['play-roll-ball', '“Where’s the ball?”', 'Watch where {s} {look|looks}', 'A baby with a ball'], ['play-hello-wave', '“Say bye-bye!”', 'You might get a wave', 'A mom and baby waving']]))
-    + media('{P} eyes might answer first.', '', 'play-follow-point', 'Watch where {s} {look|looks}.', 'A glance at the ball counts as “there it is.”')
-    + say('And what about “no”?', '{S} may stop for a second. Save it for what matters, and distract {o} for the rest.')
+  const understands = () => page('understands', hero('What {s} already {understand|understands}', '{S’s} been listening.', '{S} {know|knows} far more words than {s} can say.', big('play-follow-point', 'A mom and baby looking where she points', '50% 30%'))
+    + sec('Want to see it?', 'Ask, then wait. {P} eyes may answer before {p} hands do.', tiles([['play-roll-ball', '“Where’s the ball?”', 'Watch where {s} {look|looks}', 'A baby with a ball'], ['play-hello-wave', '“Say bye-bye!”', 'You might get a wave', 'A mom and baby waving']]))
+    + say('And “no”?', '{S} may stop for a second. Save it for what matters, and distract {o} for the rest.')
     + one(12, 'Did {s} pause?', 'stop at “no,” even briefly,', ['stop', 'Pauses at “no”', 'For a moment, at least.', 'Pauses or stops at “no”']));
 
   const figuring = {

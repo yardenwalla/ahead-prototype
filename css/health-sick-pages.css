@@ -206,3 +206,8 @@
 #main .hsk .hlittle svg{width:100%;height:auto;display:block}
 #main .hsk .hlittle b{display:block;font-size:16px;font-weight:750;margin-top:6px;color:#191c20}
 #main .hsk .hlittle small{display:block;font-size:14px;line-height:1.3;color:#55605a}
+/* vomiting or diarrhea: one at a time (Dec 23) */
+#main .hsk .htabs{margin:0 0 12px;height:44px;background:#e6efe8}
+#main .hsk .htabs button{min-height:44px}
+#main .hsk .htab{display:contents}
+#main .hsk .htab[hidden]{display:none}

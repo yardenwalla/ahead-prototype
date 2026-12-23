@@ -29,7 +29,7 @@
     const nm = typeof name === 'function' ? name() : 'your baby';
     let h = String(html);
     // "they" needs plural verbs where the mock says "he needs", "he likes", "he knows"…
-    if (they) h = h.replace(/\{(s|S)\} (needs|likes|knows|sits|cries|gets|has|is|does|faces|outgrows|wants|falls|uses|drinks|grows)\b/g, (_, c, v) => `{${c}} ${({ needs: 'need', likes: 'like', knows: 'know', sits: 'sit', cries: 'cry', gets: 'get', has: 'have', is: 'are', does: 'do', faces: 'face', outgrows: 'outgrow', wants: 'want', falls: 'fall', uses: 'use', drinks: 'drink', grows: 'grow' })[v]}`)
+    if (they) h = h.replace(/\{(s|S)\} (needs|likes|knows|sits|cries|gets|has|is|does|faces|outgrows|wants|falls|uses|drinks)\b/g, (_, c, v) => `{${c}} ${({ needs: 'need', likes: 'like', knows: 'know', sits: 'sit', cries: 'cry', gets: 'get', has: 'have', is: 'are', does: 'do', faces: 'face', outgrows: 'outgrow', wants: 'want', falls: 'fall', uses: 'use', drinks: 'drink' })[v]}`)
       .replace(/\{(s|S)\} doesn’t/g, (_, c) => `{${c}} don’t`).replace(/\{s\}’ll/g, 'they’ll');
     // “he’s had” / “he’s been” → “they’ve had”, not “they’re had”.
     h = h.replace(/\{(s|S)’s\} (had|been|got|fallen)\b/g, (_, c, v) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' ' + v);
