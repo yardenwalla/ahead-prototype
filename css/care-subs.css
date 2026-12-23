@@ -63,6 +63,10 @@
 #main .ckflow figure>i{position:absolute;left:7px;top:7px;width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
 #main .ckflow b,#main .ckeve b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
 #main .ckflow small,#main .ckeve small{display:block;font-size:15px;line-height:1.38;color:#3c4540;margin-top:2px}
+#main .ckflow li.txt{grid-template-columns:26px 1fr;align-items:start}
+#main .ckflow li.txt>i{width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center}
+#main .ckflow li.txt>.hshots{grid-column:1/-1;margin-top:0}
+#main .ckflow .ckruf svg{border-radius:12px;background:#f3f8f9;padding:8px 0;box-sizing:border-box}
 /* Which part first */
 #main .ckorder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
 #main .ckorder li{position:relative}
@@ -70,10 +74,10 @@
 #main .ckorder .hic{margin:0 auto 6px}
 #main .ckorder b{display:block;font-size:14px;font-weight:700;line-height:1.25;color:#191c20}
 /* An evening, top to bottom */
-#main .ckeve li{position:relative;display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center;padding-bottom:16px}
+#main .ckeve li{position:relative;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding-bottom:16px}
 #main .ckeve li:last-child{padding-bottom:0}
-#main .ckeve li:not(:last-child):before{content:'';position:absolute;left:33px;top:34px;bottom:-34px;width:2.5px;background:#c9e4ea}
-#main .ckeve img{position:relative;width:68px;height:68px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff}
+#main .ckeve li:not(:last-child):before{content:'';position:absolute;left:25px;top:34px;bottom:-34px;width:2.5px;background:#c9e4ea}
+#main .ckeve .hic{position:relative;width:52px;height:52px;box-shadow:0 0 0 3px #fff}
 /* You, plus one layer */
 #main .ckadd{display:grid;grid-template-columns:1fr 20px 1.25fr;align-items:center;gap:6px;margin-top:12px;padding:14px 10px;border-radius:14px;background:#f3f8f9;text-align:center}
 #main .ckadd>i{font:700 20px/1 Inter,sans-serif;color:#17697a}
@@ -87,6 +91,7 @@
 /* Poop colors */
 #main .ckcol{display:grid;gap:12px 6px;grid-template-columns:repeat(5,1fr);text-align:center}
 #main .ckcol.n3{grid-template-columns:repeat(3,1fr);border-top:1px solid #e8eae5;margin-top:12px;padding-top:12px}
+#main .ckcol.n6{grid-template-columns:repeat(3,1fr)}
 #main .ckcol i{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 0 0 1px #0000001a}
 #main .ckcol b{display:block;font-size:14px;font-weight:700;line-height:1.25;color:#191c20}
 #main .ckcol small{display:block;font-size:13px;line-height:1.3;color:#55605a}
