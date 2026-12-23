@@ -164,8 +164,8 @@
   /* ---------- Making tummy time easier (Dec 23): why is it hard? → give a boost → still no? → sleepy? → play ---------- */
   const pins = (src, alt, l, pos) => `<div class="photo"><img src="${D + src}.jpg" alt="${F(alt)}" style="object-position:${pos || '50% 50%'}">${l.map(([t, x, y, side]) => `<span class="ah-pin is-${side}" style="left:${x}%;top:${y}%"><i></i><span>${F(t)}</span></span>`).join('')}</div>`;
   const tummy = () => page('tummy', hero('Making tummy time easier', 'Not a fan? Fair enough.', 'There’s not much to see face down. A little boost helps {o} look up.',
-      pins('tummy-towel', 'A newborn on a floor mat with a rolled towel under the chest and both arms in front', [['Rolled towel', 45, 70, 'b'], ['Arms in front', 78, 72, 'b']]))
-    + sec('So, give {o} a boost.', 'When looking up is easier, {s’ll} try for longer.', round([['towel', 'Roll it', 'A small towel'], ['belly', 'Tuck it', 'Under {p} chest'], ['face', 'Join {o}', 'Down at {p} level']]))
+      pins('tummy-newborn', 'A newborn on a floor mat with a rolled towel under the chest and both arms in front', [['Rolled towel', 44, 70, 'b'], ['Arms in front', 74, 71, 'b']]))
+    + sec('So, give {o} a boost.', 'Only when {s’s} awake and you’re right beside {o}. When looking up is easier, {s’ll} try for longer.', round([['towel', 'Roll it', 'A small towel'], ['belly', 'Tuck it', 'Under {p} chest'], ['face', 'Join {o}', 'Down at {p} level']]))
     + media('Still not having it?', '', 'tummy-side', 'Try {p} side for a bit.', 'Put the towel behind {p} back, and stay right there.')
     + `<section class="card peach feature"><div class="spot">${BED}</div><div class="copy"><div class="eyebrow">A LITTLE HEADS UP</div><h2>${F('Eyes getting heavy?')}</h2><p>${F('Move {o} onto {p} back in {p} own sleep space. Tummy time is only for when {s’s} awake.')}</p></div></section>`
     + sec('Ready to play down there?', 'A bold picture or a slow song gives {o} something to look up for.', '', ['Tummy time games', 'chg:Development:d:more:2']));
@@ -174,6 +174,7 @@
       tiles([['ms/m2-sounds', 'Little sounds', '“Ah,” “eh”', 'A baby making a small sound'], ['ms/m4-coos', 'Coos', '“Ooo,” “aah”', 'A baby cooing'], ['ms/m4-sounds-back', 'Answering', 'You, then {o}', 'A mom and baby talking face to face']]))
     + sec('What do you even talk about?', 'Whatever you’re doing right now. Hearing you talk is how {s} {learn|learns} to talk.', tiles([['play-change-chat', 'Diaper chat', 'Say what you’re doing', 'A dad talking to his baby at the changing table'], ['play-book-voices', 'A picture book', 'It’s not too early', 'A mom reading to her baby']]), ['More play ideas', 'chg:Development:d:more:' + ref])
     + media('Then leave a little gap.', '', 'play-song-listen', 'Say a line, then count to five.', 'A sound, a look or a kick can all be {p} turn.')
+    + good('eye', 'Looking away is fine, too.', '{S’s} taking a little break. Wait, and {s’ll} be back.')
     + (ref < 4 ? one(2, 'What did {s} say?', 'make sounds besides crying', ['chat', 'Makes little sounds', 'Not just crying.', 'Makes sounds beyond crying'])
       : firstsBy(4, 'Now you’re having a chat.', [['chat', 'Coos', 'Soft and sing-songy.', 'Coos'], ['note', 'Answers you', 'You talk, then {s} {do|does}.', 'Makes sounds back to you'], ['arms', 'Calls you back', 'With a sound or a wiggle.', 'Uses sounds or movement to keep your attention']])));
   const sounds = {
@@ -201,7 +202,7 @@
     + good('eye', 'Did {s} just ignore you?', 'A good toy can win. Try again when {s’s} not so busy.')
     + one(9, 'Try it today.', 'look when you call their name', ['ear', 'Turns to {p} name', 'Even just for a second.', 'Looks when you call their name'], 'Rarely turns by 9 months? Ask {p} pediatrician. No need to wait for a checkup.'));
 
-  const understands = () => page('understands', hero('What {s} already {understand|understands}', '{S} {get|gets} more than {s} can say.', 'Want to see it? Ask {o} something, then wait.', tiles([['play-roll-ball', '“Where’s the ball?”', 'Watch where {s} {look|looks}', 'A baby with a ball'], ['play-hello-wave', '“Say bye-bye!”', 'You might get a wave', 'A mom and baby waving']]))
+  const understands = () => page('understands', hero('What {s} already {understand|understands}', '{S} {understand|understands} more than {s} can say.', 'Want to see it? Ask {o} something, then wait.', tiles([['play-roll-ball', '“Where’s the ball?”', 'Watch where {s} {look|looks}', 'A baby with a ball'], ['play-hello-wave', '“Say bye-bye!”', 'You might get a wave', 'A mom and baby waving']]))
     + media('{P} eyes might answer first.', '', 'play-follow-point', 'Watch where {s} {look|looks}.', 'A glance at the ball counts as “there it is.”')
     + say('And what about “no”?', '{S} may stop for a second. Save it for what matters, and distract {o} for the rest.')
     + one(12, 'Did {s} pause?', 'stop at “no,” even briefly,', ['stop', 'Pauses at “no”', 'For a moment, at least.', 'Pauses or stops at “no”']));

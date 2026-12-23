@@ -114,7 +114,7 @@
     const m = typeof actualMonth === 'function' ? actualMonth() : 0;
     const b = `<header class="shead"><div class="eyebrow">${F('If something goes wrong')}</div><h1>${F('Need help right now?')}</h1></header>`
       + `<section class="card urgent"><h2>${F('Call 911 now.')}</h2><p>${F('If {s} can’t breathe, turns blue, won’t wake up or has a seizure.')}</p></section>`
-      + `<section class="card"><h2>${F('Choking?')}</h2><p>${F('Can’t cough, cry or breathe? Start back blows while someone calls 911.')}</p>${link(m >= 12 ? 'Choking first aid for a child' : 'Infant choking first aid, step by step', "openPage('chg:Feeding:safe')")}</section>`
+      + `<section class="card"><h2>${F('Choking?')}</h2><p>${F(m >= 12 ? 'Can’t cough, cry or breathe? Have someone call 911. Give 5 back blows, then 5 belly thrusts. Repeat until it’s out.' : 'Can’t cough, cry or breathe? Have someone call 911. Give 5 back blows, then 5 chest thrusts. Repeat until it’s out.')}</p>${link(m >= 12 ? 'Choking first aid for a child' : 'Infant choking first aid, step by step', "openPage('chg:Feeding:safe')")}</section>`
       + `<section class="card urgent"><h2>${F('Go to the ER now.')}</h2><p>${F('If {s} might have swallowed a button battery or magnet, even if {s} {seem|seems} fine.')}</p></section>`
       + `<section class="card"><h2>${F('Swallowed something else?')}</h2><p>${F('Medicine, a cleaner, a plant? Call Poison Help, any time, day or night.')}</p><a class="link" href="tel:18002221222"><span>${F('Call 1‑800‑222‑1222')}</span><b>›</b></a></section>`;
     return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
@@ -508,9 +508,9 @@
   const mkTube = () => `<div class="mk"><div class="tubeD" role="img" aria-label="A small toy beside an empty toilet paper tube">${D.tube()}<span class="sceneCaption">${F('An empty toilet paper tube')}</span></div></div>`;
   const mkItems = () => `<div class="mk"><div class="item"><span class="iconTile">${D.remote(SAND)}</span><div><b>${F('Button batteries')}</b><p>${F('Keep remotes and key fobs away unless a screw locks the battery cover.')}</p></div></div><div class="item"><span class="iconTile pk">${D.magnet(PEACH)}</span><div><b>${F('Loose magnets')}</b><p>${F('Put them well out of reach.')}</p></div></div></div>`;
   const STEP_STORY = {
-    seat: { stage: 'First setup', h1: 'A snug seat, then a snug baby.', lead: 'It goes in the back seat, rear-facing, and never in front of an active airbag.', na: true,
+    seat: { stage: 'First setup', h1: 'First, the seat. Then the straps.', lead: 'It goes in the back seat, rear-facing, and never in front of an active airbag.', na: true,
       heroVis: () => mkMeasure('1 inch max', 'Hold it where the belt goes through, and wiggle it.'),
-      heroCap: 'Moves more? Tighten the locked seat belt or lower anchors, then check the recline.',
+      heroCap: 'Moves more? Follow both manuals to retighten the locked belt or lower anchors, then check the recline indicator.',
       cards: () =>
       story('Now, buckle {o} in.', '', photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]), null)
       + story('Can you pinch the strap?', 'Try it at {p} shoulder.', mkPinch(), null, `<p class="why">${F('A snug harness keeps {o} safe and secure in a crash.')}</p>`)
@@ -523,8 +523,8 @@
       storyD('But won’t {s} get cold?', 'A sleep sack keeps {o} warm. Skip weighted ones.', D.sack())
       + story('On {p} back, every sleep.', 'It lowers SIDS risk, even if {s} {spit|spits} up. Skip loungers and inclined sleepers.', '', null), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: '{S’ll} reach for cords sooner than you think, and one could wrap around {p} neck.', na: true,
-      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Crib away from the window', 31, Y(40), 'b'], ['Monitor 3 feet away', 90, Y(38), 'l']]),
-      heroCap: 'That goes for the monitor’s cord, too, even if it’s on the wall.',
+      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Crib away from the window', 31, Y(50), 'b'], ['Monitor and cord at least 3 feet away', 90, Y(34), 'l']]),
+      heroCap: 'Even a monitor on the wall needs that space.',
       cards: () =>
       feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can still form a loop. Go cordless.'), next: 'changing' },
     changing: { stage: 'First setup', h1: 'Set up before you lay {o} down.', lead: 'Diaper, wipes, clothes. Within your reach, but not ' + mine() + '.', na: true,

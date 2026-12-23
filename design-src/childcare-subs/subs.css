@@ -31,7 +31,7 @@
 #main .ccs .ccs-tiles>div{border-radius:14px;padding:12px 10px 13px;text-align:center;background:#f8f1da}
 #main .ccs .ccs-tiles>.b{background:#fbeee5}
 #main .ccs .ccs-tiles>div:nth-child(3){background:#fbeee5}
-#main .ccs .ccs-tiles>div:nth-child(4){background:#f8f1da}
+#main .ccs .ccs-tiles>div:nth-child(4),#main .ccs .ccs-tiles>div:nth-child(5){background:#f8f1da}
 #main .ccs .ccs-tiles svg{width:44px;height:38px;display:block;margin:0 auto 4px}
 #main .ccs .ccs-tiles b{display:block;font:750 16px/1.25 Inter,sans-serif}
 #main .ccs .ccs-tiles small{display:block;font-size:14px;line-height:1.35;color:#57502f;margin-top:2px}
