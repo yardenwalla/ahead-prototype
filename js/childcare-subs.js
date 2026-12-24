@@ -31,6 +31,8 @@
   const ext = (t, url) => `<a class="link" href="${url}" target="_blank" rel="noopener"><span>${t}</span><b>›</b></a>`;
   const card = (h, p, inner, cls, id) => `<section class="card ${cls || ''}"${id ? ` id="${id}"` : ''}><h2>${h}</h2>${p ? `<p>${p}</p>` : ''}${inner || ''}</section>`;
   const plain = (h, p, n, lnk, cls = '') => `<section class="card ccs-plain${cls}"><div class="ccs-two"><div><h2>${h}</h2><p>${p}</p></div><div class="ccs-corner">${svg(n, 1)}</div></div>${lnk || ''}</section>`;
+  // Dec 24 (Yarden): simple cards take turns with a photo beside the words.
+  const side = (h, p, img, pos, lnk) => `<section class="card sidepic"><h2>${h}</h2><p>${p}</p><img src="assets/childcare/${img}.jpg" alt="" loading="lazy" style="object-position:${pos}">${lnk || ''}</section>`;
   const feat = (kind, n, h, p, lnk) => `<section class="card ${kind} feature"><div class="spot">${svg(n, 1)}</div><div class="copy"><div class="eyebrow">${kind === 'gtk' ? 'GOOD TO KNOW' : 'A LITTLE HEADS UP'}</div><h2>${h}</h2><p>${p}</p>${lnk || ''}</div></section>`;
   const gtk = (...a) => feat('gtk', ...a), up = (...a) => feat('peach', ...a);
   const TINT = ['#f6ebc4', '#f8e1d6', '#e9ecf6'];
@@ -177,7 +179,7 @@
   // Yarden's copy (Dec 19), word for word.
   const family = () => hero('FAMILY CARE', 'The love’s there. Now, the details.', 'A few conversations now can help everyone feel comfortable later.', 'heart')
     + plain('Start with the easy, everyday stuff.', 'Agree on days, hours, meals and naps. And make sure they’re comfortable with the arrangement, too.', 'cal')
-    + plain('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', 'sun')
+    + side('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', 'cohesive/family-talk', '45% 30%')
     + card('What if they do it differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', qaList([['crib', 'They want to add a blanket.', '“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'], ['bottle', 'They want {b} to finish {p} bottle.', '“When {s} {turn|turns} away, let’s give {o} a break and follow {p} cues.”']]))
     + gtk('phone', 'Keep checking in.', 'A quick chat after a nap may be all you need. Agree on money and breaks before day one, so neither of you has to guess.')
     + next('Next · {p} care card', 'Put the important bits in one place.', 'So neither of you has to remember everything.', d('card'));
@@ -209,9 +211,9 @@
       + (just ? note(`You chose ${who}. Here’s how to get ready.`) : '')
       + card('You can spread it out.', '', when(steps))
       + (nan ? plain('What will your nanny need?', 'Milk, diapers and spare clothes, set out where they can find them.', 'bag', link('What to set out', d('pack')))
-        : plain('Before you pack, check what they provide.', 'Ask about bottles, milk storage, diapers and bedding. And which forms they need, like who can pick {o} up.', 'bag', link('What to pack or set out', d('pack'))))
+        : side('Before you pack, check what they provide.', 'Ask about bottles, milk storage, diapers and bedding. And which forms they need, like who can pick {o} up.', 'cohesive/pack-flat', '45% 50%', link('What to pack or set out', d('pack'))))
       + plain('Share {p} little ways, too.', 'Share when {s} usually {eat|eats}, how you spot a sleepy baby and what helps {o} settle.', 'card', link('Make {p} care card', d('card')), ' cream')
-      + plain('And if day one wobbles…', '{S} might refuse a bottle or cry at drop-off. Ask for an update once {s’ve} had time to settle.', 'heart')
+      + card('And if day one wobbles…', '{S} might refuse a bottle or cry at drop-off. Ask for an update once {s’ve} had time to settle.')
       + up('car', 'Who else could pick {o} up?', 'Confirm who can collect {o} and who can step in if care falls through.', link('Make a backup plan', d('backup')))
       + next('Next · once care starts', 'How’s {s} doing when you’re not there?', 'What to look for when you’re not there.', go('s:2'));
   }
@@ -250,7 +252,7 @@
       + card('Who’s staying home with {o}?', 'Two of you? Pick a way to share.', tiles([['cal', 'Take turns', 'Alternate sick days.'], ['clock', 'Split the day', 'One takes mornings, one afternoons.']]) + rows([['people', 'On your own, or can’t take off?', 'Line up someone who’s happy to care for a sick baby.']]))
       + card('But what if {s’s} fine and {p} caregiver is sick?', 'You’ve got a few more options this time.', rows([['people', 'Family or friends', 'Ask who could step in.'], ['face', 'A familiar sitter', 'Keep their contact handy.'], ['bag', 'Backup care through work', 'Check what your employer offers.']]))
       + gtk('heart', 'Meet the backup early.', 'One less unfamiliar thing on an already unusual day.')
-      + plain('Some days off are planned.', 'Add closures, holidays and caregiver vacations to your calendar.', 'sun')
+      + card('Some days off are planned.', 'Add closures, holidays and caregiver vacations to your calendar.')
       + plain('And if your caregiver leaves?', 'Family or a sitter can cover while you look. When you find someone, overlap a few days if you can.', 'chats')
       + card('Keep a couple of names handy.', 'They’re added to {p} care card, too.', `<div class="ccs-pairf">${f('c1Name', 'Backup person', c.c1Name)}${f('c1Phone', 'Phone', c.c1Phone, 1)}${f('c2Name', 'Second person', c.c2Name)}${f('c2Phone', 'Phone', c.c2Phone, 1)}</div>` + done('Save backup contacts', 'ccsBackupSaved()'))
       + next('Next · {p} care card', 'Share {p} care card.', 'Make it easier for your backup person.', d('card'));

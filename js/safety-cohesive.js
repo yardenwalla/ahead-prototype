@@ -91,6 +91,13 @@
     return ids.map(id => { const x = sf.STEP[id], st = sf.status(id), t = (ROW[id] || [])[0] || x.rt || x.t;
       return `<button class="link step${st ? ' is-' + st : ''}" onclick="${sf.open(id)}"><span class="linkart">${icon(ICO[id] || x.i)}</span><span>${F(t)}</span>${st === 'done' ? '<em class="donechip">✓ Done</em>' : st === 'na' ? `<em class="donechip na">${F('Doesn’t apply')}</em>` : '<b>›</b>'}</button>`; }).join('');
   }
+  // Dec 24 (Yarden): two cards in a row never share a format. A photo beside the words, or a photo on each row.
+  const storyP = (h, p, src, alt, pos, ids) => `<section class="card sidepic"><h2>${F(h)}</h2><p>${F(p)}</p><img src="${src}" alt="${esc(F(alt))}" loading="lazy" style="object-position:${pos}">${ids ? tickRows(ids) : ''}</section>`;
+  function photoRows(list) {
+    const sf = SF();
+    return `<div class="rows qrows">${list.map(([id, src, pos, sub]) => { const st = sf.status(id), x = sf.STEP[id], t = (ROW[id] || [])[0] || x.rt || x.t;
+      return `<button class="r${st ? ' is-' + st : ''}" onclick="${sf.open(id)}"><img class="qph" src="${src}" alt="" loading="lazy" style="object-position:${pos}"><span class="t"><b>${F(t)}</b><small>${F(sub)}</small></span>${st === 'done' ? '<em class="donechip">✓ Done</em>' : st === 'na' ? `<em class="donechip na">${F('Doesn’t apply')}</em>` : '<span class="chev">›</span>'}</button>`; }).join('')}</div>`;
+  }
   const story = (h, p, device, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${p ? `<p>${F(p)}</p>` : ''}${device || ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
   const storyC = (h, p, d, ids, extra = '') => `<section class="card"><h2>${F(h)}</h2>${corner(d)}${p ? `<p>${F(p)}</p>` : ''}${ids ? tickRows(ids) : ''}${extra}</section>`;
 
@@ -146,8 +153,8 @@
       + story('Time to free those little arms.', 'As soon as {s} {start|starts} trying to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Turn {o} onto {p} back if you notice. Once {s} {roll|rolls} both ways, {s} can stay put.')
-      + storyC('{S} might need a bigger bed, too.', 'Many bassinets aren’t meant for babies who roll. Check yours.', A.crib(), ['bassinet', 'mattress'])
-      + storyC('The floor is {p} new favorite spot.', 'It’s the safest place to practice. Just check what’s within rolling distance.', A.mat(), ['small', 'bags']),
+      + storyP('{S} might need a bigger bed, too.', 'Many bassinets aren’t made for rolling. Check yours.', PH('bassinet-after'), 'A crib beside the parents’ bed', '0% 62%', ['bassinet', 'mattress'])
+      + story('The floor is {p} new favorite spot.', 'It’s the safest place to practice. Just check what’s within rolling distance.', photoRows([['small', PH('small-hero'), '50% 50%', 'Cords, coins and remotes.'], ['bags', PH('bags-after'), '60% 12%', 'They often hold medicines.']]), null),
     rolling: () => {
       const go = k => `openPage('chg:Safety:d:room:${k}')`;
       return hero('rolling', 'Crawling · Often 6–9 months', said('crawl') ? 'Now {s’s} on the move.' : 'It looks different down here.', 'Get down to {p} level, and you’ll start to see what {s} {see|sees}.',

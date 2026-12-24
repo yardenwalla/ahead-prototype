@@ -115,8 +115,8 @@
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
           flinks: [['Fussy evenings and bedtimes', 'Sleep:d:fussy:young']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, no more swaddle.',
-          p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
+        { pic: ['sleep/swaddle-after', '50% 20%'], h: 'Goodbye, swaddle.',
+          p: 'Not yet, but once {s} {try|tries} to roll. A sleep sack takes over.',
           flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }],
       next: ['around 4 months', 'Weren’t we sleeping better?', '{P} sleep is growing up. Nights may get bumpier.', 'stage:2']
     },
@@ -172,7 +172,7 @@
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Sometimes it’s not the schedule at all.',
           p: 'The crib is now a gym. Or {s} just {do|does}n’t want you to go.',
           flinks: [['New moves at bedtime', 'Sleep:d:moves'], ['When goodbye gets a little harder', 'Sleep:d:goodbye']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Now, lower that mattress.',
+        { pic: ['sleep_new/crib-low', '48% 50%'], h: 'Lower that mattress.',
           p: 'Lower it before {s} sits, and all the way before {s} stands.',
           flinks: [['Lowering {p} crib mattress', 'Sleep:d:mattress']] }],
       next: ['usually 12–18 months', 'One big nap, right in the middle.', 'Your mornings are about to open up.', 'Sleep:d:after']
@@ -220,6 +220,7 @@
       const fl = (c.flinks || []).map(link).join('');
       return `<section class="card ${c.tint === 'gtk' ? 'mint' : c.tint} feature"><div class="spot">${A[c.spot](fill)}</div><div class="copy"><div class="eyebrow">${F(c.eyebrow).toUpperCase()}</div><h2>${F(c.h)}</h2><p>${F(c.p)}</p>${fl}</div></section>`;
     }
+    if (c.pic) return `<section class="card sidepic"><h2>${F(c.h)}</h2><p>${F(c.p)}</p><img src="assets/${c.pic[0]}.jpg" alt="" loading="lazy" style="object-position:${c.pic[1] || '50% 40%'}">${(c.flinks || []).map(link).join('')}</section>`; // Dec 24: never two tinted tips in a row
     let inner = `<h2>${F(c.h)}</h2>` + (c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;
     if (c.pair) inner += `<div class="pair">${c.pair.map(([k, b, s]) => `<div class="pairitem">${nomarks(A[k]())}<div><strong>${F(b)}</strong><small>${F(s)}</small></div></div>`).join('')}</div>`;
     if (c.bubbles) inner += `<div class="prompts">${c.bubbles.map(([k, q, to], i) => `<a class="prompt" role="button" tabindex="0" onclick="${go(to)}"><span class="qicon c${i}">${nomarks(A[k]('#fff'))}</span><span class="bubble">${F(q)}</span></a>`).join('')}</div>`;
