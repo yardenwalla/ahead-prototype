@@ -54,6 +54,13 @@
   const S = n => 'care/steps/' + n;
   // Short questions with the answer right under each one (Dec 23)
   const qa = l => `<div class="fin-qa">${l.map(([k, q, a], i) => `<div class="q"><span class="hic c${i % 3}">${A[k]}</span><div><b>${F(q)}</b><p>${F(a)}</p></div></div>`).join('')}</div>`;
+  A.hair = g('<circle cx="48" cy="46" r="28" fill="#fff"/><path d="M27 28c8-14 34-16 42 0M48 18c-6-8 2-14 7-9s-1 9-5 7"/><path d="M39 46h.1M57 46h.1" stroke-width="5"/><path d="M41 58q7 5 14 0"/>');
+  // Two short things side by side, each with its icon above
+  const duo = l => `<div class="symptoms fin-duo">${l.map(([k, b, d], i) => `<div><span class="qicon c${i}">${A[k]}</span><strong>${F(b)}</strong>${d ? `<small>${F(d)}</small>` : ''}</div>`).join('')}</div>`;
+  // Four things to do, two by two
+  const quad = l => `<div class="fin-quad">${l.map(([k, b, d], i) => `<div class="c${i}"><i>${A[k]}</i><b>${F(b)}</b><small>${F(d)}</small></div>`).join('')}</div>`;
+  // Three moves in order
+  const seq = l => `<div class="symptoms fin-seq">${l.map(([k, b, d], i) => `<div><span class="qicon c${i}">${A[k]}</span><strong>${i + 1}. ${F(b)}</strong><small>${F(d)}</small></div>`).join('')}</div>`;
   // Three numbers worth remembering
   const stats = l => `<div class="fin-stats">${l.map(([n, t], i) => `<div class="c${i % 3}"><strong>${n}</strong><small>${F(t)}</small></div>`).join('')}</div>`;
   const wear = l => `<ul class="ckwear">${l.map(([src, b, d, alt]) => `<li><img src="assets/${src}.jpg?v=1" alt="${F(alt)}" loading="lazy"><div><b>${F(b)}</b><small>${F(d)}</small></div></li>`).join('')}</ul>`;
@@ -85,7 +92,7 @@
      Tricks checked against: AAP HealthyChildren (Changing Diapers; Dressing Your Newborn; Bathing Your Newborn), KidsHealth (Diapering),
      Ireland's HSE (dressing; envelope folds), Michigan Medicine (warm cloth on the tummy). */
   const anat = () => window.CARE_ANATOMY ? CARE_ANATOMY() : '';
-  const GIRLBLOOD = () => corner('A little blood in {p} diaper?', 'In the first weeks, girls can have a little blood or white discharge. It’s from pregnancy hormones.', 'blood');
+  const GIRLBLOOD = () => gtk('A little blood in {p} diaper?', 'In the first weeks, girls can have a little blood or white discharge. It’s from pregnancy hormones.', 'blood');
   const watch = (id, src, t) => sec('Want to see it done?', '', video(id, src, t, 'Nemours KidsHealth'));
   // Headings from Yarden (Dec 23). Blood and redness come after the change, so nothing interrupts it. Each card has its own format on purpose.
   const diaper = v => page('diaper',
@@ -97,8 +104,7 @@
     sec('Now, wipe {o} clean.', '', rows([
       anat() === 'boy' ? ['cloth', 'Get into the creases.', 'Wipe under his scrotum and in the folds of his legs.'] : ['cloth', 'Go front to back.', anat() === 'girl' ? 'It keeps poop away from where {s} {pee|pees}.' : 'For girls, it keeps poop away from where they pee.'],
       ['wipes', 'Big poop? Use the old diaper first.', 'Swipe most of it off with the front, then slide it away.']]) + (anat() === 'girl' ? '' : link([anat() === 'boy' ? 'How to clean {p} penis' : 'Cleaning and circumcision care', D('p:downthere')]))),
-    media('A little air, then a fresh diaper.', S('dn-fasten'), 'Two hands fastening the tabs of a diaper', 'Snug, not tight.', anat() === 'boy' ? (v ? 'Point his penis down, then fasten it. Two fingers should fit.' : 'Point his penis down, and fold the top below his cord stump.') : v ? 'Two fingers should fit at {p} waist.' : 'Two fingers should fit. Fold the top down below {p} cord stump.'),
-    sec('One last thing: the leg ruffles.', 'Run a finger around each leg so they stick out. Tucked in, they let leaks through.', tag(S('dn-ruffle'), 'A finger pulling out the ruffle around the leg of a diaper', [['Ruffle out', 32, 70, 'l']])),
+    sec('A little air, then a fresh diaper.', 'Check two things before you pick {o} up.', shots([[S('dn-fasten'), 'Snug, not tight', anat() === 'boy' ? (v ? 'Point his penis down first. Two fingers should fit.' : 'Point his penis down, and fold the top below his cord stump.') : v ? 'Two fingers should fit at {p} waist.' : 'Two fingers should fit. Fold the top below {p} cord stump.', 'Two hands fastening the tabs of a diaper'], [S('dn-ruffle'), 'Ruffles out', 'Run a finger around each leg. Tucked in, they leak.', 'A finger pulling out the ruffle around the leg of a diaper']])),
     // What you might notice sits in its own card, after the change is done (Yarden, Dec 23).
     anat() !== 'boy' && !v
       ? sec('You might notice one of these.', '', rows([['blood', 'A little blood or white discharge', 'It’s normal in a girl’s first weeks. It comes from pregnancy hormones.', D('p:downthere')], ['spots', 'A red bottom', 'It could be irritation or yeast. Each one needs a different cream.', D('rash:diaper')]]))
@@ -109,17 +115,15 @@
       both ? corner('For a girl, wipe front to back.', 'It keeps poop away from where she pees.', 'cloth') : '',
       girl ? GIRLBLOOD() : '',
       boy && c !== 'Yes' ? corner(both ? 'For an uncircumcised boy, wash the outside.' : 'If {s’s} not circumcised, wash the outside.', 'Never pull back the foreskin. It loosens by itself, over years.', 'cloth') : '',
-      boy && c !== 'No' ? sec(both ? 'For a circumcised boy, protect the tip.' : 'If {s} {were|was} just circumcised, protect the tip.', 'It looks sore, but a red tip and a soft yellow film are normal. It heals in 7–10 days.', rows([['cream', 'Put petroleum jelly on the tip.', 'Do it at every change, so the diaper doesn’t stick.'], ['drop', 'Clean it with warm water.', 'It’s gentler than wipes while it heals.']])) : '',
+      boy && c !== 'No' ? sec(both ? 'For a circumcised boy, protect the tip.' : 'If {s} {were|was} just circumcised, protect the tip.', 'It looks sore, but a red tip and a soft yellow film are normal. It heals in 7–10 days.', duo([['cream', 'Petroleum jelly', 'On the tip at every change, so the diaper doesn’t stick'], ['drop', 'Warm water', 'It’s gentler than wipes while it heals']])) : '',
       help({ ped: a === 'girl' ? ['bleeding that lasts more than 3–4 days', 'bleeding that starts after the first week'] : both ? ['a girl’s bleeding that lasts more than 3–4 days or starts after the first week', 'a plastic circumcision ring still on after 10 days'] : ['a plastic circumcision ring still on after 10 days'],
         now: boy ? ['a blood spot bigger than a quarter', 'pus or swelling', 'no pee within 8 hours of being circumcised'] : [], fever: boy })); };
   const wriggler = () => page('wriggler',
-    top('Diapers', 'Hold still? {S} {have|has} other plans.', 'Rolling is {p} new favorite trick. Here’s how to get the diaper on anyway.', 'diaper'),
-    corner('So open everything before {s} {lie|lies} down.', 'Once {s} {start|starts} rolling, you’ll be glad everything’s within reach.', 'wipes'),
+    hero('Diapers', 'Hold still? {S} {have|has} other plans.', 'Rolling is {p} new favorite trick. So give {p} hands a job.', tag('care/show-wriggle', 'A baby holding a toy during a diaper change, with a parent’s hand on {p} tummy', [['A toy to hold', 38, 60, 'b'], ['Your hand on {p} tummy', 62, 56, 't']]), 'Save one toy just for changes, so it stays exciting.'),
+    corner('Open everything before {s} {lie|lies} down.', 'Once {s} {start|starts} rolling, you’ll be glad everything’s within reach.', 'wipes'),
     headsup('Once {s’s} on the table, stay with {o}.', 'Babies can fall in a second, at any age. Need something? Take {o} with you.', 'bolt'),
-    sec('Then give {p} hands a job.', 'Save one toy just for changes, so it stays exciting. Keep a hand on {p} tummy.', tag('care/show-wriggle', 'A baby holding a toy during a diaper change, with a parent’s hand on {p} tummy', [['A toy to hold', 38, 60, 'b'], ['Your hand on {p} tummy', 62, 56, 't']])),
-    corner('Still rolling? Move to the floor.', 'Put a mat down and change {o} there. Let {o} roll, since there’s nowhere to fall.', 'mat'),
-    media('Once {s} can stand, change {o} standing.', S('wg-5'), 'A parent changing a baby who’s standing at a sofa', 'It’s easier than it sounds.', 'Often around 9–12 months. Let {o} hold the sofa while you fasten.'),
-    corner('And if it leaks, check the fit.', 'The leg ruffles should stick out. Red marks on {p} legs mean it’s time to size up.', 'diaper'));
+    sec('Still rolling? Change {o} somewhere else.', '', shots([['care/wg-4', 'On the floor', 'Let {o} roll. There’s nowhere to fall.', 'A baby on a changing mat on the floor'], [S('wg-5'), 'Standing up', 'Often around 9–12 months, holding the sofa.', 'A parent changing a baby who’s standing at a sofa']])),
+    gtk('And if it leaks, check the fit.', 'The leg ruffles should stick out. Red marks on {p} legs mean it’s time to size up.', 'diaper'));
   const cord = () => page('cord',
     hero('Cord stump', 'It looks odd, but it’s on its way out.', 'It dries up and drops off by itself in 1–3 weeks.', tag(S('cd-1'), 'A diaper folded down below a cord stump', [['The stump', 49, 39, 't'], ['Diaper folded below', 47, 68, 'b']]), 'Folding {p} diaper down lets air in and keeps pee off.'),
     sec('Until then, keep it clean and dry.', 'There’s not much to do.', trio([['drop', 'Got dirty?', 'Plain water, no alcohol'], ['tub', 'Bath time?', 'Sponge baths for now'], ['hand', 'Hanging on?', 'Let it fall by itself']]) + link(['How to give a sponge bath', D('p:sponge')])),
@@ -130,7 +134,7 @@
     sec('First, grab everything.', 'Pick a warm room. Babies can get chilly quickly when they’re undressed.', need([['towel', 'A towel'], ['cloth', 'A washcloth'], ['bowl', 'Warm water'], ['soap', 'Mild soap']]) + after('Test the water on your wrist. It should feel warm, not hot.')),
     headsup('Once you start, stay with {o}.', 'Forgot the clean diaper? Take {o} with you. Never leave {o} alone on a table or bed.', 'towel'),
     sec('Keep {o} wrapped up.', 'Think burrito. Only the part you’re washing gets to come out.', tag(S('sp-3b'), 'A dad washing one arm while the baby stays wrapped in a towel')),
-    sec('One little bit at a time.', 'Wash an arm, pat it dry, tuck it back in. Then move on, in this order.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['head', 'Hair'], ['diaper', 'Diaper area']]) + after('Faces only need plain water. Use a clean corner of the cloth for each eye.')),
+    sec('One little bit at a time.', 'Wash an arm, pat it dry, tuck it back in. Then move on, in this order.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['hair', 'Hair'], ['diaper', 'Diaper area']]) + after('Faces only need plain water. Use a clean corner of the cloth for each eye.')),
     sec('And what if…', '', qa([['heart', '{S} {cry|cries}?', 'You’re not doing it wrong. Lots of newborns hate being undressed. Talk to {o}, and keep the rest of {o} covered.'], ['drop', 'The cord gets wet?', 'It’s fine. Just pat it dry. You don’t need alcohol or wipes.']]) + link(['When {s} can have a tub bath', D('p:tub')])));
   const tub = () => page('tub',
     hero('Tub bath', 'Time for {p} first tub bath?', anat() === 'girl' ? 'Yes, once the cord stump has fallen off and the skin has healed.' : 'Yes, once the cord stump is gone and any circumcision has healed.', video('VsUla1M7eHQ', S('tb-2'), 'Giving a tub bath', 'Nemours KidsHealth')),
@@ -138,7 +142,7 @@
     sec('You’ll need less water than you think.', 'Test it on the inside of your wrist. It should feel warm, not hot.', stats([['2 inches', 'of water is plenty'], ['120°F', 'or lower on the water heater']]) + after('Hotter water can burn {o} in seconds.')),
     headsup('Keep a hand on {o} the whole time.', 'Forgot something? Lift {o} out and take {o} with you.', 'hand'),
     sec('Ease {o} in, feet first.', 'Then lay a warm, wet cloth on {p} tummy. It’s like a little blanket.', tag(S('tb-hold'), 'A baby’s head resting on a parent’s arm in the tub, with a wet cloth over {p} tummy', [['Your arm under {p} neck', 34, 42, 't'], ['Warm, wet cloth', 34, 84, 'b']])),
-    sec('Face first, hair last.', 'A wet head gets cold fast. Rinse {o} with your cupped hand.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['head', 'Hair'], ['towel', 'Towel']]) + after('Wrap {o} up right away, then pat {o} dry in all those little folds.')),
+    sec('Face first, hair last.', 'A wet head gets cold fast. Rinse {o} with your cupped hand.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['hair', 'Hair'], ['towel', 'Towel']]) + after('Wrap {o} up right away, then pat {o} dry in all those little folds.')),
     sec('{Do|Does} {s} need one every day?', 'No. Two or three a week is plenty, and more can dry {p} skin.', week([0, 3, 6])),
     gtk('Not a fan of the bath yet?', 'It happens. Go back to sponge baths for a week or two, then try again.', 'sad'));
   const bedbath = () => page('bedbath',
@@ -158,11 +162,11 @@
       : [['foot', 'Peeling skin', 'Mostly on {p} hands and feet.', D('rash:peeling')], ['spots', 'Spots and marks', 'Most fade on their own.', D('rash:newborn')]])),
     help({ ped: ['a rash that cracks, oozes or spreads'], fever: 1 }));
   const ALLERGY = '{S} {have|has} trouble breathing or swallowing, a hoarse voice, swollen lips or tongue, or hives with vomiting, or {s’s} floppy.';
-  const EPI = () => corner('For a 911 sign, use epinephrine first.', 'If you have it, give it right away. Then call.', 'med');
+  const EPI = () => headsup('For a 911 sign, use epinephrine first.', 'If you have it, give it right away. Then call.', 'med');
   const meals = () => page('meals',
     top('After meals', 'Dinner’s done. {S’s} wearing it.', 'Warm water and a soft cloth will do it. Soap can dry {p} skin.', 'bib'),
     sec('Wipe the spots where food hides.', 'Food left in there can make {p} skin sore. You’ll be amazed what you find.', trio([['face2', '{P} chin', 'And both cheeks'], ['shirt', '{P} neck', 'Down in the folds'], ['hand', '{P} hands', 'Between fingers']])),
-    corner('Next time, try petroleum jelly first.', 'A thin layer helps when dinner is tomato, citrus or berries. They can irritate {p} skin.', 'cream'),
+    gtk('Next time, try petroleum jelly first.', 'A thin layer helps when dinner is tomato, citrus or berries. They can irritate {p} skin.', 'cream'),
     sec('If {p} skin’s still red, check for an allergy.', 'It could be irritation, but here’s what to watch for.', pair(['Likely irritation', 'Flat, and only where food touched. It fades after you wipe.'], ['Maybe an allergy', 'Raised welts, swelling or vomiting, often within 2 hours.']), [['What hives look like', D('rash:hives')]]),
     EPI(),
     help({ ped: ['redness that comes back with the same food', 'a rash that cracks, oozes or spreads'], now: ['raised welts after eating'], fever: 1, em: ALLERGY }));
@@ -184,9 +188,9 @@
     headsup('Either way, don’t bite them.', 'Biting {p} nails may seem easier, but germs from your mouth can cause an infection.', 'lips2'),
     corner('And if you nick {o}, it’s okay.', 'It happens a lot. Press a clean cloth on it. Skip the bandage, since {s} could choke on it.', 'heart'));
   const gums = () => page('gums',
-    top('Teeth', 'No teeth yet? Wipe {p} gums.', 'It keeps {p} mouth clean, and gets {o} used to you being in there.', 'gums'),
-    sec('All you need is a finger and a wet cloth.', 'Wrap it around, then gently rub along the top and bottom.', tag('care/show-gums', 'A parent wiping a baby’s gums with a cloth on one finger', [['Wet cloth', 54, 61, 'l']]) + after('Morning and night is great. {S} {don’t|doesn’t} need toothpaste yet.')),
-    corner('While you’re in there, look for white patches.', 'Milk wipes off. If it doesn’t, it may be thrush, a yeast infection. Call {p} pediatrician.', 'face'),
+    hero('Teeth', 'No teeth yet? Wipe {p} gums.', 'It keeps {p} mouth clean, and gets {o} used to you being in there.', tag('care/show-gums', 'A parent wiping a baby’s gums with a cloth on one finger', [['Wet cloth', 54, 61, 'l']])),
+    sec('All you need is a finger and a wet cloth.', '{S} {don’t|doesn’t} need toothpaste yet.', seq([['cloth', 'Wrap it', 'Around one finger'], ['face', 'Rub gently', 'Along the top and bottom'], ['moon', 'Do it again', 'Morning and night is great']])),
+    headsup('While you’re in there, look for white patches.', 'Milk wipes off. If it doesn’t, it may be thrush, a yeast infection. Call {p} pediatrician.', 'face'),
     corner('Then one day, you’ll feel a tooth.', 'The first tooth often comes around 6 months. That’s when you swap the cloth for a brush.', 'tooth', [['How to brush {p} first tooth', D('p:brush')]]));
   const teething = () => page('teething',
     hero('Teething', 'Is a tooth on the way?', 'If everything’s going straight in {p} mouth, it might be.', tag('care/look-teething', 'A baby chewing on a teething ring held in both hands', [['Lots of chewing', 53, 62, 'l']]), 'Drool and shorter, fussier feeds are clues, too.'),
@@ -198,8 +202,7 @@
     media('And then you’ll spot that first tooth!', 'timeline/tooth', 'A smiling baby with two tiny bottom teeth', 'Take a photo.', 'Then find {o} a toothbrush. Even one tooth can get a cavity.', [['How to brush {p} first tooth', D('p:brush')]]),
     help({ ped: ['diarrhea', 'very fussy or not feeding'], fever: 1 }));
   const brush = () => page('brush',
-    top('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', 'brush'),
-    sec('Use just a tiny smear of toothpaste.', 'Pick one with fluoride, and use about the size of a grain of rice.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
+    hero('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']]), 'Use just a tiny smear of fluoride toothpaste, about the size of a grain of rice.'),
     sec('Then brush twice a day.', '', rows([['brush', 'Gently brush all sides of {p} tooth.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.'], ['moon', 'Make it the last thing at night.', 'Brush after the bedtime feed, so milk doesn’t sit on {p} teeth.']])),
     headsup('After that, no bottle in bed.', 'Milk that sits on {p} teeth overnight causes cavities.', 'bottle'),
     corner('And book {p} first dentist visit.', 'Go after the first tooth comes in, and by {p} first birthday.', 'cal'));
@@ -227,14 +230,14 @@
     headsup('While you’re washing it, look for tears.', 'A loose piece could choke {o}. Replace it as soon as you see one.', 'magnify'));
   const feet = () => page('feet',
     top('Shoes', 'Those tiny shoes can wait.', 'Bare feet let {o} feel the floor, and that helps {o} balance.', 'foot'),
-    corner('Barefoot is best, unless {s} {slip|slips}.', 'On slippery floors, try non-slip socks.', 'floor'),
+    corner('Barefoot is best, unless {s} {slip|slips}.', 'On slippery floors, try non‑slip socks.', 'floor'),
     sec('Once {s} {walk|walks} outside, buy a pair.', 'Look for these two things.', shots([['care/feet-shoes', 'Soft soles', 'They bend with {p} foot', 'A toddler walking outdoors in soft shoes'], ['care/feet-fit', 'Room to grow', 'A finger’s width at the toe', 'A hand pressing the toe of a shoe']]) + after('Feet grow fast, so check the fit every month or two while {s’s} standing.')),
     headsup('And skip the baby walker.', 'The ones with wheels lead to falls, and they don’t help {o} learn to walk.', 'bolt'));
   const after1 = () => page('after1',
     top('After age 1', 'Look how far you’ve both come.', 'You could do most of this in your sleep now. {P} teeth are what’s new.', 'tooth'),
     sec('{P} teeth need a little more now.', '', rows([['brush', 'Brush them twice a day.', 'Still just a grain of rice of fluoride toothpaste.'], ['cal', 'Book a dentist visit.', 'If {s} {haven’t|hasn’t} been yet, now’s the time.'], ['tooth', 'Expect big back teeth.', 'They often come in by 18 months.']])),
     corner('If {s} {fight|fights} the brush, share it.', 'Let {o} have a turn first, then you finish the job.', 'hand'),
-    corner('But baths can stay just as they are.', 'About 3 a week is still plenty. More can dry {p} skin.', 'tub'));
+    gtk('But baths can stay just as they are.', 'About 3 a week is still plenty. More can dry {p} skin.', 'tub'));
 
   /* ---------- Is that normal? ---------- */
   /* Modeled on the Health guides (Yarden, Dec 23): what am I seeing? → what's going on, and why → is it okay? → what to do → When to get help, ALWAYS last.
@@ -258,24 +261,24 @@
     hero('Breathing', 'Did {p} breathing just pause?', 'A 5–10 second pause, then quick breaths, is common. It’s called periodic breathing.', breaths(), '{S} won’t wake, or {s’s} blue? Call 911.'),
     corner('{S’s} still finding {p} rhythm.', 'Short pauses are most common in active sleep. They fade by about 6 months.', 'moon'),
     sec('How long is too long?', 'Count the pause, and look at {p} lips.', pair(['A normal pause', 'Under 10 seconds. {P} lips and skin keep their usual color.'], ['Get help', 'Over 10 seconds, or {p} lips look blue or gray.'])),
-    corner('You don’t have to stay up watching.', 'Normal pauses don’t need you. Lay {o} on {p} back in an empty crib, and get some rest.', 'crib'),
+    gtk('You don’t have to stay up watching.', 'Normal pauses don’t need you. Lay {o} on {p} back in an empty crib, and get some rest.', 'crib'),
     help({ ped: ['pauses that still happen after 6 months', 'snoring with long pauses'], now: ['a pause longer than 10 seconds'], em: '{S} won’t wake, {s’s} blue, or {s’s} only gasping. If {s’s} not breathing normally, start CPR.', links: [['Infant CPR, step by step', H('cpr')]] }));
   const quirks = () => page('quirks',
     top('Hiccups and sneezes', 'Bless {o}. Again.', 'Hiccups, sneezes and sudden jolts are normal in the first months.', 'sniff'),
     sec('{P} body is getting used to the world.', '', rows([['sniff', 'Sneezes clear {p} nose.', 'It’s not always a cold.'], ['bottle', 'Hiccups often come after feeds.', 'They pass on their own.'], ['arms', 'Jolts are a startle.', '{P} arms fling out, often after a loud noise.']])),
     sec('Was that a startle, or something else?', 'Try holding {p} arm still.', pair(['A normal startle', 'One quick jump, then it’s over.'], ['Get help', 'The jerking keeps going, even when you hold {p} arm.'])),
-    corner('If the jolts wake {o}, try a swaddle.', 'It keeps {p} arms from flinging out. Stop as soon as {s} {try|tries} to roll.', 'moon'),
+    gtk('If the jolts wake {o}, try a swaddle.', 'It keeps {p} arms from flinging out. Stop as soon as {s} {try|tries} to roll.', 'moon'),
     help({ ped: ['sneezing with a cough', 'trouble feeding'], fever: 1, em: 'It could be a seizure: jerking that repeats in a rhythm, a stiff body, or {s} {don’t|doesn’t} respond to you.' }));
   const swelling = () => page('swelling',
     top('Swelling', 'A little swelling on {p} chest?', 'It’s from pregnancy hormones, and it happens in boys and girls.', 'heart'),
     sec('Those hormones can cause these, too.', 'They passed to {o} before birth, and they take a few weeks to wear off.', trio([['spots', 'A firm lump', 'Under a nipple'], ['drop', 'Milky fluid', 'A drop from a nipple'], ['diaper', 'Swelling', 'Labia or scrotum']])),
-    corner('Leave it alone, and it’ll go down.', 'It’s tempting to squeeze or massage it, but that can irritate it.', 'hand'),
+    gtk('Leave it alone, and it’ll go down.', 'It’s tempting to squeeze or massage it, but that can irritate it.', 'hand'),
     help({ ped: ['breast skin that’s red, hot or tender'], fever: 1 }));
   const eyes = () => page('eyes',
     top('Eyes', 'Got a sticky or watery eye?', 'It’s often a blocked tear duct. Tears can’t drain, so they pool.', 'eye'),
     sec('Is it blocked, or infected?', 'Look at the color of the goop, and at {p} eyelid.', pair(['Likely blocked', 'Watery, not red. A little crust after sleep.'], ['Maybe infected', 'A red, swollen lid, or yellow-green goo.'])),
     sec('Here’s how to clean it.', 'Wipe from {p} nose outward, with a wet cotton ball.', pic('care/look-eyes', 'A cotton ball at the inner corner of a baby’s eye', '50% 40%') + after('Use plain, warm water, and a new cotton ball each time.')),
-    corner('Most clear up in the first year.', 'A gentle massage can help open the duct. Ask {p} pediatrician to show you.', 'steth'),
+    gtk('Most clear up in the first year.', 'A gentle massage can help open the duct. Ask {p} pediatrician to show you.', 'steth'),
     help({ ped: ['a red, swollen eyelid', 'yellow-green goo', 'a red lump by the inner corner of {p} eye'], now: mo() < 1 ? ['a red eye with goo in the first 2 weeks'] : [], fever: 1 }));
   const nose = () => page('nose',
     top('Stuffy nose', 'What’s with the noisy nose?', 'It’s tiny, and {s} {breathe|breathes} through it. Even a little mucus sounds like a lot.', 'sniff'),
@@ -288,16 +291,15 @@
     [['ear', '{S} {turn|turns} toward a new sound.'], ['chat', '{S} {make|makes} sounds back to you.']], [['ear', '{S} {turn|turns} when you say {p} name.'], ['chat', '{S} {babble|babbles} “mamama” or “dadada.”']]];
   const hearing = v => page('hearing',
     top('Hearing', 'Can {s} hear okay?', 'Most babies can. Watch what {s} {do|does} when there’s a sound.', 'ear'),
-    sec('These are good signs.', '', rows(HEAR[v])),
+    sec('These are good signs.', '', duo(HEAR[v])),
     v ? corner('Keep talking to {o} all day long.', 'Hearing you talk helps {o} learn sounds. Worried? Bring it up at {p} next checkup.', 'chat') : corner('Did {s} pass the hospital hearing test?', 'Ask if you’re not sure. If {s} didn’t, {s} {need|needs} another one by 1 month.', 'pen'),
     help({ ped: v < 2 ? ['no startle at loud noises', 'not turning to sounds by 4 months'] : v < 3 ? ['not turning toward sounds', 'only noticing you once {s} {see|sees} you'] : ['not turning toward sounds', 'no “mama” or “dada” by 15 months'] }));
   // Two photos of the same head from above, so the flat side is easy to spot.
   const heads = () => `<div class="hviz ckheads">${shots([[S('hd-even'), 'Even', 'Round on both sides', 'A baby’s head from above, evenly round'], [S('hd-flat'), 'Flat on one side', 'Flatter along one side of the back', 'A baby’s head from above, flat at the back on one side']])}</div>`;
   const headShape = v => page('head',
-    hero('Head shape', 'Is {p} head flat on one side?', 'Stand behind {o} and look straight down. It’s the easiest way to tell.', heads()),
-    corner('{P} head is still soft.', 'So it flattens where it rests the most, usually at the back or on one side.', 'head'),
+    hero('Head shape', 'Is {p} head flat on one side?', 'Stand behind {o} and look straight down. It’s the easiest way to tell.', heads(), '{P} head is still soft, so it flattens where it rests the most.'),
     sec('Here’s how to take the pressure off.', '', rows([['tummy', 'Do more tummy time.', v < 2 ? 'Build up to 15–30 minutes a day by 7 weeks.' : 'Several times a day, about an hour in total.'], ['crib', 'Switch ends in the crib.', 'Lay {p} head where {p} feet were last night.'], ['seat', 'Spend less time in seats.', 'Car seats and swings press on the same spot.'], ['moon', 'Still put {o} to sleep on {p} back.', 'It’s the safest way, even with a flat spot.']])),
-    corner('A bald patch is normal, too.', '{P} hair rubs off where {p} head rests. It grows back.', 'heart'),
+    gtk('A bald patch is normal, too.', '{P} hair rubs off where {p} head rests. It grows back.', 'heart'),
     help({ ped: ['a flat spot that’s getting worse', 'a head always turned one way', 'ears that look uneven', 'a ridge along {p} skull'] }));
   const belly = () => page('belly',
     hero('Belly button', 'Does {p} belly button stick out?', 'It’s often a hernia, a small gap in {p} tummy muscles. Most close on their own.', pic('care/look-belly', 'A soft bulge at a baby’s belly button', '50% 45%')),
@@ -307,8 +309,8 @@
   const crossing = v => page('crossing',
     hero('Eyes', v < 2 ? 'Are {p} eyes crossed?' : 'Are {p} eyes still crossing?', v < 2 ? 'Now and then is normal before 4 months. {P} eyes are learning to work together.' : 'By about 4 months, eyes usually move together. It’s time to get them checked.', pic('care/look-crossing', 'A baby with one eye drifting', '50% 35%')),
     v < 2 ? sec('Now and then is fine. All the time isn’t.', '', pair(['Usually fine', 'It happens now and then, often when {s’s} tired.'], ['Worth a call', 'It’s all the time, or {s} {don’t|doesn’t} look at your face.'])) + corner('Sometimes, they only look crossed.', 'Wide skin over the bridge of {p} nose can make straight eyes look that way.', 'eye')
-      : sec('Watch for these.', '', rows([['eye', 'One eye turns in or out often.', ''], ['head', '{S} {tilt|tilts} {p} head to look at things.', '']])),
-    corner('Try to catch it on camera.', 'It never seems to happen at the checkup, so bring a photo or video.', 'cam'),
+      : sec('Watch for these.', '', duo([['eye', 'A turned eye', 'In or out, and it happens often'], ['hair', 'A tilted head', 'To look at things']])),
+    gtk('Try to catch it on camera.', 'It never seems to happen at the checkup, so bring a photo or video.', 'cam'),
     help({ ped: [v < 2 ? 'crossing all the time' : 'crossing that happens often', 'not looking at your face'], now: ['a white or cloudy pupil, even if you only see it in a photo'] }));
   const dot = ([c, b, d]) => `<div><i style="background:${c}"></i><b>${F(b)}</b>${d ? `<small>${F(d)}</small>` : ''}</div>`;
   // How often follows how the family feeds and the baby's age (AAP: breastfed babies poop more at first, then may go days between).
@@ -322,7 +324,7 @@
     hero('Poop', 'Is {p} poop a normal color?', 'Color mostly comes from what {s} {eat|eats}, and how fast it moves through.', `<div class="hviz"><div class="ckcol${v ? '' : ' n6'}"><p class="ckcap">These are normal</p>${[...(v ? [] : [['#2b2522', 'Black', 'First few days']]), ['#e3b23c', 'Yellow', v || milk() === 'formula' ? '' : 'Or seedy'], ['#7d8b3f', 'Green', ''], ['#c9a36b', 'Tan', ''], ['#7a5230', 'Brown', ''], ['#d98232', 'Orange', '']].map(dot).join('')}</div>${v ? '' : after('Black, sticky first poops turn yellow, green or tan by day 5.')}<div class="ckcol n3"><p class="ckcap act">These need a call</p>${[['#ece7dc', 'White or gray', 'Right away'], ['#2b2522', 'Black', v ? 'Any time' : 'After day 5'], ['#a8382c', 'Red', 'Or streaks']].map(dot).join('')}</div></div>`),
     often(v),
     sec('Grunting is normal. Hard poop isn’t.', v < 2 ? '{S’s} learning to push and relax at the same time, so it can look like a lot of work.' : 'Constipation is about how poop feels, not how hard {s} {push|pushes}.', pair(['Soft poop', 'It’s fine, even with a red face and straining.'], ['Hard, dry pebbles', 'That’s constipation. Call {p} pediatrician.'])),
-    sec('If it’s hard, here’s what helps.', '', rows([['arms', 'Pedal {p} legs like a bike.', 'It helps move gas along.'], v < 3 ? ['bottle', 'Keep feeding as usual.', 'Milk keeps {p} poop soft.'] : ['bowl', 'Offer pears, prunes or peaches.', 'They help soften hard poop.']])),
+    sec('If it’s hard, here’s what helps.', '', duo([['arms', 'Bicycle {p} legs', 'It helps move gas along'], v < 3 ? ['bottle', 'Feed as usual', 'Milk keeps {p} poop soft'] : ['bowl', 'Pears, prunes, peaches', 'They help soften hard poop']])),
     help({ ped: [v ? 'hard, pebble-like poop' : milk() === 'formula' ? 'under 1 poop a day after day 5' : 'under 3 poops a day after day 5', v ? 'black poop' : 'black poop after day 5', 'blood in {p} poop'], now: ['white or chalky poop', 'watery poop and no wet diaper in 6–8 hours'] }));
 
   /* ---------- Rashes ---------- */
@@ -333,20 +335,19 @@
   const RASH = {
     diaper: () => [hero('Diaper rash', 'Is it irritation or yeast?', 'Both are common. To tell them apart, look at where {p} skin is red.', two() + after('On darker skin, look for darker or purple skin instead of red.')),
       corner('A damp diaper is usually the cause.', 'Pee and poop sit against {p} skin, and the diaper rubs. Most babies get it at some point.', 'diaper'),
-      sec('Here’s how to clear it up.', 'Irritation usually heals in 2–3 days.', rows([['diaper', 'Change {o} often.', 'Pee and poop are what sting {p} skin.'], ['drop', 'Clean {o} with water.', 'Or use fragrance-free wipes.'], ['sun', 'Let {p} skin air out.', 'Try a few minutes on a towel with no diaper.'], ['cream', 'Put on a thick layer of diaper cream.', 'Pick one with zinc. It keeps {p} skin dry.']])),
+      sec('Here’s how to clear it up.', 'Irritation usually heals in 2–3 days.', quad([['diaper', 'Change {o} often', 'Pee and poop sting {p} skin'], ['drop', 'Clean with water', 'Or fragrance-free wipes'], ['sun', 'Air it out', 'A few minutes on a towel, no diaper'], ['cream', 'Diaper cream', 'A thick layer, with zinc to keep skin dry']])),
       corner('Still there after 3 days?', 'It may be yeast, which needs a different cream.', 'clock', [['How to treat yeast', D('rash:yeast')]]),
       help({ ped: ['no better in 2–3 days', 'blisters or pus', 'bright red skin folds'], fever: 1 })],
     yeast: () => [hero('Yeast rash', 'Could {p} rash be yeast?', 'If diaper cream isn’t working after a few days, it may be. Look at the folds.', two()),
       corner('Yeast loves a warm, damp diaper.', 'That’s why it’s so common. It isn’t anything you did.', 'diaper'),
-      sec('It needs a different cream.', '', rows([['steth', 'Ask which antifungal cream to use.', 'Regular diaper cream won’t clear yeast.'], ['cream', 'Add diaper cream on top.', 'Put the antifungal cream on first.'], ['diaper', 'Change {o} often.', 'Let {p} skin air out each time.'], ['soap', 'Wash your hands.', 'Do it before and after every change.']]), [['Skin folds clear? Treat diaper rash', D('rash:diaper')]]),
+      sec('It needs a different cream.', 'Regular diaper cream won’t clear yeast. Ask {p} pediatrician which antifungal cream to use.', seq([['med', 'Antifungal', 'It goes on first'], ['cream', 'Diaper cream', 'A layer on top'], ['diaper', 'Fresh diaper', 'Change {o} often']]) + after('Let {p} skin air out each time, and wash your hands before and after every change.'), [['Skin folds clear? Treat diaper rash', D('rash:diaper')]]),
       help({ ped: ['no better after a few days of antifungal cream'], fever: 1 })],
-    peeling: () => [hero('Peeling skin', 'Why is {p} skin peeling?', 'It’s still getting used to the air. This is very common in the first weeks.', pic('care/rash-peeling', 'Dry, flaky skin on a newborn’s foot')),
-      corner('Look at {p} hands and feet.', 'That’s where it peels most. It shouldn’t crack or hurt {o}.', 'foot'),
+    peeling: () => [hero('Peeling skin', 'Why is {p} skin peeling?', 'It’s still getting used to the air. This is very common in the first weeks.', pic('care/rash-peeling', 'Dry, flaky skin on a newborn’s foot'), 'It peels most on {p} hands and feet. It shouldn’t crack or hurt {o}.'),
       corner('You can skip the lotion.', 'Short baths in plain water are enough. If {p} skin cracks, use a fragrance-free cream.', 'cream'),
       notq('Does it keep coming back?', 'care/rash-eczema', 'It may be eczema.', 'Those patches are rough and itchy.', 'rash:eczema', 'What eczema looks like'),
       help({ ped: ['cracked or bleeding skin', 'still dry after a month'] })],
     eczema: () => [hero('Eczema', 'Are these dry patches eczema?', 'They could be, if they’re rough and itchy, and they come and go.', pic('care/rash-eczema', 'Dry, rough patches on a baby’s cheek')),
-      sec('Check where they show up.', '', rows([['arms', '{P} cheeks, arms and legs', 'Eczema itches, so {s} may rub or scratch there.'], ['eye', 'On darker skin, a different color', 'Eczema can look brown, purple or gray.']])),
+      sec('Check where they show up.', '', both([['{P} cheeks, arms and legs', 'It itches, so {s} may rub or scratch there.'], ['A different color', 'On darker skin, it can look brown, purple or gray.']])),
       sec('The trick is keeping {p} skin moist.', 'Dry skin makes eczema itchier, so try these every day.', rows([['tub', 'Keep baths short and lukewarm.', 'Hot water dries {p} skin.'], ['cream', 'Put on thick cream after a bath.', 'Do it while {p} skin is damp, at least once a day.'], ['soap', 'Go fragrance-free.', 'That means soap and laundry detergent, too.']])),
       notq('Is it only on {p} chin?', 'care/rash-drool', 'It may be drool rash.', 'It stays where drool touches {p} skin.', 'rash:drool', 'What drool rash looks like'),
       help({ ped: ['cracked or oozing patches', 'itching that cream doesn’t help'], now: ['yellow crusts, pus or painful blisters'], fever: 1 })],
@@ -362,7 +363,7 @@
       help({ ped: ['bumps filled with pus', 'not fading by 6 months old'], fever: 1 })],
     cradle: () => [hero('Cradle cap', 'Why is {p} scalp so flaky?', 'It’s cradle cap. You didn’t cause it, and it usually clears by {p} first birthday.', pic('care/rash-cradle', 'Greasy, yellow flakes on a baby’s scalp')),
       corner('It’s not always just {p} scalp.', '{P} eyebrows and ears can flake, too. It shouldn’t itch or bother {o}.', 'ear'),
-      sec('Here’s how to lift the flakes.', 'It’s tempting to pick, but that can make {p} scalp sore.', rows([['oil', 'Rub in petroleum jelly or mineral oil.', 'It loosens stubborn flakes.'], ['brush', 'Brush gently.', 'A soft brush lifts them off.'], ['soap', 'Shampoo all of it out.', 'Oil left behind can make flakes worse.']])),
+      sec('Here’s how to lift the flakes.', 'It’s tempting to pick, but that can make {p} scalp sore.', seq([['oil', 'Loosen', 'Petroleum jelly or mineral oil'], ['brush', 'Brush', 'Gently, with a soft brush'], ['soap', 'Shampoo', 'Get all of it out']]) + after('Oil left behind can make flakes worse.')),
       notq('Is it dry and itchy instead?', 'care/rash-eczema', 'It may be eczema.', 'Those patches are rough, not greasy.', 'rash:eczema', 'What eczema looks like'),
       help({ ped: ['flakes that spread to {p} face or body', 'a red, weepy or itchy scalp', 'pus bumps'] })],
     heat: () => [hero('Heat rash', 'Did {s} get too warm?', 'Heat rash comes from sweat. It fades a day or two after {s} {cool|cools} down.', pic('care/rash-heat', 'Tiny red bumps on a baby’s neck and chest')),
@@ -371,26 +372,26 @@
       mo() < 6 ? notq('Are the bumps on {p} cheeks instead?', 'care/rash-acne', 'It may be baby acne.', 'Those bumps are on the cheeks and nose.', 'rash:acne', 'What baby acne looks like') : '',
       help({ ped: ['not gone in 3 days', 'bumps filled with pus'], fever: 1 })],
     drool: () => [hero('Drool rash', 'Is {p} chin red from drool?', 'Wet skin gets sore. It clears up once {p} chin stays dry.', pic('care/rash-drool', 'Red, chapped skin on a baby’s chin')),
-      sec('Keep it dry, and it’ll heal.', '', rows([['cloth', 'Pat {p} chin dry often.', 'Rubbing makes sore skin worse.'], ['drop', 'Dry {p} neck and cheeks, too.', 'Drool runs into those little folds.'], ['cream', 'Use petroleum jelly at bedtime.', 'A thin layer keeps drool off {p} skin.']])),
+      sec('Keep it dry, and it’ll heal.', '', trio([['cloth', 'Pat it dry', 'Often, and don’t rub'], ['drop', 'Get the folds', 'Neck and cheeks, too'], ['cream', 'Protect it', 'Petroleum jelly at bedtime']]) + after('Rubbing makes sore skin worse. A thin layer of petroleum jelly keeps drool off it.')),
       mo() >= 4 ? corner('Why so much drool?', 'It could be a tooth. Sore gums make {o} drool more.', 'tooth', [['Is {s} teething?', D('p:teething')]]) : '',
       notq('Are there patches on {p} arms, too?', 'care/rash-eczema', 'It may be eczema.', 'It shows up on arms and legs, where drool doesn’t reach.', 'rash:eczema', 'What eczema looks like'),
       help({ ped: ['cracked, bleeding or oozing skin', 'no better after a week'] })],
     hfm: () => [hero('Hand, foot and mouth', 'Spots on {p} hands and feet?', 'It may be hand, foot and mouth, a common virus. It usually clears in 7–10 days.', pic('care/rash-hfm', 'Small spots on a baby’s palms')),
       corner('Check {p} mouth, too.', '{S} may have sores in there, and they can hurt when {s} {swallow|swallows}.', 'lips2'),
-      sec('It has to pass, but you can help.', '', rows([['bottle', 'Offer small feeds, often.', 'Little sips keep {o} from getting dehydrated.'], ['soap', 'Wash everyone’s hands.', 'It spreads easily, including from diapers.']])),
+      sec('It has to pass, but you can help.', '', duo([['bottle', 'Small feeds, often', 'Little sips keep {o} from getting dehydrated'], ['soap', 'Clean hands', 'It spreads easily, including from diapers']])),
       help({ ped: ['refusing to drink', 'fewer wet diapers', 'a fever that lasts more than 3 days', ...(mo() < 6 ? ['{s’s} under 6 months old'] : [])], fever: 1 })],
     hives: () => [hero('Hives', 'Does {s} have raised welts?', 'They’re called hives. One can fade within hours while new ones pop up.', pic('care/rash-hives', 'Raised, blotchy welts on a baby’s skin'), 'Trouble breathing, or swollen lips? Call 911.'),
       EPI(),
-      corner('Then, think back over the last two hours.', 'Was there a new food or medicine? If not, it’s often a virus.', 'clock'),
+      sec('Then, think back over the last two hours.', 'Did {s} have either of these? If not, it’s often a virus.', duo([['bowl', 'A new food', ''], ['med', 'A new medicine', '']])),
       corner('Ask before giving any other medicine.', '{P} pediatrician can tell you what’s safe at {p} age.', 'steth'),
       help({ ped: ['hives that last more than a day'], now: ['hives after eating, especially nuts, fish, shellfish or eggs', 'hives after a medicine'], em: ALLERGY })],
     roseola: () => [hero('Roseola', 'Did a rash follow {p} fever?', 'It may be roseola, a common virus from about 6 months to 2 years.', pic('care/rash-roseola', 'Flat pink spots on a baby’s chest')),
       sec('First comes the fever, then the rash.', 'By the time you see spots, the fever is usually over.', zones([['First, a fever', 'It’s often high'], ['Then, a rash', 'Chest, back, tummy']])),
-      sec('The hard part is probably over.', '', rows([['bottle', 'Keep offering feeds.', 'Milk keeps {o} hydrated.'], ['hand', 'Leave the rash alone.', 'It goes away on its own.']])),
+      sec('The hard part is probably over.', '', duo([['bottle', 'Keep offering feeds', 'Milk keeps {o} hydrated'], ['hand', 'Leave the rash alone', 'It goes away on its own']])),
       help({ ped: ['a fever that lasts more than 3 days', 'fewer wet diapers', 'refusing feeds'], fever: 1, em: '{S} {have|has} a seizure, or {s’s} hard to wake.' })],
     strawberry: () => [hero('Strawberry mark', 'Is {p} red bump growing?', 'It may be a strawberry mark, a common birthmark that’s usually harmless.', pic('care/rash-strawberry', 'A raised red birthmark on a baby')),
       sec('It’ll grow for a while, then fade.', 'It shrinks by itself, over years.', zones([['First, it grows', 'Raised and red'], ['Then, it fades', 'On its own']])),
-      corner('Show it at {p} next checkup.', 'They may call it a hemangioma. It’s very common, mostly on the face, scalp, chest and back.', 'steth'),
+      gtk('Show it at {p} next checkup.', 'They may call it a hemangioma. It’s very common, mostly on the face, scalp, chest and back.', 'steth'),
       help({ ped: ['a mark near {p} eye, nose, mouth or diaper area', 'a mark that bleeds', 'a mark that’s growing very fast'] })]
   };
 

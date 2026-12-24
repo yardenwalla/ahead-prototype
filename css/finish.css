@@ -92,3 +92,14 @@
 #main .fin-flow>i{line-height:64px}
 #main .ckorder .hic{width:56px!important;height:56px!important}
 #main#main .ccs-two h2{align-self:end}#main#main .ccs-two p{align-self:start;grid-row:2}
+/* 13. More ways to show a few things (Dec 23): two side by side, three in order, four in a grid. */
+#main .symptoms.fin-duo{grid-template-columns:1fr 1fr!important;gap:14px}
+#main .symptoms.fin-seq>div{position:relative}
+#main .symptoms.fin-seq>div+div:before{content:'';position:absolute;top:26px;left:-7px;width:9px;height:9px;border-top:2px solid #7fb2bf;border-right:2px solid #7fb2bf;transform:rotate(45deg);opacity:.9}
+#main .fin-quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#main .fin-quad>div{border-radius:14px;padding:13px 12px;background:var(--t)}
+#main [data-overview]:not([data-overview="Safety"]) .fin-quad>:is(.c1,.c2){background:#fbebdf}
+#main .fin-quad i{display:block;height:29px;margin-bottom:8px}#main .fin-quad i svg{width:33px;height:29px;display:block;overflow:visible}
+#main .fin-quad svg :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:1.7px!important}
+#main .fin-quad b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20}#main .fin-quad small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#3c4540;margin-top:3px}
+#main .symptoms.fin-duo strong{white-space:normal!important}
