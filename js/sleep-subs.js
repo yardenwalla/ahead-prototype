@@ -21,7 +21,7 @@
     ? `<a class="r" role="button" tabindex="0" onclick="${K().go(to)}"><span class="ic c${i}">${icon(k)}</span><span class="t"><b>${F(t)}</b><small>${F(sub)}</small></span><span class="chev">›</span></a>`
     : `<div class="r still"><span class="ic c${i}">${icon(k)}</span><span class="t"><b>${F(t)}</b><small>${F(sub)}</small></span></div>`).join('')}</div>`;
   const tiles = (l, three) => `<div class="tiles${three ? ' three' : ''}">${l.map(([src, b, s, pos, n]) => `<div class="t"><div class="tp"><img src="${src}" alt="" style="${pos ? 'object-position:' + pos : ''}">${n ? `<span class="nb">${n}</span>` : ''}</div><b>${F(b)}</b>${s ? `<small>${F(s)}</small>` : ''}</div>`).join('')}</div>`;
-  const pair = l => `<div class="pair cpair">${l.map(([k, b, s]) => `<div class="pairitem">${icon(k, '#e2eaf8')}<div><strong>${F(b)}</strong><small>${F(s)}</small></div></div>`).join('')}</div>`;
+  const pair = l => `<div class="pair cpair">${l.map(([k, b, s]) => `<div class="pairitem${/^Call/.test(b) ? ' is-act' : ''}">${icon(k, '#e2eaf8')}<div><strong>${F(b)}</strong><small>${F(s)}</small></div></div>`).join('')}</div>`;
   const icons = l => `<div class="steps3 icons">${l.map(s => `<div class="s"><span class="ic">${icon(s[0], '')}</span><b>${F(s[1])}</b><small>${F(s[2])}</small></div>`).join('')}</div>`;
   // A labeled photo: the ring sits on the thing it names, the label runs into empty space (never over a face).
   const rings = (src, pos, pins) => `<div class="photo ringed"><img src="${src}" alt="" style="object-position:${pos}">${pins.map(([t, x, y, l]) => `<span class="ah-pin ${l ? 'is-l' : 'is-r'}" style="left:${x}%;top:${y}%"><i></i><span>${F(t)}</span></span>`).join('')}</div>`;
@@ -360,7 +360,7 @@
       + after(n === 2 ? 'They’re only clues. Awake less than 2½ hours? {S} may not be tired yet.' : 'They’re only clues. Awake less than 2 hours? {S} may not be tired yet.'))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'That little car nap counts, too.', p: 'Even a short snooze can shift {p} next nap.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep in the car seat or stroller?', p: 'Move {o} to a firm, flat sleep space once it’s safe.' })
-    + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
+    + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
       : `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('Protect the evening. You don’t need to make up every missed minute.')}</p></section>`)
     + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
     napI = null; napSub = null; return html; };
@@ -409,11 +409,11 @@
   const early = () => page('early',
     hero('Up early', 'Is it morning yet?', 'Not quite. Before 6, it helps to treat it like the middle of the night.',
       `<div class="viz">${tiles([[SP + 'nightwake.jpg', '5 am', 'Keep it dark and quiet', '50% 25%'], [S + 'tw-early.jpg', '6 am', 'Say good morning!', '50% 25%']])}</div>`)
-    + `<section class="card"><h2>${F('Do you have to go in?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Not if {s’s} babbling or fussing. {S} might doze off again.')}</p></section>`
+    + (stage() >= 2 ? `<section class="card"><h2>${F('Do you have to go in?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Not if {s’s} babbling or fussing. {S} might doze off again.')}</p></section>` : sec('Do you have to go in?', 'It depends on what you hear.', pair([['moon', 'Babbling or fussing', 'Not yet. {S} might doze off again.'], ['face', 'Crying for you', 'Go in, lights low. Feed {o} if {s’s} hungry, then back to bed.']])))
     // Yarden, Dec 22: cry it out is an equal option here, not only comforting. Sleep training starts at 4 months, so younger babies see comfort only.
     + (stage() >= 2 ? sec('And if {s’s} crying for you?', 'Both are okay. What works at bedtime can work here, too.', rows([
       ['heart', 'Comfort {o}', 'Go in, lights low. Feed {o} if {s’s} hungry.'], ['moon', 'Cry it out, if that’s your plan', 'Still go in for a feed, or if {s} {seem|seems} sick.']]), [['How cry it out works', 'Sleep:d:method:3']])
-      : sec('And if {s’s} crying for you?', 'Go in with the lights low. Feed {o} if {s’s} hungry, then back to bed.'))
+      : '')
     + `<section class="card"><h2>${F('So close to morning. Why now?')}</h2><div class="corner">${K().A.sun()}</div><p>${F('Sleep gets lighter now. One garbage truck can do it.')}</p></section>`
     + sec('How do you get that last hour back?', 'See which one sounds like {o}, and try it for a week.', rows([
       ['sun', 'Can you see your hand at 5 am?', 'It’s too bright. Try blackout curtains.'],
@@ -485,7 +485,7 @@
     : hero('Falling asleep', cameFrom === 'd:settle4' ? 'Could {s} drift off in the crib?' : 'Only falls asleep in your arms?', cameFrom === 'd:settle4' ? 'Try it at bedtime, after the usual routine. Do a little less each time.' : 'That’s common, and fine if it works for you. Here’s one gentle way to step back.',
       `<div class="viz">${tiles([[SP + 'sleepy.jpg', 'Hold', 'Until sleepy', '50% 40%'], [SP + 'down.jpg', 'Into the crib', 'Hand on chest', '50% 40%'], [SP + 'chair-1.jpg', 'Sit nearby', 'Then by the door', '50% 40%']], true)}</div>`,
       'If {s} {get|gets} upset, comfort {o} and try again. You can take this as slowly as you both need.'))
-    + `<section class="card"><h2>${F('Already fast asleep?')}</h2><div class="corner">${K().A.arms()}</div><p>${F('Lay {o} on {p} back. Bottom first, then {p} head.')}</p></section>`
+    + `<section class="card"><h2>${F('Already fast asleep?')}</h2><div class="hmedia"><img src="assets/sleep_new/sl-bottom.jpg" alt=""><div><b>${F('Lay {o} on {p} back.')}</b><span>${F('Bottom first, then {p} head.')}</span></div></div></section>`
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Feeling sleepy while holding {o}?', p: 'Put {o} in {p} crib. Never doze off together on a sofa.' })
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One nap at a time.', p: 'Practice with one. Hold {o} for the rest, if you’re wide awake.' })
     + `<section class="card"><h2>${F('Want a more structured plan?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Only if you’d like one. It’s an option from around 4–6 months.')}</p>${K().link(['Thinking about sleep training?', 'Sleep:settle'])}</section>`
