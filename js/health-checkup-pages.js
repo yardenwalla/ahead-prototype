@@ -44,7 +44,7 @@
     ${[[22, 46], [88, 98], [262, 46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#fff" stroke="${INK}" stroke-width="3"/>`).join('')}
     <g ${T} font-size="14" fill="#3c4540"><text x="14" y="28" font-weight="700" fill="${INK}">Birth weight</text><text x="88" y="124" text-anchor="middle" font-weight="700" fill="${INK}">The dip</text><text x="88" y="143" text-anchor="middle">First few days</text><text x="256" y="124" text-anchor="middle" font-weight="700" fill="${INK}">Back again</text><text x="256" y="143" text-anchor="middle">By 2 weeks</text></g></svg></div>`;
   const weight = () => page('weight',
-    hero('First-week weight', '{S} packed a little extra water.', 'It comes off first, so the scale dips. Then milk brings {p} weight back up.', dipChart())
+    hero('First-week weight', '{S} packed extra water.', 'It comes off first, so the scale dips. Then milk brings {p} weight back up.', dipChart())
     + sec('So, how much is a normal dip?', 'Often up to 7–10% of {p} birth weight. For an 8-pound baby, that looks like this:', `<div class="hckpair"><div><b>8 lb</b><small>At birth</small></div><i>→</i><div><b>7 lb 3 oz</b><small>At a 10% dip</small></div></div>`)
     + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', '{S’ll} gain from day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
     + sec('No scale? Check the diapers.', 'What goes in comes out. Look for at least:', `<div class="hckdays">${[[1, 'Day 1'], [3, 'Day 3'], [5, 'Day 5']].map(([n, d]) => `<div><b>${n}+</b><small>wet</small><span>${d}</span></div>`).join('')}</div>`, [['Is {s} getting enough milk?', "openPage('chg:Feeding:milk')"]])
@@ -77,7 +77,7 @@
     hero('{P} first blood tests', 'One tiny poke, a few drops.', 'It’s usually a quick prick on {p} finger. {S} can stay right there on your lap.', photo('health/finger-prick', 'A baby on her dad’s lap looks at her finger while a nurse holds her hand', [], '50% 30%'), 'It’s a longer visit, so pack a snack for after.')
     + sec('What are they looking for?', 'Two things you can’t always see at home.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Low iron</b><small>${F('{P} growing brain needs it.')}</small></div><div><span class="qicon c1">${A.house}</span><b>Lead</b><small>${F('Even a little can affect learning.')}</small></div></div>`)
     + sec('Will {s} need the lead test?', 'Some states test every baby. If yours doesn’t, mention any of these.', trio([['paint', 'Old paint', 'Homes before 1978'], ['tap', 'Old pipes', 'Lead in the water'], ['soil', 'Bare soil', 'By a busy road']]))
-    + corner('What if a result comes back high?', 'They may just need to recheck it. Lead on {p} skin can throw off a finger prick.', 'phone')
+    + corner('What if a result is high?', 'They may just need to recheck it. Lead on {p} skin can throw off a finger prick.', 'phone')
     + media('And if {p} iron is low?', 'feeding/ing-beans', 'A bowl of beans', 'It often starts with food.', 'Meat, beans and iron-fortified cereal help. {S} may need drops, too.', [['Foods with plenty of iron', "openPage('chg:Feeding:mock:z_iron')"]])
     + foot('Ask when you’ll hear, good news or not.'));
 
@@ -93,26 +93,26 @@
     ? corner('What about RSV season?', 'One shot helps protect {p} little lungs. Ask if {s’s} already covered.', 'cal')
     : sec('And for cold and flu season?', '{S’s} old enough for these now.', rows([['snow', 'Flu', 'Two doses the first time, 4 weeks apart.'], ['virus', 'COVID', 'From 6 months. Ask how many doses.'], RSV(age)]));
   const nurse = () => milk() === 'nurse' || milk() === 'both';
-  const comfort = age => nurse() ? 'Nurse {o} during or right after. It soothes.' : 'Have a bottle ready for right after. Sucking soothes.';
+  const comfort = age => nurse() ? 'Hold {o} like this, and nurse during or right after. It soothes.' : 'Hold {o} like this, with a bottle ready for right after. Sucking soothes.';
   const sniffle = () => gtk('Woke up with a sniffle?', 'Go anyway. A mild cold usually isn’t a reason to wait.', 'sniff');
   const sure = 'Bring {p} vaccine record so they can check it.';
   const form = p => gtk('They may ask about you, too.', p, 'heart', [['How are you doing?', H('you')]]);
   const vaccines = age => {
     const e = `${label(age)} vaccines`;
     if (age === 0) return page('vaccines',
-      heroArt('Vaccines and screenings', 'Probably no shots today.', '{P} first one usually happens in the hospital.', 'syringe')
+      heroArt('Vaccines and screenings', 'Probably no shots this time.', '{P} first one usually happens in the hospital.', 'syringe')
       + sec('What did they test in the hospital?', 'You were a little busy. You’ll go over the results together.', trio([['ear', 'Hearing', 'A soft sound test'], ['heart', 'Heart', 'A light on {p} foot'], ['foot', 'Blood', 'For rare conditions']]))
       + gtk('Missed that first shot?', '{S} can have {p} hepatitis B shot today. It protects {p} liver.', 'drop')
       + winter(age) + foot('The first big round of shots comes at 2 months.'));
     if (age === 1) return page('vaccines',
-      heroArt('Vaccines and screenings', 'Maybe one. Maybe none.', 'It’s about when {s} {get|gets} {p} next hepatitis B shot.', 'syringe')
+      heroArt('Vaccines and screenings', 'One shot, or maybe none.', 'It’s about when {s} {get|gets} {p} next hepatitis B shot.', 'syringe')
       + corner('Now, or at 2 months?', 'Either is fine. Waiting just adds one more shot to a busy day.', 'clock')
       + winter(age) + foot(sure));
     if (age === 9) return page('vaccines',
       heroArt('Vaccines and screenings', 'Time to catch up, if you need to.', 'Up to date? There may be nothing due today.', 'syringe')
       + sec('What could still be left?', 'Either one can happen any time from 6 to 18 months.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Hepatitis B</b><small>${F('{P} third dose')}</small></div><div><span class="qicon c1">${A.arms}</span><b>Polio</b><small>${F('{P} third dose')}</small></div></div>`)
       + winter(age)
-      + corner('What’s the questionnaire for?', 'It’s about talking, moving and playing. It isn’t a test {s} can fail.', 'pen', [['What babies do by 9 months', "openPage('chg:Development:d:all:9')"]])
+      + corner('Why the questionnaire?', 'It’s about talking, moving and playing. It isn’t a test {s} can fail.', 'pen', [['What babies do by 9 months', "openPage('chg:Development:d:all:9')"]])
       + foot(sure));
     if (age === 12) return page('vaccines',
       hero(e, 'Some brand new ones.', 'Three are firsts and two are boosters. Some offices save a few for 15 months.', held(), comfort(age))
@@ -137,7 +137,7 @@
     return page('after',
       hero('After {p} shots', 'Extra snuggly tonight?', '{P} body is learning to fight something new. That’s tiring work.', photo('health/after-shots', 'A sleepy baby resting on a parent’s chest, with a small bandage on one thigh', [], '50% 35%') + bars(u3))
       + sec('What helps?', 'Mostly you. Eating a bit less for a day is common.', trio([['cloth', 'Cool cloth', 'On the sore spot'], ['arms', 'Extra cuddles', 'Skin to skin'], [nurse() ? 'drop' : 'bottle', 'More milk', 'Little and often']]))
-      + (age === 12 ? headsup('Spots or a fever a week later?', 'The MMR and chickenpox shots can do that. It usually fades in a few days.', 'spots') : '')
+      + (age === 12 ? headsup('Fever or spots next week?', 'The MMR and chickenpox shots can do that. It usually fades in a few days.', 'spots') : '')
       + corner('Can I give {o} medicine?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'If {s’s} miserable, acetaminophen can help. Ask for {p} dose at the visit.' : 'If {s’s} miserable, acetaminophen or ibuprofen can help. Ask for {p} dose.', 'med', [['Giving {o} medicine', H('medicine')]])
       + calls({ h: 'When to call', lead: 'Call {p} pediatrician for any of these.',
         plus: [['thermo', `A fever of ${t} (${C[t]}) or higher`, u3 ? 'Right away, day or night.' : 'Or any fever that lasts over 24 hours.'],

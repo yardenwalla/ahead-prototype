@@ -95,7 +95,7 @@
         { h: 'Asleep in your arms. Wide awake in the bassinet.', p: '{Wake|Wakes} as you put {o} down? Go slower.',
           tiles: [[N + 'nb-close-b.jpg', 'Walk with {o}', 'About 5 minutes'], [N + 'sl-close.jpg', 'Sit together', '5–8 minutes more'], [N + 'sl-bottom.jpg', 'Lay {o} down', 'Gently, on {p} back']],
           links: [['Putting {o} down without waking', 'Sleep:d:transfer'], ['A safe little spot to sleep', 'Sleep:safe']] },
-        { tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Let’s get you a little sleep, too.',
+        { tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Let’s get you some sleep.',
           p: 'Say yes when someone offers a turn. Nodding off? Put {o} down first.',
           flinks: [['Ways to get more sleep', 'Sleep:d:yoursleep']] }],
       next: ['usually 1–3 months', 'Longer nights are ahead.', 'Little by little, sleep starts to stretch.', 'stage:1']
@@ -116,7 +116,7 @@
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
           flinks: [['Fussy evenings and bedtimes', 'Sleep:d:fussy:young']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, the swaddle comes off.',
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, no more swaddle.',
           p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
           flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }],
       next: ['around 4 months', 'Weren’t we sleeping better?', '{P} sleep is growing up. Nights may get bumpier.', 'stage:2']
@@ -133,7 +133,7 @@
           tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
           after: 'Still needs you? That’s okay. Try another night.',
           links: [['Ways to practice falling asleep', 'Sleep:d:settle4'], ['Thinking about sleep training?', 'Sleep:settle']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'And if {s} {roll|rolls} over in {p} sleep?',
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'What if {s} {roll|rolls} asleep?',
           p: 'Lay {o} on {p} back. Rolling both ways? No need to flip {o} back.',
           flinks: [['Keeping {p} sleep safe as {s} {roll|rolls}', 'Sleep:d:rolling']] }],
       next: ['usually from 4 months', 'A routine? Finally. Sort of.', 'A more predictable day may be ahead.', 'stage:3']
@@ -148,17 +148,17 @@
         { h: 'That last little nap has a big job.', p: 'Just enough to get {o} to bedtime.',
           pick: 'bed',
           links: [['What a three-nap day can look like', 'Sleep:d:day:2'], ['And if {s} {skip|skips} it?', 'Sleep:d:naphelp:skip']] },
-        { h: 'But naps don’t always go to plan.', corner: 'clock', p: 'One short or missed nap can throw off the rest of the day.',
+        { h: 'But naps can go off plan.', corner: 'clock', p: 'One short or missed nap can throw off the rest of the day.',
           bubbles: [['clock', 'Up already?', 'Sleep:d:shortnap'], ['moon', 'Still asleep?', 'Sleep:d:napwake'], ['heart', 'Won’t nap at all?', 'Sleep:d:naphelp:fight']],
           after: 'Up early and calm? Give {o} a moment. {S} may not be done yet.',
           links: [['What to do when a nap goes off plan', 'Sleep:d:naps']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Ready for {p} own room?',
           p: 'Share a room, not a bed, for at least 6 months.',
           flinks: [['Moving {o} to {p} own room', 'Sleep:d:where']] }],
-      next: ['usually 6–9 months', 'A day you can actually plan around.', 'Once that catnap fades, {p} day stretches out.', 'stage:4']
+      next: ['usually 6–9 months', 'A day you can plan around.', 'Once that catnap fades, {p} day stretches out.', 'stage:4']
     },
     { // Two naps
-      eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can actually plan around.',
+      eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can plan around.',
       lead: 'As that last little nap fades, there’s more time between the other two.', viz: 'tw',
       stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       cap: 'Lunch with a friend? Why not.',
@@ -170,7 +170,7 @@
         { h: 'So when can you make plans?', p: 'A regular wake-up time gives the day its rhythm.',
           pick: 'wake',
           links: [['How to set {p} regular nap times', 'Sleep:d:regular']] },
-        { h: 'Well, so much for the schedule.', corner: 'clock', p: 'Some days won’t go quite to plan.',
+        { h: 'So much for the schedule.', corner: 'clock', p: 'Some days won’t go quite to plan.',
           bubbles: [['sun', 'Awake way too early?', 'Sleep:d:hiccup:early'], ['clock', 'A very short nap?', 'Sleep:d:shortnap'], ['moon', 'Missed the second nap?', 'Sleep:d:naphelp:skip']],
           after: 'Missed one? Try again, or make bedtime earlier.',
           links: [['When naps go off plan', 'Sleep:d:naps']] },

@@ -60,7 +60,7 @@
   /* ---------- What each stage says ---------- */
   const STAGES = {
     2: {
-      eyebrow: 'Newborn · under 2 months', title: 'Getting stronger, a little at a time.',
+      eyebrow: 'Newborn · under 2 months', title: 'Stronger, a little at a time.',
       lead: 'That tiny head is a lot of work to lift. Every little try makes {o} stronger.',
       photo: [D + 'play-chest-chat-v2.jpg', '50% 50%', 'A dad lying back with his newborn on his chest, face to face'],
       cards: [
@@ -69,7 +69,7 @@
           sub: 'When do you fit it in?', round: [['heart', 'Your chest', 'Face to face'], ['mat', 'After a change', 'On the mat'], ['lap', 'On your lap', 'Belly down']],
           after: 'Not {p} favorite thing? Try your chest, or take a break if {s} {get|gets} upset.',
           links: [['Making tummy time easier', 'chg:Development:d:tummy']] },
-        { h: 'Then one day, that little head comes up!', cornerPhoto: D + 'ms/m2-head.jpg', p: 'Just for a moment at first. By 2 months, look for {o} lifting {p} head on {p} tummy.',
+        { h: 'Then one day, up comes {p} head!', cornerPhoto: D + 'ms/m2-head.jpg', p: 'Just for a moment at first. By 2 months, look for {o} lifting {p} head on {p} tummy.',
           links: [['How head control develops', 'chg:Development:d:head:2']] }],
       firsts: ['{P} favorite thing to look at? You.', [['eye', 'Watching your face', 'Get close and talk to {o}.', 'Social', /face/i, 'smiles:2'],
         ['heart', '{P} first real smile', 'Smile, then give {o} a moment.', 'Social', /smile/i, 'smiles:2'],
@@ -101,11 +101,11 @@
         { h: 'One little toy, two big moves.', p: 'Give {o} a reason to reach.',
           tiles: [[D + 'play-roll-interest.jpg', 'At {p} side', '{S’ll} turn to reach it'], [D + 'reaching-6.jpg', 'Out in front', '{S’ll} push up to see it']],
           links: [['How rolling develops', 'chg:Development:d:rolling']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That first roll can surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That roll may surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
         { h: 'And all those little pushes?', p: 'They’re helping {o} get ready to sit.',
           media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance, like a little tripod.'],
           links: [['How sitting develops', 'chg:Development:d:sitting:6']] }],
-      firsts: ['{S’s} discovering {p} own little tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null, 'feet'],
+      firsts: ['{S’s} discovering {p} own tricks.', [['foot', 'Finding {p} feet', 'Those toes are {p} new favorite toy.', 'Movement', null, 'feet'],
         ['chat', 'Blowing raspberries', 'Blow one back.', 'Talking', /raspberr/i, 'sounds:6'],
         ['smile', 'Laughing out loud', 'Try peekaboo or silly sounds.', 'Social', /laugh/i, 'smiles:6'],
         ['mouth', 'Tasting everything', 'That’s how {s} {learn|learns} what it is.', 'Thinking', null, 'mouthing']]],
@@ -125,10 +125,10 @@
         ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i, 'name'],
         ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i, 'sounds:9']]],
       signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. Start with these three.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
-      next: ['9–11 months', 'Look who’s getting up in the world.', 'The sofa might become {p} favorite playground.']
+      next: ['9–11 months', 'Look who’s moving up.', 'The sofa might become {p} favorite playground.']
     },
     12: {
-      eyebrow: '9–11 months', title: 'Look who’s getting up in the world.',
+      eyebrow: '9–11 months', title: 'Look who’s moving up.',
       lead: '{S’s} discovering a whole new level of the room. And the sofa is {p} new playground.',
       photo: [D + 'walk-pull.jpg', '50% 0%', 'A baby pulling up at a sofa'],
       cards: [
@@ -136,7 +136,7 @@
           tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Something sturdy'], [D + 'walk-cruise.jpg', 'Cruising', 'Sideways steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
           after: 'A clear floor, stable furniture and bare feet help.',
           links: [['How standing and first steps develop', 'chg:Development:d:steps']] },
-        { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is the tricky bit.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
+        { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is trickier.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
       firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i, 'hands:12'],
         ['chat', 'Mama, dada or a name for you', 'That sound is starting to mean you.', 'Talking', /(mama|name for)/i, 'sounds:12'],
         ['hand', 'Waving bye-bye', 'Those little hands have something to say.', 'Talking', /wave/i, 'waving'],

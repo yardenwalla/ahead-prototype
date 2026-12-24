@@ -129,7 +129,7 @@
       hero('Fever', u3 ? 'Warm, or a fever?' : 'Is that a fever, or {is} {s} just warm?', 'Your hand can’t always tell. A thermometer can.',
         (u3 ? photo('health/thermometer', 'A digital thermometer on a folded towel') : photo('health/temp-forehead', 'A parent holding a thermometer to a baby’s forehead', [], '50% 30%')) + scale())
       + media('Can I trust that number?', u3 ? 'health/temp-position' : 'health/thermometer', '', 'Rectal is most accurate.', u3 ? 'Got a high reading another way? Double-check it here.' : m < 6 ? 'Forehead works well, too, and it’s a lot less wriggly.' : 'Forehead or ear works well, too, and both are less wriggly.', [['Take a rectal temperature', H('sick-rectal')]], u3 ? '70% 50%' : '50% 60%')
-      + (u3 ? feature('hpeach', 'A little heads up', 'This early, every fever counts.', 'Call right away, even if {s} {seem|seems} fine. A serious infection can hide behind it.', 'thermo') : '')
+      + (u3 ? feature('hpeach', 'A little heads up', 'Every fever counts now.', 'Call right away, even if {s} {seem|seems} fine. A serious infection can hide behind it.', 'thermo') : '')
       + sec(u3 ? 'While you wait for a call back' : 'Do I need to bring it down?', u3 ? 'A fever uses up fluids, so keep the milk coming.' : 'Not if {s’s} comfy and feeding. A fever helps {o} fight the bug.',
         wide('health/fever-comfort', 'A mom feeding her baby, who’s dressed in one light layer', [['Extra milk', 45, 49, 'l'], ['One light layer', 63, 68, 'b']], '50% 30%')
         + after(u3 ? 'No medicine until {p} pediatrician says so. It could hide the fever.' : m < 6 ? 'Miserable? Acetaminophen can help. Ask {p} pediatrician for the dose.' : 'Miserable? Acetaminophen or ibuprofen can help. Ask for the dose.'), u3 ? [] : [['Giving {o} medicine', H('medicine')]])
@@ -155,7 +155,7 @@
   const cold = () => {
     const m = mo(), nurse = milk() === 'nurse' || milk() === 'both';
     return page('cold',
-      hero('Colds and congestion', 'Is it a stuffy nose, or trouble breathing?', 'Lift {p} shirt and watch {o} breathe for a few seconds.',
+      hero('Colds and congestion', 'Is it just a stuffy nose?', 'Lift {p} shirt and watch {o} breathe for a few seconds.',
         decide([[0, 'Just stuffy', 'Sounds snuffly, but {p} chest is relaxed and {s’s} drinking.', 'Care at home'], [1, 'Working hard', 'Skin pulls in around {p} ribs or neck, or {p} nostrils flare.', 'Go to the ER'], [2, 'Struggling', '{S’s} too breathless to cry or drink, or turning blue.', 'Call 911']])
         + video('nRV4yLRbVWQ', 'health/watch-breathing', 'What trouble breathing looks like', 'National Heart, Lung, and Blood Institute'))
       + sec('Let’s clear that little nose.', 'Do it right before a feed or sleep, up to 3 times a day.', shots([['health/nose-1', 'Saline', '2 drops a side', 'A parent putting a saline drop in a baby’s nose'], ['health/nose-2', 'Suction', 'Squeeze, then let go', 'A parent using a nose bulb on the same baby'], nurse ? ['feeding/hold-cradle', 'Feed', 'While it’s clear', 'A baby nursing'] : ['health/nose-3', 'Feed', 'While it’s clear', 'The same baby drinking from a bottle']]))
@@ -223,7 +223,7 @@
     return page('skin',
       hero('Rashes and skin changes', 'First, how {are|is} {s} feeling?', 'Before the spots, look at {o}. That tells you more than the rash can.',
         decide([[0, 'Like {r}', 'Drinking well, and alert when {s’s} awake.', 'Check the spots'], [1, 'A bit sick', u3 ? 'Any fever at this age, or fussier than usual.' : 'A fever, or fussier than usual.', u3 ? 'Call right away' : 'Call today'], [1, 'Very sick', 'Pale, blotchy, or very sleepy and hard to wake.', 'Go to the ER'], [2, 'An emergency', 'You can’t wake {o}, or {s’s} struggling to breathe.', 'Call 911']]))
-      + sec('Do the spots fade when you press them?', 'Press the side of a clear glass on them. On darker skin, check {p} palms and soles, too.', shots([['health/glass-fade', 'They fade', 'Usually less urgent, but {s} could still be sick.', 'A glass pressed on a pink rash, which fades under it'], ['health/glass-stay', 'They stay', 'Go to the ER now. With a fever, call 911.', 'A glass pressed on dark spots, which still show through it']]))
+      + sec('Do the spots fade when pressed?', 'Press the side of a clear glass on them. On darker skin, check {p} palms and soles, too.', shots([['health/glass-fade', 'They fade', 'Usually less urgent, but {s} could still be sick.', 'A glass pressed on a pink rash, which fades under it'], ['health/glass-stay', 'They stay', 'Go to the ER now. With a fever, call 911.', 'A glass pressed on dark spots, which still show through it']]))
       + sec('What might this rash be?', 'These are common around this age.', shots(three), [['See all the common rashes', rashList()]])
       + media('Could it be an allergic reaction?', 'care/rash-hives', 'Raised pink welts on a baby’s cheek', 'Raised, itchy welts?', 'Those could be hives. Stop any new food or medicine, and call {p} pediatrician.')
       + calls({ ped: `${u3 ? 'Any fever with a rash' : 'A fever with a rash'}, blisters, pus, hives, or a rash that’s spreading.`, er: 'Spots that don’t fade, or {s} {seem|seems} very sick.', now: 'You can’t wake {o}, spots that don’t fade with a fever, or hives with a swollen face, repeated vomiting or trouble breathing.' }));

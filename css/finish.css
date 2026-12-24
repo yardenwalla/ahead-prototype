@@ -146,3 +146,6 @@
 #main .symptoms.fin-duo strong{line-height:1.3}
 #main#main .steps3 .s>svg{width:64px!important;height:64px!important;flex:none}
 #main#main .ftiles span{display:block}
+
+/* 15. Text fills the line, then wraps (Yarden, Nov 25 and Dec 23). No pretty, no balance. */
+#main#main :is(h1,h2,h3,p,small,b,strong,span,li,figcaption){text-wrap-style:auto!important}

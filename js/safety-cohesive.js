@@ -342,43 +342,43 @@
 
   /* ---------- Room pages (Dec 18, from Yarden's subpages mock): a short story per room, then one "done" for the room ---------- */
   const ROOM_STORY = {
-    living: { h1: 'Try sitting on the floor.', lead: 'You’ll spot things you walk past every day.', vis: () => photo(PH('room-living'), 'A bright living room with a TV on a low stand, a tall bookcase and a clear floor', [['Strap the TV', 41, Y(38), 'l'], ['Anchor the shelves', 86, Y(14), 'l'], ['Cover the outlet', 73, Y(51), 'l'], ['Nothing small down here', 48, Y(74), 'b']]), cards: () =>
+    living: { h1: 'Try sitting on the floor.', lead: 'From {p} height, these are the four things to look for first.', vis: () => photo(PH('room-living'), 'A bright living room with a TV on a low stand, a tall bookcase and a clear floor', [['Strap the TV', 41, Y(38), 'l'], ['Anchor the shelves', 86, Y(14), 'l'], ['Cover the outlet', 73, Y(51), 'l'], ['Nothing small down here', 48, Y(74), 'b']]), cards: () =>
       story('Well, look what we found.', 'Coins and batteries end up under the sofa, small enough to swallow.',
         photo(PH('small-risk'), 'Coins and a TV remote on the floor next to a baby’s play mat', [['Coins', 46, 76, 'l'], ['Remote batteries', 76, 62, 't']]), ['small'])
       + storyC('Right at {p} eye level.', 'Cover low outlets and tuck cords behind furniture.', icon('plug'), ['outlets'])
       + storyC('And when {s} {start|starts} reaching up?', '{S’ll} pull up on anything. Anchor furniture and TVs.', icon('dresser'), ['anchor'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Give {o} room to explore.', 'Gate the fireplace and heaters. Move sharp tables aside.'),
       next: ['Next · Stairs & doors', 'And when {s} {leave|leaves} the rug?', 'Probably straight for the stairs.', 'stairs'] },
-    stairs: { h1: 'The stairs come first.', lead: 'Gates and closed doors do a lot of the work.', vis: () => photo(PH('room-stairs'), 'A staircase with a closed safety gate at the bottom and a closed door down the hall', [['Gate always closed', 32, Y(62), 'r'], ['Narrow gaps', 45, Y(12), 'r'], ['Door kept shut', 74, Y(30), 'b']]), cards: () =>
+    stairs: { h1: 'Your stairs, once they’re safe.', lead: 'A gate at each end, no wide gaps, and doors shut to rooms {s} shouldn’t be in.', vis: () => photo(PH('room-stairs'), 'A staircase with a closed safety gate at the bottom and a closed door down the hall', [['Gate always closed', 32, Y(62), 'r'], ['Narrow gaps', 45, Y(12), 'r'], ['Door kept shut', 74, Y(30), 'b']]), cards: () =>
       story('One at the top, one at the bottom.', 'The top one screws into the wall. The bottom one can press in.',
         pair([[PH('gate-screwed'), 'A wooden gate screwed into the wall and banister at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gate-pressure-mesh'), 'A mesh pressure gate held between the walls by pads at the bottom of the stairs', 'Pressure-fit', 'Bottom only', 'ok']], true), ['gates'])
       + story('Two more quick checks.', '', `<div class="mk">${irow(A.eyes(), '', 'Railings and landings', 'Babies fit through gaps over 4 inches. Cover them.')}${irow(icon('lock'), 'pk', 'Laundry room and garage', 'Keep them shut, with a knob cover.')}</div>`, null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Gates only work when they’re closed.', 'Visitors and older kids forget. A little reminder goes a long way.'),
       next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
-    kitchen: { h1: 'Who needs toys?', lead: '{S’ll} love opening doors and banging pots.', vis: () => photo(PH('room-kitchen'), 'A kitchen at floor level, with a latch on the low cabinet and a pot handle turned in', [['Latched', 18, Y(36), 'r'], ['Handles turned in', 60, Y(15), 'l'], ['A drawer of {p} own', 40, Y(56), 'b']]), cards: () =>
-      storyC('Give {o} a drawer of {p} own.', 'Bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
+    kitchen: { h1: 'A kitchen {s} can explore.', lead: '{S’ll} love opening doors and banging pots. Set it up like this, and {s} can.', vis: () => photo(PH('room-kitchen'), 'A kitchen at floor level, with a latch on the low cabinet and a pot handle turned in', [['Latched', 18, Y(36), 'r'], ['Handles turned in', 60, Y(15), 'l'], ['A drawer of {p} own', 40, Y(56), 'b']]), cards: () =>
+      storyC('Save a drawer for {o}.', 'Bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
       + story('What about the other cupboards?', 'Cleaners and pods go up high. Latch anything with knives, foil or plastic bags.',
         pair([[PH('storage-before2'), 'A low kitchen cabinet left open with cleaners and dishwasher pods inside', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after2'), 'The same cabinet closed with a child latch across the handles', 'Latched', 'Stays shut', 'ok']], true), ['storage'])
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and turn pot handles in.', A.cup(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'A swallowed magnet needs the ER. Move them up.'),
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
-    bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: 'Including your room and anywhere {s} {nap|naps}.', vis: () => photo(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, 12, 'l'], ['Bare crib', 26, 40, 'b'], ['Monitor 3 feet away', 90, 38, 'l']]), cards: () =>
+    bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: 'It should look like this, including your room and anywhere {s} {nap|naps}.', vis: () => photo(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, 12, 'l'], ['Bare crib', 26, 40, 'b'], ['Monitor 3 feet away', 90, 38, 'l']]), cards: () =>
       storyC('Remember that bare crib?', 'It stays that way, even for naps.', A.crib(), ['cribspot'])
       + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast.', `<div class="fin-trio">${[['medicine', 'Medicines', 'Locked away'], ['coins', 'Coins', 'Up high'], ['battery', 'Batteries', 'Up high']].map(([k, t, p]) => `<div><span class="fin-disc">${AHEAD_DRAW.svg(AHEAD_DRAW[k](SAND), INK)}</span><b>${t}</b><small>${p}</small></div>`).join('')}</div>`, null)
       + feature('gtk', A.dresser(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}. Anchor it to the wall.', ['Strap furniture to the wall', ST('anchor')]),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
-    bathroom: { h1: 'The best fix is a shut door.', lead: 'Close it behind you, and it’s one less room.', vis: () => photo(PH('room-bathroom'), 'A bathroom with the toilet lid locked and a closed cabinet high on the wall', [['Medicines up high', 58, Y(14), 'l'], ['Lid locked', 60, Y(48), 'r'], ['Tub left empty', 18, Y(50), 'b']]), cards: () =>
+    bathroom: { h1: 'The one room to keep shut.', lead: 'Close the door behind you. Then set it up like this, for the day {s} {get|gets} in anyway.', vis: () => photo(PH('room-bathroom'), 'A bathroom with the toilet lid locked and a closed cabinet high on the wall', [['Medicines up high', 58, Y(14), 'l'], ['Lid locked', 60, Y(48), 'r'], ['Tub left empty', 18, Y(50), 'b']]), cards: () =>
       story('Even when it’s not bath time.', 'Babies can drown in an inch or two. Lock the toilet lid and empty buckets.',
         pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true), ['pool'])
       + story('And at bath time?', 'Turn down the water heater, and test the bath with your wrist first.',
         `<div class="bignum"><span class="ic">${icon('thermo')}</span><div><strong>120°F</strong><small>${F('Set your water heater no higher.')}</small></div></div>`, null)
       + storyC('Finished getting ready?', 'Lock away medicines, razors and hot tools.', icon('lock'), null),
       next: ['Next · Outside & water', 'That’s nearly the whole house.', 'Let’s head outside.', 'outside'] },
-    outside: { h1: 'The world just got bigger.', lead: 'Doors, balconies and water all come into play now.', vis: () => photo(PH('room-outside'), 'A backyard with a closed patio door, a locked shed and an empty wading pool on its side', [['Latched', 12, Y(27), 'r'], ['Locked shed', 43, Y(46), 'b'], ['Emptied after use', 85, Y(37), 'l']]), cards: () =>
-      storyC('Where could {s} go on {p} own?', 'Latch the outside and garage doors, and keep balconies clear of anything to climb.', icon('home'), null)
+    outside: { h1: 'Is your yard ready for {o}?', lead: 'Check these three things before {s} {head|heads} out.', vis: () => photo(PH('room-outside'), 'A backyard with a closed patio door, a locked shed and an empty wading pool on its side', [['Latched', 12, Y(27), 'r'], ['Locked shed', 43, Y(46), 'b'], ['Emptied after use', 85, Y(37), 'l']]), cards: () =>
+      storyC('Where could {s} get to?', 'Latch the outside and garage doors, and keep balconies clear of anything to climb.', icon('home'), null)
       + story('And anywhere there’s water.', 'A pool needs a fence at least 4 feet high on all four sides, with a self-closing, self-latching gate.', poolDiagram(), ['pool'])
       + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even with a fence.', 'Stay within arm’s reach whenever {s’s} near water. Empty wading pools and buckets after use.')
-      + storyC('{S} {have|has} a little world to explore.', 'Clear the grass of small things, and lock away tools and chemicals. Then let {o} play.', icon('leaf'), null),
+      + storyC('Then, let {o} explore.', 'Clear the grass of small things first, and lock away tools and chemicals.', icon('leaf'), null),
       next: ['Next · Pulling up', 'Look how much you’ve done.', 'Soon {s’ll} pull up and reach higher.', 'stage:pulling'] }
   };
   // Which old Crawling steps each room completes (Home's safety items and the catch-up row read these).
@@ -507,7 +507,7 @@
   const mkTube = () => `<div class="mk"><div class="tubeD" role="img" aria-label="A small toy beside an empty toilet paper tube">${D.tube()}<span class="sceneCaption">${F('An empty toilet paper tube')}</span></div></div>`;
   const mkItems = () => `<div class="mk"><div class="item"><span class="iconTile">${D.remote(SAND)}</span><div><b>${F('Button batteries')}</b><p>${F('Keep remotes and key fobs away unless a screw locks the battery cover.')}</p></div></div><div class="item"><span class="iconTile pk">${D.magnet(PEACH)}</span><div><b>${F('Loose magnets')}</b><p>${F('Put them well out of reach.')}</p></div></div></div>`;
   const STEP_STORY = {
-    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true,
+    seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: 'Here’s how the straps should fit. Keep {o} rear-facing in the back seat, never in front of an active airbag.', na: true,
       heroVis: () => photoAt(PH('seat-harness'), 'A baby in a rear-facing car seat with snug, flat straps and the chest clip at armpit level', [['At or below the shoulders', 58, Y(30), 'l'], ['Clip at armpit level', 51, Y(50), 'r'], ['Snug, flat straps', 45, Y(76), 'l']]),
       cards: () =>
       story('Give {p} seat a little wiggle.', 'Use a locked seat belt or lower anchors, and check the recline indicator.', mkMeasure('1 inch max', 'Hold it where the belt goes through, and wiggle it.'), null)
@@ -520,7 +520,7 @@
       cards: () =>
       storyD('But won’t {s} get cold?', 'A sleep sack keeps {o} warm. Skip weighted ones.', D.sack())
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'On {p} back, every sleep.', 'It lowers SIDS risk, even if {s} {spit|spits} up. Skip loungers and inclined sleepers.'), next: 'cribspot' },
-    cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: '{S’ll} reach for cords sooner than you think, and one could wrap around {p} neck.', na: true,
+    cribspot: { stage: 'First setup', h1: 'What’s near {p} crib?', lead: 'Keep every cord out of reach, like this. One could wrap around {p} neck.', na: true,
       heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Away from the window', 28, Y(40), 'b'], ['Monitor 3 feet away', 90, Y(38), 'l']]),
       cards: () =>
       feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can still form a loop. Go cordless.')
@@ -543,24 +543,24 @@
       storyD('But will {s} sleep as well?', 'Free arms can take a few nights to get used to.', D.moon())
       + story('And if {s} {roll|rolls} in {p} sleep?', 'Always start {o} on {p} back, on a firm, flat mattress with nothing else in {p} crib.', mkRoll(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Naps at Grandma’s?', 'Tell everyone who puts {o} down: arms free, on {p} back.'), next: 'bassinet' },
-    bassinet: { stage: 'Rolling', h1: '{S} still {fit|fits}. Is it time to move?', lead: 'It’s not just {p} size. New skills can mean {s’s} ready well before the weight limit.', na: true,
+    bassinet: { stage: 'Rolling', h1: 'Still fits. Time to move?', lead: 'It’s not just {p} size. New skills can mean {s’s} ready well before the weight limit.', na: true,
       heroVis: () => PPn('bassinet-before', 'A bassinet beside a bed', 'Bassinet', 'Until the first limit', 'bassinet-after', 'The same bedroom with a bare crib in place of the bassinet', 'Crib', 'From then on'),
       cards: () =>
       story('So when is it time?', '', `<div class="mk">${irow(D.scale(SAND), '', '{S} {reach|reaches} the weight limit.', 'Find it in {p} bassinet’s manual.')}${irow(D.crawl(PEACH), 'pk', '{S} {push|pushes} up on hands and knees.', 'Those low sides can become a fall risk.')}</div>`, null,
         strip('Whichever comes first.', 'Some models have an earlier limit, like trying to roll. Check your instructions.') + link('Set up {p} crib', "openPage('chg:Safety:d:step:sleep')"))
-      + storyD('A bigger bed, but the same room.', 'Keep the crib in your room for at least the first six months.', D.moon())
+      + storyD('A bigger bed, same room.', 'Keep the crib in your room for at least the first six months.', D.moon())
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'Hand-me-down crib?', 'Skip drop-side, recalled or broken cribs.', ['Check for recalls', "window.open('https://www.cpsc.gov/Recalls','_blank')"]), next: 'mattress' },
     mattress: { stage: 'Rolling', h1: '{S’s} rolling. Sitting up is next.', lead: 'Lower the mattress before {s} can sit up, so {s} can’t lean over the rail.',
       heroVis: () => mattressDiagram(1), heroCap: 'Follow your crib’s instructions for each height.',
       cards: () =>
       story('One more check while it’s empty.', '', diag(D.support(), 'Mattress support', 'Four attachment points'), null, `<p class="why">${F('A loose corner can let the mattress drop.')}</p>`)
-      + feature('peach', D.mobile(), 'WHILE YOU’RE THERE', 'Still got a mobile hanging up?', 'Take it down by 5 months, or sooner if {s} {push|pushes} up, so {s} can’t get tangled.'), next: 'small' },
+      + feature('peach', D.mobile(), 'WHILE YOU’RE THERE', 'Is a mobile still up?', 'Take it down by 5 months, or sooner if {s} {push|pushes} up, so {s} can’t get tangled.'), next: 'small' },
     small: { stage: 'Rolling', h1: '{S’s} not where you left {o}.', lead: 'A few rolls can take {o} off the mat. Get down to {p} level and see what’s in reach.',
       heroVis: () => photoAt(PH('small-hero'), 'A baby on a round play mat with a charging cord, a TV remote and coins on the floor around it', [['Charging cord', 21, Y(23), 'b'], ['Remote', 77, Y(24), 'b'], ['Coins', 19, Y(76), 'r']]),
       cards: () =>
       story('How small is too small?', '', mkTube(), null, `<p class="why">${F('If it fits inside, it’s small enough to choke on.')}</p>`)
       + story('Some things hide in plain sight.', '', mkItems(), null)
-      + feature('peach', D.magnet(PEACH), 'A LITTLE HEADS UP', 'Swallowed a battery or magnet?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can badly hurt {o} inside.')
+      + feature('peach', D.magnet(PEACH), 'A LITTLE HEADS UP', 'Swallowed a button battery or magnet?', 'Go to the ER right away, even if {s} {seem|seems} fine. They can badly hurt {o} inside.')
       + storyD('Now {s} {have|has} room to roll.', 'Use a firm floor mat, away from stairs and cords.', A.house()), next: 'bags' },
     bags: { stage: 'Rolling', h1: 'Having people over?', lead: 'You’ve babyproofed {p} play space. Your guests’ bags may be another story.',
       heroVis: () => PP('bags-before', 'An open handbag on the entryway floor', 'On the floor', 'Easy to dig into', 'bags-after', 'The same entryway with the bag hanging on a wall hook', 'Out of reach', 'On a high hook'),
@@ -572,12 +572,12 @@
       heroVis: () => mattressDiagram(2), heroCap: 'Follow your crib’s instructions and secure the mattress support.',
       cards: () =>
       story('Leave {o} nothing to stand on.', '', `<div class="mk">${irow(D.pillow(SAND), '', 'Toys and pillows can become a step.', 'Keep {p} crib empty.')}${irow(D.chair(PEACH), 'pk', 'Look just outside the crib, too.', 'Move nearby furniture back.')}</div>`, null), next: 'windows' },
-    windows: { stage: 'Pulling up', h1: 'Windows are in reach now.', lead: 'A screen keeps bugs out, not babies in.', na: true,
+    windows: { stage: 'Pulling up', h1: 'Windows are in reach now.', lead: 'A screen keeps bugs out, not babies in. A window stop does that.', na: true,
       heroVis: () => photoAt(PH('windows-hero'), 'A window held open a few inches by a window stop', [['Window stop', 40, 40, 'r'], ['4 inches at most', 58, 66, 'r']]),
       cards: () =>
-      story('Watch what’s under the window, too.', '', diag(D.move(), 'Keep it clear', 'Move furniture away so {s} can’t climb up.'), null)
+      story('And what’s under the window?', '', diag(D.move(), 'Keep it clear', 'Move furniture away so {s} can’t climb up.'), null)
       + feature('gtk', D.window(), 'GOOD TO KNOW', 'You can still let the breeze in.', 'Open them from the top. Fire-exit windows need stops you can release.'), next: 'kitchen' },
-    gates: { stage: 'Crawling', h1: 'Two gates, with one important difference.', lead: 'Put a gate at both ends of the stairs, before {s} {start|starts} crawling.', na: true, naLabel: 'No stairs at home',
+    gates: { stage: 'Crawling', h1: 'Two gates, one difference.', lead: 'Put a gate at both ends of the stairs, before {s} {start|starts} crawling.', na: true, naLabel: 'No stairs at home',
       heroVis: () => PPn('gate-screwed', 'A wooden gate screwed into the wall at the top of the stairs', 'Top of stairs', 'Screw-in only', 'gate-pressure-mesh', 'A mesh pressure gate at the bottom of the stairs', 'Bottom of stairs', 'Pressure-fit is fine'),
       heroCap: 'Pressure-fit gates just press against the walls, so they can give way at the top.',
       cards: () =>
@@ -596,7 +596,7 @@
       cards: () =>
       story('Try the latch yourself.', '', checks([['Tug each cupboard and drawer.', 'It should open a crack, then catch, every time.']]), null)
       + story('Latches aren’t everything.', '', `<div class="mk"><div class="paired">${tile2('butter', D.lock(), 'Some things go up high', 'Medicines and cleaners, in case a latch fails.')}${tile2('lavender', D.door(SAND), 'Some rooms stay shut', 'The bathroom, laundry room and garage.')}</div></div>`, null)
-      + feature('peach', hk('phone'), 'IF YOU’RE WORRIED', 'Think {s} got into something?', 'Call Poison Help right now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: null },
+      + feature('peach', hk('phone'), 'IF YOU’RE WORRIED', 'Did {s} get into something?', 'Call Poison Help right now, even if {s} {seem|seems} fine.', ['1-800-222-1222', "location.href='tel:18002221222'"]), next: null },
     outlets: { stage: 'Crawling', h1: 'Right at {p} eye level.', lead: 'Outlets and dangling cords are just where {s’ll} be exploring.', na: true,
       heroVis: () => PP('outlets-before2', 'A low wall outlet with a charger plugged in and its cord hanging down', 'Within reach', '', 'outlets-after2', 'The same outlet with a sliding cover and no cord', 'Protected', ''),
       cards: () =>
@@ -610,7 +610,7 @@
       + story('Have a pool at home?', 'Fence it off from the house, at least 4 feet high.', photoAt(PH('pool-fence'), 'A backyard pool enclosed on all sides by a mesh safety fence', [['Fence on all 4 sides', 22, 78, 'r'], ['Self-latching gate', 72, 56, 'l']]), null)
       + story('One last check.', '', checks([['Try the toilet-lid lock.', 'It should hold.'], ['Have a pool?', 'Let the gate swing shut. It should latch by itself.']]), null)
       + feature('gtk', D.hand(), 'GOOD TO KNOW', '{S} still {need|needs} you close.', 'Barriers don’t replace watching. Stay within arm’s reach.'), next: null },
-    kitchen: { stage: 'Pulling up', h1: 'Cooking with a little explorer.', lead: 'Now {s’s} pulling up, the stove’s knobs can look like toys to {o}.', na: true,
+    kitchen: { stage: 'Pulling up', h1: 'Cooking with a little explorer.', lead: 'Now {s’s} pulling up, the stove’s knobs look like toys. These three help.', na: true,
       heroVis: () => photoAt(PH('stove-annot'), 'A stove with knob covers on every knob and a lock on the oven door', [['Back burners', 69, Y(32), 'l'], ['Knob covers', 40, Y(58), 'r'], ['Oven lock', 89, Y(82), 'l']]),
       cards: () =>
       storyD('And that oven door?', 'It makes a tempting step. An oven lock keeps it shut.', D.lock())
