@@ -49,7 +49,7 @@
   const FIRSTDAY = () => next('Next · once you’ve chosen care', '{P} first day is coming.', 'A little practice before the big goodbye.', go('s:1'));
   // Call › Tour › Sign: the steps sit in one white pill, so they don't read as the guide's stage tabs.
   const seg = (k, names, i) => `<div class="seg ccs-seg" role="tablist">${names.map((n, j) => `<button role="tab" aria-selected="${i === j}" class="${i === j ? 'active' : ''}" onclick="ccsStep('${k}',${j})">${n}</button>`).join('')}</div>`;
-  window.ccsStep = (k, j) => { page = `chg:${CAT}:d:hire-${k}-${j}`; render(); scrollTo(0, 0); };
+  window.ccsStep = (k, j) => { const go = () => { page = `chg:${CAT}:d:hire-${k}-${j}`; render(); scrollTo(0, 0); }; window.switchView ? window.switchView(go) : go(); };
 
   /* ---------- choosing care ---------- */
   const FIT = [
@@ -118,7 +118,7 @@
         + next('Next · the tour', 'Watch what happens when a baby cries.', 'What to watch for, and what to ask.', `ccsStep('center',1)`),
       () => heroPins('DAYCARE CENTER', 'Watch what happens when a baby cries.', 'How the teachers respond in those little moments tells you more than a tour ever could.', 'cohesive/tour-cry', '50% 15%', 'A teacher calmly holding a fussy baby against his shoulder while another teacher plays with two babies', [], 1) + '@@SEG@@'
         + card('So, what do you want to see?', '', trio([['clock', 'Notices quickly', 'Goes right over.'], ['heart', 'Offers comfort', 'A cuddle, a soft voice.'], ['eye', 'Keeps everyone in sight', 'Even mid‑cuddle.']], 1))
-        + card('Now, count heads.', 'Three babies per teacher is a good benchmark.', heads(3, 'One teacher with up to three babies') + more('State limits can be higher. Ask who steps in during breaks, too.'))
+        + card('Now, count heads.', 'Look for three babies per teacher, even if your state allows more. Ask who covers breaks, too.', heads(3, 'One teacher with up to three babies'))
         + plain('See where {s} would sleep.', 'Look for one firm, flat, empty crib per baby.', 'crib')
         + card('Can you picture {o} here all day?', 'Ask about the in‑between moments. Here’s what you’d want to hear.', qaList([['face', 'Will {s} see the same faces?', 'Look for one regular caregiver, and a clear plan for when they’re away.'], ['moon', 'What if {s’s} tired before nap time?', 'You want to hear that they follow {p} cues, not one schedule for every baby.'], ['kit', 'What if {s} {get|gets} hurt?', 'They should explain first aid, when they call you and how they write it up.']]))
         + gtk('chat', 'Ask how you’ll hear about {p} day.', 'Feeds, naps and how {s} settled tell you more than a photo.')
@@ -261,7 +261,7 @@
       + plain('Ask about the whole day.', 'How much {s} drank, how long {s} napped and how long {s} took to settle.', 'eye')
       + card('Little by little, look for these.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'It was just one rough day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
-      + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['sun', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]) + more('If you’re still worried, talk about what could change.'))
+      + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day. Still worried? Talk about what could change.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['sun', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]))
       + card('Then come the sick days.', '', `<div class="ccs-vs"><div class="ok"><b>Often okay</b><small>A mild runny nose, if {s’s} otherwise well.</small></div><div class="no"><b>Keep {o} home</b><small>${m < 3 ? 'A fever of 100.4°F or higher' : m < 6 ? 'A fever of 101°F or higher' : 'A fever over 101°F with other symptoms'}, vomiting or diarrhea.</small></div></div>` + more('Every place has its own sick-day policy, so ask for it.'))
       + up('steth', 'When should you call?', m >= 3 && m < 6 ? `At {p} age, 101°F means a call, too. So does drinking much less, fewer wet diapers or being unusually sleepy.` : `If {s’s} drinking much less, {have|has} fewer wet diapers, {seem|seems} unusually sleepy or {have|has} a fever of ${m < 3 ? '100.4°F' : m < 6 ? '101°F' : '103°F'} or higher.${m < 3 ? ' At this age, don’t wait.' : ''}`)
       + (m >= 9 ? note('Around 12–18 months, many centers move babies up a room. Ask for a few short visits first.') : '')

@@ -4,7 +4,7 @@
   if (!window.history || typeof window.history.pushState !== 'function') return;
   const KEY = 'aheadNavigation';
   const baseRender = render, baseBack = back;
-  let started = false, restoring = false, appBack = false, current = null, inheritedPrevious = null;
+  let started = false, restoring = false, appBack = false, switching = false, current = null, inheritedPrevious = null;
   let entries = [], cursor = -1, serial = 0;
   const context = () => journeyKey();
   const signature = s => [s.page, s.month, s.step].join('|');
@@ -45,6 +45,11 @@
       current = next; entries[cursor] = next;
       window.history.replaceState(next, ''); return result;
     }
+    // A toggle swaps the page you're on: Back skips it and goes to where you came from (Yarden, Dec 23).
+    if (switching) {
+      next.previous = current.previous; current = next; entries[cursor] = next;
+      window.history.replaceState(next, ''); return result;
+    }
     current.scroll = window.scrollY || 0;
     window.history.replaceState(current, '');
     if (appBack) {
@@ -57,6 +62,18 @@
     entries = entries.slice(0, cursor + 1); entries.push(next); cursor++;
     current = next; window.history.pushState(next, '');
     return result;
+  };
+  window.switchView = function (go) { switching = true; try { return go(); } finally { switching = false; } };
+  // Pages that sit behind one toggle: opening one from another (the toggle, "Next", "Back to 4 months") is a switch, not a step.
+  const toggleTargets = () => [...document.querySelectorAll('#main nav.tabs [onclick], #main .seg:not(.ccs-seg) [onclick]')]
+    .map(e => (/openPage\('([^']+)'\)/.exec(e.getAttribute('onclick') || '') || [])[1]).filter(Boolean);
+  const topicOf = p => (/^(?:topic|chg):([^:]+)/.exec(p) || /^(development-stage|safety-stage|health-visit)/.exec(p) || [])[1];
+  const HUB = { 'development-stage': 'Development', 'safety-stage': 'Safety', 'health-visit': 'Health' };
+  window.isToggleSwitch = function (p) {
+    const t = toggleTargets(); if (t.length < 2) return false;
+    if (t.includes(p)) return true;
+    const cat = HUB[topicOf(t[0])] || topicOf(t[0]);
+    return p === 'topic:' + cat && !/:d:/.test(t[0]);
   };
   window.back = back = function () {
     appBack = true;
@@ -79,3 +96,16 @@
     finally { restoring = false; }
   });
 })();
+
+/* Toggles never add a step to Back. Wraps last, after every other openPage wrapper. */
+document.addEventListener('DOMContentLoaded', function () {
+  const base = window.openPage; if (typeof base !== 'function' || !window.switchView) return;
+  window.openPage = openPage = function (p, ...rest) {
+    if (!window.isToggleSwitch(p)) return base.call(this, p, ...rest);
+    const stack = [...historyStack], push = historyStack.push;
+    return window.switchView(() => {
+      historyStack.push = function () { return this.length; };
+      try { return base.call(this, p, ...rest); } finally { delete historyStack.push; if (historyStack.length !== stack.length) historyStack = stack; }
+    });
+  };
+});

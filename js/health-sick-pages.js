@@ -130,9 +130,8 @@
         (u3 ? photo('health/thermometer', 'A digital thermometer on a folded towel') : photo('health/temp-forehead', 'A parent holding a thermometer to a baby’s forehead', [], '50% 30%')) + scale())
       + media('Can I trust that number?', u3 ? 'health/temp-position' : 'health/thermometer', '', 'Rectal is most accurate.', u3 ? 'Got a high reading another way? Double-check it here.' : m < 6 ? 'Forehead works well, too, and it’s a lot less wriggly.' : 'Forehead or ear works well, too, and both are less wriggly.', [['Take a rectal temperature', H('sick-rectal')]], u3 ? '70% 50%' : '50% 60%')
       + (u3 ? feature('hpeach', 'A little heads up', 'Every fever counts now.', 'Call right away, even if {s} {seem|seems} fine. A serious infection can hide behind it.', 'thermo') : '')
-      + sec(u3 ? 'While you wait for a call back' : 'Do I need to bring it down?', u3 ? 'A fever uses up fluids, so keep the milk coming.' : 'Not if {s’s} comfy and feeding. A fever helps {o} fight the bug.',
-        wide('health/fever-comfort', 'A mom feeding her baby, who’s dressed in one light layer', [['Extra milk', 45, 49, 'l'], ['One light layer', 63, 68, 'b']], '50% 30%')
-        + after(u3 ? 'No medicine until {p} pediatrician says so. It could hide the fever.' : m < 6 ? 'Miserable? Acetaminophen can help. Ask {p} pediatrician for the dose.' : 'Miserable? Acetaminophen or ibuprofen can help. Ask for the dose.'), u3 ? [] : [['Giving {o} medicine', H('medicine')]])
+      + sec(u3 ? 'While you wait for a call back' : 'Do I need to bring it down?', u3 ? 'Keep the milk coming. Skip medicine until {p} pediatrician okays it. It could hide the fever.' : m < 6 ? 'Not if {s’s} comfy and feeding. Miserable? Acetaminophen can help. Ask for the dose.' : 'Not if {s’s} comfy and feeding. Miserable? Acetaminophen or ibuprofen can help. Ask for the dose.',
+        wide('health/fever-comfort', 'A mom feeding her baby, who’s dressed in one light layer', [['Extra milk', 45, 49, 'l'], ['One light layer', 63, 68, 'b']], '50% 30%'), u3 ? [] : [['Giving {o} medicine', H('medicine')]])
       + calls({ ped: `${t} (${C[t]}) or higher${u3 ? ', right away, day or night' : m < 6 ? ', day or night' : ''}.`, plus: [['eye', u3 ? 'Even without a fever, call if' : 'With any fever, call if', `${u3 ? '' : 'It lasts over 24 hours, '}{s} {seem|seems} very sick or sleepy, or you notice a rash, vomiting, diarrhea, ${u3 ? 'a temperature under 97.5°F (36.4°C), ' : ''}or under 6 wet diapers a day.`.replace(/^\{s\}/, '{S}')]] })
       + foot(early));
   };
@@ -144,7 +143,7 @@
     const u3 = mo() < 3;
     return page('rectal',
       hero('Rectal temperature', 'Nobody loves this one.', 'It’s quick, though, and it’s the reading you can trust most.', shots([['health/thermometer', 'Wash it', 'Add petroleum jelly', 'A digital thermometer'], ['health/temp-position', 'Knees up', 'On {p} back', 'A baby on their back, knees bent up', '72% 50%'], ['health/temp-read', 'Hold still', 'Until it beeps', 'A digital thermometer showing 99.1', '30% 50%']]))
-      + sec('So, how far does it go?', mo() < 6 ? 'Only ½ inch before 6 months. If it doesn’t slide in easily, stop.' : 'Just the tip, ½ to 1 inch. If it doesn’t slide in easily, stop.', tip(mo() < 6) + after('Rest your hand on {p} bottom, so it moves when {s} {do|does}.'))
+      + sec('So, how far does it go?', mo() < 6 ? 'Only ½ inch before 6 months. If it doesn’t slide in easily, stop. Rest your hand on {p} bottom.' : 'Just the tip, ½ to 1 inch. If it doesn’t slide in easily, stop. Rest your hand on {p} bottom.', tip(mo() < 6))
       + media('Too wriggly?', 'health/temp-lap', 'A baby lying belly down across a parent’s lap', 'Try {o} across your lap.', 'Belly down, with your other hand resting on {p} back.', [], '75% 50%')
       + sec('And that number?', `At {p} age, call {p} pediatrician at ${feverTemp(mo())} (${C[feverTemp(mo())]}) or higher${mo() < 6 ? ', day or night' : ''}.`, scale() + after(u3 ? 'Seems sick with a lower number? Call anyway.' : 'Seems very sick? Call at any number.'), [['More about fevers', H('sick-fever')]])
       + gtk('Fresh from the bath?', u3 ? 'Extra warmth can raise the reading, so wait 20–30 minutes first. Already high? Call anyway.' : 'Extra warmth can raise the reading, so wait 20–30 minutes before you take it.', 'tub')
@@ -160,7 +159,8 @@
         + video('nRV4yLRbVWQ', 'health/watch-breathing', 'What trouble breathing looks like', 'National Heart, Lung, and Blood Institute'))
       + sec('Let’s clear that little nose.', 'Do it right before a feed or sleep, up to 3 times a day.', shots([['health/nose-1', 'Saline', '2 drops a side', 'A parent putting a saline drop in a baby’s nose'], ['health/nose-2', 'Suction', 'Squeeze, then let go', 'A parent using a nose bulb on the same baby'], nurse ? ['feeding/hold-cradle', 'Feed', 'While it’s clear', 'A baby nursing'] : ['health/nose-3', 'Feed', 'While it’s clear', 'The same baby drinking from a bottle']]))
       + media('What if {s’s} struggling to drink?', 'health/quiet-feed', 'A dad feeding his baby by lamplight', 'Let {o} come up for air.', '{S} can’t breathe through a blocked nose while {s} {drink|drinks}. Try smaller feeds, more often.', [['Is {s} drinking enough?', H('ph-drink')]], '60% 40%')
-      + sec('How can I help {o} sleep?', '{P} bed stays flat and empty, even now. Propping {o} up isn’t safe.', trio([['drop', 'Clear nose', 'Before bed'], ['mist', 'Cool mist', 'Out of reach'], ['crib', 'Flat crib', 'On {p} back']]) + after('Skip cold medicine, and honey before age 1. Neither is safe for babies.'))
+      + sec('How can I help {o} sleep?', '{P} bed stays flat and empty, even now. Propping {o} up isn’t safe.', trio([['drop', 'Clear nose', 'Before bed'], ['mist', 'Cool mist', 'Out of reach'], ['crib', 'Flat crib', 'On {p} back']]))
+      + headsup('Skip the cold medicine.', 'And honey, until age 1. Neither is safe for babies.', 'med')
       + corner('How long will this last?', 'Most colds ease within 7 to 10 days. Yellow or green snot along the way is common.', 'cal')
       + calls({ ped: m < 3 ? 'At the first sign of a cold, since {s’s} under 3 months. Right away for a fever of 100.4°F or higher.' : `A fever of ${feverTemp(m)} or higher, ear pain, a cold or cough past 10 days, or a cough that’s barky, whooping or wheezy.`, er: 'Skin pulling in around {p} ribs or neck, or nostrils flaring.', now: 'Too breathless to cry or drink, turning blue, limp, can’t be woken, or having a seizure.' }));
   };
@@ -186,7 +186,7 @@
   const vomiting = () => {
     const m = mo(), u3 = m < 3, k = milk();
     return hero('Vomiting', 'Is it vomiting, or just spit-up?', 'Watch how it comes out, and how {s} {feel|feels} about it.', shots([['feeding/spit-up', 'Spit-up', 'It flows out easily, often with a burp. {S’s} fine.', 'A smiling baby with a little milk on a burp cloth'], ['health/vomit', 'Vomiting', 'It comes up with force, and usually upsets {o}.', 'A dad wiping the chin of an upset baby']]))
-      + sec('What should I give {o} now?', 'Smaller feeds are easier to keep down.', little(k === 'formula' ? 'formula' : 'breast') + after((k === 'formula' ? 'Give less in each bottle, but more often. Mix it the usual way.' : k === 'pumped' ? 'Give less in each bottle, but more often.' : 'Nurse for less time or give less in each bottle, but more often.') + ' Skip water and juice for now.'))
+      + sec('What should I give {o} now?', (k === 'formula' ? 'Give less in each bottle, but more often. Mix it the usual way.' : k === 'pumped' ? 'Give less in each bottle, but more often.' : 'Nurse for less time or give less in each bottle, but more often.') + ' Skip water and juice for now.', little(k === 'formula' ? 'formula' : 'breast'))
       + corner('Still coming back up?', 'Call and ask what to give {o} next. {S} may need an electrolyte drink for a few hours.', 'bottle')
       + drying(u3)
       + corner('When will {s} feel better?', 'Vomiting often stops in about a day. Diarrhea sometimes follows.', 'cal')
@@ -207,10 +207,10 @@
   const drink = () => {
     const m = mo(), u3 = m < 3, first = days() < 6;
     return page('drink',
-      hero('Feeding and hydration', 'Not interested in milk today?', 'Sick babies often drink less. {P} diapers can tell you if {s’s} still getting enough.',
-        photo('feeding/wet-diaper', 'A wet diaper beside a dry one', [['Heavy and wet', 31, 42, 'b'], ['Dry', 72, 42, 'b']], '50% 45%'), first ? 'It’s only {p} first week, so call about any skipped feeds.' : 'Six or more wet ones a day is a good sign.')
+      hero('Feeding and hydration', 'Not interested in milk today?', first ? 'Sick babies often drink less. It’s only {p} first week, so call about any skipped feeds.' : 'Sick babies often drink less. Six or more wet diapers a day is a good sign.',
+        photo('feeding/wet-diaper', 'A wet diaper beside a dry one', [['Heavy and wet', 31, 42, 'b'], ['Dry', 72, 42, 'b']], '50% 45%'))
       + media('Is that diaper even wet?', 'health/diaper-test', 'Water being poured from a spoon into a clean diaper', 'It can be hard to tell.', 'Pour 3 tablespoons of water into a clean one. That’s how a wet one feels.')
-      + sec('How do I get a little more in?', 'Offer little and often. A few sips still count.', shots([['health/nose-2', 'Clear {p} nose', 'Easier to drink', 'A parent clearing a baby’s nose with a nose bulb', '', H('cold')], ['health/quiet-feed', 'Go somewhere dim', 'Sleepy is fine', 'A dad feeding his baby by lamplight']]) + after(m < 6 ? 'Skip water until 6 months, and never thin {p} formula.' : 'Small sips of water are fine now, but milk still comes first.'))
+      + sec('How do I get a little more in?', m < 6 ? 'Offer little and often. Skip water until 6 months, and never thin {p} formula.' : 'Offer little and often. Small sips of water are fine now, but milk still comes first.', shots([['health/nose-2', 'Clear {p} nose', 'Easier to drink', 'A parent clearing a baby’s nose with a nose bulb', '', H('cold')], ['health/quiet-feed', 'Go somewhere dim', 'Sleepy is fine', 'A dad feeding his baby by lamplight']]))
       + sec('{Are|Is} {s} getting dehydrated?', 'Call {p} pediatrician right away if you notice any of these.', trio([['lips2', 'Mouth', 'Dry or sticky'], ['head2', 'Soft spot', 'Sunken in'], u3 ? ['sad', 'Energy', 'Less alert'] : ['sad', 'Tears', 'Few or none']]))
       + calls({ ped: 'Under 6 wet diapers a day, or refusing several feeds in a row.', er: 'Sunken eyes, cool or blotchy hands and feet, or only 1 or 2 wet diapers in a day.', now: 'You can’t wake {o}.' }));
   };
@@ -233,10 +233,9 @@
   const fussy = () => {
     const m = mo(), u3 = m < 3;
     return page('fussy',
-      hero('Crying, energy and behavior', 'Something feels off.', 'You know {o} best, so trust that. How {s} {act|acts} when {s’s} awake can tell you a lot.',
-        shots([['health/tired-alert', 'Tired, but still {r}', 'Wakes up and drinks', 'A tired baby looking up at a parent'], ['health/too-sleepy', 'Too sleepy', 'Hard to wake or feed', 'A baby who stays asleep while a parent tries to wake them']]),
-        'Wake {o} for feeds. Too sleepy to drink? Get care now.')
-      + sec('Won’t stop crying?', 'Run through the easy ones first.', trio([['bottle', 'Hungry?', 'Try a feed'], ['diaper', 'Wet?', 'Fresh diaper'], ['thermo', 'Warm?', 'Take a temp']]) + after('Shots in the last day or two? That can do it, too.'))
+      hero('Crying, energy and behavior', 'Something feels off.', 'You know {o} best, so trust that. Wake {o} for a feed, and see how {s} {act|acts}.',
+        shots([['health/tired-alert', 'Tired, but still {r}', 'Wakes up and drinks', 'A tired baby looking up at a parent'], ['health/too-sleepy', 'Too sleepy', 'Hard to wake or feed? Get care now', 'A baby who stays asleep while a parent tries to wake them']]))
+      + sec('Won’t stop crying?', 'Run through the easy ones first. Recent shots can do it, too.', trio([['bottle', 'Hungry?', 'Try a feed'], ['diaper', 'Wet?', 'Fresh diaper'], ['thermo', 'Warm?', 'Take a temp']]))
       + media('Now, look at {p} toes.', 'health/check-toes', 'A parent looking between a baby’s toes', 'It could be a hair.', 'They wrap around toes, fingers and genitals. Swollen? Call now.')
       + gtk('Nothing’s working?', 'Lay {o} on {p} back in the crib and take a few minutes. Never shake a baby.', 'crib', m < 5 ? [['Ways to calm the crying', `openPage('chg:Sleep:d:crying')`]] : [])
       + calls({ ped: 'Right away for crying you can’t calm, or a cry that sounds weak or unusually high-pitched.', links: [['What they’ll probably ask you', H('ph-ask')]] }));
@@ -273,8 +272,8 @@
   const kit = () => {
     const m = mo();
     return page('kit',
-      hero('Sick day kit', 'Your 2 am self will thank you.', 'It’s much easier to find a thermometer now than with {o} crying on your hip.',
-        photo('health/kit', 'A basket with a thermometer, saline drops, a nose bulb and a medicine syringe', [['Thermometer', 22, 38, 't'], ['Saline and bulb', 45, 72, 'b'], ['Medicine syringe', 73, 56, 't']]), 'Get a thermometer that works rectally, and petroleum jelly to go with it.')
+      hero('Sick day kit', 'Your 2 am self will thank you.', 'Easier to find now than mid-cry. Get a rectal thermometer, plus petroleum jelly to go with it.',
+        photo('health/kit', 'A basket with a thermometer, saline drops, a nose bulb and a medicine syringe', [['Thermometer', 22, 38, 't'], ['Saline and bulb', 45, 72, 'b'], ['Medicine syringe', 73, 56, 't']]))
       + media('Why a pen and paper, too?', 'health/med-log', 'A parent writing in a notebook', 'You’ll be half asleep.', 'Write down each temperature and dose, with the time.')
       + corner('Should I buy medicine now?', m < 3 ? 'Not without asking. Under 3 months, {p} pediatrician needs to okay any medicine.' : m < 6 ? 'Infant acetaminophen is handy. Ask for {p} dose at the next checkup.' : 'Infant acetaminophen or ibuprofen is handy. Ask for {p} dose at the next checkup.', 'med', [['Giving {o} medicine', H('medicine')]])
       + sec('Save these in your phone.', 'Look them up now, while nobody’s crying.', trio([['phone', 'Pediatrician', 'And after hours'], ['house', 'Children’s ER', 'The closest one'], ['heart', 'Poison Help', '24 hours a day']]), [['Poison Help: 1-800-222-1222', 'tel:18002221222']])
@@ -284,7 +283,7 @@
   /* ---------- A fall or a bump: do I pick {o} up? → is {s} hurt? → can {s} sleep? → what do I watch for? ---------- */
   const fall = () => page('fall',
     hero('A fall or a bump on the head', 'That sound is the worst.', 'Take a breath first. Then here’s what to look for.', photo('health/fall', 'A mom comforting her baby on a bed after a fall', [], '50% 40%'))
-    + sec('Crying? Hold {o} close.', 'Then look {o} over while you cuddle.', trio([['head', '{P} head', 'Lumps or cuts?'], ['arms', '{P} body', 'All moving?'], ['face', '{P} mood', 'Settling down?']]) + after('More than a light bump? Call {p} pediatrician.'))
+    + sec('Crying? Hold {o} close.', 'Look {o} over while you cuddle. More than a light bump? Call {p} pediatrician.', trio([['head', '{P} head', 'Lumps or cuts?'], ['arms', '{P} body', 'All moving?'], ['face', '{P} mood', 'Settling down?']]))
     + corner('Can I let {o} sleep?', 'Yes, if {s’s} acting like {r}. No need to wake {o} to check, unless {p} pediatrician asks you to.', 'moon')
     + calls({ h: 'Keep an eye on {o} for a few days.', lead: 'Some signs show up later. Go to the ER for any of these.', plus: [['sad', '{S’s} not acting right', 'Crying you can’t calm, refusing to feed, very sleepy, or not moving or acting as usual.'], ['pupil', 'Something looks wrong', 'Repeated vomiting, a bulging soft spot, one pupil bigger, or fluid or blood from {p} nose or ears.']], now: 'Knocked out, not moving, can’t be woken, having a seizure, struggling to breathe, or bleeding that won’t stop. Keep {o} still until help comes.', more: [['Not breathing? Start infant CPR', H('cpr')]] }));
 
@@ -294,7 +293,7 @@
     return page('medicine',
       heroArt('Giving medicine', 'First, is it okay at {p} age?', m < 3 ? 'Under 3 months, ask {p} pediatrician first, even for acetaminophen.' : m < 6 ? 'Only acetaminophen for now. Ibuprofen waits until 6 months.' : 'Ask {p} pediatrician whether acetaminophen or ibuprofen fits best.', 'med')
       + sec('Then, get that little dose right.', 'It goes by weight, so it changes as {s} {grow|grows}.', shots([['health/med-dose', 'Ask', '{P} pediatrician', 'A parent reading a medicine box'], ['health/med-measure', 'Measure', 'Never a spoon', 'A parent filling an oral syringe'], ['health/med-log', 'Write it down', 'Time and dose', 'A parent writing in a notebook']]))
-      + sec('Tiny dose, big wriggles.', 'Aim inside {p} cheek. The back of {p} throat can make {o} choke.', photo('health/medicine', 'A mom giving her baby medicine with an oral syringe', [['Small squirts', 41, 42, 'l'], ['Semi-upright', 63, 68, 'r']], '50% 30%') + after('Spat some out? Ask before giving more.'))
+      + sec('Tiny dose, big wriggles.', 'Aim inside {p} cheek, so {s} {do|does}n’t choke. Spat some out? Ask before giving more.', photo('health/medicine', 'A mom giving her baby medicine with an oral syringe', [['Small squirts', 41, 42, 'l'], ['Semi-upright', 63, 68, 'r']], '50% 30%'))
       + sec('Leave these ones on the shelf.', 'They aren’t safe for {o}, even in small amounts.', `<div class="hx">${['Cough and cold medicine', 'Aspirin', 'Adult medicine'].map(t => `<span>${F(t)}</span>`).join('')}</div>`)
       + `<section class="card hcalls"><h2>${F('Too much, or the wrong one?')}</h2>${crow('phone', 'Call Poison Help', 'Right away, even if {s} {seem|seems} fine. It’s free, day or night.')}${link(['Call 1-800-222-1222', 'tel:18002221222'])}${band('Trouble breathing, a swollen face or lips, or {s} won’t wake.')}</section>`);
   };
@@ -302,11 +301,11 @@
   /* ---------- Infant CPR: plain and fast, no jokes ---------- */
   const cpr = () => page('cpr',
     hero('Infant CPR', 'If {s} won’t wake or breathe.', 'Shout for help and start now. You don’t have to do it perfectly.',
-      photo('health/cpr', 'The heel of one hand on the center of a training manikin’s chest, the other hand on its forehead', [['Heel of one hand', 27, 57, 'br'], ['Other hand on forehead', 82, 24, 'l']], '50% 50%'), 'Press in the center of {p} chest, just below the nipple line.')
+      photo('health/cpr', 'The heel of one hand on the center of a training manikin’s chest, the other hand on its forehead', [['Heel of one hand', 27, 57, 'br'], ['Other hand on forehead', 82, 24, 'l']], '50% 50%'))
     + sec('What to do, in order.', '', steps([['health/cpr-1', 'Tap {p} foot and shout {p} name.', 'No response, and not breathing or only gasping? Start CPR.'],
       ['health/cpr-2', 'Get 911 on the way.', 'Have someone call, or use speakerphone. Alone with no phone? Do 2 minutes of CPR first, then go call.'],
       ['health/cpr-3', 'Lay {o} on {p} back.', 'Use something firm, like the floor or a table.'],
-      ['health/cpr-4', 'Push hard and fast, 30 times.', 'About 1½ inches deep, about 2 pushes a second. Let {p} chest come back up each time.'],
+      ['health/cpr-4', 'Push hard and fast, 30 times.', 'In the center of {p} chest, just below the nipple line. About 1½ inches deep, about 2 pushes a second. Let {p} chest come back up each time.'],
       ['health/cpr-5', 'Give 2 small breaths.', 'Tilt {p} head back a little. Cover {p} mouth and nose with your mouth, and puff until {p} chest rises.'],
       ['health/cpr-6', 'Keep going.', '30 pushes, then 2 breaths, until help takes over or {s} {start|starts} breathing.']]))
     + corner('Was {s} choking?', 'If {s’s} awake but can’t cough, cry or breathe, the steps are different.', 'bottle2', [['Infant choking first aid', "openPage('chg:Feeding:safe')"]])

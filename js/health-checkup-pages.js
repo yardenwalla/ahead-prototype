@@ -60,7 +60,7 @@
     return `<div class="hviz"><svg class="hckart" viewBox="0 0 302 170" role="img" aria-label="Two babies on a growth chart. One follows a high line and one follows a low line. Both are growing well">
       ${c(118, 22)}${c(136, 58)}${c(154, 96)}${c(122, 34, INK)}${c(150, 88, '#c9784f')}${dots(122, 34, INK)}${dots(150, 88, '#c9784f')}
       <g ${T} font-size="14" font-weight="700"><text x="96" y="30" fill="${INK}">Big baby</text><text x="196" y="126" fill="#9a5331">Small baby</text></g>
-      <text x="20" y="168" ${T} font-size="13" fill="#55605a">Birth</text><text x="284" y="168" text-anchor="end" ${T} font-size="13" fill="#55605a">12 months</text></svg><p class="hckcap">${F('Both are growing just the way they should.')}</p></div>`;
+      <text x="20" y="168" ${T} font-size="13" fill="#55605a">Birth</text><text x="284" y="168" text-anchor="end" ${T} font-size="13" fill="#55605a">12 months</text></svg></div>`;
   };
   const hundred = () => `<div class="hck100" role="img" aria-label="100 dots. 40 are filled in, and the next one is your baby">${Array.from({ length: 100 }, (_, i) => `<i class="${i < 40 ? 'on' : i === 40 ? 'me' : ''}"></i>`).join('')}</div><div class="hckey"><span><i class="on"></i>Smaller</span><span><i class="me"></i>${F('Maya')}</span><span><i></i>Bigger</span></div>`;
   const growth = () => page('growth',
@@ -74,7 +74,7 @@
 
   /* ---------- 12 months · First blood tests: will it hurt? → what are they looking for? → does she need the lead one? → what if it's off? ---------- */
   const blood = () => page('blood',
-    hero('{P} first blood tests', 'One tiny poke, a few drops.', 'It’s usually a quick prick on {p} finger. {S} can stay right there on your lap.', photo('health/finger-prick', 'A baby on her dad’s lap looks at her finger while a nurse holds her hand', [], '50% 30%'), 'It’s a longer visit, so pack a snack for after.')
+    hero('{P} first blood tests', 'One tiny poke, a few drops.', 'It’s usually a quick finger prick, right on your lap. Bring a snack for after.', photo('health/finger-prick', 'A baby on her dad’s lap looks at her finger while a nurse holds her hand', [], '50% 30%'))
     + sec('What are they looking for?', 'Two things you can’t always see at home.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Low iron</b><small>${F('{P} growing brain needs it.')}</small></div><div><span class="qicon c1">${A.house}</span><b>Lead</b><small>${F('Even a little can affect learning.')}</small></div></div>`)
     + sec('Will {s} need the lead test?', 'Some states test every baby. If yours doesn’t, mention any of these.', trio([['paint', 'Old paint', 'Homes before 1978'], ['tap', 'Old pipes', 'Lead in the water'], ['soil', 'Bare soil', 'By a busy road']]))
     + corner('What if a result is high?', 'They may just need to recheck it. Lead on {p} skin can throw off a finger prick.', 'phone')
@@ -116,7 +116,8 @@
       + foot(sure));
     if (age === 12) return page('vaccines',
       heroArt(e, 'There are three new ones.', 'The other two are boosters. Some offices save a few for 15 months.', 'syringe')
-      + sec('So, what’s new?', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]) + after('Why not sooner? Protection left from pregnancy can stop them from working.'))
+      + sec('So, what’s new?', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]))
+      + corner('Why not sooner?', 'Protection left from pregnancy can stop them from working.', 'clock')
       + sec('And the boosters?', 'One more dose helps the protection last.', `<div class="hck2"><div><span class="qicon c0">${A.head}</span><b>Hib</b><small>One kind of meningitis</small></div><div><span class="qicon c2">${A.ear}</span><b>Pneumococcal</b><small>Pneumonia and ear infections</small></div></div>`, [['After {p} shots: when to call', D(12, 'after')]])
       + sec('And during the shots?', comfort(age), held())
       + winter(age) + sniffle() + foot(sure));

@@ -87,7 +87,7 @@
       stats: [[AWAKE, '45–60 min', 'Feeds included'], [ASLEEP, '16–17 hrs', 'In short stretches']],
       cards: [
         { h: 'And just like that, {s’s} tired again.', p: '{S} may only be awake for a feed and a change.',
-          after: 'Early on, wake {o} for feeds as advised.',
+          
           links: [['Spot {p} sleepy signs', 'Sleep:d:steps0'], ['When can I stop waking {o}?', 'Feeding:mock:v3:wake']] },
         { h: 'Goodness, {s’s} a noisy sleeper.', p: 'You’ve finally put {o} down. Is {s} actually waking up?',
           qrows: [['sound', 'Grunting and wriggling?', '{S} might still be asleep.', 'Sleep:d:wakes'], ['face', 'Arms suddenly flying up?', 'That may be {p} startle reflex.', 'Sleep:d:swaddle'], ['bottle', 'Hungry again?', 'Look for {p} hunger cues.', 'Feeding:mock:v3:feeddeck']],
@@ -102,16 +102,15 @@
     },
     { // Longer nights
       eyebrow: 'Longer nights · usually 1–3 months', title: 'Wait… was that four hours?!',
-      lead: 'Those little stretches are finally getting longer.', viz: 'ln',
+      lead: 'Those little stretches are getting longer. Four hours in a row can feel like a luxury.', viz: 'ln',
       stats: [[AWAKE, '1–1½ hrs', 'Between sleeps'], [ASLEEP, '14–17 hrs', 'Naps included']],
-      cap: 'A “full night” may mean just 5–6 hours. That longer stretch can still feel huge.',
+      
       cards: [
         { h: 'Day and night. It’s starting to click.', p: 'The same feed can feel quite different at different times.',
           pair: [['sun', 'During the day', 'Light, chats and play.'], ['moon', 'At night', 'Dim, quiet and boring.']],
           links: [['Helping {o} learn day from night', 'Sleep:d:daynight:young'], ['When will {s} sleep through the night?', 'Sleep:d:stretch:young']] },
-        { h: 'And now, a little bedtime routine.', p: 'A few familiar steps can tell {o} night is coming.',
+        { h: 'And now, a little bedtime routine.', p: 'The same few steps can tell {o} night is coming, even if the time changes.',
           steps: [['pajamas', 'Pajamas', 'Lights low'], ['bottle', 'A calm feed', 'Nice and quiet'], ['music', 'Song & bed', 'Settle {o}']],
-          after: 'Same little steps, even if the time changes.',
           links: [['Building {p} bedtime routine', 'Sleep:d:routine:young']] },
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
@@ -128,10 +127,9 @@
       link: ['What’s changing and how to help', 'Sleep:d:regress'],
       cards: [
         { h: 'So what do you do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
-          bubbles: [['clock', 'Give {o} a moment?', 'Sleep:d:pause'], ['bottle', 'Feed {o}?', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Sleep:d:props']] },
-        { h: 'Could {s} learn to fall back asleep?', p: 'Bedtime is a good place to start practicing.',
+          qrows: [['clock', 'Give {o} a moment?', '{S} might settle without you.', 'Sleep:d:pause'], ['bottle', 'Feed {o}?', 'If {s’s} hungry, yes.', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Start small, and keep it dark.', 'Sleep:d:props']] },
+        { h: 'Could {s} learn to fall back asleep?', p: 'Practice at bedtime. Still needs you? That’s okay. Try another night.',
           tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
-          after: 'Still needs you? That’s okay. Try another night.',
           links: [['Ways to practice falling asleep', 'Sleep:d:settle4'], ['Thinking about sleep training?', 'Sleep:settle']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'What if {s} {roll|rolls} asleep?',
           p: 'Lay {o} on {p} back. Rolling both ways? No need to flip {o} back.',
@@ -140,17 +138,16 @@
     },
     { // Three naps
       eyebrow: 'Three naps · usually 4–9 months', title: 'A routine? Finally. Sort of.',
-      lead: '{S’s} staying awake longer. Three naps may be all {s} {need|needs}.', viz: 'tn',
+      lead: '{S’s} staying awake longer. Two longer naps and a little catnap may be all {s} {need|needs} now.', viz: 'tn',
       stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
-      cap: 'Two main naps and a little top-up. A familiar rhythm, even if the times change.',
+      
       link: ['Can we put naps on the calendar yet?', 'Sleep:d:predictable'],
       cards: [
         { h: 'That last little nap has a big job.', p: 'Just enough to get {o} to bedtime.',
           pick: 'bed',
           links: [['What a three-nap day can look like', 'Sleep:d:day:2'], ['And if {s} {skip|skips} it?', 'Sleep:d:naphelp:skip']] },
         { h: 'But naps can go off plan.', corner: 'clock', p: 'One short or missed nap can throw off the rest of the day.',
-          bubbles: [['clock', 'Up already?', 'Sleep:d:shortnap'], ['moon', 'Still asleep?', 'Sleep:d:napwake'], ['heart', 'Won’t nap at all?', 'Sleep:d:naphelp:fight']],
-          after: 'Up early and calm? Give {o} a moment. {S} may not be done yet.',
+          qrows: [['clock', 'Up already?', 'If {s’s} calm, give {o} a few minutes.', 'Sleep:d:shortnap'], ['moon', 'Still asleep?', 'When to wake {o}, and when not to.', 'Sleep:d:napwake'], ['heart', 'Won’t nap at all?', 'Take a little break, then try again.', 'Sleep:d:naphelp:fight']],
           links: [['What to do when a nap goes off plan', 'Sleep:d:naps']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Ready for {p} own room?',
           p: 'Share a room, not a bed, for at least 6 months.',
@@ -159,20 +156,18 @@
     },
     { // Two naps
       eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can plan around.',
-      lead: 'As that last little nap fades, there’s more time between the other two.', viz: 'tw',
+      lead: 'As that last little nap fades, the middle of the day opens up. Lunch with a friend? Why not.', viz: 'tw',
       stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
-      cap: 'Lunch with a friend? Why not.',
+      
       cards: [
-        { h: 'Is that last nap on its way out?', p: 'Look for a pattern, not one difficult day.',
+        { h: 'Is that last nap on its way out?', p: 'Look for a pattern. Two naps today and three tomorrow is okay.',
           round: [['cloud', 'Often skipping', 'the catnap'], ['sun', 'Happy awake', 'for longer'], ['moon', 'Bedtime', 'creeping later']],
-          after: 'Two naps today, three tomorrow? That’s okay.',
           links: [['Making the switch to two naps', 'Sleep:d:catnap']] },
         { h: 'So when can you make plans?', p: 'A regular wake-up time gives the day its rhythm.',
           pick: 'wake',
           links: [['How to set {p} regular nap times', 'Sleep:d:regular']] },
         { h: 'So much for the schedule.', corner: 'clock', p: 'Some days won’t go quite to plan.',
-          bubbles: [['sun', 'Awake way too early?', 'Sleep:d:hiccup:early'], ['clock', 'A very short nap?', 'Sleep:d:shortnap'], ['moon', 'Missed the second nap?', 'Sleep:d:naphelp:skip']],
-          after: 'Missed one? Try again, or make bedtime earlier.',
+          qrows: [['sun', 'Awake way too early?', 'Before 6, treat it like nighttime.', 'Sleep:d:hiccup:early'], ['clock', 'A very short nap?', 'The next one may come sooner.', 'Sleep:d:shortnap'], ['moon', 'Missed the second nap?', 'Try again, or make bedtime earlier.', 'Sleep:d:naphelp:skip']],
           links: [['When naps go off plan', 'Sleep:d:naps']] },
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Sometimes it’s not the schedule at all.',
           p: 'The crib is now a gym. Or {s} just {do|does}n’t want you to go.',
