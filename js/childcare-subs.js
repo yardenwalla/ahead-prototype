@@ -176,7 +176,7 @@
   window.ccsCopy = async b => { const t = b.parentElement.querySelector('.say p').innerText, s = b.querySelector('span'); try { await navigator.clipboard.writeText(t); s.textContent = 'Copied'; } catch (e) { s.textContent = 'Press and hold the message to copy it'; } };
   // Yarden's copy (Dec 19), word for word.
   const family = () => hero('FAMILY CARE', 'The love’s there. Now, the details.', 'A few conversations now can help everyone feel comfortable later.', 'heart')
-    + plain('Start with the everyday.', 'Agree on days, hours, meals and naps. And make sure they’re comfortable with the arrangement, too.', 'cal')
+    + plain('Start with the easy, everyday stuff.', 'Agree on days, hours, meals and naps. And make sure they’re comfortable with the arrangement, too.', 'cal')
     + plain('Some things are worth showing, not just explaining.', 'Spend a morning together so they can see how {s} {eat|eats}, {settle|settles} and {let|lets} you know {s’s} tired.', 'sun')
     + card('What if they do it differently?', 'Some little routines can be their own. But when it comes to safety, it’s important to be on the same page.', qaList([['crib', 'They want to add a blanket.', '“Let’s use {p} sleep sack instead. I need {p} crib to stay empty.”'], ['bottle', 'They want {b} to finish {p} bottle.', '“When {s} {turn|turns} away, let’s give {o} a break and follow {p} cues.”']]))
     + gtk('phone', 'Keep checking in.', 'A quick chat after a nap may be all you need. Agree on money and breaks before day one, so neither of you has to guess.')
@@ -213,7 +213,7 @@
       + plain('Share {p} little ways, too.', 'Share when {s} usually {eat|eats}, how you spot a sleepy baby and what helps {o} settle.', 'card', link('Make {p} care card', d('card')), ' cream')
       + plain('And if day one wobbles…', '{S} might refuse a bottle or cry at drop-off. Ask for an update once {s’ve} had time to settle.', 'heart')
       + up('car', 'Who else could pick {o} up?', 'Confirm who can collect {o} and who can step in if care falls through.', link('Make a backup plan', d('backup')))
-      + next('Next · once care starts', 'How’s {s} doing there?', 'What to look for when you’re not there.', go('s:2'));
+      + next('Next · once care starts', 'How’s {s} doing when you’re not there?', 'What to look for when you’re not there.', go('s:2'));
   }
   // Milk for the day, for how this family feeds. Breast milk goes in small bottles (less to waste); formula can be mixed there.
   const milkCard = () => { const feed = prof().feed || 'Breast milk', formula = feed === 'Formula', both = feed === 'Both', nurse = nurses();
@@ -257,8 +257,8 @@
   }
   window.ccsBackupSaved = () => { if (typeof hubToast === 'function') hubToast('Backup contacts saved', 'They’re on the care card, too.'); };
   const start = () => { const m = age();
-    return hero('SETTLING IN', 'How does settling in go?', 'Look at how {p} days are going, not just drop-off.', 'sun')
-      + plain('Look at the whole day.', 'Ask how much {s} drank, how long {s} napped and how long {s} took to settle.', 'eye')
+    return hero('SETTLING IN', 'How can you tell {s’s} settled?', 'Look at how {p} days are going, not just drop-off.', 'sun')
+      + plain('Ask about the whole day.', 'How much {s} drank, how long {s} napped and how long {s} took to settle.', 'eye')
       + card('Little by little, look for these.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'It was just one rough day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
       + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['sun', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]) + more('If you’re still worried, talk about what could change.'))

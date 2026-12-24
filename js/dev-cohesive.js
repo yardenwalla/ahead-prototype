@@ -101,7 +101,7 @@
         { h: 'One little toy, two big moves.', p: 'Give {o} a reason to reach.',
           tiles: [[D + 'play-roll-interest.jpg', 'At {p} side', '{S’ll} turn to reach it'], [D + 'reaching-6.jpg', 'Out in front', '{S’ll} push up to see it']],
           links: [['How rolling develops', 'chg:Development:d:rolling']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That roll may surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'That first roll can really surprise you.', p: 'Stop swaddling at the first signs of trying to roll. Keep a hand on {o} during changes.' },
         { h: 'And all those little pushes?', p: 'They’re helping {o} get ready to sit.',
           media: [D + 'm6-leans-on-hands.jpg', '{P} first little seat.', '{S} may lean on {p} hands for balance, like a little tripod.'],
           links: [['How sitting develops', 'chg:Development:d:sitting:6']] }],
@@ -125,10 +125,10 @@
         ['heart', 'Looking when you call {p} name', 'Try calling from nearby.', 'Talking', /name/i, 'name'],
         ['chat', 'Bababa, mamama', 'Babble back, like those first little chats.', 'Talking', /(babb|sounds)/i, 'sounds:9']]],
       signs: ['What if {s} could ask for milk?', 'Say the word as you sign it. Start with these three.', [['milk', 'Milk'], ['more', 'More'], ['done', 'All done']], 'Get started with baby signs'],
-      next: ['9–11 months', 'Look who’s moving up.', 'The sofa might become {p} favorite playground.']
+      next: ['9–11 months', 'Look who’s getting up in the world now.', 'The sofa might become {p} favorite playground.']
     },
     12: {
-      eyebrow: '9–11 months', title: 'Look who’s moving up.',
+      eyebrow: '9–11 months', title: 'Look who’s getting up in the world now.',
       lead: '{S’s} discovering a whole new level of the room. And the sofa is {p} new playground.',
       photo: [D + 'walk-pull.jpg', '50% 0%', 'A baby pulling up at a sofa'],
       cards: [

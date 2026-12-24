@@ -184,12 +184,12 @@
       + K().card({ h: 'Say it right back.', p: 'It’s silly, and it’s how {s} {learn|learns} that people take turns talking.', chat: [['smile', '“Pffbbt!”', '{P} turn'], ['chat', '“Pffbbt!”', 'Your turn'], ['clock', 'Now wait.', '{P} turn again']] })
       + sec('Got any other noises?', 'Pop your lips, click your tongue. See which one {s} {try|tries}.', tiles([['play-sound-answer', 'Up close', 'So {s} can see your lips', 'A mom making a sound to her baby'], ['play-mirror-faces', 'In a mirror', 'Watch both mouths go', 'A mom and baby at a mirror']]))
       + firstsBy(6, 'What are you hearing?', [['chat', 'Blows raspberries', 'Tongue out, lots of bubbles.', 'Blows raspberries'], ['note', 'Squeals', 'High, happy and loud.', 'Squeals'], ['face', 'Takes turns', 'Back and forth, like a chat.', 'Takes turns making sounds with you']])),
-    9: () => page('sounds', hero('From babble to words', '“Mamama!” Is that me?', 'Probably not yet. {S} {say|says} it for fun first, and the meaning catches up.',
+    9: () => page('sounds', hero('From babble to words', '“Mamama!” Wait, did {s} mean me?', 'Probably not yet. {S} {say|says} it for fun first, and the meaning catches up.',
         tiles([['tile-9-talking', '“Bababa”', 'By 9 months', 'A baby babbling at a parent'], ['tile-12-talking', '“Mama”', 'By 12 months', 'A baby waving']]))
       + say('Answer like it’s a real word.', 'Say it back, then add one. “Bababa? Ball! You see the ball.”')
       + media('Your sing-song voice helps.', '', 'play-open-close', 'Slow, with real words.', 'It helps {o} listen and pick out the sounds.')
       + one(9, 'So chatty.', 'babble', ['chat', 'Babbles', 'Like “bababa.”', 'Makes repeated babbles'], 'No babbling by 9 months? Ask {p} pediatrician. No need to wait for a checkup.')),
-    12: () => page('sounds', hero('First words', 'Now, “mama” means you.', 'So does “dada,” or whatever {s} {call|calls} you. If {s} {mean|means} it, it counts.', big('play-song-pause', 'A dad and baby talking on the floor', '50% 35%'))
+    12: () => page('sounds', hero('First words', 'This time, “mama” really means you.', 'So does “dada,” or whatever {s} {call|calls} you. If {s} {mean|means} it, it counts.', big('play-song-pause', 'A dad and baby talking on the floor', '50% 35%'))
       + sec('Name what {s’s} looking at.', 'Follow {p} eyes or {p} pointing finger. It sticks better when it’s {p} idea.', tiles([['play-leaf-watch', 'Out and about', '“A leaf! A green leaf.”', 'A mom and baby looking up at leaves'], ['play-action-book', 'In a book', 'Whatever {s} {pat|pats}', 'A dad and baby with a picture book']]))
       + say('{S’ll} learn it from you, not a screen.', 'Words come from people talking with {o}. Video calls with family are the exception.')
       + good('chat', 'Only a word or two?', 'That’s plenty at this age. Close enough counts, too, like “ba” for ball.')

@@ -149,3 +149,7 @@
 
 /* 15. Text fills the line, then wraps (Yarden, Nov 25 and Dec 23). No pretty, no balance. */
 #main#main :is(h1,h2,h3,p,small,b,strong,span,li,figcaption){text-wrap-style:auto!important}
+
+/* 16. A labeled header photo gets its own short intro, so the title and lead can stay about the why (Yarden, Dec 23). */
+#main#main .hero .hpic{margin:14px 0 8px!important;font:700 16px/22px Figtree,sans-serif!important;color:#1f1f1f!important}
+#main#main .hero .hpic+.hvis{margin-top:0!important}

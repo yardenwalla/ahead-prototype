@@ -109,7 +109,7 @@
   /* ---------- 4 · Safe sleep ---------- */
   const hs = (k, pos) => `<button class="lab hs${k === 'back' ? ' active' : ''}" style="${pos}" onclick="slsSet('spot','${k}')" data-k="${k}">${F(SPOTS[k][0])}</button>`;
   const safe = () => page('safe',
-    hero('Safe sleep', '{S} won’t need much.', 'That little bed is safest when it’s simple.',
+    hero('Safe sleep', '{S} really {don’t|doesn’t} need much in there.', 'That little bed is safest when it’s simple.',
       `<div class="viz" data-sw="spot"><p class="vh">${F('Tap each spot to see why.')}</p><div class="photo bedph"><img src="${SP}back.jpg" alt="">${hs('back', 'right:10px;top:34%')}${hs('empty', 'left:10px;top:8%')}${hs('flat', 'right:10px;bottom:10%')}</div><p class="why" data-out="spot">${spotWhy('back')}</p></div>`,
       '')
     + sec('What about a little blanket?', 'Leave it out for now. Anything soft or loose could block {p} breathing.',
@@ -543,7 +543,7 @@
   const mfoot = t => `<p class="foot">${F(t)}</p>`;
   const method = k => ({
     0: () => page('m0',
-      hero('Timed check-ins', 'A quick hello, then out.', 'You still go in when {s} {cry|cries}. You just wait a little longer each time.',
+      hero('Timed check-ins', 'A quick hello, then back out you go.', 'You still go in when {s} {cry|cries}. You just wait a little longer each time.',
         `<div class="viz waits"><p class="vh">${F('Minutes before you go in · example')}</p><div class="wt"><span></span><b>${F('1st')}</b><b>${F('2nd')}</b><b>${F('Then')}</b>${[['Night 1', 3, 5, 10], ['Night 2', 5, 10, 12], ['Night 3', 10, 12, 15]].map(([n, ...w]) => `<b class="n">${F(n)}</b>${w.map(m => `<i style="background:rgba(61,90,134,${(.1 + m / 28).toFixed(2)});color:${m > 9 ? '#fff' : '#2e3440'}">${m}</i>`).join('')}`).join('')}</div></div>`,
         'The last wait repeats until {s’s} asleep.')
       + sec('What do you do in there?', 'Less than you’d think. You’re there to say “I’m here,” not to get {o} to sleep.', `<div class="photo in"><img src="${SP}down.jpg" alt="" style="object-position:50% 35%"></div>` + icons([
@@ -688,7 +688,7 @@
     hero('Crib mattress', low ? 'Time to lower it all the way?' : 'Time to lower it?', 'Once {s} can sit and pull up, a high mattress makes it easy to climb over the rail.',
       `<div class="viz">${cribs()}</div>`, low ? 'Getting up on {p} knees or pulling up on furniture? It’s time.' : 'Pushing up on {p} hands and knees, or almost sitting? It’s time.')
     + `<section class="card"><h2>${F(low ? 'It only takes a few minutes.' : 'One step down for now.')}</h2><div class="corner">${K().A.crib()}</div><p>${F(low ? 'Go all the way down, to the lowest setting.' : 'Then all the way, before {s} {stand|stands}.')}</p>${low ? wide(S + 'crib-low.jpg', '50% 30%') : ''}${K().link(['Step by step, in Safety', low ? 'Safety:d:step:mattress2' : 'Safety:d:step:mattress'])}${done ? `<p class="slsdone on">✓ ${F(low ? 'The mattress is at its lowest' : 'The mattress is lowered')}</p>` : `<button class="slsdone" onclick="setAnswer('${key}','Yes')">${F(low ? 'Done: it’s at the lowest' : 'Done: it’s lowered')}</button>`}</section>`
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'arms', h: 'A big teddy is a ladder.', p: 'Keep toys out. {S} could climb on one to get over the rail.' })
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'arms', h: 'To {o}, a big teddy looks like a ladder.', p: 'Keep toys out. {S} could climb on one to get over the rail.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Now {s} can reach more.', p: 'Move the crib away from windows, blinds and cords.' })
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`); };
   const challenges = () => { const st = stage();
