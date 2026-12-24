@@ -102,7 +102,7 @@
     },
     { // Longer nights
       eyebrow: 'Longer nights · usually 1–3 months', title: 'Wait… was that four hours?!',
-      lead: 'A “full night” may be just 5–6 hours at this age. It still feels huge.', viz: 'ln',
+      lead: 'Those little stretches are getting longer. Four hours in a row can feel like a luxury.', viz: 'ln',
       stats: [[AWAKE, '1–1½ hrs', 'Between sleeps'], [ASLEEP, '14–17 hrs', 'Naps included']],
       
       cards: [
@@ -138,7 +138,7 @@
     },
     { // Three naps
       eyebrow: 'Three naps · usually 4–9 months', title: 'A routine? Finally. Sort of.',
-      lead: '{S’s} staying awake longer, so it’s often two main naps and a little top-up.', viz: 'tn',
+      lead: '{S’s} staying awake longer. Two good naps and a little catnap may be all {s} {need|needs} now.', viz: 'tn',
       stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       
       link: ['Can we put naps on the calendar yet?', 'Sleep:d:predictable'],

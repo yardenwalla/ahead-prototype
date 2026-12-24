@@ -402,7 +402,7 @@
     const r = ROOMS[k], st = ROOM_STORY[k], done = roomDone(k), nx = st.next;
     let b = st.vis ? `<section class="hero hasvis">${SPARK}<div class="eyebrow">${F(r.name)}</div><h1>${F(st.h1)}</h1><p>${F(st.lead)}</p><div class="hvis">${st.vis()}</div></section>` : topHead(r.name, st.h1, st.lead, r.icon);
     b += st.cards();
-    b += helpRow();
+    if (!['stairs', 'bedrooms'].includes(k)) b += helpRow(); // Dec 24 (Yarden): only where swallowing, choking, burns or water are the risk
     b += done ? `<p class="roomdone">${F('✓ ' + { living: 'Living room done', stairs: 'Stairs and doors done', kitchen: 'Kitchen done', bedrooms: 'Bedrooms done', bathroom: 'Bathroom done', outside: 'Outside done' }[k])} <button class="undo" onclick="sfxRoomDone('${k}',false)">${F('Undo')}</button></p>`
       : `<button class="donebtn" onclick="sfxRoomDone('${k}',true)">${F('We’ve done this room')}</button>`;
     b += nextCard(nx[0], nx[1], nx[2], nx[3].startsWith('stage:') ? `openPage('safety-stage:${nx[3].slice(6)}')` : `openPage('chg:Safety:d:room:${nx[3]}')`);
@@ -534,7 +534,7 @@
       cards: () =>
       storyD('One hand stays with {o}.', 'A strap helps, but {s} can still roll off in a second.', D.hand())
       + feature('gtk', D.wipes(), 'GOOD TO KNOW', 'Forgot the wipes?', 'Take {o} with you, or change {o} on a mat on the floor.'), next: 'gear' },
-    gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'Handy while {s’s} awake and you’re nearby. Keep it on the floor, where it can’t tip off.', na: true,
+    gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'Handy when you need both hands. Keep it on the floor, never on a counter, table or bed.', na: true,
       heroVis: () => photoAt(PH('gear-hero'), 'A baby in a bouncer on the living room rug with a parent sitting right beside it', [['Straps fastened', 28, 64, 'r'], ['On the floor', 22, 88, 'r'], ['You’re right there', 92, 46, 'l']]),
       
       cards: () =>
@@ -628,6 +628,8 @@
     let b = st.art ? topHead(st.stage, st.h1, st.lead, st.art) + st.cards() : st.heroVis
       ? `<section class="hero hasvis">${SPARK}<div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p>${F(st.lead)}</p><div class="hvis">${st.heroVis()}</div>${st.heroCap ? `<p class="hcap">${F(st.heroCap)}</p>` : ''}</section>` + st.cards()
       : `<header class="shead"><div class="eyebrow">${F(st.stage)}</div><h1>${F(st.h1)}</h1><p class="sl">${F(st.lead)}</p></header>` + st.cards().replace('<section class="card">', '<section class="card topv">');
+    // Dec 24 (Yarden): 'If something goes wrong' only where a baby could swallow, choke, burn or drown, and always above Mark as done.
+    if (['small', 'outlets', 'pool', 'kitchen'].includes(id)) b += helpRow();
     const row = room && ROOMS[room] ? rowsOf(room).find(r => r[0] === rowKey) : null;
     if (row) { const rs = roomStatus(room, row);
       b += rs === 'done' ? `<p class="roomdone">${F('✓ Done in the ' + ROOMS[room].name.toLowerCase())} <button class="undo" onclick="sfxRoomSet('${room}','${rowKey}','')">${F('Undo')}</button></p>`
@@ -637,7 +639,6 @@
     b += v === 'done' ? `<p class="roomdone">${F('✓ Done')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : v === 'na' ? `<p class="roomdone">${F(st.naLabel || 'Doesn’t apply to us')} <button class="undo" onclick="sfSet('${id}','')">${F('Undo')}</button></p>`
       : `<button class="donebtn" onclick="sfSet('${id}','done')">${F('Mark as done')}</button>` + (st.na ? `<button class="naquiet" onclick="sfSet('${id}','na')">${F(st.naLabel || 'Doesn’t apply to us')}</button>` : '');
-    b += helpRow().replace('card slim', 'card slim helpline');
     return `<div class="quiet-category hub-page hub-detail" data-overview="Safety" data-sfx-step="${id}" data-sf-step="${id}" style="${yearTheme('Safety')}">${typeof detailPageTop === 'function' ? detailPageTop('Safety') : ''}<div class="sfx">${b}</div></div>`;
   }
   const baseRoute = window.changesRoute;
