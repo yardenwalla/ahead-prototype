@@ -160,7 +160,8 @@
         + video('nRV4yLRbVWQ', 'health/watch-breathing', 'What trouble breathing looks like', 'National Heart, Lung, and Blood Institute'))
       + sec('Let’s clear that little nose.', 'Do it right before a feed or sleep, up to 3 times a day.', shots([['health/nose-1', 'Saline', '2 drops a side', 'A parent putting a saline drop in a baby’s nose'], ['health/nose-2', 'Suction', 'Squeeze, then let go', 'A parent using a nose bulb on the same baby'], nurse ? ['feeding/hold-cradle', 'Feed', 'While it’s clear', 'A baby nursing'] : ['health/nose-3', 'Feed', 'While it’s clear', 'The same baby drinking from a bottle']]))
       + media('What if {s’s} struggling to drink?', 'health/quiet-feed', 'A dad feeding his baby by lamplight', 'Let {o} come up for air.', '{S} can’t breathe through a blocked nose while {s} {drink|drinks}. Try smaller feeds, more often.', [['Is {s} drinking enough?', H('ph-drink')]], '60% 40%')
-      + sec('How can I help {o} sleep?', '{P} bed stays flat and empty, even now. Propping {o} up isn’t safe.', trio([['drop', 'Clear nose', 'Before bed'], ['mist', 'Cool mist', 'Out of reach'], ['crib', 'Flat crib', 'On {p} back']]) + after('Skip cold medicine, and honey before age 1. Neither is safe for babies.'))
+      + sec('How can I help {o} sleep?', '{P} bed stays flat and empty, even now. Propping {o} up isn’t safe.', trio([['drop', 'Clear nose', 'Before bed'], ['mist', 'Cool mist', 'Out of reach'], ['crib', 'Flat crib', 'On {p} back']]))
+      + headsup('Skip the cold medicine.', 'And honey, until age 1. Neither is safe for babies.', 'med')
       + corner('How long will this last?', 'Most colds ease within 7 to 10 days. Yellow or green snot along the way is common.', 'cal')
       + calls({ ped: m < 3 ? 'At the first sign of a cold, since {s’s} under 3 months. Right away for a fever of 100.4°F or higher.' : `A fever of ${feverTemp(m)} or higher, ear pain, a cold or cough past 10 days, or a cough that’s barky, whooping or wheezy.`, er: 'Skin pulling in around {p} ribs or neck, or nostrils flaring.', now: 'Too breathless to cry or drink, turning blue, limp, can’t be woken, or having a seizure.' }));
   };
@@ -236,7 +237,7 @@
       hero('Crying, energy and behavior', 'Something feels off.', 'You know {o} best, so trust that. How {s} {act|acts} when {s’s} awake can tell you a lot.',
         shots([['health/tired-alert', 'Tired, but still {r}', 'Wakes up and drinks', 'A tired baby looking up at a parent'], ['health/too-sleepy', 'Too sleepy', 'Hard to wake or feed', 'A baby who stays asleep while a parent tries to wake them']]),
         'Wake {o} for feeds. Too sleepy to drink? Get care now.')
-      + sec('Won’t stop crying?', 'Run through the easy ones first.', trio([['bottle', 'Hungry?', 'Try a feed'], ['diaper', 'Wet?', 'Fresh diaper'], ['thermo', 'Warm?', 'Take a temp']]) + after('Shots in the last day or two? That can do it, too.'))
+      + sec('Won’t stop crying?', 'Run through the easy ones first. Recent shots can do it, too.', trio([['bottle', 'Hungry?', 'Try a feed'], ['diaper', 'Wet?', 'Fresh diaper'], ['thermo', 'Warm?', 'Take a temp']]))
       + media('Now, look at {p} toes.', 'health/check-toes', 'A parent looking between a baby’s toes', 'It could be a hair.', 'They wrap around toes, fingers and genitals. Swollen? Call now.')
       + gtk('Nothing’s working?', 'Lay {o} on {p} back in the crib and take a few minutes. Never shake a baby.', 'crib', m < 5 ? [['Ways to calm the crying', `openPage('chg:Sleep:d:crying')`]] : [])
       + calls({ ped: 'Right away for crying you can’t calm, or a cry that sounds weak or unusually high-pitched.', links: [['What they’ll probably ask you', H('ph-ask')]] }));
@@ -284,7 +285,7 @@
   /* ---------- A fall or a bump: do I pick {o} up? → is {s} hurt? → can {s} sleep? → what do I watch for? ---------- */
   const fall = () => page('fall',
     hero('A fall or a bump on the head', 'That sound is the worst.', 'Take a breath first. Then here’s what to look for.', photo('health/fall', 'A mom comforting her baby on a bed after a fall', [], '50% 40%'))
-    + sec('Crying? Hold {o} close.', 'Then look {o} over while you cuddle.', trio([['head', '{P} head', 'Lumps or cuts?'], ['arms', '{P} body', 'All moving?'], ['face', '{P} mood', 'Settling down?']]) + after('More than a light bump? Call {p} pediatrician.'))
+    + sec('Crying? Hold {o} close.', 'Look {o} over while you cuddle. More than a light bump? Call {p} pediatrician.', trio([['head', '{P} head', 'Lumps or cuts?'], ['arms', '{P} body', 'All moving?'], ['face', '{P} mood', 'Settling down?']]))
     + corner('Can I let {o} sleep?', 'Yes, if {s’s} acting like {r}. No need to wake {o} to check, unless {p} pediatrician asks you to.', 'moon')
     + calls({ h: 'Keep an eye on {o} for a few days.', lead: 'Some signs show up later. Go to the ER for any of these.', plus: [['sad', '{S’s} not acting right', 'Crying you can’t calm, refusing to feed, very sleepy, or not moving or acting as usual.'], ['pupil', 'Something looks wrong', 'Repeated vomiting, a bulging soft spot, one pupil bigger, or fluid or blood from {p} nose or ears.']], now: 'Knocked out, not moving, can’t be woken, having a seizure, struggling to breathe, or bleeding that won’t stop. Keep {o} still until help comes.', more: [['Not breathing? Start infant CPR', H('cpr')]] }));
 

@@ -77,8 +77,8 @@
     hero('Sleepy signs', 'Tired? {S} just woke up!', 'Newborns run out of steam fast, often sooner than you’d expect.',
       `<div class="viz" data-sw="signs"><p class="vh">${F('Little signs come first.')}</p>${seg('signs', [['away', 'Looking away'], ['eyes', 'Heavy eyes'], ['quiet', 'Going quiet']], 'away')}<div data-out="signs">${signsViz('away')}</div></div>`,
       'You don’t have to wait for a yawn or a cry.')
-    + sec('Where did the awake time go?', 'Often it’s a feed, a change and back to sleep. That’s plenty right now.',
-      steps([['bottle', 'Feed', 'Milk first'], ['pajamas', 'Change', 'A fresh diaper'], ['moon', 'Sleep', 'Already!']]) + after('Many newborns are ready again after 45–60 minutes.'))
+    + sec('Where did the awake time go?', 'Many newborns are ready to sleep again after 45–60 minutes. That’s barely time for these.',
+      steps([['bottle', 'Feed', 'Milk first'], ['pajamas', 'Change', 'A fresh diaper'], ['moon', 'Sleep', 'Already!']]))
     + sec('Let’s help {o} wind down.', '', rows([['sound', 'Make it quieter.', 'Dim the lights and pause the play.'], ['arms', 'Bring {o} close.', 'Rock or cuddle {o}. It’s okay if {s} {fall|falls} asleep in your arms.'], ['crib', 'Time for bed.', 'On {p} back, in a firm, flat, empty bed.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'face', h: 'First sign was a cry?', p: 'That’s okay. Help {o} settle. You haven’t ruined the nap.' }));
 
@@ -266,11 +266,10 @@
       ['moon', 'Keep it dark and boring', 'Low light, few words.'],
       ['bottle', 'Feed or comfort as needed', 'The way you always do.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'No need to sleep train yet.', p: 'Keep doing what works. This passes.' })
-    + (later ? sec('What if {s’s} standing? Or missing you?', 'Those two have their own little tricks.', rows([['arms', 'Practicing new moves', 'Help {o} learn to get back down.', 'Sleep:d:moves'], ['heart', 'Crying when you leave', 'A short goodnight, the same way every time.', 'Sleep:d:goodbye']])) : sec('And if it comes back later?', 'New skills, separation anxiety or discomfort can interrupt sleep again.', tiles([
+    + (later ? sec('What if {s’s} standing? Or missing you?', 'Those two have their own little tricks.', rows([['arms', 'Practicing new moves', 'Help {o} learn to get back down.', 'Sleep:d:moves'], ['heart', 'Crying when you leave', 'A short goodnight, the same way every time.', 'Sleep:d:goodbye']])) : sec('And if it comes back later?', 'These can interrupt sleep again. Keep {p} routine familiar, and offer extra comfort.', tiles([
       [SP + 'standing.jpg', 'New skills', 'Like standing', '50% 25%'],
       [SP + 'pickup.jpg', 'Separation anxiety', 'Missing you', '50% 35%'],
-      [S + 'sl-night.jpg', 'Discomfort', 'Teeth or a cold', '50% 40%']], true)
-      + after('Keep {p} routine familiar, and offer extra comfort when {s} {need|needs} it.')))
+      [S + 'sl-night.jpg', 'Discomfort', 'Teeth or a cold', '50% 40%']], true)))
     + `<section class="card"><h2>${F('And what about your sleep?')}</h2><div class="corner">${K().A.cloud()}</div><p>${F('Sleeping longest early on? Go to bed when {s} {do|does}.')}</p>${K().link(['Ways to get more sleep yourself', 'Sleep:d:yoursleep'])}</section>`
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`); };
 
@@ -526,7 +525,7 @@
     hero('Sleep training', 'Want your evenings back?', 'You never have to do this. If you’d like to, the big choice is how close you stay.',
       `<div class="viz">${tiles([[SP + 'chair-1.jpg', 'Stay close', 'Often less crying, but slower', '40% 40%'], [SP + 'nightwake.jpg', 'Step out', 'Often more crying, but faster', '50% 40%']])}</div>`)
     + sec('First, is {s} ready?', stage() >= 3 ? 'At this age, it can work any time.' : 'Many families start around 4–6 months.', icons([
-      ['face', 'Healthy', 'Not sick this week'], ['heart', 'Doctor’s okay', 'Ask about feeds, too'], ['moon', 'You’re ready', 'A calm couple of weeks']]) + after('Start on a night when nobody has work in the morning. You’ll be glad you did.'))
+      ['face', 'Healthy', 'Not sick this week'], ['heart', 'Doctor’s okay', 'Ask about feeds, too'], ['moon', 'You’re ready', 'No work the next day']]))
     + sec('So, which way feels right?', 'They can all work. These go from the least crying to the most.', rows([
       ['clock', 'Bedtime fading', 'Start later, when {s’s} sleepy.', 'Sleep:d:method:4'],
       ['arms', 'Pick up, put down', 'Cuddle {o} calm, then back down.', 'Sleep:d:method:2'],
@@ -705,7 +704,8 @@
   const away = () => page('away',
     hero('Travel', 'Same baby, new zip code.', 'Sleep may be off for a few days. A safe spot and your usual steps help most.',
       rings(SP + 'playyard.jpg', '50% 55%', [['Just a fitted sheet', 38, 74]]))
-    + sec('Pack a little bit of home.', 'And try a practice nap in the travel crib before you go.', icons([['sack', 'Sleep sack', 'The usual one'], ['sound', 'White noise', 'Same sound'], ['pajamas', 'Routine', 'Same order']]) + after('Hotel curtains won’t close? Clip them with a pants hanger from the closet.'))
+    + sec('Pack a little bit of home.', 'And try a practice nap in the travel crib before you go.', icons([['sack', 'Sleep sack', 'The usual one'], ['sound', 'White noise', 'Same sound'], ['pajamas', 'Routine', 'Same order']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Hotel curtains won’t close?', p: 'Clip them with a pants hanger from the closet.' })
     + sec('New time zone? Check your dates.', 'A short trip may not be worth the switch.', pair([['clock', 'A few days', 'Staying on home time can be easier.'], ['sun', 'A week or more', 'Go local. Bright mornings help.']]) + after('Clocks changing? Shift bedtime 15 minutes a day.'))
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep in the car seat?', p: 'Move {o} to a firm, flat spot once you arrive.' })
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The first night may be rough.', p: 'A little extra comfort won’t undo {p} good sleep.' })
@@ -726,9 +726,9 @@
     hero('Crying', young ? 'Fed, changed and still crying?' : '{S} used to settle. What’s changed?', young ? 'It’s not something you did. Crying builds in the early weeks, then eases.' : 'The early crying has mostly passed, so it’s often something new.',
       young ? `<div class="viz"><p class="vh">${F('How much babies cry')}</p>${curve}</div>` : `<div class="photo"><img src="${SP}cry-shush.jpg" alt="" style="object-position:50% 30%"></div>`,
       young ? 'Evenings are often the loudest.' : '')
-    + (young ? sec('First, a quick look.', 'Some of the reasons are easy to miss.', icons([['thermo', 'Too warm?', 'Feel {p} chest'], ['bottle', 'Hungry again?', 'Even if {s} just ate'], ['diaper', 'Wet again?', 'It happens fast']]) + after('Check fingers and toes. A hair can wrap around one. Tight? Call right away.'))
+    + (young ? sec('First, a quick look.', 'Some of the reasons are easy to miss.', icons([['thermo', 'Too warm?', 'Feel {p} chest'], ['bottle', 'Hungry again?', 'Even if {s} just ate'], ['diaper', 'Wet again?', 'It happens fast']])) + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'heart', h: 'Check fingers and toes, too.', p: 'A hair can wrap around one. Tight? Call right away.' })
       : sec('Anything new lately?', 'These are common reasons at this age.', rows([['face', 'Sore gums', 'Lots of drool, and chewing on everything.'], ['moon', 'Up too long', 'Rubbing {p} eyes, or fussing over little things.'], m >= 7 ? ['heart', 'Missing you', 'It starts the moment you leave the room.'] : ['bottle', 'Hungrier', 'Finishing milk and looking for more.'], ['thermo', 'Coming down with something', 'A stuffy nose, a fever or not wanting milk.']]) + after('Check fingers and toes. A hair can wrap around one. Tight? Call right away.')))
-    + sec(young ? 'Nope? Try one thing at a time.' : 'Not sure? Try one thing at a time.', 'Give each a few minutes to work.', tiles([[SP + 'cry-walk.jpg', 'Walk', 'Slow, held close', '55% 30%'], [SP + 'cry-shush.jpg', 'Shush', 'Low and steady', '60% 30%'], [SP + 'cry-pacifier.jpg', 'Pacifier', 'In a dim room', '50% 30%']], true) + after('A change of scenery helps, too. So does a fresh pair of arms.'))
+    + sec(young ? 'Nope? Try one thing at a time.' : 'Not sure? Try one thing at a time.', 'Give each a few minutes to work. Fresh air or a fresh pair of arms can help, too.', tiles([[SP + 'cry-walk.jpg', 'Walk', 'Slow, held close', '55% 30%'], [SP + 'cry-shush.jpg', 'Shush', 'Low and steady', '60% 30%'], [SP + 'cry-pacifier.jpg', 'Pacifier', 'In a dim room', '50% 30%']], true))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: young ? 'You can’t spoil {o}.' : 'Comfort still counts.', p: young ? 'Comforting {o} helps {o} feel secure.' : 'It helps, even when you can’t find the reason.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Had all you can take?', p: 'Lay {o} on {p} back in the crib and step away. Never shake a baby.' })
     + help([feverAt(), 'Weak or shrill cry', 'Vomiting', 'Feeding poorly'])); };

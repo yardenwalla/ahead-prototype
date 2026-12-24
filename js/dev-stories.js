@@ -81,7 +81,8 @@
   const moving = () => page('moving', hero('How babies get moving', 'And {s’s} off! Well, almost.', 'Crawling often starts with some rocking, like {s’s} revving {p} little engine.',
       tiles([['crawl-fours', 'All fours', 'Up {s} {go|goes}', 'A baby up on hands and knees'], ['crawl-rock', 'Rocking', 'Back and forth', 'A baby rocking on hands and knees'], ['crawl-go', 'Crawling', 'Off to explore', 'A baby crawling toward a ball']]))
     + `<section class="card"><h2>${F('Wait, {are|is} {s} going backward?')}</h2><div class="corner">${K().A.crawl()}</div><p>${F('{P} arms are often stronger than {p} legs, so at first {s} may push back.')}</p></section>`
-    + sec('There’s more than one way across.', 'Crawling often starts between 6 and 10 months. Some babies skip it.', round([['belly', 'Army crawl', 'On {p} tummy'], ['bottom', 'Scooting', 'On {p} bottom'], ['roll', 'Rolling', 'Over and over']]) + after('Always dragging one side, or not getting around by 12 months? Tell {p} pediatrician.'))
+    + sec('There’s more than one way across.', 'Crawling often starts between 6 and 10 months. Some babies skip it.', round([['belly', 'Army crawl', 'On {p} tummy'], ['bottom', 'Scooting', 'On {p} bottom'], ['roll', 'Rolling', 'Over and over']]))
+    + `<section class="card"><h2>${F('Always dragging one side?')}</h2><p>${F('Tell {p} pediatrician. Mention it, too, if {s’s} not getting around by 12 months.')}</p></section>`
     + heads(LOOK, 'Now, look from down there.', 'Cords, coins, the stairs. What could {s} get to?', ['Get the house ready', 'safety-stage:rolling'])
     + sec('Give {o} somewhere to go.', 'A favorite toy, just out of reach, is often all it takes.', `<img class="dvst-wide" src="${D}play-toy-reach.jpg" alt="${F('A baby on hands and knees, looking at a soft ball')}"><p class="after">${F('Getting frustrated? Move it a little closer.')}</p>`));
 

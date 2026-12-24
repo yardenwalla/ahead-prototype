@@ -116,7 +116,8 @@
       + foot(sure));
     if (age === 12) return page('vaccines',
       heroArt(e, 'There are three new ones.', 'The other two are boosters. Some offices save a few for 15 months.', 'syringe')
-      + sec('So, what’s new?', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]) + after('Why not sooner? Protection left from pregnancy can stop them from working.'))
+      + sec('So, what’s new?', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]))
+      + corner('Why not sooner?', 'Protection left from pregnancy can stop them from working.', 'clock')
       + sec('And the boosters?', 'One more dose helps the protection last.', `<div class="hck2"><div><span class="qicon c0">${A.head}</span><b>Hib</b><small>One kind of meningitis</small></div><div><span class="qicon c2">${A.ear}</span><b>Pneumococcal</b><small>Pneumonia and ear infections</small></div></div>`, [['After {p} shots: when to call', D(12, 'after')]])
       + sec('And during the shots?', comfort(age), held())
       + winter(age) + sniffle() + foot(sure));

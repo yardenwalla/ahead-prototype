@@ -158,7 +158,7 @@
     corner('From the tub to a towel.', 'Wrap {o} up fast, since wet babies get cold. Then dry {p} little folds.', 'towel'));
   const skin = v => page('skin',
     top('Skin care', 'Less is more for {p} skin.', 'All those cute little bottles? {S} {don’t|doesn’t} need most of them.', 'cream'),
-    sec('So this is {p} whole routine.', 'Too many baths or products can dry {p} skin out.', trio([['tub', 'Short baths', 'In plain, warm water'], ['towel', 'Gentle drying', 'Pat, don’t rub'], ['cream', 'Thick cream', 'On dry patches']]) + after('Pick a fragrance-free cream. That lovely baby scent can irritate {p} skin.')),
+    sec('So this is {p} whole routine.', 'Too many baths or products can dry {p} skin out.', trio([['tub', 'Short baths', 'In plain, warm water'], ['towel', 'Gentle drying', 'Pat, don’t rub'], ['cream', 'Thick cream', 'With no fragrance']])),
     sec('Even so, you may see one of these.', '', rows(v ? [['snow', 'Dry patches', 'They show up after baths or in cold weather.', D('rash:eczema')], ['drop', 'A red chin', 'It’s usually from drool.', D('rash:drool')]]
       : [['foot', 'Peeling skin', 'Mostly on {p} hands and feet.', D('rash:peeling')], ['spots', 'Spots and marks', 'Most fade on their own.', D('rash:newborn')]])),
     help({ ped: ['a rash that cracks, oozes or spreads'], fever: 1 }));
@@ -343,7 +343,7 @@
       help({ ped: ['no better in 2–3 days', 'blisters or pus', 'bright red skin folds'], fever: 1 })],
     yeast: () => [hero('Yeast rash', 'Could {p} rash be yeast?', 'If diaper cream isn’t working after a few days, it may be. Look at the folds.', two()),
       corner('Yeast loves damp diapers.', 'That’s why it’s so common. It isn’t anything you did.', 'diaper'),
-      sec('It needs a different cream.', 'Regular diaper cream won’t clear yeast. Ask {p} pediatrician which antifungal cream to use.', seq([['med', 'Antifungal', 'It goes on first'], ['cream', 'Diaper cream', 'A layer on top'], ['diaper', 'Fresh diaper', 'Change {o} often']]) + after('Let {p} skin air out each time, and wash your hands before and after every change.'), [['Skin folds clear? Treat diaper rash', D('rash:diaper')]]),
+      sec('It needs a different cream.', 'Regular diaper cream won’t clear yeast. Ask {p} pediatrician which antifungal cream to use.', seq([['med', 'Antifungal', 'It goes on first'], ['cream', 'Diaper cream', 'A layer on top'], ['diaper', 'Fresh diaper', 'After a little air']]), [['Skin folds clear? Treat diaper rash', D('rash:diaper')]]),
       help({ ped: ['no better after a few days of antifungal cream'], fever: 1 })],
     peeling: () => [hero('Peeling skin', 'Why is {p} skin peeling?', 'It’s still getting used to the air. This is very common in the first weeks.', pic('care/rash-peeling', 'Dry, flaky skin on a newborn’s foot'), 'It peels most on {p} hands and feet. It shouldn’t crack or hurt {o}.'),
       corner('You can skip the lotion.', 'Short baths in plain water are enough. If {p} skin cracks, use a fragrance-free cream.', 'cream'),
@@ -366,7 +366,7 @@
       help({ ped: ['bumps filled with pus', 'not fading by 6 months old'], fever: 1 })],
     cradle: () => [hero('Cradle cap', 'Why is {p} scalp so flaky?', 'It’s cradle cap. You didn’t cause it, and it usually clears by {p} first birthday.', pic('care/rash-cradle', 'Greasy, yellow flakes on a baby’s scalp')),
       corner('It’s not always just {p} scalp.', '{P} eyebrows and ears can flake, too. It shouldn’t itch or bother {o}.', 'ear'),
-      sec('Here’s how to lift the flakes.', 'It’s tempting to pick, but that can make {p} scalp sore.', seq([['oil', 'Loosen', 'Petroleum jelly or mineral oil'], ['brush', 'Brush', 'Gently, with a soft brush'], ['soap', 'Shampoo', 'Get all of it out']]) + after('Oil left behind can make flakes worse.')),
+      sec('Here’s how to lift the flakes.', 'It’s tempting to pick, but that can make {p} scalp sore.', seq([['oil', 'Loosen', 'Petroleum jelly or mineral oil'], ['brush', 'Brush', 'Gently, with a soft brush'], ['soap', 'Shampoo', 'Get all the oil out']])),
       notq('Is it dry and itchy instead?', 'care/rash-eczema', 'It may be eczema.', 'Those patches are rough, not greasy.', 'rash:eczema', 'What eczema looks like'),
       help({ ped: ['flakes that spread to {p} face or body', 'a red, weepy or itchy scalp', 'pus bumps'] })],
     heat: () => [hero('Heat rash', 'Did {s} get too warm?', 'Heat rash comes from sweat. It fades a day or two after {s} {cool|cools} down.', pic('care/rash-heat', 'Tiny red bumps on a baby’s neck and chest')),
@@ -375,7 +375,7 @@
       mo() < 6 ? notq('Are the bumps on {p} cheeks?', 'care/rash-acne', 'It may be baby acne.', 'Those bumps are on the cheeks and nose.', 'rash:acne', 'What baby acne looks like') : '',
       help({ ped: ['not gone in 3 days', 'bumps filled with pus'], fever: 1 })],
     drool: () => [hero('Drool rash', 'Is {p} chin red from drool?', 'Wet skin gets sore. It clears up once {p} chin stays dry.', pic('care/rash-drool', 'Red, chapped skin on a baby’s chin')),
-      sec('Keep it dry, and it’ll heal.', '', trio([['cloth', 'Pat it dry', 'Often, and don’t rub'], ['drop', 'Get the folds', 'Neck and cheeks, too'], ['cream', 'Protect it', 'Petroleum jelly at bedtime']]) + after('Rubbing makes sore skin worse. A thin layer of petroleum jelly keeps drool off it.')),
+      sec('Keep it dry, and it’ll heal.', '', trio([['cloth', 'Pat it dry', 'Often, and don’t rub'], ['drop', 'Get the folds', 'Neck and cheeks, too'], ['cream', 'Protect it', 'Petroleum jelly at bedtime']])),
       mo() >= 4 ? corner('Why so much drool?', 'It could be a tooth. Sore gums make {o} drool more.', 'tooth', [['Is {s} teething?', D('p:teething')]]) : '',
       notq('Are there patches on {p} arms, too?', 'care/rash-eczema', 'It may be eczema.', 'It shows up on arms and legs, where drool doesn’t reach.', 'rash:eczema', 'What eczema looks like'),
       help({ ped: ['cracked, bleeding or oozing skin', 'no better after a week'] })],

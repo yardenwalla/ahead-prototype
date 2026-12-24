@@ -67,7 +67,6 @@
         { h: 'A few minutes add up.', p: 'When {s’s} awake and you’re right there.',
           stats: [['To start', '3–5 min', '2–3 times a day'], ['By 7 weeks', '15–30 min', 'Over the whole day']],
           sub: 'When do you fit it in?', round: [['heart', 'Your chest', 'Face to face'], ['mat', 'After a change', 'On the mat'], ['lap', 'On your lap', 'Belly down']],
-          after: 'Not {p} favorite thing? Try your chest, or take a break if {s} {get|gets} upset.',
           links: [['Making tummy time easier', 'chg:Development:d:tummy']] },
         { h: 'Then one day, up comes {p} head!', cornerPhoto: D + 'ms/m2-head.jpg', p: 'Just for a moment at first. By 2 months, look for {o} lifting {p} head on {p} tummy.',
           links: [['How head control develops', 'chg:Development:d:head:2']] }],
@@ -132,9 +131,8 @@
       lead: '{S’s} discovering a whole new level of the room. And the sofa is {p} new playground.',
       photo: [D + 'walk-pull.jpg', '50% 0%', 'A baby pulling up at a sofa'],
       cards: [
-        { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up. Then {s} may move along the furniture.',
+        { h: 'Up, across… and back down.', p: 'First {s} {pull|pulls} up, then {s} may move along the furniture. Clear the floor, and let {o} go barefoot.',
           tiles: [[D + 'play-cruise-toy.jpg', 'Pulling up', 'Something sturdy'], [D + 'walk-cruise.jpg', 'Cruising', 'Sideways steps'], [D + 'gen/back-down.jpg', 'Back down', 'Bends {p} knees']],
-          after: 'A clear floor, stable furniture and bare feet help.',
           links: [['How standing and first steps develop', 'chg:Development:d:steps']] },
         { tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting down is trickier.', p: 'If {s} {call|calls} out from the sofa, {s} may be stuck standing! Stay close and help {o} down.' }],
       firsts: ['It’s not just the big moves.', [['pinch', 'A little pincer grasp', 'Picking things up with thumb and pointer.', 'Movement', /(thumb|pincer|finger)/i, 'hands:12'],

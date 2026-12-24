@@ -49,7 +49,7 @@
   const FIRSTDAY = () => next('Next · once you’ve chosen care', '{P} first day is coming.', 'A little practice before the big goodbye.', go('s:1'));
   // Call › Tour › Sign: the steps sit in one white pill, so they don't read as the guide's stage tabs.
   const seg = (k, names, i) => `<div class="seg ccs-seg" role="tablist">${names.map((n, j) => `<button role="tab" aria-selected="${i === j}" class="${i === j ? 'active' : ''}" onclick="ccsStep('${k}',${j})">${n}</button>`).join('')}</div>`;
-  window.ccsStep = (k, j) => { page = `chg:${CAT}:d:hire-${k}-${j}`; render(); scrollTo(0, 0); };
+  window.ccsStep = (k, j) => { const go = () => { page = `chg:${CAT}:d:hire-${k}-${j}`; render(); scrollTo(0, 0); }; window.switchView ? window.switchView(go) : go(); };
 
   /* ---------- choosing care ---------- */
   const FIT = [
