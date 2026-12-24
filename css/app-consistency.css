@@ -9,7 +9,7 @@ html body #main .category-directory>.category-directory-row,html body #main .cat
    in every guide: a 10px white ring with a 2.5px edge in the guide ink sits on the exact spot, and Childcare's cream tag
    sits beside it (left, right, above or below). Position = the ring's center, in % of the photo. No arrows.
    Each guide sets --pin-ink (ring edge and text) and --pin-edge (tag outline). Measured from Safety's main page. */
-.ah-pin{position:absolute;z-index:2;display:flex;width:max-content;align-items:center;gap:0;transform:translate(-50%,-50%);font:750 13px/18px Inter,sans-serif;color:var(--pin-ink,#57471a);white-space:nowrap;pointer-events:none}
+.ah-pin{position:absolute;z-index:2;display:flex;width:max-content;align-items:center;gap:0;transform:translate(-50%,-50%);font:750 13px/18px Figtree,sans-serif;color:var(--pin-ink,#57471a);white-space:nowrap;pointer-events:none}
 .ah-pin i{width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--pin-ring,#795b2c);flex:none;box-shadow:0 1px 3px #0003}
 .ah-pin span{background:var(--pin-bg,#fffaf0);border:1px solid var(--pin-edge,#e3d3a0);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
 .ah-pin.is-r{transform:translate(-7.5px,-50%)} .ah-pin.is-r span{margin-left:5px}
@@ -28,9 +28,9 @@ html body #main .category-directory>.category-directory-row,html body #main .cat
 #main .slx,#main .sls,#main .ssw-photo,#main [class*=ssw]{--pin-ink:#34507a;--pin-ring:#4a6aa0;--pin-bg:#fbfcfe;--pin-edge:#cbd7ec}
 
 /* Older ring labels (Safety and Development photos, Sleep's "show me" photos): the same ring and tag. */
-#main .sf-pin,#main .ssw-pin{font:750 13px/18px Inter,sans-serif!important}
+#main .sf-pin,#main .ssw-pin{font:750 13px/18px Figtree,sans-serif!important}
 #main .sf-pin i,#main .ssw-pin i{width:10px!important;height:10px!important;border-radius:50%;background:#fff!important;border:2.5px solid var(--pin-ring)!important;box-shadow:0 1px 3px #0003!important;box-sizing:content-box}
-#main .sf-pin span,#main .ssw-pin span,#main .sf-pin>span{background:var(--pin-bg)!important;border:1px solid var(--pin-edge)!important;color:var(--pin-ink)!important;font:750 13px/18px Inter,sans-serif!important;padding:3px 9px!important;border-radius:20px!important;box-shadow:0 2px 6px #0002!important;white-space:nowrap!important}
+#main .sf-pin span,#main .ssw-pin span,#main .sf-pin>span{background:var(--pin-bg)!important;border:1px solid var(--pin-edge)!important;color:var(--pin-ink)!important;font:750 13px/18px Figtree,sans-serif!important;padding:3px 9px!important;border-radius:20px!important;box-shadow:0 2px 6px #0002!important;white-space:nowrap!important}
 
 /* Tags placed on a photo (.lab) get the ring on their left, on the spot they name. A tag sitting at the photo's edge
    (10–12px in) names the whole photo, so it's a caption and has no ring. */
@@ -40,7 +40,7 @@ html body #main .category-directory>.category-directory-row,html body #main .cat
 #main .slx.sls .photo .lab{font-size:13px}
 
 /* Feeding's wide photos had a dot inside the pill: the ring now sits outside it, like everywhere else. */
-#main .fdx.fw .wide .pin{background:var(--pin-bg)!important;border:1px solid var(--pin-edge);color:var(--pin-ink)!important;font:750 13px/18px Inter,sans-serif!important;padding:3px 9px!important;gap:0!important;overflow:visible;white-space:nowrap}
+#main .fdx.fw .wide .pin{background:var(--pin-bg)!important;border:1px solid var(--pin-edge);color:var(--pin-ink)!important;font:750 13px/18px Figtree,sans-serif!important;padding:3px 9px!important;gap:0!important;overflow:visible;white-space:nowrap}
 #main .fdx.fw .wide .pin::before{position:absolute;left:-15px;top:50%;width:10px!important;height:10px!important;margin-top:-5px;background:#fff!important;border:2.5px solid var(--pin-ring);box-shadow:0 1px 3px #0003;box-sizing:content-box}
 /* A page shared between guides takes its pin colors from the guide it belongs to. */
 #main [data-overview="Feeding"]{--pin-ink:#7c3253;--pin-ring:#9b4a6e;--pin-bg:#fefbfc;--pin-edge:#edcada}
@@ -52,29 +52,29 @@ html body #main .category-directory>.category-directory-row,html body #main .cat
 .ah-pin.is-br{flex-direction:column;align-items:flex-start;transform:translate(-7.5px,-7.5px)} .ah-pin.is-br span{margin-top:4px}
 .ah-pin.is-bl{flex-direction:column;align-items:flex-end;transform:translate(calc(-100% + 7.5px),-7.5px)} .ah-pin.is-bl span{margin-top:4px}
 /* A caption names the whole photo: the same tag, no ring, at the bottom-left corner. */
-.ah-cap{position:absolute;z-index:2;left:12px;bottom:12px;font:750 13px/18px Inter,sans-serif;color:var(--pin-ink);background:var(--pin-bg);border:1px solid var(--pin-edge);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
+.ah-cap{position:absolute;z-index:2;left:12px;bottom:12px;font:750 13px/18px Figtree,sans-serif;color:var(--pin-ink);background:var(--pin-bg);border:1px solid var(--pin-edge);border-radius:20px;padding:3px 9px;box-shadow:0 2px 6px #0002;white-space:nowrap}
 
 /* Feeding's packing photo: its three corner captions in the caption style. */
-#main .fv3-pk .x-pph :is(.x-l1,.x-l2,.x-l3){font:750 13px/18px Inter,sans-serif!important;color:var(--pin-ink)!important;background:var(--pin-bg)!important;border:1px solid var(--pin-edge)!important;border-radius:20px!important;padding:3px 9px!important;box-shadow:0 2px 6px #0002!important;white-space:nowrap}
+#main .fv3-pk .x-pph :is(.x-l1,.x-l2,.x-l3){font:750 13px/18px Figtree,sans-serif!important;color:var(--pin-ink)!important;background:var(--pin-bg)!important;border:1px solid var(--pin-edge)!important;border-radius:20px!important;padding:3px 9px!important;box-shadow:0 2px 6px #0002!important;white-space:nowrap}
 
 /* Guide header (Dec 21, Yarden's mock "A calmer guide header": one clear selection, a quiet way back to your baby's stage).
    Same in every guide. Title, then the stages as plain text with one filled pill in the guide's color for the stage
    you're reading; the baby's own stage, when you're elsewhere, gets a dot and the guide's color. --tab-ink is set from
    the guide's own pill color in js/stage-note.js. */
-html body #main .monthly-page-header h1{font:800 24px/28px 'Inter Display',Inter,sans-serif!important;letter-spacing:-.5px!important;color:#191c20!important;margin:0!important}
-html body #main .monthly-page-header p{font:400 16px/22px Figtree,Inter,sans-serif!important;color:#5d6660!important;margin:2px 0 0!important}
+html body #main .monthly-page-header h1{font:800 24px/28px Figtree,sans-serif!important;letter-spacing:-.5px!important;color:#191c20!important;margin:0!important}
+html body #main .monthly-page-header p{font:400 16px/22px Figtree,Figtree,sans-serif!important;color:#5d6660!important;margin:2px 0 0!important}
 html body #main nav.tabs{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:0!important;overflow-x:auto!important;scrollbar-width:none;padding:0 2px!important;margin:4px -8px 12px -2px!important;background:none!important;border:0!important;box-shadow:none!important}
 html body #main nav.tabs::-webkit-scrollbar{display:none}
-html body #main nav.tabs>:is(a,button){flex:none!important;width:auto!important;min-width:0!important;min-height:40px!important;height:40px!important;display:inline-flex!important;align-items:center!important;gap:4px;padding:0 5px!important;margin:0!important;border:0!important;border-radius:999px!important;background:none!important;box-shadow:none!important;font:400 13px/20px Inter,sans-serif!important;letter-spacing:-.1px!important;color:#5d6660!important;white-space:nowrap!important;text-decoration:none!important}
+html body #main nav.tabs>:is(a,button){flex:none!important;width:auto!important;min-width:0!important;min-height:40px!important;height:40px!important;display:inline-flex!important;align-items:center!important;gap:4px;padding:0 5px!important;margin:0!important;border:0!important;border-radius:999px!important;background:none!important;box-shadow:none!important;font:400 13px/20px Figtree,sans-serif!important;letter-spacing:-.1px!important;color:#5d6660!important;white-space:nowrap!important;text-decoration:none!important}
 html body #main nav.tabs>:is(a,button).active,html body #main nav.tabs>:is(a,button)[aria-current]{background:var(--tab-ink,#3d5a86)!important;color:#fff!important;font-weight:700!important;padding:0 10px!important;height:36px!important;min-height:36px!important;margin:2px 0!important}
 html body #main nav.tabs>:is(a,button).is-now:not(.active):not([aria-current]){color:var(--tab-ink,#3d5a86)!important;font-weight:700!important}
 html body #main nav.tabs>:is(a,button)::after{content:none!important;display:none!important}
 html body #main nav.tabs>:is(a,button)::before{content:none!important;display:none!important}
 html body #main nav.tabs>:is(a,button).is-now:not(.active):not([aria-current])::before{content:""!important;display:block!important;position:static!important;width:6px!important;height:6px!important;border-radius:50%!important;background:var(--tab-ink,#3d5a86)!important;flex:none}
 /* The quiet line under it when you're reading another stage: "Looking ahead" and "Back to [stage] ›". */
-html body #main .stage-note{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:-6px 2px 12px!important;font:400 16px/22px Figtree,Inter,sans-serif!important;color:#5d6660!important}
+html body #main .stage-note{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:-6px 2px 12px!important;font:400 16px/22px Figtree,Figtree,sans-serif!important;color:#5d6660!important}
 html body #main .stage-note span{flex:1 1 auto}
-html body #main .stage-note button{font:700 16px/22px Figtree,Inter,sans-serif!important;color:var(--sn-ink,#3d5a86)!important;min-height:40px!important}
+html body #main .stage-note button{font:700 16px/22px Figtree,Figtree,sans-serif!important;color:var(--sn-ink,#3d5a86)!important;min-height:40px!important}
 html body #main nav.tabs.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 /* Rows that fit spread evenly across the width, like the mock; rows that scroll fade at whichever edge has more. */
 html body #main nav.tabs:not(.is-scroll){justify-content:space-between!important}
@@ -84,9 +84,9 @@ html body #main nav.tabs.is-scroll.is-left{-webkit-mask-image:linear-gradient(90
 /* Subpage top card with a drawing (room pages, "Here's who to call"): the measured spec, like Childcare and Care. */
 #main .sfx section.hero.sftop{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;align-items:center;gap:0 12px;padding:16px}
 #main .sfx section.hero.sftop .sftop-copy{min-width:0}
-#main .sfx section.hero.sftop .eyebrow{font:700 12.5px/18.75px Figtree,Inter,sans-serif;letter-spacing:.625px;text-transform:uppercase;color:var(--brown);padding:0;margin:0 0 4px}
-#main .sfx section.hero.sftop h1{font:800 24px/26.4px 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;color:#191c20;margin:0 0 5px;padding:0;text-wrap:pretty}
-#main .sfx section.hero.sftop p{font:400 15px/20.7px Figtree,Inter,sans-serif;color:#3c4540;margin:0;max-width:none;text-wrap:pretty}
+#main .sfx section.hero.sftop .eyebrow{font:700 12.5px/18.75px Figtree,Figtree,sans-serif;letter-spacing:.625px;text-transform:uppercase;color:var(--brown);padding:0;margin:0 0 4px}
+#main .sfx section.hero.sftop h1{font:800 24px/26.4px Figtree,sans-serif;letter-spacing:-.5px;color:#191c20;margin:0 0 5px;padding:0;text-wrap:pretty}
+#main .sfx section.hero.sftop p{font:400 15px/20.7px Figtree,Figtree,sans-serif;color:#3c4540;margin:0;max-width:none;text-wrap:pretty}
 #main .sfx section.hero.sftop .sftop-art{width:112px;height:112px;display:block}
 #main .sfx section.hero.sftop .sftop-art svg{width:112px;height:112px;display:block;overflow:visible}
 #main .sfx section.hero.sftop .spark{display:none}
@@ -104,11 +104,11 @@ html body #main nav.tabs.is-scroll.is-left{-webkit-mask-image:linear-gradient(90
 #main .sfx .cribt b,#main .sfx .cribt small{white-space:nowrap}
 /* Hands-on checks inside a Safety story card ("Push and pull the top gate hard. It shouldn't shift.") */
 #main .sfx ul.sfchecks{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #e8eae5;display:grid;gap:10px}
-#main .sfx ul.sfchecks li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font:400 16px/22.7px Figtree,Inter,sans-serif;color:#3c4540}
+#main .sfx ul.sfchecks li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font:400 16px/22.7px Figtree,Figtree,sans-serif;color:#3c4540}
 #main .sfx ul.sfchecks i{width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.6px solid #b8a77f;position:relative}
 #main .sfx ul.sfchecks i::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #795b2c;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
 /* Stages page intro ("Each new skill brings…"): the lead size used across the app, not a 22px headline. */
 /* month-story.css sets .st-lead to 22px !important for its story slides; the stages page shares the class name. */
-html body .hub-page .st-lead{font:400 16px/22.7px Figtree,Inter,sans-serif!important;font-size:16px!important;line-height:22.7px!important;font-weight:400!important;max-width:none!important;color:#3c4540;margin:4px 0 16px;text-wrap:pretty}
+html body .hub-page .st-lead{font:400 16px/22.7px Figtree,Figtree,sans-serif!important;font-size:16px!important;line-height:22.7px!important;font-weight:400!important;max-width:none!important;color:#3c4540;margin:4px 0 16px;text-wrap:pretty}
 html body #main .stage-note{flex-wrap:wrap!important;row-gap:0!important}
-html body #main .stage-note button.sn-fit{all:unset;order:3;flex:0 0 100%;margin-top:-6px!important;min-height:32px!important;cursor:pointer;font:600 15px/22px Figtree,Inter,sans-serif!important;color:var(--sn-ink,#3c4540);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+html body #main .stage-note button.sn-fit{all:unset;order:3;flex:0 0 100%;margin-top:-6px!important;min-height:32px!important;cursor:pointer;font:600 15px/22px Figtree,Figtree,sans-serif!important;color:var(--sn-ink,#3c4540);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}

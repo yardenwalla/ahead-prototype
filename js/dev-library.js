@@ -21,7 +21,7 @@
   // one thing back, how he's feeling, and showing four ideas for it. The first is the photo; the rest are three short rows.
   // An idea can suit two moods. All ten appear at every age. tip = one new thought per age, never the same one twice.
   const PLAY = {
-    2: { h: 'You’re the best toy in the house.', lead: 'A minute or two of this is a lot.', tip: ['clock', 'How do you know {s’s} done?', 'Looking away or fussing means “enough for now.”'], g: [
+    2: { h: 'You’re {p} favorite toy.', lead: 'A minute or two of this is a lot.', tip: ['clock', '{Have|Has} {s} had enough?', 'Looking away or fussing means “enough for now.”'], g: [
       ['Wide awake', 'eye', ['close-face', 'smile-pause', 'bold-picture', 'floor-company']],
       ['Cuddly', 'heart', ['chest-chat', 'book-voices', 'song-listen', 'slow-song']],
       ['Busy day', 'clock', ['change-chat', 'outside-pause', 'song-listen', 'smile-pause']]] },
@@ -29,7 +29,7 @@
       ['Wiggly', 'foot', ['barefoot-kicks', 'easy-grip', 'follow-toy', 'touch-rhyme']],
       ['Curious', 'eye', ['crinkle-book', 'mirror-company', 'tummy-picture', 'sock-puppet']],
       ['Cuddly', 'heart', ['lap-sway', 'page-pat', 'sock-puppet', 'touch-rhyme']]] },
-    6: { h: '{S’s} up. What’ll it be?', lead: 'Try one right after a diaper change.', tip: ['eye', 'You don’t have to run the show.', 'A few minutes looking around on {p} own is play, too.'], g: [
+    6: { h: '{S’s} up. What’ll it be?', lead: 'Try one right after a diaper change.', tip: ['eye', 'Let {o} run the show.', 'A few minutes looking around on {p} own is play, too.'], g: [
       ['Wiggly', 'foot', ['supported-reach', 'roll-interest', 'feet-discovery', 'floor-drum']],
       ['Giggly', 'laugh', ['peek-face', 'mirror-faces', 'floor-drum', 'rhyming-page']],
       ['Calm', 'leaf', ['leaf-watch', 'sound-side', 'two-hands', 'rhyming-page']]] },
@@ -442,7 +442,7 @@
   window.devMediaHTML = (key, title) => { const t = devThumb(key); return t ? `<figure class="dev-photo is-own"><img src="${t.src}" alt="${title || ''}" loading="lazy"></figure>` : ''; };
   window.devLibPic = l => PIC[l] ? `${D}${PIC[l]}.jpg` : null;
   const AREA = [['Social', 'How {s} {connect|connects} with you.'], ['Talking', 'How {s} {talk|talks} and {listen|listens}.'], ['Thinking', 'What {s’s} figuring out.'], ['Movement', 'How {s} {move|moves}.']];
-  const HERO = { 2: ['{S’s} only just getting started.', 'hero-2'], 4: ['Look at everything {s’s} up to.', 'hero-4'], 6: ['There’s a lot going on in there.', 'area-6-thinking'], 9: ['{S’s} been busy.', 'hero-9'], 12: ['What a year it’s been.', 'hero-12'] };
+  const HERO = { 2: ['{S’s} just getting started.', 'hero-2'], 4: ['Look at all {s} can do.', 'hero-4'], 6: ['There’s a lot going on in there.', 'area-6-thinking'], 9: ['{S’s} been busy.', 'hero-9'], 12: ['What a year it’s been.', 'hero-12'] };
   // Short enough to scan (Dec 22): [title, one line]. The key stays the CDC skill, so 'Seen it' saves the same milestone everywhere.
   const MS = {
     'Settles with your voice or touch': ['Settles with you', 'When you talk or cuddle'],

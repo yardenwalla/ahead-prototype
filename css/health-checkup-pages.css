@@ -59,7 +59,7 @@
 #main .hsk .hq-add form{padding:0 0 12px;margin:0}
 #main .hsk .hqn{font-size:14px!important;border-top:1px solid var(--rule);padding-top:10px!important;margin-top:2px!important}
 #main .hsk .hqnotes form{margin-top:12px}
-#main .hsk textarea,#main .hsk .hub-q-add input{width:100%;font:400 16px/1.4 Inter,sans-serif;color:#191c20;background:#f8faf7;border:1.5px solid #d5e0d8;border-radius:14px;padding:12px 14px;resize:vertical;box-shadow:none}
+#main .hsk textarea,#main .hsk .hub-q-add input{width:100%;font:400 16px/1.4 Figtree,sans-serif;color:#191c20;background:#f8faf7;border:1.5px solid #d5e0d8;border-radius:14px;padding:12px 14px;resize:vertical;box-shadow:none}
 #main .hsk textarea::placeholder,#main .hsk .hub-q-add input::placeholder{color:#66716a}
 #main .hsk .h2-save{min-height:44px;border-radius:22px;padding:0 20px;margin-top:10px;background:#24684d;color:#fff;border:0;font-size:16px;font-weight:700;cursor:pointer}
 /* The last line on "How are you doing?": there when it's needed, on the soft red band */

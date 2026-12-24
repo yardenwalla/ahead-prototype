@@ -1,0 +1,155 @@
+/* Ahead · one finish for every guide (Dec 23). Loaded last.
+   The guides were built one at a time, so icons, drawings and tip cards drifted. This sets one rule for each, in one place. */
+#main{--t:#f1eee6;--d:#fff}
+#main [data-overview="Development"]{--t:#ebe6f8}#main [data-overview="Sleep"]{--t:#e7eefa}#main [data-overview="Daily rhythm"]{--t:#e3f1f4}
+#main [data-overview="Out and about"]{--t:#fde8dc}#main [data-overview="Safety"]{--t:#faeed3}#main [data-overview="Health"]{--t:#e5f2e9}
+#main [data-overview="Childcare"]{--t:#f8f0d2}#main [data-overview="Feeding"]{--t:#f9e8e6}
+
+/* 1. One line. The same weight at every size, in every drawing. */
+#main :is(.corner,.spot,.bd,.ccs-corner,.ckart,.sd-art,.sf-top-art,.sftop-art,.art112,.fin-disc,.cribs,.diagram,.hic,.qicon,.ic,.iconTile,.sq,.pairitem) svg :is(path,rect,circle,ellipse),#main :is(svg.sd-art,svg.sf-top-art,svg.cv-art,.fin-curve,.cribs,.diagram svg) :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:2px!important}
+#main :is(.hic,.qicon,.ic,.iconTile,.sq) svg :is(path,rect,circle,ellipse){stroke-width:1.7px!important}
+
+/* 2. One icon: a round disc in the guide's own color. Rows 44, sets of three 60. */
+#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq){width:44px!important;height:44px!important;border-radius:50%!important;display:grid;place-items:center;flex:none}
+#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq)>svg{width:28px!important;height:25px!important;display:block}
+#main .symptoms .qicon,#main .trio .qicon,#main .symptoms .hic{width:60px!important;height:60px!important;border-radius:50%!important;display:grid;place-items:center;margin:0 auto 6px}
+#main .symptoms .qicon>svg,#main .trio .qicon>svg{width:38px!important;height:33px!important}
+#main .is-911 .hic,#main .hurg .hic{background:#fff!important}
+
+/* 3. One drawing size in cards: a 68px disc, centered on the text. White on a tinted card. */
+#main .card>.corner,#main .ccs-corner,#main .feature .spot,#main .feature .bd{width:68px!important;height:68px!important;border-radius:50%;background:var(--t);display:grid!important;place-items:center;flex:none;overflow:visible}
+#main .feature :is(.spot,.bd){background:#fff}
+#main :is(.card>.corner,.ccs-corner,.feature .spot,.feature .bd)>svg{width:44px!important;height:38px!important;display:block;margin:0!important}
+#main :is(.corner,.spot,.bd,.ccs-corner) svg path[d^="M80 9l4-7"],#main :is(.corner,.spot,.bd,.ccs-corner)>svg.spark,#main :is(.spot,.prompts):before{display:none!important}
+
+/* 4. Top cards: the drawing sits on a clean disc. No blur. */
+#main :is(.sd-art,.sf-top-art,.cv-art)>g[filter]{display:none}
+
+/* 5. Photos fill the top card: no white frame around them. */
+#main .hero :is(.hviz,.viz):has(.hshots,.tiles),#main .sfx .hero.hasvis .hvis{background:none!important;padding:0!important;box-shadow:none!important}
+#main .hero .hshots:not(.n3) img,#main .hero .tiles:not(.three) img{aspect-ratio:1!important;border-radius:14px}
+#main .sfx .hero.hasvis .hvis .photo img{border-radius:14px}
+
+/* 6. Sets that explain: three things, two things, one leads to the next. */
+#main .fin-disc{width:68px;height:68px;border-radius:50%;background:var(--t);display:grid;place-items:center;margin:0 auto}
+#main .fin-disc>svg{width:46px;height:40px;display:block}
+#main .fin-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center}
+#main .fin-trio b,#main .fin-flow b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20;margin-top:9px}
+#main .fin-trio small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#55605a;margin-top:1px}
+#main .fin-flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;margin-top:16px;text-align:center}
+#main .fin-flow>i{font:600 18px/68px Figtree,sans-serif;color:#7fb2bf}
+#main .fin-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+#main .fin-two b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20}
+#main .fin-two small{display:block;font:400 14px/1.4 Figtree,sans-serif;color:#55605a;margin-top:2px}
+#main .fin-curve{display:block;width:100%;margin-top:14px;overflow:visible}
+
+/* 7. A card with a drawing: words on the left, disc on the right, centered on both lines. */
+#main .card:has(>.corner){display:grid;grid-template-columns:minmax(0,1fr) 68px;column-gap:14px}
+#main .card:has(>.corner)>*{grid-column:1/-1}
+#main .card:has(>.corner)>h2{grid-column:1;grid-row:1}
+#main .card:has(>.corner)>h2~p:nth-of-type(1){grid-column:1;grid-row:2}
+#main .card:has(>.corner)>.corner{grid-column:2;grid-row:1/3;align-self:center;float:none;margin:0!important}
+
+/* 8. Color helps you read (Yarden, Dec 23): sets of icons and boxes keep their mix of soft colors. Safety stays in its one sand. */
+#main .iconTile.pk{background:#fbeee8!important}
+#main [data-overview]:not([data-overview="Safety"]) .fin-disc{background:var(--t)}
+#main [data-overview]:not([data-overview="Safety"]) :is(.fin-trio,.fin-flow)>div:nth-of-type(2) .fin-disc{background:#fbebdf}
+#main [data-overview]:not([data-overview="Safety"]) :is(.fin-trio,.fin-flow)>div:nth-of-type(3) .fin-disc{background:#e6e9f8}
+#main [data-overview]:not([data-overview="Safety"]) .card:nth-of-type(3n+1)>.corner{background:#fbebdf}
+#main [data-overview]:not([data-overview="Safety"]) .card:nth-of-type(3n+2)>.corner{background:#e6e9f8}
+
+/* 9. Text uses the whole card, so lines don't break early. */
+#main [data-overview] :is(.card,.next,.feature .copy,.hero) :is(h1,h2,p,small){max-width:none!important}
+
+/* 10. Top-card drawings on a clean disc. */
+#main .hero :is(.ckart,.sftop-art,.art112),#main .hero .oa>svg.sd-art{border-radius:50%;background:radial-gradient(closest-side,#ffffffb8 0 74%,transparent 75%)}
+#main .card svg.fin-curve{width:100%!important;height:auto!important;max-width:none!important}
+#main .card:is(.peach,.hpeach) .eyebrow{color:#8f4a32!important}
+#main .card:has(>.corner)>h2{align-self:end}#main .card:has(>.corner)>h2~p:nth-of-type(1){align-self:start}
+#main .card>.corner>svg{width:50px!important;height:43px!important}
+/* 11. Everyday care's new pieces */
+#main .fin-qa .q{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e8eae5}
+#main .fin-qa .q:first-child{border-top:0;padding-top:10px}#main .fin-qa .q:last-child{padding-bottom:2px}
+#main .fin-qa b{display:block;font:700 16px/1.3 Figtree,sans-serif;color:#191c20}#main .fin-qa p{margin:2px 0 0;font-size:15px!important;line-height:1.4}
+#main .fin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px;margin-top:14px}
+#main .fin-stats>div{border-radius:14px;padding:14px 12px;background:var(--t)}#main .fin-stats>.c1{background:#fbebdf}
+#main .fin-stats strong{display:block;font:800 26px/1.1 Figtree,sans-serif;letter-spacing:-.02em;color:#191c20}#main .fin-stats small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#3c4540;margin-top:3px}
+#main .hsk .hero .hph{margin-top:0}
+#main .fin-sq .hshots img{aspect-ratio:1!important;border-radius:14px}
+
+/* 12. One icon rule (Yarden, Dec 23: "when do we use the large icons vs the small ones with circles?").
+   An icon is ALWAYS in a circle. Beside words: on the left, 52px, in every card (rows, single cards, tips).
+   Above words, in a set of three: 64px. Nothing on the right, nothing without a circle.
+   The only big drawing on a page is the one in the top card. */
+#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq),#main .card>.corner,#main .ccs-corner,#main .feature .spot,#main .feature .bd{width:52px!important;height:52px!important}
+#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq)>svg{width:33px!important;height:29px!important}
+#main :is(.card>.corner,.ccs-corner,.feature .spot,.feature .bd)>svg{width:36px!important;height:31px!important}
+#main#main .card:has(>.corner),#main#main .ccs-two{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px}
+#main#main .ccs-two h2,#main#main .ccs-two p,#main#main .card:has(>.corner)>h2,#main#main .card:has(>.corner)>h2~p:nth-of-type(1){grid-column:2}
+#main#main .ccs-two>.ccs-corner,#main#main .card:has(>.corner)>.corner{align-self:center;grid-column:1;grid-row:1/3}
+#main .feature:has(.spot,.bd){gap:14px}
+#main .symptoms :is(.qicon,.hic),#main .trio .qicon,#main .fin-disc{width:64px!important;height:64px!important}
+#main .fin-flow>i{line-height:64px}
+#main .ckorder .hic{width:56px!important;height:56px!important}
+#main#main .ccs-two h2{align-self:end}#main#main .ccs-two p{align-self:start;grid-row:2}
+/* 13. More ways to show a few things (Dec 23): two side by side, three in order, four in a grid. */
+#main .symptoms.fin-duo{grid-template-columns:1fr 1fr!important;gap:14px}
+#main .symptoms.fin-seq>div{position:relative}
+#main .symptoms.fin-seq>div+div:before{content:'';position:absolute;top:26px;left:-7px;width:9px;height:9px;border-top:2px solid #7fb2bf;border-right:2px solid #7fb2bf;transform:rotate(45deg);opacity:.9}
+#main .fin-quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#main .fin-quad>div{border-radius:14px;padding:13px 12px;background:var(--t)}
+#main [data-overview]:not([data-overview="Safety"]) .fin-quad>:is(.c1,.c2){background:#fbebdf}
+#main .fin-quad i{display:block;height:29px;margin-bottom:8px}#main .fin-quad i svg{width:33px;height:29px;display:block;overflow:visible}
+#main .fin-quad svg :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:1.7px!important}
+#main .fin-quad b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20}#main .fin-quad small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#3c4540;margin-top:3px}
+#main .symptoms.fin-duo strong{white-space:normal!important}
+
+/* 14. Sleep, Outings, Childcare, Development: the same circles, spacing and call color as everywhere else. */
+#main#main .steps3{gap:4px}
+#main#main .steps3 .s svg{width:38px;height:33px}
+#main#main .steps3 .s .ic,#main#main .steps3 .s>svg{width:64px;height:64px;border-radius:50%;background:var(--t);display:grid;place-items:center;margin:0 auto 7px;padding:0}
+#main#main .steps3 .s>svg{padding:15px 13px}
+#main#main .steps3 .s .ic svg{display:block;margin:0}
+#main#main .steps3 .s:nth-of-type(2) .ic,#main#main .steps3 .s:nth-of-type(2)>svg{background:#fbebdf}#main#main .steps3 .s:nth-of-type(3) .ic,#main#main .steps3 .s:nth-of-type(3)>svg{background:#e6e9f8}
+#main#main .steps3 .ar{margin-top:20px}
+#main#main .steps3 svg :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:1.7px!important}
+#main#main .steps3 b{font-size:16px;line-height:1.25}
+#main#main :is(.steps3,.tiles,.pairitem,.symptoms,.pair) small{font-size:14px;line-height:1.35}
+#main .pairitem.is-act{background:#fbe9e3!important}#main .pairitem.is-act strong{color:#8f4a32}
+#main .sls .card>h2+:is(.picks,.pick,.opts){margin-top:12px}
+#main svg path[d^="M80 9l4-7M86"]{display:none}
+#main .hmedia{display:flex;gap:14px;align-items:center;margin-top:12px}
+#main .hmedia img{width:104px;height:104px;border-radius:14px;object-fit:cover;flex:none;display:block}
+#main .hmedia b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20}#main .hmedia span{display:block;font-size:16px;line-height:1.4;color:#3c4540;margin-top:3px}
+#main#main .mk .item{grid-template-columns:52px 1fr;gap:14px}#main#main .mk .item b{font-size:16px;line-height:1.25}#main#main .mk .item p{font-size:14px;line-height:1.35}
+#main .sfx .card.urgent>.corner{background:#fff!important}
+#main .sls .napi{margin-top:14px}
+
+#main#main .gt-ig .ic,#main#main .ccs-trio .ic{width:64px;height:64px}#main#main :is(.gt-ig,.ccs-trio) .ic svg{width:38px;height:33px}
+#main#main :is(.prompts,.ah-qa,.hckfor,.hck2) .qicon{border-radius:50%}
+#main#main :is(.prompts,.ah-qa) .qicon{width:44px;height:44px;flex:none;display:grid;place-items:center;align-self:center}#main#main .ah-qa .qicon{align-self:start}
+#main#main .hckfor .qicon,#main#main .hck2 .qicon{width:52px;height:52px;display:grid;place-items:center}
+#main#main .sd-ic{width:52px;height:52px}
+#main#main .igrid .ic{width:44px;height:44px}#main#main .igrid .ic svg{width:28px;height:25px}
+#main .art112 g[filter]{display:none}
+#main#main .card.cream>.corner,#main#main .card.cream .ccs-corner{background:#fff!important}
+#main .cbox small,#main .ccx .card :is(small){line-height:1.4}
+#main#main .mk .item:not(:has(.iconTile)){grid-template-columns:26px 1fr;gap:12px}
+#main#main .steps3 .s>svg{min-width:64px;max-width:none;box-sizing:border-box;overflow:visible}
+#main#main .sls .steps3.icons b{font-size:15px;letter-spacing:-.01em}
+#main#main .sls .card>h2+[role="group"]{margin-top:14px!important}
+#main#main .igrid .ic{width:38px;height:38px}#main#main .igrid .ic svg{width:25px;height:22px}
+#main#main .sls .napi{margin-top:14px}
+#main#main .ftiles span{line-height:1.4}
+#main :is(.corner,.spot,.qicon,.ic,.steps3,.ccs-corner) svg path[d*="l8-3"][stroke-width="2.4"]{display:none}
+#main#main .ftiles span{line-height:1.4!important}
+#main .symptoms.fin-duo strong{line-height:1.3}
+#main#main .steps3 .s>svg{width:64px!important;height:64px!important;flex:none}
+#main#main .ftiles span{display:block}
+
+/* 15. Text fills the line, then wraps (Yarden, Nov 25 and Dec 23). No pretty, no balance. */
+#main#main :is(h1,h2,h3,p,small,b,strong,span,li,figcaption){text-wrap-style:auto!important}
+
+
+/* 16. A labeled photo under a card title needs the same gap as other cards. */
+#main#main .card>p+.photo.ringed{margin-top:12px!important}

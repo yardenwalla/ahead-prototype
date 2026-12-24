@@ -142,12 +142,12 @@
 #main .dvp .dv-tiles b{display:block;font-size:16px;color:#2f2430;margin-top:10px}
 /* Stage pills by age, with a dot on the baby's own stage */
 #main .dv-pills{display:flex;gap:5px;margin:4px 0 14px}
-#main .dv-pills button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;text-align:center;padding:9px 4px;border-radius:20px;border:1px solid #e6e0d8;background:#fff;font:600 14px Figtree,Inter,sans-serif;color:#625084;white-space:nowrap}
+#main .dv-pills button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;text-align:center;padding:9px 4px;border-radius:20px;border:1px solid #e6e0d8;background:#fff;font:600 14px Figtree,Figtree,sans-serif;color:#625084;white-space:nowrap}
 #main .dv-pills button.on{background:#625084;color:#fff;border-color:#625084}
 #main .dv-pills button.here:not(.on){border-color:#b4a5dc}
 #main .dv-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#8f7fc4;margin:0 4px 2px 0;vertical-align:middle}
 #main .dv-pills .on .dv-dot{background:#fff}
-#main .dv-ahead{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #ebe6df;border-radius:14px;padding:10px 14px;margin:-4px 0 12px;font:500 16px Figtree,Inter,sans-serif;color:#6d6570}
+#main .dv-ahead{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #ebe6df;border-radius:14px;padding:10px 14px;margin:-4px 0 12px;font:500 16px Figtree,Figtree,sans-serif;color:#6d6570}
 #main .dv-ahead button{all:unset;cursor:pointer;color:#625084;font-weight:650}
 #main .dvp .x-an6 b,#main .dvp .x-an6 > span{display:block}
 /* Text columns can shrink to the card, so long lines are measured against the real width */

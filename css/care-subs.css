@@ -60,15 +60,15 @@
 #main .ckflow figure{position:relative;margin:0}
 #main .ckflow img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 #main .ckflow .big img{aspect-ratio:3/2;border-radius:14px}
-#main .ckflow figure>i{position:absolute;left:7px;top:7px;width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
+#main .ckflow figure>i{position:absolute;left:7px;top:7px;width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Figtree,sans-serif;text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
 #main .ckflow b,#main .ckeve b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
 #main .ckflow small,#main .ckeve small{display:block;font-size:15px;line-height:1.38;color:#3c4540;margin-top:2px}
 #main .ckflow li.txt{grid-template-columns:26px 1fr;align-items:start}
-#main .ckflow li.txt>i{width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Inter,sans-serif;text-align:center}
+#main .ckflow li.txt>i{width:26px;height:26px;border-radius:50%;background:#17697a;color:#fff;font:750 14px/26px Figtree,sans-serif;text-align:center}
 /* Which part first */
 #main .ckorder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
 #main .ckorder li{position:relative}
-#main .ckorder li+li:before{content:'›';position:absolute;left:-5px;top:11px;font:700 20px/1 Inter,sans-serif;color:#6fb3c1}
+#main .ckorder li+li:before{content:'›';position:absolute;left:-5px;top:11px;font:700 20px/1 Figtree,sans-serif;color:#6fb3c1}
 #main .ckorder .hic{margin:0 auto 6px}
 #main .ckorder b{display:block;font-size:14px;font-weight:700;line-height:1.25;color:#191c20}
 /* An evening, top to bottom */
@@ -78,9 +78,9 @@
 #main .ckeve .hic{position:relative;width:52px;height:52px;box-shadow:0 0 0 3px #fff}
 /* You, plus one layer */
 #main .ckadd{display:grid;grid-template-columns:1fr 20px 1.25fr;align-items:center;gap:6px;margin-top:12px;padding:14px 10px;border-radius:14px;background:#f3f8f9;text-align:center}
-#main .ckadd>i{font:700 20px/1 Inter,sans-serif;color:#17697a}
+#main .ckadd>i{font:700 20px/1 Figtree,sans-serif;color:#17697a}
 #main .ckadd .hic{margin:0 auto;background:#fff}
-#main .ckadd2{display:flex;justify-content:center;align-items:center;gap:6px}#main .ckadd2 .hic{margin:0}#main .ckadd2 em{font:700 18px/1 Inter,sans-serif;color:#17697a}
+#main .ckadd2{display:flex;justify-content:center;align-items:center;gap:6px}#main .ckadd2 .hic{margin:0}#main .ckadd2 em{font:700 18px/1 Figtree,sans-serif;color:#17697a}
 #main .ckadd b{display:block;font-size:16px;font-weight:750;margin-top:7px;color:#191c20}#main .ckadd small{display:block;font-size:14px;line-height:1.3;color:#55605a}
 #main .ckc .ah-pin{--pin-ink:#17505d;--pin-ring:#17697a;--pin-bg:#fff;--pin-edge:#c9e4ea}
 #main .ckc .hph+.hpair{margin-top:12px}
@@ -96,17 +96,17 @@
 #main .ckcap{font-size:14px!important;font-weight:750;color:#17697a!important;margin:0 0 10px!important}#main .ckcol.n3 .ckcap,#main .ckcol .ckcap{grid-column:1/-1;text-align:left}#main .ckcap.act{color:#8a3a27!important}
 /* Find-it tiles */
 #main .ckfind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-#main .ckfind button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px;border:0;border-radius:14px;background:#f3f8f9;box-shadow:none;text-align:left;font:700 15px/1.25 Inter,sans-serif;color:#191c20;cursor:pointer}
+#main .ckfind button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px;border:0;border-radius:14px;background:#f3f8f9;box-shadow:none;text-align:left;font:700 15px/1.25 Figtree,sans-serif;color:#191c20;cursor:pointer}
 #main .ckfind .hic{width:38px;height:38px}
 #main .ckchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-#main .ckchips button{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#eef6f8;color:#17697a;font:700 14px/1 Inter,sans-serif;cursor:pointer;box-shadow:none}
+#main .ckchips button{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#eef6f8;color:#17697a;font:700 14px/1 Figtree,sans-serif;cursor:pointer;box-shadow:none}
 #main .ckchips button.active{background:#1a6d7e;color:#fff}
 #main .ckc .hshots .t[hidden]{display:none}
 #main .cktiles{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:12px}
 #main .cktiles button{display:block;padding:0;border:0;background:none;box-shadow:none;text-align:left;cursor:pointer;min-width:0}
 #main .cktiles button[hidden]{display:none}
 #main .cktiles img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
-#main .cktiles b{display:block;font:700 15px/1.25 Inter,sans-serif;color:#191c20;margin:7px 2px 0}
+#main .cktiles b{display:block;font:700 15px/1.25 Figtree,sans-serif;color:#191c20;margin:7px 2px 0}
 #main .ckdp svg{display:block;width:100%;height:auto}
 
 /* Two heads from above: square, so the whole outline shows */

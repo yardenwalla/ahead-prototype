@@ -3,9 +3,9 @@
    in every guide: "Looking ahead." or "Looking back.", then "This fits Leo" where the parent can set the stage, and "Back to now ›".
    Dec 21 (Yarden's mock "A calmer guide header"): "Looking ahead" / "Looking back" and "Back to [the baby's stage] ›" only. */
 (function () {
-  var CSS = '#main .stage-note{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;margin:-6px 4px 10px;font:500 14px/1.35 Inter,system-ui,sans-serif;color:#5d6660}'
+  var CSS = '#main .stage-note{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;margin:-6px 4px 10px;font:500 14px/1.35 Figtree,system-ui,sans-serif;color:#5d6660}'
     + '#main .stage-note span{flex:1 1 auto}'
-    + '#main .stage-note button{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;margin:0!important;min-height:0!important;width:auto!important;font:700 14px/1.35 Inter,system-ui,sans-serif!important;color:var(--sn-ink,#3c4540)!important;cursor:pointer;white-space:nowrap}'
+    + '#main .stage-note button{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;margin:0!important;min-height:0!important;width:auto!important;font:700 14px/1.35 Figtree,system-ui,sans-serif!important;color:var(--sn-ink,#3c4540)!important;cursor:pointer;white-space:nowrap}'
     + '.stage-note-hidden{display:none!important}';
   var style = document.createElement('style'); style.textContent = CSS; (document.head || document.documentElement || {appendChild: function () {}}).appendChild(style);
 

@@ -33,7 +33,7 @@
 #main .ccs .ccs-tiles>div:nth-child(3){background:#fbeee5}
 #main .ccs .ccs-tiles>div:nth-child(4){background:#f8f1da}
 #main .ccs .ccs-tiles svg{width:44px;height:38px;display:block;margin:0 auto 4px}
-#main .ccs .ccs-tiles b{display:block;font:750 16px/1.25 Inter,sans-serif}
+#main .ccs .ccs-tiles b{display:block;font:750 16px/1.25 Figtree,sans-serif}
 #main .ccs .ccs-tiles small{display:block;font-size:14px;line-height:1.35;color:#57502f;margin-top:2px}
 /* the countdown */
 #main .ccs .ccs-when{list-style:none;margin:12px 0 0;padding:0}
@@ -43,11 +43,11 @@
 #main .ccs .ccs-when li:after{content:'';position:absolute;left:8px;top:14px;bottom:-5px;width:1.5px;background:#e4d7ab}
 #main .ccs .ccs-when li:last-child:after{display:none}
 #main .ccs .ccs-when li:last-child:before{background:#6b561c;border-color:#6b561c}
-#main .ccs .ccs-when b{display:block;font:750 16px/1.3 Inter,sans-serif}
+#main .ccs .ccs-when b{display:block;font:750 16px/1.3 Figtree,sans-serif}
 #main .ccs .ccs-when small{display:block;font-size:15px;line-height:1.4;color:#3c4540;margin-top:1px}
 /* Call › Tour › Sign */
 #main .ccs .ccs-seg{height:42px;padding:3px;margin:0 0 12px}
-#main .ccs .ccs-seg button{flex:1;border:0;background:none;border-radius:20px;font:700 16px Inter,sans-serif;color:#6b561c;cursor:pointer;box-shadow:none;padding:0;min-height:0}
+#main .ccs .ccs-seg button{flex:1;border:0;background:none;border-radius:20px;font:700 16px Figtree,sans-serif;color:#6b561c;cursor:pointer;box-shadow:none;padding:0;min-height:0}
 #main .ccs .ccs-seg button.active{background:#6e5a1f;color:#fff}
 /* words to borrow */
 #main .ccs .ccs-say{background:#fdf6e3;margin-top:12px}
@@ -56,20 +56,20 @@
 #main .ccs .ccs-cmp{margin-top:12px}
 #main .ccs .ccs-cmp .hd,#main .ccs .ccs-cmp .cl{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}
 #main .ccs .ccs-cmp .hd{background:#f6ecc6;border-radius:12px;padding:8px 0}
-#main .ccs .ccs-cmp .hd b{font:750 15px Inter,sans-serif}
+#main .ccs .ccs-cmp .hd b{font:750 15px Figtree,sans-serif}
 #main .ccs .ccs-cmp .rw{padding:11px 0;border-bottom:1px solid var(--rule)}
 #main .ccs .ccs-cmp .rw:last-child{border:0;padding-bottom:0}
 #main .ccs .ccs-cmp .lb{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 #main .ccs .ccs-cmp .lb svg{width:24px;height:22px}
-#main .ccs .ccs-cmp .lb b{font:750 16px Inter,sans-serif}
+#main .ccs .ccs-cmp .lb b{font:750 16px Figtree,sans-serif}
 #main .ccs .ccs-cmp .cl span{background:#fbf7ea;border-radius:9px;padding:7px 3px;font-size:14px;line-height:1.25;display:grid;place-items:center;color:#2b2a24}
 #main .ccs .ccs-cmp small{display:block;font-size:14px;color:#5d5a50;margin-top:6px;line-height:1.35}
 /* money */
 #main .ccs .ccs-sum{display:flex;align-items:stretch;gap:6px;margin-top:12px}
 #main .ccs .ccs-sum>div{flex:1;background:#f8f1da;border-radius:14px;padding:11px 8px 12px;text-align:center}
 #main .ccs .ccs-sum>div:last-child{background:#fbeee5}
-#main .ccs .ccs-sum i{align-self:center;font:700 22px Inter,sans-serif;color:#a8935a;font-style:normal}
-#main .ccs .ccs-sum b,#main .ccs .ccs-num b{display:block;font:800 20px/1.2 'Inter Display',Inter,sans-serif;letter-spacing:-.3px}
+#main .ccs .ccs-sum i{align-self:center;font:700 22px Figtree,sans-serif;color:#a8935a;font-style:normal}
+#main .ccs .ccs-sum b,#main .ccs .ccs-num b{display:block;font:800 20px/1.2 Figtree,sans-serif;letter-spacing:-.3px}
 #main .ccs .ccs-sum small,#main .ccs .ccs-num small{display:block;font-size:14px;line-height:1.35;color:#57502f;margin-top:3px}
 #main .ccs .ccs-num{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #main .ccs .ccs-num>div{background:#f8f1da;border-radius:14px;padding:12px}
@@ -79,18 +79,18 @@
 #main .ccs .ccs-vs>div{border-radius:14px;padding:12px}
 #main .ccs .ccs-vs .ok{background:#e2efe6}
 #main .ccs .ccs-vs .no{background:#fbeae0}
-#main .ccs .ccs-vs b{display:block;font:750 16px Inter,sans-serif}
+#main .ccs .ccs-vs b{display:block;font:750 16px Figtree,sans-serif}
 #main .ccs .ccs-vs .ok b{color:#2f6a52}
 #main .ccs .ccs-vs .no b{color:#9a5a3c}
 #main .ccs .ccs-vs small{display:block;font-size:14px;line-height:1.4;color:#3c4540;margin-top:3px}
 /* quiz */
 #main .ccs .ccs-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
-#main .ccs .ccs-choices button{border:1.5px solid #e6dbb4;background:#fffdf6;border-radius:22px;min-height:42px;padding:8px 15px;font:650 16px Inter,sans-serif;color:#2b2a24;cursor:pointer;box-shadow:none}
+#main .ccs .ccs-choices button{border:1.5px solid #e6dbb4;background:#fffdf6;border-radius:22px;min-height:42px;padding:8px 15px;font:650 16px Figtree,sans-serif;color:#2b2a24;cursor:pointer;box-shadow:none}
 #main .ccs .ccs-choices button.on{background:#6e5a1f;border-color:#6e5a1f;color:#fff}
 /* forms */
 #main .ccs .ccs-f{display:block;margin-top:12px}
 #main .ccs .ccs-f:first-child{margin-top:0}
-#main .ccs .ccs-f>span{display:block;font:700 16px Inter,sans-serif;margin-bottom:5px;color:#2b2a24}
+#main .ccs .ccs-f>span{display:block;font:700 16px Figtree,sans-serif;margin-bottom:5px;color:#2b2a24}
 #main .ccs .ccs-f input,#main .ccs .ccs-f textarea{width:100%;border:1.5px solid #ece2c2;background:#fffdf8;border-radius:13px;padding:11px 13px;font:17px/1.4 Figtree,sans-serif;color:#191c20;box-shadow:none;margin:0;min-height:46px}
 #main .ccs .ccs-f textarea{min-height:68px;resize:vertical}
 #main .ccs .ccs-f input:focus,#main .ccs .ccs-f textarea:focus{outline:0;border-color:#a8935a}
@@ -98,25 +98,25 @@
 #main .ccs .ccs-pairf{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-bottom:14px}
 #main .ccs .ccs-pairf .ccs-f{margin-top:12px}
 #main .ccs .card .complete{margin-bottom:0}
-#main .ccs .ccs-save{display:block;width:100%;min-height:46px;border:0;border-radius:24px;background:#6e5a1f;color:#fff;font:750 16px Inter,sans-serif;cursor:pointer;margin:2px 0 12px;box-shadow:none}
+#main .ccs .ccs-save{display:block;width:100%;min-height:46px;border:0;border-radius:24px;background:#6e5a1f;color:#fff;font:750 16px Figtree,sans-serif;cursor:pointer;margin:2px 0 12px;box-shadow:none}
 #main .ccs .ccs-check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--rule);cursor:pointer}
 #main .ccs .ccs-check:first-child{border-top:0}
 #main .ccs .ccs-pick .ccs-check{padding:0}
 #main .ccs .ccs-check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-height:0;flex:none;border:1.8px solid #b8a774;border-radius:7px;background:#fff;margin:1px 0 0;padding:0}
 #main .ccs .ccs-check input:checked{background:#6e5a1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat;border-color:#6e5a1f}
-#main .ccs .ccs-check b{display:block;font:700 16px/1.3 Inter,sans-serif}
+#main .ccs .ccs-check b{display:block;font:700 16px/1.3 Figtree,sans-serif}
 #main .ccs .ccs-check small{display:block;font-size:14px;line-height:1.4;color:#5d5a50;margin-top:2px}
 #main .ccs .ccs-fold summary,#main .ccs .ccs-sec .hd{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;box-shadow:none;font-family:inherit}
 #main .ccs .ccs-fold summary::-webkit-details-marker{display:none}
 #main .ccs .ccs-fold .ic,#main .ccs .ccs-sec .ic{width:42px;height:42px;border-radius:50%;background:var(--butter);display:grid;place-items:center;flex:none}
 #main .ccs .ccs-fold .ic svg,#main .ccs .ccs-sec .ic svg{width:30px;height:28px}
 #main .ccs .ccs-fold .t,#main .ccs .ccs-sec .t{flex:1;min-width:0}
-#main .ccs .ccs-fold .t b,#main .ccs .ccs-sec .t b{display:block;font:800 18px/1.2 'Inter Display',Inter,sans-serif;letter-spacing:-.2px}
+#main .ccs .ccs-fold .t b,#main .ccs .ccs-sec .t b{display:block;font:800 18px/1.2 Figtree,sans-serif;letter-spacing:-.2px}
 #main .ccs .ccs-fold .t small,#main .ccs .ccs-sec .t small{display:block;font-size:14px;line-height:1.4;color:#5d5a50;margin-top:1px}
 #main .ccs .ccs-fold[open] .chev{transform:rotate(90deg)}
 #main .ccs .ccs-fold .cc-checks{margin-top:10px;background:none;border:0;padding:0;box-shadow:none}
 #main .ccs .ccs-sec{padding:13px 14px}
-#main .ccs .ccs-sec em{font:700 15px Inter,sans-serif;font-style:normal;color:#6b561c;background:var(--butter);border-radius:18px;padding:8px 14px}
+#main .ccs .ccs-sec em{font:700 15px Figtree,sans-serif;font-style:normal;color:#6b561c;background:var(--butter);border-radius:18px;padding:8px 14px}
 #main .ccs .ccs-edit{margin-top:14px;padding-top:2px;border-top:1px solid var(--rule)}
 #main .ccs .ccs-acc{margin-bottom:12px}
 /* buttons: the app's base style left-aligns them */
@@ -131,7 +131,7 @@
 #main .ccs .ccs-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
 #main .ccs .ccs-trio .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 7px}
 #main .ccs .ccs-trio .ic svg{width:36px;height:32px;display:block}
-#main .ccs .ccs-trio b{display:block;font:700 16px/1.25 Inter,sans-serif}
+#main .ccs .ccs-trio b{display:block;font:700 16px/1.25 Figtree,sans-serif}
 #main .ccs .ccs-trio small{display:block;font-size:14px;line-height:1.35;color:#5d5a50;margin-top:2px}
 /* a count you can see */
 #main .ccs .ccs-heads{display:flex;align-items:center;justify-content:center;gap:10px;background:#fbf5e1;border-radius:14px;padding:14px 10px;margin-top:12px}
@@ -139,7 +139,7 @@
 #main .ccs .ccs-heads>svg:first-child{width:68px;height:60px}
 #main .ccs .ccs-heads i{width:1.5px;height:44px;background:#dccf9d}
 #main .ccs .ccs-bottles>svg:first-child{width:52px;height:46px}
-#main .ccs .ccs-bottles em{font:700 22px/1 Inter,sans-serif;font-style:normal;color:#6b561c}
+#main .ccs .ccs-bottles em{font:700 22px/1 Figtree,sans-serif;font-style:normal;color:#6b561c}
 #main .ccs .ccs-bottles .plus{border:1.5px dashed #a8935a;border-radius:14px;padding:6px 4px;background:#fff;display:grid}
 /* a labeled photo in the top card sits where the plain photo does */
 #main .ccs .hero .photo{margin-top:0}
@@ -153,6 +153,6 @@
 #main .ccs .ccs-trio.wide3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);gap:4px}
 /* compare: one question at a time, four full-width answers (Dec 23) */
 #main .ccs .ccs-cq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-#main .ccs .ccs-cq button{font:650 15px/1.2 Inter,sans-serif;color:#4f4015;background:#f8f1da;border:1.5px solid transparent;border-radius:999px;padding:0 14px;min-height:44px}
+#main .ccs .ccs-cq button{font:650 15px/1.2 Figtree,sans-serif;color:#4f4015;background:#f8f1da;border:1.5px solid transparent;border-radius:999px;padding:0 14px;min-height:44px}
 #main .ccs .ccs-cq button.on{background:#6b561c;color:#fff}
 #main .ccs [data-q][hidden]{display:none}

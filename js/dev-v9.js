@@ -102,7 +102,7 @@
       next: ['9–11 months', 'Pulling {r} up.', 'Everything at {p} height is fair game.']
     },
     12: {
-      kick: 'Getting up and around · 9–11 months', title: ['Look who’s getting up in the world.'],
+      kick: 'Getting up and around · 9–11 months', title: ['Look who’s getting up in the world now.'],
       lead: 'Pulling up turns into cruising, and those first steps may be getting close.',
       states: [
         { tab: 'Pulling to stand', img: D + 'walk-pull.jpg', pos: '50% 0%', alt: 'A baby pulling up on the sofa', b: 'Using the couch or a table.', s: 'Getting back down takes a little longer to learn.', l: ['How standing develops', area(12, 'Movement')] },

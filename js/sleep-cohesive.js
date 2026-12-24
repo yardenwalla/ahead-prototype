@@ -23,7 +23,7 @@
     arms: f => art(`<circle cx="46" cy="20" r="9" fill="${f || PEACH}"/><path fill="#fff" d="M36 34h20l3 30H33Z"/><path d="M36 38 22 24M56 38l14-14M40 64l-2 8M52 64l2 8"/><path d="M18 18l-4-4M74 18l4-4" stroke-width="2.2"/>`, false),
     pajamas: f => art(`<path fill="${f || TINT}" d="M36 14q10 8 20 0l16 8-6 14-6-3v35H32V33l-6 3-6-14Z"/><path d="M40 15q6 6 12 0M46 40v24"/><circle cx="46" cy="44" r="1.6" fill="${INK}"/><circle cx="46" cy="54" r="1.6" fill="${INK}"/>`),
     music: f => art(`<circle cx="30" cy="60" r="9" fill="${f || LAV}"/><circle cx="62" cy="54" r="9" fill="${f || LAV}"/><path d="M39 60V22l32-8v40M39 32l32-8"/>`),
-    crib: f => art(`<rect x="14" y="20" width="66" height="44" rx="4" fill="${f || PEACH}"/><path d="M14 46h66M26 20v26M38 20v26M50 20v26M62 20v26M18 64v8M76 64v8"/>`),
+    crib: f => art(AHEAD_DRAW.crib(f || PEACH)),
     clock: f => art(`<circle cx="46" cy="42" r="27" fill="${f || CREAM}"/><path d="M46 27v16l10 6"/>`),
     heart: f => art(`<path fill="${f || LAV}" d="M43 70C33 64 8 48 9 29 10 10 34 9 43 27 53 8 78 12 79 31c1 18-25 33-36 39Z"/><path d="M22 29q1-7 8-9"/>`),
     cloud: f => art(`<path fill="${f || TINT}" d="M26 60a14 14 0 0 1 0-28 18 18 0 0 1 34-6 14 14 0 0 1 8 34Z"/>`),
@@ -45,7 +45,7 @@
   const VIZ = {
     nb: () => `<div class="viz"><p class="vh">${F('One little stretch · example')}</p>${lanes([['{S}', [['up', 1, 'Feed'], ['sl', 4, 'Asleep'], ['up', 1, 'Up']]], ['You', [['up', 2, 'Up'], ['sl', 3, 'Asleep'], ['up', 1, 'Up']]]])}</div>`,
     ln: () => `<div class="viz"><p class="vh">${F('One example of how nights stretch')}</p>${lanes([['Before', [['lt', 2, '2 hrs'], ['gap', 4, '']]], ['Now', [['sl', 4, '4 hrs'], ['gap', 2, '']]]])}</div>`,
-    sm: () => `<div class="viz"><p class="vh">${F('What happens in a stretch of sleep')}</p><div class="wave"><svg viewBox="0 0 300 92" aria-hidden="true"><text x="0" y="20" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Lighter')}</text><text x="0" y="84" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Deeper')}</text><path d="M52 24 C72 24 78 80 102 80 S132 24 152 24 S182 80 202 80 S232 24 252 24 S276 50 296 56" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="152" cy="24" r="5" fill="#e0a64e"/><text x="152" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a26" font-family="Inter,sans-serif">${F('May wake here')}</text></svg></div></div>`,
+    sm: () => `<div class="viz"><p class="vh">${F('What happens in a stretch of sleep')}</p><div class="wave"><svg viewBox="0 0 300 92" aria-hidden="true"><text x="0" y="20" font-size="11" fill="#55605f" font-family="Figtree,sans-serif">${F('Lighter')}</text><text x="0" y="84" font-size="11" fill="#55605f" font-family="Figtree,sans-serif">${F('Deeper')}</text><path d="M52 24 C72 24 78 80 102 80 S132 24 152 24 S182 80 202 80 S232 24 252 24 S276 50 296 56" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="152" cy="24" r="5" fill="#e0a64e"/><text x="152" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a26" font-family="Figtree,sans-serif">${F('May wake here')}</text></svg></div></div>`,
     tn: () => {
       const L = 7 * 60, R = 19.5 * 60, pct = m => ((m - L) / (R - L) * 100).toFixed(1) + '%';
       const naps = [[9 * 60, 10.5 * 60, 'Morning'], [12.75 * 60, 14.25 * 60, 'Afternoon'], [16.5 * 60, 17 * 60, 'Catnap']];
@@ -95,7 +95,7 @@
         { h: 'Asleep in your arms. Wide awake in the bassinet.', p: '{Wake|Wakes} as you put {o} down? Go slower.',
           tiles: [[N + 'nb-close-b.jpg', 'Walk with {o}', 'About 5 minutes'], [N + 'sl-close.jpg', 'Sit together', '5–8 minutes more'], [N + 'sl-bottom.jpg', 'Lay {o} down', 'Gently, on {p} back']],
           links: [['Putting {o} down without waking', 'Sleep:d:transfer'], ['A safe little spot to sleep', 'Sleep:safe']] },
-        { tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Let’s get you a little sleep, too.',
+        { tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Let’s get you some sleep.',
           p: 'Say yes when someone offers a turn. Nodding off? Put {o} down first.',
           flinks: [['Ways to get more sleep', 'Sleep:d:yoursleep']] }],
       next: ['usually 1–3 months', 'Longer nights are ahead.', 'Little by little, sleep starts to stretch.', 'stage:1']
@@ -116,7 +116,7 @@
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
           flinks: [['Fussy evenings and bedtimes', 'Sleep:d:fussy:young']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, the swaddle comes off.',
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, no more swaddle.',
           p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
           flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }],
       next: ['around 4 months', 'Weren’t we sleeping better?', '{P} sleep is growing up. Nights may get bumpier.', 'stage:2']
@@ -133,7 +133,7 @@
           tiles: [[N + 'sm-wind.jpg', 'Wind {o} down', 'Same little steps'], [N + 'sm-drowsy.jpg', 'Lay {o} down', 'Sleepy but awake'], [N + 'sm-moment.jpg', 'Give {o} time', 'Help if needed']],
           after: 'Still needs you? That’s okay. Try another night.',
           links: [['Ways to practice falling asleep', 'Sleep:d:settle4'], ['Thinking about sleep training?', 'Sleep:settle']] },
-        { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'And if {s} {roll|rolls} over in {p} sleep?',
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'What if {s} {roll|rolls} asleep?',
           p: 'Lay {o} on {p} back. Rolling both ways? No need to flip {o} back.',
           flinks: [['Keeping {p} sleep safe as {s} {roll|rolls}', 'Sleep:d:rolling']] }],
       next: ['usually from 4 months', 'A routine? Finally. Sort of.', 'A more predictable day may be ahead.', 'stage:3']
@@ -148,17 +148,17 @@
         { h: 'That last little nap has a big job.', p: 'Just enough to get {o} to bedtime.',
           pick: 'bed',
           links: [['What a three-nap day can look like', 'Sleep:d:day:2'], ['And if {s} {skip|skips} it?', 'Sleep:d:naphelp:skip']] },
-        { h: 'But naps don’t always go to plan.', corner: 'clock', p: 'One short or missed nap can throw off the rest of the day.',
+        { h: 'But naps can go off plan.', corner: 'clock', p: 'One short or missed nap can throw off the rest of the day.',
           bubbles: [['clock', 'Up already?', 'Sleep:d:shortnap'], ['moon', 'Still asleep?', 'Sleep:d:napwake'], ['heart', 'Won’t nap at all?', 'Sleep:d:naphelp:fight']],
           after: 'Up early and calm? Give {o} a moment. {S} may not be done yet.',
           links: [['What to do when a nap goes off plan', 'Sleep:d:naps']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Ready for {p} own room?',
           p: 'Share a room, not a bed, for at least 6 months.',
           flinks: [['Moving {o} to {p} own room', 'Sleep:d:where']] }],
-      next: ['usually 6–9 months', 'A day you can actually plan around.', 'Once that catnap fades, {p} day stretches out.', 'stage:4']
+      next: ['usually 6–9 months', 'A day you can plan around.', 'Once that catnap fades, {p} day stretches out.', 'stage:4']
     },
     { // Two naps
-      eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can actually plan around.',
+      eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can plan around.',
       lead: 'As that last little nap fades, there’s more time between the other two.', viz: 'tw',
       stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       cap: 'Lunch with a friend? Why not.',
@@ -170,7 +170,7 @@
         { h: 'So when can you make plans?', p: 'A regular wake-up time gives the day its rhythm.',
           pick: 'wake',
           links: [['How to set {p} regular nap times', 'Sleep:d:regular']] },
-        { h: 'Well, so much for the schedule.', corner: 'clock', p: 'Some days won’t go quite to plan.',
+        { h: 'So much for the schedule.', corner: 'clock', p: 'Some days won’t go quite to plan.',
           bubbles: [['sun', 'Awake way too early?', 'Sleep:d:hiccup:early'], ['clock', 'A very short nap?', 'Sleep:d:shortnap'], ['moon', 'Missed the second nap?', 'Sleep:d:naphelp:skip']],
           after: 'Missed one? Try again, or make bedtime earlier.',
           links: [['When naps go off plan', 'Sleep:d:naps']] },
