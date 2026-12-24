@@ -44,7 +44,8 @@ function card(c){
   if(c.note) i+=`<p class="fnote">${c.note}</p>`;
  const bb=(FM()&&c.bubblesF)?c.bubblesF:c.bubbles;
  if(bb) i+=`<div class="prompts">${bb.map(([k,q,g],n)=>`<a class="prompt"${GOA(g)}><span class="qicon c${n}">${nom(A[k]('#fff'))}</span><span class="bubble">${q}</span></a>`).join('')}</div>`;
- if(c.qrows) i+=`<div class="rows">${c.qrows.map(([k,t,s,g],n)=>`<a class="r"${GOA(g)}><span class="ic c${n}">${nom(A[k]('#fff'))}</span><span class="t"><b>${t}</b><small>${s}</small></span><span class="chev">›</span></a>`).join('')}</div>`;
+ const qq=(FM()&&c.qrowsF)?c.qrowsF:c.qrows;
+ if(qq) i+=`<div class="rows">${qq.map(([k,t,s,g],n)=>`<a class="r"${GOA(g)}><span class="ic c${n}">${nom(A[k]('#fff'))}</span><span class="t"><b>${t}</b><small>${s}</small></span><span class="chev">›</span></a>`).join('')}</div>`;
  if(c.steps) i+=`<div class="steps3">${c.steps.map((s,n)=>(n?'<span class="ar">›</span>':'')+`<div class="s${s[3]?' on':''}"><span class="ic">${nom(A[s[0]](s[3]?MINTF:undefined))}</span><b>${s[1]}</b><small>${s[2]}</small></div>`).join('')}</div>`;
  if(c.tiles) i+=tiles(c.tiles,c.tiles.length===2?'two':'three');
  if(c.comboA) i+=`<div class="combo">${nom(A[c.comboA[0]]())}<div><strong>${c.comboA[1]}</strong><small>${c.comboA[2]}</small></div></div>`;
@@ -114,7 +115,7 @@ window.FDX_STAGES=[
  cards:[
   {h:'And then {s’s} hungry again.',p:'Day, night… what’s the difference?',html:TOD},
   {h:'But {are|is} {s} getting enough?',p:'@daylabel',stats:[['Feeds','8–12','In 24 hours'],['Wet diapers','6+','A day'],['Poops','3+','A day']],statsF:[['Feeds','8–12','In 24 hours'],['Wet diapers','5+','A day'],['Poops','1+','A day']],after:'Alongside steady growth at {p} checkups.',vit:['A little extra vitamin D.','Breast milk alone doesn’t have enough. Daily drops fill the gap.'],vitF:['A little extra vitamin D.','Formula has some, but not enough yet. Daily drops fill the gap.'],links:[['Signs {s’s} getting enough','enough']]},
-  {h:'Not every feed goes to plan.',corner:'bottle',bubblesF:[['drop','Spitting up?','spitup','spitup'],['face','Gassy or fussy?','gas','gas'],['clock','Too sleepy to feed?','challenges','challenges']],p:'Some feeds are just harder. Here’s help for the usual bumps.',bubbles:[['drop','Spitting up?','spitup','spitup'],['heart','Sore nipples?','hurts','hurts'],['clock','Too sleepy to feed?','challenges','challenges']],links:[['When feeding isn’t going smoothly','challenges']]},
+  {h:'Not every feed goes to plan.',corner:'bottle',qrowsF:[['drop','Spitting up?','It looks like more than it is.','spitup'],['face','Gassy or fussy?','Little ways to ease {p} tummy.','gas'],['clock','Too sleepy to feed?','What to try, and when to call.','challenges']],p:'Some feeds are just harder. Here’s help for the usual bumps.',qrows:[['drop','Spitting up?','It looks like more than it is.','spitup'],['heart','Sore nipples?','Let’s start with {p} latch.','hurts'],['clock','Too sleepy to feed?','What to try, and when to call.','challenges']],links:[['When feeding isn’t going smoothly','challenges']]},
   {tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'And how are you doing?',p:'Sore, leaky or just tired? You don’t have to figure it out alone.',flinks:[['Pumping & bottles','bottles'],['When feeding hurts','hurts']],flinksF:[['Bottles & formula','bottles'],['When feeding is hard','challenges']]}],
  next:['from about 6 weeks','A little more life between feeds.','Feeds start to spread out, little by little.']},
 {eyebrow:'Milk feeds · 6 weeks–4 months',title:'A little more life between feeds.',lead:'Milk is still {p} whole menu, just not your whole day.',
@@ -159,7 +160,7 @@ window.FDX_STAGES=[
  cards:[
   {tint:'gtk',eyebrow:'Good to know',spot:'grapes',h:'Some foods need a quick fix.',p:'Quarter grapes lengthwise and spread nut butter thinly.',flinks:[['How to make {p} portion safe','rfswaiton'],['Choking first aid','rfsgag']]},
   {h:'So where does milk fit in now?',p:'{S’s} joining you for meals, but breast milk or formula is still {p} main nutrition until one.',day:['One way {p} day might look',[['Morning',['m','Milk'],['f','Breakfast']],['Midday',['m','Milk'],['f','Lunch']],['Afternoon',['m','Milk'],['f','Snack']],['Evening',['f','Dinner'],['m','Milk at bed']]]],after:'An example, not a schedule. Follow {p} cues.',links:[['{P} day of meals & milk','mlday']]},
-  {h:'{S} {has} {p} own ideas about dinner.',corner:'bowl',p:'Start with a little. You can always offer more.',bubbles:[['bottle','All milk, no meals?','mlmilk','mlmilk'],['heart','Less interested in milk?','ffmilk','ffmilk'],['bowl','Barely touched {p} dinner?','mlamount','mlamount']],after:'Eating poorly for days, or fewer wet diapers? Call {p} pediatrician.',links:[['Balancing {p} milk & meals','mlamount']]},
+  {h:'{S} {has} {p} own ideas about dinner.',corner:'bowl',p:'Start with a little. You can always offer more.',qrows:[['bottle','All milk, no meals?','Try the meal first.','mlmilk'],['heart','Less interested in milk?','Try the milk first.','ffmilk'],['bowl','Barely touched {p} dinner?','It evens out over the week.','mlamount']],links:[['Balancing {p} milk & meals','mlamount']]},
   {tint:'peach',eyebrow:'A little heads up',spot:'cup',h:'Then, just like that, {s} {turn|turns} one.',p:'Food will start taking the lead.',flinks:[['Milk, cups & meals at one','mlone']]}]}
 ];
 })();
