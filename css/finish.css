@@ -10,11 +10,10 @@
 #main :is(.hic,.qicon,.ic,.iconTile,.sq) svg :is(path,rect,circle,ellipse){stroke-width:1.7px!important}
 
 /* 2. One icon: a round disc in the guide's own color. Rows 44, sets of three 60. */
-#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq){width:44px!important;height:44px!important;border-radius:50%!important;background:var(--t)!important;display:grid;place-items:center;flex:none}
+#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq){width:44px!important;height:44px!important;border-radius:50%!important;display:grid;place-items:center;flex:none}
 #main :is(.hic,.r>.ic,.iconTile,.ir2>.sq)>svg{width:28px!important;height:25px!important;display:block}
-#main .symptoms .qicon,#main .trio .qicon,#main .symptoms .hic{width:60px!important;height:60px!important;border-radius:50%!important;background:var(--t)!important;display:grid;place-items:center;margin:0 auto 6px}
+#main .symptoms .qicon,#main .trio .qicon,#main .symptoms .hic{width:60px!important;height:60px!important;border-radius:50%!important;display:grid;place-items:center;margin:0 auto 6px}
 #main .symptoms .qicon>svg,#main .trio .qicon>svg{width:38px!important;height:33px!important}
-#main .prompt .qicon{background:var(--t)!important}
 #main .is-911 .hic,#main .hurg .hic{background:#fff!important}
 
 /* 3. One drawing size in cards: a 68px disc, centered on the text. White on a tinted card. */
@@ -51,9 +50,13 @@
 #main .card:has(>.corner)>h2~p:nth-of-type(1){grid-column:1;grid-row:2}
 #main .card:has(>.corner)>.corner{grid-column:2;grid-row:1/3;align-self:center;float:none;margin:0!important}
 
-/* 8. Side-by-side boxes: the guide's color. Peach only when one of them means stay home, stop or call. */
-#main .ccs-tiles>div,#main .slx .cpair .pairitem{background:var(--t)!important}
-#main .ccs .card.gtk,#main .card.feature.gtk:not(.peach),#main .card.feature.mint{background:var(--t)}
+/* 8. Color helps you read (Yarden, Dec 23): sets of icons and boxes keep their mix of soft colors. Safety stays in its one sand. */
+#main .iconTile.pk{background:#fbeee8!important}
+#main [data-overview]:not([data-overview="Safety"]) .fin-disc{background:var(--t)}
+#main [data-overview]:not([data-overview="Safety"]) :is(.fin-trio,.fin-flow)>div:nth-of-type(2) .fin-disc{background:#fbebdf}
+#main [data-overview]:not([data-overview="Safety"]) :is(.fin-trio,.fin-flow)>div:nth-of-type(3) .fin-disc{background:#e6e9f8}
+#main [data-overview]:not([data-overview="Safety"]) .card:nth-of-type(3n+1)>.corner{background:#fbebdf}
+#main [data-overview]:not([data-overview="Safety"]) .card:nth-of-type(3n+2)>.corner{background:#e6e9f8}
 
 /* 9. Text uses the whole card, so lines don't break early. */
 #main [data-overview] :is(.card,.next,.feature .copy,.hero) :is(h1,h2,p,small){max-width:none!important}
@@ -61,10 +64,16 @@
 /* 10. Top-card drawings on a clean disc. */
 #main .hero :is(.ckart,.sftop-art,.art112),#main .hero .oa>svg.sd-art{border-radius:50%;background:radial-gradient(closest-side,#ffffffb8 0 74%,transparent 75%)}
 #main .card svg.fin-curve{width:100%!important;height:auto!important;max-width:none!important}
-#main .ccs .card.gtk .eyebrow{color:#6b561c}#main .ccs .card.gtk .spot svg{stroke:#6b561c}
-#main .ccs .ccs-vs .ok{background:var(--t)!important}#main .ccs .ccs-vs .ok b{color:#6b561c!important}
-#main .ccs .card.gtk .spot svg :is(path,rect,circle,ellipse){stroke:#6b561c}
 #main .card:is(.peach,.hpeach) .eyebrow{color:#8f4a32!important}
 #main .card:has(>.corner)>h2{align-self:end}#main .card:has(>.corner)>h2~p:nth-of-type(1){align-self:start}
 #main .card>.corner>svg{width:50px!important;height:43px!important}
-#main .card.gtk.feature .spot svg[stroke="#2f7a55"] *,#main .ccs .card.gtk .spot *{stroke:#6b561c!important}
+#main .card.gtk.feature .spot svg[stroke="#2f7a55"] *,
+/* 11. Everyday care's new pieces */
+#main .fin-qa .q{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e8eae5}
+#main .fin-qa .q:first-child{border-top:0;padding-top:10px}#main .fin-qa .q:last-child{padding-bottom:2px}
+#main .fin-qa b{display:block;font:700 16px/1.3 Figtree,sans-serif;color:#191c20}#main .fin-qa p{margin:2px 0 0;font-size:15px!important;line-height:1.4}
+#main .fin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px;margin-top:14px}
+#main .fin-stats>div{border-radius:14px;padding:14px 12px;background:var(--t)}#main .fin-stats>.c1{background:#fbebdf}
+#main .fin-stats strong{display:block;font:800 26px/1.1 Figtree,sans-serif;letter-spacing:-.02em;color:#191c20}#main .fin-stats small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#3c4540;margin-top:3px}
+#main .hsk .hero .hph{margin-top:0}
+#main .fin-sq .hshots img{aspect-ratio:1!important;border-radius:14px}
