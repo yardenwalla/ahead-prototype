@@ -138,7 +138,7 @@
     },
     { // Three naps
       eyebrow: 'Three naps · usually 4–9 months', title: 'A routine? Finally. Sort of.',
-      lead: '{S’s} staying awake longer. Three naps may be all {s} {need|needs}.', viz: 'tn',
+      lead: '{S’s} staying awake longer, so it’s often two main naps and a little top-up.', viz: 'tn',
       stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       
       link: ['Can we put naps on the calendar yet?', 'Sleep:d:predictable'],
