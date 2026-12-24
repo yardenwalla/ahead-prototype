@@ -80,9 +80,9 @@
       lead: '{S’s} not just watching anymore. {S’s} starting to answer you and reach for things.',
       photo: [D + 'hero-2.jpg?v=3', '60% 50%', 'A mom face to face with her baby'],
       cards: [
-        { h: 'Your first little conversations.', p: 'Say something, then give {o} a chance to answer.',
+        { h: 'Your first little conversations.', p: 'Say something, then wait. A smile or a wiggle counts as an answer.',
           chat: [['smile', '“Hi, Maya!”', 'You'], ['clock', 'Give {o} a beat.', 'You pause'], ['chat', '“Aah!”', '{P} turn']],
-          after: 'A smile or a wiggle counts as an answer.', links: [['More ways to chat with {o}', 'chg:Development:d:sounds:4']] },
+          links: [['More ways to chat with {o}', 'chg:Development:d:sounds:4']] },
         { h: 'Wait, did {s} just swipe at that?', p: 'First a swipe, then a toy {s} can hold. Give {o} something easy to reach.',
           tiles: [[D + 'toy-gym.jpg', 'Toy overhead', 'Look and swipe'], [D + 'toy-rattle.jpg', 'Light rattle', 'Hold and shake'], [D + 'toy-mirror.jpg', 'Baby mirror', 'A face to study']],
           links: [['How grasping develops', 'chg:Development:d:hands:4']] },
@@ -115,9 +115,9 @@
       lead: 'Sitting changes more than {p} view. Look what {s} can do once both hands are free.',
       photo: [D + 'gen/hero-sit-play.jpg', '50% 50%', 'A baby sitting by a basket of toys, a block in one hand'],
       cards: [
-        { h: 'From balancing to playing.', p: 'At first, {p} hands are busy holding {o} up.',
+        { h: 'From balancing to playing.', p: 'First {p} hands hold {o} up. Once they’re free, pass a ring or tap two blocks.',
           tiles: [[D + 'm6-leans-on-hands.jpg', 'Hands down', 'Finding {p} balance'], [D + 'sit-hands.jpg', 'Hands free', 'Ready to play']],
-          after: 'Try passing a ring, emptying a toy basket or tapping two blocks.', links: [['How sitting develops', 'chg:Development:d:sitting:9']] },
+          links: [['How sitting develops', 'chg:Development:d:sitting:9']] },
         { tint: 'peach', eyebrow: 'A little heads up', spot: 'shield', h: 'Soon, {s’ll} be on the move.', p: 'Rolling, scooting or crawling, {s’ll} find {p} own way. Babyproof before {s} {get|gets} there.',
           flinks: [['Get the house ready', 'topic:Safety'], ['How babies get moving', 'chg:Development:d:moving']] }],
       firsts: ['{S’s} making connections.', [['eye', 'Searching for a dropped toy', '{S’s} learning it’s still there.', 'Thinking', /(look|drop|hid)/i, 'figuring:9'],

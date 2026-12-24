@@ -87,7 +87,7 @@
       stats: [[AWAKE, '45–60 min', 'Feeds included'], [ASLEEP, '16–17 hrs', 'In short stretches']],
       cards: [
         { h: 'And just like that, {s’s} tired again.', p: '{S} may only be awake for a feed and a change.',
-          after: 'Early on, wake {o} for feeds as advised.',
+          
           links: [['Spot {p} sleepy signs', 'Sleep:d:steps0'], ['When can I stop waking {o}?', 'Feeding:mock:v3:wake']] },
         { h: 'Goodness, {s’s} a noisy sleeper.', p: 'You’ve finally put {o} down. Is {s} actually waking up?',
           qrows: [['sound', 'Grunting and wriggling?', '{S} might still be asleep.', 'Sleep:d:wakes'], ['face', 'Arms suddenly flying up?', 'That may be {p} startle reflex.', 'Sleep:d:swaddle'], ['bottle', 'Hungry again?', 'Look for {p} hunger cues.', 'Feeding:mock:v3:feeddeck']],
@@ -102,9 +102,9 @@
     },
     { // Longer nights
       eyebrow: 'Longer nights · usually 1–3 months', title: 'Wait… was that four hours?!',
-      lead: 'Those little stretches are finally getting longer.', viz: 'ln',
+      lead: 'A “full night” may be just 5–6 hours at this age. It still feels huge.', viz: 'ln',
       stats: [[AWAKE, '1–1½ hrs', 'Between sleeps'], [ASLEEP, '14–17 hrs', 'Naps included']],
-      cap: 'A “full night” may mean just 5–6 hours. That longer stretch can still feel huge.',
+      
       cards: [
         { h: 'Day and night. It’s starting to click.', p: 'The same feed can feel quite different at different times.',
           pair: [['sun', 'During the day', 'Light, chats and play.'], ['moon', 'At night', 'Dim, quiet and boring.']],
@@ -140,7 +140,7 @@
       eyebrow: 'Three naps · usually 4–9 months', title: 'A routine? Finally. Sort of.',
       lead: '{S’s} staying awake longer. Three naps may be all {s} {need|needs}.', viz: 'tn',
       stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
-      cap: 'Two main naps and a little top-up. A familiar rhythm, even if the times change.',
+      
       link: ['Can we put naps on the calendar yet?', 'Sleep:d:predictable'],
       cards: [
         { h: 'That last little nap has a big job.', p: 'Just enough to get {o} to bedtime.',
@@ -158,7 +158,7 @@
       eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can plan around.',
       lead: 'As that last little nap fades, there’s more time between the other two.', viz: 'tw',
       stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
-      cap: 'Lunch with a friend? Why not.',
+      
       cards: [
         { h: 'Is that last nap on its way out?', p: 'Look for a pattern. Two naps today and three tomorrow is okay.',
           round: [['cloud', 'Often skipping', 'the catnap'], ['sun', 'Happy awake', 'for longer'], ['moon', 'Bedtime', 'creeping later']],

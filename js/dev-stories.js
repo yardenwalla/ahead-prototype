@@ -84,7 +84,7 @@
     + sec('There’s more than one way across.', 'Crawling often starts between 6 and 10 months. Some babies skip it.', round([['belly', 'Army crawl', 'On {p} tummy'], ['bottom', 'Scooting', 'On {p} bottom'], ['roll', 'Rolling', 'Over and over']]))
     + `<section class="card"><h2>${F('Always dragging one side?')}</h2><p>${F('Tell {p} pediatrician. Mention it, too, if {s’s} not getting around by 12 months.')}</p></section>`
     + heads(LOOK, 'Now, look from down there.', 'Cords, coins, the stairs. What could {s} get to?', ['Get the house ready', 'safety-stage:rolling'])
-    + sec('Give {o} somewhere to go.', 'A favorite toy, just out of reach, is often all it takes.', `<img class="dvst-wide" src="${D}play-toy-reach.jpg" alt="${F('A baby on hands and knees, looking at a soft ball')}"><p class="after">${F('Getting frustrated? Move it a little closer.')}</p>`));
+    + sec('Give {o} somewhere to go.', 'A favorite toy, just out of reach, often does it. Frustrated? Move it a little closer.', `<img class="dvst-wide" src="${D}play-toy-reach.jpg" alt="${F('A baby on hands and knees, looking at a soft ball')}">`));
 
   /* ---------- The other eight (Dec 21) ----------
      R(kind, ref) finds a stage's milestone by its real name, so "Seen it" always saves the same skill as All milestones. */
