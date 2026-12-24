@@ -1,0 +1,69 @@
+/* Ahead · one finish for every guide (Dec 23). Loaded last.
+   The guides were built one at a time, so icons, drawings and tip cards drifted. This sets one rule for each, in one place. */
+#main{--t:#f1eee6;--d:#fff}
+#main [data-overview="Development"]{--t:#ebe6f8}#main [data-overview="Sleep"]{--t:#e7eefa}#main [data-overview="Daily rhythm"]{--t:#e3f1f4}
+#main [data-overview="Out and about"]{--t:#fde8dc}#main [data-overview="Safety"]{--t:#faeed3}#main [data-overview="Health"]{--t:#e5f2e9}
+#main [data-overview="Childcare"]{--t:#f8f0d2}#main [data-overview="Feeding"]{--t:#f9e8e6}
+
+/* 1. One line. The same weight at every size, in every drawing. */
+#main :is(.corner,.spot,.bd,.ccs-corner,.ckart,.sd-art,.sf-top-art,.sftop-art,.art112,.fin-disc,.cribs,.diagram,.hic,.qicon,.ic,.iconTile,.sq,.pairitem) svg :is(path,rect,circle,ellipse),#main :is(svg.sd-art,svg.sf-top-art,svg.cv-art,.fin-curve,.cribs,.diagram svg) :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:2px!important}
+#main :is(.hic,.qicon,.ic,.iconTile,.sq) svg :is(path,rect,circle,ellipse){stroke-width:1.7px!important}
+
+/* 2. One icon: a round disc in the guide's own color. Rows 44, sets of three 60. */
+#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq){width:44px!important;height:44px!important;border-radius:50%!important;background:var(--t)!important;display:grid;place-items:center;flex:none}
+#main :is(.hic,.r>.ic,.iconTile,.ir2>.sq)>svg{width:28px!important;height:25px!important;display:block}
+#main .symptoms .qicon,#main .trio .qicon,#main .symptoms .hic{width:60px!important;height:60px!important;border-radius:50%!important;background:var(--t)!important;display:grid;place-items:center;margin:0 auto 6px}
+#main .symptoms .qicon>svg,#main .trio .qicon>svg{width:38px!important;height:33px!important}
+#main .prompt .qicon{background:var(--t)!important}
+#main .is-911 .hic,#main .hurg .hic{background:#fff!important}
+
+/* 3. One drawing size in cards: a 68px disc, centered on the text. White on a tinted card. */
+#main .card>.corner,#main .ccs-corner,#main .feature .spot,#main .feature .bd{width:68px!important;height:68px!important;border-radius:50%;background:var(--t);display:grid!important;place-items:center;flex:none;overflow:visible}
+#main .feature :is(.spot,.bd){background:#fff}
+#main :is(.card>.corner,.ccs-corner,.feature .spot,.feature .bd)>svg{width:44px!important;height:38px!important;display:block;margin:0!important}
+#main :is(.corner,.spot,.bd,.ccs-corner) svg path[d^="M80 9l4-7"],#main :is(.corner,.spot,.bd,.ccs-corner)>svg.spark,#main :is(.spot,.prompts):before{display:none!important}
+
+/* 4. Top cards: the drawing sits on a clean disc. No blur. */
+#main :is(.sd-art,.sf-top-art,.cv-art)>g[filter]{display:none}
+
+/* 5. Photos fill the top card: no white frame around them. */
+#main .hero :is(.hviz,.viz):has(.hshots,.tiles),#main .sfx .hero.hasvis .hvis{background:none!important;padding:0!important;box-shadow:none!important}
+#main .hero .hshots:not(.n3) img,#main .hero .tiles:not(.three) img{aspect-ratio:1!important;border-radius:14px}
+#main .sfx .hero.hasvis .hvis .photo img{border-radius:14px}
+
+/* 6. Sets that explain: three things, two things, one leads to the next. */
+#main .fin-disc{width:68px;height:68px;border-radius:50%;background:var(--t);display:grid;place-items:center;margin:0 auto}
+#main .fin-disc>svg{width:46px;height:40px;display:block}
+#main .fin-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;text-align:center}
+#main .fin-trio b,#main .fin-flow b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20;margin-top:9px}
+#main .fin-trio small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#55605a;margin-top:1px}
+#main .fin-flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;margin-top:16px;text-align:center}
+#main .fin-flow>i{font:600 18px/68px Figtree,sans-serif;color:#7fb2bf}
+#main .fin-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+#main .fin-two b{display:block;font:700 16px/1.25 Figtree,sans-serif;color:#191c20}
+#main .fin-two small{display:block;font:400 14px/1.4 Figtree,sans-serif;color:#55605a;margin-top:2px}
+#main .fin-curve{display:block;width:100%;margin-top:14px;overflow:visible}
+
+/* 7. A card with a drawing: words on the left, disc on the right, centered on both lines. */
+#main .card:has(>.corner){display:grid;grid-template-columns:minmax(0,1fr) 68px;column-gap:14px}
+#main .card:has(>.corner)>*{grid-column:1/-1}
+#main .card:has(>.corner)>h2{grid-column:1;grid-row:1}
+#main .card:has(>.corner)>h2~p:nth-of-type(1){grid-column:1;grid-row:2}
+#main .card:has(>.corner)>.corner{grid-column:2;grid-row:1/3;align-self:center;float:none;margin:0!important}
+
+/* 8. Side-by-side boxes: the guide's color. Peach only when one of them means stay home, stop or call. */
+#main .ccs-tiles>div,#main .slx .cpair .pairitem{background:var(--t)!important}
+#main .ccs .card.gtk,#main .card.feature.gtk:not(.peach),#main .card.feature.mint{background:var(--t)}
+
+/* 9. Text uses the whole card, so lines don't break early. */
+#main [data-overview] :is(.card,.next,.feature .copy,.hero) :is(h1,h2,p,small){max-width:none!important}
+
+/* 10. Top-card drawings on a clean disc. */
+#main .hero :is(.ckart,.sftop-art,.art112),#main .hero .oa>svg.sd-art{border-radius:50%;background:radial-gradient(closest-side,#ffffffb8 0 74%,transparent 75%)}
+#main .card svg.fin-curve{width:100%!important;height:auto!important;max-width:none!important}
+#main .ccs .card.gtk .eyebrow{color:#6b561c}#main .ccs .card.gtk .spot svg{stroke:#6b561c}
+#main .ccs .ccs-vs .ok{background:var(--t)!important}#main .ccs .ccs-vs .ok b{color:#6b561c!important}
+#main .ccs .card.gtk .spot svg :is(path,rect,circle,ellipse){stroke:#6b561c}
+#main .card:is(.peach,.hpeach) .eyebrow{color:#8f4a32!important}
+#main .card:has(>.corner)>h2{align-self:end}#main .card:has(>.corner)>h2~p:nth-of-type(1){align-self:start}
+#main .card>.corner>svg{width:50px!important;height:43px!important}

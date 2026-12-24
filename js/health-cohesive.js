@@ -29,7 +29,7 @@
     + '#main .hc button.link{border-top:1px solid var(--rule);padding:11px 0 0}#main .hc button.sd-row{border-top:1px solid var(--rule);padding:11px 0;color:inherit;font-size:inherit}'
     + '#main .hc .sd-list h2+button.sd-row{border-top:0}#main .hc button.sd-ulink{border-top:1px solid #efcfc3;padding:11px 0 0}'
     + '#main .hc button.feature{border:0;width:100%;text-align:left;font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}'
-    + '#main .hc button.complete{text-align:center;font:750 16px Inter,sans-serif;color:#1c2220}'
+    + '#main .hc button.complete{text-align:center;font:750 16px Figtree,sans-serif;color:#1c2220}'
     + '#main .hc .hc-done{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin:0 0 12px;color:#22684c;font-weight:700;font-size:16px}'
     + '#main .hc .hc-soon{background:#fff;border-radius:20px;padding:16px 18px;margin:0 0 12px;color:#3c4540}#main .hc .hc-soon b{display:block;color:#191c20;font-size:17px;margin-bottom:2px}</style>';
   const wrap = (inner, key) => `<div class="quiet-category hub-page hc eyebrow-raw" data-overview="Health" data-hc="${key}" style="${typeof yearTheme === 'function' ? yearTheme('Health') : ''}">${FIX}${typeof monthlyPageHeader === 'function' ? monthlyPageHeader('Health') : ''}${inner}</div>`;

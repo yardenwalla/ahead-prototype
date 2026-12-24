@@ -3,11 +3,11 @@
 #main .hc{--bg:#f8f5ef;--ink:#191c20;--green:#22684c;--muted:#3c4540;--mint:#e5f2e9;--rule:#e8eae5}
 #main .hc h1,#main .hc h2,#main .hc h3,#main .hc p{margin:0}
 #main .hc .brand{display:flex;align-items:center;justify-content:space-between;padding:0 8px;height:34px}
-#main .hc .logo{font:800 24px/1 'Inter Display',Inter,sans-serif;letter-spacing:-1.5px}
+#main .hc .logo{font:800 24px/1 Figtree,sans-serif;letter-spacing:-1.5px}
 #main .hc .logo i{font-style:normal;color:#c9a993}
 #main .hc .avatar{background:#eeebe2;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:13px}
 #main .hc .head{position:relative;text-align:center;margin:4px 0 10px}
-#main .hc .head strong{font:750 18px/1.2 Inter,sans-serif}
+#main .hc .head strong{font:750 18px/1.2 Figtree,sans-serif}
 #main .hc .head small{display:block;font-size:14px;margin-top:2px;color:#3f4140}
 #main .hc .back{position:absolute;left:4px;top:5px;font:24px/1 Arial}
 #main .hc .seg{display:flex;background:#fff;border-radius:24px;box-shadow:0 2px 6px #2d3f2c08;margin:0 0 10px;height:38px}
@@ -18,11 +18,11 @@
 #main .hc .hero{background:var(--mint);border-radius:20px;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px 16px;margin-bottom:12px;position:relative}
 #main .hc .herocopy{flex:1;min-width:0}
 #main .hc .eyebrow{font-size:12.5px;font-weight:750;letter-spacing:.7px;color:#205b42;margin:0 0 4px}
-#main .hc .hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin:0 0 5px;padding-right:6px}
+#main .hc .hero h1{font:800 24px/1.1 Figtree,sans-serif;letter-spacing:-.5px;margin:0 0 5px;padding-right:6px}
 #main .hc .hero p{font-size:15px;line-height:1.38;color:#3c4540}
 #main .hc .heroimage{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;flex:none;display:block}
 #main .hc .spark{width:22px;height:22px;position:absolute;right:16px;top:12px}
-#main .hc h2{font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:#191c20}
+#main .hc h2{font:800 20px/1.15 Figtree,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:#191c20}
 #main .hc p{font-size:16px;color:#3c4540;line-height:1.42}
 #main .hc .card{background:#fff;border-radius:20px;padding:16px 16px 13px;margin-bottom:12px;position:relative;box-shadow:0 2px 6px #25372b07;overflow:hidden}
 #main .hc .card>h2,#main .hc .card>p{padding-right:0}
@@ -45,7 +45,7 @@
 #main .hc .c0{background:#e3f0e6}
 #main .hc .c1{background:#fbebdf}
 #main .hc .c2{background:#e6e9f8}
-#main .hc .bubble{font:600 16px/1.25 Inter,sans-serif;letter-spacing:-.12px;background:#e7f2e9;padding:9px 13px;border-radius:22px;position:relative}
+#main .hc .bubble{font:600 16px/1.25 Figtree,sans-serif;letter-spacing:-.12px;background:#e7f2e9;padding:9px 13px;border-radius:22px;position:relative}
 #main .hc .bubble:before{content:"";position:absolute;left:-4px;bottom:5px;background:inherit;width:12px;height:8px;transform:rotate(-22deg);border-radius:1px 0 2px 10px}
 #main .hc .save{height:13px;width:11px;flex:none;color:#556d5c;margin-left:auto}
 #main .hc .prompt[aria-pressed=true] .save{fill:#24684d;color:#24684d}
@@ -64,7 +64,7 @@
 #main .hc .pair{display:flex;gap:8px;margin-top:10px;clear:both}
 #main .hc .pairitem{flex:1;border-radius:14px;padding:10px 10px;display:flex;gap:8px;align-items:center}
 #main .hc .pairitem svg{width:32px;height:30px;flex:none}
-#main .hc .pairitem strong{display:block;font:800 18px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.2px}
+#main .hc .pairitem strong{display:block;font:800 18px/1.15 Figtree,sans-serif;letter-spacing:-.2px}
 #main .hc .pairitem small{font-size:14px;color:#45574b;display:block;margin-top:2px}
 #main .hc .symptoms{display:flex;justify-content:space-around;margin:10px 0 2px;gap:8px;clear:both}
 #main .hc .symptoms>div{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
@@ -76,11 +76,11 @@
 #main .hc .transition svg{width:46px;height:40px;display:block;margin:0 auto}
 #main .hc .transition strong{display:block;font-size:16px;margin:2px 0}
 #main .hc .transition small{display:block;font-size:14px;color:#435347;line-height:1.3}
-#main .hc .complete{width:100%;border:1.5px solid #28684d;border-radius:24px;min-height:44px;background:#fff;font:750 16px Inter,sans-serif;color:#1c2220;cursor:pointer;margin:2px 0 12px}
+#main .hc .complete{width:100%;border:1.5px solid #28684d;border-radius:24px;min-height:44px;background:#fff;font:750 16px Figtree,sans-serif;color:#1c2220;cursor:pointer;margin:2px 0 12px}
 #main .hc .complete.done{background:#dcefe1}
 #main .hc .next{border:1.5px dashed #8aaf96;padding:12px 34px 13px 16px;border-radius:20px;display:block;position:relative;text-decoration:none;color:var(--ink)}
 #main .hc .next small{font-size:14px;color:#28634b;font-weight:750;display:block}
-#main .hc .next strong{font:800 18px/1.2 'Inter Display',Inter,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0}
+#main .hc .next strong{font:800 18px/1.2 Figtree,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0}
 #main .hc .next p{font-size:15px}
 #main .hc .next b{position:absolute;right:13px;top:42%;font:20px/1 Arial;color:#326b52}
 #main .hc .celebrate{background:#e4f1e5;border-radius:20px;display:flex;align-items:center;gap:12px;padding:16px}
@@ -108,19 +108,19 @@
 #main .hc .srows{display:flex;flex-direction:column;gap:9px;margin-top:12px}
 #main .hc .srow{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
 #main .hc .bubble.two{display:flex;flex-direction:column;padding:8px 14px 9px}
-#main .hc .bubble.two b{font:700 16px/1.2 Inter,sans-serif}
+#main .hc .bubble.two b{font:700 16px/1.2 Figtree,sans-serif}
 #main .hc .bubble.two small{font-size:14px;font-weight:500;color:#45574b;margin-top:1px}
 #main .hc .srow .chev{margin-left:auto}
 #main .hc .feature .chev{margin-left:4px}
 #main .hc .sd-hero{display:flex;align-items:center;gap:6px;padding:10px 4px 14px}
-#main .hc .sd-hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
+#main .hc .sd-hero h1{font:800 24px/1.1 Figtree,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
 #main .hc .sd-hero p{font-size:16px}
 #main .hc .sd-art{width:112px;height:112px;flex:none;margin:-10px -6px -10px 0}
 #main .hc .sd-urgent{display:flex;align-items:center;gap:10px;background:#fbede7;border:1.5px solid #f0cdbf;border-radius:20px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}
 #main .hc .sd-urgent>div{flex:1}
 #main .hc .sd-ut{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 #main .hc .sd-ut svg{width:20px;height:20px;stroke:#a2402c}
-#main .hc .sd-ut b{font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.4px;color:#7b3524}
+#main .hc .sd-ut b{font:800 20px/1.15 Figtree,sans-serif;letter-spacing:-.4px;color:#7b3524}
 #main .hc .sd-urgent p{color:#5b463e}
 #main .hc .sd-urgent .chev{color:#a2402c}
 #main .hc .sd-list{padding-bottom:4px}
@@ -129,7 +129,7 @@
 #main .hc .sd-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
 #main .hc .sd-ic svg{width:32px;height:30px}
 #main .hc .sd-t{flex:1;min-width:0}
-#main .hc .sd-t b{display:block;font:650 17px/1.25 Inter,sans-serif}
+#main .hc .sd-t b{display:block;font:650 17px/1.25 Figtree,sans-serif}
 #main .hc .sd-t small{display:block;font-size:14px;color:#5d6862;margin-top:2px}
 #main .hc .sd-urgent{display:block}
 #main .hc .sd-urgent p{margin-top:2px}

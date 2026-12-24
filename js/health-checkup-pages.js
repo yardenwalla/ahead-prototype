@@ -21,7 +21,7 @@
   const D = (age, part) => `openPage('health-detail:${age}:${part}')`;
   const label = age => (age ? `${age}-month` : 'First-week');
   const C = { '100.4°F': '38°C', '101°F': '38.3°C', '103°F': '39.4°C' };
-  const T = 'font-family="Inter,sans-serif"';
+  const T = 'font-family="Figtree,sans-serif"';
 
   A.ear = g(`<path fill="#fff" d="M30 40c-2-18 8-28 20-28s22 9 21 23c-1 12-12 14-14 24-1 8-6 13-13 13-6 0-10-4-11-9"/><path d="M40 38c0-9 4-14 10-14s10 4 10 10-7 8-9 14"/>`);
   A.steth = g(`<path d="M24 12v20a16 16 0 0 0 32 0V12M40 48v8a16 16 0 0 0 32 0V46"/><circle cx="72" cy="38" r="8" fill="#fff"/>`);

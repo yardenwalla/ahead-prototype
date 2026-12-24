@@ -21,7 +21,7 @@
   const art = body => `<svg viewBox="0 0 96 82" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}${MARKS}</svg>`;
   const A = {
     car: () => art(`<path fill="${SAND}" d="M14 52V40l8-16h44l10 16v12Z"/><path d="M22 40h52M30 24l-4 16M60 24l6 16"/><circle cx="28" cy="56" r="7" fill="#fff"/><circle cx="64" cy="56" r="7" fill="#fff"/>`),
-    crib: () => art(`<rect x="14" y="20" width="66" height="44" rx="4" fill="${CREAM}"/><path d="M14 46h66M26 20v26M38 20v26M50 20v26M62 20v26M18 64v8M76 64v8"/>`),
+    crib: () => art(AHEAD_DRAW.crib(SAND)), dresser: () => art(AHEAD_DRAW.dresser(PEACH)),
     mat: () => art(`<path fill="${PEACH}" d="M10 58l16-20h58L68 58Z"/><circle cx="44" cy="42" r="9" fill="#fff"/><path d="M38 40q6 4 12 0"/><circle cx="76" cy="62" r="4" fill="${SAND}"/>`),
     alarm: () => art(`<circle cx="46" cy="40" r="26" fill="#fff"/><circle cx="46" cy="40" r="15" fill="${SAND}"/><path d="M38 40h16M46 32v16" stroke-width="2.2"/><path d="M28 70h36"/>`),
     house: () => art(`<path fill="${SAND}" d="M18 40 46 16l28 24v30H18Z"/><path d="M38 70V52h16v18"/>`),
@@ -43,7 +43,7 @@
     stairs: `<path d="M10 72h18V58h16V44h16V30h16V16h10" fill="none"/><path d="M10 72h18V58h16V44h16V30h16V16h10v56Z" fill="${CREAM}"/><rect x="18" y="34" width="22" height="24" rx="2" fill="#fff"/><path d="M24 34v24M30 34v24M36 34v24"/>`,
     stove: `<rect x="16" y="10" width="64" height="62" rx="6" fill="${CREAM}"/><path d="M16 30h64"/><circle cx="30" cy="20" r="4" fill="${SAND}"/><circle cx="48" cy="20" r="4" fill="${SAND}"/><circle cx="66" cy="20" r="4" fill="${SAND}"/><rect x="26" y="40" width="44" height="24" rx="4" fill="#fff"/><path d="M34 46h28"/>`,
     sofa: `<path d="M20 34q0-10 10-10h36q10 0 10 10v8H20Z" fill="${CREAM}"/><path d="M10 44q0-8 8-8t8 8v4h44v-4q0-8 8-8t8 8v20H10Z" fill="#fff"/><path d="M26 54h44M16 64v8M80 64v8"/>`,
-    crib: `<rect x="14" y="18" width="68" height="46" rx="4" fill="${CREAM}"/><path d="M14 44h68M26 18v26M38 18v26M50 18v26M62 18v26M72 18v26M18 64v8M78 64v8"/><path d="M22 40q8-6 16 0" fill="${SAND}"/>`,
+    crib: AHEAD_DRAW.crib(SAND),
     bath: `<path d="M10 40h76l-6 20a10 10 0 0 1-10 8H26a10 10 0 0 1-10-8Z" fill="#fff"/><path d="M20 40V20a8 8 0 0 1 15-4"/><path d="M30 22l6 4"/><path d="M24 68l-4 6M72 68l4 6"/><path d="M18 48q8-4 15 0t15 0 15 0 15 0" fill="none"/><circle cx="62" cy="30" r="5" fill="${SAND}"/><circle cx="74" cy="24" r="3.5" fill="${SAND}"/>`,
     sun: `<path d="M8 72q20-16 40-4t40-6v10Z" fill="${MINT}"/><circle cx="48" cy="34" r="14" fill="${SAND}"/><path d="M48 10v6M48 52v4M24 34h6M66 34h6M31 17l4 4M61 47l4 4M65 17l-4 4M35 47l-4 4"/>`,
     phone: `<rect x="28" y="8" width="40" height="66" rx="8" fill="#fff"/><path d="M42 66h12"/><path d="M38 26q0-4 4-4h3l3 7-3 3q2 5 7 7l3-3 7 3v3q0 4-4 4-21-2-20-20Z" fill="${SAND}"/>`
@@ -280,19 +280,17 @@
   const LEGACY = ['gates', 'anchor', 'storage', 'outlets', 'pool'];
 
   const cribDiagram = () => `<figure class="diagram" role="img" aria-label="${esc(F('Keep the monitor and its cord at least 3 feet from the crib.'))}"><svg viewBox="0 0 320 112" aria-hidden="true">
-    <g stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"><rect x="20" y="30" width="86" height="54" rx="4" fill="#fff"/><path d="M20 66h86M36 30v36M52 30v36M68 30v36M84 30v36M26 84v10M100 84v10"/>
-    <rect x="240" y="34" width="44" height="34" rx="6" fill="#fff"/><path d="M262 68v10M250 80h24M248 42q14 12 28 0"/>
-    <path d="M118 56h110" stroke-dasharray="2 0"/><path d="m126 48-8 8 8 8M220 48l8 8-8 8"/></g>
-    <text x="173" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="17" fill="${INK}">${esc(F('3 feet or more'))}</text>
-    <text x="63" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Crib'))}</text>
-    <text x="262" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Monitor and cord'))}</text></svg></figure>`;
+    <g stroke="${INK}" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(14 10)">${AHEAD_DRAW.crib(SAND)}</g><g transform="translate(214 10)">${AHEAD_DRAW.monitor(SAND)}</g><path d="M116 56h106M124 49l-8 7 8 7M214 49l8 7-8 7"/></g>
+    <text x="169" y="42" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="17" fill="${INK}">${esc(F('3 feet or more'))}</text>
+    <text x="62" y="104" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Crib'))}</text>
+    <text x="262" y="104" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Monitor and cord'))}</text></svg></figure>`;
   const poolDiagram = () => `<figure class="diagram" role="img" aria-label="${esc(F('A fence on all four sides keeps the pool apart from the house, with a gate that closes and latches by itself.'))}"><svg viewBox="0 0 320 132" aria-hidden="true">
     <path d="M30 72 50 54l20 18v22H30Z" fill="#fff" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-    <text x="50" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('House'))}</text>
+    <text x="50" y="112" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('House'))}</text>
     <rect x="120" y="16" width="182" height="96" rx="10" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="7 5"/>
-    <rect x="142" y="34" width="138" height="60" rx="14" fill="#cfe7ea"/><text x="211" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="14" fill="#2f5a63">${esc(F('Pool'))}</text>
-    <rect x="114" y="52" width="12" height="26" rx="3" fill="${INK}"/><text x="108" y="70" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="${INK}">${esc(F('Gate'))}</text>
-    <text x="211" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Fenced on all 4 sides'))}</text></svg></figure>`;
+    <rect x="142" y="34" width="138" height="60" rx="14" fill="#cfe7ea"/><text x="211" y="69" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="14" fill="#2f5a63">${esc(F('Pool'))}</text>
+    <rect x="114" y="52" width="12" height="26" rx="3" fill="${INK}"/><text x="108" y="70" text-anchor="end" font-family="Figtree,sans-serif" font-weight="700" font-size="12" fill="${INK}">${esc(F('Gate'))}</text>
+    <text x="211" y="128" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="12.5" fill="#3c4540">${esc(F('Fenced on all 4 sides'))}</text></svg></figure>`;
 
   /* Room checks live in checks.safetyRooms, keyed "room.check". */
   const data = () => journeyData();
@@ -363,10 +361,10 @@
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and turn pot handles in.', A.cup(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'A swallowed magnet needs the ER. Move them up.'),
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
-    bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: 'Including your room and anywhere {s} {nap|naps}.', cards: () =>
-      story('Remember that bare crib?', 'It stays that way. Keep it clear of blind cords, with the monitor 3 feet back.', cribDiagram(), ['cribspot'])
-      + storyC('Now, what’s on your bedside table?', 'Lock away medicines. Move coins and batteries up.', icon('bag'), null)
-      + feature('gtk', A.heart(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}. Anchor it to the wall.', ['Strap furniture to the wall', ST('anchor')]),
+    bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: 'Including your room and anywhere {s} {nap|naps}.', vis: () => photo(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, 12, 'l'], ['Bare crib', 26, 40, 'b'], ['Monitor 3 feet away', 90, 38, 'l']]), cards: () =>
+      storyC('Remember that bare crib?', 'It stays that way, even for naps.', A.crib(), ['cribspot'])
+      + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast.', `<div class="fin-trio">${[['medicine', 'Medicines', 'Locked away'], ['coins', 'Coins', 'Up high'], ['battery', 'Batteries', 'Up high']].map(([k, t, p]) => `<div><span class="fin-disc">${AHEAD_DRAW.svg(AHEAD_DRAW[k](SAND), INK)}</span><b>${t}</b><small>${p}</small></div>`).join('')}</div>`, null)
+      + feature('gtk', A.dresser(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}. Anchor it to the wall.', ['Strap furniture to the wall', ST('anchor')]),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
     bathroom: { h1: 'The best fix is a shut door.', lead: 'Close it behind you, and it’s one less room.', cards: () =>
       story('Even when it’s not bath time.', 'Babies can drown in an inch or two. Lock the toilet lid and empty buckets.',
@@ -399,7 +397,7 @@
   };
   function storyRoom(k) {
     const r = ROOMS[k], st = ROOM_STORY[k], done = roomDone(k), nx = st.next;
-    let b = topHead(r.name, st.h1, st.lead, r.icon);
+    let b = st.vis ? `<section class="hero hasvis">${SPARK}<div class="eyebrow">${F(r.name)}</div><h1>${F(st.h1)}</h1><p>${F(st.lead)}</p><div class="hvis">${st.vis()}</div></section>` : topHead(r.name, st.h1, st.lead, r.icon);
     b += st.cards();
     b += helpRow();
     b += done ? `<p class="roomdone">${F('✓ ' + { living: 'Living room done', stairs: 'Stairs and doors done', kitchen: 'Kitchen done', bedrooms: 'Bedrooms done', bathroom: 'Bathroom done', outside: 'Outside done' }[k])} <button class="undo" onclick="sfxRoomDone('${k}',false)">${F('Undo')}</button></p>`

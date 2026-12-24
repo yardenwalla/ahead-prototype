@@ -3,11 +3,11 @@
 #main .oax{--bg:#f8f5ef;--ink:#191c20;--green:#8a4a2c;--muted:#3c4540;--mint:#fde3d3;--rule:#e8eae5}
 #main .oax h1,#main .oax h2,#main .oax h3,#main .oax p{margin:0}
 #main .oax .brand{display:flex;align-items:center;justify-content:space-between;padding:0 8px;height:34px}
-#main .oax .logo{font:800 24px/1 'Inter Display',Inter,sans-serif;letter-spacing:-1.5px}
+#main .oax .logo{font:800 24px/1 Figtree,sans-serif;letter-spacing:-1.5px}
 #main .oax .logo i{font-style:normal;color:#c9a993}
 #main .oax .avatar{background:#eeebe2;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:13px}
 #main .oax .head{position:relative;text-align:center;margin:4px 0 10px}
-#main .oax .head strong{font:750 18px/1.2 Inter,sans-serif}
+#main .oax .head strong{font:750 18px/1.2 Figtree,sans-serif}
 #main .oax .head small{display:block;font-size:14px;margin-top:2px;color:#3f4140}
 #main .oax .back{position:absolute;left:4px;top:5px;font:24px/1 Arial}
 #main .oax .seg{display:flex;background:#fff;border-radius:24px;box-shadow:0 2px 6px #2d3f2c08;margin:0 0 10px;height:38px}
@@ -18,11 +18,11 @@
 #main .oax .hero{background:var(--mint);border-radius:20px;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px 16px;margin-bottom:12px;position:relative}
 #main .oax .herocopy{flex:1;min-width:0}
 #main .oax .eyebrow{font-size:12.5px;font-weight:750;letter-spacing:.7px;color:#8a4a2c;margin:0 0 4px}
-#main .oax .hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin:0 0 5px;padding-right:6px}
+#main .oax .hero h1{font:800 24px/1.1 Figtree,sans-serif;letter-spacing:-.5px;margin:0 0 5px;padding-right:6px}
 #main .oax .hero p{font-size:15px;line-height:1.38;color:#3c4540}
 #main .oax .heroimage{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;flex:none;display:block}
 #main .oax .spark{width:22px;height:22px;position:absolute;right:16px;top:12px}
-#main .oax h2{font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:#191c20}
+#main .oax h2{font:800 20px/1.15 Figtree,sans-serif;letter-spacing:-.42px;margin:0 0 4px;color:#191c20}
 #main .oax p{font-size:16px;color:#3c4540;line-height:1.42}
 #main .oax .card{background:#fff;border-radius:20px;padding:16px 16px 13px;margin-bottom:12px;position:relative;box-shadow:0 2px 6px #25372b07;overflow:hidden}
 #main .oax .card>h2,#main .oax .card>p{padding-right:0}
@@ -45,7 +45,7 @@
 #main .oax .c0{background:#fde3d3}
 #main .oax .c1{background:#fbebdf}
 #main .oax .c2{background:#e6e9f8}
-#main .oax .bubble{font:600 16px/1.25 Inter,sans-serif;letter-spacing:-.12px;background:#fde8db;padding:9px 13px;border-radius:22px;position:relative}
+#main .oax .bubble{font:600 16px/1.25 Figtree,sans-serif;letter-spacing:-.12px;background:#fde8db;padding:9px 13px;border-radius:22px;position:relative}
 #main .oax .bubble:before{content:"";position:absolute;left:-4px;bottom:5px;background:inherit;width:12px;height:8px;transform:rotate(-22deg);border-radius:1px 0 2px 10px}
 #main .oax .save{height:13px;width:11px;flex:none;color:#d7a58a;margin-left:auto}
 #main .oax .prompt[aria-pressed=true] .save{fill:#8a4a2c;color:#8a4a2c}
@@ -64,7 +64,7 @@
 #main .oax .pair{display:flex;gap:8px;margin-top:10px;clear:both}
 #main .oax .pairitem{flex:1;border-radius:14px;padding:10px 10px;display:flex;gap:8px;align-items:center}
 #main .oax .pairitem svg{width:32px;height:30px;flex:none}
-#main .oax .pairitem strong{display:block;font:800 18px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.2px}
+#main .oax .pairitem strong{display:block;font:800 18px/1.15 Figtree,sans-serif;letter-spacing:-.2px}
 #main .oax .pairitem small{font-size:14px;color:#5c3f30;display:block;margin-top:2px}
 #main .oax .symptoms{display:flex;justify-content:space-around;margin:10px 0 2px;gap:8px;clear:both}
 #main .oax .symptoms>div{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
@@ -76,11 +76,11 @@
 #main .oax .transition svg{width:46px;height:40px;display:block;margin:0 auto}
 #main .oax .transition strong{display:block;font-size:16px;margin:2px 0}
 #main .oax .transition small{display:block;font-size:14px;color:#5c3f30;line-height:1.3}
-#main .oax .complete{width:100%;border:1.5px solid #8a4a2c;border-radius:24px;min-height:44px;background:#fff;font:750 16px Inter,sans-serif;color:#1c1a14;cursor:pointer;margin:2px 0 9px}
+#main .oax .complete{width:100%;border:1.5px solid #8a4a2c;border-radius:24px;min-height:44px;background:#fff;font:750 16px Figtree,sans-serif;color:#1c1a14;cursor:pointer;margin:2px 0 9px}
 #main .oax .complete.done{background:#f8d3bf}
 #main .oax .next{border:1.5px dashed #e8b096;padding:12px 34px 13px 16px;border-radius:20px;display:block;position:relative;text-decoration:none;color:var(--ink)}
 #main .oax .next small{font-size:14px;color:#965435;font-weight:750;display:block}
-#main .oax .next strong{font:800 18px/1.2 'Inter Display',Inter,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0}
+#main .oax .next strong{font:800 18px/1.2 Figtree,sans-serif;display:block;letter-spacing:-.15px;margin:2px 0}
 #main .oax .next p{font-size:15px}
 #main .oax .next b{position:absolute;right:13px;top:42%;font:20px/1 Arial;color:#965435}
 #main .oax .celebrate{background:#fde3d3;border-radius:20px;display:flex;align-items:center;gap:12px;padding:16px}
@@ -108,19 +108,19 @@
 #main .oax .srows{display:flex;flex-direction:column;gap:9px;margin-top:12px}
 #main .oax .srow{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
 #main .oax .bubble.two{display:flex;flex-direction:column;padding:8px 14px 9px}
-#main .oax .bubble.two b{font:700 16px/1.2 Inter,sans-serif}
+#main .oax .bubble.two b{font:700 16px/1.2 Figtree,sans-serif}
 #main .oax .bubble.two small{font-size:14px;font-weight:500;color:#5c3f30;margin-top:1px}
 #main .oax .srow .chev{margin-left:auto}
 #main .oax .feature .chev{margin-left:4px}
 #main .oax .sd-hero{display:flex;align-items:center;gap:6px;padding:10px 4px 14px}
-#main .oax .sd-hero h1{font:800 24px/1.1 'Inter Display',Inter,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
+#main .oax .sd-hero h1{font:800 24px/1.1 Figtree,sans-serif;letter-spacing:-.6px;margin:0 0 6px}
 #main .oax .sd-hero p{font-size:16px}
 #main .oax .sd-art{width:112px;height:112px;flex:none;margin:-10px -6px -10px 0}
 #main .oax .sd-urgent{display:flex;align-items:center;gap:10px;background:#fbede7;border:1.5px solid #f0cdbf;border-radius:20px;padding:14px 16px;margin-bottom:12px;text-decoration:none;color:inherit}
 #main .oax .sd-urgent>div{flex:1}
 #main .oax .sd-ut{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 #main .oax .sd-ut svg{width:20px;height:20px;stroke:#a2402c}
-#main .oax .sd-ut b{font:800 20px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.4px;color:#7b3524}
+#main .oax .sd-ut b{font:800 20px/1.15 Figtree,sans-serif;letter-spacing:-.4px;color:#7b3524}
 #main .oax .sd-urgent p{color:#5b463e}
 #main .oax .sd-urgent .chev{color:#a2402c}
 #main .oax .sd-list{padding-bottom:4px}
@@ -129,7 +129,7 @@
 #main .oax .sd-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
 #main .oax .sd-ic svg{width:32px;height:30px}
 #main .oax .sd-t{flex:1;min-width:0}
-#main .oax .sd-t b{display:block;font:650 17px/1.25 Inter,sans-serif}
+#main .oax .sd-t b{display:block;font:650 17px/1.25 Figtree,sans-serif}
 #main .oax .sd-t small{display:block;font-size:14px;color:#5d6862;margin-top:2px}
 #main .oax .sd-urgent{display:block}
 #main .oax .sd-urgent p{margin-top:2px}
@@ -139,20 +139,20 @@
 #main .oax .hero.cc{background:#fde3d3}
 #main .oax .hero.cc .eyebrow{color:#8a4a2c}
 #main .oax .ttl{padding:6px 2px 12px}
-#main .oax .ttl .eyebrow{font:800 12.5px/1.2 Inter,sans-serif;letter-spacing:.6px;color:#8a4a2c;margin-bottom:6px}
-#main .oax .ttl h1{font:800 24px/1.15 'Inter Display',Inter,sans-serif;letter-spacing:-.5px;margin-bottom:6px}
+#main .oax .ttl .eyebrow{font:800 12.5px/1.2 Figtree,sans-serif;letter-spacing:.6px;color:#8a4a2c;margin-bottom:6px}
+#main .oax .ttl h1{font:800 24px/1.15 Figtree,sans-serif;letter-spacing:-.5px;margin-bottom:6px}
 #main .oax .ttl p{font-size:16px;color:#3c4540}
 #main .oax .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #main .oax .tiles .t img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
-#main .oax .tiles .t b{display:block;font:750 16px/1.2 Inter,sans-serif;margin-top:6px}
+#main .oax .tiles .t b{display:block;font:750 16px/1.2 Figtree,sans-serif;margin-top:6px}
 #main .oax .tiles .t small{display:block;font-size:14px;color:#5d5a50;margin-top:1px}
 #main .oax .photo{position:relative;margin-top:12px}
 #main .oax .photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
-#main .oax .photo .lab{position:absolute;background:#fff8f3;border:1px solid #f0c8b2;border-radius:20px;padding:3px 9px;font:750 13px Inter,sans-serif;color:#57471a;box-shadow:0 2px 6px #0002;white-space:nowrap}
+#main .oax .photo .lab{position:absolute;background:#fff8f3;border:1px solid #f0c8b2;border-radius:20px;padding:3px 9px;font:750 13px Figtree,sans-serif;color:#57471a;box-shadow:0 2px 6px #0002;white-space:nowrap}
 #main .oax .steps3{display:flex;align-items:flex-start;justify-content:space-between;margin-top:14px;text-align:center}
 #main .oax .steps3 .s{flex:1}
 #main .oax .steps3 .s svg{width:56px;height:48px}
-#main .oax .steps3 b{display:block;font:750 15px Inter,sans-serif;margin-top:4px}
+#main .oax .steps3 b{display:block;font:750 15px Figtree,sans-serif;margin-top:4px}
 #main .oax .steps3 small{display:block;font-size:13.5px;color:#5d5a50}
 #main .oax .steps3 .ar{color:#965735;font-size:20px;margin-top:16px}
 #main .oax .rows .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
@@ -160,7 +160,7 @@
 #main .oax .rows .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
 #main .oax .rows .ic svg{width:30px;height:28px}
 #main .oax .rows .r span.t{flex:1}
-#main .oax .rows .r b{display:block;font:750 16px/1.25 Inter,sans-serif}
+#main .oax .rows .r b{display:block;font:750 16px/1.25 Figtree,sans-serif}
 #main .oax .rows .r small{display:block;font-size:14px;color:#5d5a50}
 #main .oax .rows .chev,#main .oax .xrow .chev{color:#965435;font:22px/1 Arial}
 #main .oax .qa{margin-top:12px}
@@ -168,11 +168,11 @@
 #main .oax .qa .q:first-child{border-top:0;padding-top:2px}
 #main .oax .qa .bubble{display:inline-block}
 #main .oax .qa .lf{display:flex;gap:10px;margin-top:7px;font-size:14px;color:#3c4540}
-#main .oax .qa .lf i{font:800 12.5px/1.9 Inter,sans-serif;letter-spacing:.5px;color:#965435;font-style:normal;white-space:nowrap}
+#main .oax .qa .lf i{font:800 12.5px/1.9 Figtree,sans-serif;letter-spacing:.5px;color:#965435;font-style:normal;white-space:nowrap}
 #main .oax .cream{background:#fde3d3}
 #main .oax .update{background:#fff8f3;border:1px solid #f3d2c0;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
-#main .oax .update .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.6px;color:#965435}
-#main .oax .update h3{font:800 16px 'Inter Display',Inter,sans-serif;margin:3px 0 4px}
+#main .oax .update .eyebrow{font:800 12.5px Figtree,sans-serif;letter-spacing:.6px;color:#965435}
+#main .oax .update h3{font:800 16px Figtree,sans-serif;margin:3px 0 4px}
 #main .oax .alertc{background:#fbede7;border:1px solid #f0cdbf}
 #main .oax .alertc h2{color:#8a3a27}
 #main .oax .alertc .link{border-top-color:#efcfc3;color:#8a3a27}
@@ -180,20 +180,20 @@
 #main .oax .xrow{display:flex;align-items:center;gap:12px;padding:12px 4px 14px}
 #main .oax .xrow svg{width:40px;height:34px;flex:none}
 #main .oax .xrow span{flex:1}
-#main .oax .xrow b{display:block;font:750 16px Inter,sans-serif}
+#main .oax .xrow b{display:block;font:750 16px Figtree,sans-serif}
 #main .oax .xrow small{font-size:14px;color:#5d5a50}
 #main .oax .twin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #main .oax .twin div{background:#fde3d3;border-radius:12px;padding:10px 12px}
-#main .oax .twin b{display:block;font:750 15px Inter,sans-serif}
+#main .oax .twin b{display:block;font:750 15px Figtree,sans-serif}
 #main .oax .twin small{font-size:14px;color:#5d5a50}
-#main .oax .qlab{font:800 12.5px Inter,sans-serif;letter-spacing:.5px;color:#965435;margin:12px 0 2px}
+#main .oax .qlab{font:800 12.5px Figtree,sans-serif;letter-spacing:.5px;color:#965435;margin:12px 0 2px}
 #main .oax .qrows .qr{padding:10px 0;border-top:1px solid var(--rule)}
 #main .oax .qrows .qr:first-child{border-top:0}
-#main .oax .qrows b{display:block;font:750 16px/1.3 Inter,sans-serif}
+#main .oax .qrows b{display:block;font:750 16px/1.3 Figtree,sans-serif}
 #main .oax .qrows span{display:block;font-size:15px;color:#8a4a2c;margin-top:2px}
 #main .oax .ftiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #main .oax .ftiles div{background:#fef2ea;border-radius:12px;padding:10px 12px}
-#main .oax .ftiles b{display:block;font:750 16px Inter,sans-serif;margin-bottom:2px}
+#main .oax .ftiles b{display:block;font:750 16px Figtree,sans-serif;margin-bottom:2px}
 #main .oax .ftiles span{font-size:14px;color:#3c4540;line-height:1.35}
 #main .oax .solo{display:flex;align-items:center;padding:4px 14px 18px;font-weight:700;font-size:16px;color:#8a4a2c}
 #main .oax .solo span{flex:1}
@@ -202,8 +202,8 @@
 #main .oax .card.peach{background:#fbeae0}
 #main .oax .card.peach .eyebrow{color:#935639}
 #main .oax .card.peach .link{border-top-color:#f0d3c2}
-#main .oax p.dots{margin-top:10px;font:650 15px/1.5 Inter,sans-serif;color:#2b2a24}
-#main .oax .cta{display:block;width:100%;margin:14px 0 3px;border:0;border-radius:24px;min-height:44px;background:#8a4a2c;color:#fff;font:750 16px Inter,sans-serif}
+#main .oax p.dots{margin-top:10px;font:650 15px/1.5 Figtree,sans-serif;color:#2b2a24}
+#main .oax .cta{display:block;width:100%;margin:14px 0 3px;border:0;border-radius:24px;min-height:44px;background:#8a4a2c;color:#fff;font:750 16px Figtree,sans-serif}
 #main .oax .card.gtk{background:#fde3d3}
 #main .oax .card.gtk .eyebrow{color:#8a4a2c}
 #main .oax .card.gtk .spot svg path,#main .oax .card.gtk .spot svg circle{stroke:#8a4a2c}
@@ -217,15 +217,15 @@
 #main .oax .artopen .oa p{flex:1}
 #main .oax .artopen .sd-art{width:84px;height:84px;flex:none;margin:-22px -10px -22px 0}
 #main .oax .say{background:#fffaf6;border-radius:12px;padding:10px 12px;margin:12px 0 0}
-#main .oax .say .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.5px;color:#935639;margin-bottom:3px}
+#main .oax .say .eyebrow{font:800 12.5px Figtree,sans-serif;letter-spacing:.5px;color:#935639;margin-bottom:3px}
 #main .oax .say p{font-size:16px;color:#2b2a24;font-style:italic}
 #main .oax .card.peach.feature:has(.say){flex-wrap:wrap}
 #main .oax .card.peach.feature .say{flex-basis:100%}
 #main .oax .sched{margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid #efe4c2}
 #main .oax .sch-h,#main .oax .sch-r{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;padding:5px 8px}
-#main .oax .sch-h{background:#fef2ea;font:750 14px Inter,sans-serif}
+#main .oax .sch-h{background:#fef2ea;font:750 14px Figtree,sans-serif}
 #main .oax .sch-h b{text-align:center}
-#main .oax .sch-r .tm{font:650 14px Inter,sans-serif;color:#736439}
+#main .oax .sch-r .tm{font:650 14px Figtree,sans-serif;color:#736439}
 #main .oax .sch-r .c{text-align:center;border-radius:8px;padding:5px 4px;font-size:14px;font-weight:600}
 #main .oax .c.o{background:#f6ebe4}
 #main .oax .c.p{background:#fde3d3}
@@ -233,7 +233,7 @@
 #main .oax .c.f{background:#f8e1d6}
 #main .oax .c.w{background:#fde3d3}
 #main .oax .card.gtkw{background:#fde3d3}
-#main .oax .explore{text-align:center;padding:6px 0 22px;font:700 16px Inter,sans-serif;color:#8a4a2c}
+#main .oax .explore{text-align:center;padding:6px 0 22px;font:700 16px Figtree,sans-serif;color:#8a4a2c}
 #main .oax .cnote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid var(--rule);font-size:15px;color:#3c4540}
 #main .oax .cnote svg{width:26px;height:24px;flex:none}
 #main .oax .card.hu{background:#fbeae0;border:1px solid #f3cdb9}
@@ -242,7 +242,7 @@
 #main .oax .card.act{background:#fdeceb;border:1px solid #f1c3bd}
 #main .oax .card.act h2{color:#a23b2c}
 #main .oax .card.act .eyebrow{color:#a23b2c}
-#main .oax .agecard .eyebrow{font:800 12.5px Inter,sans-serif;letter-spacing:.6px;color:#8a4a2c;margin-bottom:4px}
+#main .oax .agecard .eyebrow{font:800 12.5px Figtree,sans-serif;letter-spacing:.6px;color:#8a4a2c;margin-bottom:4px}
 #main .oax .agecard .photo img{aspect-ratio:16/10}
 #main .oax .agecard .soon{margin-top:10px;font-size:14px;color:#6b5a50}
 #main .oax .agecard .soon b{color:#8a4a2c}
@@ -250,7 +250,7 @@
 #main .oax .dest div{display:flex;gap:10px;align-items:center;padding:7px 0}
 #main .oax .dest .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
 #main .oax .dest .ic svg{width:30px;height:28px}
-#main .oax .dest b{display:block;font:750 16px/1.2 Inter,sans-serif}
+#main .oax .dest b{display:block;font:750 16px/1.2 Figtree,sans-serif}
 #main .oax .dest small{display:block;font-size:13.5px;color:#6b5a50;line-height:1.3}
 #main .oax .drive{margin-top:12px;border-radius:14px;background:#fef2ea;padding:4px 12px}
 #main .oax .drive .d{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f6d9c9}
@@ -258,46 +258,46 @@
 #main .oax .drive .d .ic{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 #main .oax .drive .d .ic svg{width:24px;height:22px}
 #main .oax .drive .d span.t{flex:1}
-#main .oax .drive b{display:block;font:750 16px Inter,sans-serif}
+#main .oax .drive b{display:block;font:750 16px Figtree,sans-serif}
 #main .oax .drive small{font-size:14px;color:#6b5a50}
-#main .oax .drive i{font:650 14px Inter,sans-serif;font-style:normal;color:#8a4a2c}
+#main .oax .drive i{font:650 14px Figtree,sans-serif;font-style:normal;color:#8a4a2c}
 #main .oax .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #main .oax .pair figure{margin:0}
-#main .oax .pair .tag{display:block;text-align:center;font:800 12.5px Inter,sans-serif;letter-spacing:.5px;border-radius:8px;padding:4px 0;margin-bottom:6px}
+#main .oax .pair .tag{display:block;text-align:center;font:800 12.5px Figtree,sans-serif;letter-spacing:.5px;border-radius:8px;padding:4px 0;margin-bottom:6px}
 #main .oax .pair .no .tag{background:#fdeceb;color:#a23b2c}
 #main .oax .pair .ok .tag{background:#fde3d3;color:#8a4a2c}
 #main .oax .pair .mid .tag{background:#f6ebe4;color:#7f5e4b}
 #main .oax .pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
-#main .oax .pair b{display:block;font:750 16px Inter,sans-serif;margin-top:7px}
+#main .oax .pair b{display:block;font:750 16px Figtree,sans-serif;margin-top:7px}
 #main .oax .pair small{display:block;font-size:14px;color:#5d5a50;line-height:1.35}
 #main .oax .clock{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #main .oax .clock div{border-radius:12px;padding:12px}
 #main .oax .clock div:first-child{background:#fde3d3}
 #main .oax .clock div:last-child{background:#e9ecf6}
-#main .oax .clock b{display:block;font:800 28px 'Inter Display',Inter,sans-serif}
+#main .oax .clock b{display:block;font:800 28px Figtree,sans-serif}
 #main .oax .clock small{font-size:14px;color:#4b4540}
 #main .oax .when{margin-top:10px}
 #main .oax .when .w{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}
 #main .oax .when .w:first-child{border-top:0}
 #main .oax .when .t{flex:1}
-#main .oax .when b{display:block;font:750 16px Inter,sans-serif}
+#main .oax .when b{display:block;font:750 16px Figtree,sans-serif}
 #main .oax .when small{display:block;font-size:14px;color:#5d5a50}
-#main .oax .when i{font:700 14px Inter,sans-serif;font-style:normal;color:#8a4a2c;white-space:nowrap}
+#main .oax .when i{font:700 14px Figtree,sans-serif;font-style:normal;color:#8a4a2c;white-space:nowrap}
 #main .oax .dgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
 #main .oax .dgrid div{text-align:center}
 #main .oax .dgrid .tile{height:64px;border-radius:14px;display:grid;place-items:center}
 #main .oax .dgrid .tile svg{width:46px;height:40px}
-#main .oax .dgrid b{display:block;font:700 14px/1.2 Inter,sans-serif;margin-top:6px}
+#main .oax .dgrid b{display:block;font:700 14px/1.2 Figtree,sans-serif;margin-top:6px}
 #main .oax .scene{position:relative;margin-top:12px;border-radius:14px;background:#fff8f3;height:178px;overflow:hidden}
 #main .oax .scene svg.big{position:absolute;inset:0;width:100%;height:100%}
-#main .oax .scene .lab{position:absolute;background:#fffaf6;border:1px solid #f0c8b2;border-radius:20px;padding:3px 9px;font:750 13px Inter,sans-serif;color:#5c3f30;box-shadow:0 2px 6px #0001;white-space:nowrap}
+#main .oax .scene .lab{position:absolute;background:#fffaf6;border:1px solid #f0c8b2;border-radius:20px;padding:3px 9px;font:750 13px Figtree,sans-serif;color:#5c3f30;box-shadow:0 2px 6px #0001;white-space:nowrap}
 #main .oax .kits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #main .oax .kits div{background:#fef2ea;border-radius:14px;padding:12px}
 #main .oax .kits .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:6px}
 #main .oax .kits .ic svg{width:28px;height:26px}
-#main .oax .kits b{display:block;font:750 16px Inter,sans-serif}
+#main .oax .kits b{display:block;font:750 16px Figtree,sans-serif}
 #main .oax .kits small{display:block;font-size:14px;color:#5d5a50;line-height:1.4;margin-top:2px}
-#main .oax .drive .d i.k{display:block;font:700 13px Inter,sans-serif;color:#8a4a2c;margin-bottom:1px}
+#main .oax .drive .d i.k{display:block;font:700 13px Figtree,sans-serif;color:#8a4a2c;margin-bottom:1px}
 #main .oax .card.hu{background:#fde3d3!important;border:0!important}
 #main .oax .card.hu .eyebrow{color:#8a4a2c!important}
 #main .oax .card.hu .spot svg path,#main .oax .card.hu .spot svg circle,#main .oax .card.hu .spot svg rect{stroke:#8a4a2c!important}

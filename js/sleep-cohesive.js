@@ -23,7 +23,7 @@
     arms: f => art(`<circle cx="46" cy="20" r="9" fill="${f || PEACH}"/><path fill="#fff" d="M36 34h20l3 30H33Z"/><path d="M36 38 22 24M56 38l14-14M40 64l-2 8M52 64l2 8"/><path d="M18 18l-4-4M74 18l4-4" stroke-width="2.2"/>`, false),
     pajamas: f => art(`<path fill="${f || TINT}" d="M36 14q10 8 20 0l16 8-6 14-6-3v35H32V33l-6 3-6-14Z"/><path d="M40 15q6 6 12 0M46 40v24"/><circle cx="46" cy="44" r="1.6" fill="${INK}"/><circle cx="46" cy="54" r="1.6" fill="${INK}"/>`),
     music: f => art(`<circle cx="30" cy="60" r="9" fill="${f || LAV}"/><circle cx="62" cy="54" r="9" fill="${f || LAV}"/><path d="M39 60V22l32-8v40M39 32l32-8"/>`),
-    crib: f => art(`<rect x="14" y="20" width="66" height="44" rx="4" fill="${f || PEACH}"/><path d="M14 46h66M26 20v26M38 20v26M50 20v26M62 20v26M18 64v8M76 64v8"/>`),
+    crib: f => art(AHEAD_DRAW.crib(f || PEACH)),
     clock: f => art(`<circle cx="46" cy="42" r="27" fill="${f || CREAM}"/><path d="M46 27v16l10 6"/>`),
     heart: f => art(`<path fill="${f || LAV}" d="M43 70C33 64 8 48 9 29 10 10 34 9 43 27 53 8 78 12 79 31c1 18-25 33-36 39Z"/><path d="M22 29q1-7 8-9"/>`),
     cloud: f => art(`<path fill="${f || TINT}" d="M26 60a14 14 0 0 1 0-28 18 18 0 0 1 34-6 14 14 0 0 1 8 34Z"/>`),
@@ -45,7 +45,7 @@
   const VIZ = {
     nb: () => `<div class="viz"><p class="vh">${F('One little stretch · example')}</p>${lanes([['{S}', [['up', 1, 'Feed'], ['sl', 4, 'Asleep'], ['up', 1, 'Up']]], ['You', [['up', 2, 'Up'], ['sl', 3, 'Asleep'], ['up', 1, 'Up']]]])}</div>`,
     ln: () => `<div class="viz"><p class="vh">${F('One example of how nights stretch')}</p>${lanes([['Before', [['lt', 2, '2 hrs'], ['gap', 4, '']]], ['Now', [['sl', 4, '4 hrs'], ['gap', 2, '']]]])}</div>`,
-    sm: () => `<div class="viz"><p class="vh">${F('What happens in a stretch of sleep')}</p><div class="wave"><svg viewBox="0 0 300 92" aria-hidden="true"><text x="0" y="20" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Lighter')}</text><text x="0" y="84" font-size="11" fill="#55605f" font-family="Inter,sans-serif">${F('Deeper')}</text><path d="M52 24 C72 24 78 80 102 80 S132 24 152 24 S182 80 202 80 S232 24 252 24 S276 50 296 56" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="152" cy="24" r="5" fill="#e0a64e"/><text x="152" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a26" font-family="Inter,sans-serif">${F('May wake here')}</text></svg></div></div>`,
+    sm: () => `<div class="viz"><p class="vh">${F('What happens in a stretch of sleep')}</p><div class="wave"><svg viewBox="0 0 300 92" aria-hidden="true"><text x="0" y="20" font-size="11" fill="#55605f" font-family="Figtree,sans-serif">${F('Lighter')}</text><text x="0" y="84" font-size="11" fill="#55605f" font-family="Figtree,sans-serif">${F('Deeper')}</text><path d="M52 24 C72 24 78 80 102 80 S132 24 152 24 S182 80 202 80 S232 24 252 24 S276 50 296 56" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><circle cx="152" cy="24" r="5" fill="#e0a64e"/><text x="152" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a26" font-family="Figtree,sans-serif">${F('May wake here')}</text></svg></div></div>`,
     tn: () => {
       const L = 7 * 60, R = 19.5 * 60, pct = m => ((m - L) / (R - L) * 100).toFixed(1) + '%';
       const naps = [[9 * 60, 10.5 * 60, 'Morning'], [12.75 * 60, 14.25 * 60, 'Afternoon'], [16.5 * 60, 17 * 60, 'Catnap']];
