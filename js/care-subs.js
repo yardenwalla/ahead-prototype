@@ -151,7 +151,8 @@
       ['book', 'A book or a song', 'Familiar stories and songs become part of {p} bedtime routine.'], ['crib', 'Into the crib', 'Lay {o} on {p} back, sleepy but awake, with nothing else in there.']])),
     headsup('And keep a hand on {o} in the water.', 'Never leave {o} alone, not even to grab a towel.', 'tub'));
   const bigtub = () => page('bigtub',
-    hero('Big tub', 'Is {s} ready for the big tub?', 'If {s} {sit|sits} steadily without your help, {s} {are|is}. Bring the duck.', tag('care/show-bigtub', 'A hand on a non-slip mat under a few inches of water', [['A few inches of water', 40, 58, 't'], ['Non-slip mat', 60, 78, 'b']]), 'Test the water on your wrist, and leave {p} towel within reach.'),
+    top('Big tub', 'Is {s} ready for the big tub?', 'If {s} {sit|sits} steadily without your help, {s} {are|is}. Bring the duck.', 'bigtub'),
+    sec('Set it up before {s} {get|gets} in.', 'Test the water on your wrist, and leave {p} towel within reach.', tag('care/show-bigtub', 'A hand on a non-slip mat under a few inches of water', [['A few inches of water', 40, 58, 't'], ['Non-slip mat', 60, 78, 'b']])),
     headsup('Stay within arm’s reach.', 'Babies can slip under without a sound. Forgot the towel? Take {o} with you.', 'hand'),
     sec('A few ways to avoid a slip.', '', rows([['seat', 'Skip the bath seat.', 'It looks easier, but it can tip over, and babies can slip out.'], ['thermo', 'Face {o} away from the faucet.', 'It’s shiny, so {s’ll} want it. This way, {s} can’t turn on the hot water.'], ['foot', 'If {s} {stand|stands} up, sit {o} back down.', 'Every single time. Wet tubs are slippery, even with a mat.']])),
     corner('From the tub to a towel.', 'Wrap {o} up fast, since wet babies get cold. Then dry {p} little folds.', 'towel'));
@@ -182,8 +183,9 @@
     sec('What about bedtime and outdoors?', '', rows([['moon', 'For sleep', 'What to wear in a cool, mild or warm room.', `openPage('chg:Sleep:safe');setTimeout(()=>{const c=document.querySelector('[data-sw=warm]');c&&c.scrollIntoView({block:'center'})},150)`],
       ['snow', 'For a cold day out', 'And why puffy coats come off in the car.', `openPage('chg:Out and about:d:cold')`]])));
   const nails = () => page('nails',
-    hero('Nails', '{P} nails are tiny, but sharp.', 'Scratches on {p} face? That’s why you’ll trim them once or twice a week.', tag(S('show-nails'), 'Clippers at the white tip of a baby’s nail, with the fingertip pressed back', [['Press the skin back', 42, 62, 'b'], ['Clip the white part', 51, 55, 't']])),
+    top('Nails', '{P} nails are tiny, but sharp.', 'Scratches on {p} face? That’s why you’ll trim them once or twice a week.', 'clippers'),
     sec('Make it easier on yourself.', 'It’s much simpler when those little fingers aren’t moving.', trio([['moon', '{S’s} asleep', 'Try after a feed'], ['sun', 'Good light', 'So you can see'], ['arms', 'A helper', 'To hold {p} hand']])),
+    sec('Then, just the white part.', 'Press {p} fingertip back a little, so you only catch the nail.', tag(S('show-nails'), 'Clippers at the white tip of a baby’s nail, with the fingertip pressed back', [['Press the skin back', 42, 62, 'b'], ['Clip the white part', 51, 55, 't']])),
     sec('Fingers and toes are different.', '', both([['Fingernails', 'Follow the curve of {p} finger.'], ['Toenails', 'Cut straight across.']]) + after('Nervous about clippers? A file takes longer, but it’s much gentler.')),
     headsup('Either way, don’t bite them.', 'Biting {p} nails may seem easier, but germs from your mouth can cause an infection.', 'lips2'),
     corner('And if you nick {o}, it’s okay.', 'It happens a lot. Press a clean cloth on it. Skip the bandage, since {s} could choke on it.', 'heart'));
@@ -202,7 +204,8 @@
     media('And then you’ll spot that first tooth!', 'timeline/tooth', 'A smiling baby with two tiny bottom teeth', 'Take a photo.', 'Then find {o} a toothbrush. Even one tooth can get a cavity.', [['How to brush {p} first tooth', D('p:brush')]]),
     help({ ped: ['diarrhea', 'very fussy or not feeding'], fever: 1 }));
   const brush = () => page('brush',
-    hero('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']]), 'Use just a tiny smear of fluoride toothpaste, about the size of a grain of rice.'),
+    top('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', 'brush'),
+    sec('You only need a tiny smear.', 'Use fluoride toothpaste, about the size of a grain of rice.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
     sec('Then brush twice a day.', '', rows([['brush', 'Gently brush all sides of {p} tooth.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.'], ['moon', 'Make it the last thing at night.', 'Brush after the bedtime feed, so milk doesn’t sit on {p} teeth.']])),
     headsup('After that, no bottle in bed.', 'Milk that sits on {p} teeth overnight causes cavities.', 'bottle'),
     corner('Then, book a dentist visit.', 'Go after the first tooth comes in, and by {p} first birthday.', 'cal'));

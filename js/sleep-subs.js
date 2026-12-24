@@ -670,9 +670,8 @@
      changes, switch to local time with morning light for bigger ones (AAP HealthyChildren "Travel"; Cleveland Clinic). */
   const where = () => page('where',
     hero('Own room', 'A room of {p} own?', 'Sharing a room for the first 6 months lowers the risk of SIDS. After that, it’s your call.',
-      rings(SP + 'chair-2.jpg', '30% 40%', [['Dim lamp', 41, 34, 1], ['Bare crib', 17, 60]]),
-      'Keep it dark. {S} won’t miss the decor.')
-    + sec('Make it a room you’d sleep in.', 'Cool, quiet and nothing to do.', rows([
+      wide('assets/safety/steps/bassinet-after.jpg', '50% 45%').replace('photo in', 'photo'))
+    + sec('Make it a room you’d sleep in.', 'Cool, dark, quiet and nothing to do.', rings(SP + 'chair-2.jpg', '30% 40%', [['Dim lamp', 41, 34, 1], ['Bare crib', 17, 60]]) + rows([
       ['thermo', 'About 68–72°F', 'Comfy for you in a T-shirt.'],
       ['sack', 'One layer more than you', 'A sleep sack over pajamas.'],
       ['sound', 'White noise, low', 'Across the room, not by the crib.']]))

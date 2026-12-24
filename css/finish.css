@@ -150,3 +150,6 @@
 /* 15. Text fills the line, then wraps (Yarden, Nov 25 and Dec 23). No pretty, no balance. */
 #main#main :is(h1,h2,h3,p,small,b,strong,span,li,figcaption){text-wrap-style:auto!important}
 
+
+/* 16. A labeled photo under a card title needs the same gap as other cards. */
+#main#main .card>p+.photo.ringed{margin-top:12px!important}

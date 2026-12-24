@@ -115,16 +115,18 @@
       + corner('Why the questionnaire?', 'It’s about talking, moving and playing. It isn’t a test {s} can fail.', 'pen', [['What babies do by 9 months', "openPage('chg:Development:d:all:9')"]])
       + foot(sure));
     if (age === 12) return page('vaccines',
-      hero(e, 'Some brand new ones.', 'Three are firsts and two are boosters. Some offices save a few for 15 months.', held(), comfort(age))
+      heroArt(e, 'There are three new ones.', 'The other two are boosters. Some offices save a few for 15 months.', 'syringe')
       + sec('So, what’s new?', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]) + after('Why not sooner? Protection left from pregnancy can stop them from working.'))
       + sec('And the boosters?', 'One more dose helps the protection last.', `<div class="hck2"><div><span class="qicon c0">${A.head}</span><b>Hib</b><small>One kind of meningitis</small></div><div><span class="qicon c2">${A.ear}</span><b>Pneumococcal</b><small>Pneumonia and ear infections</small></div></div>`, [['After {p} shots: when to call', D(12, 'after')]])
+      + sec('And during the shots?', comfort(age), held())
       + winter(age) + sniffle() + foot(sure));
     const HEAD = { 2: ['Six vaccines, fewer pokes.', 'Some come combined, so it’s often 2 to 4 shots, plus drops by mouth.'], 4: ['Same ones, second dose.', 'It’s often just 2 or 3 shots, plus the drops by mouth.'], 6: ['Third time around.', 'You know this list by now. Some brands only need two doses.'] }[age];
     const WHY = { 2: ['Why so many, so soon?', 'These illnesses hit the youngest babies hardest, so protection starts early.', 'clock'], 4: ['Why the same ones again?', 'The first dose got things started. This one makes {p} protection stronger.', 'clock'], 6: ['Why a third dose?', 'Each dose builds on the last, so {p} protection gets stronger.', 'clock'] }[age];
     return page('vaccines',
-      hero(e, HEAD[0], HEAD[1], held(), comfort(age))
+      heroArt(e, HEAD[0], HEAD[1], 'syringe')
       + sec('What are they for?', 'All of these can hit babies hard.', list(age) + (age === 6 ? after('Hepatitis B and polio can wait until 18 months.') : age === 2 ? after('Had hepatitis B at 1 month? {S} can skip it today.') : ''))
       + corner(WHY[0], WHY[1], WHY[2])
+      + sec('And during the shots?', comfort(age), held())
       + sniffle() + winter(age)
       + foot((age < 6 ? 'Flu and COVID shots start at 6 months. ' : '') + sure));
   };
