@@ -220,8 +220,11 @@
     sunHelp());
   const pacifier = () => page('pacifier',
     hero('Pacifier', 'Is a pacifier okay?', 'It’s more than okay. Using one for sleep lowers the risk of SIDS.', pic('care/look-paci', 'A baby asleep with a pacifier', '50% 0%'), /nurse|both/.test(milk()) ? 'Start once nursing is going well. Offer it after a feed, never instead of one.' : 'You can start any time. Offer it after a feed, never instead of one.'),
-    sec('Just pick a safe one.', '', rows([['paci', 'It’s all one piece.', 'With a wide shield {s} can’t swallow. Never use a bottle nipple.'], ['magnify', 'It has no tears or loose parts.', 'Replace it as soon as you see one.'], ['string', 'It has no string or clip.', 'Never put it around {p} neck or tie it to the crib.'], ['honey', 'It isn’t dipped in anything.', 'Especially honey, which isn’t safe before age 1.']])),
-    sec('And what if…', '', qa([['face', '{S} {spit|spits} it out?', 'That’s fine. Some babies never want one, and you don’t have to push it.'], ['moon', 'It falls out while {s’s} asleep?', 'You don’t need to put it back in. Go back to bed.'], ['mist', 'It hits the floor?', 'Boil it, or use the dishwasher. From 6 months, soap and water is fine.']])));
+    sec('What makes one safe?', 'It should be one solid piece, so nothing can come loose in {p} mouth.', photo(S('paci-safe'), 'A one-piece silicone pacifier with a wide shield', [['One solid piece', 52, 64, 'b'], ['Wide shield', 67, 45, 'r']]) + after('The wide shield keeps {o} from swallowing it. That’s why a bottle nipple isn’t a safe swap.')),
+    sec('And keep it plain.', '', both([['No strings or clips', 'Never put it around {p} neck or tie it to the crib.'], ['No dipping', 'Especially in honey, which isn’t safe before age 1.']])),
+    corner('If it falls out, let it be.', 'You don’t need to put it back while {s’s} asleep. And some babies never want one, which is fine, too.', 'moon'),
+    sec('What if it hits the floor?', 'How you clean it depends on {p} age.', zones([['Before 6 months', 'Boil it, or use the dishwasher'], ['6 months and up', 'Soap and water is fine']])),
+    headsup('While you’re washing it, look for tears.', 'A loose piece could choke {o}. Replace it as soon as you see one.', 'magnify'));
   const feet = () => page('feet',
     top('Shoes', 'Those tiny shoes can wait.', 'Bare feet let {o} feel the floor, and that helps {o} balance.', 'foot'),
     corner('Barefoot is best, unless {s} {slip|slips}.', 'On slippery floors, try non-slip socks.', 'floor'),
