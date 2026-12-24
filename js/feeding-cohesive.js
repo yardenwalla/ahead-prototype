@@ -118,7 +118,7 @@ window.FDX_STAGES=[
   {h:'Not every feed goes to plan.',corner:'bottle',qrowsF:[['drop','Spitting up?','It looks like more than it is.','spitup'],['face','Gassy or fussy?','Little ways to ease {p} tummy.','gas'],['clock','Too sleepy to feed?','What to try, and when to call.','challenges']],p:'Some feeds are just harder. Here’s help for the usual bumps.',qrows:[['drop','Spitting up?','It looks like more than it is.','spitup'],['heart','Sore nipples?','Let’s start with {p} latch.','hurts'],['clock','Too sleepy to feed?','What to try, and when to call.','challenges']],links:[['When feeding isn’t going smoothly','challenges']]},
   {tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'And how are you doing?',p:'Sore, leaky or just tired? You don’t have to figure it out alone.',flinks:[['Pumping & bottles','bottles'],['When feeding hurts','hurts']],flinksF:[['Bottles & formula','bottles'],['When feeding is hard','challenges']]}],
  next:['from about 6 weeks','A little more life between feeds.','Feeds start to spread out, little by little.']},
-{eyebrow:'Milk feeds · 6 weeks–4 months',title:'A little more life between feeds.',lead:'{P} tummy holds more now, so {s} may not need to eat quite as often.',
+{eyebrow:'Milk feeds · 6 weeks–4 months',title:'A little more life between feeds.',lead:'Milk is still {p} whole menu, just not your whole day. {S} may be taking more at each feed now.',
  viz:viz('Time between feeds · example',L([['Early on',[['up',1,'Milk'],['lt',1.4,''],['up',1,'Milk'],['lt',1.4,''],['up',1,'Milk']]],['Now',[['up',1,'Milk'],['lt',3.2,'More time'],['up',1,'Milk']]]])),
  link:'A day of feeds',linkGo:'mfday',
  cards:[
@@ -127,7 +127,7 @@ window.FDX_STAGES=[
   {h:'Just when you had {o} figured out.',p:'Some days, {s’s} a little harder to read.',tiles:[[N+'ryb-away-n.jpg','Who’s over there?','Everything’s more interesting'],[N+'mf-hungry-again.jpg','Hungry again?!','Some days, {s} {need|needs} more','object-position:50% 40%']],links:[['Distracted, fussy or refusing milk','ryb']]},
   {tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'Go get that coffee.',p:'{P} next feed doesn’t have to be yours.',flinks:[['{P} first bottle','mfa'],['Getting ready for time apart','mftime']]}],
  next:['from about 4 months','Someone’s been eyeing your dinner.','Milk won’t be {p} only food for much longer.']},
-{eyebrow:'Ready for solids · around 6 months',title:'Someone’s been eyeing your dinner.',lead:'{P} first bite is getting closer. Look for all three signs together, around 6 months.',
+{eyebrow:'Ready for solids · around 6 months',title:'Someone’s been eyeing your dinner.',lead:'{P} first bite is getting closer. Around 6 months, look for these signs together.',
  viz:viz('Which signs do you see?',T([[O+'sign-head.jpg?v=4','Steady head','Holds it up'],[O+'sign-sits.jpg?v=4','Sits upright','With support'],[N+'rs-swallow.jpg','Swallows it','Food stays in']])),
  link:'How to tell {s’s} ready',linkGo:'rfsready',
  cards:[
@@ -154,7 +154,7 @@ window.FDX_STAGES=[
   {tint:'gtk',eyebrow:'Good to know',spot:'shield',h:'Wait, was that a gag?',p:'Gagging is normal as {s} {learn|learns} new textures. Choking is different, so know the signs.',flinks:[['Gagging vs. choking','rfsgag']]},
   {h:'Little tastes are turning into meals.',p:'As {s} {get|gets} the hang of it, add another little meal. Keep {p} usual milk going.',label:'Around 8 months · 2–3 little meals a day',pair:[['bowl','A little breakfast','Oats + mashed pear'],['bowl','Then a little lunch','Lentils + sweet potato']],links:[['Building up to more meals','ffday']]}],
  next:['as meals become regular','Same dinner, smaller diner.','{S} can start joining you at more of your meals.']},
-{eyebrow:'Family meals · toward one',title:'Same dinner, smaller diner.',lead:'Good news: you don’t need two dinners. Set {p} portion aside before adding salt.',
+{eyebrow:'Family meals · toward one',title:'Same dinner, smaller diner.',lead:'Good news: one dinner is enough. Set {p} portion aside before salting, then adapt the texture.',
  viz:"<div class=\"viz\"><div class=\"mtabs\"><button onclick=\"var v=this.closest('.viz');v.querySelectorAll('.mtabs button,.mpane').forEach(e=>e.classList.remove('on'));this.classList.add('on');v.querySelector('.mpane[data-m=breakfast]').classList.add('on')\">Breakfast</button><button onclick=\"var v=this.closest('.viz');v.querySelectorAll('.mtabs button,.mpane').forEach(e=>e.classList.remove('on'));this.classList.add('on');v.querySelector('.mpane[data-m=lunch]').classList.add('on')\">Lunch</button><button class=on onclick=\"var v=this.closest('.viz');v.querySelectorAll('.mtabs button,.mpane').forEach(e=>e.classList.remove('on'));this.classList.add('on');v.querySelector('.mpane[data-m=dinner]').classList.add('on')\">Dinner</button></div><div class='mpane' data-m='breakfast'>"+T([[N+'ml-your-breakfast.jpg','Your plate','Eggs on toast, berries'],[N+'ml-his-breakfast.jpg','{P} plate','Soft egg, toast strips']])+"</div><div class='mpane' data-m='lunch'>"+T([[N+'ml-your-lunch.jpg','Your plate','Chicken, rice, veggies'],[N+'ml-his-lunch.jpg','{P} plate','Shredded and soft']])+"</div><div class='mpane on' data-m='dinner'>"+T([[N+'ml-your-dinner.jpg','Your plate','Pasta, meat sauce'],[N+'ml-his-dinner.jpg','{P} plate','Soft and small']])+"</div></div>",
  link:'Family meal ideas',linkGo:'mlideas',
  cards:[

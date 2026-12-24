@@ -138,7 +138,7 @@
     },
     { // Three naps
       eyebrow: 'Three naps · usually 4–9 months', title: 'A routine? Finally. Sort of.',
-      lead: '{S’s} staying awake longer. Two good naps and a little catnap may be all {s} {need|needs} now.', viz: 'tn',
+      lead: '{S’s} staying awake longer. Two longer naps and a little catnap may be all {s} {need|needs} now.', viz: 'tn',
       stats: [[AWAKE, '2–3 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       
       link: ['Can we put naps on the calendar yet?', 'Sleep:d:predictable'],
@@ -156,7 +156,7 @@
     },
     { // Two naps
       eyebrow: 'Two naps · usually from 6–9 months', title: 'A day you can plan around.',
-      lead: 'As that last little nap fades, there’s more time between the other two.', viz: 'tw',
+      lead: 'As that last little nap fades, the middle of the day opens up. Lunch with a friend? Why not.', viz: 'tw',
       stats: [[AWAKE, '2½–4 hrs', 'Between naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
       
       cards: [

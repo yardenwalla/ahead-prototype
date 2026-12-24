@@ -534,13 +534,13 @@
       cards: () =>
       storyD('One hand stays with {o}.', 'A strap helps, but {s} can still roll off in a second.', D.hand())
       + feature('gtk', D.wipes(), 'GOOD TO KNOW', 'Forgot the wipes?', 'Take {o} with you, or change {o} on a mat on the floor.'), next: 'gear' },
-    gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'Handy when you need both hands. Keep it on the floor, never on a counter, table or bed.', na: true,
-      heroVis: () => photoAt(PH('gear-hero'), 'A baby in a bouncer on the living room rug with a parent sitting right beside it', [['Straps fastened', 28, 64, 'r'], ['On the floor', 22, 88, 'r'], ['You’re right there', 92, 46, 'l']]),
+    gear: { stage: 'First setup', h1: 'A little break for your arms.', lead: 'Sometimes you just need both hands. Keep {p} bouncer on the floor, with you nearby.', na: true,
+      heroVis: () => photoAt(PH('gear-hero'), 'A baby in a bouncer on the living room rug with a parent sitting right beside it', [['Straps fastened', 28, 64, 'r'], ['On the floor, never a table', 22, 88, 'r'], ['You’re right there', 92, 46, 'l']]),
       
       cards: () =>
       story('What if {s} {drift|drifts} off?', 'Move {o} to {p} crib. {P} head can slump and make breathing harder.', flow(D.sleepy(), 'Falls asleep', A.crib(), 'Back to {p} crib'), null)
       + story('How long can {s} use it?', '', `<div class="mk">${irow(D.bouncer(SAND), '', 'Bouncer', 'Stop when {s} {start|starts} trying to sit up.')}${irow(D.swing(PEACH), 'pk', 'Swing', 'Stop when {s} {try|tries} to climb out.')}</div>`, null, strip('{S} might outgrow it before {s’s} too heavy for it.', 'Follow your product’s instructions, including its weight limit or any earlier stopping point.')), next: 'swaddle' },
-    swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'Swap to a sleep sack that fits well, never weighted, so {p} arms are free if {s} {roll|rolls}.', na: true, naLabel: 'We don’t swaddle',
+    swaddle: { stage: 'Rolling', h1: 'Starting to try to roll?', lead: 'That’s your cue to retire the swaddle. A well-fitting, unweighted sleep sack frees {p} arms.', na: true, naLabel: 'We don’t swaddle',
       heroVis: () => PPn('swaddle-before', 'A baby asleep on their back in a crib, swaddled with arms in', 'Swaddled', 'Until now', 'swaddle-after', 'The same baby on their back in a sleep sack, arms free', 'Sleep sack', 'From now on'),
       
       cards: () =>
