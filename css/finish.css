@@ -211,8 +211,10 @@ html body #main nav.tabs:has(>:nth-child(6))>:is(a,button).active{padding:0 9px!
 #main#main .hc .qrows .chev{font:700 20px/1 Figtree,sans-serif;color:#24684d}
 #main#main .hc .qrows .ic.c0{background:#e3f1e8}#main#main .hc .qrows .ic.c1{background:#fbeadd}#main#main .hc .qrows .ic.c2{background:#e7ebf8}
 
-/* 22. Two cards in a row never share a format (Yarden, Dec 24). Photo rows that are buttons, and side-photo cards with links. */
-#main#main .qrows button.r{width:100%;background:none;text-align:left}
-#main#main .qrows .r .chev{font:700 20px/1 Figtree,sans-serif;color:inherit;margin-left:auto}
-#main#main .sfx .qrows .r .chev{color:#795b2c}
+/* 22. Two cards in a row never share a format (Yarden, Dec 24). Icon rows with one line under the title; links under a side photo. */
+#main#main .link.step .two small{display:block;font:400 14px/1.4 Figtree,sans-serif;color:#565d58;margin-top:1px}
 #main#main .card.sidepic>:is(.link,button.link):first-of-type{margin-top:12px}
+
+/* 23. Bottle feed: the sip and pause picture (Yarden, Dec 24). */
+#main#main .fdx .sips{margin:14px 0 4px;background:#fdf6f7;border-radius:14px;padding:12px 10px 8px}
+#main#main .fdx .sips svg{display:block;width:100%;height:auto}

@@ -233,7 +233,7 @@
     if (c.stats) inner += `<div class="stats">${c.stats.map((s, i) => `<div class="stat c${i}"><small>${F(s[0])}</small><strong>${F(s[1])}</strong><span>${F(s[2])}</span></div>`).join('')}</div>`;
     if (c.after) inner += `<p class="after">${F(c.after)}</p>`;
     if (c.links) inner += c.links.map(link).join('');
-    return `<section class="card">${inner}</section>`;
+    return `<section class="card${c.keep ? ' keepicon' : ''}">${inner}</section>`;
   }
 
   // Shared with js/sleep-subs.js (Dec 19: Newborn subpages in the same kit).

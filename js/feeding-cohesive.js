@@ -233,10 +233,14 @@ const s2=sec(`<h2>${num(2)}Get yourselves comfy.</h2><p class="lead">Hold {o} cl
 <div class="wide"><img src="${G}bottle-paced.jpg" alt="" style="object-position:50% 45%"><span class="pin" style="left:62%;top:30%">Face in view</span><span class="pin" style="left:62%;bottom:6%">Head supported</span><span class="pin" style="left:23%;bottom:6%">Slightly upright</span></div>`);
 const s3=sec(`<h2>${num(3)}Let {o} take the lead.</h2><p class="lead">{P} own pace helps {o} notice when {s’s} full.</p>${strip([[G+'real-offer.jpg','Offer','Brush {p} top lip'],[G+'real-wait.jpg','Wait','For a wide mouth'],[G+'bottle-tilt2.jpg?v=2','Tilt','Nearly level']])}`);
 const tilt=sec(`<h2>A little tilt is all you need.</h2><p class="lead">Tip it just enough for milk to flow, so {s} can drink at {p} own pace.</p>${two([[G+'flow-right.jpg','✓ Nice and level','','40% 50%'],[G+'flow-steep2.jpg','✕ Too steep','','45% 50%']])}`);
-const s4=sec(`<h2>${num(4)}Sip, pause, repeat.</h2><p class="lead">Give {o} time to suck, swallow and breathe. Let {o} tell you when {s’s} done.</p>
-<div class="dur"><div><small>No rush</small><strong>15–20 min</strong></div><p>A paced bottle often takes this long, with little breaks.</p></div>
-${S.rows([['pause','Gulping or spilling milk?','Lower the bottle to pause the flow. {S} may need a slower nipple.'],['drop','Working hard but barely drinking?','Check for a blocked nipple. {S} may need a faster flow.']])}
-${lnk('How long should a bottle take?','flbottle')}`);
+// Yarden, Dec 24: this step read as "a ton of text". Now the rhythm is a picture, and the two nipple questions are their own card.
+const sip=x=>`<path d="M${x} 17c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#e9b9c8" stroke="#883b5e" stroke-width="1.8" stroke-linejoin="round"/>`;
+const rest=x=>`<circle cx="${x}" cy="29" r="15" fill="#e7ecf8"/><path d="M${x-4} 23v12M${x+4} 23v12" stroke="#3b5a92" stroke-width="2.6" stroke-linecap="round"/>`;
+const sipT=(x,t,c)=>`<text x="${x}" y="62" text-anchor="middle" font-family="Figtree,sans-serif" font-size="14" font-weight="600" fill="${c}">${t}</text>`;
+const rhythm=`<div class="sips"><svg viewBox="0 9 310 58" role="img" aria-label="A few sips, a pause, a few sips, a pause, and a few more sips">${[14,36,58,133,155,177,252,274,296].map(sip).join('')}${rest(95.5)}${rest(214.5)}${sipT(36,'Sip','#883b5e')}${sipT(95.5,'Pause','#3b5a92')}${sipT(155,'Sip','#883b5e')}${sipT(214.5,'Pause','#3b5a92')}${sipT(274,'Sip','#883b5e')}</svg></div>`;
+const s4=sec(`<h2>${num(4)}Sip, pause, repeat.</h2><p class="lead">Little breaks help {o} notice when {s’s} full. A bottle often takes 15–20 minutes.</p>${rhythm}${lnk('How long should a bottle take?','flbottle')}`);
+const flow=sec(`<h2>Is the milk flowing just right?</h2>
+<div class="pair2 flow2"><div class="no"><b>Too fast</b><span>{S’s} gulping or spilling. Lower the bottle, then try a slower nipple.</span></div><div class="ok"><b>Too slow</b><span>{S’s} working hard for little milk. Check for a clog, or try a faster nipple.</span></div></div>`);
 const burp=sec(`<h2>Time for a little burp?</h2><p class="lead">Support {p} head and neck, and pat gently. No burp? That’s okay.</p>${strip([[G+'nb-burp.jpg','On your shoulder'],[G+'burp-sitting.jpg','Sitting up'],[G+'burp-tummy.jpg','Across your lap']])}`,'yellow');
 const s5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">Milk left in the bottle? That’s okay. No need to coax {o} to finish.</p>${two([[G+'real-turn.jpg','Turns away','Or closes {p} mouth'],[G+'full-relax2.jpg?v=2','Relaxes','Open hands, not fists','50% 20%']])}
 ${S.rows([['moon','Dozing off before {s’s} finished?','Try a burp or diaper change. Early babies often need this.']])}
@@ -244,7 +248,7 @@ ${lnk('How to tell {s’s} getting enough','enough')}`);
 const left=window.FDX_card({tint:'gtk',eyebrow:'After the feed',spot:'drop',h:'A little milk left over?',p:f==='Formula'?'Toss leftover formula an hour after {s} started. Don’t save it for the next feed.':f==='Breast milk'?'Leftover breast milk can be used within 2 hours after {s} {finish|finishes}. Then toss it.':'Toss formula an hour after {s} started. Breast milk keeps for 2 hours after {s} {finish|finishes}.'});
 const help=sec(`<h2>Feeding not going smoothly?</h2><p class="lead">Gulping, fussing or taking a long time to finish?</p>${lnk('Here’s what helps','challenges')}
 <p class="urgent2"><span class="uh">Too sleepy to feed or unusually hard to wake? Get urgent medical care.</span><span>Can’t wake {o}? Call 911.</span></p>`);
-return `<div class="fdx fw bw">${hero}${s1}${s2}${s3}${tilt}${s4}${burp}${s5}${left}${help}</div>`;
+return `<div class="fdx fw bw">${hero}${s1}${s2}${s3}${tilt}${s4}${flow}${burp}${s5}${left}${help}</div>`;
 };
 
 // Newborn feeding subpages in the Feeding card kit (Dec 18): copy from Yarden's zip, same pattern as "A feed, start to finish".
