@@ -344,19 +344,20 @@
       top = hero('Naps off plan', back ? 'Okay, so what now?' : 'Still napping at 4 pm?', back ? 'Save the afternoon nap if you can. Then leave enough awake time before bed.' : 'With two naps, the afternoon nap sets up bedtime. Leave enough awake time after it.',
         `<div class="viz napday"><div class="line"><span class="nap">Nap 1</span><span class="gap"></span><span class="nap">Nap 2</span><span class="wake"><em>Awake</em></span><span class="bed">${K().nomarks(K().A.moon())}</span></div><div class="ticks"><span>Morning</span><span>Afternoon</span><span>Bed</span></div><p class="vnote">${F('One possible two-nap day. Awake times vary.')}</p></div>`);
     }
-    const pick = `<div class="napseg" role="group" aria-label="Which nap" data-sw="naps">${opts[0][2].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === napSub}" class="${k === napSub ? 'active' : ''}" onclick="slsNap('s','${k}')">${F(t)}</button>`).join('')}</div>`
-      + `<h3 class="napq">${F('And what happened?')}</h3><div class="napi" role="group" aria-label="What happened" data-sw="napi">${opts.map(([k]) => `<button type="button" data-k="${k}" aria-pressed="${k === napI}" class="${k === napI ? 'active' : ''}" onclick="slsNap('i','${k}')"><svg viewBox="0 0 56 28" aria-hidden="true"><rect x="13" y="5" width="30" height="18" rx="7" fill="#fff" stroke="#8ea6cd" stroke-width="1.6"/>${NAPPIC[k][1]}</svg>${F(NAPPIC[k][0])}</button>`).join('')}</div>`
+    const pick = `<h3 class="napq">${F('Which nap was it?')}</h3><div class="napseg" role="group" aria-label="Which nap" data-sw="naps">${opts[0][2].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === napSub}" class="${k === napSub ? 'active' : ''}" onclick="slsNap('s','${k}')">${F(t)}</button>`).join('')}</div>`
+      + `<h3 class="napq">${F('And how did it go?')}</h3><div class="napi" role="group" aria-label="What happened" data-sw="napi">${opts.map(([k]) => `<button type="button" data-k="${k}" aria-pressed="${k === napI}" class="${k === napI ? 'active' : ''}" onclick="slsNap('i','${k}')"><svg viewBox="0 0 56 28" aria-hidden="true"><rect x="13" y="5" width="30" height="18" rx="7" fill="#fff" stroke="#8ea6cd" stroke-width="1.6"/>${NAPPIC[k][1]}</svg>${F(NAPPIC[k][0])}</button>`).join('')}</div>`
       + `<div data-out="napans" aria-live="polite">${napAns()}</div>`;
-    const drift = n === 3 ? sec('Is that catnap stealing bedtime?', 'If it ends too late, {s} might not be sleepy when bedtime rolls around.', rows([['clock', 'Bedtime getting later?', 'Offer the catnap earlier, or shorten it.'], ['moon', 'Refusing it most days?', '{S} may be ready for two naps.']]))
-      : sec('Bedtime becoming a moving target?', 'After a late nap, {s} may not have time to get sleepy again.', rows([['clock', 'Napping late in the day?', 'End {p} afternoon nap earlier.'], ['moon', 'Still wide awake?', 'Bedtime may be too early.']]));
+    const drift = n === 3 ? sec('Is that catnap stealing bedtime?', 'If it ends too late, {s} might not be sleepy when bedtime rolls around.', rows([['clock', 'Bedtime getting later?', 'Offer the catnap earlier, or shorten it.'], ['face', 'Refusing it most days?', '{S} may be ready for two naps.']]))
+      : sec('Bedtime becoming a moving target?', 'After a late nap, {s} may not have time to get sleepy again.', rows([['clock', 'Napping late in the day?', 'End {p} afternoon nap earlier.'], ['face', 'Still wide awake?', 'Bedtime may be too early.']]));
     const html = page('naps', top
-    + `<section class="card"><h2>${F('So, which nap was it?')}</h2>${pick}</section>` + drift
-    + sec('But what if {s} won’t go down?', n === 2 ? 'It may just be timing. Awake less than 2½ hours? {S} may not be tired yet.' : 'It may just be timing. Awake less than 2 hours? {S} may not be tired yet.', tiles([
+    + `<section class="card"><h2>${F('So, what happened today?')}</h2>${pick}</section>`
+    + sec('What if {s} {fight|fights} the next one?', n === 2 ? 'It may just be timing. Awake less than 2½ hours? {S} may not be tired yet.' : 'It may just be timing. Awake less than 2 hours? {S} may not be tired yet.', tiles([
       [S + 'tn-happy.jpg', 'Happy and chatty?', 'Could mean {s’s} not tired yet.', '50% 30%'],
       [S + 'tn-tired.jpg', 'Rubbing eyes?', 'Could mean {s’s} overtired.', '50% 30%']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'That car nap counts, too.', p: 'Even a short snooze can shift {p} next nap.' })
-    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep on the go?', p: 'From a stroller or car seat, move {o} to a firm, flat sleep space once it’s safe.' })
-    + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Then {s} {doze|dozes} off in the car.', p: 'That nap counts, too. Even a short snooze can shift the next one.' })
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'But don’t leave {o} there.', p: 'From a stroller or car seat, move {o} to a firm, flat sleep space once it’s safe.' })
+    + drift
+    + (n === 3 ? `<section class="card"><h2>${F('And if you run out of day?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
       : `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('Protect the evening. You don’t need to make up every missed minute.')}</p></section>`)
     + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
     napI = null; napSub = null; return html; };
