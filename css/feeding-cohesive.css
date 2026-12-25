@@ -740,3 +740,10 @@
 #main .fdx.fw .cycw .vnote{margin:4px 0 0;font:400 13.5px/1.3 Figtree,sans-serif;color:#6b5a60}
 #main .fdx.fw .itiles>div{display:flex;flex-direction:column;align-items:center;justify-content:center}
 #main .fdx.fw .itiles>div{justify-content:flex-start}
+
+/* Dec 25 (Yarden): reassurance for the parent sits in a neutral tint, not pink */
+#main .fdx .card.sand{background:#f1ebe2 !important;box-shadow:none}
+#main .fdx .card.sand .link{border-top-color:#e0d5c4}
+#main .fdx .feature .p2{margin-top:8px}
+#main .fdx.fw .lane .bar{flex:1;min-width:0}
+#main .fdx.fw .lane .bar i{font-size:13px}
