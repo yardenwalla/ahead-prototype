@@ -231,7 +231,7 @@ const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A B
 const s1=sec(`<h2>${num(1)}Catch {o} before the cry.</h2><p class="lead">{S’ll} give you little clues first. Already crying? Hold {o} close until {s’s} settled.</p>${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']])}`);
 const s2=sec(`<h2>${num(2)}Get yourselves comfy.</h2><p class="lead">Hold {o} close, and hold the bottle the whole time. Never prop it up.</p>
 <div class="wide"><img src="${G}bottle-paced.jpg" alt="" style="object-position:50% 45%"><span class="pin" style="left:62%;top:30%">Face in view</span><span class="pin" style="left:62%;bottom:6%">Head supported</span><span class="pin" style="left:23%;bottom:6%">Slightly upright</span></div>`);
-const s3=sec(`<h2>${num(3)}Let {o} take the lead.</h2><p class="lead">{P} own pace helps {o} notice when {s’s} full.</p>${strip([[G+'real-offer.jpg','Offer','Brush {p} top lip'],[G+'real-wait.jpg','Wait','For a wide mouth'],[G+'bottle-tilt2.jpg?v=2','Tilt','Nearly level']])}`);
+const s3=sec(`<h2>${num(3)}Let {o} take the lead.</h2><p class="lead">{P} own pace helps {o} notice when {s’s} full.</p>${strip([[G+'real-offer.jpg','Offer','Brush {p} top lip'],[G+'real-wait.jpg','Wait','Until {s} {open|opens}'],[G+'bottle-tilt2.jpg?v=2','Tilt','Nearly level']])}`);
 const tilt=sec(`<h2>A little tilt is all you need.</h2><p class="lead">Tip it just enough for milk to flow, so {s} can drink at {p} own pace.</p>${two([[G+'flow-right.jpg','✓ Nice and level','','40% 50%'],[G+'flow-steep2.jpg','✕ Too steep','','45% 50%']])}`);
 // Yarden, Dec 24: this step read as "a ton of text". Now the rhythm is a picture, and the two nipple questions are their own card.
 const sip=x=>`<path d="M${x} 17c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#e9b9c8" stroke="#883b5e" stroke-width="1.8" stroke-linejoin="round"/>`;
@@ -246,7 +246,7 @@ const s5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">Milk left
 ${S.rows([['moon','Dozing off before {s’s} finished?','Try a burp or diaper change. Early babies often need this.']])}
 ${lnk('How to tell {s’s} getting enough','enough')}`);
 const left=window.FDX_card({tint:'gtk',eyebrow:'After the feed',spot:'drop',h:'A little milk left over?',p:f==='Formula'?'Toss leftover formula an hour after {s} started. Don’t save it for the next feed.':f==='Breast milk'?'Leftover breast milk can be used within 2 hours after {s} {finish|finishes}. Then toss it.':'Toss formula an hour after {s} started. Breast milk keeps for 2 hours after {s} {finish|finishes}.'});
-const help=sec(`<h2>Feeding not going smoothly?</h2><p class="lead">Gulping, fussing or taking a long time to finish?</p>${lnk('Here’s what helps','challenges')}
+const help=sec(`<h2>Feeding not going smoothly?</h2><p class="lead">Gulping, fussing or taking forever?</p>${lnk('Here’s what helps','challenges')}
 <p class="urgent2"><span class="uh">Too sleepy to feed or unusually hard to wake? Get urgent medical care.</span><span>Can’t wake {o}? Call 911.</span></p>`);
 return `<div class="fdx fw bw">${hero}${s1}${s2}${s3}${tilt}${s4}${flow}${burp}${s5}${left}${help}</div>`;
 };
