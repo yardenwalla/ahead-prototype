@@ -283,7 +283,7 @@
         ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Close to 2 hours asleep? Gently wake {o}, so the rest of the day still fits.']],
         ['cat', 'Catnap', ['That catnap turned into a proper nap!', 'A longer last nap can leave {o} wide awake at bedtime.', 'Should you wake {o}?', 'Keep the catnap short enough to leave roughly 2–3 hours awake before bed.']]], 'cat'],
       ['none', '{S} wouldn’t nap', [
-        ['main', 'First or second nap', ['No nap?', 'Take a little break, then try again. Sometimes {s} just {need|needs} a reset.', 'Still no luck?', 'Try again a little later, rather than waiting for the next scheduled nap.']],
+        ['main', 'First or second nap', ['No nap?', 'Take a little break, then try again. Sometimes {s} just {need|needs} a reset.', 'Still no luck?', 'Let that nap go for now. Offer the next one earlier if {s} {start|starts} looking tired.']],
         ['cat', 'Catnap', ['Fighting that last nap?', 'It’s often the trickiest. Even a short one helps.', 'Still not happening?', 'A stroller walk can help {o} drift off. Or skip it and move bedtime earlier.']]]],
       ['late', 'Bedtime keeps getting later', ['Is that catnap stealing bedtime?', 'If it ends too late, {s} might not be sleepy when bedtime rolls around.', 'Try this', 'Offer the catnap earlier or keep it shorter. Refusing it most days? {S} may be ready for two naps.']]],
     2: [
@@ -308,7 +308,7 @@
       'd:naphelp:skip': ['No catnap today?', 'It was only there to get {o} to bedtime. So bring bedtime a little closer.', [[[9, 10.5], [12.75, 14.25]], 18.6]],
       'd:naphelp:fight': ['Well, {s’s} not having it.', 'Take the pressure off. Try again a little later, and the rest of the day follows.', [[[10, 11.2], [13.5, 15], [17, 17.4]], 19.5]] },
     2: { 'd:shortnap': ['That’s it? That was the nap?', '{S} may just be ready for the next one a little sooner.', [[[9.25, 9.8], [12.6, 14.1]], 18.4]],
-      'd:naphelp:skip': ['That’s a long way to bedtime.', 'Without a second nap, {s} may run out of steam early. Let {o}.', [[[9.25, 10.75]], 18.3]] } };
+      'd:naphelp:skip': ['That’s a long way to bedtime.', 'When the second nap doesn’t happen, bedtime might need to come a little earlier.', [[[9.25, 10.75]], 18.3]] } };
   NAPOPEN[3]['d:naphelp:late'] = NAPOPEN[3]['d:napwake'];
   let napI = null, napSub = null;
   const napCount = () => stage() >= 4 ? 2 : 3;
@@ -351,13 +351,13 @@
       : sec('Bedtime becoming a moving target?', 'After a late nap, {s} may not have time to get sleepy again.', rows([['clock', 'Napping late in the day?', 'End {p} afternoon nap earlier.'], ['face', 'Still wide awake?', 'Bedtime may be too early.']]));
     const html = page('naps', top
     + `<section class="card"><h2>${F('So, what happened today?')}</h2>${pick}</section>`
-    + sec('What if {s} {fight|fights} the next one?', n === 2 ? 'It may just be timing. Awake less than 2½ hours? {S} may not be tired yet.' : 'It may just be timing. Awake less than 2 hours? {S} may not be tired yet.', tiles([
-      [S + 'tn-happy.jpg', 'Happy and chatty?', 'Could mean {s’s} not tired yet.', '50% 30%'],
-      [S + 'tn-tired.jpg', 'Rubbing eyes?', 'Could mean {s’s} overtired.', '50% 30%']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'Then {s} {doze|dozes} off in the car.', p: 'That nap counts, too. Even a short snooze can shift the next one.' })
-    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'But don’t leave {o} there.', p: 'From a stroller or car seat, move {o} to a firm, flat sleep space once it’s safe.' })
+    + sec('What if {s} still won’t settle?', 'It may just be timing. Watch how {s’s} acting, not just how long {s’s} been awake.', tiles([
+      [S + 'tn-happy.jpg', 'Happy and chatty?', 'Give {o} a little more time to play.', '50% 30%'],
+      [S + 'tn-tired.jpg', 'Rubbing {p} eyes?', 'Try winding down now.', '50% 30%']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'That car nap counts, too.', p: 'Even a short snooze can shift {p} next nap.' })
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep on the go?', p: 'As soon as it’s safe, move {o} from the stroller or car seat onto {p} back on a firm, flat sleep space.' })
     + drift
-    + (n === 3 ? `<section class="card"><h2>${F('And if you run out of day?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
+    + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
       : `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('Protect the evening. You don’t need to make up every missed minute.')}</p></section>`)
     + `<p class="foot">${F('Sleep patterns vary. Times are examples, not targets.')}</p>`);
     napI = null; napSub = null; return html; };
