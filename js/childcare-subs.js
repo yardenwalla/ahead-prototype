@@ -258,7 +258,7 @@
   window.ccsBackupSaved = () => { if (typeof hubToast === 'function') hubToast('Backup contacts saved', 'They’re on the care card, too.'); };
   const start = () => { const m = age();
     return hero('SETTLING IN', 'How can you tell {s’s} settled?', 'Look at how {p} days are going, not just drop-off.', 'sun')
-      + plain('Ask about the whole day.', 'How much {s} drank, how long {s} napped and how long {s} took to settle.', 'eye')
+      + plain('Before you head home, ask about {p} day.', 'How much did {s} drink? When did {p} last nap and feed end? It makes the evening a lot easier to plan.', 'eye')
       + card('Little by little, look for these.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'It was just one rough day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
       + card('What if things aren’t getting easier?', 'Ask them to walk you through an ordinary day. Still worried? Talk about what could change.', bubbles([['clock', 'How long {do|does} {s} take to settle?'], ['sun', 'What {are|is} {s} enjoying?'], ['cup', '{Are|Is} {s} drinking enough?']]))
