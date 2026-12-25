@@ -241,9 +241,12 @@
     const signs = sg ? card({ h: sg[0], p: sg[1], tiles: sg[2].map(([k, n]) => [`${D}gen/sign-${k}.jpg`, n, '']), links: [[sg[3], 'chg:Development:d:signs']] }).replace('class="tiles three"', 'class="tiles three signs"') : '';
 
     const toysGo = `openPage('chg:Development:d:toys:${ref}')`;
-    const ways = `<section class="card"><h2>${F('{S’s} awake. Now what?')}</h2><p>${F('You don’t have to entertain {o} the whole time. Let {o} ' + (ref === 2 ? 'look around with you close by.' : 'explore while you stay nearby.'))}</p><div class="ways">`
+    const ways = `<section class="card"><h2>${F('{S’s} awake. Now what?')}</h2><div class="ways">`
       + [['play', 'Play ideas', '#ebe6f8', go('chg:Development:d:more:' + ref)], ['toy', 'Toys', '#fbeae0', toysGo], ['book', 'Books', '#e3eefb', go('chg:Development:d:books:' + ref)]]
         .map(([k, t, bg, on]) => `<button onclick="${on}"><i style="background:${bg}">${small(k)}</i>${F(t)}</button>`).join('') + '</div></section>';
+
+    // Yarden, Dec 25: its own tip, not a line above the tiles. Shown when it's new (newborn) and when {s} can truly explore (6–8 months), not at every age.
+    const enough = ref === 2 || ref === 9 ? card({ tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'You don’t have to entertain {o} the whole time.', p: ref === 2 ? 'Looking around is play, too. Just stay close.' : 'Exploring on {p} own is play, too. Just stay nearby.' }) : '';
 
     const nx = st.next, dm = live() ? (NOW - parse(profile.early && profile.due && developmentMonth(actualMonth()) !== actualMonth() ? profile.due : profile.dob)) / 2629746e3 : null;
     const soon = live() && ref === now && nextRef && dm != null && STARTS[nextRef] - dm < 0.7;
@@ -253,7 +256,7 @@
     const foot = `<p class="foot">${F('Every baby develops at their own pace. If {s’s} missing milestones for {p} age, {lose|loses} a skill or something concerns you, talk to {p} pediatrician.')}</p>`;
 
     fitSoon();
-    const body = hero + st.cards.map(card).join('') + firsts + signs + ways + nextCard + foot;
+    const body = hero + st.cards.map(card).join('') + firsts + signs + ways + enough + nextCard + foot;
     return `<div class="quiet-category hub-page dvx eyebrow-raw" data-overview="Development" style="${yearTheme('Development')}" data-development-guide="${ref}">${monthlyPageHeader('Development')}${pills}${ahead}${ageNote}${body}</div>`;
   };
 })();
