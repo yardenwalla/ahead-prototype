@@ -115,7 +115,7 @@
         { tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The evening fussiness is real.',
           p: 'Extra cuddles before bed don’t mean the routine failed.',
           flinks: [['Fussy evenings and bedtimes', 'Sleep:d:fussy:young']] },
-        { pic: ['sleep/swaddle-after', '50% 20%'], h: 'Soon, no more swaddle.',
+        { tint: 'peach', eyebrow: 'A little heads up', spot: 'swaddle', h: 'Soon, no more swaddle.',
           p: 'Stop once {s} {try|tries} to roll. A sleep sack takes over.',
           flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }],
       next: ['around 4 months', 'Weren’t we sleeping better?', '{P} sleep is growing up. Nights may get bumpier.', 'stage:2']
@@ -220,7 +220,6 @@
       const fl = (c.flinks || []).map(link).join('');
       return `<section class="card ${c.tint === 'gtk' ? 'mint' : c.tint} feature"><div class="spot">${A[c.spot](fill)}</div><div class="copy"><div class="eyebrow">${F(c.eyebrow).toUpperCase()}</div><h2>${F(c.h)}</h2><p>${F(c.p)}</p>${fl}</div></section>`;
     }
-    if (c.pic) return `<section class="card sidepic"><h2>${F(c.h)}</h2><p>${F(c.p)}</p><img src="assets/${c.pic[0]}.jpg" alt="" loading="lazy" style="object-position:${c.pic[1] || '50% 40%'}">${(c.flinks || []).map(link).join('')}</section>`; // Dec 24: never two tinted tips in a row
     let inner = `<h2>${F(c.h)}</h2>` + (c.corner ? `<div class="corner">${A[c.corner]()}</div>` : '') + `<p>${F(c.p)}</p>`;
     if (c.pair) inner += `<div class="pair">${c.pair.map(([k, b, s]) => `<div class="pairitem">${nomarks(A[k]())}<div><strong>${F(b)}</strong><small>${F(s)}</small></div></div>`).join('')}</div>`;
     if (c.bubbles) inner += `<div class="prompts">${c.bubbles.map(([k, q, to], i) => `<a class="prompt" role="button" tabindex="0" onclick="${go(to)}"><span class="qicon c${i}">${nomarks(A[k]('#fff'))}</span><span class="bubble">${F(q)}</span></a>`).join('')}</div>`;
@@ -233,7 +232,7 @@
     if (c.stats) inner += `<div class="stats">${c.stats.map((s, i) => `<div class="stat c${i}"><small>${F(s[0])}</small><strong>${F(s[1])}</strong><span>${F(s[2])}</span></div>`).join('')}</div>`;
     if (c.after) inner += `<p class="after">${F(c.after)}</p>`;
     if (c.links) inner += c.links.map(link).join('');
-    return `<section class="card${c.keep ? ' keepicon' : ''}">${inner}</section>`;
+    return `<section class="card">${inner}</section>`;
   }
 
   // Shared with js/sleep-subs.js (Dec 19: Newborn subpages in the same kit).
