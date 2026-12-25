@@ -207,7 +207,8 @@
     top('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', 'brush'),
     sec('You only need a tiny smear.', 'Use fluoride toothpaste, about the size of a grain of rice.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
     sec('Then brush twice a day.', '', rows([['brush', 'Gently brush all sides of {p} tooth.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.'], ['moon', 'Make it the last thing at night.', 'Brush after the bedtime feed, so milk doesn’t sit on {p} teeth.']])),
-    headsup('After that, no bottle in bed.', 'Milk that sits on {p} teeth overnight causes cavities.', 'bottle'),
+    sec('But {s} won’t let me brush!', 'Try sitting {o} on your lap with {p} head against your chest. Give {o} a second toothbrush to hold while you brush.'),
+    headsup('Skip the bottle in bed.', 'Milk that sits on {p} teeth overnight causes cavities.', 'bottle'),
     corner('Then, book a dentist visit.', 'Go after the first tooth comes in, and by {p} first birthday.', 'cal'));
   const sunHelp = () => help({ ped: ['any sunburn before age 1'], em: '{S’s} hot, floppy or hard to wake. While you wait, move {o} to shade and cool {p} skin with water.' });
   const shade = () => page('shade',

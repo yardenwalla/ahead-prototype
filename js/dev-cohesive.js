@@ -241,7 +241,7 @@
     const signs = sg ? card({ h: sg[0], p: sg[1], tiles: sg[2].map(([k, n]) => [`${D}gen/sign-${k}.jpg`, n, '']), links: [[sg[3], 'chg:Development:d:signs']] }).replace('class="tiles three"', 'class="tiles three signs"') : '';
 
     const toysGo = `openPage('chg:Development:d:toys:${ref}')`;
-    const ways = `<section class="card"><h2>${F('{S’s} awake. Now what?')}</h2><div class="ways">`
+    const ways = `<section class="card"><h2>${F('{S’s} awake. Now what?')}</h2><p>${F('You don’t have to entertain {o} the whole time. Let {o} ' + (ref === 2 ? 'look around with you close by.' : 'explore while you stay nearby.'))}</p><div class="ways">`
       + [['play', 'Play ideas', '#ebe6f8', go('chg:Development:d:more:' + ref)], ['toy', 'Toys', '#fbeae0', toysGo], ['book', 'Books', '#e3eefb', go('chg:Development:d:books:' + ref)]]
         .map(([k, t, bg, on]) => `<button onclick="${on}"><i style="background:${bg}">${small(k)}</i>${F(t)}</button>`).join('') + '</div></section>';
 
