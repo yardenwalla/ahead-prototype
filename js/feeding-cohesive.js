@@ -217,6 +217,40 @@ ${lnk('Here’s what helps','challenges')}
 return `<div class="fdx fw">${hero}${cues}${step2}${step3}${step4}${notice}${burp}${step5}${next}${help}</div>`;
 };
 
+// The bottle feed, start to finish (Yarden, Dec 24: "I'd prefer if the number and titles go in the cards like for step 1").
+// Same shape as the nursing walk above: number, title and one text on top, picture under it, nothing after the picture.
+window.FDX_bottleWalk=function(){
+const G='assets/feeding/fw/g/', S=window.FDX_SUBS._h;
+const num=n=>`<span class="num">${n}</span>`, lnk=(t,k)=>window.FDX_link([t,k]);
+const sec=(inner,cls='')=>`<section class="card fwc ${cls}">${inner}</section>`;
+const strip=l=>`<div class="strip three">${l.map(([src,t,sub])=>`<figure><img src="${src}" alt=""><figcaption>${t}${sub?`<small>${sub}</small>`:''}</figcaption></figure>`).join('')}</div>`;
+const two=l=>`<div class="cmp2">${l.map(([src,b,sub,pos])=>`<figure><img src="${src}" alt="" style="object-position:${pos||'50% 50%'}"><b>${b}</b>${sub?`<small>${sub}</small>`:''}</figure>`).join('')}</div>`;
+const f=(typeof profile!=='undefined'&&profile&&profile.feed)||'';
+const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A BOTTLE, START TO FINISH</div><h1>{S’s} hungry. Now what?</h1><p>Let’s go through a feed together.</p></div>
+<div class="heroimg"><img src="assets/feeding_new/bottle-dad.jpg" alt="" style="object-position:50% 35%"></div>${window.FDX_SPARK}</section>`;
+const s1=sec(`<h2>${num(1)}Catch {o} before the cry.</h2><p class="lead">{S’ll} give you little clues first. Already crying? Hold {o} close until {s’s} settled.</p>${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']])}`);
+const s2=sec(`<h2>${num(2)}Get yourselves comfy.</h2><p class="lead">Hold {o} close, and hold the bottle the whole time. Never prop it up.</p>
+<div class="wide"><img src="${G}bottle-paced.jpg" alt="" style="object-position:50% 45%"><span class="pin" style="left:62%;top:30%">Face in view</span><span class="pin" style="left:62%;bottom:6%">Head supported</span><span class="pin" style="left:23%;bottom:6%">Slightly upright</span></div>`);
+const s3=sec(`<h2>${num(3)}Let {o} take the lead.</h2><p class="lead">{P} own pace helps {o} notice when {s’s} full.</p>${strip([[G+'real-offer.jpg','Offer','Brush {p} top lip'],[G+'real-wait.jpg','Wait','Until {s} {open|opens}'],[G+'bottle-tilt2.jpg?v=2','Tilt','Nearly level']])}`);
+const tilt=sec(`<h2>A little tilt is all you need.</h2><p class="lead">Tip it just enough for milk to flow, so {s} can drink at {p} own pace.</p>${two([[G+'flow-right.jpg','✓ Nice and level','','40% 50%'],[G+'flow-steep2.jpg','✕ Too steep','','45% 50%']])}`);
+// Yarden, Dec 24: this step read as "a ton of text". Now the rhythm is a picture, and the two nipple questions are their own card.
+const sip=x=>`<path d="M${x} 17c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#e9b9c8" stroke="#883b5e" stroke-width="1.8" stroke-linejoin="round"/>`;
+const rest=x=>`<circle cx="${x}" cy="29" r="15" fill="#e7ecf8"/><path d="M${x-4} 23v12M${x+4} 23v12" stroke="#3b5a92" stroke-width="2.6" stroke-linecap="round"/>`;
+const sipT=(x,t,c)=>`<text x="${x}" y="62" text-anchor="middle" font-family="Figtree,sans-serif" font-size="14" font-weight="600" fill="${c}">${t}</text>`;
+const rhythm=`<div class="sips"><svg viewBox="0 9 310 58" role="img" aria-label="A few sips, a pause, a few sips, a pause, and a few more sips">${[14,36,58,133,155,177,252,274,296].map(sip).join('')}${rest(95.5)}${rest(214.5)}${sipT(36,'Sip','#883b5e')}${sipT(95.5,'Pause','#3b5a92')}${sipT(155,'Sip','#883b5e')}${sipT(214.5,'Pause','#3b5a92')}${sipT(274,'Sip','#883b5e')}</svg></div>`;
+const s4=sec(`<h2>${num(4)}Sip, pause, repeat.</h2><p class="lead">Little breaks help {o} notice when {s’s} full. A bottle often takes 15–20 minutes.</p>${rhythm}${lnk('How long should a bottle take?','flbottle')}`);
+const flow=sec(`<h2>Is the milk flowing just right?</h2>
+<div class="pair2 flow2"><div class="no"><b>Too fast</b><span>{S’s} gulping or spilling. Lower the bottle, then try a slower nipple.</span></div><div class="ok"><b>Too slow</b><span>{S’s} working hard for little milk. Check for a clog, or try a faster nipple.</span></div></div>`);
+const burp=sec(`<h2>Time for a little burp?</h2><p class="lead">Support {p} head and neck, and pat gently. No burp? That’s okay.</p>${strip([[G+'nb-burp.jpg','On your shoulder'],[G+'burp-sitting.jpg','Sitting up'],[G+'burp-tummy.jpg','Across your lap']])}`,'yellow');
+const s5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">Milk left in the bottle? That’s okay. No need to coax {o} to finish.</p>${two([[G+'real-turn.jpg','Turns away','Or closes {p} mouth'],[G+'full-relax2.jpg?v=2','Relaxes','Open hands, not fists','50% 20%']])}
+${S.rows([['moon','Dozing off before {s’s} finished?','Try a burp or diaper change. Early babies often need this.']])}
+${lnk('How to tell {s’s} getting enough','enough')}`);
+const left=window.FDX_card({tint:'gtk',eyebrow:'After the feed',spot:'drop',h:'A little milk left over?',p:f==='Formula'?'Toss leftover formula an hour after {s} started. Don’t save it for the next feed.':f==='Breast milk'?'Leftover breast milk can be used within 2 hours after {s} {finish|finishes}. Then toss it.':'Toss formula an hour after {s} started. Breast milk keeps for 2 hours after {s} {finish|finishes}.'});
+const help=sec(`<h2>Feeding not going smoothly?</h2><p class="lead">Gulping, fussing or taking forever?</p>${lnk('Here’s what helps','challenges')}
+<p class="urgent2"><span class="uh">Too sleepy to feed or unusually hard to wake? Get urgent medical care.</span><span>Can’t wake {o}? Call 911.</span></p>`);
+return `<div class="fdx fw bw">${hero}${s1}${s2}${s3}${tilt}${s4}${flow}${burp}${s5}${left}${help}</div>`;
+};
+
 // Newborn feeding subpages in the Feeding card kit (Dec 18): copy from Yarden's zip, same pattern as "A feed, start to finish".
 // Nursing day · Cluster feeding · Waking to feed · Getting enough · Vitamin D. Write with {s}/{p}/{o}; build.py makes pronoun tokens.
 window.FDX_SUBS = (function(){
@@ -413,9 +447,8 @@ const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A P
 const step1=sec(`<h2>${num(1)}Let’s get everything ready.</h2><p class="lead">Wash your hands and put together your clean pump parts.</p>
 ${strip([[F+'pump-1.jpg','Clean hands'],[N+'pump-flat.png','Clean parts'],[N+'pump-snack.jpg','Something for you']],'three')}`);
 
-const step2=sec(`<h2>${num(2)}Now, let’s get those flanges on.</h2><p class="lead">Center your nipple in the tunnel.</p>
+const step2=sec(`<h2>${num(2)}Now, let’s get those flanges on.</h2><p class="lead">Center your nipple in the tunnel. Each side may need its own size.</p>
 <div class="pair2"><div class="ok"><b>Just right</b><span>Your nipple moves freely.</span></div><div class="no"><b>Not quite right</b><span>Rubbing, pinching or pain.</span></div></div>
-<p class="tip">Each side may need a different size.</p>
 ${lnk('Find your flange size','size')}`);
 
 const step3=sec(`<h2>${num(3)}Ready? Start with gentle suction.</h2><p class="lead">Many electric pumps have two modes.</p>
@@ -430,11 +463,10 @@ const step4=sec(`<h2>${num(4)}There it is. You’ve got milk!</h2><p class="lead
 const notice=sec(`<h2>A few things you might notice.</h2>
 ${rows([['drop','Slowing down partway through?','Switch back to stimulation mode. Another letdown may come.'],['sides','One side making more?','That’s common. Most people have a busier side.'],['pause','Pumping hurts?','Lower the suction and check your flange fit.']])}`);
 
-const step5=sec(`<h2>${num(5)}So, when can you stop?</h2>
+const step5=sec(`<h2>${num(5)}So, when can you stop?</h2><p class="lead">Turn off the pump first, then gently take the flanges off.</p>
 <div class="stopt"><span class="sq">${I.clock}</span><div><small>Most sessions take</small><strong>15–20 min</strong></div></div>
 <p class="sooner">You might be done sooner if…</p>
-<div class="soon2"><div><span class="sq t0">${I.drop}</span><b>Milk has slowed to a few drops</b></div><div><span class="sq t1">${I.heart}</span><b>Your breasts feel softer</b></div><div><span class="sq t2">${I.up}</span><b>You often make more than {s} {need|needs}</b></div></div>
-<p class="tip">Turn off the pump before gently taking the flanges off.</p>`);
+<div class="soon2"><div><span class="sq t0">${I.drop}</span><b>Milk has slowed to a few drops</b></div><div><span class="sq t1">${I.heart}</span><b>Your breasts feel softer</b></div><div><span class="sq t2">${I.up}</span><b>You often make more than {s} {need|needs}</b></div></div>`);
 
 const gtk=card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Not much in the bottle?',p:ep?'Some sessions are smaller, especially early on. A pump can’t measure your supply.':'Even drops count in the first days, and less is normal if you just nursed. A pump can’t measure your supply.',flinks:[['How much should I be pumping?','amount']]});
 
@@ -669,7 +701,7 @@ return {poop, allergy, pullaway, bottlerefuse, weight, topup, clog, toomuch};
       let h = base.call(this, r, ...a);
       // Newborn subpages rebuilt in the card kit (Dec 18). Each replaces one template, only where that template is shown.
       if (/^chg:Feeding:mock:v3:/.test(String(r)) && !window.__fdxOld && typeof h === 'string') {
-        const SUBS = [['walk_nurse', () => window.FDX_feedWalk && window.FDX_feedWalk()], ['dayn_0', () => window.FDX_SUBS.dayn()],
+        const SUBS = [['walk_nurse', () => window.FDX_feedWalk && window.FDX_feedWalk()], ['walk_bottle', () => window.FDX_bottleWalk()], ['deck_bottle', () => window.FDX_bottleWalk()], ['dayn_0', () => window.FDX_SUBS.dayn()],
           ['cluster"', () => window.FDX_SUBS.cluster()], ['wake"', () => window.FDX_SUBS.wake()],
           ['enough3_n', () => window.FDX_SUBS.enough()], ['vd3_n', () => window.FDX_SUBS.vitd()],
           ['spitup"', () => window.FDX_SUBS2.spitup()], ['tq2"', () => window.FDX_SUBS2.hurts()], ['gas_n', () => window.FDX_SUBS2.gas()],

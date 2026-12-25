@@ -210,3 +210,7 @@ html body #main nav.tabs:has(>:nth-child(6))>:is(a,button).active{padding:0 9px!
 #main#main .qrows .t small{display:block;font:400 14px/1.4 Figtree,sans-serif;color:#565d58;margin-top:1px}
 #main#main .hc .qrows .chev{font:700 20px/1 Figtree,sans-serif;color:#24684d}
 #main#main .hc .qrows .ic.c0{background:#e3f1e8}#main#main .hc .qrows .ic.c1{background:#fbeadd}#main#main .hc .qrows .ic.c2{background:#e7ebf8}
+
+/* 22. Bottle feed: the sip and pause picture (Yarden, Dec 24). */
+#main#main .fdx .sips{margin:14px 0 4px;background:#fdf6f7;border-radius:14px;padding:12px 10px 8px}
+#main#main .fdx .sips svg{display:block;width:100%;height:auto}

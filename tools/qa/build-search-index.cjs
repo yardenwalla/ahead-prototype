@@ -23,7 +23,7 @@ const EXTRACT = () => {
   const out = [];
   const seen = new Set();
   const add = (label, sub, to) => { label = clean(label); if (!label || label.length > 90 || seen.has(label)) return; seen.add(label); out.push([label, clean(sub).slice(0, 140), to || '']); };
-  main.querySelectorAll('h2, h3, summary').forEach(h => add(h.innerText, ''));
+  main.querySelectorAll('h2, h3, summary').forEach(h => { const n = h.querySelector('.num'); add(n ? h.innerText.trim().slice(n.innerText.trim().length) : h.innerText, ''); }); // the step number isn't part of the heading
   main.querySelectorAll('button, li, .hub-row, .hub-flow-item, .oa-place, .hub-versus > *').forEach(r => {
     if (r.closest('.hub-search, nav, .stage-nav, .st-nav')) return;
     const b = r.querySelector('b'); if (!b) return;
