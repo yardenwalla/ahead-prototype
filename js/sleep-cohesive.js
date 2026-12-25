@@ -173,7 +173,7 @@
           p: 'The crib is now a gym. Or {s} just {do|does}n’t want you to go.',
           flinks: [['New moves at bedtime', 'Sleep:d:moves'], ['When goodbye gets a little harder', 'Sleep:d:goodbye']] },
         { pic: ['sleep_new/crib-low', '48% 50%'], h: 'Lower that mattress.',
-          p: 'Lower it before {s} sits, and all the way before {s} stands.',
+          p: 'Lower it once before {s} sits, then all the way before {s} stands.',
           flinks: [['Lowering {p} crib mattress', 'Sleep:d:mattress']] }],
       next: ['usually 12–18 months', 'One big nap, right in the middle.', 'Your mornings are about to open up.', 'Sleep:d:after']
     }

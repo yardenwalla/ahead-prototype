@@ -686,7 +686,7 @@
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Hotel curtains won’t close?', p: 'Clip them with a pants hanger from the closet.' })
     + sec('New time zone? Check your dates.', 'A short trip may not be worth it. Clocks changing? Shift bedtime 15 minutes a day.', pair([['clock', 'A few days', 'Staying on home time can be easier.'], ['sun', 'A week or more', 'Go local. Bright mornings help.']]))
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep in the car seat?', p: 'Move {o} to a firm, flat spot once you arrive.' })
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Rough first night?', p: 'A little extra comfort won’t undo {p} good sleep.' })
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'The first night may be rough.', p: 'A little extra comfort won’t undo {p} good sleep.' })
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
   /* ---------- Crying (Dec 22): replaces the old d:crying, which Home opens around 2–10 weeks ----------
