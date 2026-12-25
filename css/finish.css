@@ -214,3 +214,13 @@ html body #main nav.tabs:has(>:nth-child(6))>:is(a,button).active{padding:0 9px!
 /* 22. Bottle feed: the sip and pause picture (Yarden, Dec 24). */
 #main#main .fdx .sips{margin:14px 0 4px;background:#fdf6f7;border-radius:14px;padding:12px 10px 8px}
 #main#main .fdx .sips svg{display:block;width:100%;height:auto}
+
+/* 23. Naps off plan: which nap, then what happened (Yarden, Dec 25). One switch, one row of picture tiles. */
+#main#main .sls .napseg{display:flex;height:44px;box-sizing:border-box;padding:3px;margin:12px 0 0;border-radius:999px;background:#fff;box-shadow:0 1px 5px #3b2c1f14,inset 0 0 0 1px #dbe4f3}
+#main#main .sls .napseg button{flex:1;height:38px!important;min-height:0!important;margin:0;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;border:0;border-radius:999px;background:none;color:#3d5a86;font:700 14px/1 Figtree,sans-serif;cursor:pointer}
+#main#main .sls .napseg button.active{background:#3d5a86;color:#fff}
+#main#main .sls .napq{margin:18px 0 0;font:700 16px/1.4 Figtree,sans-serif;color:#191c20}
+#main#main .sls .napi{grid-template-columns:repeat(3,1fr);margin:8px 0 10px}
+#main#main .sls .napi button{padding:10px 4px 12px;gap:4px;min-height:72px}
+#main#main .sls .napi button svg{width:56px;height:28px}
+#main#main .sls .napseg button::after{content:"";position:absolute;inset:-4px 0}
