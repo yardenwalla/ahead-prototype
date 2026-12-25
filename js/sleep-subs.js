@@ -128,7 +128,7 @@
       + `<a class="link" href="https://www.youtube.com/watch?v=pJCQf2Xxlrk" target="_blank" rel="noopener"><span>${F('Watch a swaddle')}</span><small class="src">${F('Video · Mount Sinai')}</small><b>›</b></a>`)
     + sec('Did I wrap {o} too tightly?', 'Two quick checks. Then lay {o} on {p} back, never {p} tummy or side.', pair([['heart', 'Check {p} chest', 'Room for two fingers.'], ['swaddle', 'Check {p} legs', 'Bend up and out.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'sack', h: 'Can’t get the fold right?', p: 'Use an unweighted zip-up one, or a sleep sack.' })
-    + card({ pic: ['sleep/swaddle-after', '50% 20%'], h: 'Soon, those little arms need to be free.', p: 'Stop swaddling once {s} {try|tries} to roll, so {s} can push up.', flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }));
+    + card({ pic: ['sleep/swaddle-after', '50% 20%'], h: 'Soon, those little arms need to be free.', p: 'Say goodbye to the swaddle once {s} {try|tries} to roll, so {s} can push up.', flinks: [['When to stop swaddling', 'Sleep:d:swaddleoff:young']] }));
 
   /* ---------- 6 · Sleep challenges (Newborn and Longer nights) ---------- */
   // Fussy evenings (Dec 23): its own page, about getting through that stretch before bed. Sources: evening fussiness and
