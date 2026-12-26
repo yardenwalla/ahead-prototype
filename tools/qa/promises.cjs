@@ -239,11 +239,19 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 // 19. Dec 21 (Development, "one page, one job"): every row on a stage page opens a story of its own, no two rows on a page
 //     share one, no story shows an unfilled word, and the old area routes (Home, Timeline, search) open a story too.
 {
-  const ya = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/year-ahead.js'), 'utf8');
+  const ya = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/timeline-pages.js'), 'utf8');
   const nap = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/sleep-subs.js'), 'utf8').split('window.slsNap =')[1].split('};')[0];
   check(/aria-pressed="true"[\s\S]*napI = lit\.dataset\.k[\s\S]*kind === 's'/.test(nap), 'Naps off plan: tapping Morning, Afternoon or Catnap first changes the answer');
-  check(/Reaching while sitting builds balance', "openPage\('chg:Development:d:sitting:6'\)/.test(ya), 'Timeline: the sitting tip opens the sitting story');
-  check(/A toy just out of reach helps', "openPage\('chg:Development:d:moving'\)/.test(ya), 'Timeline: the crawling tip opens How babies get moving');
+  check(/chg:Development:d:sitting:9/.test(ya), 'Timeline: Sitting up opens the sitting story');
+  check(/chg:Development:d:moving/.test(ya), 'Timeline: Crawling opens How babies get moving');
+  // Dec 26: a change gets its own Timeline page only when it reaches into several guides; every other change opens a guide page.
+  { const body = ya.split('const PAGES = {')[1].split('const LINKS')[0], ids = ['roll', 'sit', 'crawl', 'pull', 'steps', 'sep'];
+    ids.forEach((id, n) => { const a = body.indexOf(`    ${id}: () =>`), z = n + 1 < ids.length ? body.indexOf(`    ${ids[n + 1]}: () =>`) : body.length, part = body.slice(a, z);
+      const guides = new Set([...part.matchAll(/'(?:chg:|topic:)?(Sleep|Safety|safety-stage|Development|Feeding|Daily rhythm|Out and about|Childcare)[:']/g)].map(x => x[1].toLowerCase().replace('-stage', '')));
+      if (/\bLOW\b/.test(part)) guides.add('sleep');
+      check(a >= 0 && guides.size >= 3, `Timeline: ${id} reaches at least three guides`); });
+    const list = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/year-ahead.js'), 'utf8'), links = ya.split('const LINKS = {')[1].split('};')[0];
+    [...list.split('const C = [')[1].split('].map(')[0].matchAll(/^\s*\['(\w+)'/gm)].forEach(m => check(ids.includes(m[1]) || new RegExp(`\\b${m[1]}: \\[`).test(links), `Timeline: ${m[1]} opens a page`)); }
   const eyebrow = h => ((h.match(/data-dev-story="[\s\S]*?<div class="eyebrow">([^<]+)</) || [])[1] || '');
   for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
     const a = family(age), main = open(a, 'topic:Development');

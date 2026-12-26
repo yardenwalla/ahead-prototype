@@ -873,21 +873,6 @@
     w.__fb = true; window[name] = w; try { if (name === 'openPage') openPage = w; if (name === 'chgGo') chgGo = w; } catch (e) { } };
   wrapNav('openPage'); wrapNav('chgGo');
 
-  /* ---------- Timeline: the First foods read-ahead, from Yarden's mockup ---------- */
-  // The signs as photo tiles in one row, What to do as icon rows, and the tip with a sprout.
-  const ROW_IC = [[/Feeding:d:setup/, 'highchair'], [/Feeding:safe/, 'shield'], [/Feeding:d:approach/, 'bowl'], [/health-visit/, 'steth']];
-  function solidsReadAhead(h) {
-    // (Yarden, Nov 30: no photo in the header.)
-    h = h.replace(/<section class="ph-rows">([\s\S]*?)<\/section>/, (m, inner) => {
-      const tiles = [...inner.matchAll(/<img src="([^"]+)" alt="([^"]*)"[\s\S]*?<b>([^<]*)<\/b>/g)].map(x => `<div class="fb-sign"><span><img src="${x[1]}" alt="" loading="lazy"></span><b>${x[3]}</b></div>`).join('');
-      return `<section class="fb-signs">${tiles}</section>`; });
-    h = h.replace(/<section class="ph-rows ya-pr">([\s\S]*?)<\/section>/, (m, inner) => `<section class="hub-list fb-icrows">` + inner.replace(/<button class="ph-sign ya-go" onclick="([^"]*)"><span class="ph-thumb"><img[^>]*><\/span>/g, (q, oc) => {
-      const icn = (ROW_IC.find(([re]) => re.test(oc)) || [0, 'bowl'])[1];
-      return `<button class="hub-row fb-icrow" onclick="${oc}"><span class="hub-dot">${ic(icn)}</span>`; }).replace(/<span class="ph-sign-txt"><b>/g, '<span class="hub-row-copy"><b>').replace(/<\/b><span>([^<]*)<\/span><\/span><i class="ya-chev"[^>]*>›<\/i>/g, '</b><small>$1</small></span><span class="hub-chev" aria-hidden="true">›</span>') + `</section>`);
-    h = h.replace('<div class="hub-tip"><b>No need to rush</b>', `<div class="hub-tip fb-tip-sprout"><span class="fb-sprout">${ic('leaf')}</span><div><b>${F('No need to rush')}</b>`).replace(/(fb-tip-sprout[\s\S]*?<\/b>[^<]*)(<\/div>)/, '$1</div>$2');
-    return h;
-  }
-  { const tb = window.changesRoute; window.changesRoute = function (r, ...a) { const h = tb.call(this, r, ...a); return typeof h === 'string' && String(r) === 'chg:Timeline:c:solids' ? solidsReadAhead(h) : h; }; }
 
   /* ---------- search: the new pages can be found ---------- */
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:serve', 'Feeding', 'How to serve foods', 'Food by food, at each age', 8191, 0], ['chg:Feeding:mock:recipes', 'Feeding', 'Simple recipes', 'Easy baby meals with a few ingredients', 8191, 0]); } catch (e) { }

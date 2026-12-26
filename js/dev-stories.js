@@ -148,7 +148,7 @@
     2: () => page('smiles', hero('Faces and first smiles', 'Is that smile for you?', 'The sleepy ones just happen. The real ones come when {s} {see|sees} your face.',
         tiles([['ms/m2-face', 'Staring', 'From the start', 'A newborn looking up at a parent'], ['ms/m2-smiles', 'Smiling back', '6–8 weeks', 'A baby smiling at a parent'], ['ms/m4-smiles-first', 'Smiling first', 'By 4 months', 'A baby starting a smile']]))
       + sec('Get close. Closer than that.', '{S} {see|sees} best about 8 to 12 inches away. That’s your face when you’re holding {o}.', wide('play-close-face', 'A parent holding a newborn close, face to face', '50% 40%'))
-      + sec('No smile back yet?', '{S} may just need a moment. A long stare can mean {s’s} working on it.', tiles([['play-smile-pause', 'Smile, then pause', 'Count to five', 'A mom smiling down at her baby'], ['play-expression', 'Try a new face', 'One at a time', 'A mom making a surprised face']]))
+      + sec('No smile back yet?', 'A long stare can mean {s’s} working on it. Not by 2 months? Mention it at the checkup.', tiles([['play-smile-pause', 'Smile, then pause', 'Count to five', 'A mom smiling down at her baby'], ['play-expression', 'Try a new face', 'One at a time', 'A mom making a surprised face']]))
       + firstsBy(2, '{S} already {know|knows} that face.', [['eye', 'Looks at your face', 'While you hold {o} or talk.', 'Looks at your face'], ['arms', 'Lights up', 'When you come close.', 'Seems glad to see you'], ['face', 'Smiles back', 'You smile, then {s} {do|does}.', 'Smiles back at you']])),
     4: () => page('smiles', hero('The first chuckle', 'Was that a laugh?', 'Almost! Chuckles are the warm-up. The big belly laughs come next.',
         tiles([['ms/m2-smiles', 'A smile', 'By 2 months', 'A baby smiling at a parent'], ['ms/m4-chuckles', 'A chuckle', 'By 4 months', 'A baby chuckling'], ['tile-6-social', 'A real laugh', 'By 6 months', 'A baby laughing']]))
@@ -194,7 +194,7 @@
       + sec('Name what {s’s} looking at.', 'Follow {p} eyes or {p} pointing finger. It sticks better when it’s {p} idea.', tiles([['play-leaf-watch', 'Out and about', '“A leaf! A green leaf.”', 'A mom and baby looking up at leaves'], ['play-action-book', 'In a book', 'Whatever {s} {pat|pats}', 'A dad and baby with a picture book']]))
       + say('{S’ll} learn it from you, not a screen.', 'Words come from people talking with {o}. Video calls with family are the exception.')
       + good('chat', 'Only a word or two?', 'That’s plenty at this age. Close enough counts, too, like “ba” for ball.')
-      + one(12, 'Listen for this one.', 'have a name for a parent', ['chat', 'A name for you', 'Whatever yours is.', 'Uses a name for a parent']))
+      + one(12, 'Listen for this one.', 'have a name for a parent', ['chat', 'A name for you', 'Whatever yours is.', 'Uses a name for a parent'], 'Not yet? Mention it at the checkup. Waving and pointing count, too.'))
   };
 
   const named = () => page('name', hero('Looking when you call {p} name', 'Did somebody call me?', 'Out of everything you say all day, {s’s} starting to pick out {p} name.', big('tile-9-social', 'A baby turning toward someone calling', '50% 30%'))
