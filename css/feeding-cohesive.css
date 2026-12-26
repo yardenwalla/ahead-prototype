@@ -747,3 +747,18 @@
 #main .fdx .feature .p2{margin-top:8px}
 #main .fdx.fw .lane .bar{flex:1;min-width:0}
 #main .fdx.fw .lane .bar i{font-size:13px}
+
+/* Dec 26 (Yarden): the road to family dinner, on the four solids pages */
+#main .fdx .road .stops{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:14px}
+#main .fdx .road .stops:before{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;border-top:3px dotted #dcaec3}
+#main .fdx .road .stop{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;cursor:pointer;min-width:0;box-shadow:none;min-height:0}
+#main .fdx .road .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #ecd3de;margin-bottom:9px}
+#main .fdx .road .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+#main .fdx .road .stop.on .ph{box-shadow:0 0 0 3px #883b5e}
+#main .fdx .road .stop b{font-size:14px;line-height:1.2;font-weight:700}
+#main .fdx .road .stop.on b{color:#883b5e}
+#main .fdx .road .stop small{font-size:13px;line-height:1.3;margin-top:2px;color:#5f5a5d}
+#main .fdx .road .leg{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f7e3ec;border-radius:16px;padding:12px 14px;margin-top:14px}
+#main .fdx .road .leg[hidden]{display:none}
+#main .fdx .road .leg small{display:block;font-size:13px;color:#7a4660;font-weight:600}
+#main .fdx .road .leg b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
