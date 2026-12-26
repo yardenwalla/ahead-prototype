@@ -763,7 +763,8 @@
 #main .fdx .road .stop.on i:after{width:10px;height:10px;background:#883b5e}
 #main .fdx .road .stop.here i:after{width:7px;height:7px;background:var(--mint);border:2px solid #883b5e;box-shadow:0 0 0 2px var(--mint)}
 #main .fdx .road .stop b{font-size:14px;line-height:1.25;font-weight:700;white-space:nowrap}
-#main .fdx .road .stop small{font-size:13px;line-height:1.35;margin-top:2px;color:#5f5054;white-space:nowrap}
+#main .fdx .road .stop small{font-size:13px;line-height:1.3;margin-top:2px;color:#5f5054}
+#main .fdx .road .stop.on img{box-shadow:0 0 0 2px var(--mint),0 0 0 4px #883b5e}
 #main .fdx .road .stop.on b,#main .fdx .road .stop.on small:last-child{color:#883b5e}
 #main .fdx .road .stop.on small:last-child{font-weight:700}
 #main .fdx .road .nowat{position:relative;margin:14px 0 0;padding-top:16px;border-top:1px solid #e8c4c4}
@@ -773,3 +774,10 @@
 #main .fdx .card.first .viz{background:none!important;padding:0!important;box-shadow:none!important}
 #main .fdx .ftabs.f3{display:grid;grid-template-columns:repeat(3,1fr)}
 #main .fdx .ftabs.f3 a{justify-content:center;text-align:center}
+#main .fdx .road .rnote{margin:12px 0 0;font-size:13px!important;line-height:1.4;color:#6b5a5e!important}
+/* the whole page under the road changes with the stop */
+@media (prefers-reduced-motion:no-preference){#main .fdx .nowat,#main .fdx .stagebody{animation:fdxstage .32s ease-out}}
+@keyframes fdxstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#main .fdx .card.first .tiles.three:not(.picks) .t b{font-size:15px;letter-spacing:-.45px;white-space:nowrap}
+#main .fv3[class*="fv3-rd_"] .x-tb3{grid-template-columns:1fr 1fr 1.12fr!important}
+#main .fv3[class*="fv3-rd_"] .x-tb3 span{white-space:nowrap;padding-left:2px!important;padding-right:2px!important;letter-spacing:-.2px}
