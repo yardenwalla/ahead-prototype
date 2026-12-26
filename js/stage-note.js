@@ -31,6 +31,9 @@
     if (!nav) { if (old) old.remove(); return; }
     var pills = [].slice.call(nav.querySelectorAll('a,button'));
     var active = nav.querySelector('.active'), now = nav.querySelector('.is-now');
+    // Dec 26: on Solids, the road is the stage row. The note compares its stops and sits under the road.
+    var road = main.querySelector('.fdx .road'), here = road && road.querySelector('.stop.here');
+    if (here) { nav = road; pills = [].slice.call(road.querySelectorAll('.stop')); active = road.querySelector('.stop.on'); now = here; }
     var banner = banners[0];
     var browsing = active && ((now && now !== active) || (!now && banner));
     if (!browsing) { if (old) old.remove(); return; }
@@ -43,7 +46,7 @@
     if (old) old.remove();
     var note = document.createElement('div');
     note.className = 'stage-note'; note.setAttribute('data-k', key); note.setAttribute('role', 'status');
-    var eb = hero.querySelector('.eyebrow'); var ink = nav.style.getPropertyValue('--tab-ink') || (eb ? getComputedStyle(eb).color : '');
+    var eb = hero.querySelector('.eyebrow'); var ink = navs[navs.length - 1].style.getPropertyValue('--tab-ink') || (eb ? getComputedStyle(eb).color : '');
     if (ink) note.style.setProperty('--sn-ink', ink);
     var txt = document.createElement('span'); txt.textContent = ahead ? 'Looking ahead' : 'Looking back';
     // Dec 21: the parent can still set this stage: a quiet link on its own line under "Looking ahead", so the row reads like the mock.
@@ -51,7 +54,7 @@
       fitb.onclick = function () { make.click(); }; }
     note.appendChild(txt);
     var b = document.createElement('button'); b.type = 'button';
-    var nowName = now ? labelOf(now) : '';
+    var nowName = now ? now.getAttribute('data-l') || labelOf(now) : '';
     if (!nowName && back && /next checkup/i.test(back.textContent)) nowName = 'your next checkup';
     b.textContent = 'Back to ' + (nowName || 'now') + ' ›';
     b.onclick = function () { if (now) now.click(); else if (back) back.click(); };

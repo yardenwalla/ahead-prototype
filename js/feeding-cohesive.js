@@ -81,7 +81,10 @@ const ROAD_SAY=[
  ['Now it takes a little practice.','Help {o} practice chewing, feeding {r} and eating more regularly.'],
  ['Eating together becomes second nature.','Share more of your food and encourage {p} growing independence.']
 ];
-window.FDX_road=v=>{const at=v-2;return `<section class="card road"><h2>The road to family dinner.</h2><div class="stops">${ROAD.map((r,i)=>`<button type="button" class="stop${i===at?' on':''}${i<at?' past':''}" data-road="${i}" aria-pressed="${i===at}"><span class="ph"><img src="${r[0]()}" alt="" style="${r[5]}"></span><b>${r[1]}</b><small>${r[2]}</small></button>`).join('')}</div>${ROAD.map((r,i)=>`<div class="leg" data-leg="${i}"${i===at?'':' hidden'}><div class="takeaway-l"><h3>${ROAD_SAY[i][0]}</h3><p>${ROAD_SAY[i][1]}</p></div><div><small>What {s} {eat|eats}</small><b>${r[3]}</b></div><div><small>How often</small><b>${r[4]}</b></div></div>`).join('')}</section>`};
+// Solids is one page (Dec 26): the road on top picks the stop, and everything under it follows.
+const ROAD_NAV=[['Get ready','Around 6 mo'],['First tastes','6–7 mo'],['Little meals','7–9 mo'],['Your dinner','9–12 mo']];
+window.FDX_road=(v,now)=>{const at=v-2;return `<section class="card road"><h2>The road to family dinner.</h2><div class="stops" role="group" aria-label="Solids stages">${ROAD.map((r,i)=>`<button type="button" class="stop${i===at?' on':''}${now===i+2&&i!==at?' here':''}" data-l="${ROAD_NAV[i][0]}" aria-pressed="${i===at}" onclick="__fdxGo(${i+2})"><span class="ph"><img src="${i?r[0]():O+'sign-sits.jpg?v=4'}" alt="" style="${i?r[5]:'object-position:50% 25%'}"></span><b>${ROAD_NAV[i][0]}</b><small>${ROAD_NAV[i][1]}</small></button>`).join('')}</div>${window.FDX_gist(v)}</section>`};
+window.FDX_gist=v=>{const i=v-2,r=ROAD[i];return `<div class="leg"><div class="takeaway-l"><h3>${ROAD_SAY[i][0]}</h3><p>${ROAD_SAY[i][1]}</p></div><div><small>What {s} {eat|eats}</small><b>${r[3]}</b></div><div><small>How often</small><b>${r[4]}</b></div></div>`};
 window.FDX_ART=A;window.FDX_tiles=tiles;window.FDX_lanes=lanes;
 })();
 
@@ -702,10 +705,11 @@ return {combine,freeze};
     const L = live();
     // Not started yet, but past the usual start: point to the checkup instead of "around 6 months".
     if (v === 2 && L && cur === 2 && window.FV3 && window.FV3.days && window.FV3.days() >= 213) s = Object.assign({}, s, { cap: 'Most start around 6 months. Bring your feeding questions to the checkup.' });
-    const tabs = `<nav class="tabs ftabs" aria-label="Feeding stages">${window.FDX_TABS.map((l, i) => `<a role="button" tabindex="0" class="${i === v ? 'active' : ''}${L && i === cur ? ' is-now' : ''}" onclick="__fdxGo(${i})"${i === v ? ' aria-current="page"' : ''}>${l}${L && i === cur && i !== v ? '<span class="sl-sr">, where Maya is now</span>' : ''}</a>`).join('')}</nav>`;
+    const sol = v >= 2 && v <= 5, P3 = [['Newborn', 0, v === 0, cur === 0], ['Milk feeds', 1, v === 1, cur === 1], ['Solids', cur >= 2 ? cur : 2, sol, cur >= 2]];
+    const tabs = `<nav class="tabs ftabs f3" aria-label="Feeding stages">${P3.map(([l, i, on, now]) => `<a role="button" tabindex="0" class="${on ? 'active' : ''}${L && now ? ' is-now' : ''}" onclick="__fdxGo(${i})"${on ? ' aria-current="page"' : ''}>${l}${L && now && !on ? '<span class="sl-sr">, where Maya is now</span>' : ''}</a>`).join('')}</nav>`;
     const hero = `<section class="hero"><div class="herocopy"><div class="eyebrow">${s.eyebrow.toUpperCase()}</div><h1>${s.title}</h1><p>${s.lead}</p></div>${s.viz}${s.cap ? `<p class="cap">${s.cap}</p>` : ''}${s.link ? window.FDX_link([s.link, s.linkGo]) : ''}${window.FDX_SPARK}</section>`;
     const n = s.next, next = !n ? '' : `<a class="next" role="button" tabindex="0" onclick="__fdxGo(${v + 1})"><small>Next · ${n[0]}</small><strong>${n[1]}</strong><p>${n[2]}</p><b>›</b></a>`;
-    let html = `<div class="fdx" data-fdx="${v}">${tabs}${hero}@NOTE${v >= 2 && v <= 5 ? window.FDX_road(v) : ''}${s.cards.map(window.FDX_card).join('')}${next}<p class="foot">Ages are typical. Every baby moves at their own pace.</p></div>`;
+    let html = `<div class="fdx" data-fdx="${v}">${tabs}${sol ? window.FDX_road(v, L ? cur : -1) : ''}${hero}@NOTE${s.cards.map(window.FDX_card).join('')}${next}<p class="foot">Ages are typical. Every baby moves at their own pace.</p></div>`;
     // The newborn day / evening / night card opens on the time it is now.
     if (v === 0) { const t = todNow(); html = html.replace(/data-tod="[a-z]+"/, `data-tod="${t}"`).replace(/(<a data-t="[a-z]+") class="on"/g, '$1').replace(`<a data-t="${t}"`, `<a data-t="${t}" class="on"`); }
     html = html.replace(/ data-go="([a-z0-9]+)"/g, (m, k) => GOA(k));
@@ -732,9 +736,6 @@ return {combine,freeze};
       c.querySelectorAll('[data-pn]').forEach(x => { x.hidden = x.dataset.pn !== i; }); return; }
     const a = e.target.closest && e.target.closest('#main .fdx .todtabs a');
     if (a) { const w = a.closest('.tod'); w.dataset.tod = a.dataset.t; w.querySelectorAll('.todtabs a').forEach(x => x.classList.toggle('on', x === a)); return; }
-    const rd = e.target.closest && e.target.closest('#main .fdx [data-road]');
-    if (rd) { const w = rd.closest('.road'), i = rd.dataset.road; w.querySelectorAll('.stop').forEach(x => { x.classList.toggle('on', x === rd); x.setAttribute('aria-pressed', x === rd); });
-      w.querySelectorAll('.leg').forEach(x => { x.hidden = x.dataset.leg !== i; }); return; }
     const p = e.target.closest && e.target.closest('#main .fdx .picks .t');
     if (p) { const i = +p.dataset.i, X = ['16.6%', '50%', '83.4%'], w = p.closest('.viz'), b = w.querySelector('.fbub');
       w.querySelectorAll('.picks .t').forEach(x => { x.classList.toggle('on', x === p); x.setAttribute('aria-pressed', x === p); });
