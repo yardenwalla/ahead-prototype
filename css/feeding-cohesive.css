@@ -762,3 +762,7 @@
 #main .fdx .road .leg[hidden]{display:none}
 #main .fdx .road .leg small{display:block;font-size:13px;color:#7a4660;font-weight:600}
 #main .fdx .road .leg b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
+
+#main .fdx .road .leg .takeaway-l{grid-column:1/-1;padding-bottom:11px;border-bottom:1px solid #e9c6d6}
+#main .fdx .road .leg .takeaway-l h3{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:inherit}
+#main .fdx .road .leg .takeaway-l p{margin:3px 0 0;font-size:15px;line-height:1.4}

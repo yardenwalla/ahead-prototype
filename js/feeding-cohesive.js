@@ -75,7 +75,13 @@ const ROAD=[
  [()=>N+'ff-avo.jpg','First tastes','6–7 mo','Mash or soft strips','Once a day to start',''],
  [()=>N+'ff-banana.jpg','Little meals','7–9 mo','Soft, lumpy bites','Two or three meals',''],
  [()=>N+'ml-his-dinner.jpg','Your dinner','9–12 mo','Your meals, chopped','Three meals + snacks','']];
-window.FDX_road=v=>{const at=v-2;return `<section class="card road"><h2>The road to family dinner.</h2><div class="stops">${ROAD.map((r,i)=>`<button type="button" class="stop${i===at?' on':''}${i<at?' past':''}" data-road="${i}" aria-pressed="${i===at}"><span class="ph"><img src="${r[0]()}" alt="" style="${r[5]}"></span><b>${r[1]}</b><small>${r[2]}</small></button>`).join('')}</div>${ROAD.map((r,i)=>`<div class="leg" data-leg="${i}"${i===at?'':' hidden'}><div><small>What {s} {eat|eats}</small><b>${r[3]}</b></div><div><small>How often</small><b>${r[4]}</b></div></div>`).join('')}</section>`};
+const ROAD_SAY=[
+ ['Getting ready for that first bite.','Watch for the signs, and prepare a little place at the table.'],
+ ['It’s all about discovery.','Let {o} explore new flavors and textures, and gradually eat more.'],
+ ['Now it takes a little practice.','Help {o} practice chewing, feeding {r} and eating more regularly.'],
+ ['Eating together becomes second nature.','Share more of your food and encourage {p} growing independence.']
+];
+window.FDX_road=v=>{const at=v-2;return `<section class="card road"><h2>The road to family dinner.</h2><div class="stops">${ROAD.map((r,i)=>`<button type="button" class="stop${i===at?' on':''}${i<at?' past':''}" data-road="${i}" aria-pressed="${i===at}"><span class="ph"><img src="${r[0]()}" alt="" style="${r[5]}"></span><b>${r[1]}</b><small>${r[2]}</small></button>`).join('')}</div>${ROAD.map((r,i)=>`<div class="leg" data-leg="${i}"${i===at?'':' hidden'}><div class="takeaway-l"><h3>${ROAD_SAY[i][0]}</h3><p>${ROAD_SAY[i][1]}</p></div><div><small>What {s} {eat|eats}</small><b>${r[3]}</b></div><div><small>How often</small><b>${r[4]}</b></div></div>`).join('')}</section>`};
 window.FDX_ART=A;window.FDX_tiles=tiles;window.FDX_lanes=lanes;
 })();
 
