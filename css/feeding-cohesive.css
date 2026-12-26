@@ -774,10 +774,13 @@
 #main .fdx .card.first .viz{background:none!important;padding:0!important;box-shadow:none!important}
 #main .fdx .ftabs.f3{display:grid;grid-template-columns:repeat(3,1fr)}
 #main .fdx .ftabs.f3 a{justify-content:center;text-align:center}
-#main .fdx .road .rnote{margin:12px 0 0;font-size:13px!important;line-height:1.4;color:#6b5a5e!important}
 /* the whole page under the road changes with the stop */
 @media (prefers-reduced-motion:no-preference){#main .fdx .nowat,#main .fdx .stagebody{animation:fdxstage .32s ease-out}}
 @keyframes fdxstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #main .fdx .card.first .tiles.three:not(.picks) .t b{font-size:15px;letter-spacing:-.45px;white-space:nowrap}
 #main .fv3[class*="fv3-rd_"] .x-tb3{grid-template-columns:1fr 1fr 1.12fr!important}
 #main .fv3[class*="fv3-rd_"] .x-tb3 span{white-space:nowrap;padding-left:2px!important;padding-right:2px!important;letter-spacing:-.2px}
+#main .fdx .snug{letter-spacing:-.65px}
+#main .fdx .more{margin-top:16px;padding-top:14px;border-top:1px solid #eee3e4}
+#main .fdx .more h3{font:700 16px/1.3 Figtree,sans-serif;margin:0 0 3px;color:#20191c}
+#main .fdx .more p{margin:0 0 4px}
