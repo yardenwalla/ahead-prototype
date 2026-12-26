@@ -137,7 +137,7 @@ window.FDX_STAGES=[
   {tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'Go get that coffee.',p:'{P} next feed doesn’t have to be yours.',flinks:[['{P} first bottle','mfa'],['Getting ready for time apart','mftime']]}],
  next:['from about 4 months','Someone’s been eyeing your dinner.','Milk won’t be {p} only food for much longer.']},
 {eyebrow:'Ready for solids · around 6 months',title:'Someone’s been eyeing your dinner.',lead:'Around six months, {s} may be ready to discover food. Look for these signs together.',
- viz:viz('Which signs do you see?',T([[O+'sign-head.jpg?v=4','Steady head','No wobbles'],[O+'sign-sits.jpg?v=4','Sits upright','With support'],[O+'sign-mouth.jpg','Hands to mouth','Toys, too']])),
+ viz:viz('Which signs do you see?',T([[O+'sign-head.jpg?v=4','Steady head','No wobbles'],[O+'sign-sits.jpg?v=4','Sits upright','With support'],[O+'sign-mouth.jpg','Mouths toys','And hands, too']])),
  link:'How to tell {s’s} ready',linkGo:'rfsready',
  cards:[
   {h:'For now, {s’s} just here for a taste.',p:'Keep {p} usual milk going. Let {o} join you at the table and discover food.',tiles:[[N+'tu-nurse.jpg','{P} usual milk','Still {p} main food','object-position:50% 12%'],[N+'rs-spoon-use.jpg','First tastes','A little on the side','object-position:50% 20%']],links:[['Fitting food into {p} day','rfsmilk']]},
