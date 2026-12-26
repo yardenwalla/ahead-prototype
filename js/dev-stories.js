@@ -109,9 +109,10 @@
 
   const rolling = () => page('rolling', hero('How rolling develops', 'There’s a lot of rocking before that first flip.', '{S’s} working out how to get {p} whole body to follow {p} head.',
       tiles([['roll-rock', 'Rocking', 'Onto one side', 'A baby on the back, rocking to one side'], ['roll-tummy-back', 'Tummy to back', 'Often first', 'A baby partway through a roll'], ['roll-back-tummy', 'Back to tummy', 'Often later', 'A baby who has rolled onto the tummy']]))
-    + sec('Make some room to practice.', 'A blanket on the floor beats a seat or swing for this one.', tiles([['play-floor-company', 'You, to one side', '{S’ll} turn to find you', 'A dad lying on the floor beside a baby'], ['play-barefoot-kicks', 'Free feet', 'Kicking helps {o} turn', 'A baby kicking bare feet']]))
+    + sec('Make some room to practice.', 'Use a blanket on the floor, not a swing, sofa or bed. {S} can roll off in a second.', tiles([['play-floor-company', 'You, to one side', '{S’ll} turn to find you', 'A dad lying on the floor beside a baby'], ['play-barefoot-kicks', 'Free feet', 'Kicking helps {o} turn', 'A baby kicking bare feet']]))
     + good('heart', '{S} went the other way!', 'That happens, too. Most start between 4 and 6 months, in whatever order works.')
     + say('Stuck on {p} tummy, and not happy about it?', 'Getting back is a separate trick. Turn {o} over, and {s’ll} be ready to try again.')
+    + sec('Get {p} crib ready first.', '{S’ll} need {p} arms free to push up, and the mobile out of reach by 5 months.', tiles([['../sleep/swaddle-before', 'Swaddle', 'Until {s} {try|tries} to roll', 'A swaddled baby in a crib'], ['../sleep/swaddle-after', 'Sleep sack', 'From then on', 'A baby in a sleep sack with both arms free']]), ['When to stop swaddling', 'chg:Sleep:d:swaddleoff'])
     + heads(BED, 'What if {s} {roll|rolls} in {p} sleep?', 'Always start {o} on {p} back. Once {s} can roll both ways, {s} can stay how {s} {land|lands}.', ['Safe sleep as {s} {grow|grows}', 'chg:Sleep:d:safegrow'])
     + one(6, 'And there {s} {go|goes}!', 'roll from tummy to back', ['roll', 'Rolls over', 'Tummy to back.', 'Rolls tummy to back']));
 
@@ -228,7 +229,7 @@
     + one(12, 'Your little copycat.', 'join in games like this', ['clap', 'Plays pat-a-cake', 'You start, {s} {join|joins} in.', 'Joins games like pat-a-cake']));
 
   const goodbyes = () => page('goodbyes', hero('When goodbyes get hard', 'Suddenly, only you will do.', '{S} {know|knows} you’re still out there somewhere, and {s} {want|wants} you back.', big('m6-familiar-people', 'A dad holding a laughing baby', '50% 20%'))
-    + sec('So how do you leave?', 'Quickly, and out loud. Slipping out can make {o} watch you more closely.', round([['heart', 'A hug', 'One good one'], ['chat', 'A line', '“Back soon!”'], ['door', 'Then go', 'Even if {s} {cry|cries}']]))
+    + sec('So how do you leave?', 'Quickly, and out loud. Slipping out can make {o} watch you more closely.', round([['heart', 'A hug', 'One good one'], ['chat', 'A line', '“Back soon!”'], ['door', 'Then go', 'Even if {s} {cry|cries}']]), ['Starting childcare soon?', 'chg:Childcare:d:ready'])
     + sec('Peekaboo is goodbye practice.', 'You disappear, then come right back.', tiles([['play-peekaboo', 'Behind your hands', 'Gone… and back', 'A mom playing peekaboo'], ['play-peek-corner', 'Around the sofa', 'Gone a little longer', 'A mom peeking around a sofa']]))
     + good('clock', 'It does get easier.', 'It often starts around 9 months, and fades by about age 2. Bedtime can feel it, too.', ['Easier bedtime goodbyes', 'chg:Sleep:d:goodbye'])
     + firstsBy(9, 'Signs {s} {miss|misses} you.', [['heart', 'Reacts when you go', 'Looks, reaches or cries.', 'Reacts when you leave'], ['face', 'Loves peekaboo', 'Waits for your face.', 'Enjoys peekaboo']]));
@@ -239,8 +240,8 @@
 
   const steps = () => page('steps', hero('Standing and first steps', 'Holding on, then letting go.', '{S’ll} spend weeks practicing for those few seconds.',
       tiles([['walk-pull', 'Pulling up', 'Both hands on', 'A baby pulling up to stand at a sofa'], ['walk-cruise', 'Cruising', 'Along the sofa', 'The same baby stepping sideways along the sofa'], ['walk-steps', 'Letting go', 'Just a step or two', 'The same baby taking a step without holding on']]))
-    + say('Should {s} be walking by now?', 'Most babies aren’t yet. First steps often come between 12 and 15 months.')
-    + K().card({ tint: 'mint', eyebrow: 'Good to know', spot: 'heart', h: 'Getting up is easier than getting down.', p: '{S} may stand in {p} crib and cry because {s’s} stuck. Gently bend {p} knees and help {o} sit, and {s’ll} get it.' })
+    + say('Should {s} be walking by now?', 'Most babies aren’t yet. First steps often come between 12 and 15 months. Ask at a checkup if {s’s} not walking by 18 months.')
+    + good('heart', 'Getting up is easier than getting down.', '{S} may stand in {p} crib and cry because {s’s} stuck. Gently bend {p} knees and help {o} sit, and {s’ll} get it.', ['How low should the crib go?', 'chg:Sleep:d:mattress'])
     + media('Give {o} a reason to let go.', '', 'gen/cruise-to-you.png', 'You, down low, arms open.', 'Or a favorite toy, a step past the end of the sofa.')
     + heads(TV, 'The good stuff’s in reach.', 'Strap dressers and TVs to the wall before {s} {pull|pulls} up on one.', ['Secure the furniture', 'chg:Safety:d:step:anchor'])
     + `<section class="card"><h2>What about shoes?</h2><div class="corner">${K().A.foot()}</div><p>${F('Bare feet are best inside. {S} can feel the floor and grip it. Save shoes for outside.')}</p></section>`

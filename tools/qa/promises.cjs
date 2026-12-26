@@ -244,14 +244,15 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   check(/aria-pressed="true"[\s\S]*napI = lit\.dataset\.k[\s\S]*kind === 's'/.test(nap), 'Naps off plan: tapping Morning, Afternoon or Catnap first changes the answer');
   check(/chg:Development:d:sitting:9/.test(ya), 'Timeline: Sitting up opens the sitting story');
   check(/chg:Development:d:moving/.test(ya), 'Timeline: Crawling opens How babies get moving');
-  // Dec 26: a change gets its own Timeline page only when it reaches into several guides; every other change opens a guide page.
-  { const body = ya.split('const PAGES = {')[1].split('const LINKS')[0], ids = ['roll', 'sit', 'crawl', 'sep', 'pull', 'steps'];
-    ids.forEach((id, n) => { const a = body.indexOf(`    ${id}: () =>`), z = n + 1 < ids.length ? body.indexOf(`    ${ids[n + 1]}: () =>`) : body.length, part = body.slice(a, z);
-      const guides = new Set([...part.matchAll(/'(?:chg:|topic:)?(Sleep|Safety|safety-stage|Development|Feeding|Daily rhythm|Out and about|Childcare)[:']/g)].map(x => x[1].toLowerCase().replace('-stage', '')));
-      if (/\bLOW\b/.test(part)) guides.add('sleep');
-      check(a >= 0 && guides.size >= 3, `Timeline: ${id} reaches at least three guides`); });
-    const list = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/year-ahead.js'), 'utf8'), links = ya.split('const LINKS = {')[1].split('};')[0];
-    [...list.split('const C = [')[1].split('].map(')[0].matchAll(/^\s*\['(\w+)'/gm)].forEach(m => check(ids.includes(m[1]) || new RegExp(`\\b${m[1]}: \\[`).test(links), `Timeline: ${m[1]} opens a page`)); }
+  // Dec 26: the Timeline has no pages of its own. Every change opens a guide page, and those pages carry what the old ones held.
+  { const list = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/year-ahead.js'), 'utf8'), links = ya.split('const LINKS = {')[1].split('};')[0];
+    const a = family(5);
+    [...list.split('const C = [')[1].split('].map(')[0].matchAll(/^\s*\['(\w+)'/gm)].forEach(m => check(new RegExp(`\\b${m[1]}: \\[`).test(links), `Timeline: ${m[1]} opens a guide page`));
+    for (const id of ['roll', 'sit', 'crawl', 'pull', 'steps', 'sep']) check(/data-dev-story=/.test(open(a, `chg:Timeline:c:${id}`)), `Timeline: an old ${id} link opens its Development story`);
+    const roll = open(a, 'chg:Development:d:rolling');
+    check(/chg:Sleep:d:swaddleoff/.test(roll) && /mobile out of reach by 5 months/.test(text(roll)), 'Rolling story: swaddle and mobile, before he rolls');
+    check(/chg:Childcare:d:ready/.test(open(a, 'chg:Development:d:goodbyes')), 'Goodbyes story links to starting childcare');
+    check(/18 months/.test(text(open(a, 'chg:Development:d:steps'))), 'First steps story says when to ask about walking'); }
   const eyebrow = h => ((h.match(/data-dev-story="[\s\S]*?<div class="eyebrow">([^<]+)</) || [])[1] || '');
   for (const [age, ref] of [[1, 2], [3, 4], [5, 6], [7, 9], [10, 12]]) {
     const a = family(age), main = open(a, 'topic:Development');
