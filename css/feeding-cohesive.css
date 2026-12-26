@@ -749,25 +749,27 @@
 #main .fdx.fw .lane .bar i{font-size:13px}
 
 /* Dec 26 (Yarden): the road to family dinner, on the four solids pages */
-#main .fdx .road .stops{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:14px}
-#main .fdx .road .stops:before{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;border-top:3px dotted #dcaec3}
+#main .fdx .hero.road{display:block;padding:18px 16px 18px}
+#main .fdx .hero.road h1{margin:0 0 12px;font-size:22px;line-height:1.15;padding:0}
+#main .fdx .road .stops{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
 #main .fdx .road .stop{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;cursor:pointer;min-width:0;box-shadow:none;min-height:0}
-#main .fdx .road .ph{width:56px;height:56px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #ecd3de;margin-bottom:9px}
-#main .fdx .road .ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
-#main .fdx .road .stop.on .ph{box-shadow:0 0 0 3px #883b5e}
-#main .fdx .road .stop b{font-size:14px;line-height:1.2;font-weight:700}
-#main .fdx .road .stop.on b{color:#883b5e}
-#main .fdx .road .stop small{font-size:13px;line-height:1.3;margin-top:2px;color:#5f5a5d}
-#main .fdx .road .leg{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f7e3ec;border-radius:16px;padding:12px 14px;margin-top:14px}
-#main .fdx .road .leg[hidden]{display:none}
-#main .fdx .road .leg small{display:block;font-size:13px;color:#7a4660;font-weight:600}
-#main .fdx .road .leg b{display:block;font-size:15px;line-height:1.3;margin-top:2px}
-
-#main .fdx .road .leg .takeaway-l{grid-column:1/-1;padding-bottom:11px;border-bottom:1px solid #e9c6d6}
-#main .fdx .road .leg .takeaway-l h3{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:inherit}
-#main .fdx .road .leg .takeaway-l p{margin:3px 0 0;font-size:15px;line-height:1.4}
-
+#main .fdx .road .stop img{width:calc(100% - 14px);aspect-ratio:7/6;object-fit:cover;border-radius:12px;display:block}
+/* the road: a line between the stops, a dot at each one */
+#main .fdx .road .stop i{display:block;width:100%;height:21px;position:relative}
+#main .fdx .road .stop i:before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:#dcaeb9}
+#main .fdx .road .stop:first-child i:before{left:50%}
+#main .fdx .road .stop:last-child i:before{right:50%}
+#main .fdx .road .stop i:after{content:"";position:absolute;left:50%;top:11px;width:6px;height:6px;border-radius:50%;background:#dcaeb9;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--mint)}
+#main .fdx .road .stop.on i:after{width:10px;height:10px;background:#883b5e}
+#main .fdx .road .stop.here i:after{width:7px;height:7px;background:var(--mint);border:2px solid #883b5e;box-shadow:0 0 0 2px var(--mint)}
+#main .fdx .road .stop b{font-size:14px;line-height:1.25;font-weight:700;white-space:nowrap}
+#main .fdx .road .stop small{font-size:13px;line-height:1.35;margin-top:2px;color:#5f5054;white-space:nowrap}
+#main .fdx .road .stop.on b,#main .fdx .road .stop.on small:last-child{color:#883b5e}
+#main .fdx .road .stop.on small:last-child{font-weight:700}
+#main .fdx .road .nowat{position:relative;margin:14px 0 0;padding-top:16px;border-top:1px solid #e8c4c4}
+#main .fdx .road .nowat:before{content:"";position:absolute;left:calc(12.5% + var(--at)*25%);top:-11px;width:2px;height:11px;margin-left:-1px;background:#883b5e}
+#main .fdx .road .nowat h2{font:800 20px/1.2 Figtree,sans-serif;letter-spacing:-.3px;margin:0 0 5px;color:#20191c}
+#main .fdx .road .nowat p{margin:0;font-size:15px;line-height:1.4}
+#main .fdx .card.first .viz{background:none!important;padding:0!important;box-shadow:none!important}
 #main .fdx .ftabs.f3{display:grid;grid-template-columns:repeat(3,1fr)}
 #main .fdx .ftabs.f3 a{justify-content:center;text-align:center}
-#main .fdx .road .stop.here .ph{position:relative;overflow:visible}
-#main .fdx .road .stop.here .ph:after{content:"";position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#883b5e;border:2px solid #fff}

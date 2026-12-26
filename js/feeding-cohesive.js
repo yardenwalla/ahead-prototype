@@ -47,7 +47,7 @@ function card(c){
  const qq=(FM()&&c.qrowsF)?c.qrowsF:c.qrows;
  if(qq) i+=`<div class="rows">${qq.map(([k,t,s,g],n)=>`<a class="r"${GOA(g)}><span class="ic c${n}">${nom(A[k]('#fff'))}</span><span class="t"><b>${t}</b><small>${s}</small></span><span class="chev">›</span></a>`).join('')}</div>`;
  if(c.steps) i+=`<div class="steps3">${c.steps.map((s,n)=>(n?'<span class="ar">›</span>':'')+`<div class="s${s[3]?' on':''}"><span class="ic">${nom(A[s[0]](s[3]?MINTF:undefined))}</span><b>${s[1]}</b>${s[2]?`<small>${s[2]}</small>`:''}</div>`).join('')}</div>`;
- if(c.byfood) i+=c.byfood.map((f,n)=>`<div class="byfood" data-f="${n}"${n?' hidden':''}><p>${f.p}</p>${tiles(f.tiles,'two')}</div>`).join('');
+ if(c.byfood) i+=c.byfood.map((f,n)=>`<div class="byfood" data-f="${n}"${n?' hidden':''}>${f.p?`<p>${f.p}</p>`:''}${tiles(f.tiles,'two')}</div>`).join('');
  if(c.tiles) i+=tiles(c.tiles,c.tiles.length===2?'two':'three');
  if(c.comboA) i+=`<div class="combo">${nom(A[c.comboA[0]]())}<div><strong>${c.comboA[1]}</strong><small>${c.comboA[2]}</small></div></div>`;
  const fm=FM();const st=fm&&c.statsF?c.statsF:c.stats;const af=fm&&c.afterF?c.afterF:c.after;const vr=fm&&c.vitF?c.vitF:c.vit;
@@ -69,22 +69,13 @@ window.fdxPage=function(v){const s=window.FDX_STAGES[v];
  const next=!s.next?'':`<a class="next${s.nextStatic?' static':''}"><small>Next · ${when}</small><strong>${t}</strong><p>${sub}</p><b>›</b></a>`;
  return `<div class="fdx">${tabs}${hero}${s.cards.map(card).join('')}${s.action?`<button class="complete">${s.action}</button>`:''}${next}<p class="foot">Ages are typical. Every baby moves at their own pace.</p></div>`;
 };
-// Dec 26 (Yarden): one road across the four solids pages. Tap a stop to look ahead.
-const ROAD=[
- [()=>N+(FM()?'bottle-paced.png':'tu-nurse.jpg'),'Just milk','Before 6 mo','Only {p} usual milk','Same as always','object-position:50% 12%'],
- [()=>N+'ff-avo.jpg','First tastes','6–7 mo','Mash or soft strips','Once a day to start',''],
- [()=>N+'ff-banana.jpg','Little meals','7–9 mo','Soft, lumpy bites','Two or three meals',''],
- [()=>N+'ml-his-dinner.jpg','Your dinner','9–12 mo','Your meals, chopped','Three meals + snacks','']];
-const ROAD_SAY=[
- ['Getting ready for that first bite.','Watch for the signs, and prepare a little place at the table.'],
- ['It’s all about discovery.','Let {o} explore new flavors and textures, and gradually eat more.'],
- ['Now it takes a little practice.','Help {o} practice chewing, feeding {r} and eating more regularly.'],
- ['Eating together becomes second nature.','Share more of your food and encourage {p} growing independence.']
-];
-// Solids is one page (Dec 26): the road on top picks the stop, and everything under it follows.
-const ROAD_NAV=[['Get ready','Around 6 mo'],['First tastes','6–7 mo'],['Little meals','7–9 mo'],['Your dinner','9–12 mo']];
-window.FDX_road=(v,now)=>{const at=v-2;return `<section class="card road"><h2>The road to family dinner.</h2><div class="stops" role="group" aria-label="Solids stages">${ROAD.map((r,i)=>`<button type="button" class="stop${i===at?' on':''}${now===i+2&&i!==at?' here':''}" data-l="${ROAD_NAV[i][0]}" aria-pressed="${i===at}" onclick="__fdxGo(${i+2})"><span class="ph"><img src="${i?r[0]():O+'sign-sits.jpg?v=4'}" alt="" style="${i?r[5]:'object-position:50% 25%'}"></span><b>${ROAD_NAV[i][0]}</b><small>${ROAD_NAV[i][1]}</small></button>`).join('')}</div>${window.FDX_gist(v)}</section>`};
-window.FDX_gist=v=>{const i=v-2,r=ROAD[i];return `<div class="leg"><div class="takeaway-l"><h3>${ROAD_SAY[i][0]}</h3><p>${ROAD_SAY[i][1]}</p></div><div><small>What {s} {eat|eats}</small><b>${r[3]}</b></div><div><small>How often</small><b>${r[4]}</b></div></div>`};
+// Dec 26 (Yarden's mock): on Solids the road is the header. The stop you tap sets the headline and every card under it.
+const ROAD=[ // photo, name, age, how often, headline, line, photo position
+ [()=>N+(FM()?'bottle-paced.png':'tu-nurse.jpg'),'Get ready','~6 mo','Milk feeds','Someone’s been eyeing your dinner.','{P} first bite might not be far away. But there’s more to being ready than interest in your food.','object-position:50% 12%'],
+ [()=>N+'ff-avo.jpg','First tastes','6–7 mo','1 meal a day','It all starts with a little taste.','New flavors, new textures. Start small, alongside {p} usual milk, and build from there.',''],
+ [()=>N+'ff-banana.jpg','Little meals','7–9 mo','2–3 meals','Little tastes are becoming meals.','{S’s} getting more comfortable with food. Now {s} can start practicing new ways to eat.',''],
+ [()=>N+'ml-his-dinner.jpg','Family food','9–12 mo','3 + snacks','Same dinner, smaller diner.','Remember those first little tastes? Now {s} can enjoy more of the meals you’re already making.','']];
+window.FDX_road=(v,now)=>{const at=v-2;return `<section class="hero road"><h1>The road to family dinner.</h1><div class="stops" role="group" aria-label="Solids stages">${ROAD.map((r,i)=>`<button type="button" class="stop${i===at?' on':''}${now===i+2&&i!==at?' here':''}" data-l="${r[1]}" aria-pressed="${i===at}" onclick="__fdxGo(${i+2})"><img src="${r[0]()}" alt="" style="${r[6]}"><i></i><b>${r[1]}</b><small>${r[2]}</small><small>${r[3]}</small></button>`).join('')}</div><div class="nowat" style="--at:${at}"><h2>${ROAD[at][4]}</h2><p>${ROAD[at][5]}</p></div></section>`};
 window.FDX_ART=A;window.FDX_tiles=tiles;window.FDX_lanes=lanes;
 })();
 
@@ -119,13 +110,13 @@ window.FDX_ART=A;window.FDX_tiles=tiles;window.FDX_lanes=lanes;
 
 (function(){
 const N='assets/feeding_new/',O='assets/feeding/',T=window.FDX_tiles,L=window.FDX_lanes;
-const viz=(h,body)=>`<div class="viz"><p class="vh">${h}</p>${body}</div>`;
+const viz=(h,body)=>`<div class="viz">${h?`<p class="vh">${h}</p>`:''}${body}</div>`;
 const TOD=`<div class="tod" data-tod="eve"><div class="todscn"><div class="sc" data-s="day"><svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="gf1d8cc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3e8"/><stop offset="1" stop-color="#fbe8d8"/></linearGradient></defs><rect width="320" height="120" fill="url(#gf1d8cc)"/><ellipse cx="90" cy="66" rx="24" ry="7" fill="#fff" opacity=".85"/><ellipse cx="110" cy="60" rx="14" ry="5" fill="#fff" opacity=".85"/><circle cx="236" cy="74" r="19" fill="#f3c56f"/><g stroke="#ecb862" stroke-width="3" stroke-linecap="round"><path d="M206 74h-8M274 74h-8M214 54l5 5M258 54l-5 5"/></g><path d="M0 92 Q 90 62 190 84 T 320 74 V120 H0Z" fill="#f1d8cc"/><path d="M0 104 Q 120 82 230 98 T 320 92 V120 H0Z" fill="#ebcdc6"/></svg></div><div class="sc" data-s="eve"><svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="ge9b7bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe0cf"/><stop offset="1" stop-color="#f5c4b2"/></linearGradient></defs><rect width="320" height="120" fill="url(#ge9b7bd)"/><circle cx="214" cy="86" r="26" fill="#ea916d"/><ellipse cx="96" cy="66" rx="28" ry="6" fill="#fff" opacity=".45"/><path d="M0 92 Q 90 62 190 84 T 320 74 V120 H0Z" fill="#e9b7bd"/><path d="M0 104 Q 120 82 230 98 T 320 92 V120 H0Z" fill="#dfa8b4"/></svg></div><div class="sc" data-s="night"><svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g56415f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c47"/><stop offset="1" stop-color="#4a3757"/></linearGradient></defs><rect width="320" height="120" fill="url(#g56415f)"/><path d="M240 52a19 19 0 1 0 15 32 16 16 0 0 1-15-32Z" fill="#f3d9a4"/><g fill="#fff7ef"><circle cx="70" cy="62" r="1.8"/><circle cx="118" cy="56" r="1.4"/><circle cx="160" cy="70" r="1.6"/><circle cx="40" cy="74" r="1.3"/><circle cx="196" cy="58" r="1.5"/><circle cx="292" cy="62" r="1.6"/></g><path d="M0 92 Q 90 62 190 84 T 320 74 V120 H0Z" fill="#56415f"/><path d="M0 104 Q 120 82 230 98 T 320 92 V120 H0Z" fill="#604a6b"/></svg></div>
 <div class="todtabs"><a data-t="day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Day</a><a data-t="eve" class="on"><svg viewBox="0 0 24 24"><path d="M7 17a5 5 0 0 1 10 0"/><path d="M3 17h18M12 6v3M5.5 10.5l1.5 1.5M18.5 10.5 17 12M8 21h8"/></svg>Evening</a><a data-t="night"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5Z"/></svg>Night</a></div></div>
 <div class="todans" data-s="day"><b>All over the clock? That’s normal.</b><span>Newborn feeds aren’t evenly spaced.</span><a class="tl" data-go="day">See what a day looks like <i>›</i></a></div>
 <div class="todans" data-s="eve"><b>So much for a quiet evening.</b><span>Feeds can bunch up. It’s totally normal.</span><a class="tl" data-go="cluster">Meet cluster feeding <i>›</i></a></div>
 <div class="todans" data-s="night"><b>Finally asleep. Wake {o}?</b><span>Yes, early on: 2–3 hours by day, 4 at night.</span><a class="tl" data-go="wake">When to wake {o} <i>›</i></a></div></div>`;
-window.FDX_PICKS=[["A little creamy goodness.", "Full of healthy fats. Just mash it with a fork."], ["Iron in every spoonful.", "Pick iron-fortified ones, and stir in {p} usual milk until smooth."], ["Small, but mighty.", "Full of iron and protein. Cook until very soft, then mash until smooth."]];
+window.FDX_PICKS=[["Iron in every spoonful.", "Pick iron-fortified ones, and stir in {p} usual milk until smooth."], ["Small, but mighty.", "Full of iron and protein. Cook until very soft, then mash until smooth."], ["A little creamy goodness.", "Full of healthy fats. Just mash it with a fork."]];
 window.FDX_STAGES=[
 {eyebrow:'Newborn · first weeks',title:'You’re both new at this.',lead:'Luckily, {s’s} already giving you clues. Catch them early, before {s} {cry|cries}.',
  viz:viz('{P} little cues',T([[O+'cue-2.jpg','Hungry','Hands to mouth','object-position:55% 30%'],[O+'hold-crosscradle.jpg','Drinking','Little swallows','object-position:55% 18%'],[O+'full.jpg','Full','Relaxed hands','object-position:40% 40%']])),
@@ -145,42 +136,42 @@ window.FDX_STAGES=[
   {h:'Just when you had {o} figured out.',p:'Some days, {s’s} a little harder to read.',tiles:[[N+'ryb-away-n.jpg','Who’s over there?','Everything’s more interesting'],[N+'mf-hungry-again.jpg','Hungry again?!','Some days, {s} {need|needs} more','object-position:50% 40%']],links:[['Distracted, fussy or refusing milk','ryb']]},
   {tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'Go get that coffee.',p:'{P} next feed doesn’t have to be yours.',flinks:[['{P} first bottle','mfa'],['Getting ready for time apart','mftime']]}],
  next:['from about 4 months','Someone’s been eyeing your dinner.','Milk won’t be {p} only food for much longer.']},
-{eyebrow:'Ready for solids · around 6 months',title:'Someone’s been eyeing your dinner.',lead:'Around six months, {s} may be ready to discover food. Look for these signs together.',
- viz:viz('Which signs do you see?',T([[O+'sign-head.jpg?v=4','Steady head','No wobbles'],[O+'sign-sits.jpg?v=4','Sits upright','With support'],[O+'sign-mouth.jpg','Mouths toys','And hands, too']])),
- link:'How to tell {s’s} ready',linkGo:'rfsready',
+{eyebrow:'Ready for solids · around 6 months',title:'How do you know {s’s} ready?',lead:'Around six months, look for all three.',
+ viz:viz('',T([[O+'sign-head.jpg?v=4','Steady head','No wobbles'],[O+'sign-sits.jpg?v=4','Sits upright','With support'],[O+'sign-mouth.jpg','Mouths toys','And hands, too']])),
+ link:'What each sign looks like',linkGo:'rfsready',
  cards:[
   {h:'For now, {s’s} just here for a taste.',p:'Keep {p} usual milk going. Let {o} join you at the table and discover food.',tiles:[[N+'tu-nurse.jpg','{P} usual milk','Still {p} main food','object-position:50% 12%'],[N+'rs-spoon-use.jpg','First tastes','A little on the side','object-position:50% 20%']],links:[['Fitting food into {p} day','rfsmilk']]},
   {h:'Let’s get {o} a seat at the table.',p:'You don’t need much to get started.',tiles:[[N+'rs-seat.jpg','Upright seat','For sitting up'],[N+'rs-spoon.jpg','Soft spoon','For tiny bites'],[N+'rs-bib.jpg','Bib and mat','For the mess']],links:[['Getting {p} seat ready','rfssetup']]},
   {h:'A spoon isn’t the only way to offer it.',p:'There’s no need to pick one approach.',tiles:[[N+'rs-ban-spoon.jpg','On a spoon','You offer it mashed'],[N+'rs-ban-hand.jpg','In {p} hands','{S} {hold|holds} soft strips']],links:[['How to serve both ways','rfsways']]},
   {h:'Before that first bite…',p:'A few things worth knowing before you sit down together.',qrows:[['egg','Peanut, egg & other allergens','When to start, and how.','rfsallergens'],['shield','Foods to wait on','What to skip, and for how long.','rfswaiton'],['heart','Gagging or choking?','How to tell, and what to do.','rfsgag']]}],
- next:['6–7 months','So, what’s {p} first food going to be?','Take a peek in your kitchen.']},
-{eyebrow:'First foods · 6–7 months',title:'So, what’s {p} first food going to be?',lead:'There’s no perfect first food. Pick one to start, and work in iron-rich foods early on.',
- viz:`<div class="viz"><p class="vh">Three easy picks</p><div class="tiles three picks"><div class="t pk on" data-i="0"><img src="assets/feeding_new/ff-avo.jpg" alt=""><b>Avocado</b></div><div class="t pk" data-i="1"><img src="assets/feeding_new/ff-oat.jpg" alt=""><b>Fortified oats</b></div><div class="t pk" data-i="2"><img src="assets/feeding_new/ff-lentil.jpg" alt=""><b>Lentils</b></div></div><div class="fbub" style="--x:16.6%"><b>A little creamy goodness.</b><span>Full of healthy fats. Just mash it with a fork.</span></div></div>`,
+ next:['6–7 months','It all starts with a little taste.','Take a peek in your kitchen.']},
+{eyebrow:'First foods · 6–7 months',title:'So, what’s {p} first food going to be?',lead:'There’s no perfect first food, but iron-rich foods are a great place to start.',
+ viz:`<div class="viz"><p class="vh">Three easy picks</p><div class="tiles three picks"><div class="t pk on" data-i="0"><img src="assets/feeding_new/ff-oat.jpg" alt=""><b>Fortified oats</b></div><div class="t pk" data-i="1"><img src="assets/feeding_new/ff-lentil.jpg" alt=""><b>Lentils</b></div><div class="t pk" data-i="2"><img src="assets/feeding_new/ff-avo.jpg" alt=""><b>Avocado</b></div></div><div class="fbub" style="--x:16.6%"><b>Iron in every spoonful.</b><span>Pick iron-fortified ones, and stir in {p} usual milk until smooth.</span></div></div>`,
  link:'Find something to try',linkGo:'foodlist',
  cards:[
   {h:'It might already be on your plate.',byfood:[
-   {p:'Avocado toast? Save {o} a slice before you add salt, then mash it.',tiles:[[N+'ff-avotoast.jpg','Yours','Avocado toast'],[N+'ff-avo.jpg','{P} first taste','Mashed avocado']]},
    {p:'Oatmeal? Make {p} bowl with iron-fortified oats and {p} usual milk.',tiles:[[N+'ff-oatmeal.jpg','Yours','Oatmeal'],[N+'ff-oat.jpg','{P} first taste','Smooth oats']]},
-   {p:'Lentil stew? Set some plain lentils aside before you add salt, then mash them.',tiles:[[N+'ff-stew.jpg','Yours','Lentil stew'],[N+'ff-lentil-mash.jpg','{P} first taste','Mashed lentils']]}],links:[['How to serve {p} first foods','rfsways']]},
+   {p:'Lentil stew? Set some plain lentils aside before you add salt, then mash them.',tiles:[[N+'ff-stew.jpg','Yours','Lentil stew'],[N+'ff-lentil-mash.jpg','{P} first taste','Mashed lentils']]},
+   {p:'Avocado toast? Save {o} a slice before you add salt, then mash it.',tiles:[[N+'ff-avotoast.jpg','Yours','Avocado toast'],[N+'ff-avo.jpg','{P} first taste','Mashed avocado']]}],links:[['How to serve {p} first foods','rfsways']]},
   {h:'Let’s sit down for that first taste.',p:'Any time of day works. Try after {p} milk, when {s’s} awake and happy.',steps:[['bottle','Usual milk'],['bowl','A little taste','',1],['sun','Back to play']],comboA:['bowl','Try the two-spoon trick.','One for {o} to hold, one for you to use.'],links:[['A little water, too','rfscups']]},
   {h:'Well, that’s a new face.',p:'A scrunched-up face doesn’t have to mean no. Everything is new to {o}.',tiles:[[N+'ff-scrunch.jpg','The scrunch','Give {o} a sec'],[N+'ff-nottoday.jpg','Not today','Try again later','object-position:50% 30%'],[N+'ff-reach.jpg','More, please!','Follow {p} lead']],links:[['How to read {p} cues','ffface']]},
   {tint:'gtk',eyebrow:'Good to know',spot:'shield',h:'That first gag is a surprise.',p:'Gagging is noisy, and {s} can breathe. Choking is often silent.',flinks:[['What to do if {s’s} choking','rfsgag']]},
   {h:'A little taste is just the beginning.',p:'Some will end up on {p} bib. {S’ll} want more as {s} {get|gets} the hang of it.',pair:[['drop','At first','1–2 teaspoons'],['bowl','As {s} {learn|learns}','1–2 tablespoons']],links:[['Wait, that’s all {s} ate?','ffamount']]},
   {h:'No need for a new menu every day.',p:'Bring back foods {s} already {know|knows}, and add new ones one at a time.',links:[['How to introduce & combine foods','ffcombine'],['Foods to wait on','rfswaiton']]},
   {tint:'peach',eyebrow:'A little heads up',spot:'egg',h:'Peanut and egg join in, too.',p:'One at a time, after a few first foods. If one goes well, keep it coming.',flinks:[['Introducing allergens safely','ffallergens']]}],
- next:['7–9 months','Those little tastes are turning into meals.','And {p} gums can do quite a lot.']},
-{eyebrow:'Learning to eat · 7–9 months',title:'Those little tastes are turning into meals.',lead:'{S’s} getting better at moving food around. Smooth purées going well? Try soft lumps.',
- viz:viz('From smooth to soft pieces',T([[N+'ff-sweet.jpg','Smooth','To swallow'],[N+'ff-banana.jpg','Soft lumps','To mash'],[N+'ff-ban-dice.jpg','Soft pieces','To pick up']])),
+ next:['7–9 months','Little tastes are becoming meals.','And {p} gums can do quite a lot.']},
+{eyebrow:'Learning to eat · 7–9 months',title:'{P} food won’t stay this smooth.',lead:'If smooth purées are going well, try them thicker, then leave a few soft lumps.',
+ viz:viz('From smooth to soft pieces',T([[N+'ff-sweet.jpg','Smooth',''],[N+'ff-banana.jpg','Soft lumps',''],[N+'ff-ban-dice.jpg','Soft pieces','']])),
  link:'Getting beyond smooth purées',linkGo:'fftextures',
  cards:[
-  {h:'Now {s} {want|wants} to do it {r}.',p:'Let {o} have a go. Getting food into {p} mouth takes practice.',tiles:[[N+'rs-ban-hand.jpg','Whole hand','For long, soft strips','object-position:50% 30%'],[N+'le-pincer.jpg','Finger & thumb','For small, soft bites','object-position:50% 35%']],comboA:['bowl','Hand over that spoon.','Load it for {o}, then let {o} steer.'],links:[['Finger foods, spoons & cups','mlfingers']]},
-  {tint:'gtk',eyebrow:'Good to know',spot:'shield',h:'Expect a few more gags.',p:'{S’s} learning to handle new textures. It gets easier with practice.',flinks:[['Gagging vs. choking','rfsgag']]},
+  {h:'Now {s} {want|wants} to do it {r}.',tiles:[[N+'rs-ban-hand.jpg','Whole hand','For long, soft strips','object-position:50% 30%'],[N+'le-pincer.jpg','Finger & thumb','For small, soft bites','object-position:50% 35%']],comboA:['bowl','Hand over that spoon.','Load it for {o}, then let {o} steer.'],links:[['Finger foods, spoons & cups','mlfingers']]},
+  {tint:'gtk',eyebrow:'Good to know',spot:'shield',h:'New textures can bring a few more gags.',p:'{S’s} still learning to handle them. It gets easier with practice.',flinks:[['Gagging vs. choking','rfsgag']]},
   {h:'One meal going well? Add another.',p:'Build toward three little meals by around nine months, alongside {p} usual milk.',steps:[['bowl','One meal','To start'],['bowl','Two meals','Add another'],['bowl','Three meals','Work toward',1]],row:['bottle','What about snacks?','{P} milk still fills the gaps for now.','ffmilk'],links:[['Building up to more meals','ffday']]},
   {h:'Not every meal will go to plan.',p:'Some days {s} {eat|eats} everything. Other days, it ends up on the floor.',qrows:[['bowl','Throwing food','See if {s’s} all done.','mlthrow'],['face','Turning down a favorite','Bring it back another day.','ffrefuse']],links:[['When meals don’t go to plan','ffhub']]}],
  next:['9–12 months','Same dinner, smaller diner.','{S’s} ready to join in on more of your meals.']},
-{eyebrow:'Family meals · 9–12 months',title:'Same dinner, smaller diner.',lead:'Remember those first little tastes? Now {s} can enjoy more of the meals you’re already making.',
+{eyebrow:'Family meals · 9–12 months',title:'What’s on your plate tonight?',lead:'Set a little aside before adding salt, then adapt it to what {s} can safely eat.',
  viz:"<div class=\"viz\"><div class=\"mtabs\"><button onclick=\"var v=this.closest('.viz');v.querySelectorAll('.mtabs button,.mpane').forEach(e=>e.classList.remove('on'));this.classList.add('on');v.querySelector('.mpane[data-m=breakfast]').classList.add('on')\">Breakfast</button><button onclick=\"var v=this.closest('.viz');v.querySelectorAll('.mtabs button,.mpane').forEach(e=>e.classList.remove('on'));this.classList.add('on');v.querySelector('.mpane[data-m=lunch]').classList.add('on')\">Lunch</button><button class=on onclick=\"var v=this.closest('.viz');v.querySelectorAll('.mtabs button,.mpane').forEach(e=>e.classList.remove('on'));this.classList.add('on');v.querySelector('.mpane[data-m=dinner]').classList.add('on')\">Dinner</button></div><div class='mpane' data-m='breakfast'>"+T([[N+'ml-your-breakfast.jpg','Your plate','Eggs on toast, berries'],[N+'ml-his-breakfast.jpg','{P} plate','Soft egg, toast strips']])+"</div><div class='mpane' data-m='lunch'>"+T([[N+'ml-your-lunch.jpg','Your plate','Chicken, rice, veggies'],[N+'ml-his-lunch.jpg','{P} plate','Shredded and soft']])+"</div><div class='mpane on' data-m='dinner'>"+T([[N+'ml-your-dinner.jpg','Your plate','Pasta, meat sauce'],[N+'ml-his-dinner.jpg','{P} plate','Soft, small, unsalted']])+"</div></div>",
- link:'What’s for dinner?',linkGo:'mlideas',
+ link:'Ideas for any meal',linkGo:'mlideas',
  cards:[
   {h:'Look how much {s} can do now.',p:'Those little fingers are getting more precise.',tiles:[[N+'ml-his-lunch.jpg','Chunkier food','With soft lumps'],[N+'ml-pinch.jpg','Smaller bites','With two fingers'],[N+'ml-sip.jpg','Surer sips','With a small cup']],links:[['Finger foods, spoons & cups','mlfingers']]},
   {tint:'gtk',eyebrow:'Good to know',spot:'grapes',h:'{P} portion needs a little prep.',p:'Quarter grapes lengthwise and spread nut butter thinly.',flinks:[['How to make {p} portion safe','rfswaiton'],['Choking first aid','rfsgag']]},
@@ -708,8 +699,10 @@ return {combine,freeze};
     const sol = v >= 2 && v <= 5, P3 = [['Newborn', 0, v === 0, cur === 0], ['Milk feeds', 1, v === 1, cur === 1], ['Solids', cur >= 2 ? cur : 2, sol, cur >= 2]];
     const tabs = `<nav class="tabs ftabs f3" aria-label="Feeding stages">${P3.map(([l, i, on, now]) => `<a role="button" tabindex="0" class="${on ? 'active' : ''}${L && now ? ' is-now' : ''}" onclick="__fdxGo(${i})"${on ? ' aria-current="page"' : ''}>${l}${L && now && !on ? '<span class="sl-sr">, where Maya is now</span>' : ''}</a>`).join('')}</nav>`;
     const hero = `<section class="hero"><div class="herocopy"><div class="eyebrow">${s.eyebrow.toUpperCase()}</div><h1>${s.title}</h1><p>${s.lead}</p></div>${s.viz}${s.cap ? `<p class="cap">${s.cap}</p>` : ''}${s.link ? window.FDX_link([s.link, s.linkGo]) : ''}${window.FDX_SPARK}</section>`;
+    // On Solids the stage's own top card becomes the first white card under the road.
+    const first = `<section class="card first"><h2>${s.title}</h2><p>${s.lead}</p>${s.viz}${s.cap ? `<p class="cap">${s.cap}</p>` : ''}${s.link ? window.FDX_link([s.link, s.linkGo]) : ''}</section>`;
     const n = s.next, next = !n ? '' : `<a class="next" role="button" tabindex="0" onclick="__fdxGo(${v + 1})"><small>Next · ${n[0]}</small><strong>${n[1]}</strong><p>${n[2]}</p><b>›</b></a>`;
-    let html = `<div class="fdx" data-fdx="${v}">${tabs}${sol ? window.FDX_road(v, L ? cur : -1) : ''}${hero}@NOTE${s.cards.map(window.FDX_card).join('')}${next}<p class="foot">Ages are typical. Every baby moves at their own pace.</p></div>`;
+    let html = `<div class="fdx" data-fdx="${v}">${tabs}${sol ? window.FDX_road(v, L ? cur : -1) + '@NOTE' + first : hero + '@NOTE'}${s.cards.map(window.FDX_card).join('')}${next}<p class="foot">Ages are typical. Every baby moves at their own pace.</p></div>`;
     // The newborn day / evening / night card opens on the time it is now.
     if (v === 0) { const t = todNow(); html = html.replace(/data-tod="[a-z]+"/, `data-tod="${t}"`).replace(/(<a data-t="[a-z]+") class="on"/g, '$1').replace(`<a data-t="${t}"`, `<a data-t="${t}" class="on"`); }
     html = html.replace(/ data-go="([a-z0-9]+)"/g, (m, k) => GOA(k));
