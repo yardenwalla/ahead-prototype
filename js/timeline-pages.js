@@ -45,51 +45,52 @@
   const next = (id, when, h, lab) => `<a class="next" role="button" tabindex="0" onclick="openPage('chg:Timeline:c:${id}')"><small>${F((lab || 'Next') + ' · ' + when)}</small><strong>${F(h)}</strong><b>›</b></a>`;
 
   const PAGES = {
-    roll: () => hero('Rolling · often 4–6 months', 'One little flip changes a lot.', '{S} can move on {p} own now, and {p} world is about to get a lot bigger.', img('timeline/roll', 'A baby on a play mat, rolling onto one side', '50% 60%'))
+    roll: () => hero('Rolling · often 4–6 months', 'One little flip changes a lot.', '{S} can move when you least expect it. That affects sleep, playtime and diaper changes.', img('timeline/roll', 'A baby on a play mat, rolling onto one side', '50% 60%'))
       + sec('At bedtime, the swaddle goes.', 'As soon as {s} {start|starts} trying to roll, {s} {need|needs} {p} arms free to push up.', tiles([['sleep/swaddle-before', 'Swaddle', 'Until {s} {try|tries} to roll', 'A swaddled baby in a crib'], ['sleep/swaddle-after', 'Sleep sack', 'From then on', 'A baby in a sleep sack with both arms free']]), ['When to stop swaddling', 'chg:Sleep:d:swaddleoff'])
       + good('And if {s} {flip|flips} overnight?', 'Always start {o} on {p} back. Once {s} can roll both ways, {s} can stay how {s} {land|lands}.', ['Safe sleep as {s} {grow|grows}', 'chg:Sleep:d:safegrow'])
-      + corner('crib', 'Still in a bassinet?', 'Many aren’t made for babies who roll. And in the crib, take the mobile down by 5 months.', ['Move {o} to the crib', 'chg:Safety:d:step:bassinet'])
-      + media('Come morning, {s’s} off.', '', 'dev/play-roll-interest', 'Give {o} room to roll.', 'Put a toy to the side for {o} to reach, and pick up anything small.', [['Clear {p} play space', 'chg:Safety:d:step:small'], ['How rolling develops', 'chg:Development:d:rolling']])
-      + heads('bed', 'Diaper changes get interesting.', '{S} can roll off in a second. Keep a hand on {o}, there and on the sofa, or move to the floor.')
+      + corner('crib', 'Still in a bassinet?', 'Many aren’t made for babies who roll, so check the weight and age limits in the manual.', ['Move {o} to the crib', 'chg:Safety:d:step:bassinet'])
+      + heads('mobile', 'Take the crib mobile down.', 'Do it by 5 months, before {s} can reach up and grab it.')
+      + media('{S} won’t stay on {p} mat for long.', '', 'dev/play-roll-interest', 'Give {o} room to roll.', 'Put a toy to the side for {o} to reach, and pick up anything small.', [['Clear {p} play space', 'chg:Safety:d:step:small'], ['How rolling develops', 'chg:Development:d:rolling']])
+      + heads('bed', 'Diaper changes get lively.', '{S} can roll off in a second. Keep a hand on {o}, there and on the sofa, or move to the floor.')
       + next('sit', 'often 6–9 months', 'Soon, {s’ll} want to sit up and see.'),
 
-    sit: () => hero('Sitting up · often 6–9 months', 'Look, no hands!', 'With both hands free to play, {s’s} seeing {p} world from a whole new angle.', img('dev/hero-9', 'A baby sitting on the floor, holding a blanket and a toy bunny', '50% 40%'))
-      + sec('First, where {s} {sleep|sleeps}.', 'Lower the mattress before {s} can sit on {p} own, so {s} can’t tip over the rail.', tiles([['safety/steps/mattress-before', 'Newborn height', 'The rail’s too low now', 'A crib with the mattress near the top'], ['safety/steps/crib-step1', 'One step down', 'Before {s} {sit|sits} up', 'A crib with the mattress one step lower']]), LOW)
-      + media('Then, where {s} {play|plays}.', '', 'dev/play-bang-two', 'A toy for each hand.', '{S’ll} grab, shake and bang. {S’ll} topple at first, too, so pick somewhere soft.', ['How sitting develops', 'chg:Development:d:sitting:9'])
-      + heads('chair', 'Time to retire the bouncer.', '{S} can tip it or climb out now. The floor’s more fun, anyway.', ['Using bouncers safely', 'chg:Safety:d:gear'])
-      + sec('And, finally, where {s} {eat|eats}.', 'Sitting upright with a steady head is one sign {s’s} getting ready for solids.', wide('outings/highchair', 'A baby sitting upright in a high chair, eating', '50% 25%'), ['Is {s} ready for solids?', 'chg:Feeding:mock:dirD:2'])
+    sit: () => hero('Sitting up · often 6–9 months', 'Look, no hands!', 'Sitting up opens a whole new way to play and eat, and means a few changes around the house.', img('dev/hero-9', 'A baby sitting on the floor, holding a blanket and a toy bunny', '50% 40%'))
+      + sec('Is {p} crib ready for this?', 'Lower the mattress before {s} can sit on {p} own, so {s} can’t tip over the rail.', tiles([['safety/steps/mattress-before', 'Newborn height', 'The rail’s too low now', 'A crib with the mattress near the top'], ['safety/steps/crib-step1', 'One step down', 'Before {s} {sit|sits} up', 'A crib with the mattress one step lower']]), LOW)
+      + media('Playtime just got interesting.', '', 'dev/play-bang-two', 'A toy for each hand.', '{S’ll} grab, shake and bang. {S’ll} topple at first, too, so give {o} somewhere soft.', ['How sitting develops', 'chg:Development:d:sitting:9'])
+      + heads('chair', 'Time to retire the bouncer.', 'Put it away before {s} can sit up or climb out. The floor’s more fun, anyway.', ['Using bouncers safely', 'chg:Safety:d:gear'])
+      + sec('{S} could soon join you for dinner.', 'Sitting upright with a steady head is one sign {s’s} getting ready for solids.', wide('outings/highchair', 'A baby sitting upright in a high chair, eating', '50% 25%'), ['Is {s} ready for solids?', 'chg:Feeding:mock:dirD:2'])
       + next('crawl', 'often 6–10 months', 'Next, {s’ll} want to go get it.'),
 
-    crawl: () => hero('Crawling · often 6–10 months', 'You put {o} down. Where’d {s} go?', 'For the first time, {s} can go after something that catches {p} eye.', img('timeline/crawl', 'A baby crawling across the living room floor', '50% 45%'))
+    crawl: () => hero('Crawling · often 6–10 months', 'You put {o} down. Where’d {s} go?', 'For the first time, {s} can go after what catches {p} eye. The whole house is {p} playground.', img('timeline/crawl', 'A baby crawling across the living room floor', '50% 45%'))
       + media('Everything’s worth exploring now.', '', 'dev/crawl-go', 'Let {o} go and find out.', 'A rolling ball, a cardboard box, the space under the table. It’s all new.')
-      + sec('The less fun part? It’s all in reach.', 'Do these before {s’s} on the move. Strap down furniture and pick up small things.', round([['stairs', 'Stairs', 'Gates up'], ['latch', 'Cabinets', 'Latches on'], ['outlet', 'Outlets', 'Covers in']]), ['Get the house ready', 'safety-stage:rolling'])
-      + corner('crib', '{S’ll} try it in the crib, too.', 'Up on hands and knees, {s} could tip over the rail. Check the mattress is already down.', LOW)
+      + sec('See the house from {p} level.', 'Get down on the floor and pick up small things. Do these before {s’s} on the move, too.', round([['stairs', 'Stairs', 'Gates up'], ['latch', 'Cabinets', 'Latches on'], ['outlet', 'Outlets', 'Covers in']]), ['Get the house ready', 'safety-stage:rolling'])
+      + corner('crib', '{S’ll} practice in {p} crib, too.', 'Up on hands and knees, {s} could tip over the rail. Check the mattress is already down.', LOW)
       + media('When you’re out, {s} {want|wants} down.', '', 'dev/toy-ball', 'Bring a ball along.', 'It gives {o} something to chase, close to you.', ['Heading out together', 'topic:Out and about'])
       + good('And if {s} {don’t|doesn’t} crawl?', 'That can be fine. Some babies scoot, start out backward or skip crawling altogether.', ['How babies get moving', 'chg:Development:d:moving'])
       + next('sep', 'often from 8 months', '{S} might not like it when you leave.', 'Also around this age'),
 
-    sep: () => hero('Separation anxiety · often from 8 months', 'You only went to the kitchen.', '{S} {know|knows} you’re still there when {s} can’t see you, just not when you’ll be back.', img('timeline/sep', 'A baby in a grandmother’s arms, reaching for a parent at the door', '50% 35%'))
-      + corner('door', 'So, tell {o} you’re going.', 'A hug, the same few words, then go. Sneaking out can make {o} watch you more closely.', ['When goodbyes get hard', 'chg:Development:d:goodbyes'])
-      + media('Show {o} you always come back.', '', 'dev/play-peekaboo', 'Peekaboo does just that.', 'So does a quick trip to the next room.')
+    sep: () => hero('Separation anxiety · often from 8 months', 'You only went to the kitchen.', 'Leaving the room feels like a big deal now. {S} {know|knows} you can go, but not when you’ll be back.', img('timeline/sep', 'A baby in a grandmother’s arms, reaching for a parent at the door', '50% 35%'))
+      + corner('door', 'Don’t disappear without saying goodbye.', 'A hug, the same few words, then go. Sneaking out can make {o} watch you more closely.', ['When goodbyes get hard', 'chg:Development:d:goodbyes'])
+      + media('Little goodbyes are good practice.', '', 'dev/play-peekaboo', 'Start with peekaboo.', 'Then try a quick trip to the next room. {S’ll} learn that you always come back.')
       + sec('Then comes the big one: bedtime.', '{S} may cry as you leave, or call for you at night. Keep it short, and the same every time.', wide('sleep/goodbye', 'A parent leaning into a crib to say goodnight', '50% 40%'), ['Crying as you leave?', 'chg:Sleep:d:goodbye'])
       + heads('house', 'Starting childcare soon?', 'That’s a harder goodbye at this age. A few short visits first can help.', ['Make {p} first day easier', 'chg:Childcare:d:ready'])
-      + V().say('It’s hard on you, too.', '{S} {cry|cries} because you’re {p} safe place. You’re both learning this, and it usually eases by about age 2.')
+      + V().say('It’s hard on you, too.', 'Some goodbyes will be harder than others. A familiar routine and a caregiver you trust can help you both.')
       + next('pull', 'often 9–12 months', '{S’s} been eyeing the sofa.', 'Meanwhile'),
 
-    pull: () => hero('Pulling up · often 9–12 months', 'Everything’s a handrail now.', '{S’s} found a whole new level of the room, and {s} {want|wants} to see what’s up there.', img('timeline/pull', 'A baby standing, holding on to a sofa', '50% 40%'))
-      + sec('So, start with what could tip.', 'Before {s} {start|starts} pulling up, strap dressers and TVs to the wall so nothing tips.', wide('safety/pulling', 'A baby pulling up on a dresser, with a TV nearby', '50% 40%'), ['Secure the furniture', 'chg:Safety:d:step:anchor'])
-      + sec('What can {s} reach from up there?', 'More than last week. These three are worth doing today.', round([['window', 'Windows', 'Add stops'], ['stove', 'Stove', 'Lock it'], ['cup', 'Hot drinks', 'Push them back']]), ['What {s} can reach now', 'safety-stage:pulling'])
-      + corner('crib', '{S’ll} stand in the crib, too.', 'Before {s} {do|does}, put the mattress at its lowest so {s} can’t climb out.', LOW)
-      + good('Then {s} can’t get down.', 'Sitting back down is its own skill, so {s} may call you at night. Practice bending {p} knees by day.', ['When {s} {stand|stands} up in the crib', 'chg:Sleep:d:moves'])
-      + media('Once steady, {s’ll} go sideways.', '', 'dev/walk-cruise', 'Put a toy further along.', 'Those sideways steps are helping {o} learn to walk.', ['How standing and first steps develop', 'chg:Development:d:steps'])
+    pull: () => hero('Pulling up · often 9–12 months', 'Everything’s a handrail now.', '{S’s} using furniture to get onto {p} feet. Things out of reach yesterday might not be today.', img('timeline/pull', 'A baby standing, holding on to a sofa', '50% 40%'))
+      + sec('Not everything is a good handrail.', 'A dresser or TV can tip when {s} {pull|pulls} on it. Strap them to the wall before {s} {stand|stands}.', wide('safety/pulling', 'A baby pulling up on a dresser, with a TV nearby', '50% 40%'), ['Secure the furniture', 'chg:Safety:d:step:anchor'])
+      + sec('What else can {s} reach now?', 'That’s more than last week, so give these three a check.', round([['window', 'Windows', 'Add stops'], ['stove', 'Stove', 'Lock it'], ['cup', 'Hot drinks', 'Push them back']]), ['What {s} can reach now', 'safety-stage:pulling'])
+      + corner('crib', '{S’ll} stand up in the crib, too.', 'Put the mattress at its lowest setting before {s} {start|starts}, so {s} can’t climb out.', LOW)
+      + good('Getting down is trickier.', '{S} might master standing before sitting back down, even at 2 a.m. Practice bending {p} knees by day.', ['When {s} {stand|stands} up in the crib', 'chg:Sleep:d:moves'])
+      + media('{P} first steps might be sideways.', '', 'dev/walk-cruise', 'Put a toy further along.', 'Those little side steps are helping {o} learn to walk.', ['How standing and first steps develop', 'chg:Development:d:steps'])
       + next('steps', 'often 12–15 months', 'Then one day, {s} {let|lets} go.'),
 
     steps: () => hero('First steps · often 12–15 months', 'One step. Then, plop.', 'A few wobbly steps, a tumble and another go. That’s how walking begins.', img('timeline/steps', 'A baby taking a step toward a parent’s open hands', '50% 40%'))
       + media('{S} won’t give up crawling yet.', '', 'dev/walk-steps', 'A few steps, then down.', 'Walking’s hard work. In a hurry, {s} may still crawl.')
-      + corner('house', 'Would shoes help? Not yet.', 'Bare feet help {o} balance. Buy a pair once {s’s} walking outside.', ['Finding {p} first pair', 'chg:Daily rhythm:d:steps']).replace(/(<div class="corner">)[\s\S]*?(<\/div>)/, (m, a, b) => a + K().A.foot() + b)
-      + media('Something to push might, though.', '', 'dev/toy-push', 'Pick a heavy, steady one.', 'It shouldn’t tip when {s} {lean|leans}. Keep it on flat floors.', ['How standing and first steps develop', 'chg:Development:d:steps'])
+      + corner('house', 'Time for {p} first shoes?', 'Bare feet are best for practicing indoors. Shoes protect {p} feet once {s’s} walking outside.', ['Finding {p} first pair', 'chg:Daily rhythm:d:steps']).replace(/(<div class="corner">)[\s\S]*?(<\/div>)/, (m, a, b) => a + K().A.foot() + b)
+      + media('Something to hold on to can help.', '', 'dev/toy-push', 'Pick a heavy, steady one.', 'It shouldn’t tip when {s} {lean|leans}. Keep it on flat floors.', ['How standing and first steps develop', 'chg:Development:d:steps'])
       + heads('walker', 'Just not a walker with a seat.', 'It can roll down stairs, and it won’t help {o} walk sooner.')
-      + sec('Before you know it, {s’s} off.', '{S’ll} get to things faster on two feet, so check these three again.', round([['window', 'Windows', 'Stops still on'], ['stove', 'Stove', 'Still locked'], ['drop', 'Any water', 'Stay in reach']]), ['What {s} can reach now', 'safety-stage:pulling'])
+      + sec('{S’s} faster. Is the house ready?', 'On two feet, {s} can be out of the room before you’ve turned around.', round([['door', 'Outside doors', 'Keep locked'], ['stairs', 'Stairs', 'Gates shut'], ['drop', 'Any water', 'Stay in reach']]), ['What {s} can reach now', 'safety-stage:pulling'])
       + V().say('What if {s’s} still holding on?', 'Plenty of babies are at 12 months. Mention it if {s’s} not walking alone by 18 months, or sooner if you’re worried.')
   };
 
