@@ -245,7 +245,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   check(/chg:Development:d:sitting:9/.test(ya), 'Timeline: Sitting up opens the sitting story');
   check(/chg:Development:d:moving/.test(ya), 'Timeline: Crawling opens How babies get moving');
   // Dec 26: a change gets its own Timeline page only when it reaches into several guides; every other change opens a guide page.
-  { const body = ya.split('const PAGES = {')[1].split('const LINKS')[0], ids = ['roll', 'sit', 'crawl', 'pull', 'steps', 'sep'];
+  { const body = ya.split('const PAGES = {')[1].split('const LINKS')[0], ids = ['roll', 'sit', 'crawl', 'sep', 'pull', 'steps'];
     ids.forEach((id, n) => { const a = body.indexOf(`    ${id}: () =>`), z = n + 1 < ids.length ? body.indexOf(`    ${ids[n + 1]}: () =>`) : body.length, part = body.slice(a, z);
       const guides = new Set([...part.matchAll(/'(?:chg:|topic:)?(Sleep|Safety|safety-stage|Development|Feeding|Daily rhythm|Out and about|Childcare)[:']/g)].map(x => x[1].toLowerCase().replace('-stage', '')));
       if (/\bLOW\b/.test(part)) guides.add('sleep');
