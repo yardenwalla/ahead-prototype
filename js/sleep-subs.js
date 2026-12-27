@@ -354,8 +354,7 @@
     + sec('What if {s} still won’t settle?', 'It may just be timing. Watch how {s’s} acting, not just how long {s’s} been awake.', tiles([
       [S + 'tn-happy.jpg', 'Happy and chatty?', 'Give {o} a little more time to play.', '50% 30%'],
       [S + 'tn-tired.jpg', 'Rubbing {p} eyes?', 'Try winding down now.', '50% 30%']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'That car nap counts, too.', p: 'Even a short snooze can shift {p} next nap.' })
-    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Asleep on the go?', p: 'As soon as it’s safe, move {o} from the stroller or car seat onto {p} back on a firm, flat sleep space.' })
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'That car nap counts, too.', p: 'It can shift {p} next nap. As soon as you can, move {o} to {p} crib, on {p} back.' })
     + drift
     + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
       : `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('Protect the evening. You don’t need to make up every missed minute.')}</p></section>`)
@@ -376,6 +375,7 @@
     ['early', 'Up before 6', ['Awake, but not crying?', 'Leave {o} be. {S} may drift back off.', 'Crying for you?', 'Comfort {o}, lights low, or stick with cry it out if that’s your plan.']]];
   let btI = null, btGo = null;
   const btAns = () => { const a = BT.find(x => x[0] === btI)[2];
+    if (btI === 'fight') return tiles([[S + 'tn-happy.jpg', 'Wide awake?', 'Try bedtime 15 minutes later.', '50% 30%'], [S + 'tn-tired.jpg', 'Rubbing {p} eyes?', 'Start the routine 15–30 minutes earlier.', '50% 30%']]);
     return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>${btI === 'early' ? K().link(['Up before 6? What to do', 'Sleep:d:hiccup:early']) : btI === 'soon' ? K().link(['Putting {o} down sleepy', 'Sleep:d:arms']) : ''}`; };
   window.slsBt = k => {
     const root = document.querySelector('#main .sls'); if (!root) return;
@@ -385,11 +385,10 @@
   };
   const bedtime = () => { const st = Math.min(Math.max(stage(), 2), 4), aw = AWAKE[st];
     if (!btI) btI = 'fight';
-    const rows = [['Too short', 0.35, 'Not sleepy yet'], ['About right', 0.62, 'Ready for bed'], ['Too long', 0.95, 'Overtired']];
-    const chart = `<div class="viz bedbars"><p class="vh">${F('Awake time before bed')}</p>${rows.map(([t, w, o], i) => `<div class="r"><span class="t">${t}</span><span class="bar"><i class="${i === 1 ? 'ok' : ''}" style="width:${Math.round(w * 100)}%"></i></span><span class="o">${o}</span></div>`).join('')}<p class="vnote">${F(`For most babies now, about ${aw}.`)}</p></div>`;
+    const chart = `<div class="bt3">${[['Not sleepy', 'Too short'], ['Ready', aw], ['Overtired', 'Too long']].map(([t, o]) => `<div><i></i><b>${t}</b><small>${F(o)}</small></div>`).join('')}</div>`;
     const pick = `<div class="napi" role="group" data-sw="bti">${BT.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === btI}" class="${k === btI ? 'active' : ''}" onclick="slsBt('${k}')">${F(t)}</button>`).join('')}</div><div data-out="btans">${btAns()}</div>`;
     const html = page('bedtime',
-      hero('Bedtime trouble', cameFrom === 'd:hiccup:split' ? 'Wide awake at 2 am?' : cameFrom === 'd:hiccup:soon' ? 'Up again already?' : 'Bedtime turned into a battle?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart)
+      hero('Bedtime trouble', cameFrom === 'd:hiccup:split' ? 'Wide awake at 2 am?' : cameFrom === 'd:hiccup:soon' ? 'Up again already?' : 'Too tired, or not tired yet?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart)
       + `<section class="card"><h2>${F('So, what’s happening?')}</h2>${pick}</section>`
       + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One change at a time.', p: 'Give each change a few nights before trying another.' })
       + sickLink()

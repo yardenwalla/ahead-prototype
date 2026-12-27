@@ -390,7 +390,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
   { const e = text(open(family(8.5), 'chg:Sleep:d:hiccup:early'));
     check(/Before 6, it helps/.test(e) && /nothing to fix/.test(e) && e.indexOf('doze off again') < e.indexOf('blackout') && !/6:30/.test(e), 'Up before 6: still night, and waiting comes before any fixes');
     check(/crying for you/.test(e) && /Comfort (him|her|them)/.test(e) && /Cry it out/.test(e) && /Still go in for a feed, or if (he|she|they) seems? sick/.test(e) && /When to call/.test(e), 'Up before 6: says when to go in, and when to get help');
-    check(/Bedtime turned into a battle/.test(text(open(family(8.5), 'chg:Sleep:d:bedtime'))), 'Bedtime trouble keeps its own opening'); }
+    check(/Too tired, or not tired yet/.test(text(open(family(8.5), 'chg:Sleep:d:bedtime'))), 'Bedtime trouble keeps its own opening'); }
   check(!/4-month sleep regression/.test(text(open(family(8.5), 'chg:Sleep:d:nightwake'))), 'Night waking at 8 months is not called the 4-month regression');
   check(/chg:Sleep:d:after/.test(open(family(10), 'chg:Sleep:s:4')), 'Two naps: "One big nap" opens its own page');
 }
