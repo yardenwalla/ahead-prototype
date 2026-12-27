@@ -808,3 +808,5 @@
 #main .fdx .md .ms .soon{background:none;border-style:dashed;border-color:#c9a0b3}
 #main .fdx .md .ms b{display:block;font-size:15px;line-height:1.3;font-weight:700}
 #main .fdx .md .ms small{display:block;font-size:13px;line-height:1.35;color:#5f5054}
+
+#main .fdx .road .nowat .big{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:13px}
