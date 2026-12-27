@@ -344,7 +344,7 @@ const cluster=()=>page(
 const wake=()=>page(
  hero('WAKING TO FEED','Never wake a sleeping baby? Well, sometimes.','Newborns can sleep right through hunger. Until {s’s} gaining well, {s} may need a nudge.',
   `<p class="vh">So, when do I set my alarm?</p><p class="rule">Count from the start of {p} last feed. Hungry sooner? Feed {o}.</p><div class="dnalarm"><div>${I.sun}<small>By day</small><b>2–3 hrs</b></div><div>${I.moon}<small>At night</small><b>Up to 4 hrs</b></div></div>`)
- +sec(`<h2>And when can I turn it off?</h2>${rows([['up','Back to birth weight and gaining?','Ask if {s} can wake on {p} own now.'],['heart','Early, jaundiced or gaining slowly?','{P} doctor may want shorter gaps.']])}`)
+ +sec(`<h2>And when can I turn it off?</h2>${rows([['up','Back to birth weight and gaining?','Ask {p} doctor before you stop.'],['heart','Born early or gaining slowly?','Or jaundiced? Follow {p} doctor’s plan.']])}`)
  +sec(`<h2>Too cozy to wake up?</h2><p class="lead">Try making {o} a little less comfortable. Still not eating? Try again in half an hour.</p>${strip([[N+'wk-diaper.png','Change {p} diaper'],[N+'wk-undress.png','Unwrap {o}'],[N+'wk-feet.png','Stroke {p} foot']],'three')}`)
  +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>Wake {o}, but not all the way.</h2><p class="lead">Keep it dark and quiet. Then lay {o} on {p} back in {p} own firm, flat sleep space.</p>`,'yellow')
  +sec(`<h2>When to get help</h2>${urgent('Unusually hard to wake or too sleepy to feed? Get urgent medical care.','Can’t wake {o}? Call 911.')}`));
