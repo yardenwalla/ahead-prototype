@@ -81,19 +81,13 @@ window.fdxPage=function(v){const s=window.FDX_STAGES[v];
 // Dec 26 (Yarden's mock): on Solids the road is the header. The stop you tap sets the headline and every card under it.
 const ROAD=[ // photo, name, age, how often, headline, line, photo position
  [()=>N+'plate-0.jpg','Get ready','~6 mo','Milk feeds','Eating starts before the first bite.','Every time {s} {bring|brings} a toy to {p} mouth, {s’s} practicing part of eating.',''],
- [()=>N+'plate-1.jpg','First tastes','~6–7 mo','Once a day','Milk is familiar. Food takes practice.','Now {s} {has} to work out how to move food around {p} mouth and swallow it.',''],
+ [()=>N+'plate-1.jpg','First tastes','~6–7 mo','Once a day','Milk is familiar. Food takes practice.','{P} tongue may push food out at first. With practice, {s’ll} move it back and swallow.',''],
  [()=>N+'plate-2.jpg','More meals','~7–9 mo','Build to 3','Look how much more is making it in.','{P} hands find {p} mouth more easily, and {p} mouth knows what to do next.',''],
  [()=>N+'plate-3.jpg','Family food','~9–12 mo','3 meals','Same dinner, smaller diner.','More of your dinner can be {p} dinner, too. Set {p} portion aside before adding salt.','']];
 // Dec 27 (Yarden): every header picture teaches that stop's skill. No photo that's only pretty.
-const MOUTH=n=>{const K='#883b5e',O='#e8903f',st=`fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`;
- const m=[ // food on his chin; food on his tongue; a happy swallow
-  `<path d="M49 69 Q65 63 81 69 Q80 84 65 84 Q50 84 49 69 Z" fill="${K}"/><path d="M55 76 Q65 70 75 76 L75 86 Q75 95 65 95 Q55 95 55 86 Z" fill="#ea9fb0" stroke="${K}" stroke-width="2"/><path d="M59 87 q6 -5 12 0 q3 6 -1 9 q-1 7 -5 6 q-3 -1 -3 -5 q-6 -3 -3 -10 Z" fill="${O}"/>`,
-  `<path d="M46 67 Q65 60 84 67 Q84 92 65 92 Q46 92 46 67 Z" fill="${K}"/><path d="M51 82 Q65 72 79 82 Q75 90 65 90 Q55 90 51 82 Z" fill="#ea9fb0"/><ellipse cx="65" cy="76" rx="8" ry="5.5" fill="${O}"/>`,
-  `<path d="M52 73 Q65 85 78 73" ${st}/>`][n];
- return `<svg viewBox="0 0 130 118" aria-hidden="true"><circle cx="22" cy="62" r="8" fill="#f8dccb" stroke="${K}" stroke-width="2.6"/><circle cx="108" cy="62" r="8" fill="#f8dccb" stroke="${K}" stroke-width="2.6"/><ellipse cx="65" cy="60" rx="43" ry="46" fill="#f8dccb" stroke="${K}" stroke-width="2.6"/><path d="M65 14 C63 24 73 27 74 20 C74 16 69 17 69 21" ${st}/><circle cx="34" cy="68" r="6.5" fill="#f3b9ad" opacity=".75"/><circle cx="96" cy="68" r="6.5" fill="#f3b9ad" opacity=".75"/>${n===2?`<path d="M43 51 Q48 46 53 51 M77 51 Q82 46 87 51" ${st}/>`:`<circle cx="48" cy="51" r="3.6" fill="${K}"/><circle cx="82" cy="51" r="3.6" fill="${K}"/>`}${m}</svg>`};
 const HEAD=[
  ()=>tiles([['assets/dev/m6-mouthing.jpg','Now','Toy to mouth','object-position:50% 45%'],[N+'le-grip.jpg','Soon','Food to mouth','object-position:50% 25%']],'two'),
- ()=>`<div class="mouths">${[['At first','Pushes it out'],['With practice','Moves it back'],['And then','Swallows it']].map(([b,x],n)=>`<div>${MOUTH(n)}<b>${b}</b><small>${x}</small></div>`).join('')}</div>`,
+ ()=>'', // words only: no picture taught this better (Yarden, Dec 27)
  ()=>tiles([[N+'le-grip.jpg','Better grip','Holds on longer','object-position:50% 25%'],[N+'le-aim.jpg','Better aim','More gets in','object-position:50% 25%'],[N+'le-sips.jpg','Better sips','Helps hold it','object-position:50% 25%']],'three'),
  ()=>window.FDX_DINNER+link(['Family meal ideas & safe prep','mlideas'])];
 window.FDX_road=(v,now)=>{const at=v-2;return `<section class="hero road"><h1>The road to family dinner.</h1><div class="stops" role="group" aria-label="Solids stages">${ROAD.map((r,i)=>`<button type="button" class="stop${i===at?' on':''}${now===i+2&&i!==at?' here':''}" data-l="${r[1]}" aria-pressed="${i===at}" onclick="__fdxGo(${i+2})"><img src="${r[0]()}" alt="" style="${r[6]}"><i></i><b>${r[1]}</b><small>${r[2]}</small><small>${r[3]}</small></button>`).join('')}</div><div class="nowat" style="--at:${at}"><h2>${ROAD[at][4]}</h2><p>${ROAD[at][5]}</p>${HEAD[at]()}</div></section>`};

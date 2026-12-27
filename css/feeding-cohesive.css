@@ -818,13 +818,7 @@
 #main .fdx .bodypin img{display:block;width:100%;aspect-ratio:1/.92;object-fit:cover;object-position:50% 20%}
 #main .fdx .bodypin span{position:absolute;background:#fff;color:#20191c;border-radius:999px;padding:6px 11px;font:650 14px/1.2 Figtree,sans-serif;box-shadow:0 1px 5px rgba(60,30,40,.16);white-space:nowrap}
 #main .fdx .bodypin i{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#883b5e;border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px rgba(60,30,40,.25)}
-#main .fdx .mouths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
-#main .fdx .mouths svg{display:block;width:100%;background:#fff;border-radius:14px}
-#main .fdx .mouths b,#main .fdx .mouths small{display:block}
-#main .fdx .mouths b{margin-top:7px;font-size:15px;line-height:1.3;font-weight:700}
-#main .fdx .mouths small{font-size:14px;line-height:1.35;color:#5f5054}
 #main .fdx .road .nowat .viz{background:none;padding:0;margin-top:13px;border:0;box-shadow:none}
-#main .fdx .mouths svg{height:auto;aspect-ratio:130/118;max-width:none}
 #main .fdx .road .mpane .tiles img{aspect-ratio:4/3}
 #main .fdx .road .mtabs button:not(.on){background:#fff}
 #main .fdx .road .nowat .link{margin-top:14px}
