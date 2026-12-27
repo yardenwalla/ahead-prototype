@@ -837,3 +837,8 @@
 #main .fdx.fw .dnalarm small{display:block;font:500 14px/1.3 Figtree,sans-serif;color:#5f5054}
 #main .fdx.fw .dnalarm b{display:block;font:750 22px/1.25 Figtree,sans-serif;color:#883b5e}
 #main .fdx.fw .tl3 small:empty{display:none}
+
+/* Newborn review B: photo labels sit above their photos */
+#main .fdx.fw .strip.capup figure{display:flex;flex-direction:column}
+#main .fdx.fw .strip.capup figcaption{order:-1;margin:auto 0 6px;padding-top:0}
+#main .fdx.fw .pushrelax{margin-top:14px}
