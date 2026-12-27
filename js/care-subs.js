@@ -214,8 +214,8 @@
     hero('First tooth', 'One tooth. One tiny smear.', 'It feels silly for one tooth, but cavities can start with the very first. Use fluoride toothpaste.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
     sec('Here’s how to reach it.', '', rows([['arms', 'Sit {o} on your lap.', '{P} head can rest against your chest.'], ['brush', 'Gently brush all sides.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.']])),
     gtk('Too wriggly?', 'Give {o} a second toothbrush to hold while you brush.', 'brush'),
-    sec('Brush every morning and night.', 'At bedtime, brush after the last feed, so milk doesn’t sit on {p} teeth.', trio([['sun', 'Morning', 'Any time'], ['bottle', 'Last feed', 'Milk first'], ['moon', 'Bedtime', 'Then brush']])),
-    headsup('Skip the bottle in bed.', 'Milk that sits on {p} teeth overnight causes cavities.', 'bottle'),
+    corner('Brush every morning and night.', 'At night, wait until {s’s} done with milk, so brushing comes last.', 'moon'),
+    headsup('No bottle in the crib.', 'Milk left on {p} teeth overnight can cause cavities. Finish it first, then brush.', 'bottle'),
     corner('Time for one more first.', 'Book a dentist visit once that tooth comes in, and by {p} first birthday.', 'cal'));
   const sunHelp = () => help({ ped: ['any sunburn before age 1'], em: '{S’s} hot, floppy or hard to wake. While you wait, move {o} to shade and cool {p} skin with water.' });
   const shade = () => page('shade',

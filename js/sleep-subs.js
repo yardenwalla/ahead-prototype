@@ -385,8 +385,7 @@
   };
   const bedtime = () => { const st = Math.min(Math.max(stage(), 2), 4), aw = AWAKE[st];
     if (!btI) btI = 'fight';
-    const rows = [['Too short', 0.35, 'Not sleepy yet'], ['About right', 0.62, 'Ready for bed'], ['Too long', 0.95, 'Overtired']];
-    const chart = `<div class="viz bedbars"><p class="vh">${F('Awake time before bed')}</p>${rows.map(([t, w, o], i) => `<div class="r"><span class="t">${t}</span><span class="bar"><i class="${i === 1 ? 'ok' : ''}" style="width:${Math.round(w * 100)}%"></i></span><span class="o">${o}</span></div>`).join('')}<p class="vnote">${F(`For most babies now, about ${aw}.`)}</p></div>`;
+    const chart = `<div class="bt3">${[['Not sleepy', 'Too short'], ['Ready', aw], ['Overtired', 'Too long']].map(([t, o]) => `<div><i></i><b>${t}</b><small>${F(o)}</small></div>`).join('')}</div>`;
     const pick = `<div class="napi" role="group" data-sw="bti">${BT.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === btI}" class="${k === btI ? 'active' : ''}" onclick="slsBt('${k}')">${F(t)}</button>`).join('')}</div><div data-out="btans">${btAns()}</div>`;
     const html = page('bedtime',
       hero('Bedtime trouble', cameFrom === 'd:hiccup:split' ? 'Wide awake at 2 am?' : cameFrom === 'd:hiccup:soon' ? 'Up again already?' : 'Too tired, or not tired yet?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart)
