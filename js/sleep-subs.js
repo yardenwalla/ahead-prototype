@@ -354,7 +354,7 @@
     + sec('What if {s} still won’t settle?', 'It may just be timing. Watch how {s’s} acting, not just how long {s’s} been awake.', tiles([
       [S + 'tn-happy.jpg', 'Happy and chatty?', 'Give {o} a little more time to play.', '50% 30%'],
       [S + 'tn-tired.jpg', 'Rubbing {p} eyes?', 'Try winding down now.', '50% 30%']]))
-    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'That car nap counts, too.', p: 'Even a short snooze can shift {p} next nap. As soon as it’s safe, move {o} onto {p} back on a firm, flat sleep space.' })
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'That car nap counts, too.', p: 'It can shift {p} next nap. As soon as you can, move {o} to {p} crib, on {p} back.' })
     + drift
     + (n === 3 ? `<section class="card"><h2>${F('Running out of day?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('An early bedtime is sometimes better than chasing that third nap.')}</p></section>`
       : `<section class="card"><h2>${F('And if the whole day goes sideways?')}</h2><p>${F('Protect the evening. You don’t need to make up every missed minute.')}</p></section>`)
