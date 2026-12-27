@@ -708,7 +708,7 @@ return {combine,freeze};
     // On Solids the stage's own top card becomes the first white card under the road.
     const first = `<section class="card first"><h2>${s.title}</h2><p>${s.lead}</p>${s.viz}${s.cap ? `<p class="cap">${s.cap}</p>` : ''}${s.comboF ? window.FDX_card({h:'',comboA:s.comboF}).replace(/^<section class="card"><h2><\/h2>|<\/section>$/g,'') : ''}${s.link ? window.FDX_link([s.link, s.linkGo]) : ''}${s.links2 ? s.links2.map(window.FDX_link).join('') : ''}</section>`;
     const n = s.next, next = !n ? '' : `<a class="next" role="button" tabindex="0" onclick="__fdxGo(${v + 1})"><small>Next · ${n[0]}</small><strong>${n[1]}</strong><p>${n[2]}</p><b>›</b></a>`;
-    let html = `<div class="fdx" data-fdx="${v}">${tabs}${sol ? window.FDX_road(v, L ? cur : -1) + '@NOTE' + '<div class="stagebody">' + first : hero + '@NOTE'}${s.cards.map(window.FDX_card).join('')}${next}${sol ? '</div>' : ''}<p class="foot">${sol ? 'Stages overlap. Follow {p} skills and cues.' : 'Ages are typical. Every baby moves at their own pace.'}</p></div>`;
+    let html = `<div class="fdx" data-fdx="${v}">${tabs}${sol ? window.FDX_road(v, L ? cur : -1) + '<div class="stagebody">' + first : hero + '@NOTE'}${s.cards.map(window.FDX_card).join('')}${next}${sol ? '</div>@NOTE' : ''}<p class="foot">${sol ? 'Stages overlap. Follow {p} skills and cues.' : 'Ages are typical. Every baby moves at their own pace.'}</p></div>`;
     // The newborn day / evening / night card opens on the time it is now.
     if (v === 0) { const t = todNow(); html = html.replace(/data-tod="[a-z]+"/, `data-tod="${t}"`).replace(/(<a data-t="[a-z]+") class="on"/g, '$1').replace(`<a data-t="${t}"`, `<a data-t="${t}" class="on"`); }
     html = html.replace(/ data-go="([a-z0-9]+)"/g, (m, k) => GOA(k));
@@ -779,7 +779,7 @@ return {combine,freeze};
       let start = h.indexOf('<div class="fv3 '); if (start < 0) start = h.indexOf('<header class="hub-hero');
       const end = h.lastIndexOf('</div>'); if (start < 0 || end <= start) return h;
       const note = (h.slice(start).match(/<div class="hub-browse fd-assumed">[\s\S]*?<\/div>/) || [''])[0];
-      return h.slice(0, start) + window.fdxPage(v, cur).replace('@NOTE', v >= 2 ? '' : note) + h.slice(end);
+      return h.slice(0, start) + window.fdxPage(v, cur).replace('@NOTE', note) + h.slice(end);
     };
     wrapped.__fdx = true; window.changesRoute = wrapped;
   };

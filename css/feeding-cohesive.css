@@ -816,3 +816,5 @@
 #main .fdx .bodypin img{display:block;width:100%;aspect-ratio:1/.92;object-fit:cover;object-position:50% 20%}
 #main .fdx .bodypin span{position:absolute;background:#fff;color:#20191c;border-radius:999px;padding:6px 11px;font:650 14px/1.2 Figtree,sans-serif;box-shadow:0 1px 5px rgba(60,30,40,.16);white-space:nowrap}
 #main .fdx .bodypin i{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#883b5e;border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px rgba(60,30,40,.25)}
+/* "Not started solids yet?" sits quietly above the footer on Solids (Dec 27). */
+#main .fdx .stagebody~.fd-assumed{display:flex;justify-content:center;margin:4px 0 0}
