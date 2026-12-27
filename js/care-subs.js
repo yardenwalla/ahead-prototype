@@ -206,17 +206,17 @@
     media('Try a gum massage before feeds.', 'care/show-gums', 'A parent rubbing a baby’s gums with a cloth-wrapped finger', 'It takes the edge off.', 'Sore gums can make {o} fussy at feeds. Use a clean finger or wet gauze.'),
     sec('Having a particularly rough night?', 'Not every hard night is teething.', pair(['Ask about pain relief', '{P} pediatrician can tell you what’s safe at {p} age.'], ['Skip gels and necklaces', 'Numbing gels can harm babies, and necklaces can choke them.'])),
     corner('Drool can irritate {p} chin.', 'Pat it dry, and swap out damp bibs through the day.', 'drop', [['How to prevent drool rash', D('rash:drool')]]),
-    gtk('Teething won’t cause fever.', `If {p} temperature is ${feverTemp(mo())} or higher, something else is going on.`, 'thermo', [['How to check for a fever', H('sick-fever')]]),
+    gtk('Teething won’t cause fever.', 'If {p} temperature is 100.4°F or higher, something else is going on.', 'thermo', [['How to check for a fever', H('sick-fever')]]),
     media('And then you’ll spot that first tooth!', 'timeline/tooth', 'A smiling baby with two tiny bottom teeth', 'Take a photo.', 'Then find {o} a toothbrush. Even one tooth can get a cavity.', [['How to brush {p} first tooth', D('p:brush')]]),
     sec('Still no tooth?', 'Many come between 6 and 12 months, and some later. Ask at a checkup if there’s none by 18 months.'),
     help({ ped: ['diarrhea', 'very fussy or not feeding'], fever: 1 }));
   const brush = () => page('brush',
-    top('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', 'brush'),
-    sec('You only need a tiny smear.', 'Use fluoride toothpaste, about the size of a grain of rice.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
-    sec('Then brush twice a day.', '', rows([['brush', 'Gently brush all sides of {p} tooth.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.'], ['moon', 'Make it the last thing at night.', 'Brush after the bedtime feed, so milk doesn’t sit on {p} teeth.']])),
-    sec('But {s} won’t let me brush!', 'Try sitting {o} on your lap with {p} head against your chest. Give {o} a second toothbrush to hold while you brush.'),
+    hero('First tooth', 'One tooth. One tiny smear.', 'It feels silly for one tooth, but cavities can start with the very first. Use fluoride toothpaste.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
+    sec('Here’s how to reach it.', '', rows([['arms', 'Sit {o} on your lap.', '{P} head can rest against your chest.'], ['brush', 'Gently brush all sides.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.']])),
+    gtk('Too wriggly?', 'Give {o} a second toothbrush to hold while you brush.', 'brush'),
+    sec('Brush every morning and night.', 'At bedtime, brush after the last feed, so milk doesn’t sit on {p} teeth.', trio([['sun', 'Morning', 'Any time'], ['bottle', 'Last feed', 'Milk first'], ['moon', 'Bedtime', 'Then brush']])),
     headsup('Skip the bottle in bed.', 'Milk that sits on {p} teeth overnight causes cavities.', 'bottle'),
-    corner('Then, book a dentist visit.', 'Go after the first tooth comes in, and by {p} first birthday.', 'cal'));
+    corner('Time for one more first.', 'Book a dentist visit once that tooth comes in, and by {p} first birthday.', 'cal'));
   const sunHelp = () => help({ ped: ['any sunburn before age 1'], em: '{S’s} hot, floppy or hard to wake. While you wait, move {o} to shade and cool {p} skin with water.' });
   const shade = () => page('shade',
     top('Sun', 'Stick to the shade.', '{P} skin burns fast, so keep {o} out of direct sun until 6 months.', 'sun'),
@@ -273,7 +273,7 @@
     corner('{S’s} still finding {p} rhythm.', 'Short pauses are most common in active sleep. They fade by about 6 months.', 'moon'),
     sec('How long is too long?', 'Count the pause, and look at {p} lips.', pair(['A normal pause', 'Under 10 seconds. {P} lips and skin keep their usual color.'], ['Get help', 'Over 10 seconds, or {p} lips look blue or gray.'])),
     gtk('You don’t have to stay up.', 'Normal pauses don’t need you. Lay {o} on {p} back in an empty crib, and get some rest.', 'crib'),
-    help({ ped: ['pauses that still happen after 6 months', 'snoring with long pauses'], now: ['a pause longer than 10 seconds'], em: '{S} won’t wake, {s’s} blue, or {s’s} only gasping. If {s’s} not breathing normally, start CPR.', links: [['Infant CPR, step by step', H('cpr')]] }));
+    help({ ped: ['pauses that still happen after 6 months', 'snoring with long pauses'], now: ['a pause longer than 10 seconds'], em: '{S} won’t wake, {s’s} blue or gray, or {s’s} only gasping. If {s’s} not breathing normally, start CPR.', links: [['Infant CPR, step by step', H('cpr')]] }));
   const quirks = () => page('quirks',
     top('Hiccups and sneezes', 'Bless {o}. Again.', 'Hiccups, sneezes and sudden jolts are normal in the first months.', 'sniff'),
     sec('Everything’s new to {p} body.', '', rows([['sniff', 'Sneezes clear {p} nose.', 'It’s not always a cold.'], ['bottle', 'Hiccups often come after feeds.', 'They pass on their own.'], ['arms', 'Jolts are a startle.', '{P} arms fling out, often after a loud noise.']])),

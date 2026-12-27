@@ -225,3 +225,6 @@ html body #main nav.tabs:has(>:nth-child(6))>:is(a,button).active{padding:0 9px!
 #main#main .sls .napi button svg{width:56px;height:28px}
 #main#main .sls .napseg button::after{content:"";position:absolute;inset:-4px 0}
 #main#main .sls h2+.napq{margin-top:10px}
+
+/* Bedtime trouble: four choices, two by two (Dec 27) */
+.napi[data-sw="bti"]{grid-template-columns:1fr 1fr}

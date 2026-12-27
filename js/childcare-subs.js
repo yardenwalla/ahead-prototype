@@ -71,6 +71,7 @@
   }
   // One question at a time (Dec 23, Yarden: four columns were cramped on a phone). Tap a question, read four full-width answers.
   const CMP = [
+    ['{P} day', ['Little friends, several teachers, a group routine.', 'A smaller group, mixed ages, a familiar caregiver.', '{P} own space, {p} own rhythm, one familiar grown-up.', 'Familiar faces and little routines of their own.']],
     ['Hours', ['Set hours. Ask what happens if you’re late.', 'Set hours, but often more flexible.', 'Your schedule, once you’ve agreed on it.', 'Whatever you work out together.']],
     ['Attention', ['Shared. Ask how many babies per teacher.', 'Shared. Ask how many kids, and what ages.', 'Just {o}, unless it’s a share.', 'Just {o}, unless they’re watching others.']],
     ['Cost', ['Tuition.', 'Tuition, often similar to a center’s.', 'Their pay, plus employer taxes.', 'Whatever you agree on.']],
@@ -78,10 +79,9 @@
     ['Days off', ['Usually covered by someone else.', 'They may close, so have a backup.', 'You’ll need a backup.', 'You’ll need a backup.']]];
   window.ccsCmp = (b, i) => { const c = b.closest('.card'); c.querySelectorAll('[data-q]').forEach(x => { x.hidden = +x.dataset.q !== i; }); c.querySelectorAll('.ccs-cq button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', j === i); }); };
   const cmpCard = h => card(h, 'Tap what matters most to you.', `<div class="ccs-cq" role="group" aria-label="What to compare">${CMP.map(([t], i) => `<button class="${i ? '' : 'on'}" aria-pressed="${!i}" onclick="ccsCmp(this,${i})">${t}</button>`).join('')}</div>`
-    + CMP.map(([, a], i) => `<div data-q="${i}"${i ? ' hidden' : ''}>${rows([['blocks', 'Daycare center', a[0]], ['house', 'Home daycare', a[1]], ['face', 'Nanny', a[2]], ['heart', 'Family care', a[3]]])}</div>`).join(''));
+    + CMP.map(([, a], i) => `<div data-q="${i}"${i ? ' hidden' : ''}>${rows([['blocks', 'Daycare center', a[0], d('center')], ['house', 'Home daycare', a[1], d('home')], ['face', 'Nanny', a[2], d('nanny')], ['heart', 'Family care', a[3], d('family')]])}</div>`).join(''));
   const compare = () => hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
     + cmpCard('Here’s how they compare.')
-    + card('And what about {p} day?', '', rows([['blocks', 'Daycare center', 'Little friends, several teachers, a group routine.', d('center')], ['house', 'Home daycare', 'A smaller group, mixed ages, a familiar caregiver.', d('home')], ['face', 'Nanny', '{P} own space, {p} own rhythm, one familiar grown-up.', d('nanny')], ['heart', 'Family care', 'Familiar faces and little routines of their own.', d('family')]]))
     + gtk('coin', 'The weekly rate isn’t the whole story.', 'Factor in commuting, closures, deposits and backup care.')
     + plain('Still between two?', 'Visit both and see how the everyday details feel.', 'chats', link('When to start looking', d('plan')))
     + next('Next · before you decide', 'What will it really cost?', 'Look beyond the weekly rate.', d('pay'));
@@ -257,7 +257,7 @@
   }
   window.ccsBackupSaved = () => { if (typeof hubToast === 'function') hubToast('Backup contacts saved', 'They’re on the care card, too.'); };
   const start = () => { const m = age();
-    return hero('SETTLING IN', 'How can you tell {s’s} settled?', 'Look at how {p} days are going, not just drop-off.', 'sun')
+    return heroPhoto('SETTLING IN', 'Drop-off isn’t the whole day.', 'A tearful goodbye can still turn into a happy morning. Ask what happens after you leave.', 'cohesive/tour-cry', '50% 25%', 'A caregiver holding and comforting an upset baby')
       + plain('Before you head home, ask about {p} day.', 'How much did {s} drink? When did {p} last nap and feed end? It makes the evening a lot easier to plan.', 'eye')
       + card('Little by little, look for these.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'It was just one rough day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
