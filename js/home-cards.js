@@ -308,7 +308,7 @@
   C.forEach(c => { delete c.ask; delete c.done; });
   // A card about a big change that's still ahead opens that change's Timeline page (one page, two ways in).
   const TIMELINE = { 'rolling-soon': 'roll', 'crawl-soon': 'crawl', 'stand-soon': 'pull', 'four-month': 'regress', 'crying-peak': 'crying', separation: 'sep', 'car-seat': 'carseat', milk12: 'milk' };
-  C.forEach(c => { const t = TIMELINE[c.id]; if (!t) return; const base = c.go; c.go = s => (typeof timelineChangeLive === 'function' && timelineChangeLive(t)) ? `openPage('chg:Timeline:c:${t}')` : (typeof base === 'function' ? base(s) : base); });
+  C.forEach(c => { const t = TIMELINE[c.id]; if (!t) return; const base = c.go; c.go = s => (typeof timelineChangeLive === 'function' && timelineChangeLive(t)) ? window.__ya.open(t) : (typeof base === 'function' ? base(s) : base); });
 
   /* ---------- age basis and Safety's checklist ---------- */
   // Development and sleep cards follow a preemie's adjusted age; the first-days basics and leave planning follow the birthday.

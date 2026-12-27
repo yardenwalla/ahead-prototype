@@ -136,6 +136,10 @@
     sec('Keep {o} wrapped up.', 'Think burrito. Only the part you’re washing gets to come out.', tag(S('sp-3b'), 'A dad washing one arm while the baby stays wrapped in a towel')),
     sec('One little bit at a time.', 'Wash an arm, pat it dry, tuck it back in. Then move on, in this order.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['hair', 'Hair'], ['diaper', 'Diaper area']]) + after('Faces only need plain water. Use a clean corner of the cloth for each eye.')),
     sec('And what if…', '', qa([['heart', '{S} {cry|cries}?', 'You’re not doing it wrong. Lots of newborns hate being undressed. Talk to {o}, and keep the rest of {o} covered.'], ['drop', 'The cord gets wet?', 'It’s fine. Just pat it dry. You don’t need alcohol or wipes.']]) + link(['When {s} can have a tub bath', D('p:tub')])));
+  /* Dec 26 (Yarden): what if the baby pees or poops in the bath. Pee is harmless in that much water; poop means out, rinse, drain, wash.
+     Sources: a pediatric nurse practitioner in Fatherly, Today's Parent and a pediatrician in Romper; pediatric review still open. */
+  const oops = things => sec('Wait, did {s} just pee in there?', '', qa([['drop', 'If it’s pee, carry on.', 'It won’t hurt {o}. Just rinse {o} with clean water at the end.'],
+    ['diaper', 'Any poop, and bath’s over.', `Rinse {o} off and get {o} dressed. Then scrub the tub${things} with soap.`]]));
   const tub = () => page('tub',
     hero('Tub bath', 'Time for {p} first tub bath?', anat() === 'girl' ? 'Yes, once the cord stump has fallen off and the skin has healed.' : 'Yes, once the cord stump is gone and any circumcision has healed.', video('VsUla1M7eHQ', S('tb-2'), 'Giving a tub bath', 'Nemours KidsHealth')),
     sec('Get everything within reach.', 'Lay the towel open now. Once {s’s} wet, you’ll only have one hand.', need([['tub', 'A baby tub'], ['towel', 'A towel'], ['cloth', 'Two cloths'], ['soap', 'Mild soap']])),
@@ -143,6 +147,7 @@
     headsup('Keep a hand on {o} the whole time.', 'Forgot something? Lift {o} out and take {o} with you.', 'hand'),
     sec('Ease {o} in, feet first.', 'Then lay a warm, wet cloth on {p} tummy. It’s like a little blanket.', tag(S('tb-hold'), 'A baby’s head resting on a parent’s arm in the tub, with a wet cloth over {p} tummy', [['Your arm under {p} neck', 34, 42, 't'], ['Warm, wet cloth', 34, 84, 'b']])),
     sec('Face first, hair last.', 'A wet head gets cold fast. Rinse {o} with your cupped hand.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['hair', 'Hair'], ['towel', 'Towel']]) + after('Wrap {o} up right away, then pat {o} dry in all those little folds.')),
+    oops(''),
     sec('{Do|Does} {s} need one every day?', 'No. Two or three a week is plenty, and more can dry {p} skin.', week([0, 3, 6])),
     gtk('Not a fan of the bath yet?', 'It happens. Go back to sponge baths for a week or two, then try again.', 'sad'));
   const bedbath = () => page('bedbath',
@@ -155,7 +160,8 @@
     sec('Set it up before {s} {get|gets} in.', 'Test the water on your wrist, and leave {p} towel within reach.', tag('care/show-bigtub', 'A hand on a non-slip mat under a few inches of water', [['A few inches of water', 40, 58, 't'], ['Non-slip mat', 60, 78, 'b']])),
     headsup('Stay within arm’s reach.', 'Babies can slip under without a sound. Forgot the towel? Take {o} with you.', 'hand'),
     sec('A few ways to avoid a slip.', '', rows([['seat', 'Skip the bath seat.', 'It looks easier, but it can tip over, and babies can slip out.'], ['thermo', 'Face {o} away from the faucet.', 'It’s shiny, so {s’ll} want it. This way, {s} can’t turn on the hot water.'], ['foot', 'If {s} {stand|stands} up, sit {o} back down.', 'Every single time. Wet tubs are slippery, even with a mat.']])),
-    corner('From the tub to a towel.', 'Wrap {o} up fast, since wet babies get cold. Then dry {p} little folds.', 'towel'));
+    corner('From the tub to a towel.', 'Wrap {o} up fast, since wet babies get cold. Then dry {p} little folds.', 'towel'),
+    oops(' and toys'));
   const skin = v => page('skin',
     top('Skin care', 'Less is more for {p} skin.', 'All those cute little bottles? {S} {don’t|doesn’t} need most of them.', 'cream'),
     sec('So this is {p} whole routine.', 'Too many baths or products can dry {p} skin out.', trio([['tub', 'Short baths', 'In plain, warm water'], ['towel', 'Gentle drying', 'Pat, don’t rub'], ['cream', 'Thick cream', 'With no fragrance']])),
@@ -202,6 +208,7 @@
     corner('Drool can irritate {p} chin.', 'Pat it dry, and swap out damp bibs through the day.', 'drop', [['How to prevent drool rash', D('rash:drool')]]),
     gtk('Teething won’t cause fever.', `If {p} temperature is ${feverTemp(mo())} or higher, something else is going on.`, 'thermo', [['How to check for a fever', H('sick-fever')]]),
     media('And then you’ll spot that first tooth!', 'timeline/tooth', 'A smiling baby with two tiny bottom teeth', 'Take a photo.', 'Then find {o} a toothbrush. Even one tooth can get a cavity.', [['How to brush {p} first tooth', D('p:brush')]]),
+    sec('Still no tooth?', 'Many come between 6 and 12 months, and some later. Ask at a checkup if there’s none by 18 months.'),
     help({ ped: ['diarrhea', 'very fussy or not feeding'], fever: 1 }));
   const brush = () => page('brush',
     top('Teeth', 'One tooth? Time to brush.', 'It feels silly for one tooth, but cavities can start with the very first.', 'brush'),
