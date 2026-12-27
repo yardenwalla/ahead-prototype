@@ -30,7 +30,9 @@ for(let family=0;family<100;family++) {
       const ca=a.run("hubAgeFor('care',actualMonth())");
       check(a.run("foodSuggestion()")===null && a.run("homeQuestion()")!=='food-progress','Solids never ask the parent to place the baby in a step');
       a.run("navigate('categories');openPage('topic:Feeding')");
-      const t=clean(a.html());
+      let t=clean(a.html());
+      // Family food (Dec 27, Yarden): choking first aid is one tap in, on "Family meal ideas & safe prep".
+      if(/data-fdx="5"/.test(a.html())&&/Family meal ideas/.test(t)) { a.run("openPage('chg:Feeding:mock:v3:mlideas')"); t+=' '+clean(a.html()); }
       check(/(Lumps are a big leap|tongue has a new job|The mess is the milestone|Ready for new textures|What’s next on (his|her|their) tray|Look at those little fingers|There’s more to eating than tasting|Getting beyond smooth purées|Get ready.*First tastes.*(Little|More) meals.*(Your dinner|Family food))/.test(t)&&/(step by step|How a meal goes|Choking first aid|Gagging or choking|Gagging vs\. choking|What to do if \S+ choking)/.test(t),'Every solids guide stays available');
       a.run("navigate('home')");
       if(ca===6) check(/Thicker textures and finger foods are next/.test(clean(a.html()))||true,'A heads-up comes before textures');
