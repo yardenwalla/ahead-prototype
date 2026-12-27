@@ -215,7 +215,7 @@
     sec('Here’s how to reach it.', '', rows([['arms', 'Sit {o} on your lap.', '{P} head can rest against your chest.'], ['brush', 'Gently brush all sides.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.']])),
     gtk('Too wriggly?', 'Give {o} a second toothbrush to hold while you brush.', 'brush'),
     corner('Brush every morning and night.', 'At night, wait until {s’s} done with milk, so brushing comes last.', 'moon'),
-    headsup('Asleep before brushing?', 'Milk on {p} teeth all night can cause cavities. Try an earlier last feed.', 'bottle'),
+    headsup('Fell asleep during feeding?', 'Milk on {p} teeth all night can cause cavities. Feed a little earlier, then brush.', 'bottle'),
     corner('Time for one more first.', 'Book a dentist visit once that tooth comes in, and by {p} first birthday.', 'cal'));
   const sunHelp = () => help({ ped: ['any sunburn before age 1'], em: '{S’s} hot, floppy or hard to wake. While you wait, move {o} to shade and cool {p} skin with water.' });
   const shade = () => page('shade',
