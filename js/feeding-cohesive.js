@@ -202,10 +202,10 @@ const sec=(inner,cls='')=>`<section class="card fwc ${cls}">${inner}</section>`;
 const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A FEED, START TO FINISH</div><h1>{S’s} hungry. Now what?</h1><p>From those first little cues to a milk-drunk baby, let’s go through a feed together.</p></div>
 <div class="heroimg"><img src="assets/feeding_new/fw-hero.jpg" alt=""></div>${window.FDX_SPARK}</section>`;
 
-const cues=sec(`<h2>${num(1)}Catch {o} before the cry.</h2><p class="lead">It’s easier to latch when {s’s} calm. Already upset? Cuddle {o} first, then try.</p>
+const cues=sec(`<h2>${num(1)}Catch {o} before {s} {cry|cries}.</h2><p class="lead">It’s easier to latch when {s’s} calm. Already upset? Cuddle {o} first, then try.</p>
 ${strip([[G+'hungry-root.jpg','Looking for milk'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']],'three')}`);
 
-const step2=sec(`<h2>${num(2)}Bring {o} to you.</h2><p class="lead">Leaning down to {o} is hard on your back, and can make it harder to latch.</p>
+const step2=sec(`<h2>${num(2)}Bring {o} to you.</h2><p class="lead">Bring {o} up to you. It’s easier on your back and helps {o} latch.</p>
 <div class="wide"><img src="${G}hold-cradle2.jpg" alt="" style="object-position:50% 40%"><span class="pin" style="right:3%;top:19%">Shoulders supported</span><span class="pin" style="right:4%;top:40%">Head and body in line</span><span class="pin" style="right:4%;bottom:8%">Tummy to you</span></div>
 ${lnk('Other nursing positions','nholds')}`);
 
@@ -222,12 +222,12 @@ const step4=sec(`<h2>${num(4)}There it is. {S’s} drinking.</h2><p class="lead"
 ${lnk('How long should a feed take?','flnurse')}`);
 
 const notice=sec(`<h2>Wait, why did {s} stop?</h2>
-${window.FDX_SUBS._h.rows([['drop','Slowing down?','Gently compress your breast to help milk flow.'],['pause','Pulling off or coughing?','Pause and let {o} settle. Milk may be flowing fast.'],['moon','Dozing off?','A few ways to wake {o} up a little.','wake']])}`);
+${window.FDX_SUBS._h.rows([['drop','Slowing down?','Gently compress your breast to help milk flow.'],['pause','Pulling off or coughing?','Pause and let {o} settle. Milk may be flowing fast.'],['cloth','Other side leaking?','That’s normal. Tuck a burp cloth in.'],['moon','Dozing off?','A few ways to wake {o} up a little.','wake']])}`);
 
 const burp=sec(`<h2>Time for a little burp?</h2><p class="lead">Support {p} head and neck, and pat gently. No burp? That’s okay.</p>
 ${strip([[G+'nb-burp.jpg','On your shoulder'],[G+'burp-sitting.jpg','Sitting up'],[G+'burp-tummy.jpg','Across your lap']],'three')}
 
-${window.FDX_SUBS._h.rows([['heart','Ready for seconds?','Offer the other breast. {S} {don’t|doesn’t} have to take both.'],['cloth','Other side leaking?','That’s normal. Tuck a burp cloth in.']])}`,'yellow');
+${window.FDX_SUBS._h.rows([['heart','Ready for seconds?','Offer the other breast. {S} {don’t|doesn’t} have to take both.']])}`,'yellow');
 
 const step5=sec(`<h2>${num(5)}Hello, milk-drunk baby.</h2><p class="lead">When {s’s} full, {s} may let go or turn away.</p>
 <div class="wide"><img src="${G}full-relax2.jpg?v=2" alt="" style="object-position:50% 35%"><span class="pin" style="left:5%;bottom:32%">Relaxed body</span><span class="pin" style="right:5%;bottom:10%">Open hands</span></div>`);
@@ -252,7 +252,7 @@ const two=l=>`<div class="cmp2">${l.map(([src,b,sub,pos])=>`<figure><img src="${
 const f=(typeof profile!=='undefined'&&profile&&profile.feed)||'';
 const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A BOTTLE, START TO FINISH</div><h1>{S’s} hungry. Now what?</h1><p>Let’s go through a feed together.</p></div>
 <div class="heroimg"><img src="assets/feeding_new/bottle-dad.jpg" alt="" style="object-position:50% 35%"></div>${window.FDX_SPARK}</section>`;
-const s1=sec(`<h2>${num(1)}Catch {o} before the cry.</h2><p class="lead">{S’ll} give you little clues first. Already crying? Hold {o} close until {s’s} settled.</p>${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']])}`);
+const s1=sec(`<h2>${num(1)}Catch {o} before {s} {cry|cries}.</h2><p class="lead">{S’ll} give you little clues first. Already crying? Hold {o} close until {s’s} settled.</p>${strip([[G+'hungry-root.jpg','Turning to look'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']])}`);
 const s2=sec(`<h2>${num(2)}Get yourselves comfy.</h2><p class="lead">Hold {o} close, and hold the bottle the whole time. Never prop it up.</p>
 <div class="wide"><img src="${G}bottle-paced.jpg" alt="" style="object-position:50% 45%"><span class="pin" style="left:62%;top:30%">Face in view</span><span class="pin" style="left:62%;bottom:6%">Head supported</span><span class="pin" style="left:23%;bottom:6%">Slightly upright</span></div>`);
 const s3=sec(`<h2>${num(3)}Let {o} take the lead.</h2><p class="lead">{P} own pace helps {o} notice when {s’s} full.</p>${strip([[G+'real-offer.jpg','Offer','Brush {p} top lip'],[G+'real-wait.jpg','Wait','Until {s} {open|opens}'],[G+'bottle-tilt2.jpg?v=2','Tilt','Nearly level']])}`);
@@ -326,9 +326,9 @@ const dayn=()=>page(
  +sec(`<h2>But {s} might not wait that long.</h2><p class="lead">The clock gives you an idea. {P} hunger cues tell you when.</p>${rows([['redo','Hungry again already?','Some feeds come in little clusters.','cluster'],['moon','Fell asleep, then wants more?','{S} might not have finished.'],['up','Hungrier than usual?','Growth spurts can mean extra feeds.']])}`)
  +sec(`<h2>So how do we ever leave the house?</h2><div class="side"><img src="assets/outings/town.jpg" alt="" style="object-position:45% 50%"><p>Head out right after a feed. If {s’s} hungry sooner, feed {o} while you’re out.</p></div>`)
  +sec(`<h2>Make yourself a little feeding spot.</h2><p class="lead">Keep what you always reach for close by, because you might be here a while.</p>${tiles3([['cup','Water & snacks',''],['sofa','A comfy seat',''],['phones','Something to listen to','']])}`)
- +`<div class="callout">${I.heart}<div><b>You don’t have to do it all.</b><span>You’re in charge of the milk. Someone else can take the diapers, burps and dinner.</span></div></div>`
  +sec(`<h2>Does it still hurt?</h2><p class="lead">A little tender is common at first, but feeds shouldn’t make you wince.</p>${lnk('Make nursing more comfortable','hurts')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'It gets quicker.',p:'As {s} {get|gets} better at nursing, feeds often get shorter.'}));
+ +sec(`<h2>You don’t have to do it all.</h2><p class="lead">You’re in charge of the milk. Someone else can take the diapers, burps and dinner.</p>`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'It won’t always take this long.',p:'As {s} {get|gets} better at nursing, feeds often get shorter.'}));
 
 // 2 · Cluster feeding
 const cluster=()=>page(
@@ -337,7 +337,7 @@ const cluster=()=>page(
  +sec(`<h2>But am I making enough?</h2><p class="lead">Frequent feeds alone don’t mean low supply. Look at the bigger picture.</p>${tiles3([['drop','Swallowing milk',''],['diaper','Wet diapers',''],['up','Steady growth','']])}${lnk('How to tell {s’s} getting enough','enough')}`)
  +sec(`<h2>{S’s} putting in an order for more.</h2><p class="lead">All that extra nursing tells your body to keep making it.</p>${timeline(['More nursing',''],'Tells your body',['More milk','']).replace('tl3','tl3 order')}`)
  +sec(`<h2>So, I just keep feeding {o}?</h2><p class="lead">Yes. Offer milk when {s’s} hungry, and let {o} stop when {s’s} full.</p>${rows([['heart','Give yourself little breaks.','Hand {o} over for a cuddle.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Is every evening like this?',p:'Usually not. These stretches come and go, often around growth spurts.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'moon',h:'Will every evening be like this?',p:'Usually not. These stretches come and go, often around growth spurts.'})
  +sec(`<h2>When to get help</h2>${urgent('Feeding almost nonstop with few swallows, fewer wet diapers or poor weight gain?','Call {p} pediatrician or get feeding support.')}`));
 
 // 3 · Waking to feed (nights stay at 4 hours, to match the Newborn page)
@@ -345,8 +345,8 @@ const wake=()=>page(
  hero('WAKING TO FEED','Never wake a sleeping baby? Well, sometimes.','Newborns can sleep right through hunger. Until {s’s} gaining well, {s} may need a nudge.',
   `<p class="vh">So, when do I set my alarm?</p><p class="rule">Count from the start of {p} last feed. Hungry sooner? Feed {o}.</p><div class="dnalarm"><div>${I.sun}<small>By day</small><b>2–3 hrs</b></div><div>${I.moon}<small>At night</small><b>Up to 4 hrs</b></div></div>`)
  +sec(`<h2>And when can I turn it off?</h2>${rows([['up','Back to birth weight and gaining?','Ask {p} doctor before you stop.'],['heart','Born early or gaining slowly?','Or jaundiced? Follow {p} doctor’s plan.']])}`)
- +sec(`<h2>Too cozy to wake up?</h2><p class="lead">Try making {o} a little less comfortable. Still not eating? Try again in half an hour.</p>${strip([[N+'wk-diaper.png','Change {p} diaper'],[N+'wk-undress.png','Unwrap {o}'],[N+'wk-feet.png','Stroke {p} foot']],'three')}`)
- +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>Wake {o}, but not all the way.</h2><p class="lead">Keep it dark and quiet. Then lay {o} on {p} back in {p} own firm, flat sleep space.</p>`,'yellow')
+ +sec(`<h2>Too cozy to wake up?</h2><p class="lead">Try making {o} a little less comfortable so {s’s} awake enough to feed.</p>${strip([[N+'wk-diaper.png','Change {p} diaper'],[N+'wk-undress.png','Unwrap {o}'],[N+'wk-feet.png','Stroke {p} foot']],'three')}`)
+ +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>Keep nights boring.</h2><p class="lead">Keep lights low and voices quiet. After {p} feed, lay {o} on {p} back in {p} own firm, flat sleep space.</p>`,'yellow')
  +sec(`<h2>When to get help</h2>${urgent('Unusually hard to wake or too sleepy to feed? Get urgent medical care.','Can’t wake {o}? Call 911.')}`));
 
 // 4 · Getting enough (diaper numbers by day of life, from feed-v3's sourced table)
