@@ -139,7 +139,7 @@
   /* Dec 26 (Yarden): what if the baby pees or poops in the bath. Pee is harmless in that much water; poop means out, rinse, drain, wash.
      Sources: a pediatric nurse practitioner in Fatherly, Today's Parent and a pediatrician in Romper; pediatric review still open. */
   const oops = things => sec('Wait, did {s} just pee in there?', '', qa([['drop', 'If it’s pee, carry on.', 'It won’t hurt {o}. Just rinse {o} with clean water at the end.'],
-    ['diaper', 'Any poop, and bath’s over.', `Rinse {o} off and get {o} dressed. Then drain and scrub the tub${things}.`]]));
+    ['diaper', 'Any poop, and bath’s over.', `Rinse {o} off and get {o} dressed. Then scrub the tub${things} with soap.`]]));
   const tub = () => page('tub',
     hero('Tub bath', 'Time for {p} first tub bath?', anat() === 'girl' ? 'Yes, once the cord stump has fallen off and the skin has healed.' : 'Yes, once the cord stump is gone and any circumcision has healed.', video('VsUla1M7eHQ', S('tb-2'), 'Giving a tub bath', 'Nemours KidsHealth')),
     sec('Get everything within reach.', 'Lay the towel open now. Once {s’s} wet, you’ll only have one hand.', need([['tub', 'A baby tub'], ['towel', 'A towel'], ['cloth', 'Two cloths'], ['soap', 'Mild soap']])),
@@ -147,7 +147,7 @@
     headsup('Keep a hand on {o} the whole time.', 'Forgot something? Lift {o} out and take {o} with you.', 'hand'),
     sec('Ease {o} in, feet first.', 'Then lay a warm, wet cloth on {p} tummy. It’s like a little blanket.', tag(S('tb-hold'), 'A baby’s head resting on a parent’s arm in the tub, with a wet cloth over {p} tummy', [['Your arm under {p} neck', 34, 42, 't'], ['Warm, wet cloth', 34, 84, 'b']])),
     sec('Face first, hair last.', 'A wet head gets cold fast. Rinse {o} with your cupped hand.', order([['face', 'Eyes, face'], ['arms', 'Body'], ['hair', 'Hair'], ['towel', 'Towel']]) + after('Wrap {o} up right away, then pat {o} dry in all those little folds.')),
-    oops(' with soap'),
+    oops(''),
     sec('{Do|Does} {s} need one every day?', 'No. Two or three a week is plenty, and more can dry {p} skin.', week([0, 3, 6])),
     gtk('Not a fan of the bath yet?', 'It happens. Go back to sponge baths for a week or two, then try again.', 'sad'));
   const bedbath = () => page('bedbath',
