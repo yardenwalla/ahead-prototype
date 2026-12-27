@@ -48,6 +48,7 @@
     note.className = 'stage-note'; note.setAttribute('data-k', key); note.setAttribute('role', 'status');
     var eb = hero.querySelector('.eyebrow'); var ink = navs[navs.length - 1].style.getPropertyValue('--tab-ink') || (eb ? getComputedStyle(eb).color : '');
     if (ink) note.style.setProperty('--sn-ink', ink);
+    if (document.querySelector('#main .fdx .hero.road')) return; // Dec 27 (Yarden): not on Solids. The road already shows which stop you're on.
     var txt = document.createElement('span'); txt.textContent = ahead ? 'Looking ahead' : 'Looking back';
     // Dec 21: the parent can still set this stage: a quiet link on its own line under "Looking ahead", so the row reads like the mock.
     if (make) { var fitb = document.createElement('button'); fitb.type = 'button'; fitb.className = 'sn-fit'; fitb.textContent = make.textContent.trim();
