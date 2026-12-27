@@ -70,6 +70,8 @@
   const topicOf = p => (/^(?:topic|chg):([^:]+)/.exec(p) || /^(development-stage|safety-stage|health-visit)/.exec(p) || [])[1];
   const HUB = { 'development-stage': 'Development', 'safety-stage': 'Safety', 'health-visit': 'Health' };
   window.isToggleSwitch = function (p) {
+    // Feeding's tabs, the solids road and Next all swap the same page (Dec 26).
+    if (/^chg:Feeding:mock:dirD(:\d)?$/.test(p) && document.querySelector('#main .fdx .ftabs')) return true;
     const t = toggleTargets(); if (t.length < 2) return false;
     if (t.includes(p)) return true;
     const cat = HUB[topicOf(t[0])] || topicOf(t[0]);

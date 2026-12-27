@@ -43,6 +43,7 @@
     mlhub0: 'v3:mlthrow', mlhub1: 'v3:ffrefuse', mlhub2: 'v3:mlmilk', mlhub3: 'v3:ffteeth', mlhub4: 'v3:ffsick', mlhub5: 'v3:ffpoopfirm', mlhub6: 'v3:ffpoopcolor', mlhub7: 'v3:ffrash', mlhub8: 'v3:rfsgag',
     // Food guide: today's food library, kept with updated copy (first-foods-brief, Dec 7)
     foodlist: '!chg:Feeding:mock:serve',
+    ffcombine: 'v3:ffcombine', mlfreeze: 'v3:mlfreeze',
     ...Object.fromEntries(['nutbutter', 'egg', 'yogurt', 'pasta', 'tofu', 'salmon', 'shrimp', 'hummus'].map(f => ['srv' + f, '!chg:Feeding:mock:serve-' + f])),
     // Rows that depend on how the family feeds (see mfHome)
     mfglance: () => nurse() ? 'v3:weight' : 'v3:amount',
@@ -144,6 +145,7 @@
     rfsready: () => 'rd_' + (pick.rd || 0), rfssetup: 'setup', rfsways: () => 'ways_' + Math.min(pick.ways || 0, 3),
     rfsallergens: () => 'al_' + ['peanut', 'egg', 'dairy', 'wheat', 'soy', 'fish', 'shellfish', 'sesame', 'treenuts'][pick.al || 0],
     rfswaiton: 'waiton', rfsgag: 'gag', rfsmilk: () => 'rfsmilk_' + Math.min(pick.menu || 0, 2),
+    ffcombine: 'ff_combine', mlfreeze: 'ml_freeze',
     ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
     ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
     // Weaning: pumping-only families get the pump paces; everyone else the nursing page. Formula until 1, whole milk from 1 (CDC).

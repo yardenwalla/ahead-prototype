@@ -51,7 +51,12 @@ for(const experience of ['preparing','new','established']) {
   // Started three months ago at 9 months sits on the First foods / Meals boundary, so either is right there.
   check({preparing:[2],new:[3,4],established:[4]}[experience].includes(a.run("feedGroup(chgStageIndex('Feeding'))")),'Solids answer changes stage');
   if(experience==='preparing') check(clean(a.html()).includes('Bring your feeding questions to the checkup'),'Later starters get a concrete checkup connection');
-  else check(/hub-eyebrow[^>]*>(First foods|Meals)|class="fv3 fv3-(ffhome|mlhome)|class="fdx" data-fdx="[345]"/.test(a.html()) && /(step by step|How a meal goes|Choking first aid|Gagging or choking|Gagging vs\. choking)/.test(clean(a.html())),'Every solids guide stays available, whatever the age');
+  else if(/data-fdx="5"/.test(a.html())) { // Family food (Dec 27, Yarden): choking first aid is one tap in, on "Family meal ideas & safe prep".
+    check(/Family meal ideas/.test(clean(a.html())),'Family food links to safe prep');
+    a.run("openPage('chg:Feeding:mock:v3:mlideas')");
+    check(/Choking first aid/.test(clean(a.html())),'Safe prep page has choking first aid');
+  }
+  else check(/hub-eyebrow[^>]*>(First foods|Meals)|class="fv3 fv3-(ffhome|mlhome)|class="fdx" data-fdx="[345]"/.test(a.html()) && /(step by step|How a meal goes|Choking first aid|Gagging or choking|Gagging vs\. choking|What to do if \S+ choking)/.test(clean(a.html())),'Every solids guide stays available, whatever the age');
 }
 {
   const a=family(9);
