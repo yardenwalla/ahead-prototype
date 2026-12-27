@@ -810,3 +810,6 @@
 #main .fdx .md .ms small{display:block;font-size:13px;line-height:1.35;color:#5f5054}
 
 #main .fdx .road .nowat .big{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-top:13px}
+#main .fdx .road .nowat .tiles{margin-top:13px}
+#main .fdx .tiles small:empty{display:none}
+#main .fdx .stagebody .card:not(.first) .viz{background:none;padding:0;border:0;box-shadow:none}
