@@ -753,7 +753,7 @@ const size=old=>page(
 const amount=old=>{const f=/^<div class="fv3 fv3-amount_f/.test(old);return page(
  hero('HOW MUCH MILK','How much per feed?','Use this as a starting point. {P} cues matter more than the line on the bottle.',keep(old,'x-cmpc'))
  +sec(`<h2>Watch {o}, not the bottle.</h2>${pair2(['{S’s} done','Turns away or relaxes {p} hands, even with milk left.'],['{S} {want|wants} more','Finishes it and still looks hungry. Offer a little more.'])}`)
- +sec(`<h2>And over a whole day?</h2><div class="bigline solo"><strong>${f?'24–32 oz':'19–30 oz'}</strong><span>${f?'Most babies, after the first month. More than 32 oz is rarely needed.':'Most babies, from 1 to 6 months. About 25 oz is average.'}</span></div>${f?'':rows([['clock','Offer smaller bottles, more often.','Breastfed babies often drink a little less at a time.']])}`)
+ +sec(`<h2>And over a whole day?</h2><div class="bigline solo"><strong>${f?'24–32 oz':'19–30 oz'}</strong><span>${f?'Most babies, after the first month. More than 32 oz is rarely needed.':'Most babies, from 1 to 6 months. About 25 oz is average.'}</span></div>${f?rows([['scale','Want a rough number?','About 2½ oz for each pound {s} {weigh|weighs}. At 8 lb, that’s 20 oz a day.']]):rows([['clock','Offer smaller bottles, more often.','Breastfed babies often drink a little less at a time.']])}`)
  +gtk('Drinking a little less than average?','Plenty of wet diapers and steady weight gain mean {s’s} getting enough.','diaper')
  +help('Fewer wet diapers, or refusing most feeds?','Call {p} pediatrician.'))};
 
@@ -840,7 +840,7 @@ const enoughb=old=>{const f=/enough3_f/.test(old.slice(0,60)), a=window.FDX_SUBS
 
 const poopf=()=>window.FDX_SUBS3.poop().replace('Once milk is in','After that').replace('Yellow or brown','Tan, yellow or brown').replace('<b>Breast milk</b><small>Loose, sometimes seedy.</small>','<b>Loose</b><small>Runny, even a little seedy.</small>').replace('<b>Formula</b><small>Usually a little thicker and pastier.</small>','<b>Pasty</b><small>Thick, like peanut butter.</small>').replace('And it’s supposed to be that runny?','And it’s supposed to look like that?').replace('green, yellow and brown can all be normal','tan, yellow, green and brown can all be normal')
  .replace('<strong>3+ a day</strong><small>For breastfed newborns, once milk is in. Formula-fed babies may go less.</small>','<strong>1+ a day</strong><small>In the first weeks, for most formula-fed babies.</small>')
- .replace('After the first few weeks, some breastfed babies go several days between poops.','Some slow to every few days as they grow. Soft is what counts.');
+ .replace('After the first few weeks, some breastfed babies go several days between poops.','Some slow to every few days as they grow. Soft is what counts.').replace(lnk('{Are|Is} {s} getting enough milk?','enough'),rows([['drop','Not much poop early on?','{S} may need more milk. Call {p} pediatrician.']])+lnk('{Are|Is} {s} getting enough milk?','enough'));
 const gasb=()=>window.FDX_SUBS2.gas().replace('Clicking or gulping? Check {p} latch or how fast milk flows from the bottle.','Clicking or gulping? Check how fast {p} milk flows.')
  .replace(lnk('Check how {s’s} feeding','latch'),lnk('Find the right nipple flow','nipples'))
  .replace('For colic in breastfed babies, ask {p} pediatrician about a probiotic.','Ask {p} pediatrician before trying them.');
@@ -850,7 +850,7 @@ const vitdf=()=>window.FDX_SUBS.vitd().replace('Breast milk is low in vitamin D.
 const challengesb=()=>{const p=window.FV3&&window.FV3.feed?window.FV3.feed()!=='Formula':window.__fdxPump===true, src=window.FDX_SUBS2.challenges.toString();return page(
  hero('FEEDING CHALLENGES','Something not quite right?','What are you noticing? Let’s start there.')
  +sec(`<h2>Is it {p} tummy?</h2>${rows([['drop','{S’s} spitting up','','spitup'],['air','{S’s} gassy or uncomfortable','','gas'],['poop','{P} poop looks different','','poop'],['allergy','Could it be a milk allergy?','','allergy']])}`)
- +sec(`<h2>Is feeding getting tricky?</h2>${rows([['refuse','{S’s} pulling away or refusing','','pullaway'],['scale2','{Are|Is} {s} gaining enough weight?','','weight'],['flow','Bottles are taking forever','','flbottle']])}`)
+ +sec(`<h2>Is feeding getting tricky?</h2>${rows([['refuse','{S’s} pulling away or refusing','','pullaway'],['scale2','{Are|Is} {s} gaining enough weight?','','weight'],['flow','Bottles are taking forever','','flbottle'],...(p?[['plus','{Do|Does} {s} need extra formula?','','topup']]:[])])}`)
  +(p?sec(`<h2>And how are you doing?</h2>${rows([['heart','It hurts to pump','','hurts'],['lump','I’ve got a tender lump','','clog'],['drop','Am I making enough milk?','','enough'],['wave','I’m making too much milk','','toomuch']])}`):'')
  +window.FDX_URGENT)};
 
@@ -878,9 +878,9 @@ const making=()=>{const young=days()<61, step=(n,h,p,img,x='')=>sec(`<h2>${num(n
   +sec(`<h2>A couple more questions?</h2>${rows([['heart','Which formula should I buy?','Most babies do well on a standard one.','whichformula'],['clock','Can I still use this bottle?','The clock changes once {s’s} had a sip.','bottlekeep']])}`))};
 
 const which=()=>page(
- hero('CHOOSING FORMULA','So many cans. Which one?','Most babies do well on any standard, iron-fortified formula. It doesn’t have to be a fancy one.',
+ hero('CHOOSING FORMULA','So many cans. Which one?','Most babies do well on any standard, iron-fortified formula. No need for a fancy one.',
   tiles3([['scoop','Powder','Costs least'],['water','Concentrate','Just add water'],['bottle','Ready-to-feed','Easiest, costs most']]))
- +sec(`<h2>Does it matter which kind?</h2><p class="lead">They all feed {o} the same way. The difference is the work, the cost and the germs.</p>${rows([['scoop','Powder isn’t sterile.','While {s’s} under 2 months, mix it with very hot water.'],['bottle','Liquid formula is, until you open it.','That makes ready-to-feed handy for nights and trips.']])}${lnk('How to make {p} bottle','formuladeck')}`)
+ +sec(`<h2>Does it matter which kind?</h2><p class="lead">They all feed {o} the same way. The difference is cost and convenience.</p>${rows([['scoop','Powder isn’t sterile.','While {s’s} under 2 months, mix it with very hot water.'],['bottle','Liquid formula is, until you open it.','That makes ready-to-feed handy for nights and trips.']])}${lnk('How to make {p} bottle','formuladeck')}`)
  +sec(`<h2>What if I want to switch?</h2><p class="lead">Most babies move between standard brands without trouble. Check with {p} pediatrician before a special formula.</p>`)
  +sec(`<h2>Could it be the formula?</h2><p class="lead">Gas, fussing and spit-up happen on any formula, so switching often won’t help.</p>${pair2(['Usually not','Gas, fussing and a little spit-up.'],['Worth a call','Blood in {p} poop, a rash, vomiting after most feeds or slow weight gain.'])}${lnk('Could it be a milk allergy?','allergy')}`)
  +gtk('Is our tap water okay?','Ask {p} pediatrician or your water supplier, especially if you have a well.','drop'));
