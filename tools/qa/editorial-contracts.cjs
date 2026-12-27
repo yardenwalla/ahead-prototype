@@ -54,6 +54,8 @@ for (const value of ['new','textures','established']) {
   b.run(`setFeedingStage('${value}');openPage('topic:Feeding')`);
   const nowStage = b.run("(((stageItemsLast()||{}).items||[]).find(x => x.now && x.on) || {}).label");
   check(['First foods','Meals'].includes(nowStage), 'Started solids show a solids stage as the current stage on the timeline');
+  // Family food (Dec 27, Yarden): choking first aid is one tap in, on "Family meal ideas & safe prep".
+  if (/data-fdx="5"/.test(b.html())) { check(/Family meal ideas/.test(b.html()), 'Family food links to safe prep'); b.run("openPage('chg:Feeding:mock:v3:mlideas')"); }
   check(/step by step|Choking first aid|Gagging vs\. choking/.test(b.html()), 'The solids stage page opens with its steps');
   for (const i of [3,4,5]) { b.run(`openPage('chg:Feeding:s:${i}')`); check(/hub-eyebrow[^>]*>(First foods|Meals)/.test(b.html()) && /class="monthly-back"/.test(b.html()), 'Each old solids guide link opens its stage with a way back'); }
 }
