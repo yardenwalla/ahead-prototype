@@ -498,10 +498,10 @@
 #main .fdx.fw .strip figcaption{margin-top:6px;font:600 14px/1.3 Figtree,sans-serif;color:#20191c}
 #main .fdx.fw .viz .strip{margin-top:0}
 /* annotated hold photo */
-#main .fdx.fw .wide{margin-top:12px;position:relative}
-#main .fdx.fw .wide img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block}
-#main .fdx.fw .wide .pin{position:absolute;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.92);color:#883b5e;border-radius:999px;padding:4px 9px 4px 7px;font:650 13px/1.2 Figtree,sans-serif;box-shadow:0 1px 4px rgba(60,30,40,.12);white-space:nowrap}
-#main .fdx.fw .wide .pin::before{content:"";width:6px;height:6px;border-radius:50%;background:#883b5e}
+#main .fdx .wide{margin-top:12px;position:relative}
+#main .fdx .wide img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block}
+#main .fdx .wide .pin{position:absolute;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.92);color:#883b5e;border-radius:999px;padding:4px 9px 4px 7px;font:650 13px/1.2 Figtree,sans-serif;box-shadow:0 1px 4px rgba(60,30,40,.12);white-space:nowrap}
+#main .fdx .wide .pin::before{content:"";width:6px;height:6px;border-radius:50%;background:#883b5e}
 /* latch comparison keeps label + caption */
 #main .fdx.fw .cmp2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #main .fdx.fw .cmp2 figure{margin:0}
@@ -740,3 +740,82 @@
 #main .fdx.fw .cycw .vnote{margin:4px 0 0;font:400 13.5px/1.3 Figtree,sans-serif;color:#6b5a60}
 #main .fdx.fw .itiles>div{display:flex;flex-direction:column;align-items:center;justify-content:center}
 #main .fdx.fw .itiles>div{justify-content:flex-start}
+
+/* Dec 25 (Yarden): reassurance for the parent sits in a neutral tint, not pink */
+#main .fdx .card.sand{background:#f1ebe2 !important;box-shadow:none}
+#main .fdx .card.sand .link{border-top-color:#e0d5c4}
+#main .fdx .feature .p2{margin-top:8px}
+#main .fdx.fw .lane .bar{flex:1;min-width:0}
+#main .fdx.fw .lane .bar i{font-size:13px}
+
+/* Dec 26 (Yarden): the road to family dinner, on the four solids pages */
+#main .fdx .hero.road{display:block;padding:18px 16px 18px}
+#main .fdx .hero.road h1{margin:0 0 12px;font-size:22px;line-height:1.15;padding:0}
+#main .fdx .road .stops{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+#main .fdx .road .stop{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;cursor:pointer;min-width:0;box-shadow:none;min-height:0}
+#main .fdx .road .stop img{width:calc(100% - 14px);aspect-ratio:7/6;object-fit:cover;border-radius:12px;display:block}
+/* the road: a line between the stops, a dot at each one */
+#main .fdx .road .stop i{display:block;width:100%;height:21px;position:relative}
+#main .fdx .road .stop i:before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:#dcaeb9}
+#main .fdx .road .stop:first-child i:before{left:50%}
+#main .fdx .road .stop:last-child i:before{right:50%}
+#main .fdx .road .stop i:after{content:"";position:absolute;left:50%;top:11px;width:6px;height:6px;border-radius:50%;background:#dcaeb9;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--mint)}
+#main .fdx .road .stop.on i:after{width:10px;height:10px;background:#883b5e}
+#main .fdx .road .stop.here i:after{width:7px;height:7px;background:var(--mint);border:2px solid #883b5e;box-shadow:0 0 0 2px var(--mint)}
+#main .fdx .road .stop b{font-size:14px;line-height:1.25;font-weight:700;white-space:nowrap}
+#main .fdx .road .stop small{font-size:13px;line-height:1.3;margin-top:2px;color:#5f5054}
+#main .fdx .road .stop.on img{box-shadow:0 0 0 2px var(--mint),0 0 0 4px #883b5e}
+#main .fdx .road .stop.on b,#main .fdx .road .stop.on small:last-child{color:#883b5e}
+#main .fdx .road .stop.on small:last-child{font-weight:700}
+#main .fdx .road .nowat{position:relative;margin:14px 0 0;padding-top:16px;border-top:1px solid #e8c4c4}
+#main .fdx .road .nowat:before{content:"";position:absolute;left:calc(12.5% + var(--at)*25%);top:-11px;width:2px;height:11px;margin-left:-1px;background:#883b5e}
+#main .fdx .road .nowat h2{font:800 20px/1.2 Figtree,sans-serif;letter-spacing:-.3px;margin:0 0 5px;color:#20191c}
+#main .fdx .road .nowat p{margin:0;font-size:15px;line-height:1.4}
+#main .fdx .card.first .viz{background:none!important;padding:0!important;box-shadow:none!important}
+#main .fdx .ftabs.f3{display:grid;grid-template-columns:repeat(3,1fr)}
+#main .fdx .ftabs.f3 a{justify-content:center;text-align:center}
+/* the whole page under the road changes with the stop */
+@media (prefers-reduced-motion:no-preference){#main .fdx .nowat,#main .fdx .stagebody{animation:fdxstage .32s ease-out}}
+@keyframes fdxstage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#main .fdx .more{margin-top:16px;padding-top:14px;border-top:1px solid #eee3e4}
+#main .fdx .more h3{font:700 16px/1.3 Figtree,sans-serif;margin:0 0 3px;color:#20191c}
+#main .fdx .more p{margin:0 0 4px}
+
+#main .fdx .g4{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;margin-top:14px}
+#main .fdx .g4>div{display:flex;align-items:center;gap:10px;min-width:0}
+#main .fdx .g4 .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f7e3ec}
+#main .fdx .g4 .ic svg{width:28px;height:28px}
+#main .fdx .g4 .c1{background:#fbe9d8}#main .fdx .g4 .c2{background:#eae7f8}#main .fdx .g4 .c3{background:#fbeed6}
+#main .fdx .g4 b{display:block;font-size:16px;line-height:1.25;font-weight:700}
+#main .fdx .g4 small{display:block;font-size:14px;line-height:1.35;color:#5f5054}
+#main .fdx .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#main .fdx .cmp>div{border-radius:16px;overflow:hidden;background:#fbeed6;padding-bottom:11px}
+#main .fdx .cmp>div+div{background:#f7e3ec}
+#main .fdx .cmp img{display:block;width:100%;aspect-ratio:1/.8;object-fit:cover;margin-bottom:9px}
+#main .fdx .cmp b,#main .fdx .cmp small{display:block;padding:0 12px}
+#main .fdx .cmp b{font-size:16px;line-height:1.3;font-weight:700}
+#main .fdx .cmp small{font-size:14px;line-height:1.35;color:#5f5054}
+#main .fdx .side{display:flex;gap:14px;align-items:center;margin-top:10px}
+#main .fdx .side img{flex:none;width:104px;height:104px;border-radius:16px;object-fit:cover}
+#main .fdx .side p{margin:0}
+#main .fdx .md{margin-top:14px;padding:13px 14px 14px;border-radius:16px;background:#fbf3ea}
+#main .fdx .md .vh{margin:0 0 10px}
+#main .fdx .md .mk{display:flex;align-items:center;gap:8px;background:#fbe6c8;border-radius:11px;padding:9px 12px}
+#main .fdx .md .mk svg{width:22px;height:22px;flex:none}
+#main .fdx .md .mk b{font-size:14.5px;font-weight:700}
+#main .fdx .md .ms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#main .fdx .md .ms div{background:#f5dce8;border-radius:11px;padding:10px 4px;text-align:center;border:1.5px solid #f5dce8}
+#main .fdx .md .ms .soon{background:none;border-style:dashed;border-color:#c9a0b3}
+#main .fdx .md .ms b{display:block;font-size:15px;line-height:1.3;font-weight:700}
+#main .fdx .md .ms small{display:block;font-size:13px;line-height:1.35;color:#5f5054}
+
+#main .fdx .tiles small:empty{display:none}
+#main .fdx .stagebody .card:not(.first) .viz{background:none;padding:0;border:0;box-shadow:none}
+/* Dec 27: the readiness signs, pointed out on one photo (like Development's sitting page). Labels stay off his face. */
+#main .fdx .bodypin{position:relative;border-radius:16px;overflow:hidden}
+#main .fdx .bodypin img{display:block;width:100%;aspect-ratio:1/.92;object-fit:cover;object-position:50% 20%}
+#main .fdx .bodypin span{position:absolute;background:#fff;color:#20191c;border-radius:999px;padding:6px 11px;font:650 14px/1.2 Figtree,sans-serif;box-shadow:0 1px 5px rgba(60,30,40,.16);white-space:nowrap}
+#main .fdx .bodypin i{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#883b5e;border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 4px rgba(60,30,40,.25)}
+/* "Not started solids yet?" sits quietly above the footer on Solids (Dec 27). */
+#main .fdx .stagebody~.fd-assumed{display:block!important;text-align:center!important;margin:4px 0 0}
+#main .fdx .stagebody~.fd-assumed button{width:auto!important;margin:0 auto!important}
