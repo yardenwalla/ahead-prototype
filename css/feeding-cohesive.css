@@ -841,4 +841,4 @@
 /* Newborn review B: photo labels sit above their photos */
 #main .fdx.fw .strip.capup figure{display:flex;flex-direction:column}
 #main .fdx.fw .strip.capup figcaption{order:-1;margin:auto 0 6px;padding-top:0}
-#main .fdx.fw .pushrelax{margin-top:14px}
+#main .fdx.fw .pushrelax{margin-top:14px}#main .fdx.fw .pushrelax svg{max-height:128px}
