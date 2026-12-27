@@ -371,9 +371,9 @@ ${rows([['scale','Want to know how much {s} drank?','A lactation consultant can 
 const vitd=()=>page(
  hero('VITAMIN D','Tiny drops, big job.','Breast milk is low in vitamin D. A little extra helps {p} bones grow strong.',
   `<div class="vd"><div><small class="for">For Maya</small><strong>400 IU</strong><b>Every day, starting now.</b></div><img src="${N}vd-hero.jpg" alt=""></div><p class="vh2">How much is 400 IU?</p><div class="vmini"><div><b>1 drop</b><span>Some brands</span></div><div><b>½ or 1 mL</b><span>Other brands</span></div></div><p class="vnote">Check your bottle for the exact dose.</p>`)
- +sec(`<h2>So, how do you give it to {o}?</h2><p class="lead">Follow your bottle’s instructions. If mixing is okay, use about 1&nbsp;oz of milk {s’ll} finish.</p>${strip([[N+'vd-cheek.jpg','Slowly, inside {p} cheek'],[N+'vd-milk.jpg','Mixed into a little milk']],'two capup')}`)
+ +sec(`<h2>So, how do you give it to {o}?</h2><p class="lead">Follow your bottle’s instructions. If mixing is okay, use about 1&nbsp;oz of milk {s’ll} finish.</p>${strip([[N+'vd-cheek.jpg','Slowly, inside {p} cheek'],[N+'vd-milk.jpg','Mixed into a little milk']],'two')}`)
  +sec(`<div class="eyebrow">A LITTLE TRICK</div><h2>One less thing to remember.</h2><p class="lead">Pair {p} drops with something you already do every day.</p>${tiles3([['spot','Same spot','Where you feed {o}'],['sun','Same time','{P} first morning feed'],['redo','Forgot one?','Next dose as usual']])}`,'yellow')
- +`<div class="callout">${I.clock}<div><b>How long do we keep going?</b><span>Until {s} {drink|drinks} about 32 oz of infant formula a day, which has vitamin D in it. {P} pediatrician will tell you when to stop.</span></div></div>`);
+ +`<div class="callout">${I.clock}<div><b>How long do we keep going?</b><span>Until {s} {drink|drinks} about 32 oz of vitamin D-fortified infant formula a day. {P} pediatrician will tell you when to stop.</span></div></div>`);
 
 return {dayn, cluster, wake, enough, vitd, _h:{I,rows,strip,lnk,sec,hero,card,num,urgent,page,tiles3,timeline,GOA}};
 })();
@@ -413,33 +413,35 @@ const spitup=()=>page(
   `<p class="vh">Just one teaspoon of milk.</p>${fig2([[F+'spit-spoon.jpg','In a spoon',''],[F+'spit-shirt.jpg','On your shirt','']])}<p class="same">Same amount. Really.</p>`)
  +sec(`<h2>Spit-up or vomiting?</h2>${pair2(['Spit-up','Milk dribbles out. {S} may barely notice.'],['Vomiting','Milk comes up with more effort. Forceful vomiting needs medical care.'])}<p class="tip">Happy, feeding well and gaining weight? Spit-up is usually nothing to worry about.</p>${lnk('Uncomfortable after feeds? See gas or reflux','gas')}`)
  +sec(`<h2>So, {does} {s} need to eat again?</h2><p class="lead">Follow {p} cues, not how much came up.</p>${fig2([[F+'spit-happy.jpg','Happy as can be?','Clean {o} up and carry on.'],[G+'hungry-root.jpg','Still hungry?','Let {o} settle, then offer more.']])}`)
- +sec(`<h2>Can we make the next feed less messy?</h2><p class="lead">A few little changes may help keep {p} milk down.</p>${strip([[G+'burp-sitting.jpg','Pause for a burp'],[G+'real-turn.jpg','Stop when full'],[F+'nb-burp.jpg','Upright for 20–30 min while awake']],'three capup')}${rows([['moon','What if {s} {spit|spits} up in {p} sleep?','Still put {o} down flat on {p} back. It’s the safest way to sleep, even with reflux.']])}`)
+ +sec(`<h2>Can we make the next feed less messy?</h2><p class="lead">Try these little changes. Hold {o} upright for 20–30 minutes after feeds while {s’s} awake.</p>${strip([[G+'burp-sitting.jpg','Pause for a burp'],[G+'real-turn.jpg','Stop when full'],[F+'nb-burp.jpg','Hold {o} upright']],'three')}${rows([['moon','What if {s} {spit|spits} up in {p} sleep?','Still put {o} down flat on {p} back. It’s the safest way to sleep, even with reflux.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'clock',h:'The burp cloth won’t last forever.',p:'Spit-up often peaks around 4 months. Most babies outgrow it by their first birthday.'})
  +sec(`<h2>When to get help</h2><p class="urgent2"><span>Poor weight gain or frequent discomfort? Call {p} pediatrician.</span><span>Forceful, green or bloody vomit? Get urgent medical care.</span></p>`));
 
+const nipArt=p=>`<svg class="tum" viewBox="0 0 140 92" aria-hidden="true"><path d="M8 90C22 62 44 52 70 52s48 10 62 38z" fill="#f6e3d8" stroke="#e2cfc3" stroke-width="2" stroke-linejoin="round"/><path d="M42 57q28-15 56 0-10 9-28 9t-28-9z" fill="#dfa9a4"/><path d="${p?'M57 54V27L79 11q4-2 4 3v40q-13 6-26 0z':'M57 54V30q0-14 13-14t13 14v24q-13 6-26 0z'}" fill="#cf8f8c" stroke="#a5605f" stroke-width="2" stroke-linejoin="round"/>${p?'<path d="M59 29L81 13.500" fill="none" stroke="#f8e6e2" stroke-width="3.200" stroke-linecap="round"/>':'<path d="M64 27q2-5 7-5" fill="none" stroke="#e9bcb8" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
 const hurts=()=>page(
  hero('FEEDING HURTS','A tug is okay. A pinch isn’t.','You don’t have to grit your teeth through every feed.',
   pair2(['Gentle pulling','Brief tenderness that eases.'],['Pinching or pain','Worth addressing.']))
- +sec(`<h2>Let’s start with {p} latch.</h2><p class="lead">A shallow latch can hurt. Here’s how to try again.</p>${steps([['Break the seal','Slip a clean finger into the corner of {p} mouth.'],['Wait for a big yawn','Brush {p} top lip with your nipple.'],['Bring {o} in close','Chin first, nose clear.']])}${lnk('See what a good latch looks like','latchdeck')}${lnk('Try another nursing position','nholds')}`)
+ +sec(`<h2>Let’s start with {p} latch.</h2><p class="lead">A shallow latch can pinch your nipple. Try starting again.</p>${steps([['Break the seal','Slip a clean finger into the corner of {p} mouth.'],['Wait for a big yawn','Brush {p} top lip with your nipple.'],['Bring {o} in close','Chin first, mouth wide.']])}${lnk('See what a good latch looks like','latchdeck')}${lnk('Try another nursing position','nholds')}`)
+ +sec(`<h2>Take a look after {p} feed.</h2><p class="lead">Flattened, creased or lipstick-shaped? {P} latch may be too shallow.</p><div class="gr pushrelax"><figure>${nipArt(0)}<b>Rounded</b></figure><figure>${nipArt(1)}<b>Pinched</b></figure></div>`)
  +sec(`<h2>Already feeling sore?</h2>${rows([['balm','Nipple balm','Choose one that’s safe for nursing.'],['pad','Soft nursing pads','Protect sore skin from rubbing. Change when damp.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'heart',h:'Sometimes it takes a second pair of eyes.',p:'A lactation consultant can watch a feed and spot things that are hard to see yourself.'})
- +sec(`<h2>Still hurting?</h2><p class="lead">Don’t wait for it to get worse. Reach out for feeding support.</p><p class="urgent2"><span>A hot, painful breast with fever or flu-like symptoms?</span><span>Get medical advice today.</span></p>`));
+ +sec(`<h2>When to get help</h2><p class="lead">Pain that won’t ease, cracks or bleeding? Reach out for feeding support.</p><p class="urgent2"><span>A hot, painful breast with fever or flu-like symptoms?</span><span>Get medical advice today.</span></p>`));
 
 const gas=()=>page(
  hero('GAS OR REFLUX','Oh, that little tummy.','Squirming after a feed? It could be either one, and some of the same things help both.',
   `<div class="gr"><figure><svg class="tum" viewbox="0 0 140 112"><path d="M22 6v46a48 44 0 0 0 96 0V6" fill="#f6efe9" stroke="#e2d6cc" stroke-width="2"></path><path d="M42 92h52a7 7 0 0 1 0 14H40" fill="none" stroke="#d8c8d1" stroke-linecap="round" stroke-width="11"></path><path d="M64 0v34" stroke="#a5788b" stroke-linecap="round" stroke-width="10"></path><circle cx="72" cy="58" fill="#fff" r="22" stroke="#9b5577" stroke-width="3"></circle><circle cx="80" cy="52" fill="#fff" r="7" stroke="#9b5577" stroke-width="2.4"></circle><circle cx="66" cy="64" fill="#fff" r="5" stroke="#9b5577" stroke-width="2.4"></circle><circle cx="82" cy="68" fill="#fff" r="4" stroke="#9b5577" stroke-width="2.4"></circle><circle cx="52" cy="98" fill="#fff" r="3.2" stroke="#9b5577" stroke-width="1.8"></circle><circle cx="74" cy="100" fill="#fff" r="3.2" stroke="#9b5577" stroke-width="1.8"></circle></svg><b>Gas</b><span>Air in {p} tummy.</span><small>Burps, toots, legs pulling up.</small></figure><figure><svg class="tum" viewbox="0 0 140 112"><path d="M22 6v46a48 44 0 0 0 96 0V6" fill="#f6efe9" stroke="#e2d6cc" stroke-width="2"></path><path d="M42 92h52a7 7 0 0 1 0 14H40" fill="none" stroke="#d8c8d1" stroke-linecap="round" stroke-width="11"></path><path d="M64 0v34" stroke="#a5788b" stroke-linecap="round" stroke-width="10"></path><circle cx="72" cy="58" fill="#fff" r="22" stroke="#9b5577" stroke-width="3"></circle><path d="M50.5 60a21.5 21.5 0 0 0 43 0z" fill="#efe0a2"></path><circle cx="72" cy="58" fill="none" r="22" stroke="#9b5577" stroke-width="3"></circle><path d="M64 48V8M58 15l6-7 6 7" fill="none" stroke="#c99a2e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path></svg><b>Reflux</b><span>Milk coming back up.</span><small>Spit-up, sometimes arching or coughing.</small></figure></div>`)
  +sec(`<h2>Let’s start with {p} next feed.</h2>${rows([['air','Help {o} swallow less air.','Clicking or gulping? Check {p} latch or how fast milk flows from the bottle.'],['pause','Give {o} a little breather.','Getting fussy? Pause for a burp.']])}${lnk('Check how {s’s} feeding','latch')}`)
  +sec(`<h2>Finished eating? Stay for a cuddle.</h2><p class="lead">Hold {o} upright for 20–30 minutes while {s’s} awake. It may help keep milk down.</p><div class="wide"><img src="${F}gas-hero.jpg" alt="" style="object-position:50% 40%"></div>${rows([['moon','And when {s} falls asleep?','Flat on {p} back, even with reflux. No wedges or inclined sleepers.']])}`)
- +sec(`<h2>Still a little gassy?</h2><p class="lead">Between feeds, try these gentle movements.</p>${strip([[F+'gas-bicycle.jpg','Bicycle legs'],[N+'gas-rub.jpg','Tummy rubs in circles']],'two capup')}`)
+ +sec(`<h2>Still a little gassy?</h2><p class="lead">Between feeds, try these gentle movements.</p>${strip([[F+'gas-bicycle.jpg','Bicycle legs'],[N+'gas-rub.jpg','Tummy rubs in circles']],'two')}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Worth trying gas drops or probiotics?',p:'There’s little proof gas drops or gripe water help. For colic in breastfed babies, ask {p} pediatrician about a probiotic.'})
  +sec(`<h2>When to get help</h2><p class="urgent2"><span>Often in pain, refusing milk or not gaining well? Call {p} pediatrician.</span><span>Forceful or green vomit, or a fever of 100.4°F or higher under 3 months? Get urgent medical care.</span></p>`));
 
 const challenges=()=>nurse()?page(
  hero('FEEDING CHALLENGES','Something not quite right?','What are you noticing? Let’s start there.')
- +sec(`<h2>Is it {p} little tummy?</h2>${rows([['drop','{S’s} spitting up','','spitup'],['air','{S’s} gassy or uncomfortable','','gas'],['poop','{P} poop looks different','','poop'],['allergy','Could it be a milk allergy?','','allergy']])}`)
- +sec(`<h2>Or are feeds getting tricky?</h2>${rows([['refuse','{S’s} pulling away or refusing milk','','pullaway'],['bottle','{S} won’t take a bottle','','bottlerefuse'],['scale2','{Are|Is} {s} gaining enough weight?','','weight'],['plus','{Do|Does} {s} need extra milk or formula?','','topup']])}`)
+ +sec(`<h2>Is it {p} tummy?</h2>${rows([['drop','{S’s} spitting up','','spitup'],['air','{S’s} gassy or uncomfortable','','gas'],['poop','{P} poop looks different','','poop'],['allergy','Could it be a milk allergy?','','allergy']])}`)
+ +sec(`<h2>Is feeding getting tricky?</h2>${rows([['refuse','{S’s} pulling away or refusing milk','','pullaway'],['bottle','{S} won’t take a bottle','','bottlerefuse'],['scale2','{Are|Is} {s} gaining enough weight?','','weight'],['plus','{Do|Does} {s} need extra milk or formula?','','topup']])}`)
  +sec(`<h2>And how are you doing?</h2>${rows([['heart','It hurts to feed','','hurts'],['lump','I’ve got a tender lump in my breast','','clog'],['drop','Am I making enough milk?','','enough'],['wave','I’m making too much milk','','toomuch']])}`)
- +sec(`<h2>Some things shouldn’t wait.</h2><p class="lead">Get medical care now for any of these.</p><div class="itiles"><div>${I.drop}<b>Vomit</b><span>Green or forceful</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="#883b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.500V6a2 2 0 0 1 4 0v7.500a4 4 0 1 1-4 0z" fill="#fdeef2"/><path d="M12 10v6"/><circle cx="12" cy="17" r="1.300" fill="#883b5e"/></svg><b>Fever</b><span>100.4°F or higher, under 3 months</span></div><div>${I.moon}<b>Very sleepy</b><span>Hard to wake or too sleepy to feed</span></div></div><p class="urgent2"><span>Trouble breathing or can’t wake {o}? Call 911.</span></p>`)):null;
+ +sec(`<h2>Some things shouldn’t wait.</h2><p class="lead">Get medical care now for any of these.</p><div class="itiles"><div>${I.drop}<b>Vomiting</b><span>Green or forceful</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="#883b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.500V6a2 2 0 0 1 4 0v7.500a4 4 0 1 1-4 0z" fill="#fdeef2"/><path d="M12 10v6"/><circle cx="12" cy="17" r="1.300" fill="#883b5e"/></svg><b>Fever</b><span>100.4°F or higher, under 3 months</span></div><div>${I.moon}<b>Too sleepy to feed</b><span>Or hard to wake</span></div></div><p class="urgent2"><span>Trouble breathing or can’t wake {o}? Call 911.</span></p>`)):null;
 
 const bottles=()=>page(
  hero('PUMPING & BOTTLES','From pump to little tummy.','There are a few steps to the bottle routine. Soon you’ll find your rhythm.',
@@ -561,39 +563,38 @@ const poop=()=>page(
 // ---------- Milk allergy ----------
 const allergy=()=>page(
  hero('MILK ALLERGY','Could it be {p} milk?','It’s easy to wonder. But gas or fussiness alone usually isn’t a sign of allergy.',
-  pair2(['Common newborn stuff','Gas, spit-up and fussy evenings.'],['Worth a closer look','Blood in poop, vomiting, persistent eczema or poor weight gain.']))
- +sec(`<h2>How does cow’s milk get into {p} milk?</h2>
-   ${tiles3([['heart','Breast milk','Tiny amounts can pass into your milk.'],['bottle','Formula','It’s in most standard formulas.']]).replace('class="itiles"','class="itiles two"')}`)
- +sec(`<h2>Before you change {p} milk…</h2><p class="lead">Talk to {p} pediatrician first. Until then, keep feeding {o} as usual.</p>
+  pair2(['Common newborn stuff','Gas, spit-up and fussy evenings.'],['Worth a closer look','Blood in poop, repeated vomiting, persistent eczema or poor weight gain.']))
+ +sec(`<h2>Even if {s’s} only having breast milk?</h2>
+   ${tiles3([['heart','Breast milk','Tiny amounts of cow’s milk protein can pass into your milk.'],['bottle','Formula','Most standard formulas contain cow’s milk protein.']]).replace('class="itiles"','class="itiles two"')}`)
+ +sec(`<h2>Before you change {p} milk…</h2><p class="lead">Talk to {p} pediatrician before cutting out dairy or switching formula.</p>
    ${rows([['cam','Snap a diaper photo','Especially if you see blood or mucus.'],['call','Share what you’ve noticed','{P} feeds, skin, diapers and growth.']])}${tip('<b>Sudden reaction after a feed?</b> Get medical advice before offering it again.')}`)
- +sec(`<h2>And if it is a milk allergy?</h2>${rows([['heart','You can usually keep nursing.','{P} doctor may suggest cutting out dairy for a while.'],['bottle','There’s formula for this, too.','{P} doctor may recommend one with broken-down milk proteins or an amino acid-based formula.']])}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'It may not be forever.',p:'Many babies outgrow it. {P} doctor will tell you when to try dairy again.'})
- +help('Blood in {p} poop or ongoing feeding problems? Call {p} pediatrician.','Trouble breathing or sudden swelling? Call 911.'));
+ +sec(`<h2>And if it is a milk allergy?</h2>${rows([['heart','You can usually keep nursing.','{P} doctor may suggest cutting out dairy for a while.'],['bottle','There’s formula for this, too.','{P} doctor may recommend a formula with extensively broken-down proteins or amino acids.']])}`)
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'It may not be forever.',p:'Many babies outgrow it. {P} doctor can guide you on when and how to try dairy again.'})
+ +help('Blood in {p} poop or ongoing feeding problems? Call {p} pediatrician.','Trouble breathing, sudden swelling or going limp? It could be a severe reaction. Call 911.'));
 
 // ---------- Pulling away ----------
 const pullaway=()=>page(
  hero('PULLING AWAY','Wait, weren’t you hungry?','{S’s} asking for milk one minute and pulling away the next.',
-  `<div class="heroimg"><img src="${N}pa-hero.jpg" alt="" style="object-position:60% 40%"></div>`)
- +sec(`<h2>Watch what {s} does next.</h2>${pair2(['Pulls away, settles','{S} might be finished.'],['Pulls away, roots again','{S} may still want milk.'])}`)
+  `<p class="vh">Watch what {s} {does} next.</p>${pair2(['Pulls away, settles','{S} might be finished.'],['Pulls away, roots again','{S} may still want milk.'])}`)
  +sec(`<h2>Still hungry? Let’s follow the clues.</h2><p class="lead">When {s} {get|gets} frustrated can tell you a lot.</p>
-   ${tabs('pa',[['Before',rows([['heart','Can’t seem to get started?','{S} may be too upset to latch. Settle {o} first.']])],['Milk starts',rows([['drop','Gulping or coughing?','The milk may be coming too fast.']])],['Mid-feed',rows([['pause','Squirming a few minutes in?','Try a pause and a burp.']])]])}
+   ${tabs('pa',[['Before',rows([['heart','Can’t seem to get started?','{S} may be too upset to latch. Settle {o} first.']])],['Milk starts',rows([['drop','Gulping or coughing?','The milk may be coming too fast. Let {o} pause and catch {p} breath.']])],['Mid-feed',rows([['pause','Squirming a few minutes in?','{S} may have a little air in {p} tummy. Try a pause and a burp.']])]])}
    ${lnk('Check {p} latch','latch')}${lnk('Check {p} bottle flow','nipples')}`)
  +sec(`<h2>Could something else be bothering {o}?</h2>${rows([['nose','A stuffy little nose','Try saline drops and gentle suction before {p} feed.'],['moon','Getting sleepy?','Try gently waking {o} so {s} can finish {p} feed.']])}`)
- +yellow('It’s okay to take a little break.','Try again once {s’s} calm and rooting. No need to keep offering in between.')
+ +yellow('It’s okay to take a little break.','Settle {o}, then try again when {s’s} showing hunger cues. No need to keep offering if {s’s} upset.')
  +help('Often refusing feeds or fewer wet diapers? Call {p} pediatrician.','Too sleepy to feed? Get urgent medical care.','Can’t wake {o}? Call 911.'));
 
 // ---------- Bottle refusal ----------
 const bottlerefuse=()=>page(
- hero('BOTTLE REFUSAL','Not quite sold on the bottle?','If {s’s} used to nursing, even {p} usual milk can feel unfamiliar.',
+ hero('BOTTLE REFUSAL','Not quite sold on the bottle?','{S} {know|knows} how to nurse. A bottle feels different, and {s’s} learning how to drink from it.',
   `<div class="heroimg"><img src="${N}br-hero.jpg" alt="" style="object-position:50% 45%"></div>`)
  +sec(`<h2>Let’s help {o} get to know it.</h2><p class="lead">Try when {s’s} calm and a little hungry, before {s’s} crying for milk.</p>
-   ${strip3([[F+'nobottle-other.jpg','Let someone else try','{S} won’t smell the breast.'],[N+'br-taste.jpg','Brush {p} lips','Gently, with the nipple.'],[N+'br-open.jpg','Let {o} take it','Wait for a wide mouth.']])}
-   ${rows([['bottle','Keep the bottle nearly flat','So milk doesn’t rush in.']])}
+   ${strip3([[F+'nobottle-other.jpg','Let someone else try',''],[N+'br-taste.jpg','Brush {p} lips',''],[N+'br-open.jpg','Let {o} take it','']])}
+   ${rows([['bottle','Keep the bottle nearly flat','With enough milk to fill the nipple.']])}
    ${lnk('A bottle feed, start to finish','bottledeck')}`)
- +sec(`<h2>Before you buy another bottle…</h2><p class="lead">Try changing one thing at a time.</p>
-   ${tiles3([['sun','Temperature','A little warmer or cooler.'],['drop','Nipple flow','Too fast or too slow?'],['people','Position','A more upright hold.']])}`)
+ +sec(`<h2>Before you buy another bottle…</h2><p class="lead">Watch how {s} {react|reacts}. Try changing one thing at a time.</p>
+   ${rows([['sun','Makes a face at the milk?','Try it a little warmer or cooler.'],['drop','Gulps or gets frustrated?','The nipple flow may be too fast or slow.'],['people','Turns away in your arms?','Try a different, supported upright hold.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'bottle',h:'A few sucks count as progress.',p:'{S} {don’t|doesn’t} have to finish a bottle today. Short, relaxed tries help. Stop if {s’s} upset.'})
- +sec(`<h2>Still not taking it?</h2><p class="lead">A feeding specialist can help you figure out what’s getting in the way.</p><p class="urgent2"><span>Can’t get enough milk into {o}? Call {p} pediatrician promptly.</span><span>Refusing all milk or having fewer wet diapers? Get medical care now.</span></p>`));
+ +sec(`<h2>When to get help</h2><p class="lead">A feeding specialist can help you figure out what’s getting in the way.</p><p class="urgent2"><span>Can’t get enough milk into {o}? Call {p} pediatrician promptly.</span><span>Refusing all milk or having fewer wet diapers? Get medical care now.</span></p>`));
 
 // ---------- Weight gain ----------
 const curves2=`<svg viewBox="0 0 300 126" class="wcurve" aria-hidden="true"><g stroke="#efe8e2"><path d="M10 30H290M10 60H290M10 90H290"/></g><g font-family="Figtree,sans-serif" font-size="10.5" font-weight="600" fill="#8a7c80"><text x="4" y="10">Weight</text><text x="296" y="122" text-anchor="end">Time</text></g><path d="M8 14V116H292" fill="none" stroke="#d6cdc5" stroke-width="1.4"/><path d="M14 80Q130 32 286 14" stroke="#883b5e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 112Q130 76 286 54" stroke="#883b5e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="286" cy="14" r="5" fill="#883b5e"/><circle cx="286" cy="54" r="4" fill="#883b5e"/></svg>`;
