@@ -205,7 +205,7 @@ const hero=`<section class="hero"><div class="herocopy"><div class="eyebrow">A F
 const cues=sec(`<h2>${num(1)}Catch {o} before {s} {cry|cries}.</h2><p class="lead">It’s easier to latch when {s’s} calm. Already upset? Cuddle {o} first, then try.</p>
 ${strip([[G+'hungry-root.jpg','Looking for milk'],[G+'cue-hands.jpg?v=2','Sucking {p} hands'],[G+'cue-lips.jpg?v=2','Smacking {p} lips']],'three')}`);
 
-const step2=sec(`<h2>${num(2)}Bring {o} to you.</h2><p class="lead">Bring {o} up to you. It’s easier on your back and helps {o} latch.</p>
+const step2=sec(`<h2>${num(2)}Bring {o} to you.</h2><p class="lead">It’s easier on your back and helps {o} latch.</p>
 <div class="wide"><img src="${G}hold-cradle2.jpg" alt="" style="object-position:50% 40%"><span class="pin" style="right:3%;top:19%">Shoulders supported</span><span class="pin" style="right:4%;top:40%">Head and body in line</span><span class="pin" style="right:4%;bottom:8%">Tummy to you</span></div>
 ${lnk('Other nursing positions','nholds')}`);
 
