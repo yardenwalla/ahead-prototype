@@ -264,11 +264,11 @@
           const lead = [...line2.childNodes].find(x => x.nodeType === 3); if (lead) lead.nodeValue = st.where === 0 ? 'It’s been on the ' : 'It’s been in the '; }
         w.querySelector('[data-slot="big"]').textContent = A[0]; w.querySelector('[data-slot="line"]').textContent = A[1];
       } },
-    // Flange size: start about 2 mm bigger than the nipple.
+    // Flange size: a range to look in, because guidance differs (nipple size up to about 4 mm bigger). Needs a lactation consultant's check.
     size: { init: (w, st) => { st.mm = st.mm || 17; },
       apply: (w, st) => { const MM = []; for (let m = 12; m <= 26; m++) MM.push(m); const chip = w.querySelector('[data-pick]');
         chipText(chip, `${st.mm} mm`); setSel(chip, MM.map(m => `${m} mm`), MM.indexOf(st.mm), "__fv3Set(this,'mm',12+(+this.value))");
-        w.querySelector('[data-slot="flange"]').textContent = `${st.mm + 2} mm`; w.querySelector('[data-slot="ringtext"]').textContent = st.mm; } },
+        w.querySelector('[data-slot="flange"]').textContent = `${st.mm}–${st.mm + 4} mm`; w.querySelector('[data-slot="ringtext"]').textContent = st.mm; } },
     // How much milk: for his age and milk, both known from onboarding (no pickers).
     amount: { init: () => {},
       apply: (w) => { const f = w.classList.contains('fv3-amount_f'), d = days();
