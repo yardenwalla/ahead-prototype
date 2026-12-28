@@ -165,7 +165,7 @@
 
   /* Interactive pages: each keeps its state on the page element and redraws its own parts. */
   const nm = () => (typeof name === 'function' ? name() : 'Your baby');
-  const ageLabel = d => d < 14 ? `${d} day${d === 1 ? '' : 's'} old` : d < 60 ? `${Math.floor(d / 7)} weeks old` : `${Math.floor(d / 30.44)} months old`;
+  const ageLabel = d => d < 7 ? `${Math.max(1, d)} day${d < 2 ? '' : 's'} old` : d < 14 ? '1 week old' : d < 91 ? `${Math.floor(d / 7)} weeks old` : `${Math.floor(d / 30.44)} months old`;
   const setSel = (chip, opts, val, onchange) => { // a native picker laid over a sentence chip
     let sel = chip.querySelector('select'); if (!sel) { sel = document.createElement('select'); chip.appendChild(sel); }
     sel.innerHTML = opts.map((o, i) => `<option value="${i}"${i === val ? ' selected' : ''}>${o}</option>`).join('');
