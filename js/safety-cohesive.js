@@ -355,7 +355,7 @@
     stairs: { h1: '{S’ll} find the stairs fast.', lead: 'Babies can climb up long before they can get down safely, so gate them early.', vis: () =>
         pair([[PH('gate-screwed'), 'A wooden gate screwed into the wall and banister at the top of the stairs', 'Screwed in', 'Top or bottom', 'ok'], [PH('gate-pressure-mesh'), 'A mesh pressure gate held between the walls by pads at the bottom of the stairs', 'Pressure-fit', 'Bottom only', 'ok']], true),
       cards: () =>
-      storyC('One at the top, one at the bottom.', 'A gate that’s only pressed in can give way at the top.', icon('stairs'), ['gates'])
+      storyC('Gate both ends.', 'A gate that’s only pressed in can give way at the top.', icon('stairs'), ['gates'])
       + story('Two more quick checks.', '', `<div class="mk">${irow(A.eyes(), '', 'Railings and landings', 'Babies fit through gaps over 4 inches. Cover them.')}${irow(icon('lock'), 'pk', 'Laundry room and garage', 'Keep them shut, with a knob cover.')}</div>`, null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Gates only work when they’re closed.', 'Visitors and older kids forget. A little reminder goes a long way.'),
       next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
@@ -368,9 +368,9 @@
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
     bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: '{P} nursery may be ready, but your room and anywhere {s} {nap|naps} count, too.', vis: () => photoAt(PH('look-bedside'), 'A bedside table with a pill bottle, loose coins and button batteries within a baby’s reach', [['Medicine', 20, 62, 'b'], ['Coins', 41, 71, 'b'], ['Batteries', 73, 78, 'b']]),
       cards: () =>
-      storyC('Remember that bare crib?', 'It stays that way, even for naps.', A.crib(), ['cribspot'])
-      + storyC('That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}, so strap it to the wall.', A.dresser(), ['anchor'])
-      + storyC('Now, clear your bedside table.', 'Small things go in {p} mouth fast. Lock up medicines and batteries, and keep coins up high.', icon('lock'), null),
+      storyC('Start beside your bed.', 'Small things go in {p} mouth fast. Lock up medicines and batteries, and keep coins up high.', icon('lock'), null)
+      + storyC('Remember that bare crib?', 'It stays that way, even for naps.', A.crib(), ['cribspot'])
+      + storyC('That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}, so strap it to the wall.', A.dresser(), ['anchor']),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
     bathroom: { h1: 'The one room to keep shut.', lead: 'Water, medicines and razors are all in here, right where {s} can reach.', vis: () => photoAt(PH('look-bathroom'), 'A bathroom seen from a baby’s height, with the toilet lid up, medicine on the floor and a razor on the tub', [['Open toilet', 15, 22, 'r'], ['Medicine', 46, 55, 'b'], ['Razor', 91, 24, 'l']]),
       cards: () =>
@@ -529,11 +529,10 @@
       storyD('But won’t {s} get cold?', 'A sleep sack keeps {o} warm. Skip weighted ones.', D.sack())
       + feature('gtk', A.crib(), 'GOOD TO KNOW', 'On {p} back, every sleep.', 'It lowers SIDS risk, even if {s} {spit|spits} up. Skip loungers and inclined sleepers.'), next: 'cribspot' },
     cribspot: { stage: 'First setup', h1: 'Look around that little crib.', lead: '{S’ll} reach for cords sooner than you think, and one could wrap around {p} neck.', na: true,
-      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Away from the window', 28, Y(40), 'b'], ['Monitor 3 feet away', 90, Y(38), 'l']]),
+      heroVis: () => photoAt(PH('cribspot-hero'), 'A nursery with a bare crib away from a window with a cordless shade, and the baby monitor on a dresser across the room', [['Cordless shade', 71, Y(12), 'l'], ['Away from the window', 28, Y(40), 'b'], ['Monitor far away', 90, Y(38), 'l']]),
       cards: () =>
-      storyD('So give {p} crib some space.', 'Keep it away from the window, and anything with a cord out of reach.', A.crib())
-      + feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can still form a loop. Go cordless.')
-      + story('And that baby monitor?', 'Keep it and its cord at least 3 feet from {p} crib, even if it’s on the wall.', cribDiagram(), null), next: 'changing' },
+      story('How far is far enough?', 'At least 3 feet. That goes for the monitor and its cord, even if it’s on the wall.', cribDiagram(), null)
+      + feature('peach', D.window(), 'A LITTLE HEADS UP', 'Tying cords up isn’t enough.', 'Tied cords can still form a loop. Go cordless.'), next: 'changing' },
     changing: { stage: 'First setup', h1: 'Even newborns wiggle.', lead: 'Set out the diaper, wipes and clothes first, within your reach but not ' + mine() + '.', na: true,
       heroVis: () => photoAt(PH('changing-hero'), 'A parent changing a smiling baby, one hand on his tummy, with diapers, wipes and clothes laid out beside the pad', [['Supplies in reach', 12, 80, 'r'], ['One hand on {o}', 56, 66, 'r']]),
       cards: () =>

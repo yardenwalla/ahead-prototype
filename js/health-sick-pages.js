@@ -301,9 +301,9 @@
   /* ---------- Too much or the wrong medicine (Dec 28): the call comes first, never the dosing page ----------
      Sources: Poison Control (call right away, before symptoms; have the container, amount, time and weight ready); AAP: don't make a child vomit. */
   const poison = () => page('poison',
-    `<section class="hero hurg"><div class="herocopy">${lab('Too much, or the wrong medicine')}<h1>${F('Call Poison Help now.')}</h1><p>${F('Don’t wait for symptoms. It’s free, day or night, and they’ll tell you what to do.')}</p></div><a class="hpoison" href="tel:18002221222">${A.phone}<span>1-800-222-1222</span></a></section>`
-    + `<section class="card hcalls"><h2>${F('Any of these? Call 911 first.')}</h2>${band('Trouble breathing, a swollen face or lips, a seizure, or {s} won’t wake.')}</section>`
-    + sec('What they’ll ask you.', 'Not sure? Call anyway. A guess is fine.', trio([['med', 'What it was', 'Hold the bottle'], ['clock', 'How much', 'And when'], ['scale', '{P} weight', 'Or {p} age']]))
+    hero('Too much, or the wrong one', 'One quick call, right now.', 'Poison Help is free, day and night. Call even if {s} {seem|seems} fine.', `<a class="hpoison" href="tel:18002221222">${A.phone}<span>1-800-222-1222</span></a>`)
+    + corner('Call 911 instead if…', '{S} {have|has} trouble breathing, a swollen face or lips, a seizure, or won’t wake.', 'siren')
+    + sec('What will they ask you?', 'Not sure? A guess is fine.', trio([['med', 'What it was', 'Hold the bottle'], ['clock', 'How much', 'And when'], ['scale', '{P} weight', 'Or {p} age']]))
     + gtk('Don’t make {o} throw up.', 'It can do more harm. Wait for them to tell you what to give.', 'tummy'));
 
   /* ---------- Infant CPR: plain and fast, no jokes ---------- */
