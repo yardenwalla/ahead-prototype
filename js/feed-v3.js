@@ -351,7 +351,7 @@
       try { localStorage.setItem(CGK, JSON.stringify({ oz: st.oz, ev: st.ev, tp: st.tp })); } catch (e) {}
       const chips = w.querySelectorAll('[data-pick]'), d = days(), mo = Math.max(1, Math.floor(d / 30.44)), age = d < 91 ? `${Math.floor(d / 7)} weeks` : `${mo} month${mo === 1 ? '' : 's'}`;
       [[OZ, 'oz'], [EV, 'ev'], [TP, 'tp']].forEach(([o, k], i) => { chipText(chips[i], o[st[k]]); setSel(chips[i], o, st[k], `__fv3Set(this,'${k}',+this.value)`); });
-      w.querySelector('[data-slot="who"]').textContent = `${nm()} · ${age} · ${w.dataset.tpl === 'cg_fm' ? 'Formula' : 'Breast milk'}`;
+      w.querySelector('[data-slot="who"]').textContent = `${nm()} · ${age} · ${w.dataset.tpl === 'cg_fm' ? 'Formula' : window.FV3.feed() === 'Both' ? 'Breast milk or formula' : 'Breast milk'}`;
       const warm = w.querySelector('[data-warm]'); if (warm) warm.style.display = st.tp === 0 ? '' : 'none';
       const sh = w.querySelector('[data-share]'); if (sh) { sh.setAttribute('role', 'button'); sh.setAttribute('tabindex', '0'); sh.setAttribute('onclick', '__fv3Share(this)'); sh.setAttribute('onkeydown', kb); } } };
   // Share the cheat sheet as text: everything above the button, in the order a caregiver uses it.
