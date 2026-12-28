@@ -837,3 +837,86 @@
 #main .fdx.fw .dnalarm small{display:block;font:500 14px/1.3 Figtree,sans-serif;color:#5f5054}
 #main .fdx.fw .dnalarm b{display:block;font:750 22px/1.25 Figtree,sans-serif;color:#883b5e}
 #main .fdx.fw .tl3 small:empty{display:none}
+
+#main .fdx.fw .pushrelax{margin-top:14px}#main .fdx.fw .pushrelax svg{max-height:128px}
+
+/* Newborn first pass (Dec 27) */
+#main .fdx .fvkeep.fv3{padding:0;margin:0;background:none}
+#main .fdx .fvkeep .x-cmpc{background:none!important;border-radius:0;padding:0;margin:0!important;box-shadow:none}
+#main .fdx.fw .sec .fvkeep,#main .fdx.fw .card>.fvkeep{margin-top:12px}
+#main .fdx.fw .mkpanel[hidden],#main .fdx.fw .tpanel[hidden]{display:none}
+#main .fdx.fw .drip{width:52px;height:58px;margin:0 auto 4px}
+#main .fdx.fw .bigline.solo{margin-top:12px}
+#main .fdx.fw .gapbar.bf .gb{grid-template-columns:1fr 4fr}
+#main .fdx.fw .amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#main .fdx.fw .amts>div{background:#faf6f3;border-radius:12px;padding:12px 6px;text-align:center;border:1.5px solid transparent}
+#main .fdx.fw .amts>.on{background:#fdf0f4;border-color:#883b5e}
+#main .fdx.fw .amts svg{width:36px;height:54px;display:block;margin:0 auto 6px}
+#main .fdx.fw .amts strong{display:block;font:700 18px/1.2 Figtree,sans-serif;color:#883b5e}
+#main .fdx.fw .amts span{display:block;font:400 14px/1.3 Figtree,sans-serif;color:#6b5a60;margin-top:2px}
+#main .fdx.fw .ratio{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin-top:12px;text-align:center}
+#main .fdx.fw .ratio>div{background:#faf6f3;border-radius:12px;padding:12px 4px}
+#main .fdx.fw .ratio svg{width:28px;height:28px;display:block;margin:0 auto 4px}
+#main .fdx.fw .ratio b{display:block;font:700 18px/1.2 Figtree,sans-serif;color:#883b5e}
+#main .fdx.fw .ratio span{display:block;font:400 13.5px/1.3 Figtree,sans-serif;color:#6b5a60}
+#main .fdx.fw .ratio i{font:600 18px Figtree,sans-serif;color:#883b5e}
+#main .fdx.fw .wplan>div{display:grid;grid-template-columns:62px repeat(4,1fr);gap:6px;align-items:center;margin-top:6px}
+#main .fdx.fw .wplan .wh span{font:500 12.5px/1.2 Figtree,sans-serif;color:#6b5a60;text-align:center}
+#main .fdx.fw .wplan b{font:650 14px/1.2 Figtree,sans-serif}
+#main .fdx.fw .wplan div>i{height:38px;border-radius:10px;display:grid;place-items:center}
+#main .fdx.fw .wplan i svg{width:20px;height:20px}
+#main .fdx.fw .wplan .nu{background:#fbe6ec}#main .fdx.fw .wplan .bt{background:#e7effc}
+#main .fdx.fw .wplan p{display:flex;align-items:center;gap:6px;margin:10px 0 0;font:400 13.5px Figtree,sans-serif;color:#6b5a60}
+#main .fdx.fw .wplan p i{width:12px;height:12px;border-radius:4px;display:inline-block}#main .fdx.fw .wplan p .bt{margin-left:10px}
+#main .fdx.fw .dl2>div{display:grid;grid-template-columns:62px 1fr;align-items:center;margin-top:6px}
+#main .fdx.fw .dl2 span{font:500 14px Figtree,sans-serif;color:#3d3236}
+#main .fdx.fw .dl2 svg{width:100%;height:auto;display:block}
+#main .fdx.fw .itiles svg.drip{width:52px;height:58px;margin:0 auto 4px}
+#main .fdx.fw .bigline.solo{display:block;background:#fdf0f4;border-radius:12px;padding:12px 14px}#main .fdx.fw .bigline.solo strong{display:block}
+#main .fdx.fw .gapbar.bf .gt span:nth-child(2){left:20%}
+#main .fdx .fvkeep .x-bld>div{padding-left:4px!important;padding-right:4px!important}#main .fdx .fvkeep .x-bld b{font-size:16px!important;white-space:nowrap}#main .fdx .fvkeep .x-bld small{font-size:13px!important}
+
+/* Second pass, pages 22 to 48 */
+#main .fdx.fw .lenb>div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin-top:10px}
+#main .fdx.fw .lenb>div:first-child{margin-top:0}
+#main .fdx.fw .lenb b{grid-column:1/-1;font:650 15px/1.3 Figtree,sans-serif}
+#main .fdx.fw .lenb p{margin:0;background:#f6efe9;border-radius:12px;height:40px;padding:0}
+#main .fdx.fw .lenb p span{display:grid;place-items:center;height:40px;border-radius:12px;background:#883b5e;color:#fff;font:650 14px Figtree,sans-serif;white-space:nowrap}
+#main .fdx.fw .m3{display:flex}#main .fdx.fw .m3 svg{width:22px;height:22px;margin-left:-3px}
+#main .fdx.fw .tscale{width:100%;height:auto;display:block}
+#main .fdx.fw .acts em{font:650 14px/1.3 Figtree,sans-serif;color:#883b5e;margin-top:auto;padding-top:8px}
+#main .fdx.fw .ratio .on{background:#fdf0f4}
+#main .fdx.fw .pstep{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #f0e8e2}
+#main .fdx.fw .pstep:first-child{border-top:0;padding-top:0}#main .fdx.fw .pstep:last-child{padding-bottom:0}
+#main .fdx.fw .pstep img{width:96px;height:96px;object-fit:cover;border-radius:12px;display:block}
+#main .fdx.fw .pstep h2{margin:0 0 4px;font-size:18px;line-height:1.25}
+#main .fdx.fw .pstep p{margin:0;font:400 15px/1.4 Figtree,sans-serif;color:#5c4d53}
+#main .fdx.fw .wplan .sh{background:#fbeedd}#main .fdx.fw .wplan p .sh{margin-left:10px}
+#main .fdx.fw .viz .tabs3{margin-bottom:12px}#main .fdx.fw .viz .lead2{margin:12px 0 0}
+#main .fdx.fw .wprog{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:center;text-align:center}
+#main .fdx.fw .wprog span{display:block;font:400 14px Figtree,sans-serif;color:#6b5a60}
+#main .fdx.fw .wprog svg{width:72px;max-width:100%;height:24px;display:block;margin:6px auto}
+#main .fdx.fw .wprog b{display:block;font:650 15px Figtree,sans-serif}#main .fdx.fw .wprog i{color:#c9a8b6;font-style:normal}
+#main .fdx.fw h1 span[hidden],#main .fdx.fw p span[hidden]{display:none}
+#main .fdx .fvkeep .x-big2 em{white-space:nowrap}
+#main .fdx.fw .viz .tabs3{display:flex;gap:6px}#main .fdx.fw .viz .tabs3>a{flex:1 1 auto;padding-left:7px;padding-right:7px;font-size:13.5px;white-space:nowrap}
+#main .fdx.fw .itiles svg[viewBox="0 0 90 72"],#main .fdx.fw .itiles svg[viewBox="0 0 90 60"]{width:84px;height:auto;max-width:100%;margin:0 auto 6px}
+#main .fdx.fw .msr2{width:100%;height:auto;display:block}
+
+/* Third pass, Dec 27 */
+#main .fdx.fw .wk2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#main .fdx.fw .wk2>div{background:#fdf0f4;border-radius:12px;padding:12px}
+#main .fdx.fw .wk2 span{display:block;font:400 14px/1.3 Figtree,sans-serif;color:#6b5a60}
+#main .fdx.fw .wk2 b{display:block;font:750 19px/1.3 Figtree,sans-serif;color:#883b5e;margin:2px 0 8px}
+#main .fdx.fw .wk2 svg{display:block;width:100%;height:auto}
+#main .fdx.fw .eyeA{display:block;width:100%;height:auto;margin-top:12px}
+#main .fdx.fw .viz .irows2{margin-top:0}
+#main .fdx.fw .viz .ddays.tabs3{margin-top:0}
+#main .fdx.fw .viz .ddays.tabs3:last-child{margin-bottom:0}
+#main .fdx.fw .viz .ddays+.tpanel,#main .fdx.fw .viz .tpanel{margin-top:0}
+#main .fdx.fw .mins{text-align:center;padding:4px 0 2px}
+#main .fdx.fw .mins strong{display:block;font:750 30px/1.15 Figtree,sans-serif;color:#883b5e}
+#main .fdx.fw .mins b{display:block;font:650 16px/1.3 Figtree,sans-serif;color:#20191c;margin-top:2px}
+#main .fdx.fw .mins p{margin:6px 0 0;font:400 15px/1.4 Figtree,sans-serif;color:#5c4d53}
+#main .fdx.fw .ir2 .il{display:flex;justify-content:space-between;align-items:center;min-height:40px;font:650 16px/1.3 Figtree,sans-serif;color:#883b5e;text-decoration:none;cursor:pointer}
+#main .fdx.fw .ir2 .il i{font-style:normal;color:#883b5e}
