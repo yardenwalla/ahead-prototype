@@ -1098,15 +1098,15 @@ const cheat=()=>{const v=csGet(),ex=extraCare(),
   prow=(im,t,x,w)=>`<div data-sh${w?` data-warm${v.tp?' hidden':''}`:''}><img src="${im}" alt=""><div><b>${t}</b><span>${x}</span></div></div>`,
   prep=(h,r)=>sec(`<h2>${h}</h2><div class="prows lr">${r.join('')}</div>`),
   warm=prow(F+'bm-warm.jpg','Warm it in warm water.','Never the microwave. It makes hot spots that can burn.',1),
-  cold=[prow(F+'pump-4.jpg','Keep it in the fridge.','Take it out when {s} {start|starts} getting hungry.'),warm],
+  chill=im=>[prow(im,'Keep it in the fridge.','Take it out when {s} {start|starts} getting hungry.'),warm],cold=chill(F+'pump-4.jpg'),
   // Under 2 months or born early, powder gets the hot-water steps (CDC).
   pow=ex?[prow(F+'formula-2.jpg','Boil the water first.','Wait 5 minutes, so it’s still hot enough to kill germs.'),prow(F+'formula-3.jpg','Water first, then powder.','Use the exact amounts on the label, then shake.'),prow(F+'formula-4.jpg','Cool it before you feed {o}.','Hold the closed bottle in cold water. Test a drop.')]
    :[prow(F+'formula-3.jpg','Water first, then powder.','Use the exact amounts on the label, then shake.'),warm],
-  rtf=[prow(F+'formula-rtf.jpg','Open and pour.','It’s ready as it is. Never add water.'),prow(F+'pump-4.jpg','Put the rest in the fridge.','Use it by the time on its label.'),warm],
+  rtf=[prow(F+'formula-rtf.jpg','Open and pour.','It’s ready as is. Never add water.'),prow(F+'ft-ready.jpg','Put the rest in the fridge.','Use it by the time on its label.'),warm],
   toss=(h,l)=>sec(`<h2>${h}</h2>${ktiles(l)}`),
   tb=['2 hours','out of the fridge'],sip=['1 hour','from {p} first sip'],
   TS={b:[tb,['2 hours','from {p} last sip']],m:[tb,sip],p:[['2 hours','from mixing'],sip],r:[sip]},
-  PR={b:cold,m:cold,p:pow,r:rtf},
+  PR={b:cold,m:chill(F+'powder-shake.jpg'),p:pow,r:rtf},
   pace=sec(`<h2>Follow {p} lead, not the ounces.</h2><div class="side"><img src="${N}bottle-dad.jpg" alt=""><p data-sh>Hold {o} close and never prop the bottle. Pauses are fine. Stop when {s’s} done.</p></div>`),
   body=k=>{const two=k.length>1,q=two?k[1]:k;
    return (k==='bm'?prep('Getting {p} bottle ready.',cold):two?prep('Getting {p} breast milk ready.',cold)+prep('Getting {p} formula ready.',PR[q]):prep('Getting {p} bottle ready.',PR[q]))
