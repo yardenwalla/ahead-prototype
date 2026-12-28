@@ -920,3 +920,19 @@
 #main .fdx.fw .mins p{margin:6px 0 0;font:400 15px/1.4 Figtree,sans-serif;color:#5c4d53}
 #main .fdx.fw .ir2 .il{display:flex;justify-content:space-between;align-items:center;min-height:40px;font:650 16px/1.3 Figtree,sans-serif;color:#883b5e;text-decoration:none;cursor:pointer}
 #main .fdx.fw .ir2 .il i{font-style:normal;color:#883b5e}
+
+/* Milk feeds, first pass, Dec 28 */
+#main .fdx.fw .cyc4{display:flex;align-items:center;gap:4px;margin-top:14px}
+#main .fdx.fw .cyc4>div{flex:1;background:#fdf0f4;border-radius:12px;padding:10px 4px;text-align:center}
+#main .fdx.fw .cyc4 small{display:block;font:400 13px/1.3 Figtree,sans-serif;color:#6b5a60}
+#main .fdx.fw .cyc4 svg{width:26px;height:26px;display:block;margin:4px auto}
+#main .fdx.fw .cyc4 b{font:650 15px/1.3 Figtree,sans-serif;color:#20191c}
+#main .fdx.fw .cyc4 i{font-style:normal;color:#883b5e}
+#main .fdx.fw .drops4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px}
+#main .fdx.fw .drops4 a{text-align:center;padding:10px 0;border-radius:12px;cursor:pointer;font:400 13px/1.3 Figtree,sans-serif;color:#5c4d53}
+#main .fdx.fw .drops4 a svg{width:28px;height:35px;display:block;margin:0 auto 6px}
+#main .fdx.fw .drops4 a.on{background:#fbe4ec;color:#883b5e;font-weight:650}
+#main .fdx.fw [data-mp]>.card{margin-top:12px}
+#main .fdx.fw .drops4 a span{letter-spacing:-.2px}
+#main .fdx.fw .fvkeep .x-lr .x-i{width:44px;height:44px;border-radius:50%;background:#fdf0f4!important;display:flex;align-items:center;justify-content:center}
+#main .fdx.fw .fvkeep .x-lr .x-i svg{width:24px;height:24px}

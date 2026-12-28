@@ -357,7 +357,7 @@
   // Share the cheat sheet as text: everything above the button, in the order a caregiver uses it.
   window.__fv3Share = (el) => { const card = el.closest('.x-cmpc') || el.parentElement, lines = [];
     card.querySelectorAll('.x-who, .x-mad, .x-sec small, .x-lr, .x-sec p').forEach(n => { if (n.offsetParent === null) return;
-      const t = n.classList.contains('x-mad') ? [...n.childNodes].map(c => c.nodeName === 'BR' ? '. ' : c.nodeName === 'SELECT' ? '' : c.textContent).join('').replace(/\s+/g, ' ').trim() + '.'
+      const t = n.classList.contains('x-mad') ? [...n.childNodes].map(c => c.nodeName === 'BR' ? '. ' : c.nodeName === 'SELECT' ? '' : (x => { if (x.querySelectorAll) x.querySelectorAll('select').forEach(y => y.remove()); return x.textContent; })(c.cloneNode(true))).join('').replace(/\s+/g, ' ').trim() + '.'
         : n.classList.contains('x-lr') ? '• ' + [...n.querySelectorAll('b, span:not(.x-i)')].map(x => x.textContent.trim()).join(' ') : n.textContent.trim();
       if (t) lines.push(t); });
     const text = lines.join('\n').replace(/\u00a0/g, ' ');
@@ -545,7 +545,7 @@
   function mlHome() { const n = pick.mtab != null ? pick.mtab : 2;
     return `<div class="fv3 fv3-mlhome fv3-mlhome_${n}">${render('mlhome_' + n, {}, root => root.querySelectorAll('[data-mtab]').forEach(f => {
       f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', +f.dataset.mtab === n); f.setAttribute('onclick', '__fv3MTab(this)'); f.setAttribute('onkeydown', kb); }))}</div>`; }
-  window.FV3 = { nbHome, mfHome, rfsHome, ffHome, mlHome, render, GO, subPage, PICK, goAttr, glance, nurse, todNow, days, feed };
+  window.FV3 = { nbHome, mfHome, rfsHome, ffHome, mlHome, render, GO, subPage, PICK, goAttr, glance, nurse, pumpOnly, todNow, days, feed };
   // Search: Vitamin D & iron can be found by name (no row on the Milk feeds or Ready for solids main pages, by design)
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:vdi', 'Feeding', 'Vitamin D & iron drops', 'Who needs them, and from when', 8191, 0]); } catch (e) {}
   // Search: weaning (nursing or pumping), found by name from any age; also opened from the Milk feeds hub, the one-bottle page and the pumping hub.
