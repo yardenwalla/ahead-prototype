@@ -723,7 +723,7 @@ const latch=()=>page(
   strip([[G+'latch-good.jpg',cap('Deep','A big mouthful'),'100% 50%'],[N+'latch-shallow.jpg',cap('Shallow','Just the tip'),'100% 50%']],'two'))
  +sec(`<h2>Wait for that big open mouth.</h2>${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wide mouth'],[G+'latch-in.jpg?v=2','Chin first']],'three')}${rows([['heart','Hold {p} shoulders, not {p} head.','{S} {need|needs} room to tip back.'],['spot','Breast in the way?','Support it with a C-shaped hand, fingers well back.']])}`)
  +sec(`<h2>So, is this a good one?</h2>${pair2(['Keep going','Comfortable, lips flipped out, deep sucks and swallows.'],['Try again','Pinching, clicking or dimpled cheeks.'])}${rows([['ring','Check your nipple after the feed.','Flattened or creased? Go a little deeper next time.']])}`)
- +sec(`<h2>Not quite? Start again.</h2><p class="lead">Slip a clean finger into the corner of {p} mouth to release the latch.</p>${lnk('A feed, start to finish','feedwalk')}`)
+ +sec(`<h2>Not quite? Start again.</h2><p class="lead">Slip a clean finger into the corner of {p} mouth to release the latch. Then try again.</p>${lnk('A feed, start to finish','feedwalk')}`)
  +gtk('Still pinching?','A lactation consultant can watch a feed with you, and may suggest a nipple shield.','heart')
  +help('Still can’t latch, or fewer wet diapers? Call {p} pediatrician promptly.'));
 
@@ -738,7 +738,7 @@ const flnurse=()=>page(
 // ---- Bottles ----
 const flbottle=()=>page(
  hero('HOW LONG BOTTLES TAKE','How long should this take?','{P} comfort matters more than the clock.',
-  `<div class="mins"><strong>15–20 min</strong><b>A typical feed</b><p><span>Sometimes quicker</span><span>Sometimes longer</span></p></div>`)
+  `<div class="mins"><strong>15–20 min</strong><b>A typical feed</b><p>Some are quicker, some take longer.</p></div>`)
  +sec(`<h2>Flying through it?</h2><p class="lead">Quick is fine if {s’s} calm. Gulping, spilling or coughing? Tip the bottle down for a break, then check {p} nipple.</p>${lnk('Find the right nipple flow','nipples')}`)
  +sec(`<h2>Or does it feel endless?</h2>${rows([['flow','Working hard for little milk?','The nipple may be clogged or too slow.','nipples'],['air','Squirming or pulling away?','Gas or reflux can slow {o} down.','gas']])}`)
  +help('Often over 30 minutes, or tired before {s’s} full?','Call {p} pediatrician.'));
@@ -919,7 +919,7 @@ const two=(t,b,p,h,x)=>`<p class="vh">${t}</p><svg viewBox="0 0 304 106" class="
 const dayp=()=>page(
  hero('EXCLUSIVELY PUMPING','Feed. Pump. Wash. Repeat.','Two routines, one day. No wonder it feels like a full-time job.',
   grow(two('An example day, not a schedule',[14,44,74,104,130,150,180,212,246,284],[28,58,90,118,142,168,198,230,266],'8–12 pumps a day','About as often as {s} {drink|drinks}, even if the times don’t match.'),
-   two('Your routines may start to look different.',[14,52,92,130,168,210,276],[30,80,128,176,226,284],'More flexibility, eventually.','Once your supply settles, often by 3–4 months, you may be able to space out your pumps.')+`<p class="vnote ctr">An example, not a schedule.</p>`,days()>=90))
+   two('Your routines may start to look different.',[14,52,92,130,168,210,276],[30,80,128,176,226,284],'More flexibility, eventually.','Once your supply settles, you may be able to space out pumps. {P} bottles and your pumps don’t have to match.')+`<p class="vnote ctr">An example, not a schedule.</p>`,days()>=90))
  +sec(`<h2>So, how do you fit it all in?</h2><p class="lead">On your own with {o}? Try it in this order.</p>${strip([[N+'bottle-paced.png','Feed {o}'],['assets/sleep/bassinetnap.jpg','Settle {o}'],[F+'pump-3.jpg','Pump, then wash']],'three')}`)
  +sec(`<h2>And when {s} {have|has} other plans?</h2>${rows([['bottle','Still eating at pump time?','Finish {p} feed first, then pump.'],['pause','Fussing while you pump?','Talk or sing to {o}, or pause and settle {o}.'],['clock','Missed one?','Pump when you can, and adjust the next gap if you need to.']])}`)
  +sec(`<h2>You worked hard for that milk.</h2>${side(F+'bm-bottle2.jpg','Not sure {s’ll} finish? Start with a little less, then add more if {s’s} still hungry.')}${lnk('How much to put in {p} bottle','amount')}`)
@@ -929,7 +929,7 @@ const dayp=()=>page(
 const pumphurts=()=>page(
  hero('PUMPING HURTS','Pumping shouldn’t pinch.','Don’t tough it out. Where and when it hurts can give you a clue.',
   pair2(['A gentle pull','Rhythmic and comfortable.'],['Pinching or rubbing','Worth fixing.']))
- +sec(`<h2>Let’s figure out what’s hurting.</h2>${rows([['ring','Rubbing the sides?','Your nipple should move freely in the tunnel. Find your flange size.','size'],['down','Hurts with every pull?','Turn down the suction. Stronger doesn’t mean more milk.'],['drop','Ouch in the first minute?','A little of your own milk may help your nipple glide. Check your pump’s guide before using oils or balms.']])}`)
+ +sec(`<h2>Let’s figure out what’s hurting.</h2>${rows([['ring','Rubbing the sides?','Your nipple should move freely without rubbing.'+`<a class="il"${H.GOA('size')}>Find your flange size<i>›</i></a>`],['down','Hurts with every pull?','Turn down the suction. Stronger doesn’t mean more milk.'],['drop','Ouch in the first minute?','A little of your own milk may help your nipple glide. Check your pump’s guide before using oils or balms.']])}`)
  +gtk('Sometimes it takes a second pair of eyes.','A lactation consultant can watch you pump and check your fit.','heart')
  +help('Pain that won’t ease, cracks or bleeding? Get feeding support.','A hot, painful breast with fever? Get medical advice today.'));
 
