@@ -38,7 +38,7 @@
     recipes: '!chg:Feeding:mock:recipes', next4: 'dirD:4', carepoop: '!chg:Daily rhythm:d:poop',
     // Meals (Dec 7–8 designs)
     mlideas: 'v3:mlideas', mlallergens: 'v3:mlallergens', mlfingers: 'v3:mlfingers', mlhub: 'v3:mlhub', mlamount: 'v3:mlamount', mlday: 'v3:mlday', mlone: 'v3:mlone',
-    wean: 'v3:wean', myprofile: '!profile', ffhub8: 'v3:wean', mlhub9: 'v3:wean',
+    wean: 'v3:wean', weanpump: 'v3:weanpump', myprofile: '!profile', ffhub8: 'v3:wean', mlhub9: 'v3:wean',
     mlthrow: 'v3:mlthrow', ffmilk: 'v3:ffmilk', mlmilk: 'v3:mlmilk', rfscups: 'v3:rfscups', devsigns: '!chg:Development:d:signs',
     mlhub0: 'v3:mlthrow', mlhub1: 'v3:ffrefuse', mlhub2: 'v3:mlmilk', mlhub3: 'v3:ffteeth', mlhub4: 'v3:ffsick', mlhub5: 'v3:ffpoopfirm', mlhub6: 'v3:ffpoopcolor', mlhub7: 'v3:ffrash', mlhub8: 'v3:rfsgag',
     // Food guide: today's food library, kept with updated copy (first-foods-brief, Dec 7)
@@ -149,6 +149,7 @@
     ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
     ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
     // Weaning: pumping-only families get the pump paces; everyone else the nursing page. Formula until 1, whole milk from 1 (CDC).
+    weanpump: () => 'wean_pump' + (pick.wpump || 0),
     wean: () => pumpOnly() ? 'wean_pump' + (pick.wpump || 0) : 'wean_nurse' + (pick.wnurse || 0),
     mlideas: 'ml_ideas', mlfingers: () => 'ml_fingers_' + (pick.fing || 0), mlhub: 'ml_hub', mlthrow: 'ml_throw', mlmilk: () => nurse() ? 'ml_milk_n' : 'ml_milk', mlamount: () => nurse() ? 'ml_amount_n' : 'ml_amount', mlday: () => nurse() ? 'ml_day_n' : 'ml_day', ffmilk: () => nurse() ? 'ff_milk_n' : 'ff_milk', mlone: 'ml_one', rfscups: 'rfs_cups',
     // Meals allergens assume all 9 are going; until then, the First foods tracker (with first-taste steps) is the right page.
