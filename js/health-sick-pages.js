@@ -250,7 +250,7 @@
       `<section class="hero hurg"><div class="herocopy">${lab('Urgent care')}<h1>${F('Call 911 now.')}</h1><p>${F('If you see any of these, don’t wait to see if they pass.')}</p></div>${signs([['lungs', 'Fighting for air', 'Grunting, or too breathless to cry or feed'], ['lips', 'Changing color', 'Blue, purple or gray lips or face'], ['moon', 'Won’t wake', 'Or {s’s} limp in your arms'], ['bolt', 'A seizure', 'Stiff or jerking, and not responding to you'], ['face2', 'Swollen face or lips', 'With hives, or trouble breathing after a food or medicine'], ['blood', 'Bleeding that won’t stop', '']])}</section>`
       + sec('Go to the ER now.', '', li([['eye', 'Ribs pulling in with each breath', 'Or nostrils flaring'], ['battery', 'A swallowed battery or magnet', 'Even if you’re not sure, and even if {s} {seem|seems} fine'], ['spots', 'Spots that don’t fade when pressed', 'With a fever? Call 911.'], ['tummy', 'Green or bloody vomit', ''], ['diaper', 'Hardly any wet diapers', 'Especially with sunken eyes, or if {s’s} very sleepy'], ['head', 'Vomiting after a bump on the head', 'Or acting differently']]))
       + (u3 ? headsup('Under 3 months, a fever can’t wait.', '100.4°F (38°C) or higher? Call {p} pediatrician right away, day or night.', 'thermo', [['How to check for a fever', H('sick-fever')]]) : '')
-      + sec('Need the steps right now?', '', shots([['health/cpr', 'Infant CPR', 'Won’t wake or breathe', '', '40% 50%', H('cpr')], ['feeding/choke-back', 'Choking', 'Can’t cough or cry', '', '', "openPage('chg:Feeding:safe')"], ['health/fall', 'A fall', 'Or a bump on the head', '', '50% 40%', H('fall')], ['health/med-measure', 'Too much medicine', 'Or the wrong one', '', '', H('medicine')]]))
+      + sec('Need the steps right now?', '', shots([['health/cpr', 'Infant CPR', 'Won’t wake or breathe', '', '40% 50%', H('cpr')], ['feeding/choke-back', 'Choking', 'Can’t cough or cry', '', '', "openPage('chg:Feeding:safe')"], ['health/fall', 'A fall', 'Or a bump on the head', '', '50% 40%', H('fall')], ['health/med-measure', 'Too much medicine', 'Or the wrong one', '', '', H('ph-poison')]]))
       + gtk('Not on the list?', 'If {s} {look|looks} very sick to you, that’s enough. You don’t need a match to get help.', 'heart'));
   };
 
@@ -298,6 +298,14 @@
       + `<section class="card hcalls"><h2>${F('Too much, or the wrong one?')}</h2>${crow('phone', 'Call Poison Help', 'Right away, even if {s} {seem|seems} fine. It’s free, day or night.')}${link(['Call 1-800-222-1222', 'tel:18002221222'])}${band('Trouble breathing, a swollen face or lips, or {s} won’t wake.')}</section>`);
   };
 
+  /* ---------- Too much or the wrong medicine (Dec 28): the call comes first, never the dosing page ----------
+     Sources: Poison Control (call right away, before symptoms; have the container, amount, time and weight ready); AAP: don't make a child vomit. */
+  const poison = () => page('poison',
+    `<section class="hero hurg"><div class="herocopy">${lab('Too much, or the wrong medicine')}<h1>${F('Call Poison Help now.')}</h1><p>${F('Don’t wait for symptoms. It’s free, day or night, and they’ll tell you what to do.')}</p></div><a class="hpoison" href="tel:18002221222">${A.phone}<span>1-800-222-1222</span></a></section>`
+    + `<section class="card hcalls"><h2>${F('Any of these? Call 911 first.')}</h2>${band('Trouble breathing, a swollen face or lips, a seizure, or {s} won’t wake.')}</section>`
+    + sec('What they’ll ask you.', 'Not sure? Call anyway. A guess is fine.', trio([['med', 'What it was', 'Hold the bottle'], ['clock', 'How much', 'And when'], ['scale', '{P} weight', 'Or {p} age']]))
+    + gtk('Don’t make {o} throw up.', 'It can do more harm. Wait for them to tell you what to give.', 'tummy'));
+
   /* ---------- Infant CPR: plain and fast, no jokes ---------- */
   const cpr = () => page('cpr',
     hero('Infant CPR', 'If {s} won’t wake or breathe.', 'Shout for help and start now. You don’t have to do it perfectly.',
@@ -313,7 +321,7 @@
 
   // The card kit, shared with Health's checkup subpages (js/health-checkup-pages.js).
   window.HSK_KIT = { F, A, g, INK, mo, days, milk, H, lab, pins, photo, heroArt, hero, link, sec, corner, rows, tiles, trio, shots, media, bubbles, after, gtk, headsup, urg, crow, band, calls, video, foot, page };
-  const PAGES = { 'sick-fever': fever, 'sick-temp': fever, 'sick-care': fever, 'sick-rectal': rectal, cold, 'sick-tummy': tummy, 'sick-diarrhea': () => tummyPage('runs'), fall, medicine, cpr, 'ph-ask': ask, 'ph-drink': drink, 'ph-skin': skin, 'ph-fussy': fussy, 'ph-urgent': urgent, 'ph-kit': kit };
+  const PAGES = { 'sick-fever': fever, 'sick-temp': fever, 'sick-care': fever, 'sick-rectal': rectal, cold, 'sick-tummy': tummy, 'sick-diarrhea': () => tummyPage('runs'), fall, medicine, 'ph-poison': poison, cpr, 'ph-ask': ask, 'ph-drink': drink, 'ph-skin': skin, 'ph-fussy': fussy, 'ph-urgent': urgent, 'ph-kit': kit };
   const base = window.changesRoute;
   window.changesRoute = function (p, ...rest) {
     const [, cat, screen, a] = String(p).split(':');

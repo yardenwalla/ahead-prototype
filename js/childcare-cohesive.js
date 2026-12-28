@@ -22,9 +22,9 @@
     const nm = typeof name === 'function' ? name() : 'your baby';
     return String(html).replace(/How’s \{s\} doing/g, they ? 'How are they doing' : 'How’s {s} doing').replace(/\{(s|S)’s\} been/g, (_, c) => (they ? (c === 'S' ? 'They’ve' : 'they’ve') : (c === 'S' ? cap(pr.s) : pr.s) + '’s') + ' been').replace(/\{s’s\}/g, ss()).replace(/\{S’s\}/g, cap(ss()))
       .replace(/\{(s|o|p|r)\}/g, (_, k) => pr[k]).replace(/\{S\}/g, cap(pr.s)).replace(/\{P\}/g, cap(pr.p))
-      .replace(/Maya/g, esc(nm))
       // The example share family's baby is "Mia"; never give it this baby's own name.
-      .replace(/<b>Mia<\/b>/g, nm === 'Mia' ? '<b>Leo</b>' : '<b>Mia</b>');
+      .replace(/<b>Mia<\/b>/g, nm === 'Mia' ? '<b>Leo</b>' : '<b>Mia</b>')
+      .replace(/Maya/g, esc(nm));
   };
 
   const FIX = '<style>#main div.ccx.ccx{width:auto;max-width:none;margin:0 -4px!important;padding:0!important}'

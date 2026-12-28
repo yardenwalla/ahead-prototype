@@ -307,7 +307,7 @@
     'balldrop': ['Drop it. Then wait.', 'Is {s} feeling around inside?', 'Good thinking. {S’s} looking for something {s} can’t see.', 'Check the ball.'],
     'rings': ['Take it apart first.', 'Hold the base for {o}.', 'It’s a lot easier when the post isn’t wobbling around.', 'Think about the post, too.'],
     'busy': ['Give {o} the tour.', 'Stuck on one latch?', 'Let {o} stay there. That’s the one {s’s} working on.', 'Pull on everything.'],
-    'push': ['Start from standing.', 'Is it running away from {o}?', 'Put a few books inside. The extra weight slows it down.', 'It has to hold {p} weight.'],
+    'push': ['Start from standing.', 'Is it running away from {o}?', 'Try it on carpet first. The wheels roll slower there.', 'It has to hold {p} weight.'],
     'pull': ['You go first.', '{S} {keep|keeps} looking back?', 'Walking while checking on a friend is a lot at once. Slow down with {o}.', 'Short cord, always with you.'],
     'sorter': ['One shape at a time.', 'Cover the other holes.', 'Use your hand, so the right one is the only one left.', 'Chunky is good.'],
     'puzzle': ['Just one piece out.', 'Almost in?', 'Help {o} give it a nudge, instead of fixing it for {o}.', 'Tug on the knobs.'],

@@ -45,12 +45,12 @@
     <g ${T} font-size="14" fill="#3c4540"><text x="14" y="28" font-weight="700" fill="${INK}">Birth weight</text><text x="88" y="124" text-anchor="middle" font-weight="700" fill="${INK}">The dip</text><text x="88" y="143" text-anchor="middle">First few days</text><text x="256" y="124" text-anchor="middle" font-weight="700" fill="${INK}">Back again</text><text x="256" y="143" text-anchor="middle">By 2 weeks</text></g></svg></div>`;
   const weight = () => page('weight',
     hero('First-week weight', '{S} packed extra water.', 'It comes off first, so the scale dips. Then milk brings {p} weight back up.', dipChart())
-    + sec('So, how much is a normal dip?', 'Often up to 7–10% of {p} birth weight. For an 8-pound baby, that looks like this:', `<div class="hckpair"><div><b>8 lb</b><small>At birth</small></div><i>→</i><div><b>7 lb 3 oz</b><small>At a 10% dip</small></div></div>`)
-    + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', '{S’ll} gain from day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
+    + sec('So, how much is a normal dip?', 'Up to 7–10% of birth weight is common. Any more needs a closer look.', `<div class="hckpair"><div><b>8 lb</b><small>At birth</small></div><i>→</i><div><b>7 lb 3 oz</b><small>At a 10% dip</small></div></div>`)
+    + media('What turns it around? Milk.', milk() === 'nurse' ? 'feeding/hold-cradle' : 'health/cold-feed', 'A baby feeding', '{S} often {start|starts} gaining by day 5.', 'Wake {o} to eat until {s’s} back to birth weight.', [['When can I stop waking {o}?', "openPage('chg:Feeding:mock:v3:wake')"]], '50% 40%')
     + sec('No scale? Check the diapers.', 'What goes in comes out. Look for at least:', `<div class="hckdays">${[[1, 'Day 1'], [3, 'Day 3'], [5, 'Day 5']].map(([n, d]) => `<div><b>${n}+</b><small>wet</small><span>${d}</span></div>`).join('')}</div>`, [['Is {s} getting enough milk?', "openPage('chg:Feeding:milk')"]])
     + gtk('Still under {p} birth weight?', 'Some babies take closer to 3 weeks. They may just weigh {o} again.', 'scale')
     + corner('Dress {o} for a quick change.', '{S’ll} be weighed with nothing on, so pick clothes that come off fast.', 'shirt')
-    + `<section class="card hcalls"><h2>${F('When to call')}</h2>${crow('phone', 'Call {p} pediatrician today', 'Fewer wet diapers than above, or too sleepy to eat.')}</section>`);
+    + `<section class="card hcalls"><h2>${F('When to call')}</h2>${crow('phone', 'Call {p} pediatrician today', 'Fewer wet diapers than above, too sleepy to eat, or down more than 10%.')}</section>`);
 
   /* ---------- 1 month · How to read her growth chart: is a low number bad? → what's a percentile? → what are they measuring? → what if it moves? → what do I ask? ---------- */
   const growthChart = () => {
@@ -77,15 +77,19 @@
     hero('{P} first blood tests', 'One tiny poke, a few drops.', 'It’s usually a quick finger prick, right on your lap. Bring a snack for after.', photo('health/finger-prick', 'A baby on her dad’s lap looks at her finger while a nurse holds her hand', [], '50% 30%'))
     + sec('What are they looking for?', 'Two things you can’t always see at home.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Low iron</b><small>${F('{P} growing brain needs it.')}</small></div><div><span class="qicon c1">${A.house}</span><b>Lead</b><small>${F('Even a little can affect learning.')}</small></div></div>`)
     + sec('Will {s} need the lead test?', 'Some states test every baby. If yours doesn’t, mention any of these.', trio([['paint', 'Old paint', 'Homes before 1978'], ['tap', 'Old pipes', 'Lead in the water'], ['soil', 'Bare soil', 'By a busy road']]))
-    + corner('What if a result is high?', 'They may just need to recheck it. Lead on {p} skin can throw off a finger prick.', 'phone')
+    + corner('What if a result is high?', 'They’ll check again with a blood draw. Lead on {p} skin can throw off a finger prick.', 'phone')
     + media('And if {p} iron is low?', 'feeding/ing-beans', 'A bowl of beans', 'It often starts with food.', 'Meat, beans and iron-fortified cereal help. {S} may need drops, too.', [['Foods with plenty of iron', "openPage('chg:Feeding:mock:z_iron')"]])
     + foot('Ask when you’ll hear, good news or not.'));
 
   /* ---------- Vaccines: how many pokes? → what's each one for? → why again / why now? → what about winter? → how do I help? ---------- */
   // What each one is for: the illness first, because that's the why. The vaccine's name sits under it, to match the office's sheet.
   // (Dec 22: replaced a body map. Its dots read as where the shots go, and it made parents decode number, body part, vaccine and illness.)
-  const WHATFOR = age => [['whoop', 'Whooping cough', 'DTaP'], ['virus', 'Tetanus, diphtheria', 'DTaP, too'], ['lungs', 'Pneumonia', 'Pneumococcal'], ['head', 'Meningitis', 'Hib'], ['arms', 'Polio', 'Can cause paralysis'], ['tummy', 'Bad tummy bugs', 'Rotavirus drops'],
-    ...(age === 4 ? [] : [['drop', 'Hepatitis B', 'A liver infection'], ['ear', 'Ear infections', 'Pneumococcal, too']])];
+  const WHATFOR = age => [['whoop', 'Whooping cough', 'DTaP. It also covers tetanus and diphtheria'], ['lungs', 'Pneumonia', 'Pneumococcal. It helps with ear infections, too'], ['head', 'Meningitis', 'Hib, one cause of it'], ['arms', 'Polio', 'It can cause paralysis'], ['tummy', 'Bad tummy bugs', 'Rotavirus drops'],
+    ...(age === 4 ? [] : [['drop', 'Hepatitis B', 'A liver infection']])];
+  // Dec 28: one tile per vaccine, so the count matches the headline. The header shows why six vaccines can mean two pokes
+  // (one six-in-one shot covers DTaP, polio, Hib and hepatitis B; offices use different brands, so it's labeled as one example).
+  const pokes = () => `<div class="hviz hckpk"><p class="vh">${F('One way it can go · example')}</p>${[['syringe', 'One combined shot', 'DTaP, polio, Hib and hepatitis B'], ['syringe', 'One more shot', 'Pneumococcal'], ['drop', 'Drops by mouth', 'Rotavirus']].map(([k, b, d]) => `<div><span class="hic">${A[k]}</span><span><b>${F(b)}</b><small>${F(d)}</small></span></div>`).join('')}</div>`;
+  const doses = now => `<div class="hviz hckds">${[2, 4, 6].map((m, i) => `<div class="${m < now ? 'was' : m === now ? 'now' : ''}"><i>${i + 1}</i><b>${m} months</b><small>${['First', 'Second', 'Third'][i]} dose</small></div>`).join('')}</div>`;
   const list = age => `<div class="hck2 hckfor">${WHATFOR(age).map(([k, b, d], n) => `<div><span class="qicon c${n % 3}">${A[k]}</span><b>${b}</b><small>${F(d)}</small></div>`).join('')}</div>`;
   const held = () => photo('health/shots', 'A mom holding her baby close on her lap while a nurse gets ready', [['On your lap', 39, 56, 'l'], ['Thighs free', 46, 80, 'l']], '50% 45%');
   const RSV = age => ['cal', 'RSV', age < 8 ? 'One shot, if {s’s} not covered already.' : 'Only for some babies at higher risk.'];
@@ -106,7 +110,7 @@
       + winter(age) + foot('The first big round of shots comes at 2 months.'));
     if (age === 1) return page('vaccines',
       heroArt('Vaccines and screenings', 'One shot, or maybe none.', 'It’s about when {s} {get|gets} {p} next hepatitis B shot.', 'syringe')
-      + corner('Now, or at 2 months?', 'Either is fine. Waiting just adds one more shot to a busy day.', 'clock')
+      + corner('Now, or at 2 months?', '{P} doctor will help you choose. Waiting adds one more shot to a busy day.', 'clock')
       + winter(age) + foot(sure));
     if (age === 9) return page('vaccines',
       heroArt('Vaccines and screenings', 'Time to catch up, if you need to.', 'Up to date? There may be nothing due today.', 'syringe')
@@ -124,8 +128,8 @@
     const HEAD = { 2: ['Six vaccines, fewer pokes.', 'Some come combined, so it’s often 2 to 4 shots, plus drops by mouth.'], 4: ['Same ones, second dose.', 'It’s often just 2 or 3 shots, plus the drops by mouth.'], 6: ['Third time around.', 'You know this list by now. Some brands only need two doses.'] }[age];
     const WHY = { 2: ['Why so many, so soon?', 'These illnesses hit the youngest babies hardest, so protection starts early.', 'clock'], 4: ['Why the same ones again?', 'The first dose got things started. This one makes {p} protection stronger.', 'clock'], 6: ['Why a third dose?', 'Each dose builds on the last, so {p} protection gets stronger.', 'clock'] }[age];
     return page('vaccines',
-      heroArt(e, HEAD[0], HEAD[1], 'syringe')
-      + sec('What are they for?', 'All of these can hit babies hard.', list(age) + (age === 6 ? after('Hepatitis B and polio can wait until 18 months.') : age === 2 ? after('Had hepatitis B at 1 month? {S} can skip it today.') : ''))
+      hero(e, HEAD[0], HEAD[1], age === 2 ? pokes() : doses(age))
+      + sec('What are they for?', 'All of these can hit babies hard.', list(age) + (age === 6 ? after('Timing can vary for hepatitis B and polio. Ask which ones are due today.') : age === 2 ? after('Had hepatitis B at 1 month? {S} can skip it today.') : ''))
       + corner(WHY[0], WHY[1], WHY[2])
       + sec('And during the shots?', comfort(age), held())
       + sniffle() + winter(age)
