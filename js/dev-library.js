@@ -259,7 +259,7 @@
     'bathcups': ['Bath cups', 'Bath time just got better.', 'Pouring, dripping and splashing can keep {o} busy while you wash.', ['Pour water slowly over {p} hands.', 'Give {o} a cup and let {o} splash.', 'Stack them on the side of the tub.'], 'They let the water out, so the cups dry. In the bath, always stay within arm’s reach.'],
     'scarfbox': ['Scarf pull box', 'It’s a tissue box, but allowed.', 'There’s always another one hiding in there. That’s the fun of it.', ['Tuck a scarf in with one corner showing.', 'Let {o} pull it out, and cheer.', 'Stuff them back in together.'], 'Light cotton squares are best. Stay right there while {s} {play|plays}, then put it away.'],
     'cups': ['Stacking cups', 'The toy with a hundred games.', 'They stack, they nest, they hide things. {S’ll} use them for months.', ['Stack two or three and let {o} knock them down.', 'Hide a toy under one, then lift it together.', 'Nest them, then pull them apart.'], 'It should be smooth all the way around, with no sharp seams.'],
-    'ball': ['Soft ball', 'Your turn. {P} turn. Your turn.', 'Rolling it back and forth is one of {p} first ways to take turns.', ['Sit facing {o} and roll it gently.', 'Cheer when it comes back, even sideways.', 'Roll it a little out of reach, and see if {s} {go|goes} for it.'], 'Fabric or knit works well, as long as it’s too big to fit in {p} mouth.'],
+    'ball': ['Soft ball', 'Your turn. Now {p} turn.', 'Rolling it back and forth is one of {p} first ways to take turns.', ['Sit facing {o} and roll it gently.', 'Cheer when it comes back, even sideways.', 'Roll it a little out of reach, and see if {s} {go|goes} for it.'], 'Fabric or knit works well, as long as it’s too big to fit in {p} mouth.'],
     'flap': ['Lift-the-flap books', 'There’s somebody under there.', 'It’s peekaboo, and {s} {get|gets} to run it.', ['Ask, “Where’s the bunny?” and lift the flap together.', 'Let {o} try the next one.', 'Read it again. {S’ll} want you to.'], 'Look for thick ones that won’t tear off in {p} hand.'],
     'roller': ['Rolling bell toy', 'Come back here!', 'It rolls just far enough away to be worth crawling after.', ['Roll it a little way in front of {o}.', 'Cheer {o} on as {s} {go|goes} after it.', 'Sit across from each other and roll it back and forth.'], 'It should be locked inside, with no way to get it out.'],
     'popup': ['Pop-up toy', 'Pop! Who did that? {S} did.', 'One push and up it comes. {S’s} learning that {p} hands make things happen.', ['Show {o} one button, then wait.', 'Cheer when it pops.', 'Push it back down together.'], 'If one’s stiff for you, it’s too hard for {o}. And no small parts.'],
@@ -307,7 +307,7 @@
     'balldrop': ['Drop it. Then wait.', 'Is {s} feeling around inside?', 'Good thinking. {S’s} looking for something {s} can’t see.', 'Check the ball.'],
     'rings': ['Take it apart first.', 'Hold the base for {o}.', 'It’s a lot easier when the post isn’t wobbling around.', 'Think about the post, too.'],
     'busy': ['Give {o} the tour.', 'Stuck on one latch?', 'Let {o} stay there. That’s the one {s’s} working on.', 'Pull on everything.'],
-    'push': ['Start from standing.', 'Is it running away from {o}?', 'Put a few books inside. The extra weight slows it down.', 'It has to hold {p} weight.'],
+    'push': ['Start from standing.', 'Is it running away from {o}?', 'Try it on carpet first. The wheels roll slower there.', 'It has to hold {p} weight.'],
     'pull': ['You go first.', '{S} {keep|keeps} looking back?', 'Walking while checking on a friend is a lot at once. Slow down with {o}.', 'Short cord, always with you.'],
     'sorter': ['One shape at a time.', 'Cover the other holes.', 'Use your hand, so the right one is the only one left.', 'Chunky is good.'],
     'puzzle': ['Just one piece out.', 'Almost in?', 'Help {o} give it a nudge, instead of fixing it for {o}.', 'Tug on the knobs.'],
@@ -342,10 +342,25 @@
       + S().sec('What’s worth getting now?', m[0], picks(m[1].map(id => toyTile(ref, id)), m[1].length === 3))
       + good(BLOCKS, 'Don’t pay extra for the word.', 'Any brand can use it. A pot and a wooden spoon count, too.', ['All toys for this age', 'chg:Development:d:toylist:' + ref])); };
   const WIDE = new Set(['balldrop', 'bathcups', 'busy', 'clothbook', 'crayons', 'drum', 'grabball', 'links', 'mirror', 'mobile', 'popup', 'pull', 'puzzle', 'roller', 'scarfbox', 'shaker', 'softblocks', 'teether', 'woodblocks', 'wrist']); // larger 3:2 photos, Dec 22
-  const toy = (ref, id) => { const t = TOY[id], x = TIP[id];
-    return S().page('toy', S().hero(t[0], t[1], t[2], `<img class="heroimage ${WIDE.has(id) ? 'dvl-toyw' : 'dvl-toy'}" src="${D}toy-${id}${WIDE.has(id) ? '-wide' : ''}.jpg?v=4" alt="${F(t[0])}">`) + steps(x[0], t[3])
-      + (x[4] ? `<section class="card"><h2>${F(x[1])}</h2><div class="media"><img src="${D + x[4]}.jpg" alt=""><div><span>${F(x[2])}</span></div></div></section>` : S().say(x[1], x[2]))
-      + good(BLOCKS, x[3], t[4], ['More toys for this age', D0 + 'toylist:' + ref])); };
+  // Dec 28: the picture shows the toy being played with, and the safety check gets its own photo where that helps.
+  const USE = {
+    balldrop: () => S().tiles([['use-balldrop-in', 'In it goes', 'And it’s gone', 'A baby pushing a ball into the hole on top of a wooden box'], ['use-balldrop-out', 'There it is', 'It never left', 'The same baby reaching for the ball in the tray']]),
+    rings: () => S().big('use-rings', 'A baby lifting a ring off a stacking toy while a parent holds the base', '50% 40%'),
+    ball: () => S().big('use-ball', 'A dad and baby rolling a soft ball to each other', '50% 50%'),
+    scarfbox: () => S().big('use-scarfbox', 'A baby pulling a small cloth out of a hole in a wooden box', '50% 50%'),
+    sorter: () => S().big('use-sorter', 'A baby about to drop a round block into a round hole', '50% 50%'),
+    popup: () => S().big('use-popup', 'A baby pressing a button as a little bear pops up', '50% 50%'),
+    push: () => S().big('use-push', 'A baby holding a push toy, with a parent close beside', '50% 50%'),
+    pull: () => S().big('use-pull', 'A baby pulling a wooden duck on a short cord', '50% 50%'),
+    cups: () => S().big('use-cups', 'A baby lifting a cup and finding a toy bunny underneath', '50% 50%'),
+    roller: () => S().big('use-roller', 'A baby crawling after a rolling wooden toy', '50% 50%'),
+    wrist: () => S().big('use-wrist', 'A baby on a mat looking toward a soft rattle on one wrist', '50% 50%') };
+  const CHECK = { ball: ['Give it a good squeeze.', 'use-ball-squeeze', 'Still too big for {p} mouth when it’s squashed? Then it’s a good one.'] };
+  const toy = (ref, id) => { const t = TOY[id], x = TIP[id], c = CHECK[id];
+    return S().page('toy', S().hero(t[0], t[1], t[2], USE[id] ? USE[id]() : `<img class="heroimage ${WIDE.has(id) ? 'dvl-toyw' : 'dvl-toy'}" src="${D}toy-${id}${WIDE.has(id) ? '-wide' : ''}.jpg?v=4" alt="${F(t[0])}">`) + steps(x[0], t[3])
+      + (x[4] && !(USE[id] && id === 'ball') ? `<section class="card"><h2>${F(x[1])}</h2><div class="media"><img src="${D + x[4]}.jpg" alt=""><div><span>${F(x[2])}</span></div></div></section>` : S().say(x[1], x[2]))
+      + (c ? `<section class="card"><h2>${F(c[0])}</h2><div class="media"><img src="${D + c[1]}.jpg" alt=""><div><span>${F(c[2])}</span></div></div></section>` : '')
+      + good(BLOCKS, x[3], c ? 'Fabric or knit works well.' : t[4], ['More toys for this age', D0 + 'toylist:' + ref])); };
 
   /* ---------- Books ----------
      Read together from birth; what fits changes with age (AAP early literacy; HealthyChildren.org). */

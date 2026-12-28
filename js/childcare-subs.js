@@ -75,13 +75,13 @@
     ['Hours', ['Set hours. Ask what happens if you’re late.', 'Set hours, but often more flexible.', 'Your schedule, once you’ve agreed on it.', 'Whatever you work out together.']],
     ['Attention', ['Shared. Ask how many babies per teacher.', 'Shared. Ask how many kids, and what ages.', 'Just {o}, unless it’s a share.', 'Just {o}, unless they’re watching others.']],
     ['Cost', ['Tuition.', 'Tuition, often similar to a center’s.', 'Their pay, plus employer taxes.', 'Whatever you agree on.']],
-    ['Sick days', ['{S} {stay|stays} home.', '{S} {stay|stays} home.', 'They can usually still come.', 'They can usually still help.']],
-    ['Days off', ['Usually covered by someone else.', 'They may close, so have a backup.', 'You’ll need a backup.', 'You’ll need a backup.']]];
+    ['Sick days', ['{S} {stay|stays} home.', '{S} {stay|stays} home.', 'Agree which illnesses they’ll cover.', 'Often easier, but ask first.']],
+    ['Days off', ['Someone else usually covers. Ask about closures.', 'They may close, so have a backup.', 'You’ll need a backup.', 'You’ll need a backup.']]];
   window.ccsCmp = (b, i) => { const c = b.closest('.card'); c.querySelectorAll('[data-q]').forEach(x => { x.hidden = +x.dataset.q !== i; }); c.querySelectorAll('.ccs-cq button').forEach((x, j) => { x.classList.toggle('on', j === i); x.setAttribute('aria-pressed', j === i); }); };
-  const cmpCard = h => card(h, 'Tap what matters most to you.', `<div class="ccs-cq" role="group" aria-label="What to compare">${CMP.map(([t], i) => `<button class="${i ? '' : 'on'}" aria-pressed="${!i}" onclick="ccsCmp(this,${i})">${t}</button>`).join('')}</div>`
-    + CMP.map(([, a], i) => `<div data-q="${i}"${i ? ' hidden' : ''}>${rows([['blocks', 'Daycare center', a[0], d('center')], ['house', 'Home daycare', a[1], d('home')], ['face', 'Nanny', a[2], d('nanny')], ['heart', 'Family care', a[3], d('family')]])}</div>`).join(''));
-  const compare = () => hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
-    + cmpCard('Here’s how they compare.')
+  const cmpCard = (h, on = 0) => card(h, 'Tap what matters most to you.', `<div class="ccs-cq" role="group" aria-label="What to compare">${CMP.map(([t], i) => `<button class="${i === on ? 'on' : ''}" aria-pressed="${i === on}" onclick="ccsCmp(this,${i})">${t}</button>`).join('')}</div>`
+    + CMP.map(([, a], i) => `<div data-q="${i}"${i !== on ? ' hidden' : ''}>${rows([['blocks', 'Daycare center', a[0], d('center')], ['house', 'Home daycare', a[1], d('home')], ['face', 'Nanny', a[2], d('nanny')], ['heart', 'Family care', a[3], d('family')]])}</div>`).join(''));
+  const compare = on => hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
+    + cmpCard('Here’s how they compare.', on)
     + gtk('coin', 'The weekly rate isn’t the whole story.', 'Factor in commuting, closures, deposits and backup care.')
     + plain('Still between two?', 'Visit both and see how the everyday details feel.', 'chats', link('When to start looking', d('plan')))
     + next('Next · before you decide', 'What will it really cost?', 'Look beyond the weekly rate.', d('pay'));
@@ -191,7 +191,7 @@
       + `<section class="card">${field('ccName', place ? 'Name of the place' : 'Their name', c.name, place ? 'For example, Little Oaks' : 'For example, Maria')}${field('ccContact', 'Phone or email (optional)', c.contact, '')}</section>`
       + card('After your call or visit', '', field('ccLiked', 'What stood out?', c.liked != null ? c.liked : c.notes, place ? 'The teachers were so warm…' : 'Got right down on the floor…', 1) + field('ccWorry', 'Anything that worried you?', c.worry, 'A TV on in the background…', 1) + field('ccConfirm', 'Still to confirm', c.confirm, 'Fees, hours, availability…', 1))
       + `<details class="card ccs-fold"${n ? ' open' : ''}><summary><span class="ic">${svg('list')}</span><span class="t"><b>The full checklist</b><small>${n} of ${Q.length} ticked. Optional.</small></span><b class="chev">›</b></summary><div class="cc-checks">${Q.map(q => `<label class="ccs-check"><input type="checkbox" data-k="${q.key}" ${(c.checks || []).includes(q.key) ? 'checked' : ''}><span><b>${q.q}</b>${q.a ? `<small>${q.a}</small>` : ''}</span></label>`).join('')}</div></details>`
-      + `<section class="card ccs-pick"><label class="ccs-check"><input type="checkbox" id="ccChosen" ${c.chosen ? 'checked' : ''}><span><b>We’ve chosen this one</b><small>${k === 'sitter' ? 'Saved as your sitter, with the care card ready to share.' : 'Moves you on to getting ready for day one.'}</small></span></label></section>`
+      + `<section class="card ccs-pick"><label class="ccs-check"><input type="checkbox" id="ccChosen" ${c.chosen ? 'checked' : ''}><span><b>We’ve chosen this one</b><small>${k === 'sitter' ? 'We’ll save them as your sitter, with the care card ready to share.' : 'Moves you on to getting ready for day one.'}</small></span></label></section>`
       + `<button class="ccs-save" onclick="ccSaveCand('${k}','${c.id}')">Save to shortlist</button>` + (isNew ? '' : `<button class="explore" onclick="ccRemoveCand('${k}','${c.id}')">Remove from shortlist</button>`);
   }
 
@@ -257,7 +257,7 @@
   }
   window.ccsBackupSaved = () => { if (typeof hubToast === 'function') hubToast('Backup contacts saved', 'They’re on the care card, too.'); };
   const start = () => { const m = age();
-    return heroPhoto('SETTLING IN', 'Drop-off isn’t the whole day.', 'A tearful goodbye can still turn into a happy morning. Ask what happens after you leave.', 'cohesive/tour-cry', '50% 25%', 'A caregiver holding and comforting an upset baby')
+    return `<section class="hero cc"><div class="herocopy"><div class="eyebrow">SETTLING IN</div><h1>Drop-off isn’t the whole day.</h1><p>A tearful goodbye can still turn into a happy morning. Ask what happens after you leave.</p></div><div class="ccs-tue two"><div>${[['settle-goodbye', '8:30 am', 'What you see', 'A teary baby reaching for a parent at drop-off'], ['settle-later', '9:15 am', 'What you don’t', 'The same baby playing happily with a caregiver']].map(([k, b, s, a]) => `<figure><img src="assets/childcare/cohesive/${k}.jpg" alt="${a}"><b>${b}</b><small>${s}</small></figure>`).join('')}</div></div>${SPARK}</section>`
       + plain('Before you head home, ask about {p} day.', 'How much did {s} drink? When did {p} last nap and feed end? It makes the evening a lot easier to plan.', 'eye')
       + card('Little by little, look for these.', '', tiles([['heart', 'Settling', 'Accepts comfort from {p} caregiver.'], ['blocks', 'Playing', 'Gets back to exploring.'], ['bottle', 'Eating and sleeping', 'Routines gradually feel easier.'], ['face', 'Familiar faces', 'Begins to recognize {p} caregiver.']]))
       + gtk('cal', 'It was just one rough day.', 'Look at the week, not one hard morning. Settling faster or drinking a little more? That’s progress.')
@@ -283,9 +283,9 @@
   const PAGES = { pack, fit, compare, plan, pay, help, ready, card: careCard, backup, start, act, 'hire-family': family };
   const base = window.changesRoute;
   window.changesRoute = function (p) {
-    const [, cat, screen, a] = p.split(':');
+    const [, cat, screen, a, q] = p.split(':');
     if (cat === CAT && screen === 'd' && !window.__ccsOld && !window.__ccxOld) {
-      if (PAGES[a]) return wrap(PAGES[a](), a);
+      if (PAGES[a]) return wrap(PAGES[a](a === 'compare' && q === 'hours' ? 1 : 0), a);
       let m = /^hire-(center|home|nanny|sitter)(?:-(\d))?$/.exec(a || '');
       if (m) { const H = HIRE[m[1]], i = Math.min(+m[2] || 0, H.pages.length - 1); return wrap(H.pages[i]().replace('@@SEG@@', seg(m[1], H.tabs, i)), a); }
       m = /^cand-(center|home|nanny|family|sitter)-(\w+)$/.exec(a || ''); if (m) return wrap(cand(m[1], m[2]), a);

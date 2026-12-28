@@ -357,9 +357,9 @@
       + story('Two more quick checks.', '', `<div class="mk">${irow(A.eyes(), '', 'Railings and landings', 'Babies fit through gaps over 4 inches. Cover them.')}${irow(icon('lock'), 'pk', 'Laundry room and garage', 'Keep them shut, with a knob cover.')}</div>`, null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Gates only work when they’re closed.', 'Visitors and older kids forget. A little reminder goes a long way.'),
       next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
-    kitchen: { h1: 'Who needs toys?', lead: 'Your cupboards are more fun than the toy box. Make one {p} own, and lock the rest.', cards: () =>
-      storyC('Save a drawer for {o}.', 'Bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
-      + story('What about the other cupboards?', 'Cleaners and pods go up high. Latch anything with knives, foil or plastic bags.',
+    kitchen: { h1: 'Who needs toys?', lead: 'Your cupboards are more fun than the toy box. Make one {p} own, and lock the rest.', vis: () => photoAt(PH('look-kitchen'), 'A baby on the kitchen floor beside an open low drawer of spoons and bowls, with latches on the other cabinets', [['{P} own drawer', 23, 30, 't'], ['Latched', 87, 10, 'l']]),
+      cards: () =>
+      story('What about the other cupboards?', 'Cleaners and pods go up high. Latch anything with knives, foil or plastic bags.',
         pair([[PH('storage-before2'), 'A low kitchen cabinet left open with cleaners and dishwasher pods inside', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after2'), 'The same cabinet closed with a child latch across the handles', 'Latched', 'Stays shut', 'ok']], true), ['storage'])
       + storyC('It’s not just what’s down low.', 'Push hot mugs back, tuck cords away, and turn pot handles in.', A.cup(), null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Got magnets on the fridge?', 'A swallowed magnet needs the ER. Move them up.'),
@@ -367,16 +367,18 @@
     bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: '{P} nursery may be ready, but your room and anywhere {s} {nap|naps} count, too.', cards: () =>
       storyC('Remember that bare crib?', 'It stays that way, even for naps.', A.crib(), ['cribspot'])
       + storyC('That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}, so strap it to the wall.', A.dresser(), ['anchor'])
-      + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast.', `<div class="fin-trio">${[['medicine', 'Medicines', 'Locked away'], ['coins', 'Coins', 'Up high'], ['battery', 'Batteries', 'Locked away']].map(([k, t, p]) => `<div><span class="fin-disc">${AHEAD_DRAW.svg(AHEAD_DRAW[k](SAND), INK)}</span><b>${t}</b><small>${p}</small></div>`).join('')}</div>`, null),
+      + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast. Lock them up, or move them up high.', photoAt(PH('look-bedside'), 'A bedside table with a pill bottle, loose coins and button batteries within a baby’s reach', [['Medicine', 20, 62, 'b'], ['Coins', 41, 71, 'b'], ['Batteries', 73, 78, 'b']]), null),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
-    bathroom: { h1: 'The one room to keep shut.', lead: 'Water, medicines and razors are all in here, right where {s} can reach.', cards: () =>
+    bathroom: { h1: 'The one room to keep shut.', lead: 'Water, medicines and razors are all in here, right where {s} can reach.', vis: () => photoAt(PH('look-bathroom'), 'A bathroom seen from a baby’s height, with the toilet lid up, medicine on the floor and a razor on the tub', [['Open toilet', 15, 22, 'r'], ['Medicine', 46, 55, 'b'], ['Razor', 91, 24, 'l']]),
+      cards: () =>
       story('Even when it’s not bath time.', 'Babies can drown in an inch or two. Lock the toilet lid, and empty the tub and any buckets.',
         pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true), ['pool'])
       + story('And at bath time?', 'Stay within arm’s reach, and test the water with your wrist first.',
         `<div class="bignum"><span class="ic">${icon('thermo')}</span><div><strong>120°F</strong><small>${F('Set your water heater no higher.')}</small></div></div>`, null)
       + storyC('Finished getting ready?', 'Lock away medicines, razors and hot tools.', icon('lock'), null),
       next: ['Next · Outside & water', 'That’s nearly the whole house.', 'Let’s head outside.', 'outside'] },
-    outside: { h1: '{P} world just got a lot bigger.', lead: 'Once {s’s} on the move, an open door can lead to water, tools or the street.', cards: () =>
+    outside: { h1: '{P} world just got bigger.', lead: 'Once {s’s} on the move, an open door can lead to water, tools or the street.', vis: () => photoAt(PH('look-outside'), 'A baby crawling toward an open back door with a pool outside', []),
+      cards: () =>
       storyC('Where could {s} get to?', 'Latch the outside and garage doors, and keep balconies clear of anything to climb.', icon('home'), null)
       + story('And anywhere there’s water.', 'A pool needs a fence at least 4 feet high on all four sides, with a self-closing, self-latching gate.', poolDiagram(), ['pool'])
       + feature('gtk', A.water(), 'GOOD TO KNOW', 'Even with a fence.', 'Stay within arm’s reach whenever {s’s} near water. Empty wading pools and buckets after use.')
@@ -506,7 +508,7 @@
   const tile2 = (cls, d, t, sub) => `<div class="tile ${cls}"><span class="td">${d}</span><b>${F(t)}</b><small>${F(sub)}</small></div>`;
   const mkPinch = () => `<div class="mk">${pair([[PH('pinch-fold'), 'Fingers pinching up a loose fold in the harness strap', 'Can pinch a fold?', 'Tighten the straps.', 'no'], [PH('pinch-snug'), 'Fingers sliding off a flat, snug harness strap', 'No extra fabric?', 'That’s snug.', 'ok']], true)}</div>`;
   const mkRoll = () => `<div class="mk">${pair([['assets/dev/roll-back-tummy.jpg', 'A baby who has rolled onto the tummy', 'Rolls one way', 'Gently turn {o} back.', null], ['assets/sleep/tummy.jpg', 'A baby asleep on the tummy in a bare crib', 'Rolls both ways', '{S} can stay put.', null]])}</div>`;
-  const mkTube = () => `<div class="mk"><div class="tubeD" role="img" aria-label="A small toy beside an empty toilet paper tube">${D.tube()}<span class="sceneCaption">${F('An empty toilet paper tube')}</span></div></div>`;
+  const mkTube = () => `<div class="mk">${pair([[PH('tube-fits'), 'A coin and a toy wheel sitting inside an empty toilet-paper tube', 'It fits', 'Keep it up high.', 'no'], [PH('tube-toobig'), 'A soft ball resting on top of a toilet-paper tube, too big to fit', 'Too big to fit', 'Much safer to play with.', 'ok']], true)}</div>`;
   const mkItems = () => `<div class="mk"><div class="item"><span class="iconTile">${D.remote(SAND)}</span><div><b>${F('Button batteries')}</b><p>${F('Keep remotes and key fobs away unless a screw locks the battery cover.')}</p></div></div><div class="item"><span class="iconTile pk">${D.magnet(PEACH)}</span><div><b>${F('Loose magnets')}</b><p>${F('Put them well out of reach.')}</p></div></div></div>`;
   const STEP_STORY = {
     seat: { stage: 'First setup', h1: 'Ready for that first ride?', lead: '{S’ll} ride rear-facing in the back seat, never in front of an active airbag.', na: true,

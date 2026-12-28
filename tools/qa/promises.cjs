@@ -310,7 +310,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     const a = family(age), toys = open(a, `chg:Development:d:toys:${ref}`);
     check((toys.match(/dvl-best"/g) || []).length === 3 && toys.includes(`chg:Development:d:toylist:${ref}`), `Toys at ${age} months: three picks, then all of them a tap away`);
     for (const k of Object.keys(lead)) lead[k].push(...((open(a, `chg:Development:d:${k}:${ref}`).match(/class="herocopy">[\s\S]*?<p>([^<]+)</) || [])[1] || '').split(/(?<=[.?!]) /).filter(x => !/usually up for|Most babies do these|suits the moment/.test(x)));
-    for (const m of new Set(open(a, `chg:Development:d:toylist:${ref}`).match(/toy:\d+:toy-[a-z-]+/g))) { const h = [...open(a, 'chg:Development:d:' + m).matchAll(/<h2>([^<]+)</g)].map(x => x[1]); how.push(h[0]); look.push(h[2]); check(h.length === 3, `${m} has its how, its trick and what to check`); }
+    for (const m of new Set(open(a, `chg:Development:d:toylist:${ref}`).match(/toy:\d+:toy-[a-z-]+/g))) { const h = [...open(a, 'chg:Development:d:' + m).matchAll(/<h2>([^<]+)</g)].map(x => x[1]); how.push(h[0]); look.push(h[h.length - 1]); check(h.length === 3 || (h.length === 4 && h[2] === "Give it a good squeeze."), `${m} has its how, its trick and what to check`); }
   }
   for (const k of Object.keys(lead)) check(lead[k].length >= 5 && new Set(lead[k]).size === lead[k].length, `${k}: opens with a new line at every age (${lead[k].join(' · ')})`);
   check(new Set(how).size === how.length && new Set(look).size === look.length, 'Every toy page has its own headings');
@@ -356,7 +356,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     [5.5, 3, 'd:predictable', /each one depends on when (he|she|they) last woke up/, /line up/],
     [8.5, 4, 'd:regular', /regular times help (his|her|their) body expect sleep/, null],
     [8.5, 4, 'd:moves', /learn to stand before they learn to sit back down/, /4-month/],
-    [5.5, 3, 'd:naphelp:skip', /Fighting that last nap/, null], [8.5, 4, 'd:naphelp:skip', /No afternoon nap/, null],
+    [5.5, 3, 'd:naphelp:skip', /How long do you keep trying\?[\s\S]*Still not happening/, null], [8.5, 4, 'd:naphelp:skip', /How long do you keep trying\?[\s\S]*Getting close to bedtime/, null],
     [4.6, 2, 'd:props', /Not hungry/, null], [4.6, 2, 'd:settle4', /drift off in the crib/, null],
     [0.5, 0, 'd:transfer', /Walk About 5 min[\s\S]*Sit 5–\u2060?8 min/, null]]) {
     const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
@@ -371,7 +371,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     check(head.test(h1), `Sleep ${route} at ${age} months opens on its card's question ("${h1}")`);
     check([0, 1, 2, 3, 4].some(i => open(a, `chg:Sleep:s:${i}`).includes(`chg:Sleep:${route}`)), `A Sleep stage links to ${route}`); }
   // Dec 22 (Yarden): insider tips, and pages that fit the baby's age.
-  for (const [age, route, tip] of [[0.5, 'd:transfer', /flops back down/], [2.2, 'd:daynight', /cold wipe[\s\S]*No need to tiptoe/], [1.5, 'd:crying', /hair can wrap/], [7, 'd:crying', /hair around a finger or toe[\s\S]*Check them all[\s\S]*Call right away/], [8.5, 'd:away', /pants hanger/], [0.5, 'd:fussy:young', /Eat dinner early/]])
+  for (const [age, route, tip] of [[0.5, 'd:transfer', /still and breathing slowly/], [2.2, 'd:daynight', /cold wipe[\s\S]*No need to tiptoe/], [1.5, 'd:crying', /hair can wrap/], [7, 'd:crying', /hair around a finger or toe[\s\S]*Check them all[\s\S]*Call right away/], [8.5, 'd:away', /pants hanger/], [0.5, 'd:fussy:young', /Eat dinner early/]])
     check(tip.test(text(open(family(age), `chg:Sleep:${route}`))), `Sleep ${route} at ${age} months has its insider tip`);
   { const g = text(open(family(8.5), 'chg:Sleep:d:safegrow')); check(!/ditch the swaddle|Soon (he|she|they)/.test(g) && /Which notch/.test(g), 'Safe sleep as the baby grows: past 7 months it leads with sitting and standing'); }
   // Dec 23 (Yarden: "too text dense like when to get help"): two short lists, never a paragraph; fussy evenings is its own page.
