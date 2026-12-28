@@ -749,7 +749,7 @@ const flbottle=()=>page(
  hero('HOW LONG BOTTLES TAKE','How long should this take?','{P} comfort matters more than the clock.',
   `<div class="mins"><strong>15–20 min</strong><b>A typical feed</b><p>Some are quicker, some take longer.</p></div>`)
  +sec(`<h2>Flying through it?</h2><p class="lead">Quick is fine if {s’s} calm. Gulping, spilling or coughing? Tip the bottle down for a break, then check {p} nipple.</p>${lnk('Find the right nipple flow','nipples')}`)
- +sec(`<h2>Or does it feel endless?</h2>${rows([['flow','Working hard for little milk?','It may be clogged or too slow. Held upside down, it should drip about once a second.','nipples'],['air','Squirming or pulling away?','Gas or reflux can slow {o} down.','gas']])}`)
+ +sec(`<h2>Or does it feel endless?</h2>${rows([['flow','Working hard for little milk?','Held upside down, the nipple should drip about once a second. If not, it may be clogged or too slow.','nipples'],['air','Squirming or pulling away?','Gas or reflux can slow {o} down.','gas']])}`)
  +help('Often over 30 minutes, or tired before {s’s} full?','Call {p} pediatrician.'));
 
 const drip=n=>`<svg viewBox="0 0 60 66" class="drip" aria-hidden="true"><path d="M20 4h20v9l-6 8v9H26v-9l-6-8z" fill="#fff" stroke="#883b5e" stroke-width="2" stroke-linejoin="round"/>${(n===1?[[30,42]]:n===2?[[30,38],[30,51]]:[[23,38],[37,38],[30,46],[21,55],[39,55]]).map(([x,y])=>`<path d="M${x} ${y-4}q4 5 0 8-4-3 0-8z" fill="#883b5e"/>`).join('')}</svg>`;
