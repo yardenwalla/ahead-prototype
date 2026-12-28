@@ -828,7 +828,7 @@ const gaps=x=>`<svg viewBox="0 0 70 22" aria-hidden="true"><path d="M5 11H65" st
 const weanp=()=>page(
  hero('WEANING FROM THE PUMP','Ready to stop pumping?','Your body makes less milk when you take out less. So pick a way, and go slowly.',
   tabs([['Fewer pumps',wprog([['Now',pips(5,5),'5 a day'],['Next',pips(4,5),'4 a day'],['Then',pips(3,5),'3 a day']])+`<p class="lead2">Drop your smallest pump first. Wait until you’re comfortable before the next.</p>`],
-   ['Shorter pumps',wprog([['Now',bar(66),'20 min'],['Next',bar(50),'15 min'],['Then',bar(33),'10 min']])+`<p class="lead2">Trim a few minutes at a time. Once a pump is short and comfortable, try dropping it.</p>`],
+   ['Shorter pumps',wprog([['Now',bar(66),'20 min'],['Next',bar(50),'15 min'],['Then',bar(33),'10 min']])+`<p class="lead2">Trim a few minutes at a time. Once it’s short and comfortable, try dropping it.</p>`],
    ['Longer gaps',wprog([['Now',gaps([7,26,45,64]),'3 hours'],['Next',gaps([9,35,61]),'4 hours'],['Then',gaps([15,55]),'5 hours']])+`<p class="lead2">Stretch the time between pumps a little. Comfortable? Stretch it again.</p>`]])+`<p class="vnote ctr">One way to start, about 3–4 days a step.</p>`)
  +sec(`<h2>Feeling too full?</h2>${rows([['drop','Pump just enough for relief.','Stop once you feel better, not empty.'],['snow','Cool things down.','A cold pack can ease swelling.'],['clock','Sore? Slow down.','Stay at this step a little longer.']])}`)
  +sec(`<h2>And what goes in {p} bottles?</h2><p class="lead">Under 1, your stored breast milk or formula. From 1, plain whole milk in a cup.</p>`)
@@ -938,7 +938,7 @@ const dayp=()=>page(
 const pumphurts=()=>page(
  hero('PUMPING HURTS','Pumping shouldn’t pinch.','Don’t tough it out. Where and when it hurts can give you a clue.',
   pair2(['A gentle pull','Rhythmic and comfortable.'],['Pinching or rubbing','Worth fixing.']))
- +sec(`<h2>Let’s figure out what’s hurting.</h2>${rows([['ring','Rubbing the sides?','Your nipple should move freely.'+`<a class="il"${H.GOA('size')}>Find your flange size<i>›</i></a>`],['down','Hurts with every pull?','Turn down the suction. Stronger doesn’t mean more milk.'],['drop','Ouch in the first minute?','Your milk may help your nipple glide. Check your pump’s guide before using oils.']])}`)
+ +sec(`<h2>Let’s figure out what’s hurting.</h2>${rows([['ring','Rubbing the sides?','Your nipple should move freely.'+`<a class="il"${H.GOA('size')}>Find your flange size<i>›</i></a>`],['down','Hurts with every pull?','Turn down the suction. Stronger doesn’t mean more milk.'],['drop','Ouch in the first minute?','Your milk may help your nipple glide. See your pump’s guide before using oil.']])}`)
  +gtk('Sometimes it takes a second pair of eyes.','A lactation consultant can watch you pump and check your fit.','heart')
  +help('Pain that won’t ease, cracks or bleeding? Get feeding support.','A hot, painful breast with fever? Get medical advice today.'));
 
