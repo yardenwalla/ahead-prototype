@@ -38,7 +38,7 @@
     recipes: '!chg:Feeding:mock:recipes', next4: 'dirD:4', carepoop: '!chg:Daily rhythm:d:poop',
     // Meals (Dec 7–8 designs)
     mlideas: 'v3:mlideas', mlallergens: 'v3:mlallergens', mlfingers: 'v3:mlfingers', mlhub: 'v3:mlhub', mlamount: 'v3:mlamount', mlday: 'v3:mlday', mlone: 'v3:mlone',
-    wean: 'v3:wean', myprofile: '!profile', ffhub8: 'v3:wean', mlhub9: 'v3:wean',
+    wean: 'v3:wean', weanpump: 'v3:weanpump', myprofile: '!profile', ffhub8: 'v3:wean', mlhub9: 'v3:wean',
     mlthrow: 'v3:mlthrow', ffmilk: 'v3:ffmilk', mlmilk: 'v3:mlmilk', rfscups: 'v3:rfscups', devsigns: '!chg:Development:d:signs',
     mlhub0: 'v3:mlthrow', mlhub1: 'v3:ffrefuse', mlhub2: 'v3:mlmilk', mlhub3: 'v3:ffteeth', mlhub4: 'v3:ffsick', mlhub5: 'v3:ffpoopfirm', mlhub6: 'v3:ffpoopcolor', mlhub7: 'v3:ffrash', mlhub8: 'v3:rfsgag',
     // Food guide: today's food library, kept with updated copy (first-foods-brief, Dec 7)
@@ -149,6 +149,7 @@
     ffface: 'ff_face', ffamount: () => nurse() ? 'ff_amount_n' : 'ff_amount', fftextures: () => 'ff_lumps_' + ((pick.lpath != null ? pick.lpath : lpathDefault()) ? 'blw_' : '') + (pick.lumps || 0), ffday: 'ff_day', ffhub: 'ff_hub',
     ffrefuse: 'ff_refuse', ffteeth: 'ff_teeth', ffsick: 'ff_sick', ffpoopfirm: 'ff_poop_firm', ffpoopcolor: 'ff_poop_color', ffrash: 'ff_rash',
     // Weaning: pumping-only families get the pump paces; everyone else the nursing page. Formula until 1, whole milk from 1 (CDC).
+    weanpump: () => 'wean_pump' + (pick.wpump || 0),
     wean: () => pumpOnly() ? 'wean_pump' + (pick.wpump || 0) : 'wean_nurse' + (pick.wnurse || 0),
     mlideas: 'ml_ideas', mlfingers: () => 'ml_fingers_' + (pick.fing || 0), mlhub: 'ml_hub', mlthrow: 'ml_throw', mlmilk: () => nurse() ? 'ml_milk_n' : 'ml_milk', mlamount: () => nurse() ? 'ml_amount_n' : 'ml_amount', mlday: () => nurse() ? 'ml_day_n' : 'ml_day', ffmilk: () => nurse() ? 'ff_milk_n' : 'ff_milk', mlone: 'ml_one', rfscups: 'rfs_cups',
     // Meals allergens assume all 9 are going; until then, the First foods tracker (with first-taste steps) is the right page.
@@ -165,7 +166,7 @@
 
   /* Interactive pages: each keeps its state on the page element and redraws its own parts. */
   const nm = () => (typeof name === 'function' ? name() : 'Your baby');
-  const ageLabel = d => d < 14 ? `${d} day${d === 1 ? '' : 's'} old` : d < 60 ? `${Math.floor(d / 7)} weeks old` : `${Math.floor(d / 30.44)} months old`;
+  const ageLabel = d => d < 7 ? `${Math.max(1, d)} day${d < 2 ? '' : 's'} old` : d < 14 ? '1 week old' : d < 91 ? `${Math.floor(d / 7)} weeks old` : `${Math.floor(d / 30.44)} months old`;
   const setSel = (chip, opts, val, onchange) => { // a native picker laid over a sentence chip
     let sel = chip.querySelector('select'); if (!sel) { sel = document.createElement('select'); chip.appendChild(sel); }
     sel.innerHTML = opts.map((o, i) => `<option value="${i}"${i === val ? ' selected' : ''}>${o}</option>`).join('');
@@ -264,11 +265,11 @@
           const lead = [...line2.childNodes].find(x => x.nodeType === 3); if (lead) lead.nodeValue = st.where === 0 ? 'It’s been on the ' : 'It’s been in the '; }
         w.querySelector('[data-slot="big"]').textContent = A[0]; w.querySelector('[data-slot="line"]').textContent = A[1];
       } },
-    // Flange size: start about 2 mm bigger than the nipple.
+    // Flange size: a range to look in, because guidance differs (nipple size up to about 4 mm bigger). Needs a lactation consultant's check.
     size: { init: (w, st) => { st.mm = st.mm || 17; },
       apply: (w, st) => { const MM = []; for (let m = 12; m <= 26; m++) MM.push(m); const chip = w.querySelector('[data-pick]');
         chipText(chip, `${st.mm} mm`); setSel(chip, MM.map(m => `${m} mm`), MM.indexOf(st.mm), "__fv3Set(this,'mm',12+(+this.value))");
-        w.querySelector('[data-slot="flange"]').textContent = `${st.mm + 2} mm`; w.querySelector('[data-slot="ringtext"]').textContent = st.mm; } },
+        w.querySelector('[data-slot="flange"]').textContent = `${st.mm}–${st.mm + 4} mm`; w.querySelector('[data-slot="ringtext"]').textContent = st.mm; } },
     // How much milk: for his age and milk, both known from onboarding (no pickers).
     amount: { init: () => {},
       apply: (w) => { const f = w.classList.contains('fv3-amount_f'), d = days();
@@ -544,7 +545,7 @@
   function mlHome() { const n = pick.mtab != null ? pick.mtab : 2;
     return `<div class="fv3 fv3-mlhome fv3-mlhome_${n}">${render('mlhome_' + n, {}, root => root.querySelectorAll('[data-mtab]').forEach(f => {
       f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0'); f.setAttribute('aria-pressed', +f.dataset.mtab === n); f.setAttribute('onclick', '__fv3MTab(this)'); f.setAttribute('onkeydown', kb); }))}</div>`; }
-  window.FV3 = { nbHome, mfHome, rfsHome, ffHome, mlHome, render, GO, subPage, PICK, goAttr, glance, nurse, todNow, days };
+  window.FV3 = { nbHome, mfHome, rfsHome, ffHome, mlHome, render, GO, subPage, PICK, goAttr, glance, nurse, todNow, days, feed };
   // Search: Vitamin D & iron can be found by name (no row on the Milk feeds or Ready for solids main pages, by design)
   try { if (Array.isArray(window.SEARCH_DEEP)) window.SEARCH_DEEP.push(['chg:Feeding:mock:v3:vdi', 'Feeding', 'Vitamin D & iron drops', 'Who needs them, and from when', 8191, 0]); } catch (e) {}
   // Search: weaning (nursing or pumping), found by name from any age; also opened from the Milk feeds hub, the one-bottle page and the pumping hub.
