@@ -389,24 +389,13 @@
     btI = k;
     root.querySelectorAll('[data-sw="bti"] [data-k]').forEach(x => { x.classList.toggle('active', x.dataset.k === k); x.setAttribute('aria-pressed', x.dataset.k === k); });
     const out = root.querySelector('[data-out="btans"]'); if (out) out.innerHTML = btAns();
-    const top = root.querySelector('.hero'); if (top) top.outerHTML = btHero();
   };
-  // Dec 28: the header follows the choice, so a 2 am waking isn't explained by a bedtime chart. Bars run 7 pm to 7 am.
-  // Light sleep after one 45–60 minute cycle: same source as the 4-month page. Lighter sleep toward morning: same as Up before 6.
-  const BTH = {
-    soon: ['Up again already?', 'After 45 minutes or so, {s} {drift|drifts} into lighter sleep. It’s easy to wake up there.', [['sl', .8], ['up', .5], ['sl', 10.7]], 'Up at 7:45 pm'],
-    split: ['Wide awake at 2 am?', 'Happy, and not sleepy at all? {S} may be getting a lot of {p} sleep by day.', [['sl', 7], ['up', 1], ['sl', 4]], 'Up from 2 to 3 am'],
-    early: ['Is that the birds?', 'Sleep gets lighter toward morning, so a little light or noise can wake {o}.', [['sl', 10], ['up', 2]], 'Up at 5 am'] };
-  const btHero = () => { const h = BTH[btI];
-    if (h) return hero('Bedtime trouble', h[0], h[1], `<div class="viz btn1"><p class="vh">${F('One night · example')}</p>${K().lanes([['', h[2].map(([k, n]) => [k, n, ''])]])}<div class="btk"><span>7 pm</span><span>1 am</span><span>7 am</span></div><div class="lanekey"><span><i class="sl"></i>${F('Asleep')}</span><span><i class="up"></i>${F(h[3])}</span></div></div>`);
-    const aw = AWAKE[Math.min(Math.max(stage(), 2), 4)];
-    const chart = `<div class="bt3">${[['Not sleepy', 'Too short'], ['Ready', aw], ['Overtired', 'Too long']].map(([t, o]) => `<div><i></i><b>${t}</b><small>${F(o)}</small></div>`).join('')}</div>`;
-    return hero('Bedtime trouble', 'Too tired, or not tired yet?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart); };
-  const bedtime = () => {
+  const bedtime = () => { const st = Math.min(Math.max(stage(), 2), 4), aw = AWAKE[st];
     if (!btI) btI = 'fight';
+    const chart = `<div class="bt3">${[['Not sleepy', 'Too short'], ['Ready', aw], ['Overtired', 'Too long']].map(([t, o]) => `<div><i></i><b>${t}</b><small>${F(o)}</small></div>`).join('')}</div>`;
     const pick = `<div class="napi" role="group" data-sw="bti">${BT.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === btI}" class="${k === btI ? 'active' : ''}" onclick="slsBt('${k}')">${F(t)}</button>`).join('')}</div><div data-out="btans">${btAns()}</div>`;
     const html = page('bedtime',
-      btHero()
+      hero('Bedtime trouble', cameFrom === 'd:hiccup:split' ? 'Wide awake at 2 am?' : cameFrom === 'd:hiccup:soon' ? 'Up again already?' : 'Too tired, or not tired yet?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart)
       + `<section class="card"><h2>${F('So, what’s happening?')}</h2>${pick}</section>`
       + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One change at a time.', p: 'Give each change a few nights before trying another.' })
       + sickLink()

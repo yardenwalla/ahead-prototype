@@ -179,19 +179,15 @@
     help({ ped: ['redness that comes back with the same food', 'a rash that cracks, oozes or spreads'], now: ['raised welts after eating'], fever: 1, em: ALLERGY }));
   // One job: today's outfit. Two clear parts, what to wear and then how to put it on (Yarden, Dec 22). Layers: AAP, Dressing Your Newborn.
   // Sleepwear and coats have their own pages, so they're one tap away, not repeated here.
+  // Dec 28 (Yarden: too busy): the link here says "How to dress {o}", and the card it sits in already covers one more layer and feeling {p} chest.
+  // So the page leads with how, and went from seven cards to four. Newborns dislike air on their skin; one half at a time (AAP, Dressing Your Newborn).
   const clothes = () => page('clothes',
-    top('Clothes', 'What should {s} wear today?', 'About what you’re wearing, plus one more layer.', 'onesie'),
-    sec('Start with a bodysuit.', 'Then build from there, depending on how warm it is.', wear([[S('wr-hot'), 'Hot, over 75°F', 'Just the bodysuit. One thin layer is enough.', 'A short-sleeve baby bodysuit'], [S('wr-mild'), 'A comfortable room', 'A bodysuit under footed pajamas, or a top and pants.', 'A baby bodysuit and footed pajamas'], [S('wr-cool'), 'Chilly', 'Add a sweater. Going outside? Add a hat, too.', 'A baby bodysuit, footed pajamas, a sweater and a hat']])),
-    sec('Getting it on is the tricky part.', 'Don’t push {p} arm. Reach in for {p} hand instead, and do the same for {p} feet.', shots([[S('cl-crown'), 'Over {p} head', 'Scrunch it like a crown, then stretch the neck wide.', 'A scrunched-up shirt sitting around the top of a baby’s head like a crown'], [S('cl-sleeve'), 'Then {p} hand', 'Go in through the cuff, hold {p} hand and slide the sleeve over it.', 'A parent’s fingers guiding a baby’s hand out of a sleeve']])),
-    // Dec 28: what to do when {s} fights it. Newborns dislike air on their skin, so top half on a lap, then lay down for the rest (AAP, Dressing Your
-    // Newborn). Older babies: on the floor, with a toy (Raising Children Network).
-    (stage() < 2
-      ? sec('What if {s} {cry|cries} the whole time?', 'Lots of newborns do. They don’t like the air on their skin.', rows([['arms', 'Do one half at a time', 'Top half on your lap, then lay {o} down for the rest.'], ['shirt', 'Pick snaps and zips', 'They’re quicker. Skip ties near {p} neck, since they can catch.']]))
-      : sec('What if {s} won’t stay still?', 'Dress {o} on the floor, with {p} outfit ready.', rows([['arms', 'Give {o} something to hold', 'Then do one arm at a time.'], ['shirt', 'Pick snaps and zips', 'They’re quicker. Skip ties near {p} neck, since they can catch.']]))),
-    sec('So, {are|is} {s} warm enough?', 'Feel the back of {p} neck. {P} hands can be cold when {s’s} not.', tag(S('step-neck'), 'A hand feeling the back of a baby’s neck', [['Feel here', 43, 65, 'l']]) + both([['Sweaty neck', 'Take a layer off.'], ['Cool neck', 'Add a layer.']])),
-    media('Here’s a trick for big blowouts.', S('cl-fold'), 'Two hands stretching the shoulder folds of a baby bodysuit', 'Pull it down, not over {p} head.', 'Those folds at the shoulders stretch wide, so it slides right off.'),
-    sec('What about bedtime and outdoors?', '', rows([['moon', 'For sleep', 'What to wear in a cool, mild or warm room.', `openPage('chg:Sleep:safe');setTimeout(()=>{const c=document.querySelector('[data-sw=warm]');c&&c.scrollIntoView({block:'center'})},150)`],
-      ['snow', 'For a cold day out', 'And why puffy coats come off in the car.', `openPage('chg:Out and about:d:cold')`]])));
+    hero('Clothes', 'Tiny sleeves, meet tiny arms.', 'Don’t push {p} arm through. Reach in for {p} hand instead.', `<div class="ckhow">${shots([[S('cl-crown'), 'Over {p} head', 'Stretch the neck wide', 'A scrunched-up shirt sitting around the top of a baby’s head like a crown'], [S('cl-sleeve'), 'Then {p} hand', 'Slide the sleeve over it', 'A parent’s fingers guiding a baby’s hand out of a sleeve']])}</div>`),
+    stage() < 2
+      ? corner('Crying the whole time?', 'Lots of newborns do. Dress the top half on your lap, then lay {o} down for the rest.', 'arms')
+      : corner('Won’t stay still?', 'Try the floor. Do one arm at a time, with a toy in {p} other hand.', 'arms'),
+    sec('So, what should {s} wear?', 'Snaps and zips are easiest. Skip ties, since they can catch near {p} neck.', `<div class="ck3">${[['wr-hot', 'Over 75°F', 'Just a bodysuit', 'A short-sleeve baby bodysuit'], ['wr-mild', 'Comfy room', 'Add pajamas', 'A baby bodysuit and footed pajamas'], ['wr-cool', 'Chilly', 'Add a sweater', 'A baby bodysuit, footed pajamas, a sweater and a hat']].map(([k, b, d, alt]) => `<div><img src="assets/${S(k)}.jpg" alt="${F(alt)}" loading="lazy"><b>${b}</b><small>${d}</small></div>`).join('')}</div>`),
+    media('Here’s a trick for big blowouts.', S('cl-fold'), 'Two hands stretching the shoulder folds of a baby bodysuit', 'Pull it down, not up.', 'Those shoulder folds stretch wide, so it slides right off.'));
   const nails = () => page('nails',
     top('Nails', '{P} nails are tiny, but sharp.', 'Scratches on {p} face? That’s why you’ll trim them once or twice a week.', 'clippers'),
     sec('Make it easier on yourself.', 'It’s much simpler when those little fingers aren’t moving.', trio([['moon', '{S’s} asleep', 'Try after a feed'], ['sun', 'Good light', 'So you can see'], ['arms', 'A helper', 'To hold {p} hand']])),
