@@ -75,13 +75,16 @@
   };
 
   /* ---------- 1 · Sleepy signs ---------- */
-  const signs = () => page('signs',
-    hero('Sleepy signs', 'Tired? {S} just woke up!', 'Newborns run out of steam fast. You don’t have to wait for a yawn or a cry.',
+  // Dec 28: "Fighting bedtime" sends 6-week to 4-month-olds here, so they get their own opening and awake time, not the newborn 45–60 minutes.
+  // 1–1½ hours matches the Longer nights page (CHOC, 3 months; Cleveland Clinic gives 1–2 hours at 1–3 months).
+  const signs = () => { const nb = stage() < 1; return page('signs',
+    hero('Sleepy signs', nb ? 'Tired? {S} just woke up!' : 'Too tired, or not tired yet?', nb ? 'Newborns run out of steam fast. You don’t have to wait for a yawn or a cry.' : 'Both can look like fighting sleep. {P} little signs can tell you which.',
       `<div class="viz" data-sw="signs"><p class="vh">${F('Little signs come first.')}</p>${seg('signs', [['away', 'Looking away'], ['eyes', 'Heavy eyes'], ['quiet', 'Going quiet']], 'away')}<div data-out="signs">${signsViz('away')}</div></div>`)
-    + sec('Where did the awake time go?', 'Many newborns are ready to sleep again after 45–60 minutes. That’s barely time for these.',
+    + (nb ? sec('Where did the awake time go?', 'Many newborns are ready to sleep again after 45–60 minutes. That’s barely time for these.',
       steps([['bottle', 'Feed', 'Milk first'], ['pajamas', 'Change', 'A fresh diaper'], ['moon', 'Sleep', 'Already!']]))
+      : sec('How long can {s} stay up now?', `About ${stage() === 1 ? '1–1½ hours' : AWAKE[Math.min(stage(), 4)]} at a time. Then go by how {s} {look|looks}.`, tiles([[S + 'tn-happy.jpg', 'Still wide awake?', 'Try again in 15 minutes.', '50% 30%'], [S + 'tn-tired.jpg', 'Rubbing {p} eyes?', 'Start winding down now.', '50% 30%']])))
     + sec('Let’s help {o} wind down.', '', rows([['sound', 'Make it quieter.', 'Dim the lights and pause the play.'], ['arms', 'Bring {o} close.', 'Rock or cuddle {o}. It’s okay if {s} {fall|falls} asleep in your arms.'], ['crib', 'Time for bed.', 'On {p} back, in a firm, flat, empty bed.']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'face', h: 'First sign was a cry?', p: 'That’s okay. Help {o} settle. You haven’t ruined the nap.' }));
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'face', h: 'First sign was a cry?', p: nb ? 'That’s okay. Help {o} settle. You haven’t ruined the nap.' : 'That’s okay. Help {o} settle, and start a little earlier next time.' })); };
 
   /* ---------- 2 · Your sleep ---------- */
   const yoursleep = () => page('yoursleep',
@@ -386,13 +389,24 @@
     btI = k;
     root.querySelectorAll('[data-sw="bti"] [data-k]').forEach(x => { x.classList.toggle('active', x.dataset.k === k); x.setAttribute('aria-pressed', x.dataset.k === k); });
     const out = root.querySelector('[data-out="btans"]'); if (out) out.innerHTML = btAns();
+    const top = root.querySelector('.hero'); if (top) top.outerHTML = btHero();
   };
-  const bedtime = () => { const st = Math.min(Math.max(stage(), 2), 4), aw = AWAKE[st];
-    if (!btI) btI = 'fight';
+  // Dec 28: the header follows the choice, so a 2 am waking isn't explained by a bedtime chart. Bars run 7 pm to 7 am.
+  // Light sleep after one 45–60 minute cycle: same source as the 4-month page. Lighter sleep toward morning: same as Up before 6.
+  const BTH = {
+    soon: ['Up again already?', 'After 45 minutes or so, {s} {drift|drifts} into lighter sleep. It’s easy to wake up there.', [['sl', .8], ['up', .5], ['sl', 10.7]], 'Up at 7:45 pm'],
+    split: ['Wide awake at 2 am?', 'Happy, and not sleepy at all? {S} may be getting a lot of {p} sleep by day.', [['sl', 7], ['up', 1], ['sl', 4]], 'Up from 2 to 3 am'],
+    early: ['Is that the birds?', 'Sleep gets lighter toward morning, so a little light or noise can wake {o}.', [['sl', 10], ['up', 2]], 'Up at 5 am'] };
+  const btHero = () => { const h = BTH[btI];
+    if (h) return hero('Bedtime trouble', h[0], h[1], `<div class="viz btn1"><p class="vh">${F('One night · example')}</p>${K().lanes([['', h[2].map(([k, n]) => [k, n, ''])]])}<div class="btk"><span>7 pm</span><span>1 am</span><span>7 am</span></div><div class="lanekey"><span><i class="sl"></i>${F('Asleep')}</span><span><i class="up"></i>${F(h[3])}</span></div></div>`);
+    const aw = AWAKE[Math.min(Math.max(stage(), 2), 4)];
     const chart = `<div class="bt3">${[['Not sleepy', 'Too short'], ['Ready', aw], ['Overtired', 'Too long']].map(([t, o]) => `<div><i></i><b>${t}</b><small>${F(o)}</small></div>`).join('')}</div>`;
+    return hero('Bedtime trouble', 'Too tired, or not tired yet?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart); };
+  const bedtime = () => {
+    if (!btI) btI = 'fight';
     const pick = `<div class="napi" role="group" data-sw="bti">${BT.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === btI}" class="${k === btI ? 'active' : ''}" onclick="slsBt('${k}')">${F(t)}</button>`).join('')}</div><div data-out="btans">${btAns()}</div>`;
     const html = page('bedtime',
-      hero('Bedtime trouble', cameFrom === 'd:hiccup:split' ? 'Wide awake at 2 am?' : cameFrom === 'd:hiccup:soon' ? 'Up again already?' : 'Too tired, or not tired yet?', 'It’s often timing. The stretch awake before bed can be too short or too long.', chart)
+      btHero()
       + `<section class="card"><h2>${F('So, what’s happening?')}</h2>${pick}</section>`
       + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'clock', h: 'One change at a time.', p: 'Give each change a few nights before trying another.' })
       + sickLink()

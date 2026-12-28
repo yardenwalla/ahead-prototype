@@ -262,3 +262,8 @@ html body #main .sls .napi[data-sw="bti"]{grid-template-columns:1fr 1fr!importan
 #main .hsk a.hpoison{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:14px;border-radius:16px;background:#2f5a4a;color:#fff;font:800 22px Figtree,sans-serif;text-decoration:none}
 #main .hsk a.hpoison svg{width:26px;height:26px}
 #main .hsk a.hpoison svg,#main .hsk a.hpoison svg *{stroke:#fff!important;fill:none!important}
+
+/* Bedtime trouble: one night as a bar, 7 pm to 7 am */
+#main .slx.sls .btn1 .lane{display:block}
+#main .slx.sls .btn1 .lane>b{display:none}
+#main .slx.sls .btn1 .btk{display:flex;justify-content:space-between;margin-top:6px;font:600 13px Figtree,sans-serif;color:#5b6478}
