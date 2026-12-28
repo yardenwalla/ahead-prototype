@@ -437,15 +437,15 @@ const gas=()=>page(
  +sec(`<h2>Let’s start with {p} next feed.</h2>${rows([['air','Help {o} swallow less air.','Clicking or gulping? Check {p} latch or how fast milk flows from the bottle.'],['pause','Give {o} a little breather.','Getting fussy? Pause for a burp.']])}${lnk('Check how {s’s} feeding','latch')}`)
  +sec(`<h2>Finished eating? Stay for a cuddle.</h2><p class="lead">Hold {o} upright for 20–30 minutes while {s’s} awake. It may help keep milk down.</p><div class="wide"><img src="${F}gas-hero.jpg" alt="" style="object-position:50% 40%"></div>${rows([['moon','And when {s} falls asleep?','Flat on {p} back, even with reflux. No wedges or inclined sleepers.']])}`)
  +sec(`<h2>Still a little gassy?</h2><p class="lead">Between feeds, try these gentle movements.</p>${strip([[F+'gas-bicycle.jpg','Bicycle legs'],[N+'gas-rub.jpg','Tummy rubs in circles']],'two')}`)
- +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Worth trying gas drops or probiotics?',p:'There’s little proof for gas drops or gripe water. Breastfed with colic? Ask {p} doctor about a probiotic.'})
+ +card({tint:'gtk',eyebrow:'Good to know',spot:'drop',h:'Still uncomfortable after feeds?',p:'Gas drops, gripe water and probiotics have limited evidence. Ask {p} pediatrician if any are worth trying.'})
  +sec(`<h2>When to get help</h2><p class="urgent2"><span>Often in pain, refusing milk or not gaining well? Call {p} pediatrician.</span><span>Forceful or green vomit, or 100.4°F or higher under 3 months? Get medical care now.</span></p>`));
 
 window.FDX_URGENT=sec(`<h2>Some things shouldn’t wait.</h2><p class="lead">Get medical care now for any of these.</p><div class="itiles"><div>${I.drop}<b>Vomiting</b><span>Green or forceful</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="#883b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.500V6a2 2 0 0 1 4 0v7.500a4 4 0 1 1-4 0z" fill="#fdeef2"/><path d="M12 10v6"/><circle cx="12" cy="17" r="1.300" fill="#883b5e"/></svg><b>Fever</b><span>100.4°F or higher, under 3 months</span></div><div>${I.moon}<b>Too sleepy to feed</b><span>Or hard to wake</span></div></div><p class="urgent2"><span>Trouble breathing or can’t wake {o}? Call 911.</span></p>`);
 const challenges=()=>nurse()?page(
  hero('FEEDING CHALLENGES','Something not quite right?','What are you noticing? Let’s start there.')
  +sec(`<h2>Is it {p} tummy?</h2>${rows([['drop','{S’s} spitting up','','spitup'],['air','{S’s} gassy or uncomfortable','','gas'],['poop','{P} poop looks different','','poop'],['allergy','Could it be a milk allergy?','','allergy']])}`)
- +sec(`<h2>Is feeding getting tricky?</h2>${rows([['refuse','{S’s} pulling away or refusing','','pullaway'],['bottle','{S} won’t take a bottle','','bottlerefuse'],['scale2','{Are|Is} {s} gaining enough weight?','','weight'],['plus','{Do|Does} {s} need extra milk?','','topup']])}`)
- +sec(`<h2>And how are you doing?</h2>${rows([['heart','It hurts to feed','','hurts'],['lump','I’ve got a tender lump','','clog'],['drop','Am I making enough milk?','','enough'],['wave','I’m making too much milk','','toomuch']])}`)
+ +sec(`<h2>Is feeding getting tricky?</h2>${rows([['refuse','{S’s} pulling away from feeds','','pullaway'],['bottle','{S} won’t take a bottle','','bottlerefuse'],['scale2','{Are|Is} {s} gaining enough weight?','','weight'],['plus','{Do|Does} {s} need extra milk?','','topup']])}`)
+ +sec(`<h2>And how are you doing?</h2>${rows([['heart','It hurts to feed','','hurts'],['lump','I’ve got a tender breast lump','','clog'],['drop','Am I making enough milk?','','enough'],['wave','I’m making too much milk','','toomuch']])}`)
  +window.FDX_URGENT):null;
 
 const bottles=()=>page(
@@ -573,7 +573,7 @@ const allergy=()=>page(
    ${tiles3([['heart','Breast milk','Tiny amounts of cow’s milk protein can pass into your milk.'],['bottle','Formula','Most standard formulas contain cow’s milk protein.']]).replace('class="itiles"','class="itiles two"')}`)
  +sec(`<h2>Before you change {p} milk…</h2><p class="lead">Ask {p} doctor before cutting dairy or changing formula. Until then, feed as usual.</p>
    ${rows([['cam','Snap a diaper photo','Especially if you see blood or mucus.'],['call','Share what you’ve noticed','{P} feeds, skin, diapers and growth.']])}${tip('<b>Sudden reaction after a feed?</b> Get medical advice before offering it again.')}`)
- +sec(`<h2>And if it is a milk allergy?</h2>${rows([['heart','You can usually keep nursing.','{P} doctor may suggest cutting out dairy for a while.'],['bottle','There’s formula for this, too.','{P} doctor may suggest one with the milk protein already broken down.']])}`)
+ +sec(`<h2>And if it is a milk allergy?</h2>${rows([['heart','You can usually keep nursing.','{P} doctor may suggest cutting out dairy for a while.'],['bottle','There’s formula for this, too.','{P} doctor can recommend a special formula for milk allergy.']])}`)
  +card({tint:'gtk',eyebrow:'Good to know',spot:'cup',h:'It may not be forever.',p:'Many babies outgrow it. {P} doctor can guide you on when and how to try dairy again.'})
  +help('Blood in {p} poop or ongoing feeding problems? Call {p} pediatrician.','Trouble breathing, sudden swelling or going limp? It could be a severe reaction. Call 911.'));
 
@@ -828,7 +828,7 @@ const gaps=x=>`<svg viewBox="0 0 70 22" aria-hidden="true"><path d="M5 11H65" st
 const weanp=()=>page(
  hero('WEANING FROM THE PUMP','Ready to stop pumping?','Your body makes less milk when you take out less. So pick a way, and go slowly.',
   tabs([['Fewer pumps',wprog([['Now',pips(5,5),'5 a day'],['Next',pips(4,5),'4 a day'],['Then',pips(3,5),'3 a day']])+`<p class="lead2">Drop your smallest pump first. Wait until you’re comfortable before the next.</p>`],
-   ['Shorter pumps',wprog([['Now',bar(66),'20 min'],['Next',bar(50),'15 min'],['Then',bar(33),'10 min']])+`<p class="lead2">Trim a few minutes at a time. Down to just a few, and comfortable? Try dropping it.</p>`],
+   ['Shorter pumps',wprog([['Now',bar(66),'20 min'],['Next',bar(50),'15 min'],['Then',bar(33),'10 min']])+`<p class="lead2">Trim a few minutes at a time. Once a pump is short and comfortable, try dropping it.</p>`],
    ['Longer gaps',wprog([['Now',gaps([7,26,45,64]),'3 hours'],['Next',gaps([9,35,61]),'4 hours'],['Then',gaps([15,55]),'5 hours']])+`<p class="lead2">Stretch the time between pumps a little. Comfortable? Stretch it again.</p>`]])+`<p class="vnote ctr">One way to start, about 3–4 days a step.</p>`)
  +sec(`<h2>Feeling too full?</h2>${rows([['drop','Pump just enough for relief.','Stop once you feel better, not empty.'],['snow','Cool things down.','A cold pack can ease swelling.'],['clock','Sore? Slow down.','Stay at this step a little longer.']])}`)
  +sec(`<h2>And what goes in {p} bottles?</h2><p class="lead">Under 1, your stored breast milk or formula. From 1, plain whole milk in a cup.</p>`)
@@ -878,7 +878,7 @@ const poopf=()=>window.FDX_SUBS3.poop().replace('green, yellow and brown can all
  .replace('After the first few weeks, some breastfed babies go several days between poops.','Not as often as before? If it’s soft and {s’s} comfortable, that’s usually fine.');
 const gasb=()=>window.FDX_SUBS2.gas().replace('Clicking or gulping? Check {p} latch or how fast milk flows from the bottle.','Clicking or gulping? Check how fast {p} milk flows.')
  .replace(lnk('Check how {s’s} feeding','latch'),lnk('Find the right nipple flow','nipples'))
- .replace('Worth trying gas drops or probiotics?','Gas drops or gripe water?').replace('There’s little proof for gas drops or gripe water. Breastfed with colic? Ask {p} doctor about a probiotic.','There’s little proof they help. Ask {p} pediatrician before trying them.');
+ ;
 const vd=()=>window.FDX_SUBS.vitd().replace('Check your bottle for the exact dose.','Check your bottle for the exact dose, and use its dropper.');
 const vitdf=()=>vd().replace(/(How long do we keep going\?<\/h2>)[\s\S]*$/,'$1<p class="lead">Until {s} {drink|drinks} about 32 oz of formula a day. {P} pediatrician will say when to stop.</p></section></div>').replace('Breast milk is low in vitamin D. A little extra helps {p} bones grow strong.','It helps {p} bones grow strong. {S’s} not drinking enough formula yet to get it all there.')
  .replace('Every day, starting now.','Every day, for now.').replace('of milk {s’ll} finish','of formula {s’ll} finish').replace('Mixed into a little milk','Mixed into a little formula');
@@ -886,8 +886,8 @@ const vitdf=()=>vd().replace(/(How long do we keep going\?<\/h2>)[\s\S]*$/,'$1<p
 const challengesb=()=>{const p=window.FV3&&window.FV3.feed?window.FV3.feed()!=='Formula':window.__fdxPump===true;return page(
  hero('FEEDING CHALLENGES','Something not quite right?','What are you noticing? Let’s start there.')
  +sec(`<h2>Is it {p} tummy?</h2>${rows([['drop','{S’s} spitting up','Looks like more milk than it is','spitup'],['air','{S’s} gassy or uncomfortable','','gas'],['poop','{P} poop looks different','Color, texture or frequency','poop'],['allergy','Could it be a milk allergy?','Rash, blood in poop or vomiting','allergy']])}`)
- +sec(`<h2>Is feeding getting tricky?</h2>${rows([['refuse','{S’s} pulling away','Or refusing feeds altogether','pullaway'],['scale2','{Are|Is} {s} gaining enough weight?','How to tell, and when to call','weight'],['flow','Bottles are taking forever','','flbottle'],...(p?[['plus','{Do|Does} {s} need extra formula?','How to do both and protect your supply','topup']]:[])])}`)
- +(p?sec(`<h2>And how are you doing?</h2>${rows([['heart','It hurts to pump','Pinching, rubbing or soreness','hurts'],['lump','I’ve got a tender lump','What’s going on, and what helps','clog'],['drop','Am I making enough milk?','Diapers tell you more than fullness','enough'],['wave','I’m making too much milk','','toomuch']])}`):'')
+ +sec(`<h2>Is feeding getting tricky?</h2>${rows([['refuse','{S’s} pulling away from feeds','Or refusing altogether','pullaway'],['scale2','{Are|Is} {s} gaining enough weight?','How to tell, and when to call','weight'],['flow','Bottles are taking forever','','flbottle'],...(p?[['plus','{Do|Does} {s} need extra formula?','How to do both and protect your supply','topup']]:[])])}`)
+ +(p?sec(`<h2>And how are you doing?</h2>${rows([['heart','It hurts to pump','Pinching, rubbing or soreness','hurts'],['lump','I’ve got a tender breast lump','What’s going on, and what helps','clog'],['drop','Am I making enough milk?','Diapers tell you more than fullness','enough'],['wave','I’m making too much milk','','toomuch']])}`):'')
  +window.FDX_URGENT)};
 
 const formhub=()=>page(
@@ -938,7 +938,7 @@ const dayp=()=>page(
 const pumphurts=()=>page(
  hero('PUMPING HURTS','Pumping shouldn’t pinch.','Don’t tough it out. Where and when it hurts can give you a clue.',
   pair2(['A gentle pull','Rhythmic and comfortable.'],['Pinching or rubbing','Worth fixing.']))
- +sec(`<h2>Let’s figure out what’s hurting.</h2>${rows([['ring','Rubbing the sides?','Your nipple should move freely.'+`<a class="il"${H.GOA('size')}>Find your flange size<i>›</i></a>`],['down','Hurts with every pull?','Turn down the suction. Stronger doesn’t mean more milk.'],['drop','Ouch in the first minute?','A dab of your milk may help. Check your pump’s guide before using oil.']])}`)
+ +sec(`<h2>Let’s figure out what’s hurting.</h2>${rows([['ring','Rubbing the sides?','Your nipple should move freely.'+`<a class="il"${H.GOA('size')}>Find your flange size<i>›</i></a>`],['down','Hurts with every pull?','Turn down the suction. Stronger doesn’t mean more milk.'],['drop','Ouch in the first minute?','Your milk may help your nipple glide. Check your pump’s guide before using oils.']])}`)
  +gtk('Sometimes it takes a second pair of eyes.','A lactation consultant can watch you pump and check your fit.','heart')
  +help('Pain that won’t ease, cracks or bleeding? Get feeding support.','A hot, painful breast with fever? Get medical advice today.'));
 
