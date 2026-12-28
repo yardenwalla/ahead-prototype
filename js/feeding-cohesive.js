@@ -449,10 +449,9 @@ const challenges=()=>nurse()?page(
  +window.FDX_URGENT):null;
 
 const bottles=()=>page(
- hero('PUMPING & BOTTLES','{S} {don’t|doesn’t} have to drink it as soon as you pump it.','Feed {o} now, or save it for later. Either way, the hard part’s done.',
+ hero('PUMPING & BOTTLES','From pump to little tummy.','{S} {don’t|doesn’t} have to drink it right after you pump.',
   tiles3([['bottle','Feed now','Use it within 4 hours'],['snow','Save for later','Pop it in the fridge or freezer']]).replace('class="itiles"','class="itiles two"'))
- +sec(`<h2>First, let’s get that milk.</h2><p class="lead">The right fit and suction can make pumping a lot more comfortable.</p>${lnk('Get comfortable pumping','pumpdeck')}`)
- +sec(`<h2>Not feeding {o} just yet?</h2><p class="lead">Chill it or freeze it, so none of those ounces go to waste.</p>${lnk('How to store your milk','store')}`)
+ +sec(`<h2>First, let’s get that milk.</h2>${rows([['pump','Get comfortable pumping','The right fit makes a difference.','pumpdeck'],['snow','Not feeding {o} just yet?','How to store your milk safely.','store']])}`)
  +sec(`<h2>Ready for {p} next bottle?</h2>${rows([['bottle','Prepare {p} milk','Cold or warm, whichever {s} {like|likes}.','ready'],['nipple','Find the right nipple flow','One {s} can keep up with.','nipples']])}`)
  +sec(`<h2>Now, let {o} set the pace.</h2><div class="side"><img src="${N}bottle-paced.png" alt=""><p>Hold {o} close, take little pauses, and let {o} stop when {s’s} full.</p></div>${lnk('A bottle feed, start to finish','bottledeck')}`)
  +sec(`<h2>And then, the dishes.</h2>${lnk('What to wash, and what to sanitize','clean')}`)
@@ -722,8 +721,9 @@ const holds=()=>page(
 const latch=()=>page(
  hero('THE LATCH','It’s more than just the nipple.','A deep latch helps {o} get milk without pinching you.',
   strip([[G+'latch-good.jpg',cap('Deep','A big mouthful'),'100% 50%'],[N+'latch-shallow.jpg',cap('Shallow','Just the tip'),'100% 50%']],'two'))
- +sec(`<h2>So, is this a good one?</h2>${pair2(['Keep going','Comfortable, lips flipped out, soft swallows.'],['Try again','Pinching, clicking or dimpled cheeks.'])}${rows([['ring','Check your nipple after the feed.','Flattened or creased? Go a little deeper next time.']])}`)
- +sec(`<h2>Not quite? Start again.</h2><p class="lead">Slip a clean finger into the corner of {p} mouth to let go, then line {o} back up.</p>${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wide mouth'],[G+'latch-in.jpg?v=2','Chin first']],'three')}${rows([['heart','Hold {p} shoulders, not {p} head.','{S} {need|needs} room to tip back.'],['spot','Breast in the way?','Support it with a C-shaped hand, fingers well back.']])}${lnk('A feed, start to finish','feedwalk')}`)
+ +sec(`<h2>Wait for that big open mouth.</h2>${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wide mouth'],[G+'latch-in.jpg?v=2','Chin first']],'three')}${rows([['heart','Hold {p} shoulders, not {p} head.','{S} {need|needs} room to tip back.'],['spot','Breast in the way?','Support it with a C-shaped hand, fingers well back.']])}`)
+ +sec(`<h2>So, is this a good one?</h2>${pair2(['Keep going','Comfortable, lips flipped out, deep sucks and swallows.'],['Try again','Pinching, clicking or dimpled cheeks.'])}${rows([['ring','Check your nipple after the feed.','Flattened or creased? Go a little deeper next time.']])}`)
+ +sec(`<h2>Not quite? Start again.</h2><p class="lead">Slip a clean finger into the corner of {p} mouth to release the latch.</p>${lnk('A feed, start to finish','feedwalk')}`)
  +gtk('Still pinching?','A lactation consultant can watch a feed with you, and may suggest a nipple shield.','heart')
  +help('Still can’t latch, or fewer wet diapers? Call {p} pediatrician promptly.'));
 
@@ -737,8 +737,8 @@ const flnurse=()=>page(
 
 // ---- Bottles ----
 const flbottle=()=>page(
- hero('HOW LONG BOTTLES TAKE','How long should this take?','Often about 15–20 minutes, and less for a small bottle. {P} comfort matters more than the clock.',
-  `<svg viewBox="0 0 300 66" class="tscale" aria-hidden="true"><defs><linearGradient id="tsg"><stop offset="0" stop-color="#f6efe9"/><stop offset=".3" stop-color="#f0d3dd"/><stop offset=".47" stop-color="#883b5e"/><stop offset=".6" stop-color="#883b5e"/><stop offset=".78" stop-color="#f0d3dd"/><stop offset="1" stop-color="#f6efe9"/></linearGradient></defs><rect x="2" y="24" width="296" height="18" rx="9" fill="url(#tsg)"/><g font-family="Figtree,sans-serif" font-weight="650" font-size="13" fill="#883b5e"><text x="160" y="15" text-anchor="middle">Often 15–20 min</text></g><g font-family="Figtree,sans-serif" font-size="12.500" fill="#6b5a60"><text x="2" y="60">Small bottle</text><text x="298" y="60" text-anchor="end">Slow, sleepy feed</text></g></svg>`)
+ hero('HOW LONG BOTTLES TAKE','How long should this take?','{P} comfort matters more than the clock.',
+  `<div class="mins"><strong>15–20 min</strong><b>A typical feed</b><p><span>Sometimes quicker</span><span>Sometimes longer</span></p></div>`)
  +sec(`<h2>Flying through it?</h2><p class="lead">Quick is fine if {s’s} calm. Gulping, spilling or coughing? Tip the bottle down for a break, then check {p} nipple.</p>${lnk('Find the right nipple flow','nipples')}`)
  +sec(`<h2>Or does it feel endless?</h2>${rows([['flow','Working hard for little milk?','The nipple may be clogged or too slow.','nipples'],['air','Squirming or pulling away?','Gas or reflux can slow {o} down.','gas']])}`)
  +help('Often over 30 minutes, or tired before {s’s} full?','Call {p} pediatrician.'));
@@ -773,8 +773,8 @@ const amount=old=>{const f=/^<div class="fv3 fv3-amount_f/.test(old), both=/^<di
  +help('Fewer wet diapers, or refusing most feeds?','Call {p} pediatrician.'))};
 
 const ready=()=>page(
- hero('GETTING PUMPED MILK READY','From the fridge to {p} tummy.','There isn’t much to do. It just depends on where you kept it.')
- +sec(`<h2>So, what have you got?</h2>${prows([[N+'rd-thaw.png','Frozen? Thaw it first.','Overnight in the fridge. In a hurry? Hold the sealed bag in lukewarm water.'],[N+'rd-warm.png','Cold is fine, too.','{S} {like|likes} it warm? Stand the sealed bottle in warm water.'],[N+'rd-swirl.png','See that creamy layer?','It’s just fat rising to the top. Swirl it gently to mix it in.']])}`)
+ hero('GETTING PUMPED MILK READY','From the fridge to {p} tummy.','Cold milk is fine, too, so there isn’t much to do.')
+ +sec(`<h2>Let’s get {p} milk ready.</h2>${prows([[N+'rd-thaw.png','Frozen? Thaw it first.','Overnight in the fridge. In a hurry? Hold the sealed bag in lukewarm water.'],[N+'rd-warm.png','{Do|Does} {s} like it warm?','Stand the sealed bottle in a bowl of warm water.'],[N+'rd-swirl.png','See that creamy layer?','It’s just fat rising to the top. Swirl it gently to mix it in.']])}`)
  +sec(`<h2>Warming it up?</h2>${rows([['temp','Skip the microwave.','It makes hot spots that can burn {p} mouth.'],['drop','Test a few drops on your wrist.','It should feel lukewarm.']])}`)
  +sec(`<h2>How long do I have now?</h2>${rows([['clock','Warm or at room temperature?','Use it within 2 hours.'],['snow','Thawed in the fridge?','Use it within a day of fully thawing, and don’t freeze it again.']])}${lnk('Can I still use this milk?','store')}`)
  +gtk('Smells a little like soap?','Natural changes in milk fat can do that. It doesn’t always mean it’s gone bad.','drop'));
@@ -787,8 +787,8 @@ const store=old=>page(
 
 const storef=old=>page(
  hero('STORING FORMULA','Can I still use this bottle?','Mixed formula doesn’t keep for long. Tell us where it’s been.',keep(old,'x-cmpc'))
- +sec(`<h2>Why can’t I save the rest?</h2><p class="lead">Once {s’s} had a sip, germs from {p} mouth can grow in it. The fridge won’t make it safe for the next feed.</p>`)
- +sec(`<h2>Less formula down the drain.</h2>${rows([['bottle','Make smaller bottles.','{S} can always have more.'],['tag','Date the container.','Most powder is good for a month once opened. Check the label.'],['redo','Not sure how long it’s been?','Make a fresh one, even if it looks fine.']])}${lnk('How to make {p} bottle','formuladeck')}`));
+ +sec(`<h2>Why can’t I save the rest?</h2><p class="lead">Once {s’s} had a sip, germs from {p} mouth can grow in it, even in the fridge. Not sure how long it’s been? Make a fresh one.</p>`)
+ +sec(`<h2>Less formula down the drain.</h2>${rows([['bottle','Make smaller bottles.','{S} can always have more.'],['tag','Date the container.','Most powder is good for a month once opened. Check the label.']])}${lnk('How to make {p} bottle','formuladeck')}`));
 
 const step3=(src,h,p)=>`<div class="pstep"><img src="${src}" alt=""><div><h2>${h}</h2><p>${p}</p></div></div>`;
 const clean=()=>page(
@@ -853,7 +853,7 @@ const clusterb=()=>{const c=window.FDX_SUBS.cluster(), a=c.split(/(?=<section)/)
 
 const DF=[['1+','1+','#3b3430','Black, sticky'],['3+','1+','#6b7335','Greenish'],['5+','1+','#b98a4a','Yellow to tan'],['6+','1+','#b98a4a','Yellow to tan']];
 const enoughb=old=>{const f=/enough3_f/.test(old.slice(0,60)), a=window.FDX_SUBS.enough().split(/(?=<section)/), d=days();
- const c1=sec(`<h2>${num(1)}Look at the day, not one bottle.</h2><p class="lead">${f?'Here’s a rough way to work out a day.':'Here’s what a whole day often adds up to.'}</p>${f?`<div class="ratio"><div>${I.scale}<b>8 lb</b><span>{P} weight</span></div><i>×</i><div>${I.bottle}<b>2½ oz</b><span>Per pound</span></div><i>=</i><div class="on">${I.sun}<b>~20 oz</b><span>A day</span></div></div>`:`<div class="bigline solo"><strong>19–30 oz</strong><span>Common for breast milk, from 1 to 6 months. Newborns start with less.</span></div>`}<p class="tip">An estimate, not a goal. Have a feeding plan from {p} doctor? Go by that.</p>${lnk('How much milk at {p} age','amount')}`);
+ const c1=sec(`<h2>${num(1)}Look at the day, not one bottle.</h2><p class="lead">${f?'Here’s a rough way to estimate how much formula {s} might need.':'Here’s what a whole day often adds up to.'}</p>${f?`<div class="ratio"><div>${I.scale}<b>8 lb</b><span>{P} weight</span></div><i>×</i><div>${I.bottle}<b>2½ oz</b><span>Per pound</span></div><i>=</i><div class="on">${I.sun}<b>~20 oz</b><span>A day</span></div></div>`:`<div class="bigline solo"><strong>19–30 oz</strong><span>Common for breast milk, from 1 to 6 months. Newborns start with less.</span></div>`}<p class="tip">An estimate, not a goal. Have a feeding plan from {p} doctor? Go by that.</p>${lnk('How much milk at {p} age','amount')}`);
  let o=a.map(x=>/listen for swallows/.test(x)?c1:x).join('');
  o=o.replace('If only you could see the ounces.','Every little ounce adds up.').replace('You can’t see how much {s’s} drinking, but there are other clues.','Some feeds are bigger than others. {P} diapers and weight tell you how it’s all adding up.').replace('<b>Swallows</b><span>During a feed</span>','<b>Feeds</b><span>Across the day</span>').replace('<b>Diapers</b><span>Over a day</span>','<b>Diapers</b><span>Each day</span>')
   .replace('Babies born early may stop before they’ve had enough. Follow {p} feeding plan.','Babies who tire easily or were born early may stop too soon. Follow {p} feeding plan.');
@@ -907,7 +907,7 @@ const making=()=>{const young=days()<61, step=(n,h,p,img,x='')=>sec(`<h2>${num(n
 
 const which=()=>page(
  hero('CHOOSING FORMULA','So many cans. Which one?','Most babies do well on any standard, iron-fortified formula. No need for a fancy one.',
-  tiles3([['scoop','Powder','Usually costs least'],['water','Concentrate','Mix with water'],['bottle','Ready-to-feed','Nothing to mix']]))
+  tiles3([['scoop','Powder','Usually costs least'],['water','Concentrate','Mix with water'],['bottle','Ready-to-feed','No mixing, costs most']]))
  +sec(days()<61?`<h2>For these first weeks, there’s one more thing.</h2><p class="lead">Powder isn’t sterile. Mix it with very hot water until {s’s} 2 months old.</p>${rows([['heart','Born early or gets sick easily?','Keep it up for longer, and ask {p} doctor when to stop.'],['bottle','Rather skip that step?','Ready-to-feed is sterile until you open it, so it’s a safer pick for tiny babies.'],['drop','Is our tap water okay?','Not sure? Ask your water supplier, especially with a well.']])}${lnk('How to make {p} bottle','formuladeck')}`
   :`<h2>Does it matter which kind?</h2><p class="lead">They all feed {o} the same way. The difference is cost and convenience.</p>${rows([['scoop','Born early or gets sick easily?','Mix powder with very hot water, or use ready-to-feed.'],['drop','Is our tap water okay?','Not sure? Ask your water supplier, especially with a well.']])}${lnk('How to make {p} bottle','formuladeck')}`)
  +sec(`<h2>What if I want to switch?</h2><p class="lead">Most babies move between standard brands without trouble. Ask {p} pediatrician before a special formula.</p>`)
@@ -919,7 +919,7 @@ const two=(t,b,p,h,x)=>`<p class="vh">${t}</p><svg viewBox="0 0 304 106" class="
 const dayp=()=>page(
  hero('EXCLUSIVELY PUMPING','Feed. Pump. Wash. Repeat.','Two routines, one day. No wonder it feels like a full-time job.',
   grow(two('An example day, not a schedule',[14,44,74,104,130,150,180,212,246,284],[28,58,90,118,142,168,198,230,266],'8–12 pumps a day','About as often as {s} {drink|drinks}, even if the times don’t match.'),
-   two('Longer between bottles · example',[14,52,92,130,168,210,276],[26,58,90,122,154,186,222,262],'Fewer, bigger bottles','{S} may go longer between feeds, even if you pump about as often.'),days()>=42))
+   two('Your routines may start to look different.',[14,52,92,130,168,210,276],[30,80,128,176,226,284],'More flexibility, eventually.','Once your supply settles, often by 3–4 months, you may be able to space out your pumps.')+`<p class="vnote ctr">An example, not a schedule.</p>`,days()>=90))
  +sec(`<h2>So, how do you fit it all in?</h2><p class="lead">On your own with {o}? Try it in this order.</p>${strip([[N+'bottle-paced.png','Feed {o}'],['assets/sleep/bassinetnap.jpg','Settle {o}'],[F+'pump-3.jpg','Pump, then wash']],'three')}`)
  +sec(`<h2>And when {s} {have|has} other plans?</h2>${rows([['bottle','Still eating at pump time?','Finish {p} feed first, then pump.'],['pause','Fussing while you pump?','Talk or sing to {o}, or pause and settle {o}.'],['clock','Missed one?','Pump when you can, and adjust the next gap if you need to.']])}`)
  +sec(`<h2>You worked hard for that milk.</h2>${side(F+'bm-bottle2.jpg','Not sure {s’ll} finish? Start with a little less, then add more if {s’s} still hungry.')}${lnk('How much to put in {p} bottle','amount')}`)
@@ -927,11 +927,9 @@ const dayp=()=>page(
  +gtk('Regular, not perfect.','Times can shift from day to day. Pumping regularly is what keeps your supply up.','heart'));
 
 const pumphurts=()=>page(
- hero('PUMPING HURTS','Where and when it hurts can give you a clue.','Don’t tough it out. Most pumping pain comes down to fit or settings.',
-  rows([['ring','Rubbing the sides?','Check your flange fit.'],['down','Hurts with every pull?','Try lowering the suction.'],['drop','Ouch at the start?','Friction may be the culprit.']]))
- +sec(`<h2>Let’s start with the fit.</h2><p class="lead">Watch your nipple while you pump. It should move freely, without painful rubbing.</p>${lnk('Find your flange size','size')}`)
- +sec(`<h2>More suction isn’t more milk.</h2><p class="lead">Start low, and only turn it up as far as feels comfortable.</p>`)
- +sec(`<h2>A little help with friction.</h2><p class="lead">A few drops of your own milk can help your nipple glide more easily.</p>${rows([['pump','Reaching for an oil or balm?','Check your pump’s guide first.']])}`)
+ hero('PUMPING HURTS','Pumping shouldn’t pinch.','Don’t tough it out. Where and when it hurts can give you a clue.',
+  pair2(['A gentle pull','Rhythmic and comfortable.'],['Pinching or rubbing','Worth fixing.']))
+ +sec(`<h2>Let’s figure out what’s hurting.</h2>${rows([['ring','Rubbing the sides?','Your nipple should move freely in the tunnel. Find your flange size.','size'],['down','Hurts with every pull?','Turn down the suction. Stronger doesn’t mean more milk.'],['drop','Ouch in the first minute?','A little of your own milk may help your nipple glide. Check your pump’s guide before using oils or balms.']])}`)
  +gtk('Sometimes it takes a second pair of eyes.','A lactation consultant can watch you pump and check your fit.','heart')
  +help('Pain that won’t ease, cracks or bleeding? Get feeding support.','A hot, painful breast with fever? Get medical advice today.'));
 
