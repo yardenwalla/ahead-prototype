@@ -1067,3 +1067,8 @@
 #main .fdx.fw [data-cp]>.card+.card{margin-top:12px}
 #main .fdx.fw .csb{display:flex;align-items:center;justify-content:center;gap:10px;background:#883b5e;color:#fff;border-radius:16px;min-height:52px;font:650 17px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer;margin-top:14px}
 #main .fdx.fw .csb svg{width:22px;height:22px}
+
+/* The cheat sheet's "You're leaving" picker, Dec 28 */
+#main .fdx.fw .cst.wide{margin-top:8px;padding:10px 12px 6px}
+#main .fdx.fw .ktl.k2{grid-template-columns:1fr 1fr}#main .fdx.fw .ktl.k2>div:nth-child(2){background:#fde5d8}#main .fdx.fw .ktl.k1{grid-template-columns:1fr}
+#main .fdx.fw [data-warm][hidden],#main .fdx.fw [data-cp][hidden]{display:none}
