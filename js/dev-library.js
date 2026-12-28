@@ -346,7 +346,15 @@
   const USE = {
     balldrop: () => S().tiles([['use-balldrop-in', 'In it goes', 'And it’s gone', 'A baby pushing a ball into the hole on top of a wooden box'], ['use-balldrop-out', 'There it is', 'It never left', 'The same baby reaching for the ball in the tray']]),
     rings: () => S().big('use-rings', 'A baby lifting a ring off a stacking toy while a parent holds the base', '50% 40%'),
-    ball: () => S().big('use-ball', 'A dad and baby rolling a soft ball to each other', '50% 50%') };
+    ball: () => S().big('use-ball', 'A dad and baby rolling a soft ball to each other', '50% 50%'),
+    scarfbox: () => S().big('use-scarfbox', 'A baby pulling a small cloth out of a hole in a wooden box', '50% 50%'),
+    sorter: () => S().big('use-sorter', 'A baby about to drop a round block into a round hole', '50% 50%'),
+    popup: () => S().big('use-popup', 'A baby pressing a button as a little bear pops up', '50% 50%'),
+    push: () => S().big('use-push', 'A baby holding a push toy, with a parent close beside', '50% 50%'),
+    pull: () => S().big('use-pull', 'A baby pulling a wooden duck on a short cord', '50% 50%'),
+    cups: () => S().big('use-cups', 'A baby lifting a cup and finding a toy bunny underneath', '50% 50%'),
+    roller: () => S().big('use-roller', 'A baby crawling after a rolling wooden toy', '50% 50%'),
+    wrist: () => S().big('use-wrist', 'A baby on a mat looking toward a soft rattle on one wrist', '50% 50%') };
   const CHECK = { ball: ['Give it a good squeeze.', 'use-ball-squeeze', 'Still too big for {p} mouth when it’s squashed? Then it’s a good one.'] };
   const toy = (ref, id) => { const t = TOY[id], x = TIP[id], c = CHECK[id];
     return S().page('toy', S().hero(t[0], t[1], t[2], USE[id] ? USE[id]() : `<img class="heroimage ${WIDE.has(id) ? 'dvl-toyw' : 'dvl-toy'}" src="${D}toy-${id}${WIDE.has(id) ? '-wide' : ''}.jpg?v=4" alt="${F(t[0])}">`) + steps(x[0], t[3])
