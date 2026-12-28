@@ -124,7 +124,7 @@
       eyebrow: 'Sleep matures · around 4 months', title: 'Weren’t we sleeping better?',
       lead: '{P} sleep is growing up. It doesn’t mean you’re going backward.', viz: 'sm',
       stats: [[AWAKE, '1¼–2½ hrs', 'Often 3–4 naps'], [ASLEEP, '12–16 hrs', 'Naps included']],
-      link: ['What’s changing and how to help', 'Sleep:d:regress'],
+      link: ['What’s changing and how to help', 'Sleep:d:regress:4mo'],
       cards: [
         { h: 'So what do you do when {s} {wake|wakes}?', p: 'At 2 am, it’s not always obvious what {s} {need|needs}.',
           qrows: [['clock', 'Give {o} a moment?', '{S} might settle without you.', 'Sleep:d:pause'], ['bottle', 'Feed {o}?', 'If {s’s} hungry, yes.', 'Sleep:d:nightfeeds'], ['heart', 'Help {o} back to sleep?', 'Start small, and keep it dark.', 'Sleep:d:props']] },

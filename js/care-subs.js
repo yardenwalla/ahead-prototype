@@ -159,7 +159,7 @@
     top('Big tub', 'Is {s} ready for the big tub?', 'If {s} {sit|sits} steadily without your help, {s} {are|is}. Bring the duck.', 'bigtub'),
     sec('Set it up before {s} {get|gets} in.', 'Test the water on your wrist, and leave {p} towel within reach.', tag('care/show-bigtub', 'A hand on a non-slip mat under a few inches of water', [['A few inches of water', 40, 58, 't'], ['Non-slip mat', 60, 78, 'b']])),
     headsup('Stay within arm’s reach.', 'Babies can slip under without a sound. Forgot the towel? Take {o} with you.', 'hand'),
-    sec('A few ways to avoid a slip.', '', rows([['seat', 'Skip the bath seat.', 'It looks easier, but it can tip over, and babies can slip out.'], ['thermo', 'Face {o} away from the faucet.', 'It’s shiny, so {s’ll} want it. This way, {s} can’t turn on the hot water.'], ['foot', 'If {s} {stand|stands} up, sit {o} back down.', 'Every single time. Wet tubs are slippery, even with a mat.']])),
+    sec('A few ways to avoid a slip.', '', rows([['seat', 'Skip the bath seat.', 'It looks easier, but it can tip over, and babies can slip out.'], ['thermo', 'Keep the faucet out of reach.', 'It’s shiny, so {s’ll} want it. Face {o} away, and turn the water off first.'], ['foot', 'If {s} {stand|stands} up, sit {o} back down.', 'Every single time. Wet tubs are slippery, even with a mat.']])),
     corner('From the tub to a towel.', 'Wrap {o} up fast, since wet babies get cold. Then dry {p} little folds.', 'towel'),
     oops(' and toys'));
   const skin = v => page('skin',
@@ -172,7 +172,7 @@
   const EPI = () => headsup('{Do|Does} {s} have an EpiPen?', 'For any 911 sign below, use it first. Then call right away.', 'med');
   const meals = () => page('meals',
     top('After meals', 'Dinner’s done. {S’s} wearing it.', 'Warm water and a soft cloth will do it. Soap can dry {p} skin.', 'bib'),
-    sec('Wipe the spots where food hides.', 'Food left in there can make {p} skin sore. You’ll be amazed what you find.', trio([['face2', '{P} chin', 'And both cheeks'], ['shirt', '{P} neck', 'Down in the folds'], ['hand', '{P} hands', 'Between fingers']])),
+    sec('Wipe the spots where food hides.', 'Food left in there can make {p} skin sore. You’ll be amazed what you find.', shots([['care/spot-cheeks', '{P} chin', 'And both cheeks', 'A baby with food on the cheeks and chin'], ['care/spot-neck', '{P} neck', 'Down in the folds', 'The spot under a baby’s chin, by the bib'], ['care/spot-hand', '{P} hands', 'Between fingers', 'A baby’s hand holding squished food']])),
     gtk('Next time, try petroleum jelly first.', 'A thin layer helps when dinner is tomato, citrus or berries. They can irritate {p} skin.', 'cream'),
     sec('Still red? Check for an allergy.', 'It could be irritation, but here’s what to watch for.', pair(['Likely irritation', 'Flat, and only where food touched. It fades after you wipe.'], ['Maybe an allergy', 'Raised welts, swelling or vomiting, often within 2 hours.']), [['What hives look like', D('rash:hives')]]),
     EPI(),
@@ -211,10 +211,10 @@
     sec('Still no tooth?', 'Many come between 6 and 12 months, and some later. Ask at a checkup if there’s none by 18 months.'),
     help({ ped: ['diarrhea', 'very fussy or not feeding'], fever: 1 }));
   const brush = () => page('brush',
-    hero('First tooth', 'One tooth. One tiny smear.', 'It feels silly for one tooth, but cavities can start with the very first. Use fluoride toothpaste.', tag(S('show-paste'), 'A tiny smear of toothpaste beside a grain of rice', [['Toothpaste', 47, 35, 't'], ['A grain of rice', 67, 62, 'b']])),
+    hero('First tooth', 'How do I reach that tiny tooth?', 'You only need a soft brush and a rice-grain smear of fluoride toothpaste.', tag('care/cl-brush', 'A dad brushing a baby’s first teeth, with the baby on his lap holding a second toothbrush', [])),
     sec('Here’s how to reach it.', '', rows([['arms', 'Sit {o} on your lap.', '{P} head can rest against your chest.'], ['brush', 'Gently brush all sides.', 'Use a soft baby toothbrush.'], ['cloth', 'Then wipe {p} mouth.', 'No need to rinse. It’s fine to swallow that little bit.']])),
     gtk('Too wriggly?', 'Give {o} a second toothbrush to hold while you brush.', 'brush'),
-    corner('Brush every morning and night.', 'At night, wait until {s’s} done with milk, so brushing comes last.', 'moon'),
+    corner('Brush every morning and night.', 'Cavities can start with the very first tooth. At night, wait until {s’s} done with milk.', 'moon'),
     headsup('Fell asleep during feeding?', 'Milk on {p} teeth all night can cause cavities. Feed a little earlier, then brush.', 'bottle'),
     corner('Time for one more first.', 'Book a dentist visit once that tooth comes in, and by {p} first birthday.', 'cal'));
   const sunHelp = () => help({ ped: ['any sunburn before age 1'], em: '{S’s} hot, floppy or hard to wake. While you wait, move {o} to shade and cool {p} skin with water.' });
@@ -401,8 +401,8 @@
       sec('The hard part is probably over.', '', duo([['bottle', 'Keep offering feeds', 'Milk keeps {o} hydrated'], ['hand', 'Leave the rash alone', 'It goes away on its own']])),
       help({ ped: ['a fever that lasts more than 3 days', 'fewer wet diapers', 'refusing feeds'], fever: 1, em: '{S} {have|has} a seizure, or {s’s} hard to wake.' })],
     strawberry: () => [hero('Strawberry mark', 'Is {p} red bump growing?', 'It may be a strawberry mark, a common birthmark that’s usually harmless.', pic('care/rash-strawberry', 'A raised red birthmark on a baby')),
-      sec('It’ll grow for a while, then fade.', 'It shrinks by itself, over years.', zones([['First, it grows', 'Raised and red'], ['Then, it fades', 'On its own']])),
-      gtk('Show it at {p} next checkup.', 'They may call it a hemangioma. It’s very common, mostly on the face, scalp, chest and back.', 'steth'),
+      sec('It’ll grow for a while, then fade.', 'It shrinks by itself, over years. Your pediatrician may call it a hemangioma.', zones([['First, it grows', 'Raised and red'], ['Then, it fades', 'On its own']])),
+      headsup('Call when you first spot one.', 'They grow fastest in the first weeks. If one needs treatment, around 1 month old is the best time to start.', 'steth'),
       help({ ped: ['a mark near {p} eye, nose, mouth or diaper area', 'a mark that bleeds', 'a mark that’s growing very fast'] })]
   };
 
