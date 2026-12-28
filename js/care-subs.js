@@ -240,8 +240,8 @@
     sec('What if it hits the floor?', 'How you clean it depends on {p} age.', zones([['Before 6 months', 'Boil it, or use the dishwasher'], ['6 months and up', 'Soap and water is fine']])),
     headsup('While you’re washing it, look for tears.', 'A loose piece could choke {o}. Replace it as soon as you see one.', 'magnify'));
   const feet = () => page('feet',
-    top('Shoes', 'Those tiny shoes can wait.', 'Bare feet let {o} feel the floor, and that helps {o} balance.', 'foot'),
-    corner('Barefoot is usually best.', 'On slippery floors, try non‑slip socks.', 'floor'),
+    hero('Shoes', 'Those tiny shoes can wait.', 'Bare feet let {o} feel the floor, and that helps {o} balance.', tag('care/feet-bare', 'A baby’s bare feet on a wooden floor, with a tiny pair of shoes beside them', [])),
+    corner('Got slippery floors?', 'Try non‑slip socks, so {p} toes can still do their thing.', 'floor'),
     sec('Once {s} {walk|walks} outside, buy a pair.', 'Feet grow fast, so check the fit every month or two while {s’s} standing.', shots([['care/feet-shoes', 'Soft soles', 'They bend with {p} foot', 'A toddler walking outdoors in soft shoes'], ['care/feet-fit', 'Room to grow', 'A finger’s width at the toe', 'A hand pressing the toe of a shoe']])),
     headsup('And skip the baby walker.', 'The ones with wheels lead to falls, and they don’t help {o} learn to walk.', 'bolt'));
   const after1 = () => page('after1',
@@ -271,7 +271,7 @@
   const breathing = () => page('breathing',
     hero('Breathing', 'Did {p} breathing just pause?', 'A 5–10 second pause, then quick breaths, is common. It’s called periodic breathing.', breaths()),
     corner('{S’s} still finding {p} rhythm.', 'Short pauses are most common in active sleep. They fade by about 6 months.', 'moon'),
-    sec('How long is too long?', 'Count the pause, and look at {p} lips.', pair(['A normal pause', 'Under 10 seconds. {P} lips and skin keep their usual color.'], ['Get help', 'Over 10 seconds, or {p} lips look blue or gray.'])),
+    sec('How long is too long?', 'Look at {p} lips first. Blue or gray? Call 911. If not, count the pause.', pair(['A normal pause', 'Under 10 seconds. {P} lips and skin keep their usual color.'], ['Get help', 'Over 10 seconds, or {p} lips look blue or gray.'])),
     gtk('You don’t have to stay up.', 'Normal pauses don’t need you. Lay {o} on {p} back in an empty crib, and get some rest.', 'crib'),
     help({ ped: ['pauses that still happen after 6 months', 'snoring with long pauses'], now: ['a pause longer than 10 seconds'], em: '{S} won’t wake, {s’s} blue or gray, or {s’s} only gasping. If {s’s} not breathing normally, start CPR.', links: [['Infant CPR, step by step', H('cpr')]] }));
   const quirks = () => page('quirks',
@@ -425,7 +425,7 @@
   const AT = { face: ['acne', 'drool', 'eczema', 'hives', 'newborn', 'strawberry'], body: ['heat', 'eczema', 'roseola', 'hives', 'newborn', 'strawberry'], diaper: ['diaper', 'yeast'], scalp: ['cradle', 'strawberry'], hands: ['hfm', 'peeling'] };
   N.yeast = ['care/tile-cream', 'Yeast rash'];
   const finder = v => { const sets = Object.assign({ now: ORDER[v] }, AT), ids = [...new Set([...ORDER[v], ...Object.keys(N)])];
-    return page('finder', top('Rashes', 'What’s this rash?', 'Most clear up on their own. Find the closest match.', 'rash'),
+    return page('finder', top('Rashes', 'What’s this rash?', 'If {s} {seem|seems} sick, call first. Most others clear up on their own.', 'rash'),
       sec('Start with where it is.', '', `<div class="ckchips" role="tablist">${[['now', 'Most common'], ['face', 'Face'], ['body', 'Body'], ['diaper', 'Diaper area'], ['scalp', 'Scalp'], ['hands', 'Hands and feet']].map(([k, t], i) => `<button role="tab" aria-selected="${!i}" class="${i ? '' : 'active'}" onclick="ckWhere(this,'${k}')">${t}</button>`).join('')}</div>`
         + ptiles(ids.map(id => [...N[id], 'rash:' + id, `data-in="${Object.keys(sets).filter(k => sets[k].includes(id)).join(' ')}"${sets.now.includes(id) ? '' : ' hidden'}`]))),
       sec('If it worries you, press a glass on it.', 'Use the side of a clear glass. On darker skin, check {p} palms and the soles of {p} feet.', shots([['care/glass-fade', 'The spots fade', 'Usually fine, if {s} {seem|seems} well', 'Spots fading under a glass'], ['care/glass-nofade', 'The spots stay', 'Call 911 or go to the ER', 'Spots still showing under a glass']])),
