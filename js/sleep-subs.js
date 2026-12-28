@@ -284,8 +284,8 @@
         ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Close to 2 hours asleep? Gently wake {o}, so the rest of the day still fits.']],
         ['cat', 'Catnap', ['That catnap turned into a proper nap!', 'A longer last nap can leave {o} wide awake at bedtime.', 'Should you wake {o}?', 'Keep the catnap short enough to leave roughly 2–3 hours awake before bed.']]], 'cat'],
       ['none', '{S} wouldn’t nap', [
-        ['main', 'First or second nap', ['No nap?', 'Take a little break, then try again. Sometimes {s} just {need|needs} a reset.', 'Still no luck?', 'Let that nap go for now. Offer the next one earlier if {s} {start|starts} looking tired.']],
-        ['cat', 'Catnap', ['Fighting that last nap?', 'It’s often the trickiest. Even a short one helps.', 'Still not happening?', 'A stroller walk can help {o} drift off. Or skip it and move bedtime earlier.']]]],
+        ['main', 'First or second nap', ['How long do you keep trying?', 'About 20–30 minutes. Stop sooner if {s’s} really upset.', 'So, what then?', 'Play quietly for half an hour, then try again. Still no? Skip it, and offer the next nap earlier.']],
+        ['cat', 'Catnap', ['How long do you keep trying?', 'About 20 minutes. This nap’s often the trickiest, and even a short one helps.', 'Still not happening?', 'A stroller walk can help {o} drift off. Or skip it and move bedtime earlier.']]]],
       ['late', 'Bedtime keeps getting later', ['Is that catnap stealing bedtime?', 'If it ends too late, {s} might not be sleepy when bedtime rolls around.', 'Try this', 'Offer the catnap earlier or keep it shorter. Refusing it most days? {S} may be ready for two naps.']]],
     2: [
       ['short', 'A nap was too short', [
@@ -295,9 +295,11 @@
         ['am', 'Morning', ['Still snoozing?', 'A long morning nap is lovely, as long as there’s room for another nap later.', 'Should you wake {o}?', 'Close to 2 hours asleep? Gently wake {o}, so {p} afternoon nap still fits.']],
         ['pm', 'Afternoon', ['Still asleep late in the day?', '{S} might not be ready for bed at {p} usual time.', 'Should you wake {o}?', 'Gently wake {o} if it’s getting too close to bedtime.']]], 'pm'],
       ['none', '{S} wouldn’t nap', [
-        ['am', 'Morning', ['No morning nap?', 'Take a little break. Some quiet play or a cuddle might help reset things.', 'Still no luck?', 'Try again when {s} {seem|seems} ready. The rest of the day can shift with {o}.']],
-        ['pm', 'Afternoon', ['No afternoon nap?', 'If there’s still plenty of time before bed, take a break and try again.', 'Getting close to bedtime?', 'Skip the battle. Move bedtime earlier, by 30 minutes or more if {s’s} very tired.']]]],
+        ['am', 'Morning', ['How long do you keep trying?', 'About 20–30 minutes. Stop sooner if {s’s} really upset.', 'So, what then?', 'Play quietly for half an hour, then try again. The rest of the day can shift with {o}.']],
+        ['pm', 'Afternoon', ['How long do you keep trying?', 'About 20–30 minutes. Plenty of time before bed? Take a break, then try once more.', 'Getting close to bedtime?', 'Skip the battle. Move bedtime earlier, by 30 minutes or more if {s’s} very tired.']]]],
       ['late', 'Bedtime keeps getting later', ['Bedtime becoming a moving target?', 'Check when {p} afternoon nap ends. {S} may not have enough time to get sleepy again.', 'Try this', 'End {p} afternoon nap earlier. Still wide awake? Bedtime may be too early.']]] };
+  // Dec 28 (Yarden): how long to try before giving up. No AAP number exists; sleep consultants range from 15–20 minutes to 30–60 by age (Huckleberry),
+  // so this is a middle rule of thumb, worded as "about".
   // The day as planned, then today: what one nap does to the rest of the day. Times in hours; the last number is bedtime.
   const dayStrip = (label, naps, bed) => { const x = h => ((h - 6.5) / 14.5 * 100).toFixed(1);
     return `<div class="nr"><b>${F(label)}</b><div class="tr"><u style="width:${x(7)}%"></u>${naps.map(([a, b]) => `<i style="left:${x(a)}%;width:${(x(b) - x(a)).toFixed(1)}%"></i>`).join('')}<s style="left:${x(bed)}%"></s></div></div>`; };
@@ -321,7 +323,7 @@
   const napSubDefault = o => o[3] || o[2][0][0];
   const napFix = () => { if (!napOpt()) napI = napOpts()[0][0]; const o = napOpt(); if (!napSub || !o[2].some(x => x[0] === napSub)) napSub = napSubDefault(o); };
   const napAns = () => { const a = napOpt()[2].find(x => x[0] === napSub)[2];
-    return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>`; };
+    return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><h3>${F(a[2])}</h3><p>${F(a[3])}</p></div>`; };
   // A nap bar, drawn the way the day strip above it is: barely filled, spilling past its usual slot, or empty.
   const NAPPIC = { short: ['Too short', '<rect x="13" y="8" width="13" height="12" rx="5" fill="#3d5a86"/>'], long: ['Too long', '<rect x="2" y="8" width="52" height="12" rx="5" fill="#3d5a86"/>'], none: ['Wouldn’t nap', ''] };
   const AWAKE = ['', '', '1¼–2½ hours', '2–3 hours', '2½–4 hours'];
@@ -378,7 +380,7 @@
   let btI = null, btGo = null;
   const btAns = () => { const a = BT.find(x => x[0] === btI)[2];
     if (btI === 'fight') return tiles([[S + 'tn-happy.jpg', 'Wide awake?', 'Try bedtime 15 minutes later.', '50% 30%'], [S + 'tn-tired.jpg', 'Rubbing {p} eyes?', 'Start the routine 15–30 minutes earlier.', '50% 30%']]);
-    return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><b>${F(a[2])}</b><p>${F(a[3])}</p></div>${btI === 'early' ? K().link(['Up before 6? What to do', 'Sleep:d:hiccup:early']) : btI === 'soon' ? K().link(['Putting {o} down sleepy', 'Sleep:d:arms']) : ''}`; };
+    return `<div class="napbox"><h3>${F(a[0])}</h3><p>${F(a[1])}</p><hr><h3>${F(a[2])}</h3><p>${F(a[3])}</p></div>${btI === 'early' ? K().link(['Up before 6? What to do', 'Sleep:d:hiccup:early']) : btI === 'soon' ? K().link(['Putting {o} down sleepy', 'Sleep:d:arms']) : ''}`; };
   window.slsBt = k => {
     const root = document.querySelector('#main .sls'); if (!root) return;
     btI = k;
