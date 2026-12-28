@@ -988,7 +988,7 @@ const nightsf=()=>page(
 const nightsp=()=>page(
  hero('FEEDING AT NIGHT','{S’s} asleep. Why aren’t you?','{P} sleep can change overnight. Your milk supply takes longer to adapt.',
   nite('One example night',[['Maya','',[['z on',5,'Asleep, 5 hours'],['m',1.300,'Milk'],['z on',4,'Asleep']]],['You','',[['z',2,''],['p',1.700,'Pump'],['z',3,''],['p',1.700,'Pump'],['z',1.900,'']]]],['8 pm','1 am','6 am']))
- +sec(`<h2>So when can I drop the night pump?</h2><p class="lead">Many wait a few months, until they’re pumping about the same amount every day.</p>`)
+ +sec(`<h2>So when can I drop the night pump?</h2><p class="lead">Usually after 12 weeks, once you pump about the same each day. Sooner can lower your supply.</p>`)
  +sec(`<h2>Stretch one gap at a time.</h2><p class="lead">Move a pump a little later. Give it a few days, then move it again.</p><div class="inset"><p class="vh">How a stretch can grow · example</p>${LN([['Now',[['lt',1.5,''],['sl',1.6,'Pump'],['lt',2.5,''],['sl',1.6,'Pump'],['lt',1.8,'']]],['Next',[['lt',.8,''],['sl',1.6,'Pump'],['lt',3.8,'Longer'],['sl',1.6,'Pump'],['lt',1.2,'']]],['Later',[['sl',1.6,'Pump'],['lt',5.800,'Your longest stretch'],['sl',1.6,'Pump']]]])}</div><div class="nitebar">${I.sun}<p><b>Longer doesn’t have to mean fewer.</b> Some pumps can move to the day.</p></div>`)
  +sec(`<h2>Let your body set the pace.</h2><p class="lead">Still building supply, or prone to clogs? Take it slower.</p>${pair2(['Woke up really full?','Pump just enough for comfort.'],['Pumping less each day?','Return to your old routine for now.'])}`)
  +sidec('Make the most of {p} first stretch.',F+'sup-pump.jpg','Pump right before bed, and keep spare parts and a cooler close by.')
