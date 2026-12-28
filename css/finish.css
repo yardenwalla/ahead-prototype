@@ -261,8 +261,4 @@ html body #main .sls .napi[data-sw="bti"]{grid-template-columns:1fr 1fr!importan
 #main .hsk .hckds small{display:block;font-size:14px;color:#565b66}
 #main .hsk a.hpoison{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:14px;border-radius:16px;background:#2f5a4a;color:#fff;font:800 22px Figtree,sans-serif;text-decoration:none}
 #main .hsk a.hpoison svg{width:26px;height:26px}
-/* Outings: photo pairs in the header */
-#main .oax .hero.oavis .pair{margin-top:14px}
-#main .oax .hero.oavis>svg.spark{display:none}
-#main .oax .hero.oavis .pair .tag{background:#fff!important}
 #main .hsk a.hpoison svg,#main .hsk a.hpoison svg *{stroke:#fff!important;fill:none!important}
