@@ -709,7 +709,7 @@ const holds=()=>page(
   strip([[F+'hold-crosscradle.jpg',cap('Cross-cradle','More control')],[F+'hold-cradle2.jpg',cap('Cradle','Once latching feels easier')]],'two'))
  +`<div class="callout">${I.heart}<div><b>Whichever you try</b><span>Tummy to you, head and body in line, nose near your nipple.</span></div></div>`
  +sec(`<h2>Need a rest? Lean back or lie down.</h2><p class="lead">Try {o} tummy-down on your chest, or both of you on your sides, facing each other.</p>${strip([[F+'hold-laidback2.jpg','Laid-back'],[F+'hold-sidelying.jpg','Side-lying']],'two')}${rows([['moon','Feeling sleepy?','Put {o} on {p} back in {p} own flat, clear sleep space.']])}`)
- +sec(`<h2>Healing from a C-section?</h2><p class="lead">Tuck {o} under your arm like a football, so {p} weight stays off your scar.</p>`)
+ +sec(`<h2>Healing from a C-section?</h2><p class="lead">Tuck {o} under your arm like a football, so {p} weight stays off your scar.</p>${wide(N+'hold-football.jpg','40% 50%')}`)
  +sec(`<h2>Comfortable? Now for the latch.</h2>${lnk('The latch, up close','latchdeck')}`));
 
 const latch=old=>{const art=(old.match(/<svg[\s\S]*?<\/svg>/g)||[]).filter(x=>x.length>900).slice(-2);
