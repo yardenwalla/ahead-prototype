@@ -142,7 +142,7 @@
         pair([[PH('sleep-before'), 'A crib with a bumper, a quilt, a pillow and stuffed toys', 'Looks cozy', 'But too much inside', 'no'], [PH('sleep-after'), 'The same crib, bare, with just a fitted sheet', 'Just right', 'Firm, flat and empty', 'ok']]), ['sleep', 'cribspot'])
       + storyC('You’ll change a lot of diapers.', 'Even newborns wiggle. Keep a hand on {o} whenever {s’s} up high.', A.mat(), ['changing', 'gear'])
       + feature('peach', A.house(), 'A LITTLE HEADS UP', 'Still in nesting mode?', 'Furniture straps and cordless blinds are easier to sort before {s} {move|moves}.', ['Start babyproofing early', "openPage('safety-stage:rolling')"]),
-    reaching: () => hero('reaching', 'Rolling · Often 3–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [['Firm, flat mat', 82, Y(64), 'l', ST('small')], ['Clear floor', 64, Y(80), 'l', ST('small')]])
+    reaching: () => hero('reaching', 'Rolling · Often 4–6 months', said('roll') ? 'Now {s’s} rolling.' : '{S} won’t stay put for long.', said('roll') ? 'Look at {o} go. A few changes keep the floor and crib safe.' : 'That first roll has a way of catching you by surprise. A few changes are worth making now.', [['Firm, flat mat', 82, Y(64), 'l', ST('small')], ['Clear floor', 64, Y(80), 'l', ST('small')]])
       + story('Time to free those little arms.', 'As soon as {s} {start|starts} trying to roll, it’s time to say goodbye to the swaddle.',
         pair([[PH('swaddle-before'), 'A baby asleep on their back, swaddled with arms in', 'Swaddle', 'Until then', ''], [PH('swaddle-after'), 'The same baby in a sleep sack, arms free', 'Sleep sack', 'From then on', '']]), ['swaddle'])
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Rolled over in {p} sleep?', 'Turn {o} onto {p} back if you notice. Once {s} {roll|rolls} both ways, {s} can stay put.')
@@ -357,7 +357,7 @@
       + story('Two more quick checks.', '', `<div class="mk">${irow(A.eyes(), '', 'Railings and landings', 'Babies fit through gaps over 4 inches. Cover them.')}${irow(icon('lock'), 'pk', 'Laundry room and garage', 'Keep them shut, with a knob cover.')}</div>`, null)
       + feature('gtk', A.heart(), 'GOOD TO KNOW', 'Gates only work when they’re closed.', 'Visitors and older kids forget. A little reminder goes a long way.'),
       next: ['Next · Kitchen', 'Now, about those cupboards.', 'The room with the most to open.', 'kitchen'] },
-    kitchen: { h1: 'Who needs toys?', lead: 'Your cupboards are more fun than the toy box, so leave one open for {o}.', cards: () =>
+    kitchen: { h1: 'Who needs toys?', lead: 'Your cupboards are more fun than the toy box. Make one {p} own, and lock the rest.', cards: () =>
       storyC('Save a drawer for {o}.', 'Bowls and wooden spoons keep {o} busy while you cook.', A.drawer(), null)
       + story('What about the other cupboards?', 'Cleaners and pods go up high. Latch anything with knives, foil or plastic bags.',
         pair([[PH('storage-before2'), 'A low kitchen cabinet left open with cleaners and dishwasher pods inside', 'No latch', 'Opens with a tug', 'no'], [PH('storage-after2'), 'The same cabinet closed with a child latch across the handles', 'Latched', 'Stays shut', 'ok']], true), ['storage'])
@@ -366,13 +366,13 @@
       next: ['Next · Bedrooms', '{P} room’s ready. How about yours?', 'Anywhere {s} {nap|naps} counts too.', 'bedrooms'] },
     bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: '{P} nursery may be ready, but your room and anywhere {s} {nap|naps} count, too.', cards: () =>
       storyC('Remember that bare crib?', 'It stays that way, even for naps.', A.crib(), ['cribspot'])
-      + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast.', `<div class="fin-trio">${[['medicine', 'Medicines', 'Locked away'], ['coins', 'Coins', 'Up high'], ['battery', 'Batteries', 'Up high']].map(([k, t, p]) => `<div><span class="fin-disc">${AHEAD_DRAW.svg(AHEAD_DRAW[k](SAND), INK)}</span><b>${t}</b><small>${p}</small></div>`).join('')}</div>`, null)
-      + feature('gtk', A.dresser(), 'GOOD TO KNOW', 'That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}. Anchor it to the wall.', ['Strap furniture to the wall', ST('anchor')]),
+      + storyC('That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}, so strap it to the wall.', A.dresser(), ['anchor'])
+      + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast.', `<div class="fin-trio">${[['medicine', 'Medicines', 'Locked away'], ['coins', 'Coins', 'Up high'], ['battery', 'Batteries', 'Locked away']].map(([k, t, p]) => `<div><span class="fin-disc">${AHEAD_DRAW.svg(AHEAD_DRAW[k](SAND), INK)}</span><b>${t}</b><small>${p}</small></div>`).join('')}</div>`, null),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
     bathroom: { h1: 'The one room to keep shut.', lead: 'Water, medicines and razors are all in here, right where {s} can reach.', cards: () =>
       story('Even when it’s not bath time.', 'Babies can drown in an inch or two. Lock the toilet lid, and empty the tub and any buckets.',
         pair([[PH('pool-before'), 'A bathroom with the toilet lid up and a bucket of water on the floor', 'Lid up, bucket full', 'Easy to reach', 'no'], [PH('pool-after'), 'The same bathroom with the toilet lid locked and no bucket', 'Lid locked', 'Bucket put away', 'ok']], true), ['pool'])
-      + story('And at bath time?', 'Turn down the water heater, and test the bath with your wrist first.',
+      + story('And at bath time?', 'Stay within arm’s reach, and test the water with your wrist first.',
         `<div class="bignum"><span class="ic">${icon('thermo')}</span><div><strong>120°F</strong><small>${F('Set your water heater no higher.')}</small></div></div>`, null)
       + storyC('Finished getting ready?', 'Lock away medicines, razors and hot tools.', icon('lock'), null),
       next: ['Next · Outside & water', 'That’s nearly the whole house.', 'Let’s head outside.', 'outside'] },

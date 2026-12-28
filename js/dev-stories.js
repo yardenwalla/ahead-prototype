@@ -241,7 +241,7 @@
   const steps = () => page('steps', hero('Standing and first steps', 'Holding on, then letting go.', '{S’ll} spend weeks practicing for those few seconds.',
       tiles([['walk-pull', 'Pulling up', 'Both hands on', 'A baby pulling up to stand at a sofa'], ['walk-cruise', 'Cruising', 'Along the sofa', 'The same baby stepping sideways along the sofa'], ['walk-steps', 'Letting go', 'Just a step or two', 'The same baby taking a step without holding on']]))
     + say('Should {s} be walking by now?', 'Most babies aren’t yet. First steps often come between 12 and 15 months. Ask at a checkup if {s’s} not walking by 18 months.')
-    + good('heart', 'Getting up is easier than getting down.', '{S} may stand in {p} crib and cry because {s’s} stuck. Gently bend {p} knees and help {o} sit, and {s’ll} get it.', ['How low should the crib go?', 'chg:Sleep:d:mattress'])
+    + good('heart', 'Getting up is easier than getting down.', 'If {s} {cry|cries} standing in the crib, {s} may be stuck. Bend {p} knees and help {o} sit.', ['How low should the crib go?', 'chg:Sleep:d:mattress'])
     + media('Give {o} a reason to let go.', '', 'gen/cruise-to-you.png', 'You, down low, arms open.', 'Or a favorite toy, a step past the end of the sofa.')
     + heads(TV, 'The good stuff’s in reach.', 'Strap dressers and TVs to the wall before {s} {pull|pulls} up on one.', ['Secure the furniture', 'chg:Safety:d:step:anchor'])
     + `<section class="card"><h2>What about shoes?</h2><div class="corner">${K().A.foot()}</div><p>${F('Bare feet are best inside. {S} can feel the floor and grip it. Save shoes for outside.')}</p></section>`

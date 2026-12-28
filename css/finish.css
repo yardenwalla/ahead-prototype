@@ -225,3 +225,14 @@ html body #main nav.tabs:has(>:nth-child(6))>:is(a,button).active{padding:0 9px!
 #main#main .sls .napi button svg{width:56px;height:28px}
 #main#main .sls .napseg button::after{content:"";position:absolute;inset:-4px 0}
 #main#main .sls h2+.napq{margin-top:10px}
+
+/* Bedtime trouble: four choices, two by two (Dec 27) */
+html body #main .sls .napi[data-sw="bti"]{grid-template-columns:1fr 1fr!important}
+/* Bedtime trouble header: three stretches awake, at a glance (Yarden, Dec 27) */
+#main .sls .bt3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#main .sls .bt3>div{background:#fff;border-radius:14px;padding:12px 6px;text-align:center}
+#main .sls .bt3 i{display:block;height:8px;border-radius:4px;margin:0 6px 10px;background:#c5d3ec}
+#main .sls .bt3>div:nth-child(2) i{background:#5b7db3}
+#main .sls .bt3>div:nth-child(3) i{background:#f0c9b4}
+#main .sls .bt3 b{display:block;font-size:15px;line-height:1.3;color:#1c1d22}
+#main .sls .bt3 small{display:block;font-size:14px;line-height:1.35;color:#565b66;margin-top:2px}
