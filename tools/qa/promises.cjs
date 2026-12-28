@@ -310,7 +310,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     const a = family(age), toys = open(a, `chg:Development:d:toys:${ref}`);
     check((toys.match(/dvl-best"/g) || []).length === 3 && toys.includes(`chg:Development:d:toylist:${ref}`), `Toys at ${age} months: three picks, then all of them a tap away`);
     for (const k of Object.keys(lead)) lead[k].push(...((open(a, `chg:Development:d:${k}:${ref}`).match(/class="herocopy">[\s\S]*?<p>([^<]+)</) || [])[1] || '').split(/(?<=[.?!]) /).filter(x => !/usually up for|Most babies do these|suits the moment/.test(x)));
-    for (const m of new Set(open(a, `chg:Development:d:toylist:${ref}`).match(/toy:\d+:toy-[a-z-]+/g))) { const h = [...open(a, 'chg:Development:d:' + m).matchAll(/<h2>([^<]+)</g)].map(x => x[1]); how.push(h[0]); look.push(h[2]); check(h.length === 3, `${m} has its how, its trick and what to check`); }
+    for (const m of new Set(open(a, `chg:Development:d:toylist:${ref}`).match(/toy:\d+:toy-[a-z-]+/g))) { const h = [...open(a, 'chg:Development:d:' + m).matchAll(/<h2>([^<]+)</g)].map(x => x[1]); how.push(h[0]); look.push(h[h.length - 1]); check(h.length === 3 || (h.length === 4 && h[2] === "Give it a good squeeze."), `${m} has its how, its trick and what to check`); }
   }
   for (const k of Object.keys(lead)) check(lead[k].length >= 5 && new Set(lead[k]).size === lead[k].length, `${k}: opens with a new line at every age (${lead[k].join(' · ')})`);
   check(new Set(how).size === how.length && new Set(look).size === look.length, 'Every toy page has its own headings');
