@@ -712,15 +712,13 @@ const holds=()=>page(
  +sec(`<h2>Healing from a C-section?</h2><p class="lead">Tuck {o} under your arm like a football, so {p} weight stays off your scar.</p>${wide(N+'hold-football.jpg','40% 50%')}`)
  +sec(`<h2>Comfortable? Now for the latch.</h2>${lnk('The latch, up close','latchdeck')}`));
 
-const latch=old=>{const art=(old.match(/<svg[\s\S]*?<\/svg>/g)||[]).filter(x=>x.length>900).slice(-2);
- const fig=(a,ph,t,s)=>`<figure>${a?`<div class="lart">${a}</div>`:`<img src="${ph}" alt="">`}<figcaption>${cap(t,s)}</figcaption></figure>`;
- return page(
+const latch=()=>page(
  hero('THE LATCH','The latch, up close.','A deep latch helps {o} get milk without pinching you.',
-  `<div class="strip two">${fig(art[0],G+'latch-good.jpg','Deep','A big mouthful')}${fig(art[1],G+'latch-pinch.jpg','Shallow','Just the tip')}</div>`)
+  strip([[G+'latch-good.jpg',cap('Deep','A big mouthful'),'100% 50%'],[N+'latch-shallow.jpg',cap('Shallow','Just the tip'),'100% 50%']],'two'))
  +sec(`<h2>So, is this a good one?</h2>${pair2(['Keep going','Comfortable, lips flipped out, soft swallows.'],['Try again','Pinching, clicking or dimpled cheeks.'])}${rows([['ring','Check your nipple after the feed.','Flattened or creased? Go a little deeper next time.']])}`)
  +sec(`<h2>Not quite? Start again.</h2><p class="lead">Slip a clean finger into the corner of {p} mouth to let go, then line {o} back up.</p>${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wide mouth'],[G+'latch-in.jpg?v=2','Chin first']],'three')}${rows([['heart','Hold {p} shoulders, not {p} head.','{S} {need|needs} room to tip back.'],['spot','Breast in the way?','Support it with a C-shaped hand, fingers well back.']])}${lnk('A feed, start to finish','feedwalk')}`)
  +gtk('Still pinching?','A lactation consultant can watch a feed with you, and may suggest a nipple shield.','heart')
- +help('Still can’t latch, or fewer wet diapers? Call {p} pediatrician promptly.'))};
+ +help('Still can’t latch, or fewer wet diapers? Call {p} pediatrician promptly.'));
 
 const milk3=`<i class="m3">${I.drop}${I.drop}${I.drop}</i>`;
 const flnurse=()=>page(
@@ -747,11 +745,17 @@ const nipples=()=>page(
  +sec(`<h2>Not loving {p} bottle?</h2><p class="lead">Notice when the fussing starts.</p>${rows([['clock','Before the milk comes?','Try a different position or nipple shape.'],['redo','Once it’s flowing?','The flow might be too fast or too slow.'],['people','Won’t take it at all?','Let someone else offer it when {s’s} calm.','bottlerefuse']])}`)
  +help('Often coughing, choking or struggling to drink?','Call {p} pediatrician.'));
 
-const size=old=>{const c=keep(old,'x-cmpc').replace(/Measure across the base of each nipple, before pumping\./,'Measure each nipple before you pump, not the darker skin around it.').replace(/Try a (<em[^>]*>)[^<]*(<\/em>) flange\./,'Try $1$2.').replace('A starting point. Check both sides, then see how it feels.','Then let your pump’s size guide and comfort decide.').replace(/<p class="x-wear">[\s\S]*?<\/p>/,'');
+// Flange drawings in the shared style: one thin plum line, white and pink fills.
+const L='stroke="#883b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const fitA=k=>`<svg viewBox="0 0 90 72" aria-hidden="true"><path d="M8 6C22 12 26 20 26 24H84M8 66C22 60 26 52 26 48H84" fill="none" ${L}/><path d="${k===0?'M8 14C20 18 25 25 28 25H56a11 11 0 0 1 0 22H28C25 47 20 54 8 58z':k===1?'M8 14C16 20 20 29 26 29H58a7 7 0 0 1 0 14H26C20 43 16 52 8 58z':'M8 10C24 14 30 25 40 25H50C56 25 56 31 60 32H70a4 4 0 0 1 0 8H60C56 41 56 47 50 47H40C30 47 24 58 8 62z'}" fill="#f6d9e3" ${L} stroke-width="1.600"/>${k===0?`<path d="M36 18l3-5M46 18v-6M56 18l-3-5M36 54l3 5M46 54v6M56 54l-3 5" fill="none" ${L}/>`:k===1?`<path d="M70 32l5 4-5 4" fill="none" ${L}/>`:''}</svg>`;
+const shapeA=k=>`<svg viewBox="0 0 90 60" aria-hidden="true">${k===0?`<path d="M20 8h50L54 30v22H36V30z" fill="#f6d9e3" ${L}/><path d="M28 14q6 4 12 0t12 0 12 0" fill="none" ${L} stroke-width="1.600"/>`:k===1?`<path d="M8 16h74L54 32v20H36V32z" fill="#fff" ${L}/><path d="M16 8H8M8 8l4-4M8 8l4 4M74 8h8M82 8l-4-4M82 8l-4 4" fill="none" ${L} stroke-width="1.600"/>`:`<path d="M14 8h62L56 30v22H34V30z" fill="#fff" ${L}/><path d="M32 14h26l-8 17v16H40V31z" fill="#f6d9e3" ${L} stroke-width="1.600"/>`}</svg>`;
+const measureA=`<svg viewBox="0 0 300 132" class="msr2" aria-hidden="true"><circle cx="150" cy="72" r="50" fill="#fdf0f4" ${L}/><circle cx="150" cy="72" r="18" fill="#f3cdd8" ${L}/><path d="M132 72V20M168 72V20" fill="none" stroke="#883b5e" stroke-width="1.600" stroke-dasharray="3 4"/><path d="M134 16h32M138 12l-4 4 4 4M162 12l4 4-4 4" fill="none" ${L}/><path d="M168 78h44" fill="none" stroke="#883b5e" stroke-width="1.600"/><circle cx="168" cy="78" r="3" fill="#883b5e"/><g font-family="Figtree,sans-serif" font-size="13" font-weight="650" fill="#883b5e"><text x="216" y="82">Just this</text></g></svg>`;
+const trio=l=>`<div class="itiles">${l.map(([a,b,s])=>`<div>${a}<b>${b}</b><span>${s}</span></div>`).join('')}</div>`;
+const size=old=>{const c=keep(old,'x-cmpc').replace(/Measure across the base of each nipple, before pumping\./,'Measure each nipple before you pump, not the darker skin around it.').replace(/Try a (<em[^>]*>)[^<]*(<\/em>) flange\./,'Try $1$2.').replace('A starting point. Check both sides, then see how it feels.','Then let your pump’s size guide and comfort decide.').replace(/<p class="x-wear">[\s\S]*?<\/p>/,'').replace(/<div class="x-msr">[\s\S]*?<\/svg><\/div>/,`<div class="x-msr">${measureA}</div>`).replace(/(<svg class="x-ring"[\s\S]*?)<circle[^>]*>(?:<\/circle>)?\s*<circle[^>]*>(?:<\/circle>)?/,'$1<circle cx="50" cy="50" r="44" fill="#fff" stroke="#883b5e" stroke-width="2" stroke-dasharray="4 5"></circle><circle cx="50" cy="50" r="35" fill="#fdf0f4" stroke="#883b5e" stroke-width="2"></circle>');
  return page(
  hero('FLANGE SIZE','Let’s find your fit.','A few millimeters can turn a sore pump session into a comfortable one.',c)
- +sec(`<h2>The real test? How it feels.</h2><p class="lead">Watch while you pump. It should feel comfortable, and milk should flow well.</p>${keep(old,'x-ftg')}`)
- +sec(`<h2>Right size, but still not right?</h2><p class="lead">Try one change at a time, and check it fits your pump.</p>${keep(old,'x-shs')}`)
+ +sec(`<h2>The real test? How it feels.</h2><p class="lead">Watch while you pump. It should feel comfortable, and milk should flow well.</p>${trio([[fitA(0),'Too snug','Rubs the sides'],[fitA(1),'Just right','Moves freely'],[fitA(2),'Too roomy','Pulls too much in']])}`)
+ +sec(`<h2>Right size, but still not right?</h2><p class="lead">Try one change at a time, and check it fits your pump.</p>${trio([[shapeA(0),'Softer','Rim feels sore?'],[shapeA(1),'Wider','Rim pressing in?'],[shapeA(2),'Insert','Between sizes?']])}`)
  +gtk('Your size can change.','Each side can be different, too. Measure again if pumping starts to pinch.','clock')
  +help('Still not comfortable? Reach out to a lactation consultant.'))};
 
