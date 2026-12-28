@@ -86,9 +86,7 @@
   // (Dec 22: replaced a body map. Its dots read as where the shots go, and it made parents decode number, body part, vaccine and illness.)
   const WHATFOR = age => [['whoop', 'Whooping cough', 'DTaP. It also covers tetanus and diphtheria'], ['lungs', 'Pneumonia', 'Pneumococcal. It helps with ear infections, too'], ['head', 'Meningitis', 'Hib, one cause of it'], ['arms', 'Polio', 'It can cause paralysis'], ['tummy', 'Bad tummy bugs', 'Rotavirus drops'],
     ...(age === 4 ? [] : [['drop', 'Hepatitis B', 'A liver infection']])];
-  // Dec 28: one tile per vaccine, so the count matches the headline. The header shows why six vaccines can mean two pokes
-  // (one six-in-one shot covers DTaP, polio, Hib and hepatitis B; offices use different brands, so it's labeled as one example).
-  const pokes = () => `<div class="hviz hckpk"><p class="vh">${F('One way it can go · example')}</p>${[['syringe', 'One combined shot', 'DTaP, polio, Hib and hepatitis B'], ['syringe', 'One more shot', 'Pneumococcal'], ['drop', 'Drops by mouth', 'Rotavirus']].map(([k, b, d]) => `<div><span class="hic">${A[k]}</span><span><b>${F(b)}</b><small>${F(d)}</small></span></div>`).join('')}</div>`;
+  // Dec 28: one tile per vaccine, so the count matches the headline. The 4 and 6 month headers show which dose this is.
   const doses = now => `<div class="hviz hckds">${[2, 4, 6].map((m, i) => `<div class="${m < now ? 'was' : m === now ? 'now' : ''}"><i>${i + 1}</i><b>${m} months</b><small>${['First', 'Second', 'Third'][i]} dose</small></div>`).join('')}</div>`;
   const list = age => `<div class="hck2 hckfor">${WHATFOR(age).map(([k, b, d], n) => `<div><span class="qicon c${n % 3}">${A[k]}</span><b>${b}</b><small>${F(d)}</small></div>`).join('')}</div>`;
   const held = () => photo('health/shots', 'A mom holding her baby close on her lap while a nurse gets ready', [['On your lap', 39, 56, 'l'], ['Thighs free', 46, 80, 'l']], '50% 45%');
@@ -128,7 +126,7 @@
     const HEAD = { 2: ['Six vaccines, fewer pokes.', 'Some come combined, so it’s often 2 to 4 shots, plus drops by mouth.'], 4: ['Same ones, second dose.', 'It’s often just 2 or 3 shots, plus the drops by mouth.'], 6: ['Third time around.', 'You know this list by now. Some brands only need two doses.'] }[age];
     const WHY = { 2: ['Why so many, so soon?', 'These illnesses hit the youngest babies hardest, so protection starts early.', 'clock'], 4: ['Why the same ones again?', 'The first dose got things started. This one makes {p} protection stronger.', 'clock'], 6: ['Why a third dose?', 'Each dose builds on the last, so {p} protection gets stronger.', 'clock'] }[age];
     return page('vaccines',
-      hero(e, HEAD[0], HEAD[1], age === 2 ? pokes() : doses(age))
+      (age === 2 ? heroArt(e, HEAD[0], HEAD[1], 'syringe') : hero(e, HEAD[0], HEAD[1], doses(age)))
       + sec('What are they for?', 'All of these can hit babies hard.', list(age) + (age === 6 ? after('Timing can vary for hepatitis B and polio. Ask which ones are due today.') : age === 2 ? after('Had hepatitis B at 1 month? {S} can skip it today.') : ''))
       + corner(WHY[0], WHY[1], WHY[2])
       + sec('And during the shots?', comfort(age), held())

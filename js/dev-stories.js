@@ -187,7 +187,7 @@
       + sec('Got any other noises?', 'Pop your lips, click your tongue. See which one {s} {try|tries}.', tiles([['play-sound-answer', 'Up close', 'So {s} can see your lips', 'A mom making a sound to her baby'], ['play-mirror-faces', 'In a mirror', 'Watch both mouths go', 'A mom and baby at a mirror']]))
       + firstsBy(6, 'What are you hearing?', [['chat', 'Blows raspberries', 'Tongue out, lots of bubbles.', 'Blows raspberries'], ['note', 'Squeals', 'High, happy and loud.', 'Squeals'], ['face', 'Takes turns', 'Back and forth, like a chat.', 'Takes turns making sounds with you']])),
     9: () => page('sounds', hero('From babble to words', '“Mamama!” Wait, did {s} mean me?', 'Probably not yet. {S} {say|says} it for fun first, and the meaning catches up.',
-        tiles([['tile-9-talking', '“Bababa”', 'Just for fun', 'A baby babbling at a parent'], ['says-mama', '“Mama”', 'For you, by 12 months', 'A baby reaching up and looking at a parent']]))
+        tiles([['tile-9-talking', '“Bababa”', 'Just for fun, by 9 months', 'A baby babbling at a parent'], ['says-mama', '“Mama”', 'For you, by 12 months', 'A baby reaching up and looking at a parent']]))
       + say('Answer like it’s a real word.', 'Say it back, then add one. “Bababa? Ball! You see the ball.”')
       + media('Your sing-song voice helps.', '', 'play-open-close', 'Slow, with real words.', 'It helps {o} listen and pick out the sounds.')
       + one(9, 'So chatty.', 'babble', ['chat', 'Babbles', 'Like “bababa.”', 'Makes repeated babbles'], 'No babbling by 9 months? Ask {p} pediatrician. No need to wait for a checkup.')),
