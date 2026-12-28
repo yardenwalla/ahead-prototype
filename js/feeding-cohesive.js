@@ -714,10 +714,8 @@ const holds=()=>page(
 const latch=()=>page(
  hero('THE LATCH','The latch, up close.','A deep latch gets {o} more milk and saves your nipples. Here’s the difference.',
   strip([[G+'latch-good.jpg','Deep'],[G+'latch-pinch.jpg','Just the tip']],'two'))
- +sec(`<h2>${num(1)}Line {o} up.</h2><p class="lead">Hold {p} shoulders, not {p} head, so {s} can tip back.</p>${wide(G+'latch-line.jpg?v=2','50% 45%')}`)
- +sec(`<h2>${num(2)}Now wait for it.</h2><p class="lead">Brush {p} top lip with your nipple until {s} {open|opens} wide, like a yawn. A little opening isn’t enough yet.</p>${wide(G+'latch-wide.jpg?v=2','50% 45%')}`)
- +sec(`<h2>${num(3)}Bring {o} in, chin first.</h2><p class="lead">{P} bottom lip should land well below your nipple.</p>${wide(G+'latch-in.jpg?v=2','50% 45%')}`)
- +sec(`<h2>So, is it a good one?</h2>${pair2(['Keep going','Lips flipped out, round cheeks, soft swallows.'],['Try again','Lips tucked in, dimpled cheeks, clicking.'])}${rows([['redo','Starting over?','Slip a clean finger into the corner of {p} mouth first.'],['hand2','Breast in the way?','Support it with a C-shaped hand, fingers well back.']].map(r=>[r[0]==='hand2'?'heart':r[0],r[1],r[2]]))}`)
+ +sec(`<h2>So, is this a good one?</h2>${pair2(['Keep going','Lips flipped out, round cheeks, soft swallows.'],['Try again','Lips tucked in, dimpled cheeks, clicking.'])}`)
+ +sec(`<h2>Not quite? Start again.</h2><p class="lead">Slip a clean finger into the corner of {p} mouth, then line {o} back up.</p>${strip([[G+'latch-line.jpg?v=2','Nose to nipple'],[G+'latch-wide.jpg?v=2','Wait for a yawn'],[G+'latch-in.jpg?v=2','Chin first']],'three')}${rows([['heart','Hold {p} shoulders, not {p} head.','{S} {need|needs} room to tip back.'],['down','Aim {p} bottom lip low.','It should land well below your nipple.'],['spot','Breast in the way?','Support it with a C-shaped hand, fingers well back.']])}${lnk('A feed, start to finish','feedwalk')}`)
  +gtk('Nobody nails it every time.','You’re both learning. If it still pinches after a few tries, a lactation consultant can watch a feed with you.','heart')
  +help('Still can’t latch, or fewer wet diapers? Call {p} pediatrician promptly.'));
 
