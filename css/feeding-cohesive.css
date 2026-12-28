@@ -901,3 +901,4 @@
 #main .fdx.fw .wprog b{display:block;font:650 15px Figtree,sans-serif}#main .fdx.fw .wprog i{color:#c9a8b6;font-style:normal}
 #main .fdx.fw h1 span[hidden],#main .fdx.fw p span[hidden]{display:none}
 #main .fdx .fvkeep .x-big2 em{white-space:nowrap}
+#main .fdx.fw .viz .tabs3{display:flex;gap:6px}#main .fdx.fw .viz .tabs3>a{flex:1 1 auto;padding-left:7px;padding-right:7px;font-size:13.5px;white-space:nowrap}
