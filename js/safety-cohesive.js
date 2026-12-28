@@ -367,7 +367,7 @@
     bedrooms: { h1: 'Every room {s} {sleep|sleeps} in.', lead: '{P} nursery may be ready, but your room and anywhere {s} {nap|naps} count, too.', cards: () =>
       storyC('Remember that bare crib?', 'It stays that way, even for naps.', A.crib(), ['cribspot'])
       + storyC('That dresser looks sturdy.', 'It can still tip when {s} {climb|climbs}, so strap it to the wall.', A.dresser(), ['anchor'])
-      + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast. Lock up medicines and batteries, and keep coins up high.', photoAt(PH('look-bedside'), 'A bedside table with a pill bottle, loose coins and button batteries within a baby’s reach', [['Medicine', 20, 62, 'b'], ['Coins', 41, 71, 'b'], ['Batteries', 73, 78, 'b']]), null),
+      + story('Now, what’s on your bedside table?', 'Small things go in {p} mouth fast. Lock them up, or move them up high.', photoAt(PH('look-bedside'), 'A bedside table with a pill bottle, loose coins and button batteries within a baby’s reach', [['Medicine', 20, 62, 'b'], ['Coins', 41, 71, 'b'], ['Batteries', 73, 78, 'b']]), null),
       next: ['Next · Bathroom', 'One room we’d rather {s} skipped.', 'Easiest kept shut.', 'bathroom'] },
     bathroom: { h1: 'The one room to keep shut.', lead: 'Water, medicines and razors are all in here, right where {s} can reach.', vis: () => photoAt(PH('look-bathroom'), 'A bathroom seen from a baby’s height, with the toilet lid up, medicine on the floor and a razor on the tub', [['Open toilet', 15, 22, 'r'], ['Medicine', 46, 55, 'b'], ['Razor', 91, 24, 'l']]),
       cards: () =>

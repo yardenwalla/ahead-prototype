@@ -284,7 +284,7 @@
         ['main', 'First or second nap', ['Still snoozing?', 'A longer nap is fine, but it can leave less room for the naps that follow.', 'Should you wake {o}?', 'Close to 2 hours asleep? Gently wake {o}, so the rest of the day still fits.']],
         ['cat', 'Catnap', ['That catnap turned into a proper nap!', 'A longer last nap can leave {o} wide awake at bedtime.', 'Should you wake {o}?', 'Keep the catnap short enough to leave roughly 2–3 hours awake before bed.']]], 'cat'],
       ['none', '{S} wouldn’t nap', [
-        ['main', 'First or second nap', ['How long do you keep trying?', 'About 20–30 minutes. Stop sooner if {s’s} really upset.', 'So, what then?', 'Play quietly for half an hour, then try again. Still no? Skip it, and offer the next nap earlier.']],
+        ['main', 'First or second nap', ['How long do you keep trying?', 'About 20–30 minutes. Stop sooner if {s’s} really upset.', 'So, what then?', 'Play quietly for half an hour, then try again. Still no? Offer the next nap earlier.']],
         ['cat', 'Catnap', ['How long do you keep trying?', 'About 20 minutes. This nap’s often the trickiest, and even a short one helps.', 'Still not happening?', 'A stroller walk can help {o} drift off. Or skip it and move bedtime earlier.']]]],
       ['late', 'Bedtime keeps getting later', ['Is that catnap stealing bedtime?', 'If it ends too late, {s} might not be sleepy when bedtime rolls around.', 'Try this', 'Offer the catnap earlier or keep it shorter. Refusing it most days? {S} may be ready for two naps.']]],
     2: [
@@ -296,7 +296,7 @@
         ['pm', 'Afternoon', ['Still asleep late in the day?', '{S} might not be ready for bed at {p} usual time.', 'Should you wake {o}?', 'Gently wake {o} if it’s getting too close to bedtime.']]], 'pm'],
       ['none', '{S} wouldn’t nap', [
         ['am', 'Morning', ['How long do you keep trying?', 'About 20–30 minutes. Stop sooner if {s’s} really upset.', 'So, what then?', 'Play quietly for half an hour, then try again. The rest of the day can shift with {o}.']],
-        ['pm', 'Afternoon', ['How long do you keep trying?', 'About 20–30 minutes. Plenty of time before bed? Take a break, then try once more.', 'Getting close to bedtime?', 'Skip the battle. Move bedtime earlier, by 30 minutes or more if {s’s} very tired.']]]],
+        ['pm', 'Afternoon', ['How long do you keep trying?', 'About 20–30 minutes. Plenty of time before bed? Take a break and try again.', 'Getting close to bedtime?', 'Skip the battle. Move bedtime earlier, by 30 minutes or more if {s’s} very tired.']]]],
       ['late', 'Bedtime keeps getting later', ['Bedtime becoming a moving target?', 'Check when {p} afternoon nap ends. {S} may not have enough time to get sleepy again.', 'Try this', 'End {p} afternoon nap earlier. Still wide awake? Bedtime may be too early.']]] };
   // Dec 28 (Yarden): how long to try before giving up. No AAP number exists; sleep consultants range from 15–20 minutes to 30–60 by age (Huckleberry),
   // so this is a middle rule of thumb, worded as "about".
