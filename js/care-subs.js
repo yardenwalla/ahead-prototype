@@ -179,15 +179,17 @@
     help({ ped: ['redness that comes back with the same food', 'a rash that cracks, oozes or spreads'], now: ['raised welts after eating'], fever: 1, em: ALLERGY }));
   // One job: today's outfit. Two clear parts, what to wear and then how to put it on (Yarden, Dec 22). Layers: AAP, Dressing Your Newborn.
   // Sleepwear and coats have their own pages, so they're one tap away, not repeated here.
-  // Dec 28 (Yarden: too busy): the link here says "How to dress {o}", and the card it sits in already covers one more layer and feeling {p} chest.
-  // So the page leads with how, and went from seven cards to four. Newborns dislike air on their skin; one half at a time (AAP, Dressing Your Newborn).
+  // Dec 28: seven cards felt busy, four felt oversimplified (Yarden). This is five: how, on; how, off; crying or wriggling; what; warm enough.
+  // The link here says "How to dress {o}", so how comes first. Newborns dislike air on their skin; one half at a time (AAP, Dressing Your Newborn).
   const clothes = () => page('clothes',
-    hero('Clothes', 'Tiny sleeves, meet tiny arms.', 'Don’t push {p} arm through. Reach in for {p} hand instead.', `<div class="ckhow">${shots([[S('cl-crown'), 'Over {p} head', 'Stretch the neck wide', 'A scrunched-up shirt sitting around the top of a baby’s head like a crown'], [S('cl-sleeve'), 'Then {p} hand', 'Slide the sleeve over it', 'A parent’s fingers guiding a baby’s hand out of a sleeve']])}</div>`),
+    hero('Clothes', 'Tiny sleeves, meet tiny arms.', 'Don’t push {p} arm through. Reach in for {p} hand instead, and do the same for {p} feet.', `<div class="ckhow">${shots([[S('cl-crown'), 'Over {p} head', 'Scrunch it like a crown, then stretch it wide.', 'A scrunched-up shirt sitting around the top of a baby’s head like a crown'], [S('cl-sleeve'), 'Then {p} hand', 'Go in through the cuff, hold {p} hand and slide the sleeve over it.', 'A parent’s fingers guiding a baby’s hand out of a sleeve']])}</div>`),
     stage() < 2
-      ? corner('Crying the whole time?', 'Lots of newborns do. Dress the top half on your lap, then lay {o} down for the rest.', 'arms')
-      : corner('Won’t stay still?', 'Try the floor. Do one arm at a time, with a toy in {p} other hand.', 'arms'),
-    sec('So, what should {s} wear?', 'Snaps and zips are easiest. Skip ties, since they can catch near {p} neck.', `<div class="ck3">${[['wr-hot', 'Over 75°F', 'Just a bodysuit', 'A short-sleeve baby bodysuit'], ['wr-mild', 'Comfy room', 'Add pajamas', 'A baby bodysuit and footed pajamas'], ['wr-cool', 'Chilly', 'Add a sweater', 'A baby bodysuit, footed pajamas, a sweater and a hat']].map(([k, b, d, alt]) => `<div><img src="assets/${S(k)}.jpg" alt="${F(alt)}" loading="lazy"><b>${b}</b><small>${d}</small></div>`).join('')}</div>`),
-    media('Here’s a trick for big blowouts.', S('cl-fold'), 'Two hands stretching the shoulder folds of a baby bodysuit', 'Pull it down, not up.', 'Those shoulder folds stretch wide, so it slides right off.'));
+      ? corner('Crying the whole time?', 'Newborns don’t like the air on their skin. Do the top half on your lap, then lay {o} down for the rest.', 'arms')
+      : corner('Won’t stay still?', 'Try the floor, with {p} outfit ready. Do one arm at a time, with a toy in {p} other hand.', 'arms'),
+    media('Here’s a trick for big blowouts.', S('cl-fold'), 'Two hands stretching the shoulder folds of a baby bodysuit', 'Pull it down, not up.', 'Those folds at the shoulders stretch wide, so it never goes over {p} head.'),
+    sec('So, what should {s} wear?', 'Look for snaps and zips. Skip ties, since they can catch near {p} neck.', `<div class="ck3">${[['wr-hot', 'Over 75°F', 'Just the bodysuit', 'A short-sleeve baby bodysuit'], ['wr-mild', 'Comfy room', 'Footed pajamas on top', 'A baby bodysuit and footed pajamas'], ['wr-cool', 'Chilly', 'A sweater, plus a hat outside', 'A baby bodysuit, footed pajamas, a sweater and a hat']].map(([k, b, d, alt]) => `<div><img src="assets/${S(k)}.jpg" alt="${F(alt)}" loading="lazy"><b>${b}</b><small>${d}</small></div>`).join('')}</div>`),
+    sec('Is {s} warm enough?', 'Feel the back of {p} neck. {P} hands can be cold when {s’s} not.', both([['Sweaty neck', 'Take a layer off.'], ['Cool neck', 'Add a layer.']])
+      + link(['What to wear for sleep', `openPage('chg:Sleep:safe');setTimeout(()=>{const c=document.querySelector('[data-sw=warm]');c&&c.scrollIntoView({block:'center'})},150)`]) + link(['Going out in the cold', `openPage('chg:Out and about:d:cold')`])));
   const nails = () => page('nails',
     top('Nails', '{P} nails are tiny, but sharp.', 'Scratches on {p} face? That’s why you’ll trim them once or twice a week.', 'clippers'),
     sec('Make it easier on yourself.', 'It’s much simpler when those little fingers aren’t moving.', trio([['moon', '{S’s} asleep', 'Try after a feed'], ['sun', 'Good light', 'So you can see'], ['arms', 'A helper', 'To hold {p} hand']])),
