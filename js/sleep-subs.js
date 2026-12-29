@@ -75,13 +75,16 @@
   };
 
   /* ---------- 1 · Sleepy signs ---------- */
-  const signs = () => page('signs',
-    hero('Sleepy signs', 'Tired? {S} just woke up!', 'Newborns run out of steam fast. You don’t have to wait for a yawn or a cry.',
+  // Dec 28: "Fighting bedtime" sends 6-week to 4-month-olds here, so they get their own opening and awake time, not the newborn 45–60 minutes.
+  // 1–1½ hours matches the Longer nights page (CHOC, 3 months; Cleveland Clinic gives 1–2 hours at 1–3 months).
+  const signs = () => { const nb = stage() < 1; return page('signs',
+    hero('Sleepy signs', nb ? 'Tired? {S} just woke up!' : 'Too tired, or not tired yet?', nb ? 'Newborns run out of steam fast. You don’t have to wait for a yawn or a cry.' : 'Both can look like fighting sleep. {P} little signs can tell you which.',
       `<div class="viz" data-sw="signs"><p class="vh">${F('Little signs come first.')}</p>${seg('signs', [['away', 'Looking away'], ['eyes', 'Heavy eyes'], ['quiet', 'Going quiet']], 'away')}<div data-out="signs">${signsViz('away')}</div></div>`)
-    + sec('Where did the awake time go?', 'Many newborns are ready to sleep again after 45–60 minutes. That’s barely time for these.',
+    + (nb ? sec('Where did the awake time go?', 'Many newborns are ready to sleep again after 45–60 minutes. That’s barely time for these.',
       steps([['bottle', 'Feed', 'Milk first'], ['pajamas', 'Change', 'A fresh diaper'], ['moon', 'Sleep', 'Already!']]))
+      : sec('How long can {s} stay up now?', `About ${stage() === 1 ? '1–1½ hours' : AWAKE[Math.min(stage(), 4)]} at a time. Then go by how {s} {look|looks}.`, tiles([[S + 'tn-happy.jpg', 'Still wide awake?', 'Try again in 15 minutes.', '50% 30%'], [S + 'tn-tired.jpg', 'Rubbing {p} eyes?', 'Start winding down now.', '50% 30%']])))
     + sec('Let’s help {o} wind down.', '', rows([['sound', 'Make it quieter.', 'Dim the lights and pause the play.'], ['arms', 'Bring {o} close.', 'Rock or cuddle {o}. It’s okay if {s} {fall|falls} asleep in your arms.'], ['crib', 'Time for bed.', 'On {p} back, in a firm, flat, empty bed.']]))
-    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'face', h: 'First sign was a cry?', p: 'That’s okay. Help {o} settle. You haven’t ruined the nap.' }));
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'face', h: 'First sign was a cry?', p: nb ? 'That’s okay. Help {o} settle. You haven’t ruined the nap.' : 'That’s okay. Help {o} settle, and start a little earlier next time.' })); };
 
   /* ---------- 2 · Your sleep ---------- */
   const yoursleep = () => page('yoursleep',
