@@ -186,24 +186,24 @@
   const three = l => `<div class="ck3">${l.map(([src, b, d, alt]) => `<div><img src="assets/${src}.jpg" alt="${F(alt)}" loading="lazy"><b>${F(b)}</b><small>${F(d)}</small></div>`).join('')}</div>`;
   const outfits = () => three([[S('wr-hot'), 'Over 75°F', 'Just the bodysuit', 'A short-sleeve baby bodysuit'], [S('wr-mild'), 'Comfy room', 'Footed pajamas on top', 'A baby bodysuit and footed pajamas'], [S('wr-cool'), 'Chilly', 'A sweater, plus a hat outside', 'A baby bodysuit, footed pajamas, a sweater and a hat']]);
   const clothes = () => page('clothes',
-    hero('Clothes', 'How many layers does someone this little need?', `${stage() ? 'Young babies' : 'Newborns'} are still learning to regulate their temperature. Start with what you’re wearing, plus one light layer.`, outfits()),
-    sec('{P} hands are cold. Should you add a\u00a0layer?', 'Little hands and feet often feel cooler than the rest of {p} body. Check {p} chest or the back of {p} neck instead.',
+    hero('Clothes', 'How many layers does someone this little need?', '{S’s} still learning to stay warm. Start with what you’re wearing, plus one light layer.', outfits()),
+    sec('{P} hands are cold. Should you add a\u00a0layer?', 'Little hands often feel cool. Check {p} chest or the back of {p} neck instead.',
       tag(S('step-neck'), 'A hand feeling the back of a baby’s neck', [['Feel here', 43, 65, 'l']]) + both([['Hot or sweaty', 'Take a layer off.'], ['Cool', 'Add a layer.']])),
     sec('Baby clothes have some clever little features built in.', 'Skip anything with ties, though. They can catch near {p} neck.', wear([
       [S('cl-fold'), 'Shoulder folds', 'Stretch them to slide a messy bodysuit down.', 'Two hands stretching the shoulder folds of a baby bodysuit'],
       [S('cw-zip'), 'Two-way zips', 'Change {p} diaper without undressing {o} completely.', 'Footed pajamas unzipped from the bottom, showing a clean diaper'],
       [S('cw-cuff'), 'Fold-over cuffs', 'Cover {p} sharp little nails when you need to.', 'A parent folding a pajama cuff over a baby’s hand']])),
-    sec('Why {do|does} {s} hate being changed?', 'The sudden change in temperature can bother {o}. Keep part of {p} body covered, and have {p} next outfit ready.',
-      `<div class="hmedia"><img src="assets/${S('cl-sleeve')}.jpg?v=2" alt="A parent’s fingers guiding a baby’s hand out of a sleeve"><div><b>Try this with sleeves.</b><span>${F('Reach in through the cuff, hold {p} hand and slide the sleeve over it.')}</span></div></div>`),
-    corner('{Do|Does} {s} need a hat, too?', 'Outside on chilly days, yes. Indoors, {s} generally {don’t|doesn’t} need one. Take it off when you come inside or put {o} down to sleep.', 'hat', [SLEEPWEAR, COLDOUT]));
+    sec('Why {do|does} {s} hate being changed?', 'The sudden chill can bother {o}. Keep part of {o} covered, with {p} next outfit ready.',
+      `<div class="hmedia"><img src="assets/${S('cl-sleeve')}.jpg?v=2" alt="A parent’s fingers guiding a baby’s hand out of a sleeve"><div><b>Try this with sleeves.</b><span>${F('Reach in through the cuff and guide {p} hand out.')}</span></div></div>`),
+    corner('{Do|Does} {s} need a hat, too?', 'Only outside on chilly days. Take it off indoors and for sleep.', 'hat', [SLEEPWEAR, COLDOUT]));
   const clothesMove = () => page('clothesmove',
-    hero('Clothes', '{P} wardrobe has a new\u00a0job.', `Now that {s’s} ${stage() < 3 ? 'reaching and learning to roll' : 'rolling, reaching and learning to move'}, what {s} {wear|wears} can make practicing those skills easier.`, `<div class="ckbig">${wear([
+    hero('Clothes', '{P} wardrobe has a new\u00a0job.', `Now that {s’s} ${stage() < 3 ? 'reaching and learning to roll' : 'rolling and reaching'}, {p} clothes can make practicing easier.`, `<div class="ckbig">${wear([
       [S('cw-feet'), 'Bare feet', 'More grip for pushing off.', 'A baby’s bare feet on a rug, pushing off'],
       [S('cw-stretch'), 'Stretchy clothes', 'Room to bend and move.', 'A smiling baby in stretchy leggings, holding both feet'],
       [S('cw-fit'), 'Less extra fabric', 'Nothing bunching up underneath {o}.', 'A baby on the floor on {p} tummy in a fitted one-piece']])}</div>`),
-    sec('Remember when {s} just lay\u00a0there?', 'Getting dressed is a little more eventful now. Try changing {o} on the floor, give {o} something to hold and have {p} outfit ready before you start.', pic(S('cw-floor'), 'A baby lying on a mat holding a toy while a parent pulls {p} pants on, with a top ready beside {o}')),
-    sec('Moving around can warm {o} up.', '{S} may need fewer layers during active play. Check {p} chest or neck rather than guessing from {p} hands.', outfits() + both([['Hot or sweaty', 'Take a layer off.'], ['Cool', 'Add a layer.']])),
-    media('Those tiny shoes can wait.', 'care/tile-shoes', 'A pair of tiny baby shoes', 'Cute? Absolutely. Necessary? Not yet.', 'Bare feet are great for practicing movement on safe, warm surfaces.', [['When {s’ll} need shoes', D('p:feet')], SLEEPWEAR, COLDOUT]));
+    sec('Remember when {s} just lay\u00a0there?', 'It’s more eventful now. Try the floor, a toy to hold and {p} outfit ready to go.', pic(S('cw-floor'), 'A baby lying on a mat holding a toy while a parent pulls {p} pants on, with a top ready beside {o}')),
+    sec('Moving around can warm {o} up.', '{S} may need fewer layers for active play. Check {p} chest or neck, not {p} hands.', outfits() + both([['Hot or sweaty', 'Take a layer off.'], ['Cool', 'Add a layer.']])),
+    media('Those tiny shoes can wait.', 'care/tile-shoes', 'A pair of tiny baby shoes', 'Cute? Absolutely. Necessary? Not yet.', 'Let {o} practice barefoot on safe, warm floors.', [['When {s’ll} need shoes', D('p:feet')], SLEEPWEAR, COLDOUT]));
   const nails = () => page('nails',
     top('Nails', '{P} nails are tiny, but sharp.', 'Scratches on {p} face? That’s why you’ll trim them once or twice a week.', 'clippers'),
     sec('Make it easier on yourself.', 'It’s much simpler when those little fingers aren’t moving.', trio([['moon', '{S’s} asleep', 'Try after a feed'], ['sun', 'Good light', 'So you can see'], ['arms', 'A helper', 'To hold {p} hand']])),
@@ -256,9 +256,9 @@
     sec('What if it hits the floor?', 'How you clean it depends on {p} age.', zones([['Before 6 months', 'Boil it, or use the dishwasher'], ['6 months and up', 'Soap and water is fine']])),
     headsup('While you’re washing it, look for tears.', 'A loose piece could choke {o}. Replace it as soon as you see one.', 'magnify'));
   const feet = () => page('feet',
-    hero('Shoes', 'When {do|does} {s} need real shoes?', 'Not until {s’s} walking outside. Bare feet let {o} feel the floor, and that helps {o} balance.', tag('care/feet-bare', 'A baby’s bare feet on a wooden floor, with a tiny pair of shoes beside them', [])),
+    hero('Shoes', 'When {do|does} {s} need shoes?', 'Not until {s’s} walking outside. Bare feet let {o} feel the floor, and that helps {o} balance.', tag('care/feet-bare', 'A baby’s bare feet on a wooden floor, with a tiny pair of shoes beside them', [])),
     corner('Got slippery floors?', 'Try non‑slip socks, so {p} toes can still do their thing.', 'floor'),
-    sec('Once {s} {walk|walks} outside, buy a pair.', 'Feet grow fast, so check the fit every month or two while {s’s} standing.', shots([['care/feet-shoes', 'Soft soles', 'They bend with {p} foot', 'A toddler walking outdoors in soft shoes'], ['care/feet-fit', 'Room to grow', 'A finger’s width at the toe', 'A hand pressing the toe of a shoe']])),
+    sec('Once {s} {walk|walks} outside, buy a pair.', 'Feet grow fast, so check the fit every month or two while {s’s} standing.', shots([['care/feet-shoes', 'Soft soles', 'They bend easily', 'A toddler walking outdoors in soft shoes'], ['care/feet-fit', 'Room at the toe', 'About a finger’s width', 'A hand pressing the toe of a shoe']])),
     headsup('And skip the baby walker.', 'The ones with wheels lead to falls, and they don’t help {o} learn to walk.', 'bolt'));
   const after1 = () => page('after1',
     top('After age 1', 'Look how far you’ve both come.', 'You could do most of this in your sleep now. {P} teeth are what’s new.', 'tooth'),
