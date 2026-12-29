@@ -269,6 +269,3 @@ html body #main .sls .napi[data-sw="bti"]{grid-template-columns:1fr 1fr!importan
 #main .ckc .ck3 b{display:block;font-size:16px;line-height:1.3}
 #main .ckc .ck3 small{display:block;font-size:14px;line-height:1.35;color:#565b66;margin-top:2px}
 #main .ckc .hero .ckhow>*{margin-top:12px}
-/* Getting dressed, 4 months and up: the top card's three photos sit big beside their words. */
-#main .ckc .ckbig .ckwear li{grid-template-columns:116px 1fr}
-#main .ckc .ckbig .ckwear img{width:116px;height:116px}

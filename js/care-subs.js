@@ -197,10 +197,10 @@
       `<div class="hmedia"><img src="assets/${S('cl-sleeve')}.jpg?v=2" alt="A parent’s fingers guiding a baby’s hand out of a sleeve"><div><b>Try this with sleeves.</b><span>${F('Reach in through the cuff and guide {p} hand out.')}</span></div></div>`),
     corner('{Do|Does} {s} need a hat, too?', 'Only outside on chilly days. Take it off indoors and for sleep.', 'hat', [SLEEPWEAR, COLDOUT]));
   const clothesMove = () => page('clothesmove',
-    hero('Clothes', '{P} wardrobe has a new\u00a0job.', `Now that {s’s} ${stage() < 3 ? 'reaching and learning to roll' : 'rolling and reaching'}, {p} clothes can make practicing easier.`, `<div class="ckbig">${wear([
-      [S('cw-feet'), 'Bare feet', 'More grip for pushing off.', 'A baby’s bare feet on a rug, pushing off'],
-      [S('cw-stretch'), 'Stretchy clothes', 'Room to bend and move.', 'A smiling baby in stretchy leggings, holding both feet'],
-      [S('cw-fit'), 'Less extra fabric', 'Nothing bunching up underneath {o}.', 'A baby on the floor on {p} tummy in a fitted one-piece']])}</div>`),
+    hero('Clothes', '{P} wardrobe has a new\u00a0job.', `Now that {s’s} ${stage() < 3 ? 'reaching and learning to roll' : 'rolling and reaching'}, {p} clothes can make practicing easier.`, three([
+      [S('cw-feet'), 'Bare feet', 'More grip for pushing off', 'A baby’s bare feet on a rug, pushing off'],
+      [S('cw-stretch'), 'Stretchy fit', 'Room to bend and move', 'A smiling baby in stretchy leggings, holding both feet'],
+      [S('cw-fit'), 'Less fabric', 'Nothing to bunch up', 'A baby on the floor on {p} tummy in a fitted one-piece']])),
     sec('Remember when {s} just lay\u00a0there?', 'It’s more eventful now. Try the floor, a toy to hold and {p} outfit ready to go.', pic(S('cw-floor'), 'A baby lying on a mat holding a toy while a parent pulls {p} pants on, with a top ready beside {o}')),
     sec('Moving around can warm {o} up.', '{S} may need fewer layers for active play. Check {p} chest or neck, not {p} hands.', outfits() + both([['Hot or sweaty', 'Take a layer off.'], ['Cool', 'Add a layer.']])),
     media('Those tiny shoes can wait.', 'care/tile-shoes', 'A pair of tiny baby shoes', 'Cute? Absolutely. Necessary? Not yet.', 'Let {o} practice barefoot on safe, warm floors.', [['When {s’ll} need shoes', D('p:feet')], SLEEPWEAR, COLDOUT]));
