@@ -1072,3 +1072,4 @@
 #main .fdx.fw .cst.wide{margin-top:8px;padding:10px 12px 6px}
 #main .fdx.fw .ktl.k2{grid-template-columns:1fr 1fr}#main .fdx.fw .ktl.k2>div:nth-child(2){background:#fde5d8}#main .fdx.fw .ktl.k1{grid-template-columns:1fr}
 #main .fdx.fw [data-warm][hidden],#main .fdx.fw [data-cp][hidden]{display:none}
+#main .fdx.fw .cst.wide b{white-space:normal}
