@@ -362,7 +362,7 @@
         + sec('Still nothing? Let it go.', 'An early bedtime is sometimes better than chasing that third nap.', pair([['clock', 'Most nights', 'Bed around 7:30'], ['moon', 'Tonight', 'As early as 6:30']]))
         + lastHour()
         + `<section class="card"><h2>${F('{S’s} skipping it most days?')}</h2><p>${F('That catnap may be on its way out. Two naps could be next.')}</p>${K().link(['How to drop the catnap', 'Sleep:d:catnap'])}</section>`,
-      'd:naphelp:fight': () => sec('Look at {o}, not the clock.', 'It may just be timing.', tiles([[S + 'tn-happy.jpg', 'Happy and chatty', 'Give {o} more time to play', '50% 30%'], [S + 'tn-tired.jpg', 'Rubbing {p} eyes', 'Try winding down now', '50% 30%']]))
+      'd:naphelp:fight': () => sec('Look at {o}, not the clock.', '{S} may not be tired yet, or {s} may be overtired.', tiles([[S + 'tn-happy.jpg', 'Happy and chatty', 'Give {o} more time to play', '50% 30%'], [S + 'tn-tired.jpg', 'Rubbing {p} eyes', 'Try winding down now', '50% 30%']]))
         + sec('Give it a fair try. Then stop.', 'Really upset? Stop sooner. A crib shouldn’t feel like a standoff.', steps([['clock', 'Try', '20–30 minutes'], ['sun', 'Take a break', 'Play quietly, half an hour'], ['moon', 'Try again', 'Still no? That’s okay']]))
         + sec('Set the scene for round two.', '', rows([['moon', 'Dim the room', 'It helps {o} switch off from playing.'], ['bottle', 'Check the simple things', 'Hungry, wet or too warm?']]))
         + `<section class="card"><h2>${F('Skipped it completely?')}</h2><div class="corner">${K().A.heart()}</div><p>${F('Offer the next one earlier. Or hold {o} for this one. It still counts, as long as you’re wide awake.')}</p></section>` },
@@ -511,11 +511,11 @@
   // Sources: hold and talk softly, dim light, change only a dirty or very wet diaper, back down drowsy but awake, repeat if needed (HSE Ireland);
   // your voice and touch are often enough (INSPQ); check fingers and toes for a hair (Cleveland Clinic).
   const arms = () => page('arms',
-    hero('Back to sleep', 'Maybe {s} just {want|wants} you.', 'Been a while since {s} ate? Feed {o} first. If not, start small, and stop as soon as it works.',
+    hero('Back to sleep', 'Maybe {s} just {want|wants} you.', 'Been a while since {s} ate? Feed {o}. If not, try these one at a time, in this order.',
       `<div class="viz">${tiles([[SP + 'chair-1.jpg', 'Your voice', 'A quiet shush', '50% 40%', 1], [SP + 'goodbye.jpg', 'Your hand', 'On {p} tummy', '70% 40%', 2], [SP + 'pickup.jpg', 'Your arms', 'If crying builds', '60% 40%', 3]], true)}</div>`)
     + sec('Be the most boring person {s} {know|knows}.', 'If there’s nothing to stay up for, sleep starts to look pretty good.', icons([['moon', 'Lights low', 'Just enough to see'], ['sound', 'Few words', 'Same ones each time'], ['diaper', 'Skip the change', 'Unless it’s poop or very wet']]))
     + sec('Picked {o} up? Now, back down.', 'Lay {o} on {p} back while {s’s} calm but still a little awake.', wide(SP + 'down.jpg', '50% 35%'), [['Why a little awake helps', 'Sleep:d:settle4']])
-    + sec('Up again five minutes later?', 'Do the same thing, in the same order. If that isn’t working, look for something else.', rows([['bottle', 'Maybe {s’s} hungry after all', 'Even if {s} ate recently, it’s fine to offer a feed.'], ['hand', 'Maybe something hurts', 'Check fingers and toes for a wrapped hair. Tight? Call right away.'], ['heart', 'Maybe you need a minute', 'Trade off. On your own? Lay {o} in the crib and take a breather.']]))
+    + sec('Up again five minutes later?', 'Try the same three things again. Still upset? One of these might be why.', rows([['bottle', 'Maybe {s’s} hungry after all', 'Even if {s} ate recently, it’s fine to offer a feed.'], ['hand', 'Maybe something hurts', 'Check fingers and toes for a wrapped hair. Tight? Call right away.'], ['heart', 'Maybe you need a minute', 'Trade off. On your own? Lay {o} in the crib and take a breather.']]))
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Getting sleepy yourself?', p: 'Put {o} in {p} crib. Never doze off together on a sofa or armchair.' })
     + sickLink()
     + `<p class="foot">${F('Every baby settles differently.')}</p>`);
