@@ -128,3 +128,24 @@
 #main .ckweek .on b{color:#17697a}
 /* A second thing in the same card, under a hairline */
 #main .ckand{border-top:1px solid #e8eae5;margin-top:14px;padding-top:2px}
+/* Hearing: the sound, what the baby does, and by when (Dec 28) */
+#main .ckhears{margin-top:10px}
+#main .ckhears>div{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #ebe7df}
+#main .ckhears>div:first-child{border-top:0}
+#main .ckhears .hic{width:44px;height:44px}
+#main .ckhears b{display:block;font-size:16px;font-weight:750;line-height:1.25;color:#191c20}
+#main .ckhears small{display:block;font-size:15px;line-height:1.35;color:#3c4540;margin-top:2px}
+#main .ckhears em{font-style:normal;font-size:13px;font-weight:700;color:#17697a;background:#eef5f7;border-radius:99px;padding:5px 10px;white-space:nowrap}
+#main .ckhears .now em{background:#17697a;color:#fff}
+
+/* Dec 28: a clue under each rash, the diaper drawings as tiles, and the three sides of a tooth */
+#main .cktiles small{display:block;font:400 14px/1.35 Figtree,sans-serif;color:#3c4540;margin:2px 2px 0}
+#main .cktiles .ckdraw{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:14px;background:#eef6f8}
+#main .cktiles .ckdraw svg{width:74%;height:auto}
+#main .hsk.ckc .ckcirc{height:44px;margin:0 0 12px;background:#fff;box-shadow:0 1px 5px #3b2c1f14,inset 0 0 0 1px #d9e8ec}
+#main .hsk.ckc .ckcirc button{min-height:44px}
+#main .hsk.ckc .ckcirc button.active{color:#fff}
+
+/* Photo swatches: diapers and stumps (Dec 29) */
+#main .ckcol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin:0 0 6px}
+#main .ckcol{gap:12px 10px}#main .ckcol .ckcap{margin:0!important}

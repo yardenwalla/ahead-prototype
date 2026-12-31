@@ -255,6 +255,7 @@ html body #main .sls .napi[data-sw="bti"]{grid-template-columns:1fr 1fr!importan
 #main .ccs .ccs-tue small{display:block;font-size:14px;line-height:1.35;color:#5f5a4c}
 /* Vaccines: what today can look like, then where this dose sits */
 #main .hsk .hckds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+#main .hsk .hckds.n2{grid-template-columns:repeat(2,1fr)}
 #main .hsk .hckds i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;margin:0 auto 6px;background:#e9f3ee;color:#2f5a4a;font:800 17px Figtree,sans-serif}
 #main .hsk .hckds .now i{background:#2f5a4a;color:#fff}
 #main .hsk .hckds b{display:block;font-size:16px;line-height:1.3}
@@ -269,3 +270,44 @@ html body #main .sls .napi[data-sw="bti"]{grid-template-columns:1fr 1fr!importan
 #main .ckc .ck3 b{display:block;font-size:16px;line-height:1.3}
 #main .ckc .ck3 small{display:block;font-size:14px;line-height:1.35;color:#565b66;margin-top:2px}
 #main .ckc .hero .ckhow>*{margin-top:12px}
+
+#main#main .cktiles[data-n="3"]{align-items:start}
+#main#main .cktiles[data-n="3"] button{align-self:start}
+#main .hsk .hcprloop.hcprloop{align-items:flex-start}
+#main .hsk .hcprloop.hcprloop i{align-self:center}
+#main#main a.hcall,#main#main a.hcall *{text-decoration:none}
+#main .hcalls>.hpoison:last-child{margin-bottom:14px}
+#main .sd-list .tapgrid{margin-bottom:12px}
+/* Dec 30: menus you can take in at a glance, and the job-at-a-glance strip in care's top cards */
+#main .tapgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#main .tapgrid.n2{grid-template-columns:1fr 1fr}
+#main#main .tapgrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:100px;padding:12px 4px 10px;border:1px solid #e9e4da;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(40,34,20,.06);cursor:pointer;text-align:center}
+#main#main .tapgrid .hic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;margin:0}
+#main#main .tapgrid .hic svg{width:28px;height:26px}
+#main#main .tapgrid b{font:700 14px/1.25 Figtree,sans-serif;color:#191c20}
+#main .cktiles[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+#main .cktiles[data-n="3"] img{aspect-ratio:1}
+#main .cktiles[data-n="3"] b{font-size:14px;text-align:center}
+#main .ckc .hcprloop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;background:#fff;border-radius:16px;padding:14px 10px}
+#main .ckc .hcprloop>div{flex:1;text-align:center}
+#main#main .ckc .hcprloop b{display:block;font-size:22px;font-weight:800;line-height:1.15;color:#17697a}
+#main#main .ckc .hcprloop i{font-style:normal;color:#17697a;font-size:18px}
+#main .ckc .hcprloop small{display:block;font-size:14px;line-height:1.3;color:#55605a;margin-top:2px}
+#main .teeth{display:grid;grid-template-columns:46% 1fr;gap:14px;align-items:center;margin-top:12px}
+#main .teeth svg{width:100%;height:auto}
+#main .teeth text{font:600 13px Figtree,sans-serif;fill:#55605a}
+#main .teeth ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+#main .teeth li{display:flex;gap:9px;align-items:flex-start}
+#main .teeth li i{flex:none;width:15px;height:15px;border-radius:5px;border:1.5px solid;margin-top:3px}
+#main .teeth b{display:block;font:700 15px/1.25 Figtree,sans-serif;color:#191c20}
+#main .teeth small{display:block;font:400 14px/1.3 Figtree,sans-serif;color:#55605a}
+
+/* Sick days: one help card, last on the page (Yarden, Dec 30). Same look as every help card. */
+#main .hc .sd-help{padding-bottom:0;overflow:hidden}
+#main .hc .sd-help .hcall{display:flex;width:calc(100% + 32px);align-items:center;gap:12px;background:#fbe9e3;margin:4px -16px 0;padding:13px 16px 14px;border:0;text-align:left;font:inherit}
+#main .hc .sd-help .hcall b{display:block;font-size:16px;color:#8a3a27}
+#main .hc .sd-help .hcall small{display:block;margin-top:2px;font-size:14px;line-height:1.4!important;color:#5b463e}
+#main#main .hc .sd-help .link{margin-bottom:8px!important}
+#main#main .hc .hck-paper .hic{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center}
+#main#main .hc .hck-paper .hic svg{width:32px;height:28px}
+#main .hc .sd-help .hcall .ht{flex:1}
