@@ -591,7 +591,7 @@
       // Three ways to take it, as three equal tiles. Rectal opens a short page on how to do it.
       const tile = (icon, t, d, go) => `<${go ? `button onclick="${go}"` : 'div'} class="hub-temp${go ? ' is-go' : ''}"><span class="hub-dot">${h.art(icon, 'Health')}</span><b>${F(t)}</b><small>${F(d)}</small>${go ? `<em>${F('How to')} ›</em>` : ''}</${go ? 'button' : 'div'}>`;
       return `<div class="hub-temps">${tile('thermo', 'Rectal', 'Most accurate', "openPage('chg:Health:d:sick-rectal')")}${tile('hand', 'Armpit', 'Less accurate')}${tile('eye', fe[0], fe[1])}</div>`
-        + (u3 ? h.note('Under 3 months, check any high reading rectally.') : '');
+        + '';
     };
     // The page answers "what's going on?": one row per thing a parent is seeing, each opening a page that covers it
     // whole (how to check, when to call, how to help). The emergency signs apply to all of them, so they sit here.

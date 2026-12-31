@@ -57,7 +57,7 @@
     return wrap(seg('checkups') + pills(age) + say(body) + complete + say(next) + (st.tail ? say(st.tail) : ''), 'visit-' + age);
   }
 
-  function sickDays() { return wrap(seg('sick') + say(D().sick), 'sick'); }
+  function sickDays() { return wrap(seg('sick') + say((actualMonth() < 3 ? D().sick.replace('Any time you’re worried. You don’t need to be sure something’s wrong. It’s okay to just ask.', 'Right away, day or night, for 100.4°F or higher. For anything else, it’s always okay to just ask.').replace(/sick-ear/, '@@').replace(/openPage\('chg:Health:d:@@'\)/, "openPage('chg:Daily rhythm:d:look:0:yellow')").replace(/<svg(?:(?!<svg)[\s\S])*?<\/svg>(?=<\/span><b>Tugging)/, '<svg viewBox="0 0 96 82" fill="none" stroke="#205c45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="42" r="27" fill="#fbe7a8"/><path d="M38 38h.1M58 38h.1" stroke-width="5"/><path d="M39 51q9 7 18 0"/></svg>').replace('Tugging {p} ear', 'Yellow skin') : D().sick).replace('@@V@@', actualMonth() < 3 ? `<section class="card"><h2>Keep germs away from {o}.</h2><button class="link" onclick="openPage('chg:Health:d:ph-visitors')"><span>House rules for visitors</span><b>›</b></button></section>` : '')), 'sick'); }
 
   // Placeholder pages: the row's own words, and a note that the page is coming.
   const PH = {
