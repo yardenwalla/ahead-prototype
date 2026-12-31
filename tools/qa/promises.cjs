@@ -356,16 +356,16 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     [5.5, 3, 'd:predictable', /each one depends on when (he|she|they) last woke up/, /line up/],
     [8.5, 4, 'd:regular', /regular times help (his|her|their) body expect sleep/, null],
     [8.5, 4, 'd:moves', /learn to stand before they learn to sit back down/, /4-month/],
-    [5.5, 3, 'd:naphelp:skip', /How long do you keep trying\?[\s\S]*Still not happening/, null], [8.5, 4, 'd:naphelp:skip', /How long do you keep trying\?[\s\S]*Getting close to bedtime/, null],
-    [4.6, 2, 'd:props', /Not hungry/, null], [4.6, 2, 'd:settle4', /where did you go/, null],
+    [5.5, 3, 'd:naphelp:skip', /About 20 minutes[\s\S]*Let it go/, null], [8.5, 4, 'd:naphelp:skip', /about 20–\u2060?30 minutes[\s\S]*Skip the battle/, null],
+    [4.6, 2, 'd:props', /not hungry/, null], [4.6, 2, 'd:settle4', /where did you go/, null],
     [0.5, 0, 'd:transfer', /Walk About 5 min[\s\S]*Sit 5–\u2060?8 min/, null]]) {
     const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
     check(open(a, `chg:Sleep:s:${main}`).includes(`chg:Sleep:${route}`), `Sleep stage ${main} still links to ${route}`);
     check(must.test(t) && !(mustNot && mustNot.test(t)), `Sleep ${route} at ${age} months talks about what its link promised`); }
   // Dec 22 (Yarden: every page picks up where the main page left off): a page several cards share opens on the question of the card tapped.
   for (const [age, main, route, head] of [
-    [5.5, 3, 'd:naphelp:skip', /No catnap today/], [5.5, 3, 'd:shortnap', /short nap/], [5.5, 3, 'd:napwake', /Do you dare wake/], [5.5, 3, 'd:naphelp:fight', /not having it/], [5.5, 3, 'd:naps', /so what now/],
-    [8.5, 4, 'd:shortnap', /That was the nap/], [8.5, 4, 'd:naphelp:skip', /long way to bedtime/], [8.5, 4, 'd:naps', /so what now/], [8.5, 4, 'd:hiccup:early', /Is it morning yet/],
+    [5.5, 3, 'd:naphelp:skip', /No catnap today/], [5.5, 3, 'd:shortnap', /short nap/], [5.5, 3, 'd:napwake', /Do you dare wake/], [5.5, 3, 'd:naphelp:fight', /not having it/], [5.5, 3, 'd:naps', /So much for the plan/],
+    [8.5, 4, 'd:shortnap', /That was the nap/], [8.5, 4, 'd:naphelp:skip', /long way to bedtime/], [8.5, 4, 'd:naps', /So much for the plan/], [8.5, 4, 'd:hiccup:early', /Is it morning yet/],
     [4.6, 2, 'd:pause', /Can it wait a minute/], [4.6, 2, 'd:rolling', /Rolled onto (his|her|their) tummy/], [0.5, 0, 'd:fussy:young', /Same time every evening/]]) {
     const a = family(age), h1 = ((open(a, `chg:Sleep:${route}`).match(/class="slx sls[\s\S]*?<h1>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/&nbsp;|\u00a0/g, ' ');
     check(head.test(h1), `Sleep ${route} at ${age} months opens on its card's question ("${h1}")`);
