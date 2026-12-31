@@ -378,7 +378,7 @@
   const naps = () => { const n = napCount(), opts = napOpts(); napFix();
     let top; const open = NAPOPEN[n][cameFrom];
     const one = NAPPAGE[n][cameFrom === 'd:naphelp:late' ? 'd:napwake' : cameFrom];
-    if (open && one) { napI = null; napSub = null; return page('naps', hero('Naps off plan', open[0], open[1], strips(n, open[2])) + one() + napFoot); }
+    if (open && one) { napI = null; napSub = null; return page('naps', hero('Naps off plan', open[0], open[1], strips(n, open[2])) + one() + `<section class="card slim">${K().link(['Something else going on with naps?', `Sleep:d:naps:${n === 2 ? 'two' : 'three'}`])}</section>` + napFoot); }
     if (n === 3) {
       const bars = [['Nap 1', 'Main nap', 1], ['Nap 2', 'Main nap', 0.82], ['Nap 3', 'Catnap', 0.36]];
       top = hero('Naps off plan', 'So much for the plan.', 'Two naps do most of the work. The catnap just gets {o} to bedtime.',
@@ -511,11 +511,11 @@
   // Sources: hold and talk softly, dim light, change only a dirty or very wet diaper, back down drowsy but awake, repeat if needed (HSE Ireland);
   // your voice and touch are often enough (INSPQ); check fingers and toes for a hair (Cleveland Clinic).
   const arms = () => page('arms',
-    hero('Back to sleep', '{S’s} not hungry. {S} just {want|wants} you.', 'Fair enough. Start with the smallest thing, and stop as soon as it works.',
+    hero('Back to sleep', 'Maybe {s} just {want|wants} you.', 'Been a while since {s} ate? Feed {o} first. If not, start small, and stop as soon as it works.',
       `<div class="viz">${tiles([[SP + 'chair-1.jpg', 'Your voice', 'A quiet shush', '50% 40%', 1], [SP + 'goodbye.jpg', 'Your hand', 'On {p} tummy', '70% 40%', 2], [SP + 'pickup.jpg', 'Your arms', 'If crying builds', '60% 40%', 3]], true)}</div>`)
     + sec('Be the most boring person {s} {know|knows}.', 'If there’s nothing to stay up for, sleep starts to look pretty good.', icons([['moon', 'Lights low', 'Just enough to see'], ['sound', 'Few words', 'Same ones each time'], ['diaper', 'Skip the change', 'Unless it’s poop or very wet']]))
     + sec('Picked {o} up? Now, back down.', 'Lay {o} on {p} back while {s’s} calm but still a little awake.', wide(SP + 'down.jpg', '50% 35%'), [['Why a little awake helps', 'Sleep:d:settle4']])
-    + sec('Up again five minutes later?', 'Do the same thing, in the same order. If that isn’t working, look for something else.', rows([['bottle', 'Maybe {s’s} hungry after all', 'Been a while since {s} ate? Go ahead and feed {o}.'], ['hand', 'Maybe something hurts', 'Check fingers and toes for a wrapped hair. Tight? Call right away.'], ['heart', 'Maybe you need a minute', 'Trade off. On your own? Lay {o} in the crib and take a breather.']]))
+    + sec('Up again five minutes later?', 'Do the same thing, in the same order. If that isn’t working, look for something else.', rows([['bottle', 'Maybe {s’s} hungry after all', 'Even if {s} ate recently, it’s fine to offer a feed.'], ['hand', 'Maybe something hurts', 'Check fingers and toes for a wrapped hair. Tight? Call right away.'], ['heart', 'Maybe you need a minute', 'Trade off. On your own? Lay {o} in the crib and take a breather.']]))
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Getting sleepy yourself?', p: 'Put {o} in {p} crib. Never doze off together on a sofa or armchair.' })
     + sickLink()
     + `<p class="foot">${F('Every baby settles differently.')}</p>`);
