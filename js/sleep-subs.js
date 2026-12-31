@@ -499,12 +499,12 @@
     + sec('Then, help a little less.', 'Stay on each step until {s} {settle|settles} easily. That can take a few nights.', tiles([[SP + 'goodbye.jpg', 'Hand on {p} tummy', 'And a quiet shush', '70% 40%'], [SP + 'chair-1.jpg', 'Just sit nearby', 'Shush if {s} {fuss|fusses}', '50% 40%']]), [['Want a night-by-night plan?', 'Sleep:settle']])
     + sec('{S} may have opinions about this.', 'It’s all new, so a little complaining is fair.', pair([['clock', 'Just fussing', 'Give {o} a minute. {S} may be settling.'], ['hand', 'Really crying', 'Pick {o} up. Try again, or call it a night.']]))
     + sec('Give yourselves better odds.', '', rows([
-      ['moon', 'Start at bedtime, from 4 months', '{S’s} sleepiest then. Try one nap a day later on.'],
+      ['moon', 'Start with bedtime, not naps', '{S’s} sleepiest then. Once that’s going well, try it with one nap.'],
       ['bottle', 'Milk first, then a book or song', 'So {s} {don’t|doesn’t} nod off while {s’s} eating.'],
       ['heart', 'Let someone else have a turn', 'Some babies fuss less that way.']]))
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Up at 2 am? Rocking is fine.', p: 'It won’t undo your practice. And if you love rocking {o}, there’s nothing to fix.' })
     + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Getting sleepy yourself?', p: 'Put {o} in {p} crib. Never doze off together on a sofa or armchair.' })
-    + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
+    + `<p class="foot">${F('Many babies are ready to try this around 4 months.')}</p>`);
 
   /* ---------- New moves at bedtime (Dec 22): "The crib is now a gym" on Two naps, and Home's "Standing in the crib" ----------
      Sources: babies pull up before they can get back down; bend their knees to teach it, which saves trips at night
