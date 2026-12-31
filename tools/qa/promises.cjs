@@ -240,8 +240,6 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 //     share one, no story shows an unfilled word, and the old area routes (Home, Timeline, search) open a story too.
 {
   const ya = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/timeline-pages.js'), 'utf8');
-  const nap = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../js/sleep-subs.js'), 'utf8').split('window.slsNap =')[1].split('};')[0];
-  check(/aria-pressed="true"[\s\S]*napI = lit\.dataset\.k[\s\S]*kind === 's'/.test(nap), 'Naps off plan: tapping Morning, Afternoon or Catnap first changes the answer');
   check(/chg:Development:d:sitting:9/.test(ya), 'Timeline: Sitting up opens the sitting story');
   check(/chg:Development:d:moving/.test(ya), 'Timeline: Crawling opens How babies get moving');
   // Dec 26: the Timeline has no pages of its own. Every change opens a guide page, and those pages carry what the old ones held.
@@ -344,7 +342,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
 // 25. Dec 22: every Sleep page opens in the one design at every age, old addresses land on the page that answers them,
 // and the Crying page Home points to keeps its safety lines and the fever rule for the baby's age.
 {
-  const SL = ['settle', 'safe', ...[0, 1, 2, 3, 4].map(i => `d:method:${i}`), ...'steps0 yoursleep transfer swaddle safegrow daynight stretch routine swaddleoff regress naps bedtime wakes nightfeeds arms goodbye predictable day:2 catnap day:3 where mattress challenges away crying after rough crib lovey earlybed napsearly rolling hiccups nightwake props settle4 shortnap method cues day hiccup naphelp frequent skills wakefeed regular moves'.split(' ').map(x => 'd:' + x)];
+  const SL = ['settle', 'safe', ...[0, 1, 2, 3, 4].map(i => `d:method:${i}`), ...'steps0 yoursleep transfer swaddle safegrow daynight stretch routine swaddleoff regress shortnap napwake naphelp:skip naphelp:fight bedtime wakes nightfeeds arms goodbye predictable day:2 catnap day:3 where mattress challenges away crying after rough crib lovey earlybed napsearly rolling hiccups nightwake props settle4 shortnap method cues day hiccup frequent skills wakefeed regular moves'.split(' ').map(x => 'd:' + x)];
   for (const age of [0.5, 2.5, 5, 7, 10]) { const a = family(age);
     for (const r of SL) { const h = open(a, `chg:Sleep:${r}`), plain = h.replace(/<style[\s\S]*?<\/style>|onclick="[^"]*"/g, '');
       check(/class="slx sls/.test(h) && !/\{[^}]*\}|undefined|NaN/.test(plain), `Sleep ${r} at ${age} months opens in the Sleep design with no unfilled words`);
@@ -356,7 +354,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     [5.5, 3, 'd:predictable', /each one depends on when (he|she|they) last woke up/, /line up/],
     [8.5, 4, 'd:regular', /regular times help (his|her|their) body expect sleep/, null],
     [8.5, 4, 'd:moves', /learn to stand before they learn to sit back down/, /4-month/],
-    [5.5, 3, 'd:naphelp:skip', /About 20 minutes[\s\S]*Let it go/, null], [8.5, 4, 'd:naphelp:skip', /about 20–\u2060?30 minutes[\s\S]*Skip the battle/, null],
+    [5.5, 3, 'd:naphelp:skip', /Before 4:30[\s\S]*Start bedtime early/, null], [8.5, 4, 'd:naphelp:skip', /about 20 minutes[\s\S]*Move bedtime up/, null], [8.5, 4, 'd:napwake', /uses up/, null],
     [4.6, 2, 'd:props', /just wants? you/, null], [4.6, 2, 'd:settle4', /where did you go/, null],
     [0.5, 0, 'd:transfer', /Walk About 5 min[\s\S]*Sit 5–\u2060?8 min/, null]]) {
     const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
@@ -364,14 +362,14 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     check(must.test(t) && !(mustNot && mustNot.test(t)), `Sleep ${route} at ${age} months talks about what its link promised`); }
   // Dec 22 (Yarden: every page picks up where the main page left off): a page several cards share opens on the question of the card tapped.
   for (const [age, main, route, head] of [
-    [5.5, 3, 'd:naphelp:skip', /No catnap today/], [5.5, 3, 'd:shortnap', /short nap/], [5.5, 3, 'd:napwake', /Do you dare wake/], [5.5, 3, 'd:naphelp:fight', /not having it/], [5.5, 3, 'd:naps', /So much for the plan/],
-    [8.5, 4, 'd:shortnap', /That was the nap/], [8.5, 4, 'd:naphelp:skip', /long way to bedtime/], [8.5, 4, 'd:naps', /So much for the plan/], [8.5, 4, 'd:hiccup:early', /Is it morning yet/],
+    [5.5, 3, 'd:naphelp:skip', /No catnap today/], [5.5, 3, 'd:shortnap', /may be half over/], [5.5, 3, 'd:napwake', /Do you dare wake/], [5.5, 3, 'd:naphelp:fight', /not having it/],
+    [8.5, 4, 'd:shortnap', /That was the nap/], [8.5, 4, 'd:naphelp:skip', /Too tired to nap/], [8.5, 4, 'd:napwake', /till dinner/], [8.5, 4, 'd:hiccup:early', /Is it morning yet/],
     [4.6, 2, 'd:pause', /Can it wait a minute/], [4.6, 2, 'd:rolling', /Rolled onto (his|her|their) tummy/], [0.5, 0, 'd:fussy:young', /Same time every evening/]]) {
     const a = family(age), h1 = ((open(a, `chg:Sleep:${route}`).match(/class="slx sls[\s\S]*?<h1>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/&nbsp;|\u00a0/g, ' ');
     check(head.test(h1), `Sleep ${route} at ${age} months opens on its card's question ("${h1}")`);
     check([0, 1, 2, 3, 4].some(i => open(a, `chg:Sleep:s:${i}`).includes(`chg:Sleep:${route}`)), `A Sleep stage links to ${route}`); }
   // Dec 22 (Yarden): insider tips, and pages that fit the baby's age.
-  for (const [age, route, tip] of [[0.5, 'd:transfer', /still and breathing slowly/], [2.2, 'd:daynight', /cold wipe[\s\S]*No need to tiptoe/], [1.5, 'd:crying', /hair can wrap/], [7, 'd:crying', /hair around a finger or toe[\s\S]*Check them all[\s\S]*Call right away/], [8.5, 'd:away', /pants hanger/], [0.5, 'd:fussy:young', /Eat dinner early/]])
+  for (const [age, route, tip] of [[0.5, 'd:transfer', /still and breathing slowly/], [2.2, 'd:daynight', /cold wipe[\s\S]*No need to tiptoe/], [1.5, 'd:crying', /hair can wrap/], [7, 'd:crying', /hair around a finger or toe[\s\S]*Check them all[\s\S]*Get medical help now/], [8.5, 'd:away', /pants hanger/], [0.5, 'd:fussy:young', /Eat dinner early/]])
     check(tip.test(text(open(family(age), `chg:Sleep:${route}`))), `Sleep ${route} at ${age} months has its insider tip`);
   { const g = text(open(family(8.5), 'chg:Sleep:d:safegrow')); check(!/ditch the swaddle|Soon (he|she|they)/.test(g) && /Which notch/.test(g), 'Safe sleep as the baby grows: past 7 months it leads with sitting and standing'); }
   // Dec 23 (Yarden: "too text dense like when to get help"): two short lists, never a paragraph; fussy evenings is its own page.
@@ -392,6 +390,9 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     check(/crying for you/.test(e) && /Comfort (him|her|them)/.test(e) && /Cry it out/.test(e) && /Still go in for a feed, or if (he|she|they) seems? sick/.test(e) && /When to call/.test(e), 'Up before 6: says when to go in, and when to get help');
     check(/Too tired, or not tired yet/.test(text(open(family(8.5), 'chg:Sleep:d:bedtime'))), 'Bedtime trouble keeps its own opening'); }
   check(!/4-month sleep regression/.test(text(open(family(8.5), 'chg:Sleep:d:nightwake'))), 'Night waking at 8 months is not called the 4-month regression');
+  // Dec 31 (Yarden): the nap picker page is gone; old addresses open the stage page, and nothing in Sleep links to it.
+  for (const [age, h] of [[5.5, /A routine\? Finally/], [8.5, /A day you can plan around/]]) { check(h.test(text(open(family(age), 'chg:Sleep:d:naps'))), `The old nap picker opens the stage page at ${age} months`);
+    for (const r of ['s:3', 's:4', 'd:day:2', 'd:day:3', 'd:challenges', 'd:shortnap']) check(!/chg:Sleep:d:naps['":]/.test(open(family(age), `chg:Sleep:${r}`)), `Sleep ${r} no longer links to the nap picker`); }
   check(/chg:Sleep:d:after/.test(open(family(10), 'chg:Sleep:s:4')), 'Two naps: "One big nap" opens its own page');
 }
 

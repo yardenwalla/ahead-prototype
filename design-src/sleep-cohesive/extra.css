@@ -328,3 +328,9 @@
 #main .slx.sls .hlp span{display:block;font-size:14px;line-height:1.35;padding:4px 0;color:#3c4540}
 #main .slx.sls .card.slim{padding-top:4px;padding-bottom:4px}
 #main .slx.sls .card.slim .link{border-top:0;margin:0;padding:9px 0}
+
+/* A fourth row keeps its icon tint (Dec 31, Two naps). */
+#main .slx .qrow .ic.c3,#main .slx .ic.c3,#main .slx .c3{background:#e2eaf8}
+
+/* The day chart needs air under a card's text (Dec 31). */
+#main .slx .card>p+.viz.naprows{margin-top:14px}
