@@ -609,3 +609,19 @@
 
 /* The day chart needs air under a card's text (Dec 31). */
 #main .slx .card>p+.viz.naprows{margin-top:14px}
+
+/* Sleepiness climbing to bedtime, and one day of sleep shared out (Dec 31). */
+#main .slx .viz.climb,#main .slx .viz.budget{background:#fff;border-radius:16px;padding:14px}
+#main .slx .climb .cl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+#main .slx .climb svg{display:block;width:100%;height:auto}
+#main .slx .climb b,#main .slx .climb small{display:block;text-align:center}
+#main .slx .climb b{font-size:16px;margin-top:4px}
+#main .slx .climb small{font-size:14px;color:#5b5f6b}
+#main .slx .budget .bg{margin-top:10px}
+#main .slx .budget .bg b{display:block;font-size:14px;margin-bottom:4px}
+#main .slx .budget .bg div{display:flex;gap:3px}
+#main .slx .budget .bg i,#main .slx .budget .bg s{height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-style:normal;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+#main .slx .budget .bg i{background:#3d5a88;color:#fff}
+#main .slx .budget .bg s{background:#c3d1ec;color:#22344f}
+#main .slx .budget .lanekey{margin-top:10px}
+#main .slx .card>p+.viz.budget{margin-top:12px}

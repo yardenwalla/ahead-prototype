@@ -48,7 +48,7 @@
   const help = (ped, now) => `<section class="card urg"><h2>${F('When to get help')}</h2><div class="hlp">${[[months() < 3 ? 'Pediatrician, now' : 'Pediatrician', ped], ['Call 911', now || NOW911]].map(([t, l], k) => `<div class="${k ? 'e' : ''}"><b>${F(t)}</b>${l.map(x => `<span>${F(x)}</span>`).join('')}</div>`).join('')}</div>${K().link(['More on when {s} {seem|seems} sick', 'Health:d:sick'])}</section>`;
   const feverAt = () => `Fever of ${months() < 3 ? '100.4' : months() < 6 ? '101' : '103'}°F+`;
   // Pages that aren't about being unwell only need the way there.
-  const sickLink = () => `<section class="card urg slim">${K().link(['Could {s} be sick? When to call', 'Health:d:sick'])}</section>`;
+  const sickLink = (t = 'Could {s} be sick? When to call') => `<section class="card urg slim">${K().link([t, 'Health:d:sick'])}</section>`;
   const seg = (name, opts, on) => `<div class="seg" role="group">${opts.map(([k, t]) => `<a role="button" tabindex="0" data-k="${k}" class="${k === on ? 'active' : ''}" onclick="slsSet('${name}','${k}')">${F(t)}</a>`).join('')}</div>`;
   const page = (p, html) => `<div class="quiet-category hub-page hub-detail" data-overview="Sleep" style="${typeof yearTheme === 'function' ? yearTheme('Sleep') : ''}">${typeof detailPageTop === 'function' ? detailPageTop('Sleep') : ''}<div class="slx sls sls-${p}">${html.replace(/(\d)–(?=\d)/g, '$1–\u2060')}</div></div>`;
 
@@ -276,6 +276,9 @@
      Sources: babies stir between sleep cycles, wait a few minutes (AAP HealthyChildren); short naps are common in the first months
      (St. Joseph's paediatrics, Toronto); sleepiness builds with time awake and drops with a nap (Frontiers for Young Minds 2024; Harvard
      Medicine); too tired can mean wired, cortisol and adrenaline (Cleveland Clinic); nap in a car seat: move to a flat bed (AAP).
+     Lifted to 8+ (Dec 31): curious babies resist naps from about 4-6 months (The Bump, with a pediatric nurse practitioner); new moves
+     get practiced in the crib (CHOC; Romper, with Dr. Dubief); longer naps come with shorter nights, total about the same (Scientific
+     Reports 2016, toddlers; BabyRx says too much napping at 9 months cuts into the night).
      How long to keep trying has no AAP number, so it's worded as "about" (Yarden, Dec 28). */
   // The day as planned, then today: what one nap does to the rest of the day. Times in hours; the last number is bedtime.
   const dayStrip = (label, naps, bed) => { const x = h => ((h - 6.5) / 14.5 * 100).toFixed(1);
@@ -285,53 +288,62 @@
   let napForce = 0; // set by ':two' and ':three' links, so a stage page opens its own version even when you're looking ahead
   const napCount = () => napForce || (stage() >= 4 ? 2 : 3);
   const AWAKE = ['', '', '1¼–2½ hours', '2–3 hours', '2½–4 hours'];
-  const carNap = () => card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Dozed off in the car?', p: 'Even 10 minutes can hold off the next nap. Once you’re home, move {o} to {p} crib, on {p} back.' });
+  const carNap = () => card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Dozed off in the car?', p: 'Still asleep when you’re home? Move {o} to {p} crib, on {p} back. Already up? Wait for sleepy signs.' });
   const napFoot = `<p class="foot">Sleep patterns vary. Times are examples, not targets.</p>`;
   const say = (h, p, ic, link) => `<section class="card"><h2>${F(h)}</h2><div class="corner">${K().A[ic]()}</div><p>${F(p)}</p>${link ? K().link(link) : ''}</section>`;
   const wakeSlowly = () => sec('Now, wake {o} slowly.', 'Nobody likes a loud alarm in the middle of a good nap.', tiles([[S + 'wake-light.jpg', 'Open the curtains', 'Then a soft hello', '50% 40%'], [S + 'wake-cuddle.jpg', 'Cuddle a while', 'Till {s’s} ready', '50% 35%']]));
   // Chatty and calm, not up long = not tired yet; wild after hours awake = overtired. Both pages must say which is which.
-  const windPics = () => `<div class="viz">${tiles([[S + 'wind-wired.jpg', 'Suddenly wild', 'Up for hours? {S’s} tired', '50% 35%'], [S + 'wind-tired.jpg', 'Rubbing {p} eyes', 'The classic sign', '50% 35%']])}</div>`;
+  const windPics = bare => { const t = tiles([[S + 'wind-wired.jpg', 'Suddenly wild', 'Up for hours? {S’s} tired', '50% 35%'], [S + 'wind-tired.jpg', 'Rubbing {p} eyes', 'The classic sign', '50% 35%']]); return bare ? t : `<div class="viz">${t}</div>`; };
+  // Sleepiness climbs while awake. Up by 5, it reaches bedtime level by 7:30; up by 6, it doesn't.
+  const climb = (up, end) => `<svg viewBox="0 0 130 96" aria-hidden="true"><path d="M6 24H124" stroke="#3d5a88" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round" opacity=".55"/><path d="M${up} 80L118 ${end}V88H${up}z" fill="#f6e3c8"/><rect x="6" y="66" width="${up - 6}" height="22" rx="7" fill="#3d5a88"/><path d="M${up} 80L118 ${end}" stroke="#3d5a88" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="118" cy="${end}" r="6.5" fill="#3d5a88"/></svg>`;
+  const sleepyClimb = () => `<div class="viz climb"><p class="vh">${F('How sleepy {s} {are|is} by 7:30')}</p><div class="cl"><div>${climb(24, 24)}<b>${F('Up by 5')}</b><small>Ready for bed</small></div><div>${climb(70, 52)}<b>${F('Up at 6')}</b><small>Not sleepy yet</small></div></div></div>`;
+  // One day of sleep, shared between naps and the night. Hours are an example.
+  const half = n => String(n).replace('.5', '½');
+  const budget = () => { const row = (l, d, n) => `<div class="bg"><b>${F(l)}</b><div><i style="flex:${d}">${half(d)} hrs</i><s style="flex:${n}">${half(n)} hrs</s></div></div>`;
+    return `<div class="viz budget"><p class="vh">${F('Same 14 hours of sleep · example')}</p>${row('Usual naps', 3, 11)}${row('With a long nap', 4.5, 9.5)}<div class="lanekey"><span><i class="sl"></i>Naps</span><span><i class="nt"></i>Night</span></div></div>`; };
   const NAPPAGE = {
     3: {
-      'd:shortnap': () => hero('Short naps', 'That nap may be half over.', 'Babies stir between sleep cycles. If {s’s} calm, give {o} a few minutes to find the next one.',
+      'd:shortnap': () => hero('Three naps · Short nap', 'That nap may be half over.', 'Babies stir between sleep cycles. If {s’s} calm, give {o} a few minutes to find the next one.',
         `<div class="viz">${tiles([[S + 'stir-1.jpg', 'A little stir', 'Hang on', '50% 40%'], [S + 'stir-2.jpg', 'And {s’s} out again', 'It happens', '50% 40%']])}</div>`)
+        + sec('Stirring, or really awake?', 'Take a peek before you go in.', pair([['moon', 'Just stirring', 'Eyes shut, a wriggle or a grunt. Wait.'], ['sun', 'Really awake', 'Calm? Wait a little. Upset? Go in.']]))
         + sec('Okay, {s’s} up for good.', 'The next nap just comes sooner. Watch for tiredness about 2 hours after {s} {wake|wakes} up.', strips(3, 'Bedtime: 7:30, now about 7 · example', [[9, 9.6], [11.7, 13.2], [15.6, 16.2]], 19))
         + sec('Every nap is a short one lately?', 'Many babies wake after one sleep cycle. These can help {o} drift into the next.', rows([['moon', 'Make it darker', 'There’s less to look at when {s} {stir|stirs}.'], ['music', 'Do a tiny bedtime', 'Sleep sack, one song, into the crib.'], ['arms', 'Let {o} finish in your arms', 'Only if you’re wide awake.']]))
-        + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Was it only the catnap?', p: 'Then it did its job. It’s just there to help {o} make it to bedtime.' })
         + carNap(),
-      'd:napwake': () => hero('Long naps', 'Do you dare wake {o}?', 'Sleepiness builds up while {s’s} awake. A late nap uses it up, right before bed.',
-        strips(3, 'Bedtime: 7:30, now about 8:30 · example', [[9, 10.5], [12.75, 14.25], [16.5, 18]], 20.5))
-        + sec('So it depends which nap it is.', '', pair([['sun', 'First or second nap', 'Let {o} sleep, up to about 2 hours.'], ['moon', 'The catnap', 'Bed at 7:30? Have {o} up by about 5.']]))
+      'd:napwake': () => hero('Three naps · Long nap', 'Do you dare wake {o}?', 'Sometimes, yes. After a late catnap, there isn’t time to get sleepy again.', sleepyClimb())
+        + sec('So when do you wake {o}?', '', pair([['sun', 'First two naps', 'Once a nap hits about 2 hours.'], ['moon', 'The catnap', 'About 2½ hours before bedtime.']]))
         + wakeSlowly()
-        + say('Oops. It ran until 6.', 'Now {s} {need|needs} time to get sleepy again, so try bed around 8:30.', 'clock')
-        + sec('Bedtime creeping later every night?', 'That catnap may be the reason.', rows([['clock', 'Start it earlier, or cut it short', 'So {s} {have|has} time to get sleepy again.'], ['face', 'Often refusing the catnap?', '{S} may be ready for two naps.', 'Sleep:d:catnap']]))
-        + sickLink(),
-      'd:naphelp:skip': () => hero('No catnap', 'No catnap today?', 'Don’t fall for the second wind. Overtired babies can get wired instead of sleepy.', windPics())
-        + sec('Try once more, if you like.', 'Before 4:30? Give it 20 minutes. A stroller nap counts, then it’s into {p} crib at home.', wide(S + 'nap-stroller.jpg', '50% 40%'))
+        + say('Oops. It ran until 6.', 'Don’t fight for 7:30. Try around 8:30 tonight instead.', 'clock')
+        + sec('Bedtime creeping later every night?', 'That catnap may be the reason. Start it earlier, so it’s done by about 5.', K().link(['Is it time to drop the catnap?', 'Sleep:d:catnap']))
+        + sickLink('Much sleepier than usual? When to call'),
+      'd:naphelp:skip': () => hero('Three naps · No catnap', '{S} {look|looks} awake. Don’t buy it.', 'Without that last nap, {s} can get overtired. That often looks wired, not sleepy.', windPics())
+        + sec('This is the nap to cheat on.', 'Go for a stroller walk. Even 20 minutes helps, if it’s done by about 5. Still asleep at home? Into {p} crib.', wide(S + 'nap-stroller.jpg', '50% 40%'))
         + sec('Still no? Start bedtime early.', 'The catnap was only there to get {o} to bedtime. So bring bedtime a little closer.', strips(3, 'Bedtime: 7:30, now about 6:30 · example', [[9, 10.5], [12.75, 14.25]], 18.5))
         + say('{S’s} skipping it most days?', '{S’s} not being difficult. {S} can just stay up longer now, so two naps may be next.', 'sun', ['How to drop the catnap', 'Sleep:d:catnap']),
-      'd:naphelp:fight': () => hero('Won’t nap', 'Well, {s’s} not having it.', '{S} may not be tired yet. Or {s’s} so tired that {s’s} fighting it.',
-        `<div class="viz">${tiles([[S + 'tn-happy.jpg', 'Calm, chatty', 'Not tired yet, so play', '50% 25%'], [S + 'sl-bed-crib.jpg', 'Heavy eyes', 'Now’s your chance', '50% 25%'], [S + 'tn-tired.jpg', 'Overtired', 'Cuddle first, then try', '50% 25%']], true)}</div>`)
-        + sec('First, rule out the easy stuff.', '', rows([['bottle', 'Hungry, wet or too warm?', 'Fix that first, then try again.'], ['moon', 'Is it still bright in there?', 'Dim the room, so {s} can switch off.']]))
+      'd:naphelp:fight': () => hero('Three naps · Won’t nap', 'Nap? And miss all this?', 'Babies get so curious around now. Even your ceiling fan is more fun than a nap.', wide(S + 'curious.jpg', '50% 40%'))
+        + sec('So make things a little boring.', 'With less to look at, it’s easier to drift off.', rows([['moon', 'Dim the room first', 'Do it while {s’s} still in a good mood.'], ['arms', 'Turn {o} toward you', 'Now there’s nothing to look at but you.'], ['music', 'Hum the same dull song', '{S’ll} learn what comes next.']]))
+        + sec('Curious, or just not tired?', '{P} face can tell you.', tiles([[S + 'tn-happy.jpg', 'Calm, chatty', 'Not tired yet, so play', '50% 25%'], [S + 'sl-bed-crib.jpg', 'Heavy eyes', 'Now’s your chance', '50% 25%'], [S + 'tn-tired.jpg', 'Worked up', 'Overtired, so cuddle first', '50% 25%']], true))
         + sec('Give it a fair try. Then stop.', 'Really upset? Stop sooner. A crib shouldn’t feel like a standoff.', steps([['clock', 'Try', 'About 20 minutes'], ['sun', 'Take a break', 'Play quietly, half an hour'], ['moon', 'Try again', 'Just once more']]))
-        + sec('Still no? The day just shifts.', 'Start the next nap when {s} {look|looks} tired, and keep bedtime about the same.', strips(3, 'A late first nap · example', [[10, 11.2], [13.5, 15], [17, 17.4]], 19.5))
+        + sec('Still no? The day just shifts.', 'Start the next nap when {s} {look|looks} tired. No room for a catnap? Start bedtime early.', strips(3, 'A late first nap · example', [[10, 11.2], [13.5, 15], [17, 17.4]], 19.5))
         + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'A nap on you still counts.', p: 'Hold {o} for this one if you need to, as long as you’re wide awake.' }) },
     2: {
-      'd:shortnap': () => hero('Short naps', 'That’s it? That was the nap?', '{S’s} not a bad napper. {S’s} nosy now, and there’s a lot to look at.',
+      'd:shortnap': () => hero('Two naps · Short nap', 'That’s it? That was the nap?', '{S’s} not a bad napper. {S’s} nosy now, and there’s a lot to look at.',
         `<div class="viz">${tiles([[S + 'nosy-1.jpg', 'Bright room', 'Ooh, what’s that?', '50% 45%'], [S + 'nosy-2.jpg', 'Dark room', 'Nothing to see here', '50% 45%']])}</div>`)
-        + say('Give {o} a few minutes.', '{S} might surprise you and fall back asleep.', 'clock')
+        + sec('Is it dark enough? Try this.', 'Stand by the crib and hold out your hand.', tiles([[S + 'hand-light.jpg', 'You can see it', 'Cover up more light', '50% 50%'], [S + 'hand-dark.jpg', 'You barely can', 'That’s a nap room', '50% 50%']]))
+        + say('Just woke up? Hang on.', 'If {s’s} calm, give {o} a few minutes. {S} might fall back asleep.', 'clock')
         + sec('Okay, {s’s} up for good.', 'So, which nap was it?', pair([['sun', 'Morning nap', 'Offer the next one 15–30 minutes earlier.'], ['moon', 'Afternoon nap', 'Make bedtime 15–30 minutes earlier.']]))
-        + sec('Happening a lot?', 'With only two naps, each one matters more. Start here.', rows([['hand', 'Hold up your hand', 'See it clearly? It’s too bright.'], ['clock', 'Check how long {s} {were|was} awake', 'About 2½ hours before the first nap.'], ['music', 'Do a tiny bedtime', 'Sleep sack, one song, into the crib.']]))
+        + sec('Happening a lot?', 'Check these two next.', rows([['clock', 'Was {s} tired enough?', 'About 2½ hours before nap one, 3 before nap two.'], ['music', 'Do a tiny bedtime', 'Sleep sack, one song, into the crib.']]))
         + carNap(),
-      'd:napwake': () => hero('Long naps', 'Let {o} sleep till dinner?', 'Tempting. But a long, late nap uses up the sleepiness {s} {need|needs} for bedtime.', wide(S + 'one-nap.jpg', '50% 50%'))
-        + sec('Which nap is {s} in?', '', pair([['sun', 'Morning nap', 'Wake {o} at 2 hours, to save the next one.'], ['moon', 'Afternoon nap', 'Wake {o} about 3 hours before bed.']]))
-        + wakeSlowly()
-        + sec('Oops, {s} slept till almost 5.', 'Enjoy the quiet. Then let bedtime slide later, so {s} {have|has} time to get sleepy again.', strips(2, 'Bedtime: 7:15, now about 8 · example', [[9.25, 10.75], [13.75, 16.75]], 20))
-        + say('Wide awake every bedtime?', 'Try ending that afternoon nap a little earlier for a few days.', 'clock', ['More on bedtime trouble', 'Sleep:d:bedtime'])
-        + sickLink(),
-      'd:naphelp:skip': () => hero('Won’t nap', 'Too tired to nap? It’s a thing.', 'After too long awake, babies can get a second wind. It looks like energy, but it isn’t.', windPics())
-        + sec('Is there time for another try?', 'Give it about 20 minutes. Stop sooner if {s’s} really upset.', pair([['sun', 'Morning nap', 'Take a quiet half hour, then try.'], ['moon', 'Afternoon nap', 'Start by about 3:30, or skip it.']]))
-        + sec('Too late to nap? Move bedtime up.', 'Start bath and pajamas around 6. Go even earlier if {s’s} very tired.', strips(2, 'Bedtime: 7:15, now about 6:30 · example', [[9.25, 10.75]], 18.5))
+      'd:napwake': () => hero('Two naps · Long nap', 'Shh. Don’t jinx it.', 'Enjoy it. Just know that a really long nap can borrow sleep from tonight.', wide(S + 'one-nap.jpg', '50% 50%'))
+        + sec('Here’s the trade.', '{S} {need|needs} only so much sleep in a day.', budget())
+        + sec('So when do you wake {o}?', '', pair([['sun', 'Morning nap', 'Once it hits 2 hours, to save the next one.'], ['moon', 'Afternoon nap', 'By 4:15, for a 7:15 bedtime.']]))
+        + say('Now, wake {o} slowly.', 'Open the curtains, say a soft hello, then cuddle till {s’s} ready.', 'sun')
+        + sec('And what about tonight?', '', rows([['clock', 'Slept till 5?', 'Aim for bed around 8 instead of 7:15.'], ['moon', 'Wide awake every bedtime?', 'End the afternoon nap a little earlier.', 'Sleep:d:bedtime']]))
+        + sickLink('Much sleepier than usual? When to call'),
+      'd:naphelp:skip': () => hero('Two naps · Won’t nap', 'Sorry, {s’s} busy.', 'A new trick is hard to switch off. So {s} {practice|practices} right when {s} should be sleeping.', wide(S + 'busy.jpg', '50% 85%'))
+        + sec('Do you leave {o} in there?', 'If {s’s} happy, yes. If {s’s} upset, go in.', steps([['moon', 'Happy?', 'Give it 20 minutes'], ['sun', 'Still up?', 'Take a half-hour break'], ['heart', 'Try again', 'Once more, then stop']]))
+        + sec('Then practice when {s’s} up.', 'Babies often learn to stand before they can get back down. So practice both.', tiles([['assets/dev/crawl-go.jpg', 'Time on the floor', 'Lots of room to move', '50% 50%'], ['assets/dev/sit-back-down.jpg', 'Up, then down', 'Help {o} bend {p} knees', '50% 45%']]) + K().link(['Stuck standing in the crib?', 'Sleep:d:moves']))
+        + say('Getting wilder, not sleepier?', 'It may be a second wind. {S’s} overtired, so make it dim and quiet.', 'moon')
+        + sec('Too late to nap? Move bedtime up.', 'If it’s past 3:30, let the nap go. Start bath and pajamas around 6.', strips(2, 'Bedtime: 7:15, now about 6:30 · example', [[9.25, 10.75]], 18.5))
         + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Whole day gone sideways?', p: 'Protect the evening. You don’t need to make up every missed minute.' }) } };
   NAPPAGE[2]['d:naphelp:fight'] = NAPPAGE[2]['d:naphelp:skip'];
   for (const n of [2, 3]) NAPPAGE[n]['d:naphelp:late'] = NAPPAGE[n]['d:napwake'];
