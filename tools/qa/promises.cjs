@@ -357,7 +357,7 @@ for (const [title, skill, age] of [['Sat up', 'Sits without support', 9], ['Roll
     [8.5, 4, 'd:regular', /regular times help (his|her|their) body expect sleep/, null],
     [8.5, 4, 'd:moves', /learn to stand before they learn to sit back down/, /4-month/],
     [5.5, 3, 'd:naphelp:skip', /How long do you keep trying\?[\s\S]*Still not happening/, null], [8.5, 4, 'd:naphelp:skip', /How long do you keep trying\?[\s\S]*Getting close to bedtime/, null],
-    [4.6, 2, 'd:props', /Not hungry/, null], [4.6, 2, 'd:settle4', /drift off in the crib/, null],
+    [4.6, 2, 'd:props', /Not hungry/, null], [4.6, 2, 'd:settle4', /where did you go/, null],
     [0.5, 0, 'd:transfer', /Walk About 5 min[\s\S]*Sit 5–\u2060?8 min/, null]]) {
     const a = family(age), t = text(open(a, `chg:Sleep:${route}`));
     check(open(a, `chg:Sleep:s:${main}`).includes(`chg:Sleep:${route}`), `Sleep stage ${main} still links to ${route}`);

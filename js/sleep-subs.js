@@ -487,6 +487,25 @@
     + `<section class="card"><h2>${F('Want more of a plan?')}</h2><div class="corner">${K().A.moon()}</div><p>${F('Only if you’d like one. It’s an option from around 4–6 months.')}</p>${K().link(['Thinking about sleep training?', 'Sleep:settle'])}</section>`
     + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
 
+  /* ---------- Practicing falling asleep (Dec 31 sample): d:settle4, "Ways to practice falling asleep" on 4 months ----------
+     One job: how to try putting {o} down sleepy but awake, and what to do when it doesn't go well. The baby stays the subject.
+     Sources: down drowsy but awake, and give {o} time before going in (AAP HealthyChildren, Getting Your Baby to Sleep); a hand on
+     the tummy and talking without lifting, and weaning off feeding to sleep (Cleveland Clinic, self-soothing); move the feed earlier
+     in the routine if {s} dozes off eating (Children's Wisconsin); wakes needing whatever put {o} to sleep (Nationwide Children's). */
+  const practice = () => page('practice',
+    hero('Falling asleep', '“Hey, where did you go?”', '{S} dozed off in your arms, then woke up somewhere else. You’d call out, too.',
+      `<div class="viz">${tiles([[S + 'pr-arms.jpg', 'Last thing {s} knew', 'Your arms', '50% 40%'], [S + 'pr-crib.jpg', 'And now?', 'The crib', '50% 35%']])}</div>`)
+    + sec('So let {o} see the crib first.', 'Lay {o} on {p} back while {s’s} sleepy, but awake enough to know where {s} {are|is}.', tiles([[S + 'tn-happy.jpg', 'Still chatty', 'Not quite yet', '50% 25%'], [S + 'sl-bed-crib.jpg', 'Heavy eyes', 'Now’s your chance', '50% 25%'], [S + 'sm-nap.jpg', 'Fast asleep', 'Lower {p} bottom first', '50% 25%']], true))
+    + sec('Then, help a little less.', 'Stay on each step until {s} {settle|settles} easily. That can take a few nights.', tiles([[SP + 'goodbye.jpg', 'Hand on {p} tummy', 'And a quiet shush', '70% 40%'], [SP + 'chair-1.jpg', 'Just sit nearby', 'Shush if {s} {fuss|fusses}', '50% 40%']]), [['Want a night-by-night plan?', 'Sleep:settle']])
+    + sec('{S} may have opinions about this.', 'It’s all new, so a little complaining is fair.', pair([['clock', 'Just fussing', 'Give {o} a minute. {S} may be settling.'], ['hand', 'Really crying', 'Pick {o} up. Try again, or call it a night.']]))
+    + sec('Give yourselves better odds.', '', rows([
+      ['moon', 'Start at bedtime, from 4 months', '{S’s} sleepiest then. Try one nap a day later on.'],
+      ['bottle', 'Milk first, then a book or song', 'So {s} {don’t|doesn’t} nod off while {s’s} eating.'],
+      ['heart', 'Let someone else have a turn', 'Some babies fuss less that way.']]))
+    + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'moon', h: 'Up at 2 am? Rocking is fine.', p: 'It won’t undo your practice. And if you love rocking {o}, there’s nothing to fix.' })
+    + card({ tint: 'peach', eyebrow: 'A little heads up', spot: 'crib', h: 'Getting sleepy yourself?', p: 'Put {o} in {p} crib. Never doze off together on a sofa or armchair.' })
+    + `<p class="foot">${F('Every baby moves at {p} own pace.')}</p>`);
+
   /* ---------- New moves at bedtime (Dec 22): "The crib is now a gym" on Two naps, and Home's "Standing in the crib" ----------
      Sources: babies pull up before they can get back down; bend their knees to teach it, which saves trips at night
      (BayCare; AAP "Movement: 8 to 12 months"); 9-month-olds practice standing in the crib (CHOC). */
@@ -739,10 +758,10 @@
     + card({ tint: 'gtk', eyebrow: 'Good to know', spot: 'heart', h: 'Back and forth each day?', p: 'That’s normal. On a tired day, let {o} have both.' })
     + `<p class="foot">${F('Ages are typical. Every baby moves at {p} own pace.')}</p>`);
 
-  const PAGES = { 'd:pause': pause, 'd:fussy': fussy, 'd:hiccup:early': early, 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': () => regress(), 'd:regress:4mo': () => regress(true), 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3, 'd:where': where, 'd:mattress': mattress, 'd:challenges': challenges, 'd:away': away, 'd:crying': crying, 'd:after': after1, 'd:regular': regular, 'd:moves': moves };
+  const PAGES = { 'd:pause': pause, 'd:fussy': fussy, 'd:hiccup:early': early, 'd:steps0': signs, 'd:yoursleep': yoursleep, 'd:transfer': transfer, 'safe': safe, 'd:swaddle': swaddle, 'd:safegrow': safegrow, 'd:rough': rough, 'd:daynight': daynight, 'd:stretch': stretch, 'd:routine': routine, 'd:swaddleoff': swaddleoff, 'd:regress': () => regress(), 'd:regress:4mo': () => regress(true), 'd:naps': naps, 'd:bedtime': bedtime, 'd:wakes': wakes, 'd:nightfeeds': nightfeeds, 'd:arms': arms, 'd:settle4': practice, 'd:goodbye': goodbye, 'settle': settle, 'd:method:0': method(0), 'd:method:1': method(1), 'd:method:2': method(2), 'd:method:3': method(3), 'd:method:4': method(4), 'd:predictable': predictable, 'd:day:2': day2, 'd:catnap': catnap, 'd:day:3': day3, 'd:where': where, 'd:mattress': mattress, 'd:challenges': challenges, 'd:away': away, 'd:crying': crying, 'd:after': after1, 'd:regular': regular, 'd:moves': moves };
   // Older pages that now share one home.
   const SAME = { 'd:nightwake': 'd:regress', 'e:1': 'd:regress', 'd:shortnap': 'd:naps', 'd:napwake': 'd:naps', 'd:naphelp:skip': 'd:naps', 'd:naphelp:late': 'd:naps', 'd:naphelp:fight': 'd:naps',
-    'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:props': 'd:arms', 'd:settle4': 'd:arms', 'd:rolling': 'd:safegrow', 'd:hiccups': 'd:challenges', 'd:crib': 'd:safegrow', 'd:lovey': 'd:safegrow', 'd:earlybed': 'd:routine', 'd:napsearly': 'd:rough',
+    'd:hiccup:bedtime': 'd:bedtime', 'd:hiccup:soon': 'd:bedtime', 'd:hiccup:split': 'd:bedtime', 'd:props': 'd:arms', 'd:rolling': 'd:safegrow', 'd:hiccups': 'd:challenges', 'd:crib': 'd:safegrow', 'd:lovey': 'd:safegrow', 'd:earlybed': 'd:routine', 'd:napsearly': 'd:rough',
     // Short addresses search and older links use.
     
     'd:method': 'settle', 'd:cues': 'd:steps0', 'd:hiccup': 'd:challenges', 'd:naphelp': 'd:naps', 'd:frequent': 'd:regress', 'd:skills': 'd:regress', 'd:wakefeed': 'd:nightfeeds', 'e:0': 'd:regress' };
