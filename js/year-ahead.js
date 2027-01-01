@@ -49,8 +49,11 @@
     onenap: 'One long midday nap, and a new shape to your days.'
   };
   const AREA = { Development: 'Play', Feeding: 'Feeding', Sleep: 'Sleep', Health: 'Health', Safety: 'Safety', 'Daily rhythm': 'Everyday care', 'Out and about': 'Outings', Childcare: 'Childcare' };
-  const touches = c => { const p = PAGES[c.id]; return p ? [...new Set(p.rows.map(r => r[1]))] : []; };
-  const touchPills = c => { const t = touches(c); return t.length > 1 ? `<span class="ya-touch">${t.map(cat => `<span class="ya-touch-pill" style="${yearTheme(cat)}">${typeof catIcon === 'function' ? catIcon(cat) : ''}${F(AREA[cat] || cat)}</span>`).join('')}</span>` : ''; };
+  // Each change's place on its age bar: [bar from, bar to, window from, window to]. Home also uses this list to choose its
+  // month lead. Keep it when Timeline's pages change: without it Home falls back to the old layout (broke Dec 27, fixed Jan 1).
+  const BARS = { crying: [0, 4, 0.5, 3], smile: [0, 4, 1.4, 2.1], nights: [0, 6, 1.5, 4], regress: [1, 7, 3, 5], roll: [2, 8, 4, 6], sit: [4, 12, 6, 9],
+    twonaps: [4, 12, 6, 9], tooth: [3, 15, 6, 12], crawl: [4, 12, 6, 10], solids: [4, 9, 5.4, 7], finger: [5, 11, 7, 9], carseat: [4, 14, 8, 12],
+    sep: [5, 14, 8, 10], pull: [6, 14, 9, 12], words: [6, 16, 10, 14], milk: [9, 15, 12, 12.8], steps: [9, 18, 12, 15] };
   const range = c => c.range.replace(/^(\d+(\.5)?)–/, (m, a) => `${Math.floor(+a)}–`);
   const soon = (c, a) => c.start <= a ? 'Could happen any time now' : c.start <= a + 1 ? 'Could start any week now' : `In about ${Math.round(c.start - a)} month${Math.round(c.start - a) === 1 ? '' : 's'}`;
 
@@ -63,9 +66,9 @@
   const ageLabel = a => { const m = Math.floor(a), w = Math.floor((a - m) * 4.35); return m === 0 ? `${Math.max(1, w)} week${w === 1 ? '' : 's'}` : `${m} month${m === 1 ? '' : 's'}${w ? `, ${w} week${w === 1 ? '' : 's'}` : ''}`; };
   const whenShort = (c, a) => c.id === 'crying' && a >= 2 ? 'easing now' : c.id === 'crying' && a < 1.4 ? 'at 6–8 weeks' : c.id === 'crawl' && c.end - a <= 1 ? 'some babies skip it' : c.start <= a ? 'any time now' : c.start <= a + 1 ? 'any week now' : `in about ${Math.round(c.start - a)} month${Math.round(c.start - a) === 1 ? '' : 's'}`;
   // A small bar under each next change: its usual window, and where the baby is today.
-  const windowBar = (c, a) => { const p = PAGES[c.id]; if (!p) return ''; const [from, to, zs, ze] = p.bar, pct = v => Math.max(0, Math.min(100, (v - from) / (to - from) * 100)); return `<span class="ya-bar" aria-hidden="true"><i style="left:${pct(zs)}%;width:${pct(ze) - pct(zs)}%"></i>${a >= from && a <= to ? `<u style="left:${pct(a)}%"></u>` : ''}</span>`; };
+  const windowBar = (c, a) => { const b = BARS[c.id]; if (!b) return ''; const [from, to, zs, ze] = b, pct = v => Math.max(0, Math.min(100, (v - from) / (to - from) * 100)); return `<span class="ya-bar" aria-hidden="true"><i style="left:${pct(zs)}%;width:${pct(ze) - pct(zs)}%"></i>${a >= from && a <= to ? `<u style="left:${pct(a)}%"></u>` : ''}</span>`; };
   // Home uses this to open a change's page only while the change is still ahead.
-  window.timelineChangeLive = id => { const c = C.find(x => x.id === id); return !!(c && PAGES[id] && c.end > ageNow() && !doneNow()[id]); };
+  window.timelineChangeLive = id => { const c = C.find(x => x.id === id); return !!(c && BARS[id] && c.end > ageNow() && !doneNow()[id]); };
 
   /* Timeline as a path (Nov 7): no cards on top. The path starts at the baby's spot, the next three changes are
      the bigger steps right after it, then each month to the first birthday with its smaller changes and checkups.
@@ -351,5 +354,5 @@
   // Shared with other guides' pages (Health's rectal temperature, Feeding's vitamin D): one photo, pointing labels, a caption.
   window.aheadFig = vPhoto;
   // Home reads the same changes, so both tabs always agree.
-  window.__ya = { C, TOUCH, ageNow, doneNow, range, whenShort, windowBar, F };
+  window.__ya = { C, BARS, TOUCH, ageNow, doneNow, range, whenShort, windowBar, F };
 })();

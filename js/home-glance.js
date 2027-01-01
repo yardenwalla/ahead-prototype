@@ -28,7 +28,7 @@
   window.homeMonth = homeMonth;
   function changes() {
     const y = Y(), a = y.ageNow(), done = y.doneNow();
-    const ahead = y.C.filter(c => c.end > a && !done[c.id] && y.PAGES[c.id]).sort((p, q) => p.start - q.start || p.end - q.end);
+    const ahead = y.C.filter(c => c.end > a && !done[c.id] && y.BARS[c.id]).sort((p, q) => p.start - q.start || p.end - q.end);
     const now = ahead.filter(c => c.start <= a + 1).slice(0, 3);
     // The change that asks most of the parent leads; ties go to the one that's closest.
     const RANK = ['crying', 'crawl', 'roll', 'pull', 'ready', 'solids', 'steps', 'regress', 'sit', 'finger', 'meals', 'milk', 'twonaps', 'tooth', 'sep', 'carseat', 'nights', 'smile', 'words'];
@@ -61,14 +61,14 @@
   };
 
   function hero(c, a) {
-    const y = Y(), p = y.PAGES[c.id], t = TIPS[c.id] || [p.rows.slice(0, 3).map(r => r[2]), []];
+    const y = Y(), t = TIPS[c.id] || [[], []];
     hero.skip = [];
     return `<section class="hg-hero">
       <span class="hg-hero-art" aria-hidden="true">${typeof homeMonthArt === 'function' ? homeMonthArt(actualMonth()).replace('<svg ', '<svg preserveAspectRatio="xMidYMid meet" ') : ''}</span>
       <div class="hg-hero-copy">
         <p class="hg-eyebrow">${F('Right now')}</p>
         <h1>${F(HEAD[c.id] || c.title)}</h1>
-        <p class="hg-lead">${F(HELPS.includes(c.id) ? p.lead.split(/(?<=\.)\s/).slice(0, 2).join(' ') : `${p.signsTitle || 'Signs it’s close'}: ${p.signs.map((x, i) => i ? x.charAt(0).toLowerCase() + x.slice(1) : x.charAt(0).toLowerCase() + x.slice(1)).join(', ')}.`)}</p>
+        <p class="hg-lead">${F(c.why)}</p>
         <div class="hg-window"><span class="hg-window-label"><b>${F(y.range(c))}</b> · ${F(y.whenShort(c, a))}</span>${y.windowBar(c, a)}</div>
         <button class="hg-btn" onclick="${c.go}">${F('See what it changes')} <span aria-hidden="true">→</span></button>
       </div><div class="hg-spectrum" aria-hidden="true">${['Development', 'Feeding', 'Sleep', 'Health', 'Safety', 'Daily rhythm', 'Out and about'].map(t => `<span style="background:${YEAR_PALETTES[t] ? YEAR_PALETTES[t].bg : '#eee'}"></span>`).join('')}</div></section>`;
