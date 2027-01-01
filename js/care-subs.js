@@ -254,11 +254,13 @@
   // Sources: AAP HealthyChildren "Dressing Your Newborn" (the "Where's the baby's hand?" game), NC Early Learning Progressions (8-10 months offers an arm;
   // undressing comes before dressing), NMSU Clothing Hints (10-12 months holds out arms and legs).
   const dressing = v => mo() >= 8 ? page('dressing',
-      hero('Getting dressed', 'One leg in. And {s’s} gone.', 'There’s a whole living room out there, and pants are in the way.', pic('care/dress-escape', 'A baby crawling away across a rug with one leg in {p} pants and the other pant leg trailing behind')),
-      sec('“Where’s that hand?”', 'Bunch up the sleeve, reach in, and cheer when {p} hand pops through.', shots([['care/dress-cuff', 'Reach in', 'Find {p} hand.', 'A parent’s fingers holding a baby’s fist as it comes out of a sleeve'], ['care/dress-hand', 'There it is!', 'Big cheer.', 'A laughing baby looking at the hand that just popped out of a sleeve', '75% 50%']])),
-      sec('Now for the other leg.', 'Sit {o} in your lap, or let {o} hold the sofa if {s’s} ready to stand.', pic('care/dress-stand', 'A baby standing and holding the edge of a sofa while a parent kneels behind and pulls up {p} pants')),
-      gtk('There goes the sock. Again.', 'Babies learn to take clothes off long before they can put them on.', 'sock'),
-      corner('Then one day, {s} {hold|holds} out {p} arm.', 'You reach for the sleeve, and {s’s} already helping.', 'heart'))
+      hero('Getting dressed', 'One leg in. And {s’s} gone.', 'Now that {s} can crawl, there are far more interesting things to do than get dressed.', pic('care/dress-escape', 'A baby crawling away across a rug with one leg in {p} pants and the other pant leg trailing behind')),
+      corner('Fine. Everybody on the floor.', 'Lay out {p} clothes beside you. There’s nowhere to fall.', 'mat'),
+      sec('Start with {o} on your lap.', 'Sit {o} facing away from you. It’s harder to crawl away, and you’ve got both hands free.', pic('care/dress-lap', 'A baby sitting in a parent’s lap, facing away, with one hand coming out of a bodysuit sleeve')),
+      sec('“Where’s that hand?”', 'Bunch up the sleeve and reach through for {p} hand. Then slide it up {p} arm.', shots([['care/dress-cuff', 'Reach through', 'Find {p} hand.', 'A parent’s fingers holding a baby’s fist as it comes out of a sleeve'], ['care/dress-hand', 'There it is!', 'Big cheer.', 'A laughing baby looking at the hand that just popped out of a sleeve', '75% 50%']])),
+      sec('For pants, go with the wiggles.', 'You can use whichever position {s’s} happiest in.', shots([['care/dress-pants', 'Back', 'Both feet in', 'A parent pulling pants up a baby’s raised legs'], ['care/dress-side', 'Tummy', 'Pull up the back', 'A parent pulling up the back of a baby’s pants'], ['care/dress-stand', 'Standing', 'Holding the sofa', 'A baby holding the edge of a sofa while a parent pulls up {p} pants', '45% 50%']])),
+      gtk('There goes the sock. Again.', 'Taking clothes off is a skill, too. It just happens to come first.', 'sock'),
+      corner('Then one day, {s’ll} help.', 'You’ll hold out a sleeve, and {s’ll} put {p} arm right through it.', 'heart'))
     : v > 1 ? page('dressing',
       hero('Getting dressed', 'Where are you going?', 'Rolling is new, and it’s a lot more fun than getting dressed.', pic('care/dress-roll', 'A baby on {p} tummy on a rug, grinning at a parent holding up a bodysuit')),
       corner('Fine. Everybody on the floor.', 'There’s nowhere to fall while you lay out {p} clothes.', 'mat'),
