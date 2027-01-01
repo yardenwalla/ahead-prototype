@@ -153,10 +153,10 @@
   // Each age gets its own afternoon (Jan 1); the how-long bars, what helps, medicine and call lines are unchanged.
   const AFTER = {
     2: { top: ['Extra snuggles tonight.', '{P} body is learning to fight something new. That’s tiring work.'], img: 'health/after-shots', alt: 'A sleepy baby resting on a parent’s chest, with a small bandage on one thigh',
-      card: ['{S} may want to be held all afternoon.', 'Go ahead, the laundry can wait. {S} may eat a bit less for a day, too.'] },
+      card: ['{S} may want you all afternoon.', 'Go ahead, the laundry can wait. {S} may eat a bit less for a day, too.'] },
     4: { top: ['Clear the afternoon.', '{S} may be sleepy, cranky or both. A mild fever is common, too.'], img: 'health/after-4', alt: 'A dad in an armchair holding a sleepy baby on his chest, his coffee just out of reach',
       card: ['That little leg’s a bit sore.', '{S} may fuss when you move it, like at diaper changes. Here’s what helps.'] },
-    6: { top: ['Fine in the car. Not so fine by dinner.', 'It can take a few hours to show. A mild fever is common, too.'], img: 'health/after-6', alt: 'A mom swaying with a tired baby whose cheek rests on her shoulder, a high chair empty behind them',
+    6: { top: ['Fine, then fussy by dinner.', 'It can take a few hours to show. A mild fever is common, too.'], img: 'health/after-6', alt: 'A mom swaying with a tired baby whose cheek rests on her shoulder, a high chair empty behind them',
       card: ['Solids can wait until tomorrow.', '{S} may eat a bit less for a day. That’s okay. Milk is plenty.'] },
     12: { top: ['{S’ll} want to be held tonight.', 'Shots can leave {o} sore, sleepy and a little clingy. That’s normal.'], img: 'health/after-12', alt: 'A dad reading to a one-year-old on his lap, with a small bandage on one thigh',
       card: ['Yes, that same book again.', 'Tonight, {s} {pick|picks}. {S} may eat a bit less for a day, and that’s okay.'] }
@@ -166,10 +166,10 @@
     return page('after',
       hero('After {p} shots', ...AFTER[age].top, photo(AFTER[age].img, AFTER[age].alt, [], AFTER[age].pos || '50% 35%') + bars(u3))
       + sec(...AFTER[age].card, trio([['cloth', 'Cool cloth', 'On the sore spot'], ['arms', 'Extra cuddles', age === 12 ? 'With a good book' : 'Skin to skin'], age === 12 ? ['bottle', 'Sips and snacks', 'Whatever {s} {want|wants}'] : [nurse() ? 'drop' : 'bottle', 'More milk', 'Little and often']]))
-      + corner('Can I give {o} medicine?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'If {s’s} miserable, infant Tylenol can help. Call and ask for {p} dose.' : (mo() >= 6 ? 'If {s’s} miserable, infant Tylenol or ibuprofen can help. Call and ask for {p} dose.' : 'If {s’s} miserable, infant Tylenol can help. So can ibuprofen, but only once {s’s} 6 months old. Call and ask for {p} dose.'), 'med', [['Giving {o} medicine', H('medicine')]])
-      + (age === 2 ? gtk('Friends may say a fever’s normal now.', 'It can be. But at this age, call anyway, so they can make sure it’s only the shots.', 'thermo') : '')
-      + (age === 12 ? gtk('A fever or rash can show up days later.', 'It can take 2 weeks after MMR, or 4 after chickenpox. Rash and fever together? Call.', 'spots') : '')
-      + calls({ p: `Right away for a ${t} fever${age <= 6 ? ', 2 hours of nonstop crying, or crying and vomiting in waves' : ' or 2 hours of nonstop crying'}. Also for ${u3 ? '' : 'a fever past a day, or '}a sore spot still getting worse after 3 days.`,
+      + corner('Can I give {o} medicine?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'Miserable? Infant Tylenol can help. Call and ask for {p} dose.' : (mo() >= 6 ? 'Infant Tylenol or ibuprofen can help. Call and ask for {p} dose.' : 'Infant Tylenol can help, or ibuprofen from 6 months. Ask for {p} dose.'), 'med', [['Giving {o} medicine', H('medicine')]])
+      + (age === 2 ? gtk('A fever still means a call.', 'Friends may say it’s just the shots. At this age, let them check.', 'thermo') : '')
+      + (age === 12 ? gtk('Fever or rash, days later?', 'It can take 2 weeks after MMR, or 4 after chickenpox. Both? Call.', 'spots') : '')
+      + calls({ p: age === 12 ? `Right away at ${t} or 2 hours of crying. Also for a fever past a day, or a leg that’s getting worse.` : `Right away at ${t}, 2 hours of crying or vomiting in waves. Also ${u3 ? 'if {p} leg gets worse' : 'for a fever past a day'}.`,
         now: 'Call 911 for trouble breathing, a swollen face or lips, a seizure, or if {s’s} limp or won’t wake.' }));
   };
 
