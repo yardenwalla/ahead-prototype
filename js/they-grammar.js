@@ -20,6 +20,7 @@
     .replace(/\bthey’s\b/g, 'they’re').replace(/\bThey’s\b/g, 'They’re')
     // Dec 22: “he’s had / been / got / outgrown” is “he has”, so it’s “they’ve had”, never “they’re had”.
     .replace(/\b([Tt]hey)’re (had|been|got|outgrown)\b/g, '$1’ve $2')
+    .replace(/\b([Ww])hat’s they been\b/g, '$1hat have they been')
     .replace(/\b(Is|Was|Has|Does) they\b/g, (all, a) => ({ Is: 'Are', Was: 'Were', Has: 'Have', Does: 'Do' })[a] + ' they')
     .replace(/\b(is|was|has|does) they\b/g, (all, a) => ({ is: 'are', was: 'were', has: 'have', does: 'do' })[a] + ' they')
     .replace(/([.!?]\s+)they\b/g, (all, pre) => pre + 'They');

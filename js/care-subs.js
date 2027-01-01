@@ -37,6 +37,7 @@
   A.floss = g('<path fill="#fff" d="M20 20c0-8 8-12 14-8 8 4 20 4 28 0 6-4 14 0 14 8v10H64v-6q-16 6-32 0v6H20Z"/><path fill="#e3f0e6" d="M42 24h12l-3 48a3 3 0 0 1-6 0Z"/><path d="M26 30h44" stroke-width="1.6"/>');
   A.magnify = g('<circle cx="42" cy="36" r="24" fill="#fff"/><path d="M60 54l20 20" stroke-width="6"/>');
 
+  A.sock = g('<path fill="#fff" d="M36 10h26v30l-4 10-22 20a13 13 0 0 1-19-18l19-16Z"/><path fill="#e3f0e6" d="M36 10h26v11H36Z"/><path d="M44 48q4 7 12 5M22 47l11 12"/>');
   A.hat = g('<circle cx="48" cy="14" r="8" fill="#e3f0e6"/><path fill="#fff" d="M20 56c0-22 10-34 28-34s28 12 28 34Z"/><rect x="14" y="54" width="68" height="17" rx="8" fill="#e3f0e6"/><path d="M30 58v9M42 58v9M54 58v9M66 58v9"/>');
   A.book = g('<path fill="#fff" d="M48 22c-10-7-22-8-36-6v48c14-2 26-1 36 6 10-7 22-8 36-6V16c-14-2-26-1-36 6Z"/><path d="M48 22v48"/><path d="M22 30q8-1 16 3M22 42q8-1 16 3M58 33q8-4 16-3M58 45q8-4 16-3" stroke="#6fb3c1"/>');
   // An icon drawn at top-card size, on the same soft glow as the care drawings.
@@ -249,7 +250,16 @@
   // Dressing (Yarden, Dec 28): bodysuit first, then pants, at every age. No towel over the baby; nobody does that.
   // Why does {s} hate it? → lay it all out → the bodysuit, fast → pants → zips next time → still crying? From 4 months the reason changes: {s} rolls away.
   // → the floor → bodysuit in your lap → pants as {s} {roll|rolls} → a toy. Sources: AAP HealthyChildren "Dressing Your Newborn", Raising Children Network.
-  const dressing = v => v > 1 ? page('dressing',
+  // From 8 months (Jan 1): {s’s} off mid-pants → make sleeves a game → pants standing up → {s} {start|starts} helping → socks come off first.
+  // Sources: AAP HealthyChildren "Dressing Your Newborn" (the "Where's the baby's hand?" game), NC Early Learning Progressions (8-10 months offers an arm;
+  // undressing comes before dressing), NMSU Clothing Hints (10-12 months holds out arms and legs).
+  const dressing = v => mo() >= 8 ? page('dressing',
+      hero('Getting dressed', 'One leg in. And {s’s} gone.', 'There’s a whole living room out there, and pants are in the way.', pic('care/dress-escape', 'A baby crawling away across a rug with one leg in {p} pants and the other pant leg trailing behind')),
+      media('Next time, start with a game.', 'care/dress-hand', 'A laughing baby looking at the hand that just popped out of a sleeve', '“Where’s that hand?”', 'Cheer when it pops out. Soon, {s’ll} push it through just to hear you.', [], '62% 50%'),
+      sec('Then try pants standing up.', 'Let {o} hold the sofa while you pull them up. Not standing yet? Sit {o} in your lap.', pic('care/dress-stand', 'A baby standing and holding the edge of a sofa while a parent kneels behind and pulls up {p} pants')),
+      corner('One day, {s’ll} hand you an arm.', 'Often around {p} first birthday. And just like that, {s’s} helping.', 'heart'),
+      gtk('There goes the sock. Again.', 'Taking clothes off comes long before putting them on. {S’s} not being difficult. {S’s} practicing.', 'sock'))
+    : v > 1 ? page('dressing',
       hero('Getting dressed', 'Where are you going?', 'Rolling is new, and it’s a lot more fun than getting dressed.', pic('care/dress-roll', 'A baby on {p} tummy on a rug, grinning at a parent holding up a bodysuit')),
       corner('Fine. Everybody on the floor.', 'There’s nowhere to fall while you lay out {p} clothes.', 'mat'),
       sec('Start with the bodysuit.', 'Sit {o} in your lap, facing away. It’s harder to roll from there, and you’ve got both hands.', pic('care/dress-lap', 'A baby sitting in a parent’s lap, facing away, with one hand coming out of a bodysuit sleeve')),
