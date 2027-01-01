@@ -151,24 +151,28 @@
   const bars = u3 => { const l = [['Sleepy or fussy', 2, '1–2 days'], !u3 && ['A mild fever', 1, 'About a day'], ['A sore, red leg', 7, '3–7 days']].filter(Boolean);
     return `<div class="hviz hckbars">${l.map(([t, n, d]) => `<div><p><b>${t}</b><span>${d}</span></p><i>${Array.from({ length: 7 }, (_, k) => `<u class="${k < n ? k < (n === 7 ? 3 : 1) ? 'on' : 'may' : ''}"></u>`).join('')}</i></div>`).join('')}</div>`; };
   // Each age gets its own afternoon (Jan 1); the how-long bars, what helps, medicine and call lines are unchanged.
+  const EATS = '{S} may eat a bit less for a day. That’s okay.';
   const AFTER = {
     2: { top: ['Extra snuggles tonight.', '{P} body is learning to fight something new. That’s tiring work.'], img: 'health/after-shots', alt: 'A sleepy baby resting on a parent’s chest, with a small bandage on one thigh',
-      card: ['{S} may want you all afternoon.', 'Go ahead, the laundry can wait. {S} may eat a bit less for a day, too.'] },
-    4: { top: ['Clear the afternoon.', '{S} may be sleepy, cranky or both. A mild fever is common, too.'], img: 'health/after-4', alt: 'A dad in an armchair holding a sleepy baby on his chest, his coffee just out of reach',
-      card: ['That little leg’s a bit sore.', '{S} may fuss when you move it, like at diaper changes. Here’s what helps.'] },
-    6: { top: ['Fine, then fussy by dinner.', 'It can take a few hours to show. A mild fever is common, too.'], img: 'health/after-6', alt: 'A mom swaying with a tired baby whose cheek rests on her shoulder, a high chair empty behind them',
-      card: ['Solids can wait until tomorrow.', '{S} may eat a bit less for a day. That’s okay. Milk is plenty.'] },
-    12: { top: ['{S’ll} want to be held tonight.', 'Shots can leave {o} sore, sleepy and a little clingy. That’s normal.'], img: 'health/after-12', alt: 'A dad reading to a one-year-old on his lap, with a small bandage on one thigh',
-      card: ['Yes, that same book again.', 'Tonight, {s} {pick|picks}. {S} may eat a bit less for a day, and that’s okay.'] }
+      card: ['{S} may want to be held all afternoon.', EATS] },
+    4: { top: ['{S} may want a quieter afternoon.', 'Sleepy, cranky or a bit of both. A mild fever is common, too.'], img: 'health/after-4', alt: 'A dad in an armchair holding a sleepy baby on his chest, his coffee just out of reach',
+      first: ['Did that diaper change hurt?', 'You lifted {p} legs, and {s} cried. The spot from {p} shot may be sore.', 'diaper'], card: ['Here’s what can help.', EATS] },
+    6: { top: ['Fine in the car. Fussy by dinner?', 'It can take a few hours to show. A mild fever is common, too.'], img: 'health/after-6', alt: 'A mom swaying with a tired baby whose cheek rests on her shoulder, a high chair empty behind them',
+      first: ['Solids can wait a day.', 'If {s’s} started them, that is. Milk is plenty if {s} {eat|eats} less.', 'bowl'], card: ['Here’s what can help.', ''] },
+    12: { top: ['{S} may want to be held tonight.', 'Shots can leave {o} sore, sleepy and a little clingy. That’s normal.'], img: 'health/after-12', alt: 'A dad reading to a one-year-old on his lap, with a small bandage on one thigh',
+      card: ['Here’s what can help.', EATS] }
   };
+  // 12 months: some reactions come weeks later, so they get their own timeline, in weeks.
+  const later = () => `<div class="hviz hckbars">${[['After MMR', 2, 'Up to 2 weeks'], ['After chickenpox', 4, 'Up to 4 weeks']].map(([t, n, d]) => `<div><p><b>${t}</b><span>${d}</span></p><i>${Array.from({ length: 4 }, (_, k) => `<u class="${k < n ? 'may' : ''}"></u>`).join('')}</i></div>`).join('')}</div>`;
   const afterShots = age => {
     const u3 = age <= 2, t = u3 ? '100.4°F' : feverTemp(age);
     return page('after',
       hero('After {p} shots', ...AFTER[age].top, photo(AFTER[age].img, AFTER[age].alt, [], AFTER[age].pos || '50% 35%') + bars(u3))
-      + sec(...AFTER[age].card, trio([['cloth', 'Cool cloth', 'On the sore spot'], ['arms', 'Extra cuddles', age === 12 ? 'With a good book' : 'Skin to skin'], age === 12 ? ['bottle', 'Sips and snacks', 'Whatever {s} {want|wants}'] : [nurse() ? 'drop' : 'bottle', 'More milk', 'Little and often']]))
+      + (AFTER[age].first ? corner(...AFTER[age].first) : '')
+      + sec(...AFTER[age].card, trio([['cloth', 'Cool cloth', 'On the sore spot'], ['arms', 'Extra cuddles', age === 12 ? 'That same book again' : 'Skin to skin'], age === 12 ? ['bottle', 'Sips and snacks', 'Whatever {s} {want|wants}'] : [nurse() ? 'drop' : 'bottle', 'More milk', 'Little and often']]))
       + corner('Can I give {o} medicine?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'If {s’s} miserable, infant Tylenol can help. Call and ask for {p} dose.' : (mo() >= 6 ? 'Infant Tylenol or ibuprofen can help. Call and ask for {p} dose.' : 'Infant Tylenol can help, or ibuprofen from 6 months. Ask for {p} dose.'), 'med', [['Giving {o} medicine', H('medicine')]])
-      + (age === 2 ? gtk('A fever still means a call.', 'Friends may say it’s just the shots. At this age, let them check.', 'thermo') : '')
-      + (age === 12 ? gtk('Fever or rash, days later?', 'It can take 2 weeks after MMR, or 4 after chickenpox. Both? Call.', 'spots') : '')
+      + (age === 2 ? gtk('What if {s} {feel|feels} warm?', 'Call at 100.4°F, even if friends say it’s just the shots.', 'thermo') : '')
+      + (age === 12 ? sec('Wait, is this from {p} shots?', 'A fever or rash can show up weeks later. Both together? Call.', later()) : '')
       + calls({ p: age === 12 ? `Right away at ${t} or 2 hours of crying. Also if a fever lasts a day, or the leg gets worse.` : `Right away at ${t}, vomiting in waves, or 2 hours of crying. Also ${u3 ? 'if the leg gets worse' : 'for a fever past a day'}.`,
         now: 'Call 911 for trouble breathing, a swollen face or lips, a seizure, or if {s’s} limp or won’t wake.' }));
   };

@@ -255,10 +255,10 @@
   // undressing comes before dressing), NMSU Clothing Hints (10-12 months holds out arms and legs).
   const dressing = v => mo() >= 8 ? page('dressing',
       hero('Getting dressed', 'One leg in. And {s’s} gone.', 'There’s a whole living room out there, and pants are in the way.', pic('care/dress-escape', 'A baby crawling away across a rug with one leg in {p} pants and the other pant leg trailing behind')),
-      media('Next time, start with a game.', 'care/dress-hand', 'A laughing baby looking at the hand that just popped out of a sleeve', '“Where’s that hand?”', 'Ask, then cheer when {s} {push|pushes} it through.', [], '62% 50%'),
-      sec('Then try pants standing up.', 'Let {o} hold the sofa while you pull them up. Not standing yet? Sit {o} in your lap.', pic('care/dress-stand', 'A baby standing and holding the edge of a sofa while a parent kneels behind and pulls up {p} pants')),
-      corner('Then one day, {s} {help|helps}.', '{S’ll} hold out an arm for you, often around {p} first birthday.', 'heart'),
-      gtk('There goes the sock. Again.', 'Babies learn to take clothes off long before they can put them on.', 'sock'))
+      sec('“Where’s that hand?”', 'Bunch up the sleeve, reach in, and cheer when {p} hand pops through.', shots([['care/dress-cuff', 'Reach in', 'Find {p} hand.', 'A parent’s fingers holding a baby’s fist as it comes out of a sleeve'], ['care/dress-hand', 'There it is!', 'Big cheer.', 'A laughing baby looking at the hand that just popped out of a sleeve', '75% 50%']])),
+      sec('Now for the other leg.', 'Sit {o} in your lap, or let {o} hold the sofa if {s’s} ready to stand.', pic('care/dress-stand', 'A baby standing and holding the edge of a sofa while a parent kneels behind and pulls up {p} pants')),
+      gtk('There goes the sock. Again.', 'Babies learn to take clothes off long before they can put them on.', 'sock'),
+      corner('Then one day, {s} {hold|holds} out {p} arm.', 'You reach for the sleeve, and {s’s} already helping.', 'heart'))
     : v > 1 ? page('dressing',
       hero('Getting dressed', 'Where are you going?', 'Rolling is new, and it’s a lot more fun than getting dressed.', pic('care/dress-roll', 'A baby on {p} tummy on a rug, grinning at a parent holding up a bodysuit')),
       corner('Fine. Everybody on the floor.', 'There’s nowhere to fall while you lay out {p} clothes.', 'mat'),
