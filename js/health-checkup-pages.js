@@ -163,7 +163,7 @@
       card: ['Here’s what can help.', EATS] }
   };
   // 12 months: some reactions come weeks later, so they get their own timeline, in weeks.
-  const later = () => `<div class="hviz hckbars">${[['After MMR', 2, 'Up to 2 weeks'], ['After chickenpox', 4, 'Up to 4 weeks']].map(([t, n, d]) => `<div><p><b>${t}</b><span>${d}</span></p><i>${Array.from({ length: 4 }, (_, k) => `<u class="${k < n ? 'may' : ''}"></u>`).join('')}</i></div>`).join('')}</div>`;
+  const later = () => `<div style="margin-top:12px">${[['After MMR', 2, 'Up to 2 weeks'], ['After chickenpox', 4, 'Up to 4 weeks']].map(([a, n, d]) => `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:15px;color:#3c4540"><b style="color:#191c20">${a}</b><span>${d}</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px">${Array.from({ length: 4 }, (_, k) => `<i style="height:10px;border-radius:4px;background:${k < n ? '#86b598' : '#eceee9'}"></i>`).join('')}</div></div>`).join('')}</div>`;
   const afterShots = age => {
     const u3 = age <= 2, t = u3 ? '100.4°F' : feverTemp(age);
     return page('after',
