@@ -169,7 +169,7 @@
       + corner('Can I give {o} medicine?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'Miserable? Infant Tylenol can help. Call and ask for {p} dose.' : (mo() >= 6 ? 'Infant Tylenol or ibuprofen can help. Call and ask for {p} dose.' : 'Infant Tylenol can help, or ibuprofen from 6 months. Ask for {p} dose.'), 'med', [['Giving {o} medicine', H('medicine')]])
       + (age === 2 ? gtk('A fever still means a call.', 'Friends may say it’s just the shots. At this age, let them check.', 'thermo') : '')
       + (age === 12 ? gtk('Fever or rash, days later?', 'It can take 2 weeks after MMR, or 4 after chickenpox. Both? Call.', 'spots') : '')
-      + calls({ p: age === 12 ? `Right away at ${t} or 2 hours of crying. Also for a fever past a day, or a leg that’s getting worse.` : `Right away at ${t}, 2 hours of crying or vomiting in waves. Also ${u3 ? 'if {p} leg gets worse' : 'for a fever past a day'}.`,
+      + calls({ p: age === 12 ? `Right away at ${t} or 2 hours of crying. Also if a fever lasts a day, or the leg gets worse.` : `Right away at ${t}, 2 hours of crying or vomiting in waves. Also ${u3 ? 'if the leg gets worse' : 'for a fever past a day'}.`,
         now: 'Call 911 for trouble breathing, a swollen face or lips, a seizure, or if {s’s} limp or won’t wake.' }));
   };
 
