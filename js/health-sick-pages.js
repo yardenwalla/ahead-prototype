@@ -172,12 +172,12 @@
   const cold = () => {
     const m = mo(), nurse = milk() === 'nurse' || milk() === 'both';
     return page('cold',
-      hero('Colds and congestion', 'And so it begins.', 'Most babies get 8–10 colds in their first two years. It’s a lot of tissues.', photo('health/runny-nose', 'A parent wiping a grumpy baby’s runny nose', [], '50% 40%'))
-      + sec('Let’s clear that little nose.', 'Do it right before a feed or sleep, up to 3 times a day.', shots([['health/nose-1', 'Saline', '2 drops a side', 'A parent putting a saline drop in a baby’s nose'], ['health/nose-2', 'Suction', 'Squeeze, slide, let go', 'A parent using a nose bulb on the same baby'], nurse ? ['feeding/hold-cradle', 'Feed', 'While it’s clear', 'A baby nursing'] : ['health/nose-3', 'Feed', 'While it’s clear', 'The same baby drinking from a bottle']]))
-      + sec('Now, make it easier on {o}.', '', rows([[nurse ? 'drop' : 'bottle', 'At feeds, let {o} come up for air.', 'It’s hard to drink with a blocked nose. Try smaller feeds, more often.'], ['mist', 'At night, try a cool mist humidifier.', 'Keep it out of {p} reach.'], ['crib', 'Keep {p} bed flat, though.', 'Propping {o} up to sleep isn’t safe.']]))
-      + gtk('Skip the cold medicine.', 'And honey, until age 1. Neither is safe for babies.', 'med')
-      + corner('Give it a week or so.', 'Most colds ease within 7 to 10 days. Yellow or green snot along the way is common.', 'cal')
-      + sec('Noticing something else, too?', '', tap([['thermo', 'A fever', H('sick-fever')], ['dog', 'An odd cough', H('sick-cough')], ['ear', 'Fussy again', H('sick-ear')]]) + link(['Is {s} drinking enough?', H('ph-drink')]))
+      hero('Colds and congestion', 'How can such a tiny nose make so much noise?', 'Even a little congestion can make it harder for {o} to eat and sleep.', photo('health/runny-nose', 'A parent wiping a grumpy baby’s runny nose', [], '50% 40%') + link(['Mostly coughing? Start here', H('sick-cough')]))
+      + sec('Let’s clear that little nose.', 'Only when it gets in the way of a feed or sleep, and up to 3 times a day.', shots([['health/nose-1', 'Saline', '2 drops a side', 'A parent putting a saline drop in a baby’s nose'], ['health/nose-2', 'Suction', 'Squeeze, slide, let go', 'A parent using a nose bulb on the same baby'], nurse ? ['feeding/hold-cradle', 'Feed', 'While it’s clear', 'A baby nursing'] : ['health/nose-3', 'Feed', 'While it’s clear', 'The same baby drinking from a bottle']]))
+      + sec('What about tonight?', '', rows([[nurse ? 'drop' : 'bottle', 'Let {o} come up for air.', 'It’s hard to drink with a blocked nose. Try smaller feeds, more often.'], ['mist', 'Run a cool mist humidifier.', 'It loosens the snot. Keep it out of {p} reach.'], ['crib', 'Keep {p} bed flat.', 'Propping {o} up to sleep isn’t safe.'], ['med', 'Leave the cold medicine at the store.', 'Honey, too, until age 1. Neither is safe for babies.']]))
+      + corner('The snot’s green now. Is that worse?', 'Not by itself. It often turns yellow or green before the cold clears up.', 'sniff')
+      + gtk('Yes, {s’ll} get another one.', 'Most babies get 8–10 colds in two years. They usually ease in 7–10 days.', 'cal')
+      + sec('Noticing something else, too?', '', tap([['thermo', 'A fever', H('sick-fever')], ['ear', 'Tugging {p} ear', H('sick-ear')], [nurse ? 'drop' : 'bottle', 'Not drinking', H('ph-drink')]]))
       + `<section class="card"><h2>${F('Is it still just a stuffy nose?')}</h2><p>${F('Lift {p} shirt and watch. Snuffly is fine. Skin pulling in around {p} ribs isn’t.')}</p>${video('nRV4yLRbVWQ', 'health/watch-breathing', 'What trouble breathing looks like', 'National Heart, Lung, and Blood Institute')}</section>`
       + calls({ p: m < 3 ? 'At the first sign of a cold, since {s’s} under 3 months.' : 'If {s} won’t drink, {p} cough sounds odd, or {s’s} no better after 10 days.', now: 'Go to the ER if skin pulls in around {p} ribs. Call 911 if {s’s} blue or gasping.' }));
   };
@@ -204,11 +204,12 @@
     const m = mo();
     return page('cough',
       hero('Coughs', 'What does it sound like?', 'Most coughs come with a cold and sound wet or dry. These three are different, so always call.', `<div class="hviz">${trio([['dog', 'A bark', 'Like a little seal'], ['whoop', 'A whoop', 'A gasp after a coughing fit'], ['wheeze', 'A wheeze', 'A whistle, breathing out']])}</div>`)
-      + sec('Barking at night?', 'It’s often croup. Hold {o} upright and calm, since crying makes it harder to breathe.', photo('care/night-hold', 'A dad in an armchair at night, holding his baby upright against his chest', [], '50% 40%'))
-      + corner('Try stepping outside.', 'Cool night air can ease it. Bundle {o} up, and stand out there together.', 'moon')
-      + sec('And the other two?', 'Call right away for either one, day or night.', rows([['whoop', 'A whoop', 'It may be whooping cough. Long coughing fits count, too.'], ['wheeze', 'A wheeze', 'It’s often a chest virus, like RSV.']]))
-      + gtk('Ordinary coughs can linger.', 'Often for 2 to 3 weeks. Cough medicine and honey aren’t safe yet.', 'cal')
-      + calls({ p: m < 3 ? 'For any cough, since {s’s} under 3 months.' : 'Right away for a whoop, a wheeze or long coughing fits. The same day for a bark.', now: 'Call 911 if {s’s} struggling to breathe or turning blue. Go to the ER if each breath in sounds harsh.' }));
+      + corner('Even ordinary coughs get worse at night.', 'Lying flat lets snot drip down {p} throat. Clear {p} nose before bed.', 'moon')
+      + sec('But what if it’s a bark?', 'It’s often croup. Hold {o} upright and calm, since crying makes it harder to breathe.', photo('care/night-hold', 'A dad in an armchair at night, holding his baby upright against his chest', [], '50% 40%'))
+      + corner('Try stepping outside.', 'Cool night air can ease it. Bundle {o} up, and head out together.', 'house')
+      + sec('A whoop or a wheeze can’t wait for morning.', 'Call right away for either one, even at night.', rows([['whoop', 'A whoop', 'It may be whooping cough. Long coughing fits count, too.'], ['wheeze', 'A wheeze', 'It’s often a chest virus, like RSV.']]))
+      + gtk('The cold’s gone. The cough isn’t.', 'It can hang on for 2 to 3 weeks. Cough medicine and honey aren’t safe yet.', 'cal')
+      + calls({ p: m < 3 ? 'For any cough, since {s’s} under 3 months.' : 'Right away for a whoop, a wheeze or long coughing fits. The same day for a bark.', now: 'Call 911 if {s’s} blue or struggling to breathe. Go to the ER if each breath in is harsh.' }));
   };
 
   /* ---------- Tummy bugs: how do I keep milk down? → what can I give? → is it bad? → will we all get it? ---------- */
@@ -325,15 +326,17 @@
     + `<section class="card hcalls"><h2>${F('Keep an eye on {o} for a few days.')}</h2><p>${F('Go to the ER for any of these, now or later. Some take a day or two to show.')}</p>${crow('sad', '{S’s} not acting right', '{S} passed out, even for a moment. Or {s’s} very sleepy, won’t feed or can’t be calmed.')}${crow('pupil', 'Something looks wrong', 'Vomiting, a bulging soft spot, uneven pupils, or fluid or blood from {p} nose or ears.')}</section>`);
 
   /* ---------- Giving medicine: is it okay? → how much? → how do I get it in? → it came back out ---------- */
+  // The two lines on a label that matter. Amounts are left out on purpose: the dose comes from {p} doctor.
+  const medLabel = () => `<div class="hviz"><svg viewBox="0 0 302 150" role="img" aria-label="A medicine label. The active ingredient, acetaminophen, tells you what is in it. The strength, in milligrams per milliliter, tells you how strong it is." font-family="Figtree,sans-serif" style="display:block;width:100%!important;height:auto!important;max-width:none!important"><rect x="6" y="6" width="290" height="138" rx="14" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M6 20a14 14 0 0 1 14-14h262a14 14 0 0 1 14 14v22H6Z" fill="#e3f0e6"/><text x="22" y="31" font-size="16" font-weight="750" fill="${INK}">Infants’ pain and fever</text><g font-size="16" font-weight="700" fill="#191c20"><text x="22" y="70">Acetaminophen</text><text x="22" y="120">mg per mL</text></g><path d="M22 92h258" stroke="#e1e8e2" stroke-width="1.6"/><g stroke="${INK}" stroke-width="2"><path d="M146 65h26M110 115h62"/></g><g fill="${INK}"><circle cx="146" cy="65" r="4"/><circle cx="110" cy="115" r="4"/></g><g font-size="14" font-weight="700" fill="${INK}"><text x="180" y="70">What’s in it</text><text x="180" y="120">How strong it is</text></g></svg></div>`;
   const medicine = () => {
     const m = mo();
     return page('medicine',
-      heroArt('Giving medicine', m < 3 ? 'Ask before you give any.' : m < 6 ? 'Just Tylenol for now.' : '{S} {have|has} two options now.', m < 3 ? 'Under 3 months, that goes for Tylenol, too. It can hide a fever.' : m < 6 ? 'Ibuprofen isn’t safe until 6 months.' : 'Infant Tylenol or ibuprofen can help. Vomiting? Ask first.', 'med')
-      + sec('Get that little dose right.', 'It goes by weight, so it changes as {s} {grow|grows}.', shots([['health/calling', 'Ask', 'How much, how often', 'A dad on the phone, holding his baby', '50% 20%'], ['health/med-measure', 'Measure', 'With the syringe', 'A parent filling an oral syringe'], ['health/med-log', 'Write it down', 'Time and dose', 'A parent writing in a notebook']]))
+      heroArt('Giving medicine', m < 3 ? 'Ask before you give any.' : m < 6 ? 'Just Tylenol for now.' : '{S} {have|has} two options now.', m < 3 ? 'Under 3 months, that includes Tylenol. It can hide a fever.' : m < 6 ? 'Ibuprofen isn’t safe until 6 months.' : 'Infant Tylenol or ibuprofen can help. Vomiting? Ask first.', 'med')
+      + sec('Same medicine, different name.', m < 6 ? 'Tylenol is acetaminophen. Check the label, so {s} never {get|gets} it twice.' : 'Acetaminophen is just Tylenol, so never give both. Ibuprofen comes in two strengths.', medLabel())
+      + sec('Get that little dose right.', 'It goes by weight, so it changes as {s} {grow|grows}. Ask for it in mL, like on the syringe.', shots([['health/calling', 'Ask', 'How much, how often', 'A dad on the phone, holding his baby', '50% 20%'], ['health/med-measure', 'Measure', 'Right to the line', 'A parent filling an oral syringe']]))
       + sec('Tiny dose, big wriggles.', 'Aim inside {p} cheek, so {s} {do|does}n’t choke. Spat some out? Ask before giving more.', photo('health/medicine-cheek', 'A mom giving her baby medicine with an oral syringe', [['Small squirts', 40, 55, 'l'], ['Semi-upright', 62, 74, 'r']], '50% 40%'))
-      + (m < 3 ? '' : gtk('Still warm an hour later? That’s okay.', 'It’s there for comfort, not to get {o} back to 98.6°F. If {s’s} drinking and playing, it’s working.', 'thermo'))
-      + (m < 6 ? corner('Tylenol is acetaminophen.', 'Store brands use the long name, so never give one along with Tylenol.', 'med')
-        : sec('Two easy mix-ups.', 'So read the bottle every time.', qa([['med', 'Tylenol is acetaminophen.', 'Store brands use the long name, so never give one along with Tylenol.'], ['eye', 'Ibuprofen comes in different strengths.', 'The same amount from a children’s bottle isn’t the same dose.']])))
+      + media('Write it down every time.', 'health/med-log', 'A parent writing in a notebook', '“Did you give {o} any?”', 'The time and dose save you from guessing at 3 am.')
+      + (m < 3 ? '' : gtk('Still warm an hour later? That’s okay.', 'It’s there for comfort. If {s’s} drinking and playing, it’s working.', 'thermo'))
       + sec('Leave these ones on the shelf.', 'They aren’t safe for {o}, even in small amounts.', `<div class="hx">${['Cough and cold medicine', 'Aspirin', 'Adult medicine'].map(t => `<span>${F(t)}</span>`).join('')}</div>`)
       + calls({ h: 'Too much, or the wrong one?', p: 'Call Poison Help, even if {s} {seem|seems} fine. It’s free, day or night.', links: [['Call 1-800-222-1222', 'tel:18002221222']], now: 'Call 911 for trouble breathing, a swollen face, or if {s} won’t wake.' }));
   };
