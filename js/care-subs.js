@@ -262,7 +262,7 @@
       gtk('There goes the sock. Again.', 'Taking clothes off is a skill, too. It just happens to come first.', 'sock'),
       corner('Then one day, {s’ll} help.', 'You’ll hold out a sleeve, and {s’ll} put {p} arm right through it.', 'heart'))
     : v > 1 ? page('dressing',
-      hero('Getting dressed', 'Where are you going?', 'Rolling is new, and it’s a lot more fun than getting dressed.', pic('care/dress-roll', 'A baby on {p} tummy on a rug, grinning at a parent holding up a bodysuit')),
+      hero('Getting dressed', 'Where are you going?', 'Rolling is a lot more fun than getting dressed.', pic('care/dress-roll', 'A baby on {p} tummy on a rug, grinning at a parent holding up a bodysuit')),
       corner('Fine. Everybody on the floor.', 'There’s nowhere to fall while you lay out {p} clothes.', 'mat'),
       sec('Start with the bodysuit.', 'Sit {o} in your lap, facing away. It’s harder to roll from there, and you’ve got both hands.', pic('care/dress-lap', 'A baby sitting in a parent’s lap, facing away, with one hand coming out of a bodysuit sleeve')),
       sec('Then let {o} roll.', 'Pants are easier. Each time {s} {turn|turns}, you get a new side to work on.', shots([['care/dress-pants', 'On {p} back', 'Slide the pants on.', 'A parent pulling pants up a baby’s raised legs'], ['care/dress-side', 'On {p} tummy', 'Pull up the back.', 'A parent pulling up the back of a baby’s pants while {s} {reach|reaches} for a toy']])),
