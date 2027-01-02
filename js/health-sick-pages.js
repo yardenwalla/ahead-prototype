@@ -312,7 +312,7 @@
     return page('kit',
       heroArt('Sick day kit', 'Your 2 am self will thank you.', 'Fevers love the middle of the night. Keep it all in one spot.', 'moon')
       + sec('So, what goes in it?', 'You only need a few things.', photo('health/kit', 'A basket with a thermometer, saline drops, a nose bulb and a medicine syringe', []) + rows([['thermo', 'A thermometer', 'Forehead or regular digital.'], ['drop', 'Saline and a bulb', 'To clear a stuffy nose.'], ['med', 'A syringe', 'To measure medicine, never a spoon.']]))
-      + corner('Should I buy medicine now?', m < 3 ? 'Ask first. Under 3 months, any medicine needs {p} pediatrician’s okay.' : m < 6 ? 'Infant Tylenol is handy. Ask for {p} dose at the next checkup.' : 'Infant Tylenol or ibuprofen is handy. Ask for {p} dose at a checkup.', 'med', [['Giving {o} medicine', H('medicine')]])
+      + corner('Should I buy medicine now?', m < 3 ? 'Ask first. Under 3 months, {p} pediatrician has to okay it.' : m < 6 ? 'Infant Tylenol is handy. Ask for {p} dose at the next checkup.' : 'Infant Tylenol or ibuprofen is handy. Ask for {p} dose at a checkup.', 'med', [['Giving {o} medicine', H('medicine')]])
       + sec('Now toss in a pen and paper.', 'Whoever gets up next will be half asleep, too. A note catches them up.', shiftNote(m))
       + sec('Save these in your phone.', 'Look them up now, while nobody’s crying.', trio([['phone', 'Pediatrician', 'And after hours'], ['house', 'Children’s ER', 'The closest one'], ['heart', 'Poison Help', '24 hours a day']]), [['Poison Help: 1-800-222-1222', 'tel:18002221222']])
       + gtk('A quick check twice a year.', 'Check the dates on everything. If you have medicine, ask for {p} new dose.', 'cal'));
