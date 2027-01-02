@@ -86,3 +86,53 @@ html body #main nav.tabs:not(.is-scroll):has(>:nth-child(2):last-child){justify-
 #main .oax .gt-vis>.pair figure{background:transparent}
 #main .oax .gt-vis>p:not(.lead){margin:10px 2px 0}
 #main .oax .gt-calls>div:last-child{background:#fdecea}#main .oax .gt-calls>div:last-child b{color:#b3261e}
+
+/* Beach day (Dec 31) */
+#main .oax .bday{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:4px;margin-top:14px}
+#main .oax .bday i{display:block;height:14px;background:#f6e3d8;margin-bottom:8px}
+#main .oax .bday>div:first-child i{border-radius:8px 0 0 8px}#main .oax .bday>div:last-child i{border-radius:0 8px 8px 0}
+#main .oax .bday .hot i{background:#e59a6f}
+#main .oax .bday b{display:block;font:700 15px/1.25 Figtree,sans-serif;color:#191c20}
+#main .oax .bday small{display:block;font-size:14px;line-height:1.35;color:#5d6660}
+#main .oax .bday .hot{text-align:center}#main .oax .bday>div:last-child{text-align:right}
+#main .oax .bsheet>img{width:88px;height:112px;object-fit:cover;border-radius:14px;flex:none}
+#main .ogt-p3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#main .ogt-p3 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+#main .ogt-p3 b{display:block;text-align:center;margin-top:8px;font-size:15px;line-height:1.3}
+#main .ogt-p3.two{grid-template-columns:1fr 1fr;gap:10px}
+#main .ogt-p3.two img{aspect-ratio:5/4}
+#main .ogt-p3.two b,#main .ogt-p3.two small{text-align:left;display:block}
+#main .ogt-p3.two b{font-size:16px}
+#main .ogt-p3.two small{font-size:14px;line-height:1.35;color:#5f5a57;margin-top:1px}
+#main .oax .next + .explore{padding-top:18px}
+#main .oax .bsheet2{display:block}#main .oax .bsheet2 .photo{margin-top:12px}
+#main .oax h1.ap-h,#main .oax .hero.artopen h1.ap-h{max-width:none!important;width:238px;padding-right:0!important;margin-right:-40px!important;position:relative;z-index:1}
+/* Jan 1: teaching visuals for the remaining Outings pages */
+#main .ogt-p3.cap small{display:block;text-align:center;font-size:14px;line-height:1.3;color:#5f5a57;margin-top:2px}
+#main .oax .gps{background:#fffaf6;border-radius:14px;padding:14px;margin-top:12px}
+#main .oax .gps>div{display:grid;grid-template-columns:74px 1fr 62px;align-items:center;gap:8px;margin-bottom:12px}
+#main .oax .gps b{font:750 15px/1.2 Figtree,sans-serif}#main .oax .gps em{font:650 14px Figtree,sans-serif;font-style:normal;color:#8a4a2c;text-align:right}
+#main .oax .gps span{display:flex;gap:2px;height:16px}#main .oax .gps i{background:#c98e70;border-radius:5px;display:block}#main .oax .gps i.s{background:#c9d0ea}#main .oax .gps i.x{background:none}
+#main .oax .gps small{display:block;font-size:14px;color:#5f5a57}#main .oax .gps u{display:inline-block;width:11px;height:11px;border-radius:3px;background:#c98e70;margin-right:5px}#main .oax .gps u.s{background:#c9d0ea;margin-left:12px}
+#main .oax .lanes{background:#fffaf6;border-radius:14px;padding:14px;margin-top:12px}
+#main .oax .lanes>div{display:grid;grid-template-columns:84px 1fr;align-items:center;height:34px}#main .oax .lanes b{font:750 15px/1.2 Figtree,sans-serif}
+#main .oax .lanes span{position:relative;height:4px;border-radius:2px;background:#f3ded2}#main .oax .lanes i{position:absolute;top:-9px;width:22px;height:22px;border-radius:50%;background:#c98e70;margin-left:-11px}#main .oax .lanes i.y{background:#aab4dd}
+#main .oax .lanes p{display:flex;justify-content:space-between;margin:2px 0 0 84px!important}#main .oax .lanes em{font:600 14px Figtree,sans-serif;font-style:normal;color:#5f5a57}
+#main .oax .sip{margin-top:14px}#main .oax .sip span{display:flex;height:18px;gap:3px}#main .oax .sip i.a{flex:1;background:#fde3d3;border-radius:9px 3px 3px 9px}#main .oax .sip i.b{flex:2;background:#e0895f;border-radius:3px 9px 9px 3px}
+#main .oax .sip p{display:grid;grid-template-columns:1fr 1fr 1fr;margin:8px 0 0!important}#main .oax .sip em{font:750 16px/1.25 Figtree,sans-serif;font-style:normal}#main .oax .sip em:nth-child(2){margin-left:0}#main .oax .sip em:last-child{text-align:right}#main .oax .sip small{display:block;font:400 14px/1.3 Figtree,sans-serif;color:#5f5a57}
+#main .oax .seats{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;margin-top:12px}
+#main .oax .seats .wing{background:#fffaf6;border:2px solid #f0d9cb;border-radius:46px 46px 12px 12px;padding:26px 9px 14px}
+#main .oax .seats p{display:flex;gap:3px;justify-content:center;margin:0 0 7px!important}#main .oax .seats p u{width:12px}#main .oax .seats p i{width:13px;height:19px;border-radius:4px 4px 3px 3px;background:#f0e4db}
+#main .oax .seats i.a{background:#c98e70!important}#main .oax .seats i.c{background:#aab4dd!important}#main .oax .seats i.b{background:#e8b04f!important}
+#main .oax .seats dl{margin:0}#main .oax .seats dl div{display:flex;gap:10px;align-items:flex-start;margin:0 0 11px}#main .oax .seats dl i{width:14px;height:20px;border-radius:4px;flex:none;margin-top:2px}#main .oax .seats dl b{display:block;font:750 16px/1.25 Figtree,sans-serif}#main .oax .seats dl small{font-size:14px;color:#5f5a57}
+#main .oax .ears{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#main .oax .ears>div{background:#fef2ea;border-radius:14px;padding:12px;text-align:center}#main .oax .ears svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto 6px}#main .oax .ears.clk svg{max-width:84px}#main .oax .ears b{display:block;font:750 16px/1.25 Figtree,sans-serif}#main .oax .ears small{font-size:14px;color:#5f5a57}
+#main .oax .dayb{margin-top:14px}#main .oax .dayb span{display:flex;gap:3px;height:18px}#main .oax .dayb i{border-radius:5px;flex:1;background:#c9d0ea}#main .oax .dayb i.h{background:#e0895f}#main .oax .dayb i:first-child{border-radius:9px 5px 5px 9px}#main .oax .dayb i:last-child{border-radius:5px 9px 9px 5px}
+#main .oax .dayb p{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;margin:8px 0 0!important}#main .oax .dayb em{font:750 16px/1.25 Figtree,sans-serif;font-style:normal}#main .oax .dayb small{display:block;font:400 14px/1.3 Figtree,sans-serif;color:#5f5a57}
+#main .oax .layers{background:#fffaf6;border-radius:14px;padding:14px;margin-top:14px}#main .oax .layers>div+div{margin-top:12px}#main .oax .layers b{display:block;font:750 15px/1.2 Figtree,sans-serif;margin-bottom:6px}#main .oax .layers span{display:flex;gap:6px}#main .oax .layers i{font:650 14px/1 Figtree,sans-serif;font-style:normal;background:#f6ebe4;color:#6b4431;border-radius:9px;padding:10px 11px}#main .oax .layers i.x{background:#c9d0ea;color:#363f6b}
+#main .oax .both{margin:12px 0 0!important;font:750 16px/1.3 Figtree,sans-serif!important;color:#191c20!important}#main .oax .both+.ogt-p3{margin-top:8px}
+/* Jan 1 (Yarden): help cards calmer. White card, normal heading, one small red icon and label so it's still easy to find. */
+#main .oax .card.act{background:#fff;border:0}
+#main .oax .card.act h2{color:#191c20}
+#main .oax .card.act .eyebrow{color:#a8503f}
+#main .oax .card.act .spot{background:#fdeceb}
+#main .oax .card.act .spot svg{stroke:#a8503f}#main .oax .card.act .spot svg [stroke="#8a4a2c"]{stroke:#a8503f}#main .oax .card.act .spot svg [fill]:not([fill="none"]){fill:#fff}
