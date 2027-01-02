@@ -38,7 +38,7 @@
 #main .oax .xrow{padding:10px 0}
 #main .oax .xrow svg{width:40px;height:40px;padding:5px;border-radius:50%;background:#fde3d3;box-sizing:border-box}
 #main .oax .cnote{align-items:center;gap:12px}
-#main .oax .cnote svg{width:40px;height:40px;padding:5px;border-radius:50%;background:#f3eadf;box-sizing:border-box}
+#main .oax .cnote svg{width:40px;height:40px;padding:5px;border-radius:50%;background:#fbebdf;box-sizing:border-box}
 
 /* 7. The example update looks like a real update from a caregiver */
 #main .oax .update{background:#fff;border:1px solid #f6d9c6;box-shadow:0 6px 16px #5a2a0c12}
