@@ -76,9 +76,9 @@
     hero('{P} first blood tests', 'One tiny poke, a few drops.', 'It’s usually a quick finger prick, right on your lap. Bring a snack for after.', photo('health/finger-prick', 'A baby on her dad’s lap looks at her finger while a nurse holds her hand', [], '50% 30%'))
     + sec('They’re checking for two things.', 'Neither one is easy to spot at home.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Low iron</b><small>${F('{P} brain needs iron.')}</small></div><div><span class="qicon c1">${A.paint}</span><b>Lead</b><small>${F('Even a little can affect learning.')}</small></div></div>`)
     + sec('Will {s} need the lead test?', 'Some states test every baby. If yours doesn’t, mention any of these.', trio([['paint', 'Old paint', 'Homes before 1978'], ['tap', 'Old pipes', 'Lead in the water'], ['soil', 'Bare soil', 'By a busy road']]))
-    + corner('A high lead result isn’t final.', 'They’ll check again with a blood draw. Lead on {p} skin can throw off a finger prick.', 'phone')
+    + corner('A high lead result isn’t final.', 'A blood draw will check again. Lead on {p} skin can fool a finger prick.', 'phone')
     + media('And if {p} iron is low?', 'feeding/ing-beans', 'A bowl of beans', '{S} may need iron drops.', 'Food helps, too. Try meat, mashed beans and iron-fortified cereal.', [['Foods with plenty of iron', "openPage('chg:Feeding:mock:z_iron')"]])
-    + foot('Ask when you’ll hear, good news or not.'));
+    + corner('Before you go, ask when you’ll hear.', 'Try “Will you call even if it’s all fine?” Then silence won’t worry you.', 'chat'));
 
   /* ---------- Vaccines: how many pokes? → what's each one for? → why again / why now? → what about winter? → how do I help? ---------- */
   // What each one is for: the illness first, because that's the why. The vaccine's name sits under it, to match the office's sheet.
@@ -118,9 +118,9 @@
     if (age === 12) return page('vaccines',
       hero(e, 'Three new ones this time.', 'Plus two boosters. Some offices save a few for 15 months.', photo('health/shot-hug', 'A one-year-old hugging her mom on her lap while a nurse smiles beside them', [], '50% 35%'))
       + sec('Meet the three new ones.', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]))
-      + corner('Why wait until now?', '{S} got some antibodies before birth, and they can block these vaccines. By now, they’ve faded.', 'clock')
+      + corner('Why wait until now?', 'Antibodies from before birth can block these. By now, most are gone.', 'clock')
       + sec('The boosters finish the job.', 'They help {p} protection last.', `<div class="hck2"><div><span class="qicon c0">${A.head}</span><b>Hib</b><small>One kind of meningitis</small></div><div><span class="qicon c2">${A.ear}</span><b>Pneumococcal</b><small>Pneumonia and ear infections</small></div></div>`)
-      + gtk('A rash can show up late.', 'It can take 2 weeks after MMR, or 4 after chickenpox. Rash and fever together? Call.', 'spots', [['After {p} shots: when to call', D(12, 'after')]])
+      + sec('What could show up later?', 'A rash or fever can take weeks to appear. Both together? Call.', later(), [['After {p} shots: when to call', D(12, 'after')]])
       + sec('Flu season has its own shots.', 'Ask which ones {s} {need|needs} this year.', names([['snow', 'Flu'], ['virus', 'COVID']]))
       + foot(sure));
     const what = [['What each one is for', D(2, 'vaccines')]];
@@ -139,8 +139,8 @@
       + foot(sure));
     return page('vaccines',
       heroArt(e, 'Six vaccines, fewer pokes.', 'It’s often 2 to 4 shots, plus some drops by mouth.', 'syringe')
+      + corner('Isn’t that a lot at once?', 'It’s well studied and safe. Waiting leaves {o} unprotected for longer.', 'heart')
       + sec('Here’s what they help prevent.', 'Had hepatitis B at 1 month? {S} can skip that one today.', list(2))
-      + corner('Isn’t that a lot at once?', 'It’s been carefully studied, and {p} body can handle it. Waiting leaves {o} unprotected for longer.', 'heart')
       + gtk('Skip Tylenol before shots.', 'It might weaken the vaccines a little. Afterward, ask before you give any.', 'med')
       + sec('Hold {o} close for the shots.', comfort(age), held(), [['What tonight may be like', D(2, 'after')]])
       + winter(age)
