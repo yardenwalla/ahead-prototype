@@ -149,3 +149,15 @@
 /* Photo swatches: diapers and stumps (Dec 29) */
 #main .ckcol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin:0 0 6px}
 #main .ckcol{gap:12px 10px}#main .ckcol .ckcap{margin:0!important}
+
+/* Jan 1: the crib switch, and bath night beside any other night */
+#main .ckcribs b{display:block;font-size:15px;line-height:1.25;color:#191c20}
+#main .ckcribs small{display:block;font-size:14px;line-height:1.3;color:#5a6462;margin-top:2px}
+#main .ckcribs{display:grid;gap:16px;margin-top:14px}
+#main .ckcribs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:8px}
+#main .cknights{display:grid;gap:14px;margin-top:14px}
+#main .cknights p{font-size:14px!important;font-weight:700;color:#191c20!important;margin:0 0 6px!important}
+#main .cknights ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+#main .cknights li .hic{margin:0 auto 4px;background:#eef3f3}
+#main .cknights li.on .hic{background:#fdeee6}
+#main .cknights li b{font-size:14px;font-weight:650;color:#191c20}
