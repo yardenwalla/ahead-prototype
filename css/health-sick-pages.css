@@ -246,3 +246,5 @@
 #main .hcshots img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:8px}
 #main .hcshots.n2 img{aspect-ratio:5/4}
 #main .hcshots strong{font-size:15px;font-weight:700;color:#191c20}
+#main .card.hcnotes{padding-top:6px!important;padding-bottom:6px!important}
+#main .hcnotes .rows{margin:0!important}
