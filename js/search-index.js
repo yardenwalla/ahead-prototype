@@ -1059,7 +1059,7 @@ window.SEARCH_DEEP = [["topic:Development","Development & play","Your first litt
 ["chg:Out and about:d:poolbag","Outings and travel","A bag for wet things","Any plastic bag works",8191,0],
 ["chg:Out and about:d:ofeed","Outings and travel","What do you wear?","",8191,0],
 ["chg:Out and about:d:ofeed","Outings and travel","Where would you feel comfortable?","",8191,0],
-["chg:Out and about:d:ofeed","Outings and travel","{S’s} more interested in the café than {p} milk.","",8184,0],
+["chg:Out and about:d:ofeed","Outings and travel","More interested in the café than {p} milk?","",8184,0],
 ["chg:Out and about:d:ofeed","Outings and travel","What if someone looks?","",8191,0],
 ["chg:Out and about:d:ofeed","Outings and travel","Not {p} usual time?","",7,0],
 ["chg:Out and about:d:ofeed","Outings and travel","One feed out. You’ve done it.","",8191,0],
