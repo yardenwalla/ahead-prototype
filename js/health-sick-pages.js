@@ -209,7 +209,7 @@
       + sec('A whoop or a wheeze can’t wait.', 'Call right away for either one, even at night.', rows([['whoop', 'A whoop', 'It may be whooping cough. Young babies may not whoop at all.'], ['wheeze', 'A wheeze', 'It’s often a chest virus, like RSV.']]), [['Hear a whoop (Merck Manual)', "window.open('https://www.merckmanuals.com/home/multimedia/audio/whooping_cough_classic_whoop','_blank','noopener')"]])
       + corner('Why is it worse at night?', 'Lying down lets mucus trickle into {p} throat, so {s} {cough|coughs} more.', 'crib')
       + gtk('The cold’s gone. The cough isn’t.', 'It can last 2 to 3 weeks. Skip cough medicine, and honey till {s’s} 1.', 'cal')
-      + calls({ p: m < 3 ? 'For any cough, since {s’s} under 3 months. Right away if {p} breathing pauses, too.' : 'Right away for a whoop, a wheeze, long fits or pauses in breathing. Same day for a bark.', now: 'Call 911 if {s’s} blue, struggling or not breathing. Go to the ER if breaths in sound harsh.' }));
+      + calls({ p: m < 3 ? 'For any cough, since {s’s} under 3 months. Right away if {p} breathing pauses, too.' : 'Right away for a whoop, a wheeze, long fits or pauses in breathing. Same day for a bark.', now: 'Call 911 if {s’s} blue, struggling or not breathing. Go to the ER if breaths in are harsh.' }));
   };
 
   /* ---------- Tummy bugs: how do I keep milk down? → what can I give? → is it bad? → will we all get it? ---------- */
