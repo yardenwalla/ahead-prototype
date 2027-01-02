@@ -76,9 +76,9 @@
     hero('{P} first blood tests', 'One tiny poke, a few drops.', 'It’s usually a quick finger prick, right on your lap. Bring a snack for after.', photo('health/finger-prick', 'A baby on her dad’s lap looks at her finger while a nurse holds her hand', [], '50% 30%'))
     + sec('They’re checking for two things.', 'Neither one is easy to spot at home.', `<div class="hck2"><div><span class="qicon c0">${A.drop}</span><b>Low iron</b><small>${F('{P} brain needs iron.')}</small></div><div><span class="qicon c1">${A.paint}</span><b>Lead</b><small>${F('Even a little can affect learning.')}</small></div></div>`)
     + sec('Will {s} need the lead test?', 'Some states test every baby. If yours doesn’t, mention any of these.', trio([['paint', 'Old paint', 'Homes before 1978'], ['tap', 'Old pipes', 'Lead in the water'], ['soil', 'Bare soil', 'By a busy road']]))
-    + corner('A high lead result isn’t final.', 'They’ll check again with a blood draw. Lead on {p} skin can throw off a finger prick.', 'phone')
+    + corner('A high lead result isn’t final.', 'A blood draw will check again. Lead on {p} skin can fool a finger prick.', 'phone')
     + media('And if {p} iron is low?', 'feeding/ing-beans', 'A bowl of beans', '{S} may need iron drops.', 'Food helps, too. Try meat, mashed beans and iron-fortified cereal.', [['Foods with plenty of iron', "openPage('chg:Feeding:mock:z_iron')"]])
-    + foot('Ask when you’ll hear, good news or not.'));
+    + corner('Before you go, ask when you’ll hear.', 'Try “Will you call even if it’s all fine?” Then silence won’t worry you.', 'chat'));
 
   /* ---------- Vaccines: how many pokes? → what's each one for? → why again / why now? → what about winter? → how do I help? ---------- */
   // What each one is for: the illness first, because that's the why. The vaccine's name sits under it, to match the office's sheet.
@@ -118,9 +118,9 @@
     if (age === 12) return page('vaccines',
       hero(e, 'Three new ones this time.', 'Plus two boosters. Some offices save a few for 15 months.', photo('health/shot-hug', 'A one-year-old hugging her mom on her lap while a nurse smiles beside them', [], '50% 35%'))
       + sec('Meet the three new ones.', '{S’ll} need a second dose of each later on.', trio([['spots', 'MMR', 'Measles, mumps, rubella'], ['face2', 'Chickenpox', 'And its itchy spots'], ['drop', 'Hepatitis A', 'A liver infection']]))
-      + corner('Why wait until now?', '{S} got some antibodies before birth, and they can block these vaccines. By now, they’ve faded.', 'clock')
+      + corner('Why wait until now?', 'Antibodies from before birth can block these. By now, most are gone.', 'clock')
       + sec('The boosters finish the job.', 'They help {p} protection last.', `<div class="hck2"><div><span class="qicon c0">${A.head}</span><b>Hib</b><small>One kind of meningitis</small></div><div><span class="qicon c2">${A.ear}</span><b>Pneumococcal</b><small>Pneumonia and ear infections</small></div></div>`)
-      + gtk('A rash can show up late.', 'It can take 2 weeks after MMR, or 4 after chickenpox. Rash and fever together? Call.', 'spots', [['After {p} shots: when to call', D(12, 'after')]])
+      + sec('What could show up later?', 'A rash or fever can take weeks to appear. Both together? Call.', later(), [['After {p} shots: when to call', D(12, 'after')]])
       + sec('Flu season has its own shots.', 'Ask which ones {s} {need|needs} this year.', names([['snow', 'Flu'], ['virus', 'COVID']]))
       + foot(sure));
     const what = [['What each one is for', D(2, 'vaccines')]];
@@ -139,8 +139,8 @@
       + foot(sure));
     return page('vaccines',
       heroArt(e, 'Six vaccines, fewer pokes.', 'It’s often 2 to 4 shots, plus some drops by mouth.', 'syringe')
+      + corner('Isn’t that a lot at once?', 'It’s well studied and safe. Waiting leaves {o} unprotected for longer.', 'heart')
       + sec('Here’s what they help prevent.', 'Had hepatitis B at 1 month? {S} can skip that one today.', list(2))
-      + corner('Isn’t that a lot at once?', 'It’s been carefully studied, and {p} body can handle it. Waiting leaves {o} unprotected for longer.', 'heart')
       + gtk('Skip Tylenol before shots.', 'It might weaken the vaccines a little. Afterward, ask before you give any.', 'med')
       + sec('Hold {o} close for the shots.', comfort(age), held(), [['What tonight may be like', D(2, 'after')]])
       + winter(age)
@@ -150,15 +150,31 @@
   /* ---------- After her shots: is this normal? → how long will it last? → what helps? → can I give her something? → when do I call? ---------- */
   const bars = u3 => { const l = [['Sleepy or fussy', 2, '1–2 days'], !u3 && ['A mild fever', 1, 'About a day'], ['A sore, red leg', 7, '3–7 days']].filter(Boolean);
     return `<div class="hviz hckbars">${l.map(([t, n, d]) => `<div><p><b>${t}</b><span>${d}</span></p><i>${Array.from({ length: 7 }, (_, k) => `<u class="${k < n ? k < (n === 7 ? 3 : 1) ? 'on' : 'may' : ''}"></u>`).join('')}</i></div>`).join('')}</div>`; };
+  // Each age gets its own afternoon (Jan 1); the how-long bars, what helps, medicine and call lines are unchanged.
+  const AFTER = {
+    2: { top: ['Extra snuggles tonight.', '{P} body is learning to fight something new. That’s tiring work.'], img: 'health/after-shots', alt: 'A sleepy baby resting on a parent’s chest, with a small bandage on one thigh',
+      text: ['What if {s} barely {finish|finishes} a feed?', '{S} may have less of an appetite today. Try smaller feeds more often.'], card: ['Here’s what can help.', ''] },
+    4: { top: ['You might want to keep today quiet.', '{S} may be sleepier or fussier than usual. A mild fever is common, too.'], img: 'health/after-4', alt: 'A dad in an armchair holding a sleepy baby on his chest, his coffee just out of reach',
+      first: ['Did that diaper change hurt?', '{P} thigh may be sore from {p} shots, so lifting {p} legs can hurt.', 'diaper'], card: ['Here’s what can help.', '{S} may drink a little less today, so offer milk more often.'] },
+    6: { top: ['Fine in the car. Fussy by dinner?', 'It can take a few hours for soreness or a mild fever to show up.'], img: 'health/after-6', alt: 'A mom swaying with a tired baby whose cheek rests on her shoulder, a high chair empty behind them',
+      text: ['Solids can wait until tomorrow.', 'If {s’s} already started solids, don’t worry about skipping a meal. Keep offering milk.'], card: ['Here’s what can help.', ''] },
+    12: { top: ['{S} may want to be held tonight.', 'Shots can leave {o} sore, sleepy and a little clingier than usual.'], img: 'health/after-12', alt: 'A dad reading to a one-year-old on his lap, with a small bandage on one thigh',
+      card: ['Yes, that same book again.', 'Tonight might call for an extra story and a little longer in your arms.'] }
+  };
+  // 12 months: some reactions come weeks later, so they get their own timeline, in weeks.
+  // When a reaction may START, in words (Jan 1): bars read as how long it lasts. Seattle Children's: MMR 6 to 12 days; chickenpox rash 5 to 26 days, fever 14 to 28.
+  const later = () => rows([['spots', 'After MMR', 'A fever or rash may start 6 to 12 days later.'], ['face2', 'After chickenpox', 'A fever or rash may start up to 4 weeks later.']]);
   const afterShots = age => {
     const u3 = age <= 2, t = u3 ? '100.4°F' : feverTemp(age);
     return page('after',
-      hero('After {p} shots', age === 12 ? '{S’ll} want to be held tonight.' : u3 ? 'Extra snuggles tonight.' : 'Here comes the sleepy day.', age === 12 ? 'Shots can leave {o} sore, sleepy and a little clingy. That’s normal.' : u3 ? '{P} body is learning to fight something new. That’s tiring work.' : 'Just like last time, {p} body is busy. A mild fever is common, too.', (age === 12 ? photo('health/after-12', 'A dad reading to a one-year-old on his lap, with a small bandage on one thigh', [], '50% 35%') : photo('health/after-shots', 'A sleepy baby resting on a parent’s chest, with a small bandage on one thigh', [], '50% 35%')) + bars(u3))
-      + sec('You’re the best medicine.', '{S} may eat a bit less for a day. That’s okay.', trio([['cloth', 'Cool cloth', 'On the sore spot'], ['arms', 'Extra cuddles', age === 12 ? 'With a good book' : 'Skin to skin'], age === 12 ? ['bottle', 'Sips and snacks', 'Whatever {s} {want|wants}'] : [nurse() ? 'drop' : 'bottle', 'More milk', 'Little and often']]))
-      + corner('Can I give {o} medicine?', u3 ? 'Not without asking. Medicine could hide a fever.' : age < 6 ? 'If {s’s} miserable, infant Tylenol can help. Call and ask for {p} dose.' : (mo() >= 6 ? 'If {s’s} miserable, infant Tylenol or ibuprofen can help. Call and ask for {p} dose.' : 'If {s’s} miserable, infant Tylenol can help. So can ibuprofen, but only once {s’s} 6 months old. Call and ask for {p} dose.'), 'med', [['Giving {o} medicine', H('medicine')]])
-      + (age === 2 ? gtk('Friends may say a fever’s normal now.', 'It can be. But at this age, call anyway, so they can make sure it’s only the shots.', 'thermo') : '')
-      + (age === 12 ? gtk('A fever or rash can show up days later.', 'It can take 2 weeks after MMR, or 4 after chickenpox. Rash and fever together? Call.', 'spots') : '')
-      + calls({ p: `Right away for a ${t} fever${age <= 6 ? ', 2 hours of nonstop crying, or crying and vomiting in waves' : ' or 2 hours of nonstop crying'}. Also for ${u3 ? '' : 'a fever past a day, or '}a sore spot still getting worse after 3 days.`,
+      hero('After {p} shots', ...AFTER[age].top, photo(AFTER[age].img, AFTER[age].alt, [], AFTER[age].pos || '50% 35%') + bars(u3))
+      + (AFTER[age].text ? sec(...AFTER[age].text) : '')
+      + (AFTER[age].first ? corner(...AFTER[age].first) : '')
+      + sec(...AFTER[age].card, trio([['cloth', 'Cool cloth', 'On the sore spot'], ['arms', 'Extra cuddles', age === 12 ? 'Let {o} pick the book' : 'Skin to skin'], age === 12 ? ['bottle', 'Sips and snacks', 'A little at a time'] : [nurse() ? 'drop' : 'bottle', 'More milk', 'Little and often']]))
+      + corner('Can I give {o} medicine?', u3 ? 'Ask {p} pediatrician first. Medicine could hide a fever.' : age < 6 ? 'If {s’s} miserable, infant Tylenol can help. Call and ask for {p} dose.' : (mo() >= 6 ? 'Infant Tylenol or ibuprofen can help. Call and ask for {p} dose.' : 'Infant Tylenol can help, or ibuprofen from 6 months. Ask for {p} dose.'), 'med', [['Giving {o} medicine', H('medicine')]])
+      + (age === 2 ? gtk('What if {s} {feel|feels} warm?', 'At this age, 100.4°F or higher means calling right away, even after shots.', 'thermo') : '')
+      + (age === 12 ? sec('Wait, could it still be {p} shots?', 'Some vaccines can cause a fever or rash days or even weeks later.', later()) : '')
+      + calls({ p: age === 12 ? `Right away at ${t}, a rash with a fever, or 2 hours of crying. Also for a fever past a day.` : `Right away at ${t}, vomiting in waves, or 2 hours of crying. Also ${u3 ? 'if the leg gets worse' : 'for a fever past a day'}.`,
         now: 'Call 911 for trouble breathing, a swollen face or lips, a seizure, or if {s’s} limp or won’t wake.' }));
   };
 
