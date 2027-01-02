@@ -162,7 +162,8 @@
       card: ['Yes, that same book again.', 'Tonight might call for an extra story and a little longer in your arms.'] }
   };
   // 12 months: some reactions come weeks later, so they get their own timeline, in weeks.
-  const later = () => `<div style="margin-top:12px">${[['After MMR', 2, 'Up to 2 weeks'], ['After chickenpox', 4, 'Up to 4 weeks']].map(([a, n, d]) => `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:15px;color:#3c4540"><b style="color:#191c20">${a}</b><span>${d}</span></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px">${Array.from({ length: 4 }, (_, k) => `<i style="height:10px;border-radius:4px;background:${k < n ? '#86b598' : '#eceee9'}"></i>`).join('')}</div></div>`).join('')}</div>`;
+  // When a reaction may START, in words (Jan 1): bars read as how long it lasts. Seattle Children's: MMR 6 to 12 days; chickenpox rash 5 to 26 days, fever 14 to 28.
+  const later = () => rows([['spots', 'After MMR', 'A fever or rash may start 6 to 12 days later.'], ['face2', 'After chickenpox', 'A fever or rash may start up to 4 weeks later.']]);
   const afterShots = age => {
     const u3 = age <= 2, t = u3 ? '100.4°F' : feverTemp(age);
     return page('after',
