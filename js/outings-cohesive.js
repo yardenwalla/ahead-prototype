@@ -88,6 +88,7 @@
         if (MORE[a] && D()[MORE[a]]) return page(MORE[a]);
         if (a === 'bag' && window.oaBagHtml) return wrap(window.oaBagHtml(), 'bag');
         if (a === 'tripbag' && window.oaTripHtml) return wrap(window.oaTripHtml(), 'tripbag');
+        if ((a === 'poolbag' || a === 'beachbag') && window.oaDayBagHtml) return wrap(window.oaDayBagHtml(a), a);
         if (a === 'weather') return page(season());
         if (a === 'ofeed') return page(feedPage());
         if (D()[a]) return page(a);

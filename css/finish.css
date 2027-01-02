@@ -311,3 +311,5 @@ html body #main .sls .napi[data-sw="bti"]{grid-template-columns:1fr 1fr!importan
 #main#main .hc .hck-paper .hic{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center}
 #main#main .hc .hck-paper .hic svg{width:32px;height:28px}
 #main .hc .sd-help .hcall .ht{flex:1}
+/* Outings note icons use the same line weight as every other icon (Jan 1) */
+#main .oax .cnote svg :is(path,rect,circle,ellipse){vector-effect:non-scaling-stroke;stroke-width:1.7px!important}

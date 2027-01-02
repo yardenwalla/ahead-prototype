@@ -229,12 +229,12 @@
   function bagItems(m) {
     const f = feed();
     return [
-      ['diaper', 'diapers', 'Diapers', m < 6 ? 'One for every 2 hours out, plus 2 spares' : 'One for every 3 hours out, plus 2 spares'],
+      ['diaper', 'diapers', 'Diapers', m < 6 ? 'One for every 2 hours, plus 2 spares' : 'One for every 3 hours, plus 2 spares'],
       ['towel', 'wipes', 'Wipes and a changing pad', 'And a bag for dirty diapers'],
-      ['shirt', 'clothes', 'A spare outfit', 'For {o}, and a top for you, for blowouts'],
+      ['shirt', 'clothes', 'A spare outfit', 'And a top for you, for blowouts'],
       ['mouth', 'burp', 'Burp cloths', ''],
       f !== 'Formula' && pumping() ? ['bottle', 'pump', 'Your pump and bottles with lids', 'If you’ll pump while you’re out'] : null,
-      f !== 'Formula' && pumps() ? ['fridge', 'pumped', 'Pumped milk in a cooler with ice packs', 'If you’re bringing bottles'] : null,
+      f !== 'Formula' && pumps() ? ['fridge', 'pumped', 'Pumped milk', 'In a cooler bag with ice packs'] : null,
       f !== 'Formula' && !pumps() ? ['heart', 'cover', 'A nursing cover or scarf', 'Only if you like one'] : null,
       f !== 'Breast milk' ? ['cube', 'formula', f === 'Formula' ? 'Formula for each feed, plus one' : 'Formula for any bottle feeds, plus one', 'Or powder and water, kept apart'] : null,
       f !== 'Breast milk' ? ['cup', 'bottles', 'Clean bottles', f === 'Formula' ? 'One for each feed' : 'One for each bottle feed'] : null,
@@ -673,15 +673,42 @@
     const pct = items.length ? Math.round(100 * on / items.length) : 0;
     const list = G.map(([label, keys]) => [label, items.filter(i => keys.includes(i[1]))]).filter(([, g]) => g.length)
       .map(([label, g]) => `<div class="gt-ckh">${F(label)}</div><div class="gt-ck">` + g.map(([, k, t, sub], i) => ckRow(BAG_ICON[k], t, dot(BAG_SUB[k] || sub), have.includes(k), `oaBagToggle('${k}')`, i)).join('') + '</div>').join('');
+    const row = keys => items.filter(i => keys.includes(i[1])).map(([, k, t, sub], i) => ckRow(BAG_ICON[k], t, dot(BAG_SUB[k] || sub), have.includes(k), `oaBagToggle('${k}')`, i)).join('');
+    const sec = (title, keys, top, end) => { const r = row(keys); return r ? `<section class="card"><h2>${F(title)}</h2>${top || ''}<div class="gt-ck">${r}</div>${end || ''}</section>` : ''; };
     return OX('bag-top')
-      + `<section class="card"><h2>${F('What to pack')}</h2><div class="gt-prog"><span>${F(`Packed for ${fed}${eats() ? ' and solids' : ''}`)}</span><b>${on} of ${items.length} packed</b></div>`
-      + `<div class="gt-bar"><i style="width:${pct}%"></i></div>${on ? `<button class="gt-clear" onclick="oaBagReset()">${F('Clear checks')}</button>` : ''}${list}</section>`
+      + sec('Leave these in the bag.', G[0][1], `<div class="gt-prog"><span>${F(`Packed for ${fed}${eats() ? ' and solids' : ''}`)}</span><b>${on} of ${items.length}</b></div><div class="gt-bar"><i style="width:${pct}%"></i></div>`)
+      + sec('Add these on your way out.', G[1][1])
+      + sec('Anything else today?', G[2][1], '', on ? `<button class="gt-clear" onclick="oaBagReset()">${F('Clear checks')}</button>` : '')
       + OX('bag-end') + `<button class="explore" onclick="openPage('chg:${CAT}:s:0')">${F('Explore other outings')} ›</button>`;
   };
   // Opening the list from a trip page sets it up for that trip.
   window.oaTripOpenFor = what => { try { if (what === 'fly') localStorage.setItem('ahead-oa-tripmode', 'fly'); if (what === 'abroad') localStorage.setItem('ahead-oa-tripabroad', '1'); if (what === 'water') localStorage.setItem('ahead-oa-tripbeach', '1'); } catch (e) {} openPage('chg:' + CAT + ':d:tripbag'); };
   const TRIP_ICON = { Sleep: 'moon', Feeding: 'bottle', 'Diapers and bath': 'diaper', Clothes: 'shirt', Health: 'therm', 'Travel documents': 'passport', 'Flight essentials': 'plane',
     'Driving essentials': 'car', 'Pool or beach': 'waves', 'Out and about': 'stroller', Extras: 'heart' };
+  // Jan 1 (Yarden): "Pool packing list" and "Beach packing list" open a short day-bag checklist, not the trip planner.
+  window.oaDayTick = k => { let on = tripOn(); on = on.includes(k) ? on.filter(x => x !== k) : on.concat(k); try { localStorage.setItem(TRIP_KEY, JSON.stringify(on)); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  window.oaDayClear = pre => { try { localStorage.setItem(TRIP_KEY, JSON.stringify(tripOn().filter(k => k.indexOf(pre) !== 0))); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); };
+  window.oaDayBagHtml = function (kind) {
+    const pool = kind === 'poolbag', pre = pool ? 'pool-' : 'beach-', m = ageNow(), on = tripOn();
+    const items = [
+      pool ? ['swim', 'Disposable swim diapers', 'Two or three'] : ['swim', 'Swim diapers', 'Two or three'],
+      pool ? ['reuse', 'A reusable swim diaper', 'Some pools want both on'] : ['shade', 'A beach tent or umbrella', 'Your own patch of shade'],
+      ['towel', pool ? 'A hooded towel' : 'Two towels', pool ? 'For getting warm fast' : 'One for {o}, one for sitting on'],
+      ['sun', 'A sun hat and long sleeves', 'Swim ones dry fastest'],
+      m >= 6 ? ['spf', 'Baby sunscreen', 'SPF 30, every 2 hours'] : ['spf', 'Baby sunscreen', 'Only if there’s no shade'],
+      pool ? null : ['sheet', 'A big blanket or fitted sheet', 'To keep the sand off'],
+      ['milk', eats() ? 'Milk and a snack' : 'Milk', 'Swimming’s hungry work'],
+      ['diaper', 'Regular diapers and wipes', 'For the ride there and back'],
+      ['dry', 'A dry outfit', 'And a spare top for you'],
+      ['wet', pool ? 'A bag for wet things' : 'A bag for wet, sandy things', 'Any plastic bag works']
+    ].filter(Boolean);
+    const done = items.filter(([k]) => on.includes(pre + k)).length;
+    return `<section class="hero cc gt-top"><div class="eyebrow">${pool ? 'POOL DAY' : 'BEACH DAY'}</div><h1>${F(pool ? 'What’s in the pool bag?' : 'What’s in the beach bag?')}</h1><p class="lead">${F('Tick things off as you pack.')}</p></section>`
+      + `<section class="card gt-pack"><div class="gt-prog"><span>${F('Packed so far')}</span><b>${done} of ${items.length}</b></div><div class="gt-bar"><i style="width:${Math.round(100 * done / items.length)}%"></i></div>`
+      + items.map(([k, t, sub]) => ckRow('', t, sub, on.includes(pre + k), `oaDayTick('${pre + k}')`, 0)).join('')
+      + (done ? `<button class="gt-clear" onclick="oaDayClear('${pre}')">${F('Uncheck all')}</button>` : '') + `</section>`
+      + `<button class="explore" onclick="openPage('chg:${CAT}:s:0')">${F('Explore other outings')} ›</button>`;
+  };
   window.oaTripHtml = function () {
     const nn = tripNights(), mode = tripMode(), ab = tripAbroad(), beach = tripBeach(), made = tripMade(), asking = !made || tripEditing;
     if (asking) {
