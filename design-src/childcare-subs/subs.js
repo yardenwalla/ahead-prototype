@@ -84,9 +84,10 @@
   // One ordinary Tuesday, 8 to 6, for each kind of care: where the baby is, and who does the driving.
   const TUE = [['center', 'Daycare center', 'Little friends and a group routine.', 1], ['home', 'Home daycare', 'A smaller group, mixed ages.', 1], ['nanny', 'Nanny', '{P} own space and {p} own rhythm.', 0], ['family', 'Family care', 'Familiar faces, at yours or theirs.', 0]];
   const tuesday = () => `<div class="ccs-day"><div class="hrs"><span>8 am</span><span>Noon</span><span>6 pm</span></div>${TUE.map(([k, t, x, drive]) => `<button onclick="${d(k)}"><span class="t"><b>${t}</b><small>${x}</small></span><b class="chev">›</b><span class="bar" role="img" aria-label="${drive ? 'Drop-off, care, then pickup' : 'Care all day, no drop-off'}">${drive ? '<i class="go">Drive</i>' : ''}<i class="in">${drive ? 'There' : k === 'nanny' ? 'At home' : 'At home, or theirs'}</i>${drive ? '<i class="go">Drive</i>' : ''}</span></button>`).join('')}</div>`;
-  const compare = () => hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
-    + card('One workday, four ways.', 'If you work 9 to 5, here’s where {s’d} be.', tuesday())
-    + cmpCard('Now, what matters most to you?')
+  const compare = on => hero('COMPARE CARE', 'What would a Tuesday look like?', 'The biggest differences often show up in the everyday stuff.', 'pair')
+    + (on == null ? card('One workday, four ways.', 'If you work 9 to 5, here’s where {s’d} be.', tuesday()) + cmpCard('Now, what matters most to you?')
+      // Opened from one of Find care's three moments: that answer comes first.
+      : cmpCard(['When your meeting runs late.', , , 'When {s} {wake|wakes} up sick.', 'When your caregiver takes time off.'][on], on) + card('And on an ordinary workday?', 'If you work 9 to 5, here’s where {s’d} be.', tuesday()))
     + gtk('coin', 'The weekly rate isn’t the whole story.', 'Factor in commuting, closures, deposits and backup care.')
     + plain('Still between two?', 'Visit both and see how the everyday details feel.', 'chats', link('When to start looking', d('plan')))
     + next('Next · before you decide', 'What will it really cost?', 'Look beyond the weekly rate.', d('pay'));
@@ -240,8 +241,8 @@
       + card('The everyday essentials.', '', rows([['bottle', 'Milk and bottles', 'One more than you think.'], ['shirt', 'A spare outfit or two', 'For all the little messes.'], ['diaper', 'Diapers and wipes', 'Where your nanny can find them.'], solids ? ['bowl', 'Something to eat', 'Familiar foods, in textures {s} can manage.'] : null]))
       : heroPins('PACKING', 'What goes in that little bag?', 'Less than you’d think. First, ask what they already keep there.', 'cohesive/pack-flat', '50% 50%', 'A canvas bag with bottles of milk, spare outfits, diapers and wipes laid out around it', [['Milk', 15.5, 35, 't'], ['Spare clothes', 68, 14, 'l'], ['Diapers and wipes', 73, 79, 'b']])
       + milkCard()
-      + card('A little backup for the messes.', 'Blowouts rarely stop at the onesie.', trio([['shirt', 'Two full outfits', 'Down to the socks.'], ['diaper', 'Diapers and wipes', 'Maybe a whole pack.'], ['bag', 'A spare bag', 'For messy clothes.']]))
-      + card('Anything else?', '', rows([['moon', 'A sleep sack', 'If {s} {use|uses} one, instead of a blanket. Weighted ones aren’t safe for babies.'], ['paci', 'A pacifier', 'If {s} {use|uses} one. Leave the clip at home, since cords aren’t safe for sleep.'], ['doc', 'Diaper cream', 'It often needs a signed permission form, and so does any medicine.'], solids ? ['bowl', 'Something to eat', 'Familiar foods, in textures {s} can manage.'] : null])))
+      + card('What stays, and what comes home?', 'Blowouts rarely stop at the onesie, so leave a little stash there.', `<div class="ccs-stay"><div><b>Stays there</b><ul><li>${svg('shirt')}<span>Two full outfits, down to the socks</span></li><li>${svg('diaper')}<span>Diapers and wipes, maybe a whole pack</span></li><li>${svg('doc')}<span>Diaper cream</span></li></ul></div><div><b>Comes home each day</b><ul><li>${svg('bottle')}<span>Milk and clean bottles</span></li><li>${svg('bag')}<span>A spare bag for messy clothes</span></li>${solids ? `<li>${svg('bowl')}<span>Foods {s} {know|knows}, in textures {s} can manage</span></li>` : ''}</ul></div></div>`)
+      + card('A few things to ask about.', '', rows([['moon', 'A sleep sack', 'If {s} {use|uses} one, instead of a blanket. Weighted ones aren’t safe for babies.'], ['paci', 'A pacifier', 'If {s} {use|uses} one. Leave the clip at home, since cords aren’t safe for sleep.'], ['doc', 'Diaper cream and medicine', 'Both often need a signed form.']])))
       + next('Next · your countdown', 'Make {p} first day a little easier.', 'Spread the rest out over a few weeks.', d('ready')); };
   function careCard() {
     const P = window.CC_CARD, c = P.card();
@@ -296,7 +297,7 @@
   window.changesRoute = function (p) {
     const [, cat, screen, a, q] = p.split(':');
     if (cat === CAT && screen === 'd' && !window.__ccsOld && !window.__ccxOld) {
-      if (PAGES[a]) return wrap(PAGES[a](a === 'compare' && q === 'hours' ? 1 : 0), a);
+      if (PAGES[a]) return wrap(PAGES[a](a === 'compare' ? { hours: 0, sick: 3, off: 4 }[q] : 0), a);
       let m = /^hire-(center|home|nanny|sitter)(?:-(\d))?$/.exec(a || '');
       if (m) { const H = HIRE[m[1]], i = Math.min(+m[2] || 0, H.pages.length - 1); return wrap(H.pages[i]().replace('@@SEG@@', seg(m[1], H.tabs, i)), a); }
       m = /^cand-(center|home|nanny|family|sitter)-(\w+)$/.exec(a || ''); if (m) return wrap(cand(m[1], m[2]), a);
